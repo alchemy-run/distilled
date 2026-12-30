@@ -316,7 +316,7 @@ export interface PutProjectPipelineScheduleRequest {
   /** Array of inputs to pass to the pipeline schedule. Each input has a `name` and a `value`, which can be a string, array, number, or boolean. To delete an existing input, include the `name` field and set `destroy` to `true`. */
   inputs?: PutProjectPipelineScheduleRequestInputsList | null | undefined;
 }
-/** Type of the variable. Defaults to `env_var`. */
+/** Type of the variable. If not set, the type is not changed. */
 export type PutProjectPipelineScheduleVariableRequestVariableType = "env_var" | "file";
 export interface PutProjectPipelineScheduleVariableRequest {
   /** ID or URL-encoded path of the project. */
@@ -327,7 +327,7 @@ export interface PutProjectPipelineScheduleVariableRequest {
   key: string;
   /** Value of the variable. */
   value?: string | null | undefined;
-  /** Type of the variable. Defaults to `env_var`. */
+  /** Type of the variable. If not set, the type is not changed. */
   variable_type?:
     | PutProjectPipelineScheduleVariableRequestVariableType
     | (string & {})

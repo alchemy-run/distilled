@@ -52,6 +52,10 @@ export interface AtprotoLabelSelfLabels {
   $type?: AtprotoLabelSelfLabelsType | (string & {}) | undefined;
   values: AtprotoLabelSelfLabelsValuesList;
 }
+export interface FeedPostTopic {
+  /** The author-selected display value of the topic. */
+  value: string;
+}
 export type DraftEmbedImageType = "app.bsky.draft.defs#draftEmbedImage";
 export interface DraftEmbedLocalRef {
   /** Local, on-device ref to file to be embedded. Embeds are currently device-bound for drafts. */
@@ -99,6 +103,7 @@ export interface DraftPost {
   text: string;
   /** Self-label values for this post. Effectively content warnings. */
   labels?: AtprotoLabelSelfLabels | undefined;
+  topic?: FeedPostTopic | undefined;
   embedImages?: DraftPostEmbedImagesList | undefined;
   embedGallery?: DraftEmbedGallery | undefined;
   embedVideos?: DraftPostEmbedVideosList | undefined;
@@ -297,7 +302,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
-          draft: __S(54, __c1, 22),
+          draft: __S(55, __c1, 23),
         }).pipe(T.Http({ method: "POST", uri: "/xrpc/app.bsky.draft.createDraft", code: 200 })),
       ).annotate({ identifier: "CreateDraftRequest" });
     case 1:
@@ -328,53 +333,59 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          path: S.String,
+          value: S.String,
         }),
-      ).annotate({ identifier: "DraftEmbedLocalRef" });
+      ).annotate({ identifier: "FeedPostTopic" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          path: S.String,
+        }),
+      ).annotate({ identifier: "DraftEmbedLocalRef" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           $type: S.optional(S.String),
-          localRef: __S(35, __c1, 3),
+          localRef: __S(36, __c1, 4),
           alt: S.optional(S.String),
         }),
       ).annotate({ identifier: "DraftEmbedImage" });
-    case 5:
-      return S.Array(__S(36, __c1, 4));
     case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          items: __S(37, __c1, 5),
+          items: __S(38, __c1, 6),
         }),
       ).annotate({ identifier: "DraftEmbedGallery" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           lang: S.String,
           content: S.String,
         }),
       ).annotate({ identifier: "DraftEmbedCaption" });
-    case 8:
-      return S.Array(__S(39, __c1, 7));
     case 9:
+      return S.Array(__S(40, __c1, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          localRef: __S(35, __c1, 3),
+          localRef: __S(36, __c1, 4),
           alt: S.optional(S.String),
-          captions: S.optional(__S(40, __c1, 8)),
+          captions: S.optional(__S(41, __c1, 9)),
         }),
       ).annotate({ identifier: "DraftEmbedVideo" });
-    case 10:
-      return S.Array(__S(41, __c1, 9));
     case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           uri: S.String,
         }),
       ).annotate({ identifier: "DraftEmbedExternal" });
-    case 12:
-      return S.Array(__S(43, __c1, 11));
     case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           $type: S.optional(S.String),
@@ -382,49 +393,50 @@ function __c1(j: number): any {
           cid: S.String,
         }),
       ).annotate({ identifier: "AtprotoRepoStrongRef" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          record: __S(45, __c1, 13),
+          record: __S(46, __c1, 14),
         }),
       ).annotate({ identifier: "DraftEmbedRecord" });
-    case 15:
-      return S.Array(__S(46, __c1, 14));
     case 16:
+      return S.Array(__S(47, __c1, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           text: S.String,
           labels: S.optional(__S(34, __c1, 2)),
-          embedImages: S.optional(__S(37, __c1, 5)),
-          embedGallery: S.optional(__S(38, __c1, 6)),
-          embedVideos: S.optional(__S(42, __c1, 10)),
-          embedExternals: S.optional(__S(44, __c1, 12)),
-          embedRecords: S.optional(__S(47, __c1, 15)),
+          topic: S.optional(__S(35, __c1, 3)),
+          embedImages: S.optional(__S(38, __c1, 6)),
+          embedGallery: S.optional(__S(39, __c1, 7)),
+          embedVideos: S.optional(__S(43, __c1, 11)),
+          embedExternals: S.optional(__S(45, __c1, 13)),
+          embedRecords: S.optional(__S(48, __c1, 16)),
         }),
       ).annotate({ identifier: "DraftPost" });
-    case 17:
-      return S.Array(__S(48, __c1, 16));
     case 18:
-      return S.Array(S.String);
+      return S.Array(__S(49, __c1, 17));
     case 19:
+      return S.Array(S.String);
+    case 20:
       return S.suspend(() =>
         S.Struct({
           $type: S.optional(S.String),
         }),
       ).annotate({ identifier: "FeedPostgateDisableRule" });
-    case 20:
-      return S.Array(__S(51, __c1, 19));
     case 21:
-      return S.Array(S.Unknown);
+      return S.Array(__S(52, __c1, 20));
     case 22:
+      return S.Array(S.Unknown);
+    case 23:
       return S.suspend(() =>
         S.Struct({
           deviceId: S.optional(S.String),
           deviceName: S.optional(S.String),
-          posts: __S(49, __c1, 17),
-          langs: S.optional(__S(50, __c1, 18)),
-          postgateEmbeddingRules: S.optional(__S(52, __c1, 20)),
-          threadgateAllow: S.optional(__S(53, __c1, 21)),
+          posts: __S(50, __c1, 18),
+          langs: S.optional(__S(51, __c1, 19)),
+          postgateEmbeddingRules: S.optional(__S(53, __c1, 21)),
+          threadgateAllow: S.optional(__S(54, __c1, 22)),
         }),
       ).annotate({ identifier: "Draft" });
   }
@@ -460,7 +472,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          draft: __S(54, __c1, 22),
+          draft: __S(55, __c1, 23),
           createdAt: S.String,
           updatedAt: S.String,
         }),
@@ -482,7 +494,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          draft: __S(54, __c1, 22),
+          draft: __S(55, __c1, 23),
         }),
       ).annotate({ identifier: "DraftWithId" });
     case 1:

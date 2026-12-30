@@ -85,12 +85,14 @@ export interface DeleteGroupLabelRequest {
   /** Name or ID of the label to delete. */
   name: string;
 }
+export interface DeleteGroupLabelResponse {}
 export interface DeleteProjectLabelRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** Name or ID of the label to delete. */
   name: string;
 }
+export interface DeleteProjectLabelResponse {}
 export interface GetGroupLabelRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -227,12 +229,12 @@ export type DeleteGroupLabelError = GitLabOpError;
 /** Delete a group label Deletes a specified group label. This endpoint has a rate limit of 500 requests per minute for each user by default. The limit is shared with deleting project labels and with deleting labels in the UI. Administrators can change the limit with the `label_delete_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `label_delete_rate_limit`, disabled by default. */
 export const deleteGroupLabel: API.OperationMethod<
   DeleteGroupLabelRequest,
-  APIEntitiesGroupLabel,
+  DeleteGroupLabelResponse,
   DeleteGroupLabelError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<DeleteGroupLabelRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesGroupLabel>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteGroupLabelResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -245,12 +247,12 @@ export type DeleteProjectLabelError = GitLabOpError;
 /** Delete a project label Deletes a specified label from a project. This endpoint has a rate limit of 500 requests per minute for each user by default. The limit is shared with deleting group labels and with deleting labels in the UI. Administrators can change the limit with the `label_delete_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `label_delete_rate_limit`, disabled by default. */
 export const deleteProjectLabel: API.OperationMethod<
   DeleteProjectLabelRequest,
-  APIEntitiesProjectLabel,
+  DeleteProjectLabelResponse,
   DeleteProjectLabelError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteProjectLabelRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<APIEntitiesProjectLabel>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteProjectLabelRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteProjectLabelResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -267,7 +269,7 @@ export const getGroupLabel: API.OperationMethod<
   GetGroupLabelError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetGroupLabelRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetGroupLabelRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesGroupLabel>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -287,8 +289,8 @@ export const getGroupLabels: API.PaginatedOperationMethod<
   APIEntitiesGroupLabel
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c8, 0) as any as S.Schema<GetGroupLabelsRequest>,
-    output: __S(34, __c8, 2) as any as S.Schema<GetGroupLabelsResponse>,
+    input: __S(36, __c9, 0) as any as S.Schema<GetGroupLabelsRequest>,
+    output: __S(38, __c9, 2) as any as S.Schema<GetGroupLabelsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -308,7 +310,7 @@ export const getProjectLabel: API.OperationMethod<
   GetProjectLabelError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetProjectLabelRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetProjectLabelRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<APIEntitiesProjectLabel>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -328,8 +330,8 @@ export const getProjectLabels: API.PaginatedOperationMethod<
   APIEntitiesProjectLabel
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<GetProjectLabelsRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<GetProjectLabelsResponse>,
+    input: __S(44, __c11, 0) as any as S.Schema<GetProjectLabelsRequest>,
+    output: __S(46, __c11, 2) as any as S.Schema<GetProjectLabelsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -349,7 +351,7 @@ export const putGroupLabel: API.OperationMethod<
   PutGroupLabelError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<PutGroupLabelRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<PutGroupLabelRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesGroupLabel>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -367,7 +369,7 @@ export const putProjectLabel: API.OperationMethod<
   PutProjectLabelError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<PutProjectLabelRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<PutProjectLabelRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<APIEntitiesProjectLabel>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -494,6 +496,12 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteGroupLabelResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -504,7 +512,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteProjectLabelRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -518,7 +526,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetGroupLabelRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -537,12 +545,12 @@ function __c8(j: number): any {
     case 1:
       return S.Array(__S(4, __c1, 0));
     case 2:
-      return S.suspend(() => __S(33, __c8, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(37, __c9, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGroupLabelsResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -554,7 +562,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetProjectLabelRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -571,12 +579,12 @@ function __c10(j: number): any {
     case 1:
       return S.Array(__S(12, __c3, 0));
     case 2:
-      return S.suspend(() => __S(41, __c10, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(45, __c11, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectLabelsResponse",
       });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -591,7 +599,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PutGroupLabelRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

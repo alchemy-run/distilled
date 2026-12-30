@@ -240,7 +240,7 @@ export interface CreateProjectMergeRequestApproveRequest {
   merge_request_iid: number;
   /** SHA at `HEAD` of the source branch of the merge request. */
   sha?: string | null | undefined;
-  /** If `true`, submits pending review comments. */
+  /** If `true`, publishes the current user's pending draft notes before the approval. If the review cannot be published, returns `500` and does not approve. If a single draft note cannot be published, the approval continues and the note stays a draft. For bot users and service accounts, the note is deleted. Published notes remain on the merge request if the approval fails. Introduced in GitLab 18.6. */
   publish_review?: boolean | null | undefined;
   /** Current user's password, needed if [user re-authentication to approve](https://docs.gitlab.com/user/project/merge_requests/approvals/settings/#require-user-re-authentication-to-approve) is enabled in the project settings. Always fails if the group or GitLab Self-Managed instance is configured to force SAML authentication. */
   approval_password?: Redacted.Redacted<string> | null | undefined;

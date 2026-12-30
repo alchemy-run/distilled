@@ -25,6 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Product of the market, `future` (default) for perpetual futures or `swap` for margin event contracts. Requests for margin event contracts must set it. */
+export type InstrumentType = "future" | "swap";
 /** The side of an order or trade (bid or ask) */
 export type BookSide = "bid" | "ask";
 export interface AmendMarginOrderRequest {
@@ -36,17 +38,18 @@ export interface AmendMarginOrderRequest {
   ticker?: string | undefined;
   /** Stable exchange market UUID. May be supplied instead of ticker. */
   market_id?: string | undefined;
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** Side of the order */
   side: BookSide | (string & {});
-  /** New limit price in fixed-point dollars. Omit to keep the resting price. Native markets reject an explicit "0.0000", which requests a price change. */
-  price?: string | undefined;
+  /** Limit price in fixed-point dollars. Send the current price to keep it. Native markets reject an explicit "0.0000", which requests a price change. */
+  price: string;
   /** String representation of the updated quantity for the order. */
   count: string;
   /** The original client-specified order ID to be amended */
   client_order_id?: string | undefined;
   /** The new client-specified order ID after amendment */
   updated_client_order_id?: string | undefined;
-  /** New Unix expiration timestamp in seconds. Omit to preserve the current expiry, or use 0 to remove it (good-till-canceled). A nonzero expiry must be in the future. For an expiry-only amendment, omit the price and send the current total quantity to preserve queue position. */
+  /** New Unix expiration timestamp in seconds. Omit to preserve the current expiry, or use 0 to remove it (good-till-canceled). A nonzero expiry must be in the future. To change only the expiry, send the current price and total quantity to preserve queue position. */
   expiration_time?: number | undefined;
 }
 export interface AmendMarginOrderResponse {
@@ -84,6 +87,8 @@ export interface CancelMarginOrderRequest {
   order_id: string;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). Defaults to 0. Subaccount-restricted API keys default to their locked subaccount and must omit this parameter or pass their locked subaccount. */
   subaccount?: number | undefined;
+  /** Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
 }
 export interface CancelMarginOrderResponse {
   order_id: string;
@@ -102,6 +107,7 @@ export interface CreateMarginFCMPositionTransferRequest {
   ticker?: string | undefined;
   /** Stable exchange market UUID. May be supplied instead of ticker. */
   market_id?: string | undefined;
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** Side of the position being moved. `long` moves a long position, `short` moves a short one. */
   side: CreateMarginFCMPositionTransferRequestSide | (string & {});
   /** Contracts to move. Use increments of 0.01 when fractional trading is enabled for the market, otherwise use whole contracts. */
@@ -136,6 +142,7 @@ export interface CreateMarginOrderRequest {
   ticker?: string | undefined;
   /** Stable exchange market UUID. May be supplied instead of ticker. */
   market_id?: string | undefined;
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   client_order_id: string;
   side: BookSide | (string & {});
   /** String representation of the order quantity in contracts. */
@@ -171,13 +178,15 @@ export interface CreateMarginOrderResponse {
   average_fee_paid?: string | undefined;
 }
 export interface CreateMarginOrderGroupRequest {
+  /** Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** Optional subaccount number to use for this order group (0 for primary, 1-63 for subaccounts). Subaccount-restricted API keys must omit this field or pass their locked subaccount. */
   subaccount?: number | undefined;
   /** Specifies the contracts limit for this group over a rolling window. The group triggers when the contracts matched in the window exceed this number. Whole contracts only. Provide contracts_limit or contracts_limit_fp; if both provided they must match. */
   contracts_limit?: number | undefined;
   /** String representation of the contracts limit for this group over a rolling window. The group triggers when the contracts matched in the window exceed this number. Must be a whole number of contracts (e.g. "100.00"). Provide contracts_limit or contracts_limit_fp; if both provided they must match. */
   contracts_limit_fp?: string | null | undefined;
-  /** Deprecated: ignored. Perps order groups can hold orders on any market. This field will be removed. */
+  /** Deprecated. This field will be removed. */
   exchange_index?: number | undefined;
 }
 export interface CreateOrderGroupResponse {
@@ -198,6 +207,7 @@ export interface DecreaseMarginOrderRequest {
   order_id: string;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). Defaults to 0. Subaccount-restricted API keys default to their locked subaccount and must omit this parameter or pass their locked subaccount. */
   subaccount?: number | undefined;
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** String representation of the number of contracts to reduce by. Exactly one of `reduce_by` or `reduce_to` must be provided. */
   reduce_by?: string | null | undefined;
   /** String representation of the number of contracts to reduce to. Exactly one of `reduce_by` or `reduce_to` must be provided. */
@@ -233,7 +243,13 @@ export interface DeleteFCMIMCapRequest {}
 export type DeleteFCMIMCapResponse = unknown;
 export interface DeleteFCMNotionalRiskLimitRequest {}
 export type DeleteFCMNotionalRiskLimitResponse = unknown;
-export type DeleteFCMSubtraderRiskControlsRequestAssetClass = "Crypto" | "Equities" | "Metals";
+export type DeleteFCMSubtraderRiskControlsRequestAssetClass =
+  | "Crypto"
+  | "Equities"
+  | "Metals"
+  | "Indices"
+  | "Energy"
+  | "FX";
 export interface DeleteFCMSubtraderRiskControlsRequest {
   /** The subtrader whose initial margin cap should be removed. Must belong to the requesting FCM. */
   subtrader_id: string;
@@ -255,6 +271,8 @@ export interface DeleteMarginOrderGroupRequest {
   order_group_id: string;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). Defaults to 0. Subaccount-restricted API keys default to their locked subaccount and must omit this parameter or pass their locked subaccount. */
   subaccount?: number | undefined;
+  /** Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
 }
 export type DeleteMarginOrderGroupResponse = unknown;
 export interface GetCrossMarginExitTriggersRequest {
@@ -339,7 +357,13 @@ export interface GetFCMIMCapResponse {
   /** The total the cap is checked against, as a fixed-point US dollar string with 4 decimal places: the sum of each customer account's initial margin, with open orders counted in full and no netting between customer accounts, rounded up. Absent while the total is unavailable; while a cap is set, orders that add risk are then rejected. */
   current_im?: string | undefined;
 }
-export type GetFCMSubtraderRiskControlsRequestAssetClass = "Crypto" | "Equities" | "Metals";
+export type GetFCMSubtraderRiskControlsRequestAssetClass =
+  | "Crypto"
+  | "Equities"
+  | "Metals"
+  | "Indices"
+  | "Energy"
+  | "FX";
 export interface GetFCMSubtraderRiskControlsRequest {
   /** The subtrader whose risk controls and notional value risk limits should be returned. Must belong to the requesting FCM; newly created subtrader IDs take the form {your_account_id}_{suffix}, and any subtrader ID of yours (including legacy UUID-form IDs) is accepted. Required unless the API key is bound to a subtrader, in which case it defaults to the bound subtrader when omitted and must equal it when supplied. */
   subtrader_id?: string | undefined;
@@ -349,7 +373,13 @@ export interface GetFCMSubtraderRiskControlsRequest {
   asset_class?: GetFCMSubtraderRiskControlsRequestAssetClass | (string & {}) | undefined;
 }
 /** Present only on an asset-class-scoped cap. A cap with neither market_ticker nor asset_class applies across all markets. */
-export type FCMSubtraderRiskControlsAssetClass = "Crypto" | "Equities" | "Metals";
+export type FCMSubtraderRiskControlsAssetClass =
+  | "Crypto"
+  | "Equities"
+  | "Metals"
+  | "Indices"
+  | "Energy"
+  | "FX";
 export interface FCMSubtraderRiskControls {
   /** The subtrader the initial margin cap applies to. */
   subtrader_id: string;
@@ -477,7 +507,7 @@ export type MarginCorporateActionType =
   | "ticker_change";
 /** Public notice status. */
 export type MarginCorporateActionStatus = "scheduled" | "cancelled" | "applied" | "lapsed";
-/** Terms for cash_dividend, special_dividend or spin_off. Omitted for other types and cancelled notices. */
+/** Terms for cash_dividend, special_dividend, or spin_off. Omitted for other types and cancelled notices. */
 export interface MarginCorporateActionCashTerms {
   /** Cash in US dollars per underlying share. */
   cash_per_share?: string | undefined;
@@ -485,6 +515,14 @@ export interface MarginCorporateActionCashTerms {
   cash_per_contract?: string | undefined;
   /** Corporate action ex-date, where available. */
   ex_date?: string | undefined;
+  /** Whether the approved cash action calls for a settlement mark price adjustment. */
+  adjust_mark_price?: boolean | undefined;
+  /** Whether the cash action halts trading. */
+  halts_trading?: boolean | undefined;
+  /** Scheduled trading halt at execution_time. Omitted when trading continues. */
+  halt_time?: string | undefined;
+  /** Scheduled reopening after the halt, when available. Trading may resume later. */
+  reopen_time?: string | undefined;
 }
 /** Terms for stock_split. Omitted for other types and cancelled notices. */
 export interface MarginCorporateActionSplitTerms {
@@ -494,10 +532,16 @@ export interface MarginCorporateActionSplitTerms {
   ratio_new?: string | undefined;
   /** Corporate action ex-date, where available. */
   ex_date?: string | undefined;
+  /** Always true for stock splits. */
+  halts_trading?: boolean | undefined;
+  /** Scheduled trading halt at execution_time. */
+  halt_time?: string | undefined;
+  /** Scheduled reopening after the halt, when available. Trading may resume later. */
+  reopen_time?: string | undefined;
 }
 /** Terms for final_settlement. Omitted for other types and cancelled notices. */
 export interface MarginCorporateActionFinalSettlementTerms {
-  /** Final settlement reason: bankruptcy, merger, delisting or other. */
+  /** Final settlement reason: bankruptcy, merger, delisting, or other. */
   reason: string;
   /** Final settlement price in US dollars per underlying share. */
   settlement_price_per_share?: string | undefined;
@@ -511,7 +555,7 @@ export interface MarginCorporateActionTickerChangeTerms {
   /** Approved replacement underlying ticker. */
   new_ticker: string;
 }
-/** A margin corporate action notice. Scheduled, applied and lapsed notices have exactly one terms object matching type: cash for cash_dividend, special_dividend or spin_off, split for stock_split, final_settlement for final_settlement, or ticker_change for ticker_change. Cancelled notices omit all four terms objects and execution_time. */
+/** A margin corporate action notice. Scheduled, applied, and lapsed notices have exactly one terms object matching type: cash for cash_dividend, special_dividend, or spin_off, split for stock_split, final_settlement for final_settlement, or ticker_change for ticker_change. Cancelled notices omit all four terms objects and execution_time. */
 export interface MarginCorporateAction {
   /** Stable corporate action id. */
   id: string;
@@ -614,7 +658,7 @@ export interface MarginFill {
   fill_id: string;
   /** The order ID that generated this fill */
   order_id: string;
-  /** Whether the user was the taker in this fill */
+  /** Whether the user was the taker in this fill. True for every fill from an opening auction. */
   is_taker: boolean;
   side: BookSide;
   count: string;
@@ -630,7 +674,7 @@ export interface MarginFill {
   fees: string;
   /** Incremental realized PnL contributed by this fill, in fixed-point dollars, before fees */
   realized_pnl: string;
-  /** Whether the order behind this fill was placed by the user or by the system. `system` covers liquidation, TP/SL and auto-rebalance orders alike; to tell them apart, fetch the order by `order_id` and read its `order_reason`. */
+  /** Whether the order behind this fill was placed by the user or by the system. `system` covers liquidation, TP/SL, and auto-rebalance orders alike; to tell them apart, fetch the order by `order_id` and read its `order_reason`. */
   order_source?: OrderSource | undefined;
 }
 export type GetMarginFillsResponseFillsList = Array<MarginFill>;
@@ -735,14 +779,30 @@ export interface TickerPrice {
 }
 /** Public metadata for this market. */
 export type MarginMarketProductMetadataMap = { [key: string]: unknown | undefined };
-/** Current market trading schedule. Null for markets that trade 24/7. */
+/** The pre-open session the market has entered, otherwise the earliest session scheduled for the market or its asset class that has not ended, shown until that session's end. That session may already be running while the market trades. Sessions scheduled for the market itself replace its asset class's sessions that have the same origin. A market enters a session only while it is not trading, which can be after `start_ts`. A halt ends the current session early. The session continues if trading hours open before it ends. Trading still depends on the market's first open and its trading hours. `is_pre_open` says whether its order rules apply now. Null when none is scheduled or the pre-open data could not be read. */
+export interface MarginMarketPreOpen {
+  /** Unix timestamp in seconds for the start of the session. */
+  start_ts: number;
+  /** Unix timestamp in seconds for the scheduled end of the session. */
+  end_ts: number;
+  /** The width of the pre-open session's price band around the reference price, in basis points of that reference price. How far above the reference price a bid may be priced during the session, and how far below it an ask. 5000 allows a bid up to one and a half times the reference price and an ask down to half of it. The exchange computes that reference price when the order arrives; it can differ from the market's `reference_price`. 0 when the market's asset class or current price grid has no such band. A non-zero width limits nothing while the market has no recent reference price. */
+  reference_width_bps: number;
+  /** The width of the pre-open session's price band around the top of book, in basis points of the opposite side's best price. At 5000 it caps a bid at one and a half times the best ask and floors an ask at half the best bid, each with at least 1,000 ticks of room. When the opposite side is empty the band is measured from the reference price instead. The width only limits the price, so an order inside it is still refused with `pre_open_cross` if it is at or through the best price on the other side. 0 when the market's asset class or current price grid has no such band. */
+  top_of_book_width_bps: number;
+}
+/** Current market trading schedule. Null for markets that trade 24/7, except while one is in a pre-open session, halted or waiting for its first open, and the pre-open data could be read. */
 export interface MarginMarketSchedule {
-  /** Whether the market is currently open for trading. */
+  /** Whether the market is currently open for trading. False while its trading hours keep it closed, and while it is in a pre-open session, halted or waiting for its first open, when the pre-open data is available. */
   is_open: boolean;
   /** Unix timestamp in seconds for the next scheduled close. Null while closed. */
   next_close_ts: number | null;
-  /** Unix timestamp in seconds for the next scheduled open. Null while open. */
+  /** Unix timestamp in seconds for the next scheduled open. For a market in a pre-open session, the session's end or the market's first open, whichever is later, or the end of a scheduled closure that overlaps that time or follows it without a gap. Null while open. */
   next_open_ts: number | null;
+  /** Whether pre-open order rules apply to the market now. Under them non-crossing limit orders that can rest, with or without an expiration, can be placed, amended, and canceled but nothing executes. True while the market is in a pre-open session, even if its trading hours have opened. False once the market's close time has passed. False while the market is open, also when `pre_open` describes a scheduled session that has started and the market has not entered, and false when the pre-open data could not be read. */
+  is_pre_open: boolean;
+  /** Unix timestamp in seconds for the start of the next pre-open session. Null once the session has started and when none is scheduled. */
+  next_pre_open_ts: number | null;
+  pre_open: MarginMarketPreOpen | null;
 }
 /** Unit for the funding limits configured at market creation. */
 export type MarginMarketFundingLimitUnit = "percentage" | "dollar";
@@ -759,7 +819,7 @@ export interface MarginMarket {
   underlying_ticker: string;
   /** Scheduled expiration time in RFC 3339 format. Omitted for markets without an expiration. */
   expiration_ts?: string | undefined;
-  /** The market's current version. It starts at 1 and increases when trading resumes after a corporate action, such as a stock split. Pass it as market_version when creating an order to have the order rejected if the version has changed since you read it. */
+  /** The market's current version. It starts at 1. It increases when a stock split is applied, and after a corporate action that halts the market it increases at the scheduled start of the market's pre-open session, or when the corporate action halt is released if no pre-open session is scheduled. Pass it as market_version when creating an order to have the order rejected if the version has changed since you read it. */
   market_version: number;
   /** Deprecated: has no effect on order groups or rate limits. This field will be removed. */
   exchange_index: number;
@@ -784,7 +844,7 @@ export interface MarginMarket {
   long_leverage_estimates?: MarginMarketLongLeverageEstimatesMap | undefined;
   /** Leverage estimates for a short position, keyed by the same notional position sizes as long_leverage_estimates. */
   short_leverage_estimates?: MarginMarketShortLeverageEstimatesMap | undefined;
-  /** Last trade price in dollars. */
+  /** Last trade price in dollars. Spread-leg executions do not update this price. */
   price?: string | undefined;
   /** One sided total trade volume. */
   volume?: string | undefined;
@@ -818,6 +878,8 @@ export interface MarginMarket {
   reference_price?: TickerPrice | undefined;
   /** Asset class grouping for this market. New asset classes may be added over time. Omitted when the market has no assigned class. */
   asset_class?: string | undefined;
+  /** URL of an image for this market, such as the logo of its underlying asset. Omitted when the market has no image. */
+  image_url?: string | undefined;
   /** Public metadata for this market. */
   product_metadata?: MarginMarketProductMetadataMap | undefined;
   schedule: MarginMarketSchedule | null;
@@ -870,16 +932,17 @@ export interface MarginAskDistributionHistorical {
   /** Ask at the end of the candlestick period (in dollars). Null if the orderbook had no asks at that time. */
   close: string | null;
 }
+/** Spread legs count toward volume and notional at their execution prices. Only outright trades set open, high, low, close, and mean. All five are null when no outright trade occurs. */
 export interface PriceDistributionHistorical {
-  /** Price of the first trade during the candlestick period (in dollars). Null if no trades occurred. */
+  /** Price of the first trade during the candlestick period (in dollars). */
   open: string | null;
-  /** Lowest trade price during the candlestick period (in dollars). Null if no trades occurred. */
+  /** Lowest trade price during the candlestick period (in dollars). */
   low: string | null;
-  /** Highest trade price during the candlestick period (in dollars). Null if no trades occurred. */
+  /** Highest trade price during the candlestick period (in dollars). */
   high: string | null;
-  /** Price of the last trade during the candlestick period (in dollars). Null if no trades occurred. */
+  /** Price of the last trade during the candlestick period (in dollars). */
   close: string | null;
-  /** Volume-weighted average price during the candlestick period (in dollars). Null if no trades occurred. */
+  /** Volume-weighted average price during the candlestick period (in dollars). */
   mean: string | null;
   /** Close price from the previous candlestick period (in dollars). Null if this is the first candlestick or no prior trade exists. */
   previous: string | null;
@@ -920,14 +983,14 @@ export interface GetMarginMarketOrderbookRequest {
 }
 /** Price level in dollars represented as [dollars_string, fp] where dollars_string is like "0.1500" and fp is a FixedPointCount string (fixed-point contract count). The second element is the contract quantity (not price). */
 export type PriceLevelDollarsCountFp = Array<string>;
-/** Bid price levels, ordered from best bid downward. Each level is [price, quantity]. */
+/** Bid price levels, ordered from the lowest price up, so the best bid is last. Each level is [price, quantity]. */
 export type MarginOrderbookCountBidsList = Array<PriceLevelDollarsCountFp>;
-/** Ask price levels, ordered from best ask upward. Each level is [price, quantity]. */
+/** Ask price levels, ordered from the highest price down, so the best ask is last. Each level is [price, quantity]. */
 export type MarginOrderbookCountAsksList = Array<PriceLevelDollarsCountFp>;
 export interface MarginOrderbookCount {
-  /** Bid price levels, ordered from best bid downward. Each level is [price, quantity]. */
+  /** Bid price levels, ordered from the lowest price up, so the best bid is last. Each level is [price, quantity]. */
   bids: MarginOrderbookCountBidsList;
-  /** Ask price levels, ordered from best ask upward. Each level is [price, quantity]. */
+  /** Ask price levels, ordered from the highest price down, so the best ask is last. Each level is [price, quantity]. */
   asks: MarginOrderbookCountAsksList;
 }
 export interface MarginOrderbookResponse {
@@ -1043,7 +1106,7 @@ export interface MarginOrder {
   order_id: string;
   /** Unique identifier for users */
   user_id: string;
-  /** Present when cancel, amend and decrease can target the order by subaccount number, 0 for the primary subaccount or 1-63 for a numbered subaccount. Pass it as the `subaccount` query parameter on those calls. Omitted otherwise, for example for managed isolated, ISV and swaps orders. */
+  /** Present when cancel, amend, and decrease can target the order by subaccount number, 0 for the primary subaccount or 1-63 for a numbered subaccount. Pass it as the `subaccount` query parameter on those calls. Omitted otherwise, for example for managed isolated, ISV, and swaps orders. */
   subaccount?: number | undefined;
   client_order_id: string;
   ticker: string;
@@ -1256,6 +1319,8 @@ export interface MarginTrade {
   taker_side: BookSide;
   /** True if this trade was matched off-book as a block trade (e.g. via RFQ / negotiated block proposal); false for trades that filled on the standard order book. */
   is_block_trade: boolean;
+  /** True if this trade came from a market's opening auction. Every trade of one auction has the same price, and its `taker_side` is always `bid` and names no aggressor. */
+  is_auction_trade: boolean;
 }
 export type GetMarginTradesResponseTradesList = Array<MarginTrade>;
 export interface GetMarginTradesResponse {
@@ -1296,6 +1361,8 @@ export interface ResetMarginOrderGroupRequest {
   order_group_id: string;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). Defaults to 0. Subaccount-restricted API keys default to their locked subaccount and must omit this parameter or pass their locked subaccount. */
   subaccount?: number | undefined;
+  /** Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
 }
 export type ResetMarginOrderGroupResponse = unknown;
 export interface TransferIntraExchangeInstanceRequest {
@@ -1325,6 +1392,8 @@ export interface TriggerMarginOrderGroupRequest {
   order_group_id: string;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). Defaults to 0. Subaccount-restricted API keys default to their locked subaccount and must omit this parameter or pass their locked subaccount. */
   subaccount?: number | undefined;
+  /** Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
 }
 export type TriggerMarginOrderGroupResponse = unknown;
 export interface TriggerSetCrossMarginExitRequest {
@@ -1410,7 +1479,13 @@ export interface UpdateFCMNotionalRiskLimitRequest {
 }
 export type UpdateFCMNotionalRiskLimitResponse = unknown;
 /** Scopes the initial margin cap to this asset class when supplied. Mutually exclusive with market_ticker. */
-export type UpdateFCMSubtraderRiskControlsRequestAssetClass = "Crypto" | "Equities" | "Metals";
+export type UpdateFCMSubtraderRiskControlsRequestAssetClass =
+  | "Crypto"
+  | "Equities"
+  | "Metals"
+  | "Indices"
+  | "Energy"
+  | "FX";
 export interface UpdateFCMSubtraderRiskControlsRequest {
   /** The subtrader whose initial margin cap should be updated. Must belong to the requesting FCM. */
   subtrader_id: string;
@@ -1427,6 +1502,8 @@ export interface UpdateMarginOrderGroupLimitRequest {
   order_group_id: string;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). Defaults to 0. Subaccount-restricted API keys default to their locked subaccount and must omit this parameter or pass their locked subaccount. */
   subaccount?: number | undefined;
+  /** Product of the order or of the order group's orders, `future` (default) or `swap`. Send the same value on every request for that order or group. */
+  instrument_type?: InstrumentType | (string & {}) | undefined;
   /** New contracts limit for this group over a rolling window. The group triggers when the contracts matched in the window exceed this number. Whole contracts only. Provide contracts_limit or contracts_limit_fp; if both provided they must match. */
   contracts_limit?: number | undefined;
   /** String representation of the new contracts limit for this group over a rolling window. The group triggers when the contracts matched in the window exceed this number. Must be a whole number of contracts (e.g. "100.00"). Provide contracts_limit or contracts_limit_fp; if both provided they must match. */
@@ -1506,7 +1583,7 @@ export const cancelMarginOrder: API.OperationMethod<
 }));
 
 export type CreateMarginFCMPositionTransferError = KalshiOpError;
-/** Create Margin FCM Position Transfer Endpoint for FCM members to move a perps position in one market from one of their subtraders into a subtrader under their FCM's error account. **This endpoint must be enabled for your FCM by Kalshi.** Kalshi enables it by configuring the error account that receives transferred positions and gives you that account's user id, which prefixes `target_subtrader_id`. Contact Kalshi to enable it; until then, requests return 400. Position transfers are also switched on per exchange; while they are off, requests return 409. - The destination is always your FCM's error account. `target_subtrader_id` picks the subtrader under it, which is created on first use. - Each request moves one market for one source subtrader. To move many positions, send one request per subtrader and market. - No cash moves when a transfer is booked. Both sides' positions and cost basis change as for a fee-free trade at `price`: the source closes at `price` and the error account opens at `price`. Both settle in the next settlement cycle: the source realizes the difference between `price` and the market's last settlement mark, and the error account's variation margin runs from `price` to the next settlement mark. To make a customer whole, use the price of the fill being reversed. - `side` and `count` describe the position being moved: `long` moves a long of `count` contracts, `short` moves a short. Markets with `fractional_trading_enabled` set to true accept transfers in increments of 0.01 contracts. Other markets require whole contracts. The source's current position is not checked; moving more than it holds, or the other side, flips or grows its position. - `client_transfer_id` makes the request idempotent per source subtrader: once a transfer with that id has been booked from `source_subtrader_id`, a later request with the same id from that subtrader, to any target, books nothing unless the exchange has restarted in between. The exchange checks the id only after it re-checks the transfer switch, trading status and both accounts' current risk, so a repeat returns 409 with error code `transfer_already_applied` only when it passes those checks. Otherwise it gets the error for the check it failed, such as 400 `insufficient_balance` once the earlier transfer has used the error account's margin, or 409 while trading is paused. - After a timeout or 5xx, retry with the same id. `transfer_already_applied` confirms that the earlier attempt was booked. Any other error refuses only the retry and leaves the earlier attempt's outcome unknown: check the source subtrader's position before you send the transfer again under a new id. - The exchange does not keep transfer ids across a restart, such as a maintenance window, so a retry sent after one can book the transfer a second time. If the exchange may have restarted since the first attempt, check the source subtrader's position before retrying, even with the same id. - The market must have traded at least once and trading must not be paused; otherwise the request returns 409. Both accounts must also pass the exchange's risk checks for their post-transfer positions (available margin, FCM initial-margin caps, notional risk limits); a failed risk check returns 400 with the exchange's reason, such as `insufficient_balance`, and a blocked account returns 409. - Transfers appear on the daily statement and in the `position_transfer_audit` report. They never appear as fills or in `trade_audit`. **Example.** A customer subtrader holds 10 long in `KXBTCPERP`, filled at $63,000. Send `side` `long`, `count` `10`, `price` `63000.00`: the customer goes from 10 long to flat and the error account subtrader from flat to 10 long, both at $63,000, with no cash moving. */
+/** Create Margin FCM Position Transfer Endpoint for FCM members to move a perps position in one market from one of their subtraders into a subtrader under their FCM's error account. **This endpoint must be enabled for your FCM by Kalshi.** Kalshi enables it by configuring the error account that receives transferred positions and gives you that account's user id, which prefixes `target_subtrader_id`. Contact Kalshi to enable it; until then, requests return 400. Position transfers are also switched on per exchange; while they are off, requests return 409. - The destination is always your FCM's error account. `target_subtrader_id` picks the subtrader under it, which is created on first use. - Each request moves one market for one source subtrader. To move many positions, send one request per subtrader and market. - No cash moves when a transfer is booked. Both sides' positions and cost basis change as for a fee-free trade at `price`: the source closes at `price` and the error account opens at `price`. Both settle in the next settlement cycle: the source realizes the difference between `price` and the market's last settlement mark, and the error account's variation margin runs from `price` to the next settlement mark. To make a customer whole, use the price of the fill being reversed. - `side` and `count` describe the position being moved: `long` moves a long of `count` contracts, `short` moves a short. Markets with `fractional_trading_enabled` set to true accept transfers in increments of 0.01 contracts. Other markets require whole contracts. The source's current position is not checked; moving more than it holds, or the other side, flips or grows its position. - `client_transfer_id` makes the request idempotent per source subtrader: once a transfer with that id has been booked from `source_subtrader_id`, a later request with the same id from that subtrader, to any target, books nothing unless the exchange has restarted in between. The exchange checks the id only after it re-checks the transfer switch, trading status, and both accounts' current risk, so a repeat returns 409 with error code `transfer_already_applied` only when it passes those checks. Otherwise it gets the error for the check it failed, such as 400 `insufficient_balance` once the earlier transfer has used the error account's margin, or 409 while trading is paused. - After a timeout or 5xx, retry with the same id. `transfer_already_applied` confirms that the earlier attempt was booked. Any other error refuses only the retry and leaves the earlier attempt's outcome unknown: check the source subtrader's position before you send the transfer again under a new id. - The exchange does not keep transfer ids across a restart, such as a maintenance window, so a retry sent after one can book the transfer a second time. If the exchange may have restarted since the first attempt, check the source subtrader's position before retrying, even with the same id. - The market must have traded at least once and trading must not be paused; otherwise the request returns 409. Both accounts must also pass the exchange's risk checks for their post-transfer positions (available margin, FCM initial-margin caps, notional risk limits); a failed risk check returns 400 with the exchange's reason, such as `insufficient_balance`, and a blocked account returns 409. - Transfers appear on the daily statement and in the `position_transfer_audit` report. They never appear as fills or in `trade_audit`. **Example.** A customer subtrader holds 10 long in `KXBTCPERP`, filled at $63,000. Send `side` `long`, `count` `10`, `price` `63000.00`: the customer goes from 10 long to flat and the error account subtrader from flat to 10 long, both at $63,000, with no cash moving. */
 export const createMarginFCMPositionTransfer: API.OperationMethod<
   CreateMarginFCMPositionTransferRequest,
   CreateMarginFCMPositionTransferResponse,
@@ -1848,7 +1925,7 @@ export const getMarginCorporateActionPaymentHistory: API.OperationMethod<
 }));
 
 export type GetMarginCorporateActionsError = KalshiOpError;
-/** Get Margin Corporate Actions Returns scheduled notices and notices updated in the last seven days for margin markets. Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last. Ties are ordered by updated_ts ascending, then id ascending. Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements and ticker changes. Each notice identifies its type and has a scheduled, cancelled, applied or lapsed status. Scheduled, applied and lapsed notices include exactly one terms object matching the type: cash, split, final_settlement or ticker_change. Cancelled notices omit all terms and execution_time; use the stable notice id to associate a cancellation with an earlier announcement. Amounts are US dollar strings. Per-contract amounts are computed by clearing and are not recalculated from contract size by this endpoint. */
+/** Get Margin Corporate Actions Returns scheduled notices and notices updated in the last 30 days for margin markets. Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last. Ties are ordered by updated_ts ascending, then id ascending. Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements, and ticker changes. Each notice identifies its type and has a scheduled, cancelled, applied, or lapsed status. Scheduled, applied, and lapsed notices include exactly one terms object matching the type: cash, split, final_settlement, or ticker_change. Cancelled notices omit all terms and execution_time; use the stable notice id to associate a cancellation with an earlier announcement. Amounts are US dollar strings. Per-contract amounts are computed by clearing and are not recalculated from contract size by this endpoint. */
 export const getMarginCorporateActions: API.OperationMethod<
   GetMarginCorporateActionsRequest,
   GetMarginCorporateActionsResponse,
@@ -2248,7 +2325,7 @@ export const getMarginPositions: API.OperationMethod<
 }));
 
 export type GetMarginPremiumIndexError = KalshiOpError;
-/** Get Premium Index Returns an informational per-second premium index for a market, for a window of up to one hour. Each point is the signed fraction by which the impact-price book sat above or below the underlying index at that second, before any time weighting. **These values are for informational purposes only and may not exactly match the premium-index values used in actual funding calculations.** A second with no measurable premium reports `0` -- the book was halted, the underlying was closed, or an input was unavailable. Points are only those recorded, so the response may be sparse or empty for a range that predates the retention period or was never recorded. */
+/** Get Premium Index Returns an informational per-second premium index for a market, for a window of up to one hour. Each point is the signed fraction by which the market sat above or below the underlying index, before any time weighting. Each market funds on bars of one second or longer, and every second of a bar carries that bar's premium: its impact-price book, or for markets that price funding from trades, such as equities, its mark price, against its average index price. **These values are for informational purposes only and may not exactly match the premium-index values used in actual funding calculations.** A bar with no measurable premium reports `0` on each of its seconds -- the book was halted, the underlying was closed, an input was unavailable, or, for a market that prices funding from trades, the bar had no qualifying trade. Points are only those recorded, so the response may be sparse or empty for a range that predates the retention period or was never recorded. */
 export const getMarginPremiumIndex: API.OperationMethod<
   GetMarginPremiumIndexRequest,
   GetMarginPremiumIndexResponse,
@@ -2538,8 +2615,9 @@ function __c0(j: number): any {
           subaccount: S.optional(S.Number.pipe(T.Query())),
           ticker: S.optional(S.String),
           market_id: S.optional(S.String),
+          instrument_type: S.optional(S.String),
           side: S.String,
-          price: S.optional(S.String),
+          price: S.String,
           count: S.String,
           client_order_id: S.optional(S.String),
           updated_client_order_id: S.optional(S.String),
@@ -2675,6 +2753,7 @@ function __c9(j: number): any {
         S.Struct({
           order_group_id: S.String.pipe(T.Label()),
           subaccount: S.optional(S.Number.pipe(T.Query())),
+          instrument_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/margin/order_groups/{order_group_id}", code: 200 }),
         ),
@@ -2919,6 +2998,10 @@ function __c20(j: number): any {
           cash_per_share: S.optional(S.String),
           cash_per_contract: S.optional(S.String),
           ex_date: S.optional(S.String),
+          adjust_mark_price: S.optional(S.Boolean),
+          halts_trading: S.optional(S.Boolean),
+          halt_time: S.optional(S.String),
+          reopen_time: S.optional(S.String),
         }),
       ).annotate({ identifier: "MarginCorporateActionCashTerms" });
     case 2:
@@ -2927,6 +3010,9 @@ function __c20(j: number): any {
           ratio_old: S.optional(S.String),
           ratio_new: S.optional(S.String),
           ex_date: S.optional(S.String),
+          halts_trading: S.optional(S.Boolean),
+          halt_time: S.optional(S.String),
+          reopen_time: S.optional(S.String),
         }),
       ).annotate({ identifier: "MarginCorporateActionSplitTerms" });
     case 3:
@@ -3141,6 +3227,7 @@ function __c28(j: number): any {
         S.Struct({
           order_id: S.String.pipe(T.Label()),
           subaccount: S.optional(S.Number.pipe(T.Query())),
+          instrument_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/margin/orders/{order_id}", code: 200 })),
       ).annotate({ identifier: "CancelMarginOrderRequest" });
     case 1:
@@ -3215,7 +3302,7 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          market: __S(267, __c33, 3),
+          market: __S(268, __c33, 4),
         }),
       ).annotate({ identifier: "MarginMarketResponse" });
   }
@@ -3240,12 +3327,24 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          start_ts: S.Number,
+          end_ts: S.Number,
+          reference_width_bps: S.Number,
+          top_of_book_width_bps: S.Number,
+        }),
+      ).annotate({ identifier: "MarginMarketPreOpen" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           is_open: S.Boolean,
           next_close_ts: S.NullOr(S.Number),
           next_open_ts: S.NullOr(S.Number),
+          is_pre_open: S.Boolean,
+          next_pre_open_ts: S.NullOr(S.Number),
+          pre_open: S.NullOr(__S(266, __c33, 2)),
         }),
       ).annotate({ identifier: "MarginMarketSchedule" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           market_id: S.optional(S.String),
@@ -3283,8 +3382,9 @@ function __c33(j: number): any {
           liquidation_mark_price: S.optional(__S(264, __c33, 0)),
           reference_price: S.optional(__S(264, __c33, 0)),
           asset_class: S.optional(S.String),
+          image_url: S.optional(S.String),
           product_metadata: S.optional(__S(265, __c33, 1)),
-          schedule: S.NullOr(__S(266, __c33, 2)),
+          schedule: S.NullOr(__S(267, __c33, 3)),
           funding_deadband: S.Number,
           funding_cap: S.Number,
           funding_limit_unit: S.String,
@@ -3425,7 +3525,7 @@ function __c38(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/margin/markets", code: 200 })),
       ).annotate({ identifier: "GetMarginMarketsRequest" });
     case 1:
-      return S.Array(__S(267, __c33, 3));
+      return S.Array(__S(268, __c33, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3548,6 +3648,7 @@ function __c43(j: number): any {
           target_subtrader_id: S.String,
           ticker: S.optional(S.String),
           market_id: S.optional(S.String),
+          instrument_type: S.optional(S.String),
           side: S.String,
           count: S.String,
           price: S.String,
@@ -3768,6 +3869,7 @@ function __c51(j: number): any {
           created_time: S.String,
           taker_side: S.String,
           is_block_trade: S.Boolean,
+          is_auction_trade: S.Boolean,
         }),
       ).annotate({ identifier: "MarginTrade" });
     case 2:
@@ -3823,6 +3925,7 @@ function __c53(j: number): any {
         S.Struct({
           order_group_id: S.String.pipe(T.Label()),
           subaccount: S.optional(S.Number.pipe(T.Query())),
+          instrument_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "PUT", uri: "/margin/order_groups/{order_group_id}/reset", code: 200 }),
         ),
@@ -3878,6 +3981,7 @@ function __c56(j: number): any {
         S.Struct({
           order_group_id: S.String.pipe(T.Label()),
           subaccount: S.optional(S.Number.pipe(T.Query())),
+          instrument_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4006,6 +4110,7 @@ function __c63(j: number): any {
         S.Struct({
           order_group_id: S.String.pipe(T.Label()),
           subaccount: S.optional(S.Number.pipe(T.Query())),
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           contracts_limit: S.optional(S.Number),
           contracts_limit_fp: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -4021,6 +4126,7 @@ function __c64(j: number): any {
         S.Struct({
           ticker: S.optional(S.String),
           market_id: S.optional(S.String),
+          instrument_type: S.optional(S.String),
           client_order_id: S.String,
           side: S.String,
           count: S.String,
@@ -4054,6 +4160,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instrument_type: S.optional(S.String.pipe(T.Query())),
           subaccount: S.optional(S.Number),
           contracts_limit: S.optional(S.Number),
           contracts_limit_fp: S.optional(S.NullOr(S.String)),
@@ -4093,6 +4200,7 @@ function __c67(j: number): any {
         S.Struct({
           order_id: S.String.pipe(T.Label()),
           subaccount: S.optional(S.Number.pipe(T.Query())),
+          instrument_type: S.optional(S.String),
           reduce_by: S.optional(S.NullOr(S.String)),
           reduce_to: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/margin/orders/{order_id}/decrease", code: 200 })),
