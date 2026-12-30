@@ -748,8 +748,9 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
                     : Effect.fail(encoded);
                 }),
               ),
-              // The input's own failure, which the reply then fails with; an
-              // interruption is the call ending.
+              // The input's own failure, which the reply then fails with.
+              // The full-duplex transport distinguishes the producer's own
+              // interruption from cancellation when the call ends.
               Stream.catchCause((cause) =>
                 Cause.hasInterruptsOnly(cause)
                   ? Stream.failCause(cause)

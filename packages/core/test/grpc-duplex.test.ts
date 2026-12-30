@@ -1198,6 +1198,77 @@ describe("bidirectional gRPC over node:http2: failure and cancellation", () => {
     noEndStream(call);
   });
 
+  test.each(["Hang", "Echo"])(
+    "an independently interrupted producer terminates the call during %s",
+    async (name) => {
+      const before = calls.length;
+      const ready = await Effect.runPromise(Deferred.make<void>());
+      const received = await Effect.runPromise(Deferred.make<void>());
+      const { counts, track } = producers();
+      let original: Cause.Cause<never> | undefined;
+      const autonomous = Effect.interrupt.pipe(
+        Effect.onExit((exit) =>
+          Effect.sync(() => {
+            if (Exit.isFailure(exit)) original = exit.cause;
+          }),
+        ),
+      );
+      const input = track(
+        Stream.concat(
+          Stream.make({ text: "first" }),
+          Stream.fromEffect(Effect.andThen(Deferred.await(ready), autonomous)),
+        ),
+      );
+      const fiber = fork(
+        Stream.runCollect(
+          bidi(name)(input).pipe(Stream.tap(() => Deferred.succeed(received, undefined))),
+        ),
+      );
+      try {
+        const call = await nextCall(name, before);
+        await until(() => call.frames.some((f) => f.dir === "c2s" && f.text === "first"), "first");
+        if (name === "Echo") {
+          // Exercise interruption after the response stream actually starts,
+          // not just after the peer has written response headers.
+          await Effect.runPromise(Deferred.await(received).pipe(Effect.timeout("3 seconds")));
+        }
+        expect(call.responded).toBe(name === "Echo");
+        await Effect.runPromise(Deferred.succeed(ready, undefined));
+        // Bound the observer, not the call: a hang must not look like the
+        // producer itself cancelled the stream.
+        const observed = await Effect.runPromise(
+          Fiber.await(fiber).pipe(Effect.timeoutOption("1 second")),
+        );
+        const reset = await until(() => call.reset !== undefined, "producer reset", 500).then(
+          () => call.reset,
+          () => undefined,
+        );
+        const exit = observed._tag === "Some" ? observed.value : undefined;
+        expect({
+          completed: exit !== undefined,
+          interrupted:
+            exit !== undefined && Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause),
+          reset,
+          finished: counts.finished,
+          ended: call.frames.some((f) => f.dir === "c2s" && f.end),
+        }).toEqual({ completed: true, interrupted: true, reset: 8, finished: 1, ended: false });
+        expect(original).toBeDefined();
+        expect(exit !== undefined && Exit.isFailure(exit) && exit.cause.reasons).toEqual(
+          original!.reasons,
+        );
+        expect(counts).toEqual({ started: 1, finished: 1, pulled: 1 });
+        noEndStream(call);
+        const connected = connections;
+        const retained = await run(say({ text: "reused" }));
+        expect(Exit.isSuccess(retained) && retained.value.text).toBe("reused");
+        expect(connections).toBe(connected);
+      } finally {
+        // Only the red control needs this last-resort cancellation.
+        await Effect.runPromise(Fiber.interrupt(fiber));
+      }
+    },
+  );
+
   test("interrupting a call that waits for a reply resets the stream and ends the input", async () => {
     const before = calls.length;
     const { counts, track } = producers();

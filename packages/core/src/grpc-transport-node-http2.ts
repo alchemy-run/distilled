@@ -180,6 +180,8 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
       // as the response's body in the caller's fiber.
       const chunks = yield* Queue.unbounded<Uint8Array, unknown>();
       const trailers = yield* Deferred.make<Trailers, unknown>();
+      // An interruption requested by the call is cleanup, not a body failure.
+      let stoppingWriter = false;
       const response = Effect.callback<
         HttpClientResponse.HttpClientResponse,
         HttpClientError.HttpClientError
@@ -242,6 +244,7 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           return;
         }
         const cancel = () => {
+          stoppingWriter = true;
           if (reset !== undefined && !stream.writableEnded) reset.abort();
           else stream.close(http2.constants.NGHTTP2_CANCEL);
         };
@@ -257,15 +260,17 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
         let started = false;
         /** The call already failed with a transport error. */
         let failed = false;
-        const failWith = (cause: unknown) => {
-          Queue.failCauseUnsafe(chunks, Cause.fail(cause));
-          Deferred.doneUnsafe(trailers, Effect.fail(cause));
-        };
-        const fail = (cause: unknown) => {
+        const failCause = (cause: Cause.Cause<unknown>) => {
+          stoppingWriter = true;
           failed = true;
-          if (started) return failWith(cause);
-          resume(Effect.fail(transportError(request, cause)));
+          if (started) {
+            Queue.failCauseUnsafe(chunks, cause);
+            Deferred.doneUnsafe(trailers, Effect.failCause(cause));
+          } else {
+            resume(Effect.failCause(Cause.map(cause, (error) => transportError(request, error))));
+          }
         };
+        const fail = (cause: unknown) => failCause(Cause.fail(cause));
         stream.on("trailers", (incoming) => (received = plain(incoming)));
         let buffered = 0;
         stream.on("data", (chunk: Uint8Array) => {
@@ -274,6 +279,7 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           if (buffered >= HIGH_WATER) stream.pause();
         });
         stream.on("end", () => {
+          stoppingWriter = true;
           ended = true;
           Queue.endUnsafe(chunks);
           Deferred.doneUnsafe(trailers, Effect.succeed(received));
@@ -288,6 +294,7 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
         // Every stream ends here, a reset included, which emits no `error` for
         // NO_ERROR or CANCEL. As in grpc-js, the reset code decides the call.
         stream.on("close", () => {
+          stoppingWriter = true;
           stopWriter();
           settle();
           signal.removeEventListener("abort", onAbort);
@@ -325,6 +332,7 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
             return;
           }
           const release = Effect.sync(() => {
+            stoppingWriter = true;
             if (!ended) cancel();
           });
           const body = Stream.fromQueue(chunks).pipe(
@@ -371,7 +379,15 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
         Deferred.doneUnsafe(opened, Effect.succeed(stream));
         stopWriter = () => writer!.interruptUnsafe();
         writer!.addObserver((exit) => {
-          if (exit._tag === "Success" || Cause.hasInterruptsOnly(exit.cause)) return;
+          if (exit._tag === "Success") return;
+          if (Cause.hasInterruptsOnly(exit.cause)) {
+            if (stoppingWriter) return;
+            // The producer interrupted itself, not the call stopping it.
+            // Preserve that cause rather than reporting a remote reset.
+            failCause(exit.cause);
+            cancel();
+            return;
+          }
           // The body failed: the call fails with its error, and the server
           // sees a reset, never a half-close.
           if (!failed) fail(Cause.squash(exit.cause));
@@ -380,7 +396,12 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
       });
       return yield* writer === undefined
         ? response
-        : Effect.onError(response, () => Fiber.interrupt(writer));
+        : Effect.onError(response, () =>
+            Effect.suspend(() => {
+              stoppingWriter = true;
+              return Fiber.interrupt(writer);
+            }),
+          );
     }),
   );
 

@@ -1,12 +1,16 @@
 import * as http2 from "node:http2";
 import type { AddressInfo } from "node:net";
 import * as net from "node:net";
+import * as Cause from "effect/Cause";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import type * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Result from "effect/Result";
+import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
 import { afterEach, describe, expect, test } from "vitest";
 import * as NodeHttp2 from "../src/grpc-transport-node-http2.ts";
@@ -208,5 +212,34 @@ describe("gRPC over node:http2: stream resets", () => {
     const error = result.failure as HttpClientError.HttpClientError;
     expect(error._tag).toBe("HttpClientError");
     expect(error.reason._tag).toBe("TransportError");
+  });
+
+  test("an independently interrupted request body interrupts the HttpClient call", async () => {
+    const received = Deferred.makeUnsafe<void>();
+    const url = await serve((stream) => {
+      stream.on("data", () => Deferred.doneUnsafe(received, Effect.void));
+    });
+    let original: Cause.Cause<never> | undefined;
+    const body = Stream.concat(
+      Stream.make(new Uint8Array([1])),
+      Stream.fromEffect(
+        Deferred.await(received).pipe(
+          Effect.andThen(Effect.interrupt),
+          Effect.onExit((exit) =>
+            Effect.sync(() => {
+              if (Exit.isFailure(exit)) original = exit.cause;
+            }),
+          ),
+        ),
+      ),
+    );
+    const exit = await Effect.runPromiseExit(
+      NodeHttp2.client
+        .execute(HttpClientRequest.post(url).pipe(HttpClientRequest.bodyStream(body)))
+        .pipe(Effect.timeout("3 seconds"), Effect.provideService(Tracer.DisablePropagation, true)),
+    );
+    expect(original).toBeDefined();
+    expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
+    expect(Exit.isFailure(exit) && exit.cause.reasons).toEqual(original!.reasons);
   });
 });

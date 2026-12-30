@@ -68,7 +68,9 @@ const fullDuplexClients = /*@__PURE__*/ new WeakSet<HttpClient.HttpClient>();
 /**
  * Mark `client` as full duplex: it writes a `Stream` request body as the
  * stream produces it, while the response is read, and resets the call when
- * the body fails. A call whose request streams (client streaming,
+ * the body fails. The client must propagate a producer's own interruption
+ * to the call, but not an interruption requested to stop writing when the
+ * call ends. A call whose request streams (client streaming,
  * bidirectional) goes only through such a client; `fetch` (half duplex at
  * best, or buffering the whole body) and the `cloudflare:sockets` transports
  * are not.
