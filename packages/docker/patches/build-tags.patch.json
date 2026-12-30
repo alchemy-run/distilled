@@ -1,0 +1,29 @@
+{
+  "description": "Docker Engine API v1.57 describes the optional ImageBuild t query parameter as a string but explicitly permits several t parameters. The official Moby client sends all build tags as repeated query values and the daemon reads that list (https://github.com/moby/moby/blob/d47b4722349508a1cdad9fe684a649feedec33de/client/image_build.go#L47-L48 and https://github.com/moby/moby/blob/d47b4722349508a1cdad9fe684a649feedec33de/daemon/server/router/build/build_routes.go#L55). Accept a single string or a list of strings while preserving the optional query binding and existing repeated-value encoding.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuildTagsList",
+      "value": {
+        "type": "list",
+        "member": { "target": "smithy.api#String" }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuildTags",
+      "value": {
+        "type": "union",
+        "members": {
+          "tag": { "target": "smithy.api#String" },
+          "tags": { "target": "com.docker.engine#ImageBuildTagsList" }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.docker.engine#ImageBuildRequest/members/t/target",
+      "value": "com.docker.engine#ImageBuildTags"
+    }
+  ]
+}
