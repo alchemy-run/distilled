@@ -1,0 +1,9 @@
+{
+  "description": "PATCH /api/organizations/{id}/page_management: the spec lists cover_image in the application/json body but documents it as \"File upload via multipart/form-data only\". The operation sends JSON, where a file becomes {}, so remove the member from the request. The response keeps cover_image.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/to.dev.api#UpdateOrganizationPageManagementRequest/members/cover_image"
+    }
+  ]
+}

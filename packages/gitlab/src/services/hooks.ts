@@ -426,6 +426,7 @@ export interface DeleteHookRequest {
   /** ID of the system hook. */
   hook_id: number;
 }
+export interface DeleteHookResponse {}
 export interface DeleteHookCustomHeaderRequest {
   /** ID of the hook. */
   hook_id: number;
@@ -1175,12 +1176,12 @@ export type DeleteHookError = GitLabOpError;
 /** Delete a system hook Deletes a specified system hook. Administrators only. */
 export const deleteHook: API.OperationMethod<
   DeleteHookRequest,
-  APIEntitiesSystemHook,
+  DeleteHookResponse,
   DeleteHookError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(156, __c39, 0) as any as S.Schema<DeleteHookRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<APIEntitiesSystemHook>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteHookResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1703,8 +1704,8 @@ function __c0(j: number): any {
           custom_webhook_template: S.optional(S.NullOr(S.String)),
           branch_filter_strategy: S.optional(S.NullOr(S.String)),
           duo_flow_callback_enabled: S.optional(S.NullOr(S.Boolean)),
-          url_variables: S.optional(S.NullOr(__S(9, __c2, 1))),
-          custom_headers: S.optional(S.NullOr(__S(9, __c2, 1))),
+          url_variables: S.optional(S.NullOr(__S(13, __c3, 1))),
+          custom_headers: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/groups/{id}/hooks", code: 200 })),
       ).annotate({ identifier: "CreateGroupHookRequest" });
   }
@@ -1727,11 +1728,11 @@ function __c1(j: number): any {
           organization_id: S.optional(S.Number),
           alert_status: S.optional(S.String),
           disabled_until: S.optional(S.String),
-          url_variables: S.optional(__S(12, __c3, 0)),
+          url_variables: S.optional(__S(8, __c2, 0)),
           push_events_branch_filter: S.optional(S.String),
           branch_filter_strategy: S.optional(S.String),
           custom_webhook_template: S.optional(S.String),
-          custom_headers: S.optional(__S(12, __c3, 0)),
+          custom_headers: S.optional(__S(8, __c2, 0)),
           token_present: S.optional(S.Boolean),
           signing_token_present: S.optional(S.Boolean),
           group_id: S.optional(S.Number),
@@ -1762,6 +1763,12 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.NullOr(S.String),
@@ -1769,13 +1776,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "CreateGroupHookRequestUrlVariablesItem" });
     case 1:
-      return S.Array(__S(8, __c2, 0));
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
+      return S.Array(__S(12, __c3, 0));
   }
 }
 function __c4(j: number): any {
@@ -2000,8 +2001,8 @@ function __c17(j: number): any {
           push_events_branch_filter: S.optional(S.NullOr(S.String)),
           branch_filter_strategy: S.optional(S.NullOr(S.String)),
           custom_webhook_template: S.optional(S.NullOr(S.String)),
-          url_variables: S.optional(S.NullOr(__S(9, __c2, 1))),
-          custom_headers: S.optional(S.NullOr(__S(9, __c2, 1))),
+          url_variables: S.optional(S.NullOr(__S(13, __c3, 1))),
+          custom_headers: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/hooks", code: 200 })),
       ).annotate({ identifier: "CreateHookRequest" });
   }
@@ -2024,11 +2025,11 @@ function __c18(j: number): any {
           organization_id: S.optional(S.Number),
           alert_status: S.optional(S.String),
           disabled_until: S.optional(S.String),
-          url_variables: S.optional(__S(12, __c3, 0)),
+          url_variables: S.optional(__S(8, __c2, 0)),
           push_events_branch_filter: S.optional(S.String),
           branch_filter_strategy: S.optional(S.String),
           custom_webhook_template: S.optional(S.String),
-          custom_headers: S.optional(__S(12, __c3, 0)),
+          custom_headers: S.optional(__S(8, __c2, 0)),
           token_present: S.optional(S.Boolean),
           signing_token_present: S.optional(S.Boolean),
           log_successful_deliveries: S.optional(S.Boolean),
@@ -2110,8 +2111,8 @@ function __c21(j: number): any {
           custom_webhook_template: S.optional(S.NullOr(S.String)),
           branch_filter_strategy: S.optional(S.NullOr(S.String)),
           duo_flow_callback_enabled: S.optional(S.NullOr(S.Boolean)),
-          url_variables: S.optional(S.NullOr(__S(9, __c2, 1))),
-          custom_headers: S.optional(S.NullOr(__S(9, __c2, 1))),
+          url_variables: S.optional(S.NullOr(__S(13, __c3, 1))),
+          custom_headers: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v4/groups/{id}/hooks/{hook_id}", code: 200 })),
       ).annotate({ identifier: "PutGroupHookRequest" });
   }
@@ -2175,8 +2176,8 @@ function __c24(j: number): any {
           push_events_branch_filter: S.optional(S.NullOr(S.String)),
           branch_filter_strategy: S.optional(S.NullOr(S.String)),
           custom_webhook_template: S.optional(S.NullOr(S.String)),
-          url_variables: S.optional(S.NullOr(__S(9, __c2, 1))),
-          custom_headers: S.optional(S.NullOr(__S(9, __c2, 1))),
+          url_variables: S.optional(S.NullOr(__S(13, __c3, 1))),
+          custom_headers: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v4/hooks/{hook_id}", code: 200 })),
       ).annotate({ identifier: "PutHookRequest" });
   }
@@ -2246,8 +2247,8 @@ function __c27(j: number): any {
           branch_filter_strategy: S.optional(S.NullOr(S.String)),
           vulnerability_events: S.optional(S.NullOr(S.Boolean)),
           duo_flow_callback_enabled: S.optional(S.NullOr(S.Boolean)),
-          url_variables: S.optional(S.NullOr(__S(9, __c2, 1))),
-          custom_headers: S.optional(S.NullOr(__S(9, __c2, 1))),
+          url_variables: S.optional(S.NullOr(__S(13, __c3, 1))),
+          custom_headers: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v4/projects/{id}/hooks/{hook_id}", code: 200 })),
       ).annotate({ identifier: "PutProjectHookRequest" });
   }
@@ -2307,8 +2308,8 @@ function __c29(j: number): any {
           branch_filter_strategy: S.optional(S.NullOr(S.String)),
           vulnerability_events: S.optional(S.NullOr(S.Boolean)),
           duo_flow_callback_enabled: S.optional(S.NullOr(S.Boolean)),
-          url_variables: S.optional(S.NullOr(__S(9, __c2, 1))),
-          custom_headers: S.optional(S.NullOr(__S(9, __c2, 1))),
+          url_variables: S.optional(S.NullOr(__S(13, __c3, 1))),
+          custom_headers: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/projects/{id}/hooks", code: 200 })),
       ).annotate({ identifier: "CreateProjectHookRequest" });
   }
@@ -2331,11 +2332,11 @@ function __c30(j: number): any {
           organization_id: S.optional(S.Number),
           alert_status: S.optional(S.String),
           disabled_until: S.optional(S.String),
-          url_variables: S.optional(__S(12, __c3, 0)),
+          url_variables: S.optional(__S(8, __c2, 0)),
           push_events_branch_filter: S.optional(S.String),
           branch_filter_strategy: S.optional(S.String),
           custom_webhook_template: S.optional(S.String),
-          custom_headers: S.optional(__S(12, __c3, 0)),
+          custom_headers: S.optional(__S(8, __c2, 0)),
           token_present: S.optional(S.Boolean),
           signing_token_present: S.optional(S.Boolean),
           project_id: S.optional(S.Number),

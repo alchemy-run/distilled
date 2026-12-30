@@ -65,9 +65,58 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type CreateIngestKeyRequestPolicyAllowedDomainsList = Array<string>;
+export type CreateIngestKeyRequestPolicyRequestRateUnit = "second" | "minute" | "hour";
+export interface CreateIngestKeyRequestPolicyRequestRate {
+  limit: number;
+  unit: CreateIngestKeyRequestPolicyRequestRateUnit | (string & {});
+}
+export type CreateIngestKeyRequestPolicyByteRateUnit = "second" | "minute" | "hour";
+export interface CreateIngestKeyRequestPolicyByteRate {
+  limit: number;
+  unit: CreateIngestKeyRequestPolicyByteRateUnit | (string & {});
+}
+export type CreateIngestKeyRequestPolicyRowRateUnit = "second" | "minute" | "hour";
+export interface CreateIngestKeyRequestPolicyRowRate {
+  limit: number;
+  unit: CreateIngestKeyRequestPolicyRowRateUnit | (string & {});
+}
+export interface CreateIngestKeyRequestPolicy {
+  allowed_domains?: CreateIngestKeyRequestPolicyAllowedDomainsList | undefined;
+  request_rate?: CreateIngestKeyRequestPolicyRequestRate | undefined;
+  byte_rate?: CreateIngestKeyRequestPolicyByteRate | undefined;
+  row_rate?: CreateIngestKeyRequestPolicyRowRate | undefined;
+  max_request_bytes?: number | undefined;
+  max_batch_rows?: number | undefined;
+}
 export interface CreateIngestKeyRequest {
   project_id: string;
   name: string;
+  policy?: CreateIngestKeyRequestPolicy | undefined;
+}
+export type CreateIngestKeyResponsePolicyAllowedDomainsList = Array<string>;
+export type CreateIngestKeyResponsePolicyRequestRateUnit = "second" | "minute" | "hour";
+export interface CreateIngestKeyResponsePolicyRequestRate {
+  limit: number;
+  unit: CreateIngestKeyResponsePolicyRequestRateUnit;
+}
+export type CreateIngestKeyResponsePolicyByteRateUnit = "second" | "minute" | "hour";
+export interface CreateIngestKeyResponsePolicyByteRate {
+  limit: number;
+  unit: CreateIngestKeyResponsePolicyByteRateUnit;
+}
+export type CreateIngestKeyResponsePolicyRowRateUnit = "second" | "minute" | "hour";
+export interface CreateIngestKeyResponsePolicyRowRate {
+  limit: number;
+  unit: CreateIngestKeyResponsePolicyRowRateUnit;
+}
+export interface CreateIngestKeyResponsePolicy {
+  allowed_domains?: CreateIngestKeyResponsePolicyAllowedDomainsList | undefined;
+  request_rate?: CreateIngestKeyResponsePolicyRequestRate | undefined;
+  byte_rate?: CreateIngestKeyResponsePolicyByteRate | undefined;
+  row_rate?: CreateIngestKeyResponsePolicyRowRate | undefined;
+  max_request_bytes?: number | undefined;
+  max_batch_rows?: number | undefined;
 }
 export interface CreateIngestKeyResponse {
   /** Unique identifier for the ingest key */
@@ -78,13 +127,39 @@ export interface CreateIngestKeyResponse {
   name: string;
   org_id: string;
   project_id: string;
+  policy?: CreateIngestKeyResponsePolicy | null | undefined;
+  disabled_at?: string | null | undefined;
   preview_name: string;
   url: Redacted.Redacted<string>;
 }
 export interface DeleteIngestKeyRequest {
   id: string;
 }
-export interface IngestKey {
+export type DeleteIngestKeyResponsePolicyAllowedDomainsList = Array<string>;
+export type DeleteIngestKeyResponsePolicyRequestRateUnit = "second" | "minute" | "hour";
+export interface DeleteIngestKeyResponsePolicyRequestRate {
+  limit: number;
+  unit: DeleteIngestKeyResponsePolicyRequestRateUnit;
+}
+export type DeleteIngestKeyResponsePolicyByteRateUnit = "second" | "minute" | "hour";
+export interface DeleteIngestKeyResponsePolicyByteRate {
+  limit: number;
+  unit: DeleteIngestKeyResponsePolicyByteRateUnit;
+}
+export type DeleteIngestKeyResponsePolicyRowRateUnit = "second" | "minute" | "hour";
+export interface DeleteIngestKeyResponsePolicyRowRate {
+  limit: number;
+  unit: DeleteIngestKeyResponsePolicyRowRateUnit;
+}
+export interface DeleteIngestKeyResponsePolicy {
+  allowed_domains?: DeleteIngestKeyResponsePolicyAllowedDomainsList | undefined;
+  request_rate?: DeleteIngestKeyResponsePolicyRequestRate | undefined;
+  byte_rate?: DeleteIngestKeyResponsePolicyByteRate | undefined;
+  row_rate?: DeleteIngestKeyResponsePolicyRowRate | undefined;
+  max_request_bytes?: number | undefined;
+  max_batch_rows?: number | undefined;
+}
+export interface DeleteIngestKeyResponse {
   /** Unique identifier for the ingest key */
   id: string;
   /** Date of ingest key creation */
@@ -93,7 +168,8 @@ export interface IngestKey {
   name: string;
   org_id: string;
   project_id: string;
-  preview_name: string;
+  policy?: DeleteIngestKeyResponsePolicy | null | undefined;
+  disabled_at?: string | null | undefined;
 }
 export interface ListIngestKeysRequest {
   project_id: string;
@@ -104,6 +180,30 @@ export interface ListIngestKeysRequest {
   /** Pagination cursor id. For example, if the initial item in the last page you fetched had an id of `foo`, pass `ending_before=foo` to fetch the previous page. Note: you may only pass one of `starting_after` and `ending_before` */
   ending_before?: string | undefined;
 }
+export type ListIngestKeysResponseObjectsItemPolicyAllowedDomainsList = Array<string>;
+export type ListIngestKeysResponseObjectsItemPolicyRequestRateUnit = "second" | "minute" | "hour";
+export interface ListIngestKeysResponseObjectsItemPolicyRequestRate {
+  limit: number;
+  unit: ListIngestKeysResponseObjectsItemPolicyRequestRateUnit;
+}
+export type ListIngestKeysResponseObjectsItemPolicyByteRateUnit = "second" | "minute" | "hour";
+export interface ListIngestKeysResponseObjectsItemPolicyByteRate {
+  limit: number;
+  unit: ListIngestKeysResponseObjectsItemPolicyByteRateUnit;
+}
+export type ListIngestKeysResponseObjectsItemPolicyRowRateUnit = "second" | "minute" | "hour";
+export interface ListIngestKeysResponseObjectsItemPolicyRowRate {
+  limit: number;
+  unit: ListIngestKeysResponseObjectsItemPolicyRowRateUnit;
+}
+export interface ListIngestKeysResponseObjectsItemPolicy {
+  allowed_domains?: ListIngestKeysResponseObjectsItemPolicyAllowedDomainsList | undefined;
+  request_rate?: ListIngestKeysResponseObjectsItemPolicyRequestRate | undefined;
+  byte_rate?: ListIngestKeysResponseObjectsItemPolicyByteRate | undefined;
+  row_rate?: ListIngestKeysResponseObjectsItemPolicyRowRate | undefined;
+  max_request_bytes?: number | undefined;
+  max_batch_rows?: number | undefined;
+}
 export interface ListIngestKeysResponseObjectsItem {
   /** Unique identifier for the ingest key */
   id: string;
@@ -113,6 +213,8 @@ export interface ListIngestKeysResponseObjectsItem {
   name: string;
   org_id: string;
   project_id: string;
+  policy?: ListIngestKeysResponseObjectsItemPolicy | null | undefined;
+  disabled_at?: string | null | undefined;
   preview_name: string;
   /** Null when the organization's API URL cannot be used for ingest keys */
   url: Redacted.Redacted<string> | null;
@@ -121,8 +223,73 @@ export type ListIngestKeysResponseObjectsList = Array<ListIngestKeysResponseObje
 export interface ListIngestKeysResponse {
   objects: ListIngestKeysResponseObjectsList;
 }
+export type UpdateIngestKeyRequestPolicyAllowedDomainsList = Array<string>;
+export type UpdateIngestKeyRequestPolicyRequestRateUnit = "second" | "minute" | "hour";
+export interface UpdateIngestKeyRequestPolicyRequestRate {
+  limit: number;
+  unit: UpdateIngestKeyRequestPolicyRequestRateUnit | (string & {});
+}
+export type UpdateIngestKeyRequestPolicyByteRateUnit = "second" | "minute" | "hour";
+export interface UpdateIngestKeyRequestPolicyByteRate {
+  limit: number;
+  unit: UpdateIngestKeyRequestPolicyByteRateUnit | (string & {});
+}
+export type UpdateIngestKeyRequestPolicyRowRateUnit = "second" | "minute" | "hour";
+export interface UpdateIngestKeyRequestPolicyRowRate {
+  limit: number;
+  unit: UpdateIngestKeyRequestPolicyRowRateUnit | (string & {});
+}
+export interface UpdateIngestKeyRequestPolicy {
+  allowed_domains?: UpdateIngestKeyRequestPolicyAllowedDomainsList | undefined;
+  request_rate?: UpdateIngestKeyRequestPolicyRequestRate | undefined;
+  byte_rate?: UpdateIngestKeyRequestPolicyByteRate | undefined;
+  row_rate?: UpdateIngestKeyRequestPolicyRowRate | undefined;
+  max_request_bytes?: number | undefined;
+  max_batch_rows?: number | undefined;
+}
+export interface UpdateIngestKeyRequest {
+  id: string;
+  name?: string | undefined;
+  policy?: UpdateIngestKeyRequestPolicy | null | undefined;
+}
+export type UpdateIngestKeyResponsePolicyAllowedDomainsList = Array<string>;
+export type UpdateIngestKeyResponsePolicyRequestRateUnit = "second" | "minute" | "hour";
+export interface UpdateIngestKeyResponsePolicyRequestRate {
+  limit: number;
+  unit: UpdateIngestKeyResponsePolicyRequestRateUnit;
+}
+export type UpdateIngestKeyResponsePolicyByteRateUnit = "second" | "minute" | "hour";
+export interface UpdateIngestKeyResponsePolicyByteRate {
+  limit: number;
+  unit: UpdateIngestKeyResponsePolicyByteRateUnit;
+}
+export type UpdateIngestKeyResponsePolicyRowRateUnit = "second" | "minute" | "hour";
+export interface UpdateIngestKeyResponsePolicyRowRate {
+  limit: number;
+  unit: UpdateIngestKeyResponsePolicyRowRateUnit;
+}
+export interface UpdateIngestKeyResponsePolicy {
+  allowed_domains?: UpdateIngestKeyResponsePolicyAllowedDomainsList | undefined;
+  request_rate?: UpdateIngestKeyResponsePolicyRequestRate | undefined;
+  byte_rate?: UpdateIngestKeyResponsePolicyByteRate | undefined;
+  row_rate?: UpdateIngestKeyResponsePolicyRowRate | undefined;
+  max_request_bytes?: number | undefined;
+  max_batch_rows?: number | undefined;
+}
+export interface UpdateIngestKeyResponse {
+  /** Unique identifier for the ingest key */
+  id: string;
+  /** Date of ingest key creation */
+  created?: string | null | undefined;
+  /** Name of the ingest key */
+  name: string;
+  org_id: string;
+  project_id: string;
+  policy?: UpdateIngestKeyResponsePolicy | null | undefined;
+  disabled_at?: string | null | undefined;
+}
 export type CreateIngestKeyError = BadRequest | Forbidden | BraintrustOpError;
-/** Create ingest key Create a publishable key for one existing project. Requires project create_acls permission. Ingest keys do not expire and remain valid until revoked. The configuration URL is returned on creation and can be retrieved again by listing the project's ingest keys. */
+/** Create ingest key Create a publishable key for one existing project. Requires project create_acls permission. Ingest keys do not expire and can be disabled or permanently deleted. Data planes that cannot enforce the configured policy refuse ingestion. The configuration URL is returned on creation and can be retrieved again by listing the project's ingest keys. */
 export const createIngestKey: API.OperationMethod<
   CreateIngestKeyRequest,
   CreateIngestKeyResponse,
@@ -140,15 +307,15 @@ export const createIngestKey: API.OperationMethod<
 }));
 
 export type DeleteIngestKeyError = BadRequest | Forbidden | BraintrustOpError;
-/** Revoke ingest key Revoke an ingest key. Requires project delete_acls permission. Cached authorization remains valid until the existing key caches expire. */
+/** Delete ingest key Permanently delete an ingest key. This action cannot be undone. Cached authorization can keep the key working for up to 70 seconds. Requires project delete_acls permission. */
 export const deleteIngestKey: API.OperationMethod<
   DeleteIngestKeyRequest,
-  IngestKey,
+  DeleteIngestKeyResponse,
   DeleteIngestKeyError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteIngestKeyRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<IngestKey>,
+  input: __S(8, __c2, 0) as any as S.Schema<DeleteIngestKeyRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteIngestKeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -167,8 +334,8 @@ export const listIngestKeys: API.PaginatedOperationMethod<
   ListIngestKeysResponseObjectsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<ListIngestKeysRequest>,
-    output: __S(11, __c2, 3) as any as S.Schema<ListIngestKeysResponse>,
+    input: __S(16, __c4, 0) as any as S.Schema<ListIngestKeysRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListIngestKeysResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -186,6 +353,24 @@ export const listIngestKeys: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
+export type UpdateIngestKeyError = BadRequest | Forbidden | BraintrustOpError;
+/** Update ingest key Change the name or replace the policy without rotating the key. Omit the policy to preserve it or send null to clear it. Requires project create_acls and delete_acls permissions. Changes can take up to 70 seconds to take effect. */
+export const updateIngestKey: API.OperationMethod<
+  UpdateIngestKeyRequest,
+  UpdateIngestKeyResponse,
+  UpdateIngestKeyError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateIngestKeyRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<UpdateIngestKeyResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateIngestKey",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -194,6 +379,7 @@ function __c0(j: number): any {
         S.Struct({
           project_id: S.String,
           name: S.String,
+          policy: S.optional(__S(6, __c1, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/ingest_key", code: 200 })),
       ).annotate({ identifier: "CreateIngestKeyRequest" });
     case 1:
@@ -204,6 +390,8 @@ function __c0(j: number): any {
           name: S.String,
           org_id: S.String,
           project_id: S.String,
+          policy: S.optional(S.NullOr(__S(6, __c1, 2))),
+          disabled_at: S.optional(S.NullOr(S.String)),
           preview_name: S.String,
           url: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -213,12 +401,40 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          unit: S.String,
+        }),
+      ).annotate({ identifier: "CreateIngestKeyRequestPolicyRequestRate" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_domains: S.optional(__S(4, __c1, 0)),
+          request_rate: S.optional(__S(5, __c1, 1)),
+          byte_rate: S.optional(__S(5, __c1, 1)),
+          row_rate: S.optional(__S(5, __c1, 1)),
+          max_request_bytes: S.optional(S.Number),
+          max_batch_rows: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateIngestKeyRequestPolicy" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/ingest_key/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteIngestKeyRequest" });
-    case 1:
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -226,12 +442,13 @@ function __c1(j: number): any {
           name: S.String,
           org_id: S.String,
           project_id: S.String,
-          preview_name: S.String,
+          policy: S.optional(S.NullOr(__S(6, __c1, 2))),
+          disabled_at: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IngestKey" });
+      ).annotate({ identifier: "DeleteIngestKeyResponse" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -250,18 +467,32 @@ function __c2(j: number): any {
           name: S.String,
           org_id: S.String,
           project_id: S.String,
+          policy: S.optional(S.NullOr(__S(6, __c1, 2))),
+          disabled_at: S.optional(S.NullOr(S.String)),
           preview_name: S.String,
           url: S.NullOr(S.String).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListIngestKeysResponseObjectsItem" });
     case 2:
-      return S.Array(__S(9, __c2, 1));
+      return S.Array(__S(17, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(10, __c2, 2),
+          objects: __S(18, __c4, 2),
         }),
       ).annotate({ identifier: "ListIngestKeysResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          policy: S.optional(S.NullOr(__S(6, __c1, 2))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/ingest_key/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateIngestKeyRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

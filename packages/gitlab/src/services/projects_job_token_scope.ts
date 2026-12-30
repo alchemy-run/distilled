@@ -81,9 +81,9 @@ export interface GetProjectJobTokenScopeAllowlistRequest {
   /** Number of items to list per page. */
   per_page?: number | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -139,9 +139,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;

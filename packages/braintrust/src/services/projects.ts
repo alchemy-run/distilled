@@ -172,9 +172,11 @@ export type ProjectSettingsPatternAlertDestinationsItem =
   | ProjectSettingsPatternAlertDestinationsItemCase0
   | ProjectSettingsPatternAlertDestinationsItemCase1
   | ProjectSettingsPatternAlertDestinationsItemCase2;
-/** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+/** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
 export type ProjectSettingsPatternAlertDestinationsList =
   Array<ProjectSettingsPatternAlertDestinationsItem>;
+/** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+export type ProjectSettingsAlertRoutingRuleIdsList = Array<string>;
 /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
 export type ProjectSettingsPatternAlertMinSeverity = "high" | "medium" | "low";
 /** Lowest severity that starts an investigation when a Pattern opens or reopens. Unset or null disables automatic investigations. */
@@ -190,6 +192,15 @@ export interface ProjectSettingsPatternSourcesItem {
 }
 /** Sources outside Braintrust that Patterns reads alongside this project's logs, each through a project MCP server. Up to 10 sources can be enabled. */
 export type ProjectSettingsPatternSourcesList = Array<ProjectSettingsPatternSourcesItem>;
+export interface ProjectSettingsPatternCustomContextItem {
+  name: string;
+  /** SQL WHERE condition on project logs that selects the traces this instruction applies to */
+  filter?: string | undefined;
+  instruction: string;
+}
+/** Custom context for Patterns, applied alongside normal discovery */
+export type ProjectSettingsPatternCustomContextList =
+  Array<ProjectSettingsPatternCustomContextItem>;
 /** Patterns rubric categories that are turned off for this project. Patterns doesn't look for or assign them. */
 export type ProjectSettingsPatternExcludedCategoriesList = Array<string>;
 /** Path to the application's session or conversation identifier in metadata or span_attributes, for example ["metadata", "conversation_id"]. This links turns of one conversation across traces, rather than identifying a user, request, trace, organization, or service account. */
@@ -245,8 +256,10 @@ export interface ProjectSettings {
   user_id_fields?: ProjectSettingsUserIdFieldsList | null | undefined;
   /** Project-wide Slack user or agent and prompt for Pattern alert threads. Applies only to destinations in the selected workspace. Unset or null disables mentions. */
   pattern_alert_mention?: ProjectSettingsPatternAlertMention | null | undefined;
-  /** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+  /** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
   pattern_alert_destinations?: ProjectSettingsPatternAlertDestinationsList | null | undefined;
+  /** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+  alert_routing_rule_ids?: ProjectSettingsAlertRoutingRuleIdsList | null | undefined;
   /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
   pattern_alert_min_severity?: ProjectSettingsPatternAlertMinSeverity | null | undefined;
   /** Whether new and reactivated informational Patterns send alerts, independent of `pattern_alert_min_severity`. Unset or null sends alerts for informational Patterns. */
@@ -258,6 +271,8 @@ export interface ProjectSettings {
     | undefined;
   /** Sources outside Braintrust that Patterns reads alongside this project's logs, each through a project MCP server. Up to 10 sources can be enabled. */
   pattern_sources?: ProjectSettingsPatternSourcesList | null | undefined;
+  /** Custom context for Patterns, applied alongside normal discovery */
+  pattern_custom_context?: ProjectSettingsPatternCustomContextList | undefined;
   /** Patterns rubric categories that are turned off for this project. Patterns doesn't look for or assign them. */
   pattern_excluded_categories?: ProjectSettingsPatternExcludedCategoriesList | null | undefined;
   session_id_fields?: ProjectSettingsSessionIdFieldsList | null | undefined;
@@ -396,9 +411,11 @@ export type UpdateProjectRequestSettingsPatternAlertDestinationsItem =
   | UpdateProjectRequestSettingsPatternAlertDestinationsItemCase0
   | UpdateProjectRequestSettingsPatternAlertDestinationsItemCase1
   | UpdateProjectRequestSettingsPatternAlertDestinationsItemCase2;
-/** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+/** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
 export type UpdateProjectRequestSettingsPatternAlertDestinationsList =
   Array<UpdateProjectRequestSettingsPatternAlertDestinationsItem>;
+/** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+export type UpdateProjectRequestSettingsAlertRoutingRuleIdsList = Array<string>;
 /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
 export type UpdateProjectRequestSettingsPatternAlertMinSeverity = "high" | "medium" | "low";
 export type UpdateProjectRequestSettingsPatternSourcesItem = ProjectSettingsPatternSourcesItem;
@@ -437,11 +454,13 @@ export interface UpdateProjectRequestSettings {
   user_id_fields?: UpdateProjectRequestSettingsUserIdFieldsList | null | undefined;
   /** Project-wide Slack user or agent and prompt for Pattern alert threads. Applies only to destinations in the selected workspace. Unset or null disables mentions. */
   pattern_alert_mention?: ProjectSettingsPatternAlertMention | null | undefined;
-  /** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+  /** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
   pattern_alert_destinations?:
     | UpdateProjectRequestSettingsPatternAlertDestinationsList
     | null
     | undefined;
+  /** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+  alert_routing_rule_ids?: UpdateProjectRequestSettingsAlertRoutingRuleIdsList | null | undefined;
   /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
   pattern_alert_min_severity?:
     | UpdateProjectRequestSettingsPatternAlertMinSeverity
@@ -489,7 +508,7 @@ export const createProject: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  output: __S(29, __c1, 13) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -507,7 +526,7 @@ export const deleteProject: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  output: __S(29, __c1, 13) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -554,7 +573,7 @@ export const getProjectByProjectId: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetProjectByProjectIdRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  output: __S(29, __c1, 13) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -572,7 +591,7 @@ export const updateProject: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(86, __c5, 6) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  output: __S(29, __c1, 13) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -647,6 +666,16 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          filter: S.optional(S.String),
+          instruction: S.String,
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternCustomContextItem" });
+    case 11:
+      return S.Array(__S(26, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           comparison_key: S.optional(S.NullOr(S.String)),
           baseline_experiment_id: S.optional(S.NullOr(S.String)),
           spanFieldOrder: S.optional(S.NullOr(__S(17, __c1, 1))),
@@ -659,16 +688,18 @@ function __c1(j: number): any {
           user_id_fields: S.optional(S.NullOr(__S(21, __c1, 5))),
           pattern_alert_mention: S.optional(S.NullOr(__S(22, __c1, 6))),
           pattern_alert_destinations: S.optional(S.NullOr(__S(23, __c1, 7))),
+          alert_routing_rule_ids: S.optional(S.NullOr(__S(20, __c1, 4))),
           pattern_alert_min_severity: S.optional(S.NullOr(S.String)),
           pattern_alert_informational: S.optional(S.NullOr(S.Boolean)),
           pattern_auto_investigate_min_severity: S.optional(S.NullOr(S.String)),
           pattern_sources: S.optional(S.NullOr(__S(25, __c1, 9))),
+          pattern_custom_context: S.optional(__S(27, __c1, 11)),
           pattern_excluded_categories: S.optional(S.NullOr(__S(20, __c1, 4))),
           session_id_fields: S.optional(S.NullOr(__S(21, __c1, 5))),
           default_preprocessor: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "ProjectSettings" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -678,7 +709,7 @@ function __c1(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(26, __c1, 10))),
+          settings: S.optional(S.NullOr(__S(28, __c1, 12))),
         }),
       ).annotate({ identifier: "Project" });
   }
@@ -707,7 +738,7 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/project", code: 200 })),
       ).annotate({ identifier: "GetProjectRequest" });
     case 1:
-      return S.Array(__S(27, __c1, 11));
+      return S.Array(__S(29, __c1, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -760,6 +791,7 @@ function __c5(j: number): any {
           user_id_fields: S.optional(S.NullOr(__S(82, __c5, 2))),
           pattern_alert_mention: S.optional(S.NullOr(__S(22, __c1, 6))),
           pattern_alert_destinations: S.optional(S.NullOr(__S(83, __c5, 3))),
+          alert_routing_rule_ids: S.optional(S.NullOr(__S(20, __c1, 4))),
           pattern_alert_min_severity: S.optional(S.NullOr(S.String)),
           pattern_alert_informational: S.optional(S.NullOr(S.Boolean)),
           pattern_sources: S.optional(S.NullOr(__S(25, __c1, 9))),

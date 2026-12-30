@@ -85,6 +85,7 @@ export interface DeleteBroadcastMessageRequest {
   /** ID of the broadcast message. */
   id: number;
 }
+export interface DeleteBroadcastMessageResponse {}
 export interface GetBroadcastMessageRequest {
   /** ID of the broadcast message. */
   id: number;
@@ -162,12 +163,12 @@ export type DeleteBroadcastMessageError = GitLabOpError;
 /** Delete a broadcast message Deletes a specified broadcast message. */
 export const deleteBroadcastMessage: API.OperationMethod<
   DeleteBroadcastMessageRequest,
-  APIEntitiesSystemBroadcastMessage,
+  DeleteBroadcastMessageResponse,
   DeleteBroadcastMessageError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<DeleteBroadcastMessageRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<APIEntitiesSystemBroadcastMessage>,
+  output: __S(13, __c3, 1) as any as S.Schema<DeleteBroadcastMessageResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -292,6 +293,10 @@ function __c3(j: number): any {
           id: S.Number.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/v4/broadcast_messages/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteBroadcastMessageRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DeleteBroadcastMessageResponse",
+      });
   }
 }
 function __c4(j: number): any {

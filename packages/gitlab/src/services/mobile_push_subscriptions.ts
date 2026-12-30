@@ -28,8 +28,10 @@ const TELEMETRY = {
 export type CreateUserPushSubscriptionRequestPlatform = "ios" | "macos";
 /** The APNs environment the token was issued for */
 export type CreateUserPushSubscriptionRequestApnsEnvironment = "production" | "sandbox";
-/** Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`. */
+/** `full` sends encrypted notification content when a `content_key` is stored. `id_only` sends only record identifiers, for content-free payloads. New registrations default to `full`. */
 export type CreateUserPushSubscriptionRequestPayloadMode = "full" | "id_only";
+/** What the token is for. `alert`: the device token that receives to-do notifications. `widgets`: a WidgetKit push token, which receives only the notification that tells the app's widgets to reload. New registrations default to `alert`. Introduced in GitLab 19.8. */
+export type CreateUserPushSubscriptionRequestKind = "alert" | "widgets";
 export interface CreateUserPushSubscriptionRequest {
   /** The hexadecimal APNs device token */
   device_token: Redacted.Redacted<string> | null;
@@ -49,8 +51,10 @@ export interface CreateUserPushSubscriptionRequest {
   app_version?: string | null | undefined;
   /** The device locale */
   locale?: string | null | undefined;
-  /** Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`. */
+  /** `full` sends encrypted notification content when a `content_key` is stored. `id_only` sends only record identifiers, for content-free payloads. New registrations default to `full`. */
   payload_mode?: CreateUserPushSubscriptionRequestPayloadMode | (string & {}) | null | undefined;
+  /** What the token is for. `alert`: the device token that receives to-do notifications. `widgets`: a WidgetKit push token, which receives only the notification that tells the app's widgets to reload. New registrations default to `alert`. Introduced in GitLab 19.8. */
+  kind?: CreateUserPushSubscriptionRequestKind | (string & {}) | null | undefined;
   /** A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app's notification extension and the alert is generic. Send it only when the response reports `content_key` as `missing`. */
   content_key?: string | null | undefined;
 }
@@ -70,7 +74,7 @@ export interface DeleteUserPushSubscriptionsRequest {
 }
 export interface DeleteUserPushSubscriptionsResponse {}
 export type CreateUserPushSubscriptionError = GitLabOpError;
-/** Register a mobile device for push notifications Idempotently registers the calling user's device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user. Re-registering also refreshes the `last_seen_at` timestamp, so clients re-register on every application start. When the token is already registered, attributes omitted from the request keep their stored values. Each user can register up to 20 devices. Subscriptions not seen for 90 days are removed automatically. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`, disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3. */
+/** Register a mobile device for push notifications Idempotently registers the calling user's device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user. Re-registering also refreshes the `last_seen_at` timestamp, so clients re-register on every application start. When the token is already registered, attributes omitted from the request keep their stored values. Each user can register up to 20 devices of each `kind`. Subscriptions not seen for 90 days are removed automatically. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3. */
 export const createUserPushSubscription: API.OperationMethod<
   CreateUserPushSubscriptionRequest,
   APIEntitiesMobilePushSubscription,
@@ -88,7 +92,7 @@ export const createUserPushSubscription: API.OperationMethod<
 }));
 
 export type DeleteUserPushSubscriptionsError = GitLabOpError;
-/** Unregister a mobile device from push notifications Deletes every push subscription for the given device token, including subscriptions that other users registered. For example, call this endpoint when a user signs out. If a previous user's sign-out request did not reach GitLab, this call also stops that user's notifications on the device. The token is passed in the request body so it does not appear in access logs. Returns `404 Not Found` when no subscription exists for the token. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`, disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3. */
+/** Unregister a mobile device from push notifications Deletes every push subscription for the given device token, including subscriptions that other users registered. For example, call this endpoint when a user signs out. If a previous user's sign-out request did not reach GitLab, this call also stops that user's notifications on the device. The token is passed in the request body so it does not appear in access logs. Returns `404 Not Found` when no subscription exists for the token. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3. */
 export const deleteUserPushSubscriptions: API.OperationMethod<
   DeleteUserPushSubscriptionsRequest,
   DeleteUserPushSubscriptionsResponse,
@@ -119,6 +123,7 @@ function __c0(j: number): any {
           app_version: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           payload_mode: S.optional(S.NullOr(S.String)),
+          kind: S.optional(S.NullOr(S.String)),
           content_key: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/user/push_subscriptions", code: 200 })),
       ).annotate({ identifier: "CreateUserPushSubscriptionRequest" });
