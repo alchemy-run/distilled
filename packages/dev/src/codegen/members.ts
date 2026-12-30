@@ -44,23 +44,6 @@ export const PROTO3_JSON_METADATA = "com.distilled.proto#proto3Json";
  */
 export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
 
-/** The media type an OpenAPI server-streaming operation is streamed as, if its trait names one. */
-/**
- * Whether an SSE stream's messages are whole events, `{ event, data, id? }`
- * (the trait's `envelope`), which the SDK frames with `Sse.make({ envelope:
- * true })`.
- */
-export const streamsSseEvents = (traits: Record<string, unknown> | undefined): boolean =>
-  (traits?.[SERVER_STREAMING_TRAIT] as { envelope?: unknown } | undefined)?.envelope === true;
-
-export const streamMediaTypeOf = (
-  traits: Record<string, unknown> | undefined,
-): string | undefined => {
-  const mediaType = (traits?.[SERVER_STREAMING_TRAIT] as { mediaType?: unknown } | undefined)
-    ?.mediaType;
-  return typeof mediaType === "string" ? mediaType : undefined;
-};
-
 /**
  * An operation that streams only when its input asks, e.g. a REST route
  * that answers NDJSON for `stream: true` and JSON otherwise:
@@ -68,9 +51,34 @@ export const streamMediaTypeOf = (
  * The plain call keeps the operation's output and its input type leaves out
  * the `input` members; `.stream()` sets them over the caller's and emits
  * each frame as `items`. Generated as
- * `API.makeStreamable` with `streamInput` and `items` in its config.
+ * `API.makeStreamable` with `streamInput` and `items` in its config. The
+ * OpenAPI converter (`streamWhen`) sets it with the `mediaType` and
+ * `envelope` of {@link SERVER_STREAMING_TRAIT}.
  */
 export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";
+
+const streamTraitOf = (
+  traits: Record<string, unknown> | undefined,
+): { readonly mediaType?: unknown; readonly envelope?: unknown } | undefined =>
+  (traits?.[SERVER_STREAMING_TRAIT] ?? traits?.[STREAM_WHEN_TRAIT]) as
+    | { mediaType?: unknown; envelope?: unknown }
+    | undefined;
+
+/**
+ * Whether an SSE stream's messages are whole events, `{ event, data, id? }`
+ * (the trait's `envelope`), which the SDK frames with `Sse.make({ envelope:
+ * true })`.
+ */
+export const streamsSseEvents = (traits: Record<string, unknown> | undefined): boolean =>
+  streamTraitOf(traits)?.envelope === true;
+
+/** The media type an OpenAPI streaming operation is streamed as, if its trait names one. */
+export const streamMediaTypeOf = (
+  traits: Record<string, unknown> | undefined,
+): string | undefined => {
+  const mediaType = streamTraitOf(traits)?.mediaType;
+  return typeof mediaType === "string" ? mediaType : undefined;
+};
 
 /** The operation streams: server streaming, or streaming when its input asks. */
 export const streamsOutput = (traits: Record<string, unknown> | undefined): boolean =>

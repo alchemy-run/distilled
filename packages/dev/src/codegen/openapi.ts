@@ -58,7 +58,12 @@ import {
   RAW_RESPONSE_TRAIT,
 } from "./generator.ts";
 import { isIdempotencyKeyHeader } from "./idempotency.ts";
-import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import {
+  ADDITIONAL_PROPERTIES_TRAIT,
+  OPEN_ENUM_TRAIT,
+  SERVER_STREAMING_TRAIT,
+  STREAM_WHEN_TRAIT,
+} from "./members.ts";
 import {
   isMechanicalOperationId,
   isVerbatimRouteId,
@@ -455,6 +460,23 @@ export interface OpenApiConvertOptions {
    * Default false: such a response is left without a body.
    */
   readonly serverStreaming?: boolean;
+  /**
+   * The inputs that ask this API for a stream, for a success response that
+   * documents both a body and a stream of messages: `[{ stream: true }]`
+   * for an API that answers JSON, or Server-Sent Events when the request
+   * sets `stream`. Such an operation takes the first entry whose members
+   * its input has, keeps its body as the output, and carries the
+   * `streamWhen` trait with the schema of one message, so the generator
+   * emits it as `API.makeStreamable`. An operation with none of them keeps
+   * its body alone, with a warning. Default: the stream is ignored.
+   */
+  readonly streamWhen?: ReadonlyArray<Readonly<Record<string, string | boolean>>>;
+  /**
+   * Read a string `const` as an `enum` of one value, so a union told apart
+   * by it (`type: { const: "response.completed" }`) narrows in TypeScript.
+   * Default false: the member is a plain `string`.
+   */
+  readonly constEnums?: boolean;
   /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
@@ -1934,12 +1956,23 @@ const isSseEvent = (ctx: Ctx, schema: any): boolean => {
   return props.includes("data") && props.every((p) => SSE_EVENT_FIELDS.has(p));
 };
 
+/** One message of a streaming response: see {@link streamItemSchema}. */
+interface StreamItem {
+  readonly schema: any;
+  readonly mediaType: string;
+  readonly envelope: boolean;
+}
+
+const mediaTypeOf = (type: string): string => type.split(";")[0]!.trim().toLowerCase();
+
 /**
  * The schema of one message of a streaming response and the media type it is
- * streamed as, or `undefined` when the success response is not one. A response is a stream when its only
- * content is a streaming media type ({@link STREAM_MEDIA_TYPES}); its schema
- * then describes one message, the usual reading of an event stream. A schema
- * that is a bare string says nothing about a message, so it is no stream.
+ * streamed as, or `undefined` when the success response is not one. A
+ * response is a stream when its only content is a streaming media type
+ * ({@link STREAM_MEDIA_TYPES}), or with `mixed` when it documents a body
+ * beside one; its schema then describes one message, the usual reading of an
+ * event stream. A schema that is a bare string says nothing about a message,
+ * so it is no stream.
  *
  * An SSE schema that describes the whole event (`{ event, data, id? }`) sets
  * `envelope`: each message is the event with its `data` parsed, and the SDK
@@ -1949,7 +1982,8 @@ const streamItemSchema = (
   ctx: Ctx,
   responses: any,
   order: readonly string[],
-): { readonly schema: any; readonly mediaType: string; readonly envelope: boolean } | undefined => {
+  mixed = false,
+): StreamItem | undefined => {
   if (ctx.version === "2.0") return undefined;
   for (const code of order) {
     const raw = responses?.[code];
@@ -1958,17 +1992,13 @@ const streamItemSchema = (
     const content = resp?.content;
     if (!content || typeof content !== "object") return undefined;
     const types = Object.keys(content);
-    if (
-      types.length === 0 ||
-      !types.every((t) => STREAM_MEDIA_TYPES.has(t.split(";")[0]!.trim().toLowerCase()))
-    ) {
-      return undefined;
-    }
-    for (const [type, media] of Object.entries<any>(content)) {
-      const schema = media?.schema;
+    const streamed = types.filter((t) => STREAM_MEDIA_TYPES.has(mediaTypeOf(t)));
+    if (streamed.length === 0 || streamed.length < types.length !== mixed) return undefined;
+    for (const type of streamed) {
+      const schema = content[type]?.schema;
       if (schema === undefined || typeof schema !== "object") continue;
       if (deref(ctx, schema)?.type === "string") continue;
-      const mediaType = type.split(";")[0]!.trim().toLowerCase();
+      const mediaType = mediaTypeOf(type);
       if (mediaType !== "text/event-stream" || !isSseEvent(ctx, schema)) {
         return { schema, mediaType, envelope: false };
       }
@@ -2195,11 +2225,25 @@ const jsonPointerToken = (key: string): string => key.replace(/~/g, "~0").replac
 
 export { RENAME_METADATA_KEY };
 
+/** `node` with every string `const` also given as an `enum` of one. */
+const constsToEnums = (node: any): any => {
+  if (Array.isArray(node)) return node.map(constsToEnums);
+  if (node === null || typeof node !== "object") return node;
+  const out = Object.fromEntries(
+    Object.entries(node).map(([key, value]) => [key, constsToEnums(value)]),
+  );
+  return typeof out.const === "string" && out.enum === undefined
+    ? { ...out, type: "string", enum: [out.const] }
+    : out;
+};
+
 export const convertOpenApiToSmithy = (
   input: unknown,
   options: OpenApiConvertOptions,
 ): SmithyModel => {
-  const { spec, stats } = unionizeDiscriminators(input);
+  const { spec, stats } = unionizeDiscriminators(
+    options.constEnums === true ? constsToEnums(input) : input,
+  );
   for (const conflict of stats.conflicts) {
     console.warn(`   ⚠️  ${options.namespace}: discriminator keys disagree for ${conflict}`);
   }
@@ -2667,6 +2711,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         }
       }
 
+      // ---- Stream the input asks for (opt-in) ----
+      const conditional =
+        options.streamWhen !== undefined && method !== "head"
+          ? streamItemSchema(ctx, op.responses, successStatuses, true)
+          : undefined;
+      let streamWhen: Record<string, unknown> | undefined;
+      if (conditional !== undefined) {
+        const input = options.streamWhen!.find((entry) =>
+          Object.keys(entry).every((name) => name in members),
+        );
+        if (input === undefined) {
+          console.warn(
+            `   ⚠️  ${method.toUpperCase()} ${rawPath}: documents a stream, but its input has no member of \`streamWhen\``,
+          );
+        } else {
+          streamWhen = {
+            input,
+            items: convertSchema(ctx, conditional.schema, `${opName}StreamItem`, 0, "out").target,
+            mediaType: conditional.mediaType,
+            ...(conditional.envelope ? { envelope: true } : {}),
+          };
+        }
+      }
+
       // ---- Response headers (opt-in) ----
       let pendingHeaders: Record<string, any> | undefined;
       if (allowedResponseHeaders.size > 0 && method !== "head") {
@@ -2772,6 +2840,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           ? { mediaType: stream.mediaType, envelope: true }
           : { mediaType: stream.mediaType };
       }
+      if (streamWhen !== undefined) traits[STREAM_WHEN_TRAIT] = streamWhen;
       if (errorBodies.length > 0) traits[ERROR_BODIES_TRAIT] = errorBodies;
       if (contentType) traits[CONTENT_TYPE_TRAIT] = contentType;
       if (options.apiVersion !== undefined) {
