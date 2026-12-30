@@ -26,7 +26,7 @@ export {
 export type { DefaultErrors } from "@distilled.cloud/core/errors";
 
 import * as Category from "@distilled.cloud/core/category";
-import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, ResponseErrorFields, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import { applyErrorMatchers } from "@distilled.cloud/core/trait";
 
@@ -35,6 +35,7 @@ export class Gone
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<Gone>()("Gone", {
       message: Schema.String,
+      ...ResponseErrorFields,
     }).pipe(Category.withNotFoundError),
     [{ status: 410 }],
   ) {}
@@ -44,6 +45,7 @@ export class PayloadTooLarge
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<PayloadTooLarge>()("PayloadTooLarge", {
       message: Schema.String,
+      ...ResponseErrorFields,
     }).pipe(Category.withBadRequestError),
     [{ status: 413 }],
   ) {}
