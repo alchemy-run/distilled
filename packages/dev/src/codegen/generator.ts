@@ -543,7 +543,7 @@ export interface OperationEmit {
   readonly outputSchema: string;
   /** Declared error class names present in the model. */
   readonly errorNames: readonly string[];
-  /** No member of the input is required, so a caller may leave the input out. */
+  /** A caller may omit a structure with no required members. */
   readonly inputOptional: boolean;
   /** The output shape's members, by their model names. */
   readonly outputMembers: Readonly<Record<string, unknown>> | undefined;
@@ -2226,6 +2226,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
 
   for (const op of selected) {
     const opName = local(op.id);
+    const input = shapes[op.def.__input];
     const errNames = ((op.def.errors ?? []) as Array<{ target: string }>)
       .map((e) => local(e.target))
       .filter((n) => errorNames.has(n));
@@ -2239,9 +2240,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputTsType: tsRef(op.def.__output),
         outputSchema: ref(op.def.__output, indexOf.size),
         errorNames: errNames,
-        inputOptional: memberInfos(shapes[op.def.__input] ?? {}, op.def.__input).every(
-          (m) => !m.required,
-        ),
+        inputOptional:
+          input?.type === "structure" &&
+          memberInfos(input, op.def.__input).every((m) => !m.required),
         outputMembers: shapes[op.def.__output]?.members,
         doc: oneLine(op.def.traits?.["smithy.api#documentation"]),
         pagination: op.def.__pagination,

@@ -119,6 +119,59 @@
         }
       },
       "required": ["type", "queryId"]
+    },
+    "AdminAuthentication": {
+      "type": "object",
+      "properties": {
+        "tokenType": {
+          "type": "string",
+          "enum": ["Admin"]
+        },
+        "value": {
+          "type": "string"
+        },
+        "impersonating": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": ["tokenType", "value"]
+    },
+    "UserAuthentication": {
+      "type": "object",
+      "properties": {
+        "tokenType": {
+          "type": "string",
+          "enum": ["User"]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": ["tokenType", "value"]
+    },
+    "NoAuthentication": {
+      "type": "object",
+      "properties": {
+        "tokenType": {
+          "type": "string",
+          "enum": ["None"]
+        }
+      },
+      "required": ["tokenType"]
+    },
+    "AuthenticateRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/schemas/AdminAuthentication"
+        },
+        {
+          "$ref": "#/schemas/UserAuthentication"
+        },
+        {
+          "$ref": "#/schemas/NoAuthentication"
+        }
+      ]
     }
   },
   "messages": [
@@ -128,21 +181,7 @@
       "kind": "notification",
       "description": "Set the identity for this socket. Use None to clear it. The next transition confirms the identity change.",
       "input": {
-        "type": "object",
-        "properties": {
-          "tokenType": {
-            "type": "string",
-            "enum": ["User", "Admin", "None"]
-          },
-          "value": {
-            "type": "string"
-          },
-          "impersonating": {
-            "type": "object",
-            "additionalProperties": {}
-          }
-        },
-        "required": ["tokenType"]
+        "$ref": "#/schemas/AuthenticateRequest"
       }
     },
     {

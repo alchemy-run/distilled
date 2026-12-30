@@ -25,13 +25,23 @@ export interface ActionResponse {
   logLines: ActionResponseLogLinesList;
   errorData?: unknown | undefined;
 }
-export type AuthenticateRequestTokenType = "User" | "Admin" | "None";
-export type AuthenticateRequestImpersonatingMap = { [key: string]: unknown | undefined };
-export interface AuthenticateRequest {
-  tokenType: AuthenticateRequestTokenType | (string & {});
-  value?: Redacted.Redacted<string> | undefined;
-  impersonating?: AuthenticateRequestImpersonatingMap | undefined;
+export type AdminAuthenticationTokenType = "Admin";
+export type AdminAuthenticationImpersonatingMap = { [key: string]: unknown | undefined };
+export interface AdminAuthentication {
+  tokenType: AdminAuthenticationTokenType;
+  value: Redacted.Redacted<string>;
+  impersonating?: AdminAuthenticationImpersonatingMap | undefined;
 }
+export type UserAuthenticationTokenType = "User";
+export interface UserAuthentication {
+  tokenType: UserAuthenticationTokenType;
+  value: Redacted.Redacted<string>;
+}
+export type NoAuthenticationTokenType = "None";
+export interface NoAuthentication {
+  tokenType: NoAuthenticationTokenType;
+}
+export type AuthenticateRequest = AdminAuthentication | UserAuthentication | NoAuthentication;
 export interface AuthenticateResponse {}
 export type AddQueryType = "Add";
 export type AddQueryArgsList = Array<unknown>;
@@ -132,7 +142,7 @@ export const authenticate: (
 ) => Effect.Effect<void, SyncError, SyncConnection> = /*@__PURE__*/ Duplex.notify(() => ({
   protocol: SyncProtocol,
   type: "Authenticate",
-  input: __S(5, __c0, 5) as any as S.Schema<AuthenticateRequest>,
+  input: __S(8, __c0, 8) as any as S.Schema<AuthenticateRequest>,
 }));
 
 /** Add or remove subscriptions by numeric query ID. Read results from transitions. */
@@ -141,7 +151,7 @@ export const modifyQuerySet: (
 ) => Effect.Effect<void, SyncError, SyncConnection> = /*@__PURE__*/ Duplex.notify(() => ({
   protocol: SyncProtocol,
   type: "ModifyQuerySet",
-  input: __S(10, __c0, 10) as any as S.Schema<ModifyQuerySetRequest>,
+  input: __S(13, __c0, 13) as any as S.Schema<ModifyQuerySetRequest>,
 }));
 
 export type MutationError = SyncError;
@@ -153,7 +163,7 @@ export const mutation: (
     protocol: SyncProtocol,
     type: "Mutation",
     input: __S(1, __c0, 1) as any as S.Schema<MutationRequest>,
-    output: __S(11, __c0, 11) as any as S.Schema<MutationResponse>,
+    output: __S(14, __c0, 14) as any as S.Schema<MutationResponse>,
     errors: [],
   }),
 );
@@ -164,7 +174,7 @@ export const sendEvent: (
 ) => Effect.Effect<void, SyncError, SyncConnection> = /*@__PURE__*/ Duplex.notify(() => ({
   protocol: SyncProtocol,
   type: "Event",
-  input: __S(12, __c0, 12) as any as S.Schema<SendEventRequest>,
+  input: __S(15, __c0, 15) as any as S.Schema<SendEventRequest>,
 }));
 
 /** Ordered query results, removals and version changes for this connection. Use one reader per session. */
@@ -172,12 +182,12 @@ export const transitions: () => Stream.Stream<TransitionsRequest, SyncError, Syn
   /*@__PURE__*/ Duplex.events(() => ({
     protocol: SyncProtocol,
     type: "Transition",
-    input: __S(18, __c0, 18) as any as S.Schema<TransitionsRequest>,
+    input: __S(21, __c0, 21) as any as S.Schema<TransitionsRequest>,
   }));
 
 /** Every message the peer sends unasked. */
 export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.messages(() => [
-  { type: "Transition", input: __S(18, __c0, 18) as any as S.Schema<TransitionsRequest> },
+  { type: "Transition", input: __S(21, __c0, 21) as any as S.Schema<TransitionsRequest> },
 ]);
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -210,11 +220,26 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tokenType: S.String,
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          value: S.String.pipe(T.SensitiveValue({})),
           impersonating: S.optional(__S(4, __c0, 4)),
         }),
-      ).annotate({ identifier: "AuthenticateRequest" });
+      ).annotate({ identifier: "AdminAuthentication" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          tokenType: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "UserAuthentication" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          tokenType: S.String,
+        }),
+      ).annotate({ identifier: "NoAuthentication" });
+    case 8:
+      return S.Union([__S(5, __c0, 5), __S(6, __c0, 6), __S(7, __c0, 7)]);
+    case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -225,24 +250,24 @@ function __c0(j: number): any {
           journal: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AddQuery" });
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           queryId: S.Number,
         }),
       ).annotate({ identifier: "RemoveQuery" });
-    case 8:
-      return S.Union([__S(6, __c0, 6), __S(7, __c0, 7)]);
-    case 9:
-      return S.Array(__S(8, __c0, 8));
-    case 10:
+    case 11:
+      return S.Union([__S(9, __c0, 9), __S(10, __c0, 10)]);
+    case 12:
+      return S.Array(__S(11, __c0, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          modifications: __S(9, __c0, 9),
+          modifications: __S(12, __c0, 12),
         }),
       ).annotate({ identifier: "ModifyQuerySetRequest" });
-    case 11:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
@@ -252,14 +277,14 @@ function __c0(j: number): any {
           ts: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MutationResponse" });
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           eventType: S.String,
           event: S.Unknown,
         }),
       ).annotate({ identifier: "SendEventRequest" });
-    case 13:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           querySet: S.Number,
@@ -267,7 +292,7 @@ function __c0(j: number): any {
           ts: S.String,
         }),
       ).annotate({ identifier: "StateVersion" });
-    case 14:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -277,7 +302,7 @@ function __c0(j: number): any {
           journal: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "QueryUpdated" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -288,16 +313,16 @@ function __c0(j: number): any {
           journal: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "QueryFailed" });
-    case 16:
-      return S.Union([__S(14, __c0, 14), __S(15, __c0, 15), __S(7, __c0, 7)]);
-    case 17:
-      return S.Array(__S(16, __c0, 16));
-    case 18:
+    case 19:
+      return S.Union([__S(17, __c0, 17), __S(18, __c0, 18), __S(10, __c0, 10)]);
+    case 20:
+      return S.Array(__S(19, __c0, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          startVersion: __S(13, __c0, 13),
-          endVersion: __S(13, __c0, 13),
-          modifications: __S(17, __c0, 17),
+          startVersion: __S(16, __c0, 16),
+          endVersion: __S(16, __c0, 16),
+          modifications: __S(20, __c0, 20),
           clientClockSkew: S.optional(S.Number),
           serverTs: S.optional(S.Number),
         }),

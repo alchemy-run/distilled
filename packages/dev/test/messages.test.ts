@@ -29,6 +29,12 @@ const document: MessagesDocument = {
       output: { type: "object", properties: { sessionId: string }, required: ["sessionId"] },
     },
     { name: "Cancel", kind: "notification", type: "session/cancel" },
+    {
+      name: "SendUpdate",
+      kind: "notification",
+      type: "session/send",
+      input: { $ref: "#/schemas/Update" },
+    },
     { name: "Updates", kind: "event", type: "session/update", input: { $ref: "#/schemas/Update" } },
     {
       name: "RequestPermission",
@@ -67,6 +73,7 @@ describe("two-way messages", () => {
     expect(code).toContain(
       "export const cancel: (input?: CancelRequest) => Effect.Effect<void, PeerError, PeerConnection>",
     );
+    expect(code).toContain("export const sendUpdate: (input: Update) =>");
     expect(code).toContain(
       "export const updates: () => Stream.Stream<Update, PeerError, PeerConnection>",
     );

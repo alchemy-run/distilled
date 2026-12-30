@@ -153,8 +153,10 @@ Pass the URL directly as above, or use `Sync.connect()` with a
 `Convex.fromDeployment` layer. Either way, the session starts anonymously.
 Before adding a system query, call
 `yield* Sync.authenticate({ tokenType: "Admin", value: adminKey })` with a
-redacted deployment key. Use `"User"` with a redacted JWT or `"None"` to
-sign out. Authentication takes effect on the server asynchronously.
+redacted deployment key. Only an admin can pass `impersonating`. For a
+user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT.
+Sign out with `yield* Sync.authenticate({ tokenType: "None" })`.
+Authentication takes effect on the server asynchronously.
 
 You can run mutations and actions without reading transitions. If the
 transition buffer fills, only that stream fails with `reason: "Overflow"`.

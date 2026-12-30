@@ -3,8 +3,13 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.convex.sync#AuthenticateRequest/members/value/traits",
-      "value": { "smithy.api#sensitive": {} }
+      "path": "/shapes/com.convex.sync#AdminAuthentication/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.sync#UserAuthentication/members/value/traits/smithy.api#sensitive",
+      "value": {}
     }
   ]
 }
