@@ -1,0 +1,20 @@
+{
+  "description": "Bulk upload and download URLs are pre-signed Azure Blob SAS URLs that grant access without auth headers, so they are secrets.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.microsoft.ads.bulk#GetBulkDownloadStatusResponse/members/ResultFileUrl/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.microsoft.ads.bulk#GetBulkUploadStatusResponse/members/ResultFileUrl/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.microsoft.ads.bulk#GetBulkUploadUrlResponse/members/UploadUrl/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

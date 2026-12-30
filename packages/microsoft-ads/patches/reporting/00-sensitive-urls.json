@@ -1,0 +1,10 @@
+{
+  "description": "ReportDownloadUrl is a pre-signed Azure Blob SAS URL that grants download access without auth headers, so it is a secret.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.microsoft.ads.reporting#ReportRequestStatus/members/ReportDownloadUrl/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

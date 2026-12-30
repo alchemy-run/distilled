@@ -636,6 +636,15 @@
       "path": "./packages/microsoft/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/microsoft-ads/tsconfig.json"
+    },
+    {
+      "path": "./packages/microsoft-ads/tsconfig.test.json"
+    },
+    {
+      "path": "./packages/microsoft-ads/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/onepassword/tsconfig.json"
     },
     { "path": "./packages/onepassword/tsconfig.test.json" },

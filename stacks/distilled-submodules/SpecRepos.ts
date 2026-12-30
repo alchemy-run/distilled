@@ -153,6 +153,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "meta", mirror: "whatsapp", source: "whatsapp" },
   { package: "metabase" },
   { package: "microsoft", mirror: "microsoft-graph" },
+  // OpenAPI-generated v13 REST client from BingAds/BingAds-Python-SDK.
+  { package: "microsoft-ads" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },
