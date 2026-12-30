@@ -128,6 +128,7 @@ export const ConvexPublicCliProtocol = /*@__PURE__*/ restProtocol({
   credentials: Effect.void,
   baseUrl: (_, { server }) =>
     server === "api.convex.dev" ||
+    server === "auth.convex.dev" ||
     server === "version.convex.dev" ||
     server === "apiauth.convex.dev"
       ? "https://" + server

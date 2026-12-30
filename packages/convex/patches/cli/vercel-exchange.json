@@ -1,0 +1,81 @@
+{
+  "description": "Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/lib/vercelOidc.ts, deployKeyFromVercelOidcToken and postForToken) calls Vercel first, then POST https://api.convex.dev/vercel/oidc/exchange with the Vercel resource token in the Bearer header, no request body, and a JSON response containing token. This second call needs the explicit resource credential only. Both tokens are sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ExchangeVercelTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "authorization": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#httpHeader": "Authorization"
+            }
+          },
+          "convexClient": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Convex-Client"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ExchangeVercelTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ExchangeVercelToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#ExchangeVercelTokenRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#ExchangeVercelTokenResponse"
+        },
+        "traits": {
+          "smithy.api#unstable": {},
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/vercel/oidc/exchange",
+            "server": "api.convex.dev",
+            "code": 200
+          },
+          "smithy.api#documentation": "Exchange a Vercel integration resource token for a short-lived Convex deploy key. Pass the full Bearer authorization header for the resource token."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#ExchangeVercelToken"
+      }
+    }
+  ]
+}

@@ -157,6 +157,29 @@ repeating a create request after a lost reply. Use `Convex.Retry.none` to
 disable automatic retries. Your application chooses the project and handles
 sign-in and credential storage.
 
+### Device login and Vercel deployments
+
+The SDK exposes individual requests. The application handles browser
+interaction, polling, credential storage and cancellation.
+
+1. `Cli.getOpenIdConfiguration({})` reads [Convex's issuer metadata](https://auth.convex.dev/.well-known/openid-configuration).
+2. `Cli.startDeviceAuthorization({ clientId, scope: "openid" })` starts a
+   device login. Show the verification URL and user code to the person
+   signing in. Keep the device code private.
+3. `Cli.exchangeDeviceCode({ clientId, deviceCode, grantType: "urn:ietf:params:oauth:grant-type:device_code" })`
+   checks once. An `AuthorizationPending` error means the user has yet to
+   approve the login. Follow the [device grant polling rules](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5)
+   for timing, expiry and other errors. Disable automatic retries with
+   `Convex.Retry.none` when controlling the polling loop.
+4. To create a personal access token for a named device, provide
+   `Convex.fromToken(result.accessToken)` to
+   `Management.createPersonalAccessToken({ name })` after approval.
+
+For Vercel deployments, obtain a resource token from Vercel first.
+`Cli.exchangeVercelToken` takes the full redacted `Bearer <resource token>`
+header as `authorization` and returns a redacted Convex deploy key in
+`token`. It ignores any ambient Convex credentials.
+
 ### Reading CLI system queries over HTTP
 
 The CLI uses subscriptions for live updates. For a single read, use the
