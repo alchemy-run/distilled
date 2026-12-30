@@ -1,0 +1,22 @@
+{
+  "description": "Secrets the name rules miss, by the spec's own words (https://github.com/openai/openai-openapi/blob/main/openapi.json). `McpTransportConfigParamHttp.authorization`: \"The authorization value sent to the MCP server, if any.\" Its `headers` are the \"Additional HTTP headers sent to the MCP server\"; the persisted transports say \"Non-secret HTTP headers\" and stay plain. `BrowserAuthenticationFieldValueParam.value`: \"The value to enter into the registered control\" of a sign-in form, such as a password.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.agents#McpTransportConfigParamHttp/members/authorization/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.agents#McpTransportConfigParamHttpHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.agents#BrowserAuthenticationFieldValueParam/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

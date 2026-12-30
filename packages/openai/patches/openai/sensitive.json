@@ -1,0 +1,39 @@
+{
+  "description": "Secrets the name rules miss, by the spec's own words (https://github.com/openai/openai-openapi/blob/main/openapi.json). `MCPTool.authorization`: \"An OAuth access token that can be used with a remote MCP server\", and its `headers` are \"Use for authentication or other purposes\". `LiveMCPToolInputParam` has the same pair, both write-only. `ContainerNetworkPolicyDomainSecretParam.value`: \"The secret value to inject for the domain.\" `RealtimeTranslationClientSecretCreateResponse.value`: \"The generated client secret value.\", which `RealtimeCreateClientSecretResponse.value` already is by its name.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#MCPTool/members/authorization/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#MCPToolHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#LiveMCPToolInputParam/members/authorization/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#LiveMCPToolInputParamHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#ContainerNetworkPolicyDomainSecretParam/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#RealtimeTranslationClientSecretCreateResponse/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

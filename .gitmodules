@@ -873,3 +873,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-acp.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/openai/specs/spec-mirror-openai"]
+	path = packages/openai/specs/spec-mirror-openai
+	url = https://github.com/distilled-mirror/spec-mirror-openai.git
+	ignore = dirty
+	shallow = true
