@@ -1,0 +1,244 @@
+{
+  "description": "Type the errors archiveNamespace returns, from the operation's own responses in the spec; `backfill_pending` is in the engine's error definitions (engine/artifacts/errors/namespace.backfill_pending.json) and its docs. The not_found and protected errors were also observed against rivetdev/engine 3.1.0 and 3.1.2-rc.12. Archiving an archived namespace answers its status, so the retryable storage errors are safe to retry. Applied last (`*.manual.json`), after the storage errors it lists are added.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No namespace has this name (`namespace.not_found`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "headers": {
+                "x-rivet-error": "namespace.not_found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceProtected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The `default` namespace cannot be archived (`namespace.protected`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "headers": {
+                "x-rivet-error": "namespace.protected"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceHasNodes",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "A node of the namespace is still connected; stop its nodes before archiving it (`namespace.has_nodes`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "headers": {
+                "x-rivet-error": "namespace.has_nodes"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceHasForks",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "A fork of the namespace is not archived; archive it first (`namespace.has_forks`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "headers": {
+                "x-rivet-error": "namespace.has_forks"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespacePending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The namespace's creation or fork has not finished; retry (`namespace.pending`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "headers": {
+                "x-rivet-error": "namespace.pending"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The namespace's fork was refused and its name is retired (`namespace.failed`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "headers": {
+                "x-rivet-error": "namespace.failed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceBackfillPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The namespace was upgraded from an earlier release and its actors are still being moved; retry later (`namespace.backfill_pending`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "headers": {
+                "x-rivet-error": "namespace.backfill_pending"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespaceBackfillSkipped",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The namespace has actors from an earlier release that could not be moved; destroy them first (`namespace.backfill_skipped`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "headers": {
+                "x-rivet-error": "namespace.backfill_skipped"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.namespaces#NamespacesArchive/errors",
+      "value": [
+        {
+          "target": "com.rivet.namespaces#NamespaceNotFound"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespaceProtected"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespaceHasNodes"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespaceHasForks"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespacePending"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespaceFailed"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespaceBackfillPending"
+        },
+        {
+          "target": "com.rivet.namespaces#NamespaceBackfillSkipped"
+        },
+        {
+          "target": "com.rivet.namespaces#StorageOverloaded"
+        },
+        {
+          "target": "com.rivet.namespaces#StorageCommandCapacity"
+        },
+        {
+          "target": "com.rivet.namespaces#CommandDeadlineElapsed"
+        }
+      ]
+    }
+  ]
+}

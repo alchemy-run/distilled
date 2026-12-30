@@ -154,6 +154,12 @@ export interface GetPoolRequest {
   /** Name of the namespace to operate in. Defaults to `default`. */
   namespace?: string | undefined;
 }
+export interface PoolScaleUp {
+  /** Endpoint the control plane POSTs to. Put a credential in the path or query, like a webhook token: credentials in the URL's user info are refused with `pool.invalid`, and so are a fragment and any URL the control plane's outbound destination policy does not allow. The URL is stored and returned in normalized form, with an international host in punycode and other characters percent-encoded. */
+  url: string;
+  /** Milliseconds the engine waits for the endpoint's answer before it looks for a node again. Any answer counts, whatever its status. */
+  timeout_ms?: number | undefined;
+}
 export interface Pool {
   /** Name of the node pool. */
   name: string;
@@ -167,6 +173,8 @@ export interface Pool {
   actor_eviction_rate: number;
   /** Opaque JSON stored with the pool, or `null` when unset. */
   metadata: unknown;
+  /** Experimental, and may change in any release. How the pool's nodes scale up: the endpoint the engine asks for a node when an actor of the pool finds none, or `null` when the pool has none. The engine POSTs the actor's `namespace`, `pool`, `actor_name` and `actor_id` as JSON, waits for any answer or `timeout_ms`, then looks for a node again. An actor that still finds none answers its waiting requests with `actor.no_nodes`. */
+  scale_up_experimental: PoolScaleUp | null;
 }
 export interface PoolResponse {
   pool: Pool;
@@ -190,14 +198,18 @@ export interface Node {
   namespace: string;
   /** Datacenter name. */
   datacenter: string;
+  /** Version the node announced when it connected. New actors are placed only on nodes at the newest version with a connected node in the pool. */
+  version: number;
   /** When the node connected, in Unix milliseconds. */
   create_ts: number;
   /** When the node last sent a heartbeat, in Unix milliseconds. */
   last_ping_ts: number;
   /** Whether the node is connected. */
   connected: boolean;
-  /** Whether the node is shutting down. */
+  /** Whether the node is shutting down. Use `stopping_ts`. */
   stopping: boolean;
+  /** When the node began shutting down, in Unix milliseconds. `null` while it is not shutting down. */
+  stopping_ts: number | null;
 }
 export type PoolsListNodesResponseNodesList = Array<Node>;
 export interface Pagination {
@@ -236,6 +248,8 @@ export interface UpsertPoolRequest {
   actor_eviction_rate?: number | undefined;
   /** Opaque JSON stored with the pool, at most 16 KiB when serialized. */
   metadata?: unknown | undefined;
+  /** Experimental, and may change in any release. How the pool's nodes scale up: the endpoint the engine asks for a node when an actor of the pool finds none, or `null` when the pool has none. The engine POSTs the actor's `namespace`, `pool`, `actor_name` and `actor_id` as JSON, waits for any answer or `timeout_ms`, then looks for a node again. An actor that still finds none answers its waiting requests with `actor.no_nodes`. */
+  scale_up_experimental?: PoolScaleUp | null | undefined;
 }
 /** A structured error. The response also carries an `x-rivet-error: <group>.<code>` header. */
 export interface ErrorResponse {
@@ -245,7 +259,7 @@ export interface ErrorResponse {
   code: string;
   /** Human-readable error message. */
   message: string;
-  /** Extra details. Only present on some errors raised while authenticating or authorizing the request. */
+  /** Extra details on some errors, for example the retry hint of a refusal or the new actor of a pending fork. */
   metadata?: unknown | undefined;
 }
 export type DeletePoolError =
@@ -434,6 +448,7 @@ function __c1(j: number): any {
           actor_eviction_period: S.optional(S.Number),
           actor_eviction_rate: S.optional(S.Number),
           metadata: S.optional(S.Unknown),
+          scale_up_experimental: S.optional(S.NullOr(__S(20, __c5, 0))),
         }).pipe(T.Http({ method: "PUT", uri: "/pools/{pool}", code: 200 })),
       ).annotate({ identifier: "UpsertPoolRequest" });
   }
@@ -469,7 +484,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pool: __S(20, __c5, 0),
+          pool: __S(21, __c5, 1),
         }),
       ).annotate({ identifier: "PoolResponse" });
   }
@@ -479,12 +494,20 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          url: S.String,
+          timeout_ms: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PoolScaleUp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           drain_on_version_upgrade: S.Boolean,
           actor_eviction_delay: S.Number,
           actor_eviction_period: S.Number,
           actor_eviction_rate: S.Number,
           metadata: S.Unknown,
+          scale_up_experimental: S.NullOr(__S(20, __c5, 0)),
         }),
       ).annotate({ identifier: "Pool" });
   }
@@ -507,10 +530,12 @@ function __c6(j: number): any {
           pool: S.String,
           namespace: S.String,
           datacenter: S.String,
+          version: S.Number,
           create_ts: S.Number,
           last_ping_ts: S.Number,
           connected: S.Boolean,
           stopping: S.Boolean,
+          stopping_ts: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "Node" });
     case 2:
@@ -545,7 +570,7 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/pools", code: 200 })),
       ).annotate({ identifier: "ListPoolsRequest" });
     case 1:
-      return S.Array(__S(20, __c5, 0));
+      return S.Array(__S(21, __c5, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
