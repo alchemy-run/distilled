@@ -24,6 +24,15 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** ClickHouse database for which the migration is skipped. */
+export type CreateAdminClickhouseMigrationMarkRequestDatabase = "main";
+export interface CreateAdminClickhouseMigrationMarkRequest {
+  /** Version timestamp of the migration. */
+  timestamp: number;
+  /** ClickHouse database for which the migration is skipped. */
+  database?: CreateAdminClickhouseMigrationMarkRequestDatabase | (string & {}) | null | undefined;
+}
+export interface CreateAdminClickhouseMigrationMarkResponse {}
 /** Database name for which the migration is skipped. */
 export type CreateAdminMigrationMarkRequestDatabase =
   | "ci"
@@ -40,6 +49,32 @@ export interface CreateAdminMigrationMarkRequest {
   database?: CreateAdminMigrationMarkRequestDatabase | (string & {}) | null | undefined;
 }
 export interface CreateAdminMigrationMarkResponse {}
+export type GetAdminClickhouseMigrationsPendingRequestDatabase = "main";
+export interface GetAdminClickhouseMigrationsPendingRequest {
+  /** ClickHouse database to query. */
+  database?: GetAdminClickhouseMigrationsPendingRequestDatabase | (string & {}) | undefined;
+}
+export interface ClickHouseMigrationSupportAPIEntitiesMigration {
+  /** Version of the migration. */
+  version?: number | undefined;
+  /** Class name of the migration. */
+  name?: string | undefined;
+  /** Filename of the migration. */
+  filename?: string | undefined;
+}
+/** Migrations, including post-deployment migrations, that are not recorded as executed, sorted by `version`. */
+export type ClickHouseMigrationSupportAPIEntitiesPendingMigrationsPendingMigrationsList =
+  Array<ClickHouseMigrationSupportAPIEntitiesMigration>;
+export interface ClickHouseMigrationSupportAPIEntitiesPendingMigrations {
+  /** Migrations, including post-deployment migrations, that are not recorded as executed, sorted by `version`. */
+  pending_migrations?:
+    | ClickHouseMigrationSupportAPIEntitiesPendingMigrationsPendingMigrationsList
+    | undefined;
+  /** Name of the ClickHouse database. */
+  database?: string | undefined;
+  /** Number of pending migrations. */
+  total_pending?: number | undefined;
+}
 export type GetAdminMigrationsPendingRequestDatabase =
   | "ci"
   | "embedding"
@@ -53,6 +88,24 @@ export interface GetAdminMigrationsPendingRequest {
   database?: GetAdminMigrationsPendingRequestDatabase | (string & {}) | undefined;
 }
 export interface GetAdminMigrationsPendingResponse {}
+export type CreateAdminClickhouseMigrationMarkError = GitLabOpError;
+/** Mark a ClickHouse migration as successful Records a pending ClickHouse migration as executed without running it, so that `gitlab:clickhouse:migrate` skips it. Use this endpoint to skip a failing migration after you determine it is safe to skip. Returns `409` while a ClickHouse migration is running. */
+export const createAdminClickhouseMigrationMark: API.OperationMethod<
+  CreateAdminClickhouseMigrationMarkRequest,
+  CreateAdminClickhouseMigrationMarkResponse,
+  CreateAdminClickhouseMigrationMarkError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateAdminClickhouseMigrationMarkRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateAdminClickhouseMigrationMarkResponse>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdminClickhouseMigrationMark",
+}));
+
 export type CreateAdminMigrationMarkError = GitLabOpError;
 /** Update status of a migration Updates the status of a migration to indicate a successful execution. This prevent them from being executed by the `db:migrate` tasks. Use this API to skip failing migrations after you determine they are safe to skip. */
 export const createAdminMigrationMark: API.OperationMethod<
@@ -61,14 +114,36 @@ export const createAdminMigrationMark: API.OperationMethod<
   CreateAdminMigrationMarkError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateAdminMigrationMarkRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<CreateAdminMigrationMarkResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<CreateAdminMigrationMarkRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateAdminMigrationMarkResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAdminMigrationMark",
+}));
+
+export type GetAdminClickhouseMigrationsPendingError = GitLabOpError;
+/** List pending ClickHouse migrations Lists the ClickHouse migrations, including post-deployment migrations, that are not recorded as executed. */
+export const getAdminClickhouseMigrationsPending: API.OperationMethod<
+  GetAdminClickhouseMigrationsPendingRequest,
+  ClickHouseMigrationSupportAPIEntitiesPendingMigrations,
+  GetAdminClickhouseMigrationsPendingError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<GetAdminClickhouseMigrationsPendingRequest>,
+  output: __S(
+    15,
+    __c3,
+    3,
+  ) as any as S.Schema<ClickHouseMigrationSupportAPIEntitiesPendingMigrations>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdminClickhouseMigrationsPending",
 }));
 
 export type GetAdminMigrationsPendingError = GitLabOpError;
@@ -79,8 +154,8 @@ export const getAdminMigrationsPending: API.OperationMethod<
   GetAdminMigrationsPendingError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<GetAdminMigrationsPendingRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<GetAdminMigrationsPendingResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetAdminMigrationsPendingRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<GetAdminMigrationsPendingResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -98,20 +173,67 @@ function __c0(j: number): any {
           timestamp: S.Number.pipe(T.Label()),
           database: S.optional(S.NullOr(S.String)),
         }).pipe(
-          T.Http({ method: "POST", uri: "/api/v4/admin/migrations/{timestamp}/mark", code: 200 }),
+          T.Http({
+            method: "POST",
+            uri: "/api/v4/admin/clickhouse/migrations/{timestamp}/mark",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "CreateAdminMigrationMarkRequest" });
+      ).annotate({ identifier: "CreateAdminClickhouseMigrationMarkRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
-        identifier: "CreateAdminMigrationMarkResponse",
+        identifier: "CreateAdminClickhouseMigrationMarkResponse",
       });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.Number.pipe(T.Label()),
+          database: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v4/admin/migrations/{timestamp}/mark", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateAdminMigrationMarkRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/v4/admin/clickhouse/migrations/pending", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetAdminClickhouseMigrationsPendingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.Number),
+          name: S.optional(S.String),
+          filename: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickHouseMigrationSupportAPIEntitiesMigration" });
+    case 2:
+      return S.Array(__S(13, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pending_migrations: S.optional(__S(14, __c3, 2)),
+          database: S.optional(S.String),
+          total_pending: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ClickHouseMigrationSupportAPIEntitiesPendingMigrations" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
