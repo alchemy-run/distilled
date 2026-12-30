@@ -1,0 +1,12 @@
+{
+  "description": "Mark `accessKey` sensitive: it is the new personal access token itself, returned once, on creation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/io.seqera.tokens#CreateAccessTokenResponse/members/accessKey/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

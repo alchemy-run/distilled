@@ -108,7 +108,7 @@ export interface GetOAuthClientSecretResponse {
 }
 export interface ListOAuthClientSecretsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListOAuthClientSecretsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListOAuthClientSecretsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** ID of the OAuthClient resource to list OAuthClientSecret resources for. To get the oauth client ID, use a [yandex.cloud.iam.v1.OAuthClientService.List] request. */
@@ -242,20 +242,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -302,10 +302,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          oauthClientId: S.String,
-          description: S.String,
-          maskedSecret: S.String.pipe(T.SensitiveValue({})),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          oauthClientId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          maskedSecret: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOAuthClientSecretResponse" });
@@ -316,7 +316,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           oauthClientId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -333,8 +333,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          oauthClientSecrets: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          oauthClientSecrets: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOAuthClientSecretsResponse" });
   }

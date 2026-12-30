@@ -312,6 +312,17 @@ export interface APIEntitiesGeoNodeStatus {
   design_management_repositories_verified_count?: number | null | undefined;
   design_management_repositories_verification_failed_count?: number | null | undefined;
   design_management_repositories_oldest_unsynced_time?: number | null | undefined;
+  duo_workflows_session_files_count?: number | null | undefined;
+  duo_workflows_session_files_checksum_total_count?: number | null | undefined;
+  duo_workflows_session_files_checksummed_count?: number | null | undefined;
+  duo_workflows_session_files_checksum_failed_count?: number | null | undefined;
+  duo_workflows_session_files_synced_count?: number | null | undefined;
+  duo_workflows_session_files_failed_count?: number | null | undefined;
+  duo_workflows_session_files_registry_count?: number | null | undefined;
+  duo_workflows_session_files_verification_total_count?: number | null | undefined;
+  duo_workflows_session_files_verified_count?: number | null | undefined;
+  duo_workflows_session_files_verification_failed_count?: number | null | undefined;
+  duo_workflows_session_files_oldest_unsynced_time?: number | null | undefined;
   group_uploads_count?: number | null | undefined;
   group_uploads_checksum_total_count?: number | null | undefined;
   group_uploads_checksummed_count?: number | null | undefined;
@@ -692,6 +703,8 @@ export interface APIEntitiesGeoNodeStatus {
   design_management_action_uploads_verified_in_percentage?: string | undefined;
   design_management_repositories_synced_in_percentage?: string | undefined;
   design_management_repositories_verified_in_percentage?: string | undefined;
+  duo_workflows_session_files_synced_in_percentage?: string | undefined;
+  duo_workflows_session_files_verified_in_percentage?: string | undefined;
   group_uploads_synced_in_percentage?: string | undefined;
   group_uploads_verified_in_percentage?: string | undefined;
   group_wiki_repositories_synced_in_percentage?: string | undefined;
@@ -1028,6 +1041,17 @@ export interface APIEntitiesGeoSiteStatus {
   design_management_repositories_verified_count?: number | null | undefined;
   design_management_repositories_verification_failed_count?: number | null | undefined;
   design_management_repositories_oldest_unsynced_time?: number | null | undefined;
+  duo_workflows_session_files_count?: number | null | undefined;
+  duo_workflows_session_files_checksum_total_count?: number | null | undefined;
+  duo_workflows_session_files_checksummed_count?: number | null | undefined;
+  duo_workflows_session_files_checksum_failed_count?: number | null | undefined;
+  duo_workflows_session_files_synced_count?: number | null | undefined;
+  duo_workflows_session_files_failed_count?: number | null | undefined;
+  duo_workflows_session_files_registry_count?: number | null | undefined;
+  duo_workflows_session_files_verification_total_count?: number | null | undefined;
+  duo_workflows_session_files_verified_count?: number | null | undefined;
+  duo_workflows_session_files_verification_failed_count?: number | null | undefined;
+  duo_workflows_session_files_oldest_unsynced_time?: number | null | undefined;
   group_uploads_count?: number | null | undefined;
   group_uploads_checksum_total_count?: number | null | undefined;
   group_uploads_checksummed_count?: number | null | undefined;
@@ -1408,6 +1432,8 @@ export interface APIEntitiesGeoSiteStatus {
   design_management_action_uploads_verified_in_percentage?: string | undefined;
   design_management_repositories_synced_in_percentage?: string | undefined;
   design_management_repositories_verified_in_percentage?: string | undefined;
+  duo_workflows_session_files_synced_in_percentage?: string | undefined;
+  duo_workflows_session_files_verified_in_percentage?: string | undefined;
   group_uploads_synced_in_percentage?: string | undefined;
   group_uploads_verified_in_percentage?: string | undefined;
   group_wiki_repositories_synced_in_percentage?: string | undefined;
@@ -1489,6 +1515,12 @@ export interface APIEntitiesGeoSiteStatus {
   health_status?: string | undefined;
   missing_oauth_application?: boolean | undefined;
   db_replication_lag_seconds?: number | null | undefined;
+  logical_replication_enabled?: boolean | null | undefined;
+  logical_replication_subscriptions_count?: number | null | undefined;
+  logical_replication_subscriptions_down_count?: number | null | undefined;
+  logical_replication_subscriptions_disabled_count?: number | null | undefined;
+  logical_replication_subscription_errors_count?: number | null | undefined;
+  logical_replication_relations_not_ready_count?: number | null | undefined;
   replication_slots_max_retained_wal_bytes?: number | null | undefined;
   repositories_checked_count?: number | null | undefined;
   repositories_checked_failed_count?: number | null | undefined;
@@ -1509,10 +1541,14 @@ export interface APIEntitiesGeoSiteStatus {
 }
 /** Object that contains information on replication and verification status metrics for GitLab resources on Geo nodes. */
 export interface CreateGeoStatusRequestDataStatus {
+  /** If `true`, the secondary site receives its database through logical replication. */
+  logical_replication_enabled?: boolean | null | undefined;
   /** Number of logical replication subscriptions on the secondary site. */
   logical_replication_subscriptions_count?: number | null | undefined;
   /** Number of logical replication subscriptions that are missing, disabled, without an apply worker, or not receiving. */
   logical_replication_subscriptions_down_count?: number | null | undefined;
+  /** Number of logical replication subscriptions disabled on the secondary site. They also count as down. */
+  logical_replication_subscriptions_disabled_count?: number | null | undefined;
   /** Cumulative number of apply and sync errors of logical replication subscriptions. */
   logical_replication_subscription_errors_count?: number | null | undefined;
   /** Number of subscribed tables not yet synchronized. */
@@ -2952,6 +2988,17 @@ function __c22(j: number): any {
           design_management_repositories_verified_count: S.optional(S.NullOr(S.Number)),
           design_management_repositories_verification_failed_count: S.optional(S.NullOr(S.Number)),
           design_management_repositories_oldest_unsynced_time: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_checksum_total_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_checksummed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_checksum_failed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_synced_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_failed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_registry_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_verification_total_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_verified_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_verification_failed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_oldest_unsynced_time: S.optional(S.NullOr(S.Number)),
           group_uploads_count: S.optional(S.NullOr(S.Number)),
           group_uploads_checksum_total_count: S.optional(S.NullOr(S.Number)),
           group_uploads_checksummed_count: S.optional(S.NullOr(S.Number)),
@@ -3369,6 +3416,8 @@ function __c22(j: number): any {
           design_management_action_uploads_verified_in_percentage: S.optional(S.String),
           design_management_repositories_synced_in_percentage: S.optional(S.String),
           design_management_repositories_verified_in_percentage: S.optional(S.String),
+          duo_workflows_session_files_synced_in_percentage: S.optional(S.String),
+          duo_workflows_session_files_verified_in_percentage: S.optional(S.String),
           group_uploads_synced_in_percentage: S.optional(S.String),
           group_uploads_verified_in_percentage: S.optional(S.String),
           group_wiki_repositories_synced_in_percentage: S.optional(S.String),
@@ -3721,6 +3770,17 @@ function __c26(j: number): any {
           design_management_repositories_verified_count: S.optional(S.NullOr(S.Number)),
           design_management_repositories_verification_failed_count: S.optional(S.NullOr(S.Number)),
           design_management_repositories_oldest_unsynced_time: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_checksum_total_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_checksummed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_checksum_failed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_synced_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_failed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_registry_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_verification_total_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_verified_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_verification_failed_count: S.optional(S.NullOr(S.Number)),
+          duo_workflows_session_files_oldest_unsynced_time: S.optional(S.NullOr(S.Number)),
           group_uploads_count: S.optional(S.NullOr(S.Number)),
           group_uploads_checksum_total_count: S.optional(S.NullOr(S.Number)),
           group_uploads_checksummed_count: S.optional(S.NullOr(S.Number)),
@@ -4138,6 +4198,8 @@ function __c26(j: number): any {
           design_management_action_uploads_verified_in_percentage: S.optional(S.String),
           design_management_repositories_synced_in_percentage: S.optional(S.String),
           design_management_repositories_verified_in_percentage: S.optional(S.String),
+          duo_workflows_session_files_synced_in_percentage: S.optional(S.String),
+          duo_workflows_session_files_verified_in_percentage: S.optional(S.String),
           group_uploads_synced_in_percentage: S.optional(S.String),
           group_uploads_verified_in_percentage: S.optional(S.String),
           group_wiki_repositories_synced_in_percentage: S.optional(S.String),
@@ -4223,6 +4285,12 @@ function __c26(j: number): any {
           health_status: S.optional(S.String),
           missing_oauth_application: S.optional(S.Boolean),
           db_replication_lag_seconds: S.optional(S.NullOr(S.Number)),
+          logical_replication_enabled: S.optional(S.NullOr(S.Boolean)),
+          logical_replication_subscriptions_count: S.optional(S.NullOr(S.Number)),
+          logical_replication_subscriptions_down_count: S.optional(S.NullOr(S.Number)),
+          logical_replication_subscriptions_disabled_count: S.optional(S.NullOr(S.Number)),
+          logical_replication_subscription_errors_count: S.optional(S.NullOr(S.Number)),
+          logical_replication_relations_not_ready_count: S.optional(S.NullOr(S.Number)),
           replication_slots_max_retained_wal_bytes: S.optional(S.NullOr(S.Number)),
           repositories_checked_count: S.optional(S.NullOr(S.Number)),
           repositories_checked_failed_count: S.optional(S.NullOr(S.Number)),
@@ -4248,8 +4316,10 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          logical_replication_enabled: S.optional(S.NullOr(S.Boolean)),
           logical_replication_subscriptions_count: S.optional(S.NullOr(S.Number)),
           logical_replication_subscriptions_down_count: S.optional(S.NullOr(S.Number)),
+          logical_replication_subscriptions_disabled_count: S.optional(S.NullOr(S.Number)),
           logical_replication_subscription_errors_count: S.optional(S.NullOr(S.Number)),
           logical_replication_relations_not_ready_count: S.optional(S.NullOr(S.Number)),
           projects_count: S.optional(S.NullOr(S.Number)),

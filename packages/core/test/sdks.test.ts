@@ -10,8 +10,8 @@ import { describe, expect, test } from "vitest";
 
 const PACKAGES = join(import.meta.dirname, "..", "..");
 
-/** Library packages: no generated SDK, so none of the checks apply. `gcp` only re-exports `google`. */
-const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev", "gcp"]);
+/** Library packages: no generated SDK, so none of the checks apply. `gcp` and `microsoft-graph` only re-export `google` and `microsoft`. */
+const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev", "gcp", "microsoft-graph"]);
 
 const sdks = readdirSync(PACKAGES)
   .filter((name) => !LIBRARIES.has(name) && existsSync(join(PACKAGES, name, "package.json")))
@@ -25,6 +25,7 @@ const NO_OP_ERROR: Record<string, string> = {
   linear: "GraphQL Query SDK; errors are typed per root by core/graphql",
   s3: "hand-written protocols; CommonErrors (src/errors.ts) reads ParseError from AwsProtocol's type",
   railway: "GraphQL Query SDK; errors are typed per root by core/graphql",
+  shopify: "GraphQL Query SDK; errors are typed per root by core/graphql",
 };
 
 const read = (pkg: string, file: string): string | undefined => {

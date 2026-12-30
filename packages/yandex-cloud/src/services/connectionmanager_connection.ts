@@ -61,7 +61,7 @@ export type PostgreSQLClusterHostHealth =
   | (string & {});
 export interface PostgreSQLClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: PostgreSQLClusterHostRole | undefined;
   replicaType?: PostgreSQLClusterHostReplicaType | undefined;
   health?: PostgreSQLClusterHostHealth | undefined;
@@ -73,7 +73,7 @@ export interface PostgreSQLCluster {
 }
 export interface LockboxPasswordGenerationOptions {
   /** password length; by default, a reasonable length will be decided */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** whether at least one A..Z character is included in the password, true by default */
   includeUppercase?: boolean | undefined;
   /** whether at least one a..z character is included in the password, true by default */
@@ -126,7 +126,7 @@ export type MySQLClusterHostHealth =
   | (string & {});
 export interface MySQLClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: MySQLClusterHostRole | undefined;
   health?: MySQLClusterHostHealth | undefined;
 }
@@ -159,7 +159,7 @@ export type MongoDBClusterHostType =
   | (string & {});
 export interface MongoDBClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: MongoDBClusterHostRole | undefined;
   health?: MongoDBClusterHostHealth | undefined;
   type?: MongoDBClusterHostType | undefined;
@@ -190,8 +190,8 @@ export type ClickHouseClusterHostHealth =
 export interface ClickHouseClusterHost {
   host?: string | undefined;
   /** depends on tls params may vary as http or https */
-  httpPort?: string | undefined;
-  tcpPort?: string | undefined;
+  httpPort?: bigint | undefined;
+  tcpPort?: bigint | undefined;
   shardName?: string | undefined;
   health?: ClickHouseClusterHostHealth | undefined;
 }
@@ -223,7 +223,7 @@ export type KafkaClusterHostHealth =
   | (string & {});
 export interface KafkaClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   health?: KafkaClusterHostHealth | undefined;
 }
 export type KafkaClusterHostList = Array<KafkaClusterHost>;
@@ -263,7 +263,7 @@ export type RedisClusterHostHealth =
   | (string & {});
 export interface RedisClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: RedisClusterHostRole | undefined;
   health?: RedisClusterHostHealth | undefined;
   shardName?: string | undefined;
@@ -271,15 +271,16 @@ export interface RedisClusterHost {
 export type RedisClusterHostList = Array<RedisClusterHost>;
 export interface RedisCluster {
   hosts?: RedisClusterHostList | undefined;
-  sentinelPort?: string | undefined;
+  sentinelPort?: bigint | undefined;
   tlsParams?: TLSParams | undefined;
 }
 export type RedisAuthUserPasswordAuth = UserPasswordAuth;
 export type RedisAuth = PostgreSQLAuth;
+export type LongList = Array<bigint>;
 export interface RedisConnection {
   cluster?: RedisCluster | undefined;
   auth?: PostgreSQLAuth | undefined;
-  databases?: StringList | undefined;
+  databases?: LongList | undefined;
 }
 export type OpenSearchClusterHostHealth =
   | "HEALTH_UNSPECIFIED"
@@ -296,7 +297,7 @@ export type OpenSearchClusterHostGroupRole =
 export type OpenSearchClusterHostGroupRoleList = Array<OpenSearchClusterHostGroupRole>;
 export interface OpenSearchClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   health?: OpenSearchClusterHostHealth | undefined;
   roles?: OpenSearchClusterHostGroupRoleList | undefined;
 }
@@ -315,7 +316,7 @@ export interface OpenSearchConnection {
 }
 export interface TrinoClusterCoordinator {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 export interface TrinoCluster {
   coordinator?: TrinoClusterCoordinator | undefined;
@@ -335,7 +336,7 @@ export type ValkeyClusterHostHealth =
   | (string & {});
 export interface ValkeyClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: ValkeyClusterHostRole | undefined;
   health?: ValkeyClusterHostHealth | undefined;
   shardName?: string | undefined;
@@ -343,7 +344,7 @@ export interface ValkeyClusterHost {
 export type ValkeyClusterHostList = Array<ValkeyClusterHost>;
 export interface ValkeyCluster {
   hosts?: ValkeyClusterHostList | undefined;
-  sentinelPort?: string | undefined;
+  sentinelPort?: bigint | undefined;
   tlsParams?: TLSParams | undefined;
 }
 export type ValkeyAuthUserPasswordAuth = UserPasswordAuth;
@@ -354,7 +355,7 @@ export interface ValkeyConnection {
   /** When creating/updating Connection, the field "managed_cluster_id" is mutually exclusive with "cluster". */
   managedClusterId?: string | undefined;
   auth?: PostgreSQLAuth | undefined;
-  databases?: StringList | undefined;
+  databases?: LongList | undefined;
 }
 export type GreenplumClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA" | (string & {});
 export type GreenplumClusterHostHealth =
@@ -366,7 +367,7 @@ export type GreenplumClusterHostHealth =
   | (string & {});
 export interface GreenplumClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: GreenplumClusterHostRole | undefined;
   health?: GreenplumClusterHostHealth | undefined;
 }
@@ -399,7 +400,7 @@ export type StoreDocClusterHostType =
   | (string & {});
 export interface StoreDocClusterHost {
   host?: string | undefined;
-  port?: string | undefined;
+  port?: bigint | undefined;
   role?: StoreDocClusterHostRole | undefined;
   health?: StoreDocClusterHostHealth | undefined;
   type?: StoreDocClusterHostType | undefined;
@@ -573,7 +574,7 @@ export interface ListConnectionRequest {
   /** ID of the managed database cluster to filter connections. */
   mdbClusterId?: string | undefined;
   /** Maximum number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListConnectionResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter by connection name pattern or exact ID. */
@@ -629,7 +630,7 @@ export interface ListOperationsRequest {
   /** ID of the connection to list operations for. */
   connectionId?: string | undefined;
   /** Maximum number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for getting the next page of results. */
   pageToken?: string | undefined;
 }
@@ -884,7 +885,7 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          params: S.optional(__S(146, __c4, 18)),
+          params: S.optional(__S(147, __c4, 19)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -903,20 +904,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -929,7 +930,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folderId: S.optional(S.String),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LockboxSecretSpec" });
   }
@@ -943,7 +944,7 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          caCertificate: S.optional(S.String),
+          caCertificate: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TLSConfig" });
     case 3:
@@ -956,11 +957,13 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          role: S.optional(S.String),
-          replicaType: S.optional(S.String),
-          health: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          role: S.optional(S.String).pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
+          replicaType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("REPLICA_TYPE_UNSPECIFIED"),
+          ),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "PostgreSQLClusterHost" });
     case 5:
@@ -969,19 +972,19 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tlsParams: S.optional(__S(99, __c3, 3)),
-          hosts: S.optional(__S(101, __c3, 5)),
+          hosts: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PostgreSQLCluster" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           includeUppercase: S.optional(S.Boolean),
           includeLowercase: S.optional(S.Boolean),
           includeDigits: S.optional(S.Boolean),
           includePunctuation: S.optional(S.Boolean),
-          includedPunctuation: S.optional(S.String),
-          excludedPunctuation: S.optional(S.String),
+          includedPunctuation: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          excludedPunctuation: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LockboxPasswordGenerationOptions" });
     case 8:
@@ -990,21 +993,21 @@ function __c3(j: number): any {
           lockboxPasswordGenerationOptions: S.optional(
             __S(103, __c3, 7).pipe(T.SensitiveValue({})),
           ),
-          cookie: S.optional(S.String),
+          cookie: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PasswordGenerationOptions" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           lockboxSecretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          raw: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          raw: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(S.withDecodingDefaultKey("")),
           passwordGenerationOptions: S.optional(__S(104, __c3, 8).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "Password" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(S.String),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(105, __c3, 9).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "UserPasswordAuth" });
@@ -1020,18 +1023,18 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(__S(102, __c3, 6)),
-          managedClusterId: S.optional(S.String),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           auth: S.optional(__S(107, __c3, 11)),
-          databases: S.optional(__S(108, __c3, 12)),
+          databases: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PostgreSQLConnection" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          role: S.optional(S.String),
-          health: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          role: S.optional(S.String).pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "MySQLClusterHost" });
     case 15:
@@ -1040,26 +1043,26 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tlsParams: S.optional(__S(99, __c3, 3)),
-          hosts: S.optional(__S(111, __c3, 15)),
+          hosts: S.optional(__S(111, __c3, 15)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MySQLCluster" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(__S(112, __c3, 16)),
-          managedClusterId: S.optional(S.String),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           auth: S.optional(__S(107, __c3, 11)),
-          databases: S.optional(__S(108, __c3, 12)),
+          databases: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MySQLConnection" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          role: S.optional(S.String),
-          health: S.optional(S.String),
-          type: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          role: S.optional(S.String).pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "MongoDBClusterHost" });
     case 19:
@@ -1067,7 +1070,7 @@ function __c3(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          hosts: S.optional(__S(115, __c3, 19)),
+          hosts: S.optional(__S(115, __c3, 19)).pipe(S.withDecodingDefaultKey([])),
           tlsParams: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "MongoDBCluster" });
@@ -1075,26 +1078,26 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userPassword: S.optional(__S(106, __c3, 10).pipe(T.SensitiveValue({}))),
-          authSource: S.optional(S.String),
+          authSource: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MongoDBAuth" });
     case 22:
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(__S(116, __c3, 20)),
-          managedClusterId: S.optional(S.String),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           auth: S.optional(__S(117, __c3, 21)),
-          databases: S.optional(__S(108, __c3, 12)),
+          databases: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MongoDBConnection" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          httpPort: S.optional(S.String),
-          tcpPort: S.optional(S.String),
-          shardName: S.optional(S.String),
-          health: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          httpPort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          tcpPort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          shardName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "ClickHouseClusterHost" });
     case 24:
@@ -1102,8 +1105,8 @@ function __c3(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          shardNames: S.optional(__S(108, __c3, 12)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          shardNames: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickHouseClusterShardGroup" });
     case 26:
@@ -1112,25 +1115,25 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tlsParams: S.optional(__S(99, __c3, 3)),
-          hosts: S.optional(__S(120, __c3, 24)),
-          shardGroups: S.optional(__S(122, __c3, 26)),
+          hosts: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
+          shardGroups: S.optional(__S(122, __c3, 26)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickHouseCluster" });
     case 28:
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(__S(123, __c3, 27)),
-          managedClusterId: S.optional(S.String),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           auth: S.optional(__S(107, __c3, 11)),
-          databases: S.optional(__S(108, __c3, 12)),
+          databases: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickHouseConnection" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          health: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "KafkaClusterHost" });
     case 30:
@@ -1138,7 +1141,7 @@ function __c3(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          hosts: S.optional(__S(126, __c3, 30)),
+          hosts: S.optional(__S(126, __c3, 30)).pipe(S.withDecodingDefaultKey([])),
           tlsParams: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "KafkaCluster" });
@@ -1151,9 +1154,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(S.String),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(__S(105, __c3, 9).pipe(T.SensitiveValue({}))),
-          supportedMechanisms: S.optional(__S(128, __c4, 0)),
+          supportedMechanisms: S.optional(__S(128, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "KafkaSaslSecurity" });
     case 2:
@@ -1167,18 +1170,18 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(__S(127, __c3, 31)),
-          managedClusterId: S.optional(S.String),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           auth: S.optional(__S(130, __c4, 2)),
         }),
       ).annotate({ identifier: "KafkaConnection" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          role: S.optional(S.String),
-          health: S.optional(S.String),
-          shardName: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          role: S.optional(S.String).pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
+          shardName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RedisClusterHost" });
     case 5:
@@ -1186,92 +1189,96 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          hosts: S.optional(__S(133, __c4, 5)),
-          sentinelPort: S.optional(S.String),
+          hosts: S.optional(__S(133, __c4, 5)).pipe(S.withDecodingDefaultKey([])),
+          sentinelPort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           tlsParams: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "RedisCluster" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cluster: S.optional(__S(134, __c4, 6)),
-          auth: S.optional(__S(107, __c3, 11)),
-          databases: S.optional(__S(108, __c3, 12)),
-        }),
-      ).annotate({ identifier: "RedisConnection" });
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          health: S.optional(S.String),
-          roles: S.optional(__S(128, __c4, 0)),
+          cluster: S.optional(__S(134, __c4, 6)),
+          auth: S.optional(__S(107, __c3, 11)),
+          databases: S.optional(__S(135, __c4, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "OpenSearchClusterHost" });
+      ).annotate({ identifier: "RedisConnection" });
     case 9:
-      return S.Array(__S(136, __c4, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          hosts: S.optional(__S(137, __c4, 9)),
-          tlsParams: S.optional(__S(99, __c3, 3)),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          health: S.optional(S.String).pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
+          roles: S.optional(__S(128, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "OpenSearchCluster" });
+      ).annotate({ identifier: "OpenSearchClusterHost" });
+    case 10:
+      return S.Array(__S(137, __c4, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(138, __c4, 10)),
-          managedClusterId: S.optional(S.String),
-          auth: S.optional(__S(107, __c3, 11)),
+          hosts: S.optional(__S(138, __c4, 10)).pipe(S.withDecodingDefaultKey([])),
+          tlsParams: S.optional(__S(99, __c3, 3)),
         }),
-      ).annotate({ identifier: "OpenSearchConnection" });
+      ).annotate({ identifier: "OpenSearchCluster" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.String),
+          cluster: S.optional(__S(139, __c4, 11)),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          auth: S.optional(__S(107, __c3, 11)),
         }),
-      ).annotate({ identifier: "TrinoClusterCoordinator" });
+      ).annotate({ identifier: "OpenSearchConnection" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          coordinator: S.optional(__S(140, __c4, 12)),
-          tlsParams: S.optional(__S(99, __c3, 3)),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
-      ).annotate({ identifier: "TrinoCluster" });
+      ).annotate({ identifier: "TrinoClusterCoordinator" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(141, __c4, 13)),
-          auth: S.optional(__S(107, __c3, 11)),
+          coordinator: S.optional(__S(141, __c4, 13)),
+          tlsParams: S.optional(__S(99, __c3, 3)),
         }),
-      ).annotate({ identifier: "TrinoConnection" });
+      ).annotate({ identifier: "TrinoCluster" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(134, __c4, 6)),
-          managedClusterId: S.optional(S.String),
+          cluster: S.optional(__S(142, __c4, 14)),
           auth: S.optional(__S(107, __c3, 11)),
-          databases: S.optional(__S(108, __c3, 12)),
         }),
-      ).annotate({ identifier: "ValkeyConnection" });
+      ).annotate({ identifier: "TrinoConnection" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          coordinatorHosts: S.optional(__S(111, __c3, 15)),
-          tlsParams: S.optional(__S(99, __c3, 3)),
+          cluster: S.optional(__S(134, __c4, 6)),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          auth: S.optional(__S(107, __c3, 11)),
+          databases: S.optional(__S(135, __c4, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "GreenplumCluster" });
+      ).annotate({ identifier: "ValkeyConnection" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(144, __c4, 16)),
-          managedClusterId: S.optional(S.String),
+          coordinatorHosts: S.optional(__S(111, __c3, 15)).pipe(S.withDecodingDefaultKey([])),
+          tlsParams: S.optional(__S(99, __c3, 3)),
+        }),
+      ).annotate({ identifier: "GreenplumCluster" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          cluster: S.optional(__S(145, __c4, 17)),
+          managedClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           auth: S.optional(__S(107, __c3, 11)),
-          databases: S.optional(__S(108, __c3, 12)),
+          databases: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GreenplumConnection" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           postgresql: S.optional(__S(109, __c3, 13)),
@@ -1279,11 +1286,11 @@ function __c4(j: number): any {
           mongodb: S.optional(__S(118, __c3, 22)),
           clickhouse: S.optional(__S(124, __c3, 28)),
           kafka: S.optional(__S(131, __c4, 3)),
-          redis: S.optional(__S(135, __c4, 7)),
-          opensearch: S.optional(__S(139, __c4, 11)),
-          trino: S.optional(__S(142, __c4, 14)),
-          valkey: S.optional(__S(143, __c4, 15)),
-          greenplum: S.optional(__S(145, __c4, 17)),
+          redis: S.optional(__S(136, __c4, 8)),
+          opensearch: S.optional(__S(140, __c4, 12)),
+          trino: S.optional(__S(143, __c4, 15)),
+          valkey: S.optional(__S(144, __c4, 16)),
+          greenplum: S.optional(__S(146, __c4, 18)),
           storedoc: S.optional(__S(118, __c3, 22)),
         }),
       ).annotate({ identifier: "ConnectionParams" });
@@ -1328,9 +1335,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          version: S.String,
-          newestVersion: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          newestVersion: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LockboxSecret" });
     case 1:
@@ -1338,16 +1345,16 @@ function __c7(j: number): any {
         S.Struct({
           lockboxSecret: S.optional(__S(224, __c7, 0).pipe(T.SensitiveValue({}))),
           lockboxSecretSpec: S.optional(__S(64, __c2, 0)),
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(96, __c3, 0),
-          createdBy: S.String,
-          params: S.optional(__S(146, __c4, 18)),
-          isManaged: S.Boolean,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          params: S.optional(__S(147, __c4, 19)),
+          isManaged: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           canUse: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetConnectionResponse" });
@@ -1360,7 +1367,7 @@ function __c8(j: number): any {
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
           mdbClusterId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           namePatternOrId: S.optional(S.String.pipe(T.Query())),
           authorId: S.optional(S.String.pipe(T.Query())),
@@ -1382,8 +1389,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connection: __S(257, __c8, 1),
-          nextPageToken: S.String,
+          connection: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConnectionResponse" });
   }
@@ -1394,7 +1401,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectionId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1410,8 +1417,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(289, __c9, 1),
-          nextPageToken: S.String,
+          operations: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1443,7 +1450,7 @@ function __c11(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          params: S.optional(__S(146, __c4, 18)),
+          params: S.optional(__S(147, __c4, 19)),
         }).pipe(
           T.Http({
             method: "PATCH",

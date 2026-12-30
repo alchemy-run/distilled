@@ -1,0 +1,230 @@
+{
+  "description": "Give every lead generation form operation the full form fields and legal disclosures. Archiving a form means sending it back whole, as the get operations return it (https://developers.snap.com/api/marketing-api/Ads-API/lead-generation-ads, \"Archive a Lead Generation Form\", mirror e560473), but the converter types `form_fields` from each operation's own example, and most show only `type`. A form read and sent back would lose its custom questions, option routing and consent fields. It also gives `legal_disclosures` the attributes of the form itself, since both tables have `title` and `description`. The members and types are those of the same page's tables \"Form Field Properties\", \"Custom Form Field Properties\", \"Preferred Choice Options\", \"Conditional Questions\" and \"Legal Disclosure Properties\", and of its examples.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormChoiceOption",
+      "value": {
+        "type": "structure",
+        "members": {
+          "choice_description": {
+            "target": "smithy.api#String"
+          },
+          "option_preferred_status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "PREFERRED, NOT_PREFERRED or DISQUALIFIED."
+            }
+          },
+          "next_node_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "What shows after the user selects this option."
+            }
+          },
+          "next_field_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The field_id of the question that shows next."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormChoiceOptionList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.snapchat.ads#LeadGenerationFormChoiceOption"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormChoiceDescriptionList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormCustomFieldProperties",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Type of the form field."
+            }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Description of the question being asked"
+            }
+          },
+          "multiple_choice_descriptions": {
+            "target": "com.snapchat.ads#LeadGenerationFormChoiceDescriptionList"
+          },
+          "multiple_choice_options": {
+            "target": "com.snapchat.ads#LeadGenerationFormChoiceOptionList",
+            "traits": {
+              "smithy.api#documentation": "List of multiple choice options available for users to answer."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormField",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Type of the form field."
+            }
+          },
+          "is_required": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the user must answer this question before they can submit the form."
+            }
+          },
+          "custom_form_field_properties": {
+            "target": "com.snapchat.ads#LeadGenerationFormCustomFieldProperties",
+            "traits": {
+              "smithy.api#documentation": "Properties of a custom question."
+            }
+          },
+          "field_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "An ID that you choose for the form field. Other questions use it to route to this question."
+            }
+          },
+          "default_next_node_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "What shows after the user answers this question."
+            }
+          },
+          "default_next_field_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The field_id of the question that shows next."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormConsentField",
+      "value": {
+        "type": "structure",
+        "members": {
+          "consent_description": {
+            "target": "smithy.api#String"
+          },
+          "required": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormConsentFieldList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.snapchat.ads#LeadGenerationFormConsentField"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#LeadGenerationFormLegalDisclosures",
+      "value": {
+        "type": "structure",
+        "members": {
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Title of the legal disclosure."
+            }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A description of the terms that the user must agree to."
+            }
+          },
+          "consent_form_fields": {
+            "target": "com.snapchat.ads#LeadGenerationFormConsentFieldList",
+            "traits": {
+              "smithy.api#documentation": "Description of the consent needed and if it is required."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#GetLeadGenerationFormUsingLeadGenerationIdResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList/member/target",
+      "value": "com.snapchat.ads#LeadGenerationFormField"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#GetLeadGenerationFormUsingLeadGenerationIdResponseLeadGenerationFormsItemLeadGenerationForm/members/legal_disclosures/target",
+      "value": "com.snapchat.ads#LeadGenerationFormLegalDisclosures"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList/member/target",
+      "value": "com.snapchat.ads#LeadGenerationFormField"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#GetLeadGenerationFormsUnderAdAccountResponseLeadGenerationFormsItemLeadGenerationForm/members/legal_disclosures/target",
+      "value": "com.snapchat.ads#LeadGenerationFormLegalDisclosures"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#ArchiveLeadGenerationFormRequestLeadGenerationFormsItemFormFieldsList/member/target",
+      "value": "com.snapchat.ads#LeadGenerationFormField"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#ArchiveLeadGenerationFormRequestLeadGenerationFormsItem/members/legal_disclosures/target",
+      "value": "com.snapchat.ads#LeadGenerationFormLegalDisclosures"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#ArchiveLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationFormFormFieldsList/member/target",
+      "value": "com.snapchat.ads#LeadGenerationFormField"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#ArchiveLeadGenerationFormResponseLeadGenerationFormsItemLeadGenerationForm/members/legal_disclosures/target",
+      "value": "com.snapchat.ads#LeadGenerationFormLegalDisclosures"
+    }
+  ]
+}

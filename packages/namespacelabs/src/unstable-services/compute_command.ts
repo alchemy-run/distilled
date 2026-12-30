@@ -80,7 +80,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -244,9 +244,9 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          stdout: S.String,
-          stderr: S.String,
-          exitCode: S.Number,
+          stdout: S.String.pipe(S.withDecodingDefaultKey("")),
+          stderr: S.String.pipe(S.withDecodingDefaultKey("")),
+          exitCode: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "RunCommandSyncResponse" });
   }

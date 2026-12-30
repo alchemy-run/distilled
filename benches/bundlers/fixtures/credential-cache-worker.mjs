@@ -22,7 +22,7 @@ import {
 import {
   Credentials as GraphCredentials,
   fromClientSecret as graphClientSecret,
-} from "../../../packages/microsoft-graph/src/credentials.ts";
+} from "../../../packages/microsoft/src/credentials.ts";
 
 const fetches = {};
 const caches = {};

@@ -67,7 +67,7 @@ export interface StoragePartition {
   /** Partition type. */
   type?: StoragePartitionType | undefined;
   /** Size of the storage partition. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Storage mount point. */
   mountPoint?: string | undefined;
 }
@@ -81,7 +81,7 @@ export interface Disk {
   /** Type of the disk drive. */
   type?: DiskDriveType | undefined;
   /** Size of the disk. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 /** RaidType represents different RAID configurations. */
 export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
@@ -119,13 +119,14 @@ export interface OsSettings {
   /** List of storages. If not specified, the default value based on the selected configuration will be used as the field value. */
   storages?: StorageList | undefined;
 }
+export type StringList = Array<string>;
 export interface VLANSubinterface {
   /** ID of the private subnet which is used as tagged subnet for interface. */
   taggedSubnetId?: string | undefined;
   /** IPv4 address that is assigned to the VLAN subinterface. */
   ipAddress?: string | undefined;
   /** Limit of MAC addresses in the tagged subnet. */
-  macLimit?: string | undefined;
+  macLimit?: bigint | undefined;
 }
 export type VLANSubinterfaceList = Array<VLANSubinterface>;
 export interface PrivateNetworkInterface {
@@ -134,7 +135,7 @@ export interface PrivateNetworkInterface {
   /** IPv4 address that is assigned to the server for this network interface. */
   ipAddress?: string | undefined;
   /** Limit of MAC addresses in the native subnet. */
-  macLimit?: string | undefined;
+  macLimit?: bigint | undefined;
   /** Array of VLAN subinterfaces. Additional tagged subnets for the interface. */
   vlanSubinterfaces?: VLANSubinterfaceList | undefined;
 }
@@ -165,7 +166,7 @@ export interface PublicNetworkInterface {
   /** ID of the public subnet which is used as native subnet for interface. */
   nativeSubnetId?: string | undefined;
   /** Limit of MAC addresses in the native subnet. */
-  macLimit?: string | undefined;
+  macLimit?: bigint | undefined;
   /** Internet traffic plan. Defines how much data can be transfered with server interface. */
   internetTrafficPlan?: InternetTrafficPlan | undefined;
   /** Use existing native subnet. */
@@ -178,6 +179,8 @@ export interface NetworkInterface {
   networkInterfaceId?: string | undefined;
   /** MAC address that is assigned to the network interface. */
   macAddress?: string | undefined;
+  /** MAC addresses of the physical ports in the link aggregation group (LAG). */
+  lagMacAddresses?: StringList | undefined;
   /** Private interface. */
   privateInterface?: PrivateNetworkInterface | undefined;
   /** Public interface. */
@@ -201,28 +204,28 @@ export interface UserCPU {
   /** Vendor of the CPU. */
   vendor?: string | undefined;
   /** Number of physical cores per CPU (socket). */
-  physicalCores?: string | undefined;
+  physicalCores?: bigint | undefined;
   /** Frequency of the CPU in megahertz (MHz). */
-  frequencyMhz?: string | undefined;
+  frequencyMhz?: bigint | undefined;
   /** Number of cpu. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Number of threads (logical cores) per CPU (socket). */
-  threads?: string | undefined;
+  threads?: bigint | undefined;
 }
 export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
   type?: DiskDriveType | undefined;
   /** Number of disk drives. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Size of a single disk drive. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type DiskDriveConfigurationList = Array<DiskDriveConfiguration>;
 export interface UserRAM {
   /** ID of the RAM from configurator. */
   id?: string | undefined;
   /** Ram size. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 /** Mode of the network interface. */
 export type ConfigurationNetworkInterfaceInterfaceMode =
@@ -235,7 +238,7 @@ export type ConfigurationNetworkInterfaceInterfaceModeList =
 /** MC-LAG aggregation options for the network interface. */
 export interface ConfigurationNetworkInterfaceMCLagAggregationOptions {
   /** Number of interfaces in the MC-LAG aggregation. */
-  interfaceCount?: string | undefined;
+  interfaceCount?: bigint | undefined;
 }
 export interface ConfigurationNetworkInterface {
   /** Id of the network interface Not used while creating interfaces */
@@ -245,7 +248,7 @@ export interface ConfigurationNetworkInterface {
   /** Id of the configuration */
   configurationId?: string | undefined;
   /** Link speed in gigabits per second */
-  linkSpeedGbps?: string | undefined;
+  linkSpeedGbps?: bigint | undefined;
   /** Available modes for the network interface */
   availableModes?: ConfigurationNetworkInterfaceInterfaceModeList | undefined;
   /** MC-LAG configuration options for aggregated interfaces */
@@ -285,6 +288,8 @@ export interface UserConfiguration {
   deviceId?: string | undefined;
   /** Type of server determined by the selected configuration. Ignored on input. */
   serverType?: ServerType | undefined;
+  /** ID of the product selected for the server order. Use the key of a configuration label of type `server_product`. Leave empty to order a general-purpose server. */
+  serverProductId?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** A Server resource. */
@@ -487,7 +492,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -521,7 +526,7 @@ export interface ListServerOperationsRequest {
   /** ID of the server to list operations for. To get the server ID, use a [ServerService.List] request. */
   serverId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListServerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListServerOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -559,7 +564,7 @@ export interface ListServersRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListServerResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListServerResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `serverId`, `createTime`, `updateTime`. Default order: `serverId asc`. */
@@ -1146,20 +1151,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1170,125 +1175,151 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          taggedSubnetId: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          macLimit: S.optional(S.String),
+          taggedSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VLANSubinterface" });
-    case 1:
-      return S.Array(__S(64, __c2, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nativeSubnetId: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          macLimit: S.optional(S.String),
-          vlanSubinterfaces: S.optional(__S(65, __c2, 1)),
-        }),
-      ).annotate({ identifier: "PrivateNetworkInterface" });
+      return S.Array(__S(65, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          subnetId: S.optional(S.String),
+          nativeSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          vlanSubinterfaces: S.optional(__S(66, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "PublicNetworkInterfaceNativeSubnet" });
+      ).annotate({ identifier: "PrivateNetworkInterface" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          addressingType: S.optional(S.String),
+          subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "PublicNetworkInterfaceNewNativeSubnet" });
+      ).annotate({ identifier: "PublicNetworkInterfaceNativeSubnet" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ipAddress: S.optional(S.String),
-          nativeSubnetId: S.optional(S.String),
-          macLimit: S.optional(S.String),
-          internetTrafficPlan: S.optional(S.String),
-          nativeSubnet: S.optional(__S(67, __c2, 3)),
-          newNativeSubnet: S.optional(__S(68, __c2, 4)),
+          addressingType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ADDRESSING_TYPE_UNSPECIFIED"),
+          ),
         }),
-      ).annotate({ identifier: "PublicNetworkInterface" });
+      ).annotate({ identifier: "PublicNetworkInterfaceNewNativeSubnet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          networkInterfaceId: S.optional(S.String),
-          macAddress: S.optional(S.String),
-          privateInterface: S.optional(__S(66, __c2, 2)),
-          publicInterface: S.optional(__S(69, __c2, 5)),
-          configurationNetworkInterfaceId: S.optional(S.String),
+          ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nativeSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          internetTrafficPlan: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INTERNET_TRAFFIC_PLAN_UNSPECIFIED"),
+          ),
+          nativeSubnet: S.optional(__S(68, __c2, 4)),
+          newNativeSubnet: S.optional(__S(69, __c2, 5)),
         }),
-      ).annotate({ identifier: "NetworkInterface" });
+      ).annotate({ identifier: "PublicNetworkInterface" });
     case 7:
-      return S.Array(__S(70, __c2, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          vendor: S.optional(S.String),
-          physicalCores: S.optional(S.String),
-          frequencyMhz: S.optional(S.String),
-          count: S.optional(S.String),
-          threads: S.optional(S.String),
+          networkInterfaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          macAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          lagMacAddresses: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          privateInterface: S.optional(__S(67, __c2, 3)),
+          publicInterface: S.optional(__S(70, __c2, 6)),
+          configurationNetworkInterfaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "UserCPU" });
+      ).annotate({ identifier: "NetworkInterface" });
+    case 8:
+      return S.Array(__S(71, __c2, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          count: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          vendor: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          physicalCores: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          frequencyMhz: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          threads: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+        }),
+      ).annotate({ identifier: "UserCPU" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DiskDriveConfiguration" });
-    case 10:
-      return S.Array(__S(73, __c2, 9));
     case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "UserRAM" });
-    case 12:
-      return S.Array(S.String);
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          interfaceCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConfigurationNetworkInterfaceMCLagAggregationOptions" });
+      return S.Array(S.String);
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          configurationId: S.optional(S.String),
-          linkSpeedGbps: S.optional(S.String),
-          availableModes: S.optional(__S(76, __c2, 12)),
-          mcLagOptions: S.optional(__S(77, __c2, 13)),
-          mainMode: S.optional(S.String),
+          interfaceCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
-      ).annotate({ identifier: "ConfigurationNetworkInterface" });
+      ).annotate({ identifier: "ConfigurationNetworkInterfaceMCLagAggregationOptions" });
     case 15:
-      return S.Array(__S(78, __c2, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
-          configurationId: S.optional(S.String),
-          name: S.optional(S.String),
-          cpu: S.optional(__S(72, __c2, 8)),
-          diskDrives: S.optional(__S(74, __c2, 10)),
-          ram: S.optional(__S(75, __c2, 11)),
-          networkInterfaces: S.optional(__S(79, __c2, 15)),
-          mountingAvailability: S.optional(S.String),
-          deviceId: S.optional(S.String),
-          serverType: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          linkSpeedGbps: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          availableModes: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
+          mcLagOptions: S.optional(__S(78, __c2, 14)),
+          mainMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INTERFACE_MODE_UNSPECIFIED"),
+          ),
+        }),
+      ).annotate({ identifier: "ConfigurationNetworkInterface" });
+    case 16:
+      return S.Array(__S(79, __c2, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cpu: S.optional(__S(73, __c2, 9)),
+          diskDrives: S.optional(__S(75, __c2, 11)).pipe(S.withDecodingDefaultKey([])),
+          ram: S.optional(__S(76, __c2, 12)),
+          networkInterfaces: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
+          mountingAvailability: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MOUNTING_AVAILABILITY_UNSPECIFIED"),
+          ),
+          deviceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serverType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SERVER_TYPE_UNSPECIFIED"),
+          ),
+          serverProductId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UserConfiguration" });
-    case 17:
+    case 18:
       return S.Record(S.String, S.String);
   }
 }
@@ -1297,17 +1328,21 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secretId: S.optional(S.String),
-          versionId: S.optional(S.String),
-          key: S.optional(S.String),
+          secretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LockboxSecret" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
-          mountPoint: S.optional(S.String),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED"),
+          ),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          mountPoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StoragePartition" });
     case 2:
@@ -1315,9 +1350,11 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "Disk" });
     case 4:
@@ -1325,14 +1362,14 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          disks: S.optional(__S(100, __c3, 4)),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("RAID_TYPE_UNSPECIFIED")),
+          disks: S.optional(__S(100, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Raid" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          partitions: S.optional(__S(98, __c3, 2)),
+          partitions: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
           disk: S.optional(__S(99, __c3, 3)),
           raid: S.optional(__S(101, __c3, 5)),
         }),
@@ -1342,13 +1379,13 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          imageId: S.optional(S.String),
-          sshPublicKey: S.optional(S.String),
+          imageId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sshPublicKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           sshPublicKeyText: S.optional(S.String),
           userSshId: S.optional(S.String),
           passwordPlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
           passwordLockboxSecret: S.optional(__S(96, __c3, 0).pipe(T.SensitiveValue({}))),
-          storages: S.optional(__S(103, __c3, 7)),
+          storages: S.optional(__S(103, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "OsSettings" });
   }
@@ -1358,26 +1395,28 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serverId: S.optional(S.String),
-          cloudId: S.optional(S.String),
-          folderId: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          hardwarePoolId: S.optional(S.String),
-          state: S.optional(S.String),
+          serverId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          hardwarePoolId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           osSettings: S.optional(__S(104, __c3, 8)),
           rentalPeriodStartTime: S.optional(S.String),
-          rentalPeriodId: S.optional(S.String),
-          nextRentalPeriodId: S.optional(S.String),
+          rentalPeriodId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nextRentalPeriodId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rentalPeriodEndTime: S.optional(S.String),
-          networkInterfaces: S.optional(__S(71, __c2, 7)),
-          prolongationState: S.optional(S.String),
-          disks: S.optional(__S(100, __c3, 4)),
-          customConfiguration: S.optional(__S(80, __c2, 16)),
+          networkInterfaces: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          prolongationState: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PROLONGATION_STATE_UNSPECIFIED"),
+          ),
+          disks: S.optional(__S(100, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
+          customConfiguration: S.optional(__S(81, __c2, 17)),
           stockConfigurationId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(81, __c2, 17)),
+          annotations: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "Server" });
   }
@@ -1542,26 +1581,28 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serverId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          hardwarePoolId: S.String,
-          state: S.String,
+          serverId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          hardwarePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           osSettings: S.optional(__S(104, __c3, 8)),
           rentalPeriodStartTime: S.optional(S.String),
-          rentalPeriodId: S.String,
-          nextRentalPeriodId: S.String,
+          rentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
+          nextRentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
           rentalPeriodEndTime: S.optional(S.String),
-          networkInterfaces: __S(71, __c2, 7),
-          prolongationState: S.String,
-          disks: __S(100, __c3, 4),
-          customConfiguration: S.optional(__S(80, __c2, 16)),
+          networkInterfaces: __S(72, __c2, 8).pipe(S.withDecodingDefaultKey([])),
+          prolongationState: S.String.pipe(
+            S.withDecodingDefaultKey("PROLONGATION_STATE_UNSPECIFIED"),
+          ),
+          disks: __S(100, __c3, 4).pipe(S.withDecodingDefaultKey([])),
+          customConfiguration: S.optional(__S(81, __c2, 17)),
           stockConfigurationId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(81, __c2, 17),
+          annotations: __S(82, __c2, 18).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetServerResponse" });
   }
@@ -1572,7 +1613,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1586,8 +1627,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1603,16 +1644,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(480, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1625,7 +1666,7 @@ function __c16(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           serverId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1641,8 +1682,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(513, __c16, 1),
-          nextPageToken: S.String,
+          operations: __S(513, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListServerOperationsResponse" });
   }
@@ -1654,7 +1695,7 @@ function __c17(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1672,8 +1713,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          servers: __S(545, __c17, 1),
-          nextPageToken: S.String,
+          servers: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListServersResponse" });
   }

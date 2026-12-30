@@ -103,7 +103,7 @@ export class Gone
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410 }],
   )
 {
@@ -126,7 +126,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -143,7 +143,7 @@ export class ProfileNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/code": "profile_not_found" } }],
   )
 {
@@ -161,7 +161,7 @@ export class SessionEnded
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410, body: { "/error/code": "session_ended" } }],
   )
 {
@@ -2466,6 +2466,8 @@ export type CreateSessionRequestUseProxyCase0Case1 =
 export type CreateSessionRequestUseProxyCase0 = boolean | CreateSessionRequestUseProxyCase0Case1;
 export type CreateSessionRequestUseProxy = CreateSessionRequestUseProxyCase0 | unknown;
 export interface CreateSessionRequest {
+  /** A unique value of 1-128 characters, the same on every retry of one create. A retry with the same key and body returns the first request's session, with 201 and the header `Idempotent-Replayed: true`. While the first request runs, a retry gets 409 `idempotency_in_progress` with Retry-After; the same key with a different body gets 422 `idempotency_key_reused`. Keys belong to your organization and are kept 24 hours. */
+  idempotencyKey?: string | undefined;
   /** Block ads in the browser session. Default is true. */
   blockAds?: boolean | undefined;
   /** PEM-encoded root CA certificates to trust in this session. THIS IS CURRENTLY AN EXPERIMENTAL FEATURE. */
@@ -2520,7 +2522,7 @@ export interface CreateSessionRequest {
   stealth?: CreateSessionRequestStealth | undefined;
   /** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
   stealthConfig?: CreateSessionRequestStealthConfig | undefined;
-  /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). On Launch and Scale, a value over the plan's maximum runs at the maximum; the response's `timeout` shows the value used. */
+  /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). A value over the plan's maximum is rejected with `session_timeout_exceeded`. */
   timeout?: number | undefined;
   useProxy?: CreateSessionRequestUseProxy | undefined;
   /** Custom user agent string for the browser session */
@@ -3735,6 +3737,8 @@ export interface RunCommandsRequestObserve {
 export interface RunCommandsRequest {
   /** Session ID */
   sessionId: string;
+  /** A random value. A retry with the same key returns the stored result. */
+  idempotencyKey?: string | undefined;
   /** The next value from your last response. A retry with the same after and commands runs only once. */
   after?: string | undefined;
   /** One command, or an array of up to 50. They run in order and stop at the first failure. Commands that already ran are not undone. */
@@ -4380,6 +4384,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           blockAds: S.optional(S.Boolean),
           caCertificates: S.optional(__S(544, __c34, 0)),
           concurrency: S.optional(S.Number),
@@ -5047,6 +5054,9 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           after: S.optional(S.String),
           commands: S.Unknown,
           observe: S.optional(__S(480, __c30, 0)),

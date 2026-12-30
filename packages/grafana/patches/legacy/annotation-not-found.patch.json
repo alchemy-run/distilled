@@ -1,0 +1,29 @@
+{
+  "description": "`GET`, `PUT` and `DELETE /api/annotations/{annotation_id}` list no 404, but an unknown id (`999`) answers 404 `{\"message\":\"Resource not found\",\"title\":\"Not found\"}` on Grafana 13.4.0 (OSS, 2026-12-18). The three operations get the model's `NotFound`, as `PatchAnnotation` already has.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#GetAnnotationByID/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.api#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateAnnotation/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#DeleteAnnotationByID/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    }
+  ]
+}

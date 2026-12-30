@@ -391,6 +391,11 @@ export interface InvokeA11yNodeRequest {
   value?: string | null | undefined;
 }
 export interface InvokeA11yNodeResponse {}
+export interface KeyboardDownRequest {
+  /** The key name, as for `keyboard/key`; modifiers (`shift`, `ctrl`, `alt`, `cmd`) included. */
+  key: string;
+}
+export interface KeyboardDownResponse {}
 export interface KeyboardHotkeyRequest {
   /** `+`-delimited chord string. */
   keys: string;
@@ -412,6 +417,11 @@ export interface KeyboardTypeRequest {
   text: string;
 }
 export interface KeyboardTypeResponse {}
+export interface KeyboardUpRequest {
+  /** The key name, as for `keyboard/key`; modifiers (`shift`, `ctrl`, `alt`, `cmd`) included. */
+  key: string;
+}
+export interface KeyboardUpResponse {}
 export interface ListRecordingsRequest {}
 /** The current and retained recordings. */
 export type ComputerUseRecordingsResponseRecordingsList = Array<ComputerUseRecording>;
@@ -420,11 +430,17 @@ export interface ComputerUseRecordingsResponse {
   /** The current and retained recordings. */
   recordings: ComputerUseRecordingsResponseRecordingsList;
 }
+/** Modifier key names held down during the clicks and released afterwards, with the same names as `keyboard/key` modifiers. A modifier already held through `keyboard/down` stays held. */
+export type MouseClickRequestModifiersList = Array<string>;
 export interface MouseClickRequest {
   /** Button name (`left`, `middle`, `right`). Omitted = `left`. */
   button?: string | undefined;
-  /** Whether to double-click instead of single-clicking. */
+  /** Number of clicks, 1 to 10 (3 selects a line in most applications). Takes precedence over `double`. Omitted = 2 when `double` is true, otherwise 1. */
+  clicks?: number | null | undefined;
+  /** Whether to double-click instead of single-clicking. Ignored when `clicks` is set. */
   double?: boolean | undefined;
+  /** Modifier key names held down during the clicks and released afterwards, with the same names as `keyboard/key` modifiers. A modifier already held through `keyboard/down` stays held. */
+  modifiers?: MouseClickRequestModifiersList | undefined;
   /** Target X coordinate in desktop pixels. */
   x: number;
   /** Target Y coordinate in desktop pixels. */
@@ -437,6 +453,16 @@ export interface ComputerUsePoint {
   /** Vertical desktop coordinate. */
   y: number;
 }
+export interface MouseDownRequest {
+  /** Button name (`left`, `middle`, `right`). Omitted = `left`. */
+  button?: string | undefined;
+  /** X coordinate in desktop pixels to move to first. Requires `y`; omit both to use the current pointer position. */
+  x?: number | null | undefined;
+  /** Y coordinate in desktop pixels to move to first. Requires `x`. */
+  y?: number | null | undefined;
+}
+/** Modifier key names held down during the drag and released afterwards, with the same names as `keyboard/key` modifiers. A modifier already held through `keyboard/down` stays held. */
+export type MouseDragRequestModifiersList = Array<string>;
 export interface MouseDragRequest {
   /** Button name (`left`, `middle`, `right`). Omitted = `left`. */
   button?: string | undefined;
@@ -444,17 +470,23 @@ export interface MouseDragRequest {
   endX: number;
   /** Drag end Y coordinate in desktop pixels. */
   endY: number;
+  /** Modifier key names held down during the drag and released afterwards, with the same names as `keyboard/key` modifiers. A modifier already held through `keyboard/down` stays held. */
+  modifiers?: MouseDragRequestModifiersList | undefined;
   /** Drag start X coordinate in desktop pixels. */
   startX: number;
   /** Drag start Y coordinate in desktop pixels. */
   startY: number;
 }
 export interface MousePositionRequest {}
+/** Modifier key names held down during the scroll and released afterwards, with the same names as `keyboard/key` modifiers. A modifier already held through `keyboard/down` stays held. */
+export type MouseScrollRequestModifiersList = Array<string>;
 export interface MouseScrollRequest {
   /** Number of wheel steps. Omitted = `1`. */
   amount?: number | null | undefined;
-  /** Scroll direction (`up` or `down`). */
+  /** Scroll direction (`up`, `down`, `left` or `right`). */
   direction: string;
+  /** Modifier key names held down during the scroll and released afterwards, with the same names as `keyboard/key` modifiers. A modifier already held through `keyboard/down` stays held. */
+  modifiers?: MouseScrollRequestModifiersList | undefined;
   /** Target X coordinate in desktop pixels. */
   x: number;
   /** Target Y coordinate in desktop pixels. */
@@ -464,6 +496,14 @@ export interface MouseScrollRequest {
 export interface ComputerUseScrollResponse {
   /** Always `true` when the request succeeds. */
   success: boolean;
+}
+export interface MouseUpRequest {
+  /** Button name (`left`, `middle`, `right`). Omitted = `left`. */
+  button?: string | undefined;
+  /** X coordinate in desktop pixels to move to first. Requires `y`; omit both to use the current pointer position. */
+  x?: number | null | undefined;
+  /** Y coordinate in desktop pixels to move to first. Requires `x`. */
+  y?: number | null | undefined;
 }
 export interface MoveMouseRequest {
   /** Target X coordinate in desktop pixels. */
@@ -625,8 +665,8 @@ export const a11yFind: API.OperationMethod<
   A11yFindError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<A11yFindRequest>,
-  output: __S(110, __c27, 2) as any as S.Schema<ComputerUseA11yFindResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<A11yFindRequest>,
+  output: __S(102, __c25, 2) as any as S.Schema<ComputerUseA11yFindResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -643,8 +683,8 @@ export const a11yNodeFocus: API.OperationMethod<
   A11yNodeFocusError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c38, 0) as any as S.Schema<A11yNodeFocusRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<A11yNodeFocusResponse>,
+  input: __S(164, __c41, 0) as any as S.Schema<A11yNodeFocusRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<A11yNodeFocusResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -661,8 +701,8 @@ export const a11yNodeValue: API.OperationMethod<
   A11yNodeValueError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<A11yNodeValueRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<A11yNodeValueResponse>,
+  input: __S(176, __c44, 0) as any as S.Schema<A11yNodeValueRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<A11yNodeValueResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -679,8 +719,8 @@ export const a11yTree: API.OperationMethod<
   A11yTreeError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<A11yTreeRequest>,
-  output: __S(165, __c41, 1) as any as S.Schema<ComputerUseA11yTreeResponse>,
+  input: __S(180, __c45, 0) as any as S.Schema<A11yTreeRequest>,
+  output: __S(181, __c45, 1) as any as S.Schema<ComputerUseA11yTreeResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -697,8 +737,8 @@ export const deleteRecording: API.OperationMethod<
   DeleteRecordingError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<DeleteRecordingRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<DeleteRecordingResponse>,
+  input: __S(184, __c46, 0) as any as S.Schema<DeleteRecordingRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<DeleteRecordingResponse>,
   errors: [AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -715,8 +755,8 @@ export const desktopProcessErrors: API.OperationMethod<
   DesktopProcessErrorsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<DesktopProcessErrorsRequest>,
-  output: __S(173, __c43, 1) as any as S.Schema<ComputerUseProcessErrorsResponse>,
+  input: __S(188, __c47, 0) as any as S.Schema<DesktopProcessErrorsRequest>,
+  output: __S(189, __c47, 1) as any as S.Schema<ComputerUseProcessErrorsResponse>,
   errors: [AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -733,8 +773,8 @@ export const desktopProcessLogs: API.OperationMethod<
   DesktopProcessLogsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<DesktopProcessLogsRequest>,
-  output: __S(177, __c44, 1) as any as S.Schema<ComputerUseProcessLogsResponse>,
+  input: __S(192, __c48, 0) as any as S.Schema<DesktopProcessLogsRequest>,
+  output: __S(193, __c48, 1) as any as S.Schema<ComputerUseProcessLogsResponse>,
   errors: [AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -878,13 +918,35 @@ export const invokeA11yNode: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(44, __c11, 0) as any as S.Schema<InvokeA11yNodeRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<InvokeA11yNodeResponse>,
+  output: __S(168, __c42, 0) as any as S.Schema<InvokeA11yNodeResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InvokeA11yNode",
+})) as any;
+
+export type KeyboardDownError =
+  | UnsupportedOperation
+  | DesktopNotReady
+  | AddonUnavailable
+  | DaytonaOpError;
+/** Press and hold a key Presses a key and keeps it held until `keyboard/up` releases it, or until the desktop stops or restarts. Key names are those of `keyboard/key`, modifiers included. Pressing a key that is already held does nothing. Clicks, drags, scrolls and key presses that name a held modifier leave it held. */
+export const keyboardDown: API.OperationMethod<
+  KeyboardDownRequest & SandboxInput,
+  KeyboardDownResponse,
+  KeyboardDownError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c12, 0) as any as S.Schema<KeyboardDownRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<KeyboardDownResponse>,
+  errors: [UnsupportedOperation, DesktopNotReady, AddonUnavailable],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "KeyboardDown",
 })) as any;
 
 export type KeyboardHotkeyError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
@@ -895,8 +957,8 @@ export const keyboardHotkey: API.OperationMethod<
   KeyboardHotkeyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<KeyboardHotkeyRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<KeyboardHotkeyResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<KeyboardHotkeyRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<KeyboardHotkeyResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -913,8 +975,8 @@ export const keyboardKey: API.OperationMethod<
   KeyboardKeyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<KeyboardKeyRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<KeyboardKeyResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<KeyboardKeyRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<KeyboardKeyResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -931,14 +993,36 @@ export const keyboardType: API.OperationMethod<
   KeyboardTypeError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<KeyboardTypeRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<KeyboardTypeResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<KeyboardTypeRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<KeyboardTypeResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KeyboardType",
+})) as any;
+
+export type KeyboardUpError =
+  | UnsupportedOperation
+  | DesktopNotReady
+  | AddonUnavailable
+  | DaytonaOpError;
+/** Release a held key Releases a key held by `keyboard/down`. Releasing a key that is not held does nothing. */
+export const keyboardUp: API.OperationMethod<
+  KeyboardUpRequest & SandboxInput,
+  KeyboardUpResponse,
+  KeyboardUpError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c16, 0) as any as S.Schema<KeyboardUpRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<KeyboardUpResponse>,
+  errors: [UnsupportedOperation, DesktopNotReady, AddonUnavailable],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "KeyboardUp",
 })) as any;
 
 export type ListRecordingsError = AddonUnavailable | DaytonaOpError;
@@ -949,8 +1033,8 @@ export const listRecordings: API.OperationMethod<
   ListRecordingsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<ListRecordingsRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<ComputerUseRecordingsResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<ListRecordingsRequest>,
+  output: __S(70, __c17, 2) as any as S.Schema<ComputerUseRecordingsResponse>,
   errors: [AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -960,15 +1044,15 @@ export const listRecordings: API.OperationMethod<
 })) as any;
 
 export type MouseClickError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
-/** Click the mouse Moves the cursor and clicks the requested mouse button. */
+/** Click the mouse Moves the cursor and clicks the requested mouse button `clicks` times (1 to 10; omitted = 2 with `double`, otherwise 1), holding `modifiers` down for the clicks and releasing them afterwards, also when the click fails. A button held by `mouse/down` is released first. */
 export const mouseClick: API.OperationMethod<
   MouseClickRequest & SandboxInput,
   ComputerUsePoint,
   MouseClickError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<MouseClickRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<ComputerUsePoint>,
+  input: __S(72, __c18, 0) as any as S.Schema<MouseClickRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<ComputerUsePoint>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -977,16 +1061,34 @@ export const mouseClick: API.OperationMethod<
   span: "MouseClick",
 })) as any;
 
+export type MouseDownError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
+/** Press and hold a mouse button Presses a mouse button and keeps it held until `mouse/up` releases it, or until the desktop stops or restarts. With `x` and `y`, moves the cursor there first. Pressing a button that is already held does nothing. */
+export const mouseDown: API.OperationMethod<
+  MouseDownRequest & SandboxInput,
+  ComputerUsePoint,
+  MouseDownError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c20, 0) as any as S.Schema<MouseDownRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<ComputerUsePoint>,
+  errors: [DesktopNotReady, AddonUnavailable],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MouseDown",
+})) as any;
+
 export type MouseDragError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
-/** Drag the mouse Presses a mouse button, drags between two coordinates, and releases it. */
+/** Drag the mouse Presses a mouse button, drags between two coordinates, and releases it, holding `modifiers` down for the drag and releasing them afterwards, also when the drag fails. A button held by `mouse/down` is released first. */
 export const mouseDrag: API.OperationMethod<
   MouseDragRequest & SandboxInput,
   ComputerUsePoint,
   MouseDragError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<MouseDragRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<ComputerUsePoint>,
+  input: __S(84, __c21, 0) as any as S.Schema<MouseDragRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<ComputerUsePoint>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1003,8 +1105,8 @@ export const mousePosition: API.OperationMethod<
   MousePositionError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<MousePositionRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<ComputerUsePoint>,
+  input: __S(88, __c22, 0) as any as S.Schema<MousePositionRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<ComputerUsePoint>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1014,21 +1116,39 @@ export const mousePosition: API.OperationMethod<
 })) as any;
 
 export type MouseScrollError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
-/** Scroll the mouse wheel Moves the cursor and scrolls the wheel at the requested position. */
+/** Scroll the mouse wheel Moves the cursor and scrolls the wheel at the requested position, vertically (`up`, `down`) or horizontally (`left`, `right`), holding `modifiers` down for the scroll and releasing them afterwards, also when the scroll fails. */
 export const mouseScroll: API.OperationMethod<
   MouseScrollRequest & SandboxInput,
   ComputerUseScrollResponse,
   MouseScrollError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<MouseScrollRequest>,
-  output: __S(81, __c20, 1) as any as S.Schema<ComputerUseScrollResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<MouseScrollRequest>,
+  output: __S(93, __c23, 1) as any as S.Schema<ComputerUseScrollResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MouseScroll",
+})) as any;
+
+export type MouseUpError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
+/** Release a held mouse button Releases a mouse button held by `mouse/down`. With `x` and `y`, moves the cursor there first. Releasing a button that is not held does nothing. */
+export const mouseUp: API.OperationMethod<
+  MouseUpRequest & SandboxInput,
+  ComputerUsePoint,
+  MouseUpError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c24, 0) as any as S.Schema<MouseUpRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<ComputerUsePoint>,
+  errors: [DesktopNotReady, AddonUnavailable],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MouseUp",
 })) as any;
 
 export type MoveMouseError = DesktopNotReady | AddonUnavailable | DaytonaOpError;
@@ -1039,8 +1159,8 @@ export const moveMouse: API.OperationMethod<
   MoveMouseError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<MoveMouseRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<ComputerUsePoint>,
+  input: __S(112, __c28, 0) as any as S.Schema<MoveMouseRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<ComputerUsePoint>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1057,8 +1177,8 @@ export const restartComputerUse: API.OperationMethod<
   RestartComputerUseError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<RestartComputerUseRequest>,
-  output: __S(89, __c22, 1) as any as S.Schema<ComputerUseRestartResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<RestartComputerUseRequest>,
+  output: __S(117, __c29, 1) as any as S.Schema<ComputerUseRestartResponse>,
   errors: [UnsupportedOperation, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1075,8 +1195,8 @@ export const restartDesktopProcess: API.OperationMethod<
   RestartDesktopProcessError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<RestartDesktopProcessRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<ComputerUseProcessRestartResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<RestartDesktopProcessRequest>,
+  output: __S(125, __c31, 1) as any as S.Schema<ComputerUseProcessRestartResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1093,8 +1213,8 @@ export const screenshot: API.OperationMethod<
   ScreenshotError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<ScreenshotRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
+  input: __S(128, __c32, 0) as any as S.Schema<ScreenshotRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1111,8 +1231,8 @@ export const screenshotCompressed: API.OperationMethod<
   ScreenshotCompressedError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<ScreenshotCompressedRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<ScreenshotCompressedRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1129,8 +1249,8 @@ export const screenshotRegion: API.OperationMethod<
   ScreenshotRegionError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<ScreenshotRegionRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<ScreenshotRegionRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1147,8 +1267,8 @@ export const screenshotRegionCompressed: API.OperationMethod<
   ScreenshotRegionCompressedError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<ScreenshotRegionCompressedRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<ScreenshotRegionCompressedRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ComputerUseScreenshotResponse>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1169,8 +1289,8 @@ export const startComputerUse: API.OperationMethod<
   StartComputerUseError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<StartComputerUseRequest>,
-  output: __S(136, __c34, 0) as any as S.Schema<ComputerUseLifecycleResponse>,
+  input: __S(148, __c37, 0) as any as S.Schema<StartComputerUseRequest>,
+  output: __S(152, __c38, 0) as any as S.Schema<ComputerUseLifecycleResponse>,
   errors: [UnsupportedOperation, DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1187,7 +1307,7 @@ export const startRecording: API.OperationMethod<
   StartRecordingError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<StartRecordingRequest>,
+  input: __S(156, __c39, 0) as any as S.Schema<StartRecordingRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<ComputerUseRecording>,
   errors: [DesktopNotReady, AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
@@ -1205,8 +1325,8 @@ export const stopComputerUse: API.OperationMethod<
   StopComputerUseError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<StopComputerUseRequest>,
-  output: __S(136, __c34, 0) as any as S.Schema<ComputerUseLifecycleResponse>,
+  input: __S(160, __c40, 0) as any as S.Schema<StopComputerUseRequest>,
+  output: __S(152, __c38, 0) as any as S.Schema<ComputerUseLifecycleResponse>,
   errors: [AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1223,7 +1343,7 @@ export const stopRecording: API.OperationMethod<
   StopRecordingError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<StopRecordingRequest>,
+  input: __S(172, __c43, 0) as any as S.Schema<StopRecordingRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<ComputerUseRecording>,
   errors: [AddonUnavailable],
   serviceErrors: DaytonaServiceErrors,
@@ -1493,6 +1613,23 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/computeruse/keyboard/down",
+            code: 200,
+            server: "toolbox",
+          }),
+        ),
+      ).annotate({ identifier: "KeyboardDownRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           keys: S.String,
         }).pipe(
           T.Http({
@@ -1505,13 +1642,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "KeyboardHotkeyRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          modifiers: S.optional(__S(116, __c29, 0)),
+          modifiers: S.optional(__S(108, __c27, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1523,7 +1660,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "KeyboardKeyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1541,7 +1678,19 @@ function __c14(j: number): any {
       ).annotate({ identifier: "KeyboardTypeRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/computeruse/keyboard/up", code: 200, server: "toolbox" }),
+        ),
+      ).annotate({ identifier: "KeyboardUpRequest" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1554,18 +1703,20 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          recordings: __S(61, __c15, 1),
+          recordings: __S(69, __c17, 1),
         }),
       ).annotate({ identifier: "ComputerUseRecordingsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           button: S.optional(S.String),
+          clicks: S.optional(S.NullOr(S.Number)),
           double: S.optional(S.Boolean),
+          modifiers: S.optional(__S(108, __c27, 0)),
           x: S.Number,
           y: S.Number,
         }).pipe(
@@ -1574,7 +1725,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "MouseClickRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1585,7 +1736,21 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ComputerUsePoint" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          button: S.optional(S.String),
+          x: S.optional(S.NullOr(S.Number)),
+          y: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/computeruse/mouse/down", code: 200, server: "toolbox" }),
+        ),
+      ).annotate({ identifier: "MouseDownRequest" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1593,6 +1758,7 @@ function __c18(j: number): any {
           button: S.optional(S.String),
           endX: S.Number,
           endY: S.Number,
+          modifiers: S.optional(__S(108, __c27, 0)),
           startX: S.Number,
           startY: S.Number,
         }).pipe(
@@ -1601,7 +1767,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "MouseDragRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1616,13 +1782,14 @@ function __c19(j: number): any {
       ).annotate({ identifier: "MousePositionRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           amount: S.optional(S.NullOr(S.Number)),
           direction: S.String,
+          modifiers: S.optional(__S(108, __c27, 0)),
           x: S.Number,
           y: S.Number,
         }).pipe(
@@ -1642,7 +1809,84 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ComputerUseScrollResponse" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          button: S.optional(S.String),
+          x: S.optional(S.NullOr(S.Number)),
+          y: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/computeruse/mouse/up", code: 200, server: "toolbox" }),
+        ),
+      ).annotate({ identifier: "MouseUpRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.String),
+          nameMatch: S.optional(S.String),
+          pid: S.optional(S.NullOr(S.Number)),
+          role: S.optional(S.String),
+          scope: S.optional(S.String),
+          states: S.optional(__S(108, __c27, 0)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/computeruse/a11y/find", code: 200, server: "toolbox" }),
+        ),
+      ).annotate({ identifier: "A11yFindRequest" });
+    case 1:
+      return S.Array(__S(106, __c26, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          matches: __S(101, __c25, 1),
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "ComputerUseA11yFindResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          height: S.Number,
+          width: S.Number,
+          x: S.Number,
+          y: S.Number,
+        }),
+      ).annotate({ identifier: "ComputerUseAccessibilityBounds" });
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(106, __c26, 2)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(S.NullOr(__S(108, __c27, 0))),
+          bounds: __S(104, __c26, 0),
+          children: S.optional(S.NullOr(__S(105, __c26, 1))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          name: S.String,
+          role: S.String,
+          states: __S(108, __c27, 0),
+          value: S.optional(S.NullOr(S.String)),
+          valueTruncated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ComputerUseAccessibilityNode" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1655,12 +1899,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "MoveMouseRequest" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.NullOr(__S(92, __c23, 0)).pipe(T.HttpBody())),
+          body: S.optional(S.NullOr(__S(120, __c30, 0)).pipe(T.HttpBody())),
         }).pipe(
           T.Http({ method: "POST", uri: "/computeruse/restart", code: 200, server: "toolbox" }),
         ),
@@ -1675,7 +1919,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ComputerUseRestartResponse" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1686,7 +1930,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ComputerUseStartRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1710,7 +1954,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ComputerUseProcessRestartResponse" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1730,82 +1974,19 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ScreenshotRequest" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cursorPosition: S.optional(S.NullOr(__S(68, __c17, 0))),
+          cursorPosition: S.optional(S.NullOr(__S(76, __c19, 0))),
           screenshot: S.String,
           sizeBytes: S.Number,
         }),
       ).annotate({ identifier: "ComputerUseScreenshotResponse" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.String),
-          nameMatch: S.optional(S.String),
-          pid: S.optional(S.NullOr(S.Number)),
-          role: S.optional(S.String),
-          scope: S.optional(S.String),
-          states: S.optional(__S(116, __c29, 0)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/computeruse/a11y/find", code: 200, server: "toolbox" }),
-        ),
-      ).annotate({ identifier: "A11yFindRequest" });
-    case 1:
-      return S.Array(__S(114, __c28, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          matches: __S(109, __c27, 1),
-          truncated: S.Boolean,
-        }),
-      ).annotate({ identifier: "ComputerUseA11yFindResponse" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.Number,
-          width: S.Number,
-          x: S.Number,
-          y: S.Number,
-        }),
-      ).annotate({ identifier: "ComputerUseAccessibilityBounds" });
-    case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(114, __c28, 2)));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(S.NullOr(__S(116, __c29, 0))),
-          bounds: __S(112, __c28, 0),
-          children: S.optional(S.NullOr(__S(113, __c28, 1))),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          name: S.String,
-          role: S.String,
-          states: __S(116, __c29, 0),
-          value: S.optional(S.NullOr(S.String)),
-          valueTruncated: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ComputerUseAccessibilityNode" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1830,7 +2011,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ScreenshotCompressedRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1855,7 +2036,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ScreenshotRegionRequest" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1880,19 +2061,19 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ScreenshotRegionCompressedRequest" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.NullOr(__S(92, __c23, 0)).pipe(T.HttpBody())),
+          body: S.optional(S.NullOr(__S(120, __c30, 0)).pipe(T.HttpBody())),
         }).pipe(
           T.Http({ method: "POST", uri: "/computeruse/start", code: 200, server: "toolbox" }),
         ),
       ).annotate({ identifier: "StartComputerUseRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1903,7 +2084,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ComputerUseLifecycleResponse" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1920,7 +2101,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "StartRecordingRequest" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1930,24 +2111,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "StopComputerUseRequest" });
   }
 }
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/computeruse/recordings/stop",
-            code: 200,
-            server: "toolbox",
-          }),
-        ),
-      ).annotate({ identifier: "StopRecordingRequest" });
-  }
-}
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1966,13 +2130,30 @@ function __c38(j: number): any {
       ).annotate({ identifier: "A11yNodeFocusRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "A11yNodeFocusResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/computeruse/recordings/stop",
+            code: 200,
+            server: "toolbox",
+          }),
+        ),
+      ).annotate({ identifier: "StopRecordingRequest" });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1991,7 +2172,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "A11yNodeValueRequest" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2006,13 +2187,13 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          root: __S(114, __c28, 2),
+          root: __S(106, __c26, 2),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ComputerUseA11yTreeResponse" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2029,7 +2210,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteRecordingRequest" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2053,7 +2234,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ComputerUseProcessErrorsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

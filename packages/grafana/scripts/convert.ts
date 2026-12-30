@@ -7,7 +7,7 @@
  *         specs/spec-mirror-grafana/specs/apis/<group>-<version>.json  (the
  *         `/apis` groups, one document per group version)
  *         patches/<model>/*.patch.json  (RFC-6902 patches to the models)
- * Output: .generated-specs/grafana.json
+ * Output: .generated-specs/legacy.json
  *         .generated-specs/<module>[_<version>].json  (`folder`,
  *         `dashboard_v1`, `alerting_rules_v1beta1`)
  *
@@ -271,8 +271,12 @@ await runOpenApiConvert({
   root,
   specs: [
     {
-      name: "grafana",
+      name: "legacy",
       specPath: "specs/spec-mirror-grafana/specs/openapi3.json",
+      // The Prometheus rule import routes take their data source, folder and
+      // pause flags as `X-Grafana-Alerting-*` headers, which are per-call
+      // inputs. No other route that convert keeps declares a header.
+      options: { headerParams: true },
     },
     ...APIS.map((api) => ({
       name: api.name,

@@ -33,7 +33,7 @@ export interface GetSqlDatasetsRequest {
   accountTag: string;
   /** Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise. */
   includeColumns?: boolean | undefined;
-  /** Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`. */
+  /** Deprecated. Use `include_attributes` instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. */
   includeCustomAttributes?: boolean | undefined;
   /** Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated. */
   includeAttributes?: boolean | undefined;
@@ -65,7 +65,7 @@ export interface IntrospectionColumn {
 /** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
 export type IntrospectionDatasetColumns = Array<IntrospectionColumn>;
 export type CustomAttribute = AnalyticsSqlAttribute;
-/** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
+/** Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes. */
 export type IntrospectionDatasetCustomAttributes = Array<AnalyticsSqlAttribute>;
 /** Whether the dataset is enabled for the whole account or for a single zone. */
 export type DatasetAvailabilityScope = "account" | "zone";
@@ -77,11 +77,11 @@ export interface DatasetAvailability {
 }
 /** Scopes the dataset is enabled for, as reported by the service that owns it. Absent when availability is not applicable to the dataset. */
 export type IntrospectionDatasetKindAvailability = Array<DatasetAvailability>;
-/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
+/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
 export type IntrospectionSampling = "unsampled" | "adaptive";
 /** Row-per-event analytics dataset. Aggregations describe the cumulative effect of those events. */
 export interface IntrospectionDatasetKindEvents {
-  /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
+  /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
   sampling: IntrospectionSampling;
 }
 /** Row-per-log dataset intended for record retrieval. */
@@ -90,7 +90,7 @@ export type IntrospectionDatasetKindLogs = IntrospectionDatasetKindEvents;
 export type IntrospectionDatasetKindStatesValidAggregations = Array<string>;
 /** Snapshot/state dataset. Only `valid_aggregations` are valid aggregations for this dataset. */
 export interface IntrospectionDatasetKindStates {
-  /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
+  /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
   sampling: IntrospectionSampling;
   /** Which aggregation function names are allowed for this dataset. */
   validAggregations: IntrospectionDatasetKindStatesValidAggregations;
@@ -113,7 +113,7 @@ export interface IntrospectionDataset {
   category: string;
   /** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
   columns?: IntrospectionDatasetColumns | null | undefined;
-  /** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
+  /** Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes. */
   customAttributes?: IntrospectionDatasetCustomAttributes | null | undefined;
   /** Human-readable description of the dataset. */
   description: string;
@@ -138,7 +138,7 @@ export type QuerySqlRequestParamsMap = { [key: string]: unknown | undefined };
 /** Positional array values for `$1`, `$2`, and similar placeholders, or named object values for placeholders such as `$status`. */
 export type QuerySqlRequestParams = QuerySqlRequestParamsList | QuerySqlRequestParamsMap;
 export interface SqlQueryAccountScope {
-  /** Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string. */
+  /** Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account. */
   accountTag: string;
 }
 export interface SqlQueryZoneScope {

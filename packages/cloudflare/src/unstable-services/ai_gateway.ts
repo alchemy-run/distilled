@@ -2363,7 +2363,7 @@ export interface SimulatePolicyRequest {
   draftIds?: SimulatePolicyRequestDraftIds | undefined;
   /** Who sends the test request. Leave out what a real request would not carry. */
   identity: SimulatePolicyRequestIdentity;
-  /** The model the test request asks for, as its full ID with the provider, such as `openai/gpt-5.5`. Policies match this ID. The gateway works it out from each request, but simulate takes it as given, so don't pass a short name such as `gpt-5.5`. */
+  /** The model the test request asks for, as a caller sends it, such as `openai/gpt-5.5`, or `gpt-5.5` with the provider `openai`. Simulate resolves it to its full ID as the gateway does, and policies match that ID. An alias such as `dynamic/support` or `cloudflare/auto` is matched as an alias only. Policies on the models behind the alias are not evaluated, so the result can differ from the gateway for an alias. A Workers AI model whose `@cf/` name does not resolve to its catalog ID, such as `@cf/black-forest-labs/flux-1-schnell-v2` for `black-forest-labs/flux-schnell`, matches policies on only the name you send here; the gateway matches both. */
   model: string;
   /** The provider the test request goes to, such as `openai`. */
   provider: string;

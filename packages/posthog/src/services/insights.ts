@@ -67,7 +67,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1606,6 +1606,8 @@ export type TrendsQuerySeriesItem = EventsNode | ActionsNode | DataWarehouseNode
 /** Events and actions to include */
 export type TrendsQuerySeriesList = Array<TrendsQuerySeriesItem>;
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -3640,6 +3642,7 @@ export interface HogQLMetadataResponse {
   table_names?: HogQLMetadataResponseTableNamesList | null | undefined;
   warnings?: HogQLMetadataResponseWarningsList | undefined;
 }
+export type Response3ModelsComputedLiveList = Array<string>;
 export type Response3ResultsList = Array<unknown>;
 export type Response3TimingsList = Array<QueryTiming>;
 export type Response3TypesList = Array<unknown>;
@@ -3668,6 +3671,8 @@ export interface Response3 {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: Response3ModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -5619,6 +5624,7 @@ export type ExperimentVariantResultFrequentistValidationFailuresList = Array<
   ExperimentStatsValidationFailure | (string & {})
 >;
 export interface ExperimentVariantResultFrequentist {
+  /** The two-sided confidence interval of the variant's difference from the baseline at the response's `interval_level`, as [lower, upper]. The difference is relative (0.05 is +5%) unless the experiment sets an absolute difference. With sequential testing, it is the confidence sequence at the current sample. */
   confidence_interval?: ExperimentVariantResultFrequentistConfidenceIntervalList | null | undefined;
   covariate_sum?: number | null | undefined;
   covariate_sum_product?: number | null | undefined;
@@ -5629,9 +5635,11 @@ export interface ExperimentVariantResultFrequentist {
   method?: string | undefined;
   number_of_samples?: number | undefined;
   numerator_denominator_sum_product?: number | null | undefined;
+  /** The two-sided p-value of the variant's difference from the baseline. With sequential testing, it is the always-valid p-value. */
   p_value?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
   quantile_grid?: ExperimentVariantResultFrequentistQuantileGridList | null | undefined;
+  /** Whether `p_value` is below the experiment's alpha, which is 1 minus the response's `interval_level`. */
   significant?: boolean | null | undefined;
   step_counts?: ExperimentVariantResultFrequentistStepCountsList | null | undefined;
   step_sessions?: ExperimentVariantResultFrequentistStepSessionsList | null | undefined;
@@ -5650,10 +5658,12 @@ export type ExperimentVariantResultBayesianValidationFailuresList = Array<
   ExperimentStatsValidationFailure | (string & {})
 >;
 export interface ExperimentVariantResultBayesian {
+  /** The probability that the variant's true value is above the baseline's, from 0 to 1. It does not use the metric's goal, so for a metric with a decrease goal, a low value favors the variant. */
   chance_to_win?: number | null | undefined;
   covariate_sum?: number | null | undefined;
   covariate_sum_product?: number | null | undefined;
   covariate_sum_squares?: number | null | undefined;
+  /** The equal-tailed credible interval of the variant's difference from the baseline at the response's `interval_level`, as [lower, upper]. The difference is relative (0.05 is +5%) unless the experiment sets an absolute difference. */
   credible_interval?: ExperimentVariantResultBayesianCredibleIntervalList | null | undefined;
   denominator_sum?: number | null | undefined;
   denominator_sum_squares?: number | null | undefined;
@@ -5663,6 +5673,7 @@ export interface ExperimentVariantResultBayesian {
   numerator_denominator_sum_product?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
   quantile_grid?: ExperimentVariantResultBayesianQuantileGridList | null | undefined;
+  /** Whether `chance_to_win` is above the response's `chance_to_win_threshold` or below one minus it. */
   significant?: boolean | null | undefined;
   step_counts?: ExperimentVariantResultBayesianStepCountsList | null | undefined;
   step_sessions?: ExperimentVariantResultBayesianStepSessionsList | null | undefined;
@@ -5714,8 +5725,12 @@ export interface ExperimentQueryResponse {
   baseline?: ExperimentStatsBaseValidated | null | undefined;
   /** Results grouped by breakdown value. When present, baseline and variant_results contain aggregated data. */
   breakdown_results?: ExperimentQueryResponseBreakdownResultsList | null | undefined;
+  /** The chance-to-win threshold that the Bayesian method decides `significant` against, as a fraction such as 0.95. It can differ from `interval_level`. Left out for the frequentist method, and for results stored before responses carried it. */
+  chance_to_win_threshold?: number | null | undefined;
   clickhouse_sql?: string | null | undefined;
   hogql?: string | null | undefined;
+  /** The central coverage of the intervals that this response returns, as a fraction such as 0.95: of the credible intervals for the Bayesian method, and of the confidence intervals, or the confidence sequences with sequential testing, for the frequentist method. The breakdown results use the same level. Null for a Bayesian result stored before responses carried the level, when that level can't be established. Servers older than this field leave it out. */
+  interval_level?: number | null | undefined;
   /** Whether exposures were served from the precomputation system */
   is_precomputed?: boolean | null | undefined;
   kind?: string | undefined;
@@ -5857,6 +5872,7 @@ export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
+export type HogQLQueryResponseModelsComputedLiveList = Array<string>;
 export type HogQLQueryResponseResultsList = Array<unknown>;
 export type HogQLQueryResponseTimingsList = Array<QueryTiming>;
 export type HogQLQueryResponseTypesList = Array<unknown>;
@@ -5885,6 +5901,8 @@ export interface HogQLQueryResponse {
   limit?: number | null | undefined;
   /** Query metadata output */
   metadata?: HogQLMetadataResponse | null | undefined;
+  /** The models this query read from the data modeling branch's SQL, computed live, in `models.` form. */
+  modelsComputedLive?: HogQLQueryResponseModelsComputedLiveList | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Rows skipped before the default row limit applied. */
@@ -5928,6 +5946,8 @@ export interface HogQLQuery {
   kind?: string | undefined;
   /** Rows to return in place of the default row limit, capped at the maximum for the query's context. Ignored when the query sets its own LIMIT, uses UNION, or runs as raw SQL. */
   limit?: number | null | undefined;
+  /** The data modeling branch the query reads. Models the branch changes resolve to the branch's SQL, computed live. Only the SQL editor sets it. Insights, dashboards and endpoints read Production. */
+  modelBranchId?: string | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Client provided name of the query */
@@ -9178,6 +9198,8 @@ export interface CreateInsightsSharingPasswordRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export interface SharePassword {
   id?: number | undefined;
@@ -9199,6 +9221,8 @@ export interface SharingConfiguration {
   user_access_level?: string | null | undefined;
   /** Whether the project has configured access controls for shared content or its underlying data. */
   has_relevant_access_controls: boolean;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export type CreateInsightsViewedRequestFormat = "csv" | "json";
 /** Insight IDs that were just viewed by the current user. At most 2500 ids per request. */
@@ -9661,6 +9685,16 @@ export interface AlertScheduleRestriction {
 export type AlertInvestigationInconclusiveActionEnum = "notify" | "suppress";
 /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
 export type AlertManagedViaMap = { [key: string]: string | undefined };
+export interface AlertSameCheck {
+  /** The oldest other enabled alert in the project that runs the same check. */
+  id: string;
+  /** That alert's name. */
+  name: string;
+  /** That alert's page. */
+  url: string;
+  /** How many enabled alerts in the project run this check, this one included. Counting stops at the limit of 5: a create past it is refused. */
+  copies: number;
+}
 export interface Alert {
   id?: string | undefined;
   created_by?: UserBasic | null | undefined;
@@ -9723,6 +9757,8 @@ export interface Alert {
   search_match_type?: SearchMatchTypeEnum | null | undefined;
   /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
   managed_via: AlertManagedViaMap;
+  /** Set on create when other enabled alerts in the project already run the same check: the same insight, threshold and schedule, whatever the names and destinations. Null otherwise. To send one check to more places, add destinations to one alert. A create past 5 copies is refused. */
+  same_check_as: AlertSameCheck | null;
 }
 export type ThresholdWithAlertAlertsList = Array<Alert>;
 export interface ThresholdWithAlert {
@@ -9960,6 +9996,8 @@ export interface InsightsSharingRefreshCreateRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export type ListInsightsRequestFormat = "csv" | "json";
 export type ListInsightsRequestInsight =
@@ -10320,7 +10358,7 @@ export const getInsightsThreshold: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetInsightsThresholdRequest>,
-  output: __S(173, __c5, 13) as any as S.Schema<ThresholdWithAlert>,
+  output: __S(174, __c5, 14) as any as S.Schema<ThresholdWithAlert>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10794,6 +10832,15 @@ function __c5(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.String,
+          url: S.String,
+          copies: S.Number,
+        }),
+      ).annotate({ identifier: "AlertSameCheck" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           created_by: S.optional(S.NullOr(__S(864, __c27, 0))),
           created_at: S.optional(S.String),
@@ -10828,18 +10875,19 @@ function __c5(j: number): any {
           investigation_inconclusive_action: S.optional(S.String),
           search_match_type: S.optional(S.NullOr(S.String)),
           managed_via: __S(896, __c28, 0),
+          same_check_as: S.NullOr(__S(171, __c5, 11)),
         }),
       ).annotate({ identifier: "Alert" });
-    case 12:
-      return S.Array(__S(171, __c5, 11));
     case 13:
+      return S.Array(__S(172, __c5, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           created_at: S.optional(S.String),
           name: S.optional(S.String),
           configuration: S.optional(__S(161, __c5, 1)),
-          alerts: S.optional(__S(172, __c5, 12)),
+          alerts: S.optional(__S(173, __c5, 13)),
         }),
       ).annotate({ identifier: "ThresholdWithAlert" });
   }
@@ -11142,6 +11190,7 @@ function __c16(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11238,7 +11287,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListInsightsThresholdsRequest" });
     case 1:
-      return S.Array(__S(173, __c5, 13));
+      return S.Array(__S(174, __c5, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11792,6 +11841,7 @@ function __c36(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11827,6 +11877,7 @@ function __c37(j: number): any {
           share_passwords: S.optional(__S(1185, __c37, 1)),
           user_access_level: S.optional(S.NullOr(S.String)),
           has_relevant_access_controls: S.Boolean,
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SharingConfiguration" });
   }

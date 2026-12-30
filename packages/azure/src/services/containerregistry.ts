@@ -353,7 +353,7 @@ export interface AuthCredential {
   /** KeyVault Secret URI for accessing the username. */
   usernameSecretIdentifier?: string | undefined;
   /** KeyVault Secret URI for accessing the password. */
-  passwordSecretIdentifier?: Redacted.Redacted<string> | undefined;
+  passwordSecretIdentifier?: string | undefined;
   /** This provides data pertaining to the health of the auth credential. */
   credentialHealth?: CredentialHealth | undefined;
 }
@@ -6383,7 +6383,7 @@ function __c56(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           usernameSecretIdentifier: S.optional(S.String),
-          passwordSecretIdentifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretIdentifier: S.optional(S.String),
           credentialHealth: S.optional(__S(896, __c56, 0)),
         }),
       ).annotate({ identifier: "AuthCredential" });

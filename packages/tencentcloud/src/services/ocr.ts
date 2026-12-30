@@ -449,6 +449,7 @@ export interface QuestionInfo {
   ReturnImageUrl?: string | undefined;
   ClassName?: string | undefined;
   PageIndex?: number | undefined;
+  ExamineeInfo?: string | undefined;
 }
 export type QuestionInfoList = Array<QuestionInfo>;
 export interface DescribeMarkEssayAgentJobResponse {
@@ -5170,6 +5171,7 @@ function __c10(j: number): any {
           ReturnImageUrl: S.optional(S.String),
           ClassName: S.optional(S.String),
           PageIndex: S.optional(S.Number),
+          ExamineeInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuestionInfo" });
   }

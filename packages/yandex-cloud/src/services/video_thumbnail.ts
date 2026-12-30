@@ -47,9 +47,9 @@ export interface ThumbnailDownloadURLScaledURL {
   /** URL for downloading this scaled version of the thumbnail. */
   url: string;
   /** Maximum width in pixels of the scaled image. The actual width may be smaller to maintain the aspect ratio. */
-  maxWidth: string;
+  maxWidth: bigint;
   /** Maximum height in pixels of the scaled image. The actual height may be smaller to maintain the aspect ratio. */
-  maxHeight: string;
+  maxHeight: bigint;
   /** Format of the scaled image (JPEG, WebP, etc.). Different formats offer different trade-offs between quality and file size. */
   imageFormat: ThumbnailDownloadURLImageFormat;
 }
@@ -159,7 +159,7 @@ export interface ListThumbnailRequest {
   /** ID of the video containing the thumbnails to list. */
   videoId?: string | undefined;
   /** The maximum number of thumbnails to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListThumbnailResponse. */
   pageToken?: string | undefined;
 }
@@ -323,10 +323,10 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          maxWidth: S.String,
-          maxHeight: S.String,
-          imageFormat: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          maxWidth: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxHeight: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          imageFormat: S.String.pipe(S.withDecodingDefaultKey("IMAGE_FORMAT_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ThumbnailDownloadURLScaledURL" });
     case 3:
@@ -334,9 +334,9 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          thumbnailId: S.String,
-          originalUrl: S.String,
-          scaledUrls: __S(3, __c0, 3),
+          thumbnailId: S.String.pipe(S.withDecodingDefaultKey("")),
+          originalUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          scaledUrls: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ThumbnailDownloadURL" });
     case 5:
@@ -344,7 +344,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          downloadUrls: __S(5, __c0, 5),
+          downloadUrls: __S(5, __c0, 5).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BatchGenerateDownloadURLsResponse" });
   }
@@ -374,20 +374,20 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c2, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c2, 1)),
           response: S.optional(S.Unknown),
@@ -430,7 +430,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          uploadUrl: S.String,
+          uploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GenerateUploadURLResponse" });
   }
@@ -457,8 +457,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          channelId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          channelId: S.String.pipe(S.withDecodingDefaultKey("")),
           episodeId: S.optional(S.String),
           videoId: S.optional(S.String),
           createdAt: S.optional(S.String),
@@ -474,7 +474,7 @@ function __c7(j: number): any {
           channelId: S.optional(S.String.pipe(T.Query())),
           episodeId: S.optional(S.String.pipe(T.Query())),
           videoId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -490,8 +490,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          thumbnails: __S(57, __c7, 1),
-          nextPageToken: S.String,
+          thumbnails: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListThumbnailResponse" });
   }

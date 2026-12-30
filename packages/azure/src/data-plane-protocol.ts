@@ -50,6 +50,7 @@ import {
   resolveNode,
 } from "@distilled.cloud/core/protocol-http";
 import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
+import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
@@ -57,6 +58,7 @@ import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Redacted from "effect/Redacted";
 import * as Schedule from "effect/Schedule";
 import type * as AST from "effect/SchemaAST";
@@ -80,6 +82,7 @@ import {
   resolveNextLink,
   withoutMember,
 } from "./protocol-common.ts";
+import { atLeastServerWait, azureRetryAfter } from "./retry-after.ts";
 import {
   binaryBodyMember,
   decodeXmlBodyOrThrow,
@@ -492,6 +495,11 @@ const grantsEveryScope = (scopes: ReadonlyArray<string>) => (token: string) => {
   return granted.length >= scopes.length;
 };
 
+interface Sent {
+  readonly response: HttpClientResponse.HttpClientResponse;
+  readonly text: string;
+}
+
 /** POST a form to the registry's token server and read one token field. */
 const acrTokenRequest = (
   baseUrl: string,
@@ -509,16 +517,26 @@ const acrTokenRequest = (
         HttpBody.text(params.toString(), "application/x-www-form-urlencoded"),
       ),
     );
-    // One bounded retry loop for transport errors, 429, and 5xx:
-    // at most 4 attempts (0.2 s + 0.4 s + 0.8 s backoff).
-    const { response, text } = yield* client.execute(request).pipe(
+    // Transport errors, 429 and 5xx share one budget: 0.2 s + 0.4 s + 0.8 s,
+    // or longer when the server's `Retry-After` asks for it.
+    const { response, text } = yield* Send.execute(client, request).pipe(
       Effect.flatMap((response) => Effect.map(response.text, (text) => ({ response, text }))),
       Effect.flatMap((sent) =>
         sent.response.status === 429 || sent.response.status >= 500
           ? Effect.fail({ _tag: "Transient" as const, sent })
           : Effect.succeed(sent),
       ),
-      Effect.retry({ times: 3, schedule: Schedule.exponential("200 millis") }),
+      Effect.retry({
+        times: 3,
+        schedule: atLeastServerWait(
+          Schedule.exponential("200 millis"),
+          (
+            e:
+              | HttpClientError.HttpClientError
+              | { readonly _tag: "Transient"; readonly sent: Sent },
+          ) => (e._tag === "Transient" ? azureRetryAfter(e.sent.response.headers) : undefined),
+        ),
+      }),
       // Out of retries on a 429/5xx: decode and report that response.
       Effect.catch((e) => (e._tag === "Transient" ? Effect.succeed(e.sent) : Effect.fail(e))),
     );
@@ -622,7 +640,7 @@ const acrAccessToken = (
     }
     const entra = Redacted.value(entraToken);
     const entraHash = yield* hashEntraToken(entra);
-    const refresh = yield* cachedAcrToken(
+    const refresh = cachedAcrToken(
       scopeKey,
       `refresh\0${service}`,
       entraHash,
@@ -644,16 +662,18 @@ const acrAccessToken = (
       `access\0${service}\0${scopes.join(" ")}`,
       entraHash,
       "/oauth2/token",
-      acrTokenRequest(
-        baseUrl,
-        "/oauth2/token",
-        [
-          ["grant_type", "refresh_token"],
-          ["service", service],
-          ["refresh_token", Redacted.value(refresh)],
-          ...scopes.map((scope) => ["scope", scope] as const),
-        ],
-        "access_token",
+      Effect.flatMap(refresh, (refreshToken) =>
+        acrTokenRequest(
+          baseUrl,
+          "/oauth2/token",
+          [
+            ["grant_type", "refresh_token"],
+            ["service", service],
+            ["refresh_token", Redacted.value(refreshToken)],
+            ...scopes.map((scope) => ["scope", scope] as const),
+          ],
+          "access_token",
+        ),
       ),
       grantsEveryScope(scopes),
     );

@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -141,6 +141,11 @@ export interface CreateVaultProviderRequestConfigCase7 {
   path?: string | undefined;
   apiUrl?: string | undefined;
 }
+export interface CreateVaultProviderRequestConfigCase8 {
+  providerType: string;
+  serviceAccountToken: Redacted.Redacted<string>;
+  environmentId: string;
+}
 export type CreateVaultProviderRequestConfig =
   | CreateVaultProviderRequestConfigCase0
   | CreateVaultProviderRequestConfigCase1
@@ -149,7 +154,8 @@ export type CreateVaultProviderRequestConfig =
   | CreateVaultProviderRequestConfigCase4
   | CreateVaultProviderRequestConfigCase5
   | CreateVaultProviderRequestConfigCase6
-  | CreateVaultProviderRequestConfigCase7;
+  | CreateVaultProviderRequestConfigCase7
+  | CreateVaultProviderRequestConfigCase8;
 export type CreateVaultProviderRequestAssignmentsItemEnvironmentIdsList = Array<string>;
 export interface CreateVaultProviderRequestAssignmentsItem {
   projectId: string;
@@ -187,6 +193,7 @@ export type TestVaultProviderConnectionRequestConfigCase4 = CreateVaultProviderR
 export type TestVaultProviderConnectionRequestConfigCase5 = CreateVaultProviderRequestConfigCase5;
 export type TestVaultProviderConnectionRequestConfigCase6 = CreateVaultProviderRequestConfigCase6;
 export type TestVaultProviderConnectionRequestConfigCase7 = CreateVaultProviderRequestConfigCase7;
+export type TestVaultProviderConnectionRequestConfigCase8 = CreateVaultProviderRequestConfigCase8;
 export type TestVaultProviderConnectionRequestConfig =
   | CreateVaultProviderRequestConfigCase0
   | CreateVaultProviderRequestConfigCase1
@@ -195,7 +202,8 @@ export type TestVaultProviderConnectionRequestConfig =
   | CreateVaultProviderRequestConfigCase4
   | CreateVaultProviderRequestConfigCase5
   | CreateVaultProviderRequestConfigCase6
-  | CreateVaultProviderRequestConfigCase7;
+  | CreateVaultProviderRequestConfigCase7
+  | CreateVaultProviderRequestConfigCase8;
 export interface TestVaultProviderConnectionRequest {
   vaultProviderId?: string | undefined;
   config?: TestVaultProviderConnectionRequestConfig | undefined;
@@ -209,6 +217,7 @@ export type UpdateVaultProviderRequestConfigCase4 = CreateVaultProviderRequestCo
 export type UpdateVaultProviderRequestConfigCase5 = CreateVaultProviderRequestConfigCase5;
 export type UpdateVaultProviderRequestConfigCase6 = CreateVaultProviderRequestConfigCase6;
 export type UpdateVaultProviderRequestConfigCase7 = CreateVaultProviderRequestConfigCase7;
+export type UpdateVaultProviderRequestConfigCase8 = CreateVaultProviderRequestConfigCase8;
 export type UpdateVaultProviderRequestConfig =
   | CreateVaultProviderRequestConfigCase0
   | CreateVaultProviderRequestConfigCase1
@@ -217,7 +226,8 @@ export type UpdateVaultProviderRequestConfig =
   | CreateVaultProviderRequestConfigCase4
   | CreateVaultProviderRequestConfigCase5
   | CreateVaultProviderRequestConfigCase6
-  | CreateVaultProviderRequestConfigCase7;
+  | CreateVaultProviderRequestConfigCase7
+  | CreateVaultProviderRequestConfigCase8;
 export type UpdateVaultProviderRequestAssignmentsItemEnvironmentIdsList = Array<string>;
 export interface UpdateVaultProviderRequestAssignmentsItem {
   projectId: string;

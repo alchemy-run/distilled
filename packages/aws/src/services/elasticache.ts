@@ -129,7 +129,7 @@ export class AuthorizationNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "AuthorizationNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CacheClusterAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<CacheClusterAlreadyExistsFault>()(
     "CacheClusterAlreadyExistsFault",
@@ -147,7 +147,7 @@ export class CacheClusterNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "CacheClusterNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CacheParameterGroupAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<CacheParameterGroupAlreadyExistsFault>()(
     "CacheParameterGroupAlreadyExistsFault",
@@ -168,7 +168,7 @@ export class CacheParameterGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "CacheParameterGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CacheParameterGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<CacheParameterGroupQuotaExceededFault>()(
     "CacheParameterGroupQuotaExceededFault",
@@ -201,7 +201,7 @@ export class CacheSecurityGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "CacheSecurityGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CacheSecurityGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<CacheSecurityGroupQuotaExceededFault>()(
     "CacheSecurityGroupQuotaExceededFault",
@@ -336,7 +336,7 @@ export class GlobalReplicationGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InsufficientCacheClusterCapacityFault
   extends /*@__PURE__*/ S.TaggedError<InsufficientCacheClusterCapacityFault>()(
     "InsufficientCacheClusterCapacityFault",
@@ -537,7 +537,7 @@ export class NodeGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "NodeGroupNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NodeGroupsPerReplicationGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<NodeGroupsPerReplicationGroupQuotaExceededFault>()(
     "NodeGroupsPerReplicationGroupQuotaExceededFault",
@@ -615,7 +615,7 @@ export class ReplicationGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReplicationGroupNotUnderMigrationFault
   extends /*@__PURE__*/ S.TaggedError<ReplicationGroupNotUnderMigrationFault>()(
     "ReplicationGroupNotUnderMigrationFault",
@@ -639,7 +639,7 @@ export class ReservedCacheNodeAlreadyExistsFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withAlreadyExistsError) {}
+  ).pipe(C.withNotFoundError, C.withAlreadyExistsError) {}
 export class ReservedCacheNodeNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<ReservedCacheNodeNotFoundFault>()(
     "ReservedCacheNodeNotFoundFault",
@@ -648,7 +648,7 @@ export class ReservedCacheNodeNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ReservedCacheNodeNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReservedCacheNodeQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ReservedCacheNodeQuotaExceededFault>()(
     "ReservedCacheNodeQuotaExceededFault",
@@ -672,7 +672,7 @@ export class ReservedCacheNodesOfferingNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServerlessCacheAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<ServerlessCacheAlreadyExistsFault>()(
     "ServerlessCacheAlreadyExistsFault",
@@ -708,7 +708,7 @@ export class ServerlessCacheNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServerlessCacheNotUnderMigrationFault
   extends /*@__PURE__*/ S.TaggedError<ServerlessCacheNotUnderMigrationFault>()(
     "ServerlessCacheNotUnderMigrationFault",
@@ -756,7 +756,7 @@ export class ServerlessCacheSnapshotNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServerlessCacheSnapshotQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ServerlessCacheSnapshotQuotaExceededFault>()(
     "ServerlessCacheSnapshotQuotaExceededFault",
@@ -789,7 +789,7 @@ export class ServiceUpdateNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ServiceUpdateNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SnapshotAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<SnapshotAlreadyExistsFault>()(
     "SnapshotAlreadyExistsFault",
@@ -819,7 +819,7 @@ export class SnapshotNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SnapshotNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SnapshotQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<SnapshotQuotaExceededFault>()(
     "SnapshotQuotaExceededFault",
@@ -855,7 +855,7 @@ export class TagNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "TagNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TagQuotaPerResourceExceeded
   extends /*@__PURE__*/ S.TaggedError<TagQuotaPerResourceExceeded>()(
     "TagQuotaPerResourceExceeded",
@@ -903,7 +903,7 @@ export class UserGroupNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "UserGroupNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UserGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<UserGroupQuotaExceededFault>()(
     "UserGroupQuotaExceededFault",
@@ -921,7 +921,7 @@ export class UserNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "UserNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UserQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<UserQuotaExceededFault>()(
     "UserQuotaExceededFault",

@@ -560,13 +560,26 @@ export interface ScheduledTaskFile {
   CosUrl?: string | undefined;
 }
 export type ScheduledTaskFileList = Array<ScheduledTaskFile>;
+export interface ScheduledTaskPromptBlock {
+  Type?: string | undefined;
+  Text?: string | undefined;
+  Uri?: string | undefined;
+  Name?: string | undefined;
+  Title?: string | undefined;
+  MimeType?: string | undefined;
+  MetaJson?: string | undefined;
+  CatalogSource?: string | undefined;
+  ConnectionId?: string | undefined;
+  ResourceId?: string | undefined;
+}
+export type ScheduledTaskPromptBlockList = Array<ScheduledTaskPromptBlock>;
 export interface CreateScheduledTaskRequest {
   WorkspaceId: string;
   Name: string;
-  Prompt: string;
   Schedule: string;
   SessionType: number;
   ScheduleType: number;
+  Prompt?: string | undefined;
   AnalysisSpaceId?: string | undefined;
   SkillIds?: string | undefined;
   ModelId?: string | undefined;
@@ -574,6 +587,11 @@ export interface CreateScheduledTaskRequest {
   EndTime?: string | undefined;
   MCPIds?: string | undefined;
   Files?: ScheduledTaskFileList | undefined;
+  AlarmEnabled?: boolean | undefined;
+  AlarmChannels?: string | undefined;
+  Prompts?: ScheduledTaskPromptBlockList | undefined;
+  Tags?: string | undefined;
+  TimeZone?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -596,6 +614,11 @@ export interface ScheduledTaskDetail {
   ScheduleType?: number | undefined;
   UpdateUserUin?: string | undefined;
   MCPIds?: string | undefined;
+  AlarmEnabled?: boolean | undefined;
+  AlarmChannels?: string | undefined;
+  Prompts?: ScheduledTaskPromptBlockList | undefined;
+  Tags?: string | undefined;
+  TimeZone?: string | undefined;
 }
 export interface CreateScheduledTaskRsp {
   Task?: ScheduledTaskDetail | undefined;
@@ -1160,6 +1183,8 @@ export interface DeleteViewRequest {
   SchemaName: string;
   ViewName: string;
   WorkspaceId: string;
+  ConnectionId?: string | undefined;
+  CatalogSource?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2079,6 +2104,8 @@ export interface GetViewRequest {
   ViewName: string;
   WorkspaceId: string;
   FetchOption?: FetchOption | undefined;
+  ConnectionId?: string | undefined;
+  CatalogSource?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2305,6 +2332,7 @@ export interface GetWorkflowTaskRunRsp {
   InnerWorkflowTaskRun?: InnerWorkflowTaskRun | null | undefined;
   ScheduledTime?: string | null | undefined;
   FileArrivalConfig?: FileArrivalConfig | null | undefined;
+  OutputParams?: string | null | undefined;
 }
 export interface GetWorkflowTaskRunResponse {
   Data?: GetWorkflowTaskRunRsp | null | undefined;
@@ -2754,6 +2782,8 @@ export interface ListLocationsRsp {
   TotalCount?: number | undefined;
   SnapshotId?: string | undefined;
   Items?: ListLocationItemList | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
 }
 export interface ListLocationsResponse {
   Data?: ListLocationsRsp | undefined;
@@ -2938,7 +2968,6 @@ export interface ListSchemasResponse {
 export interface ListSemanticModelsRequest {
   WorkspaceId: string;
   IdList?: StringList | undefined;
-  KeyWord?: string | undefined;
   Keyword?: string | undefined;
   OwnerList?: StringList | undefined;
   UpdateUserList?: StringList | undefined;
@@ -3290,6 +3319,7 @@ export interface WorkflowTaskRun {
   InnerTask?: InnerWorkflowTaskBrief | null | undefined;
   ScheduledTime?: string | null | undefined;
   FileArrivalConfig?: FileArrivalConfig | null | undefined;
+  OutputParams?: string | null | undefined;
 }
 export type WorkflowTaskRunList = Array<WorkflowTaskRun>;
 export interface ListWorkflowTaskRunsRsp {
@@ -3447,6 +3477,8 @@ export interface WorkspaceUserInfo {
   UserTag?: number | undefined;
   IsAdmin?: boolean | undefined;
   Tags?: UserTagInfoList | undefined;
+  PhoneNum?: string | undefined;
+  Email?: string | undefined;
 }
 export type WorkspaceUserInfoList = Array<WorkspaceUserInfo>;
 export interface ListWorkspaceUsersRsp {
@@ -3724,6 +3756,17 @@ export interface UnbindWorkflowBundleResponse {
   Data?: PlatformStatusRsp | null | undefined;
   RequestId?: string | undefined;
 }
+export interface AnalysisAgentModelChange {
+  ModelId: string;
+  Enabled: boolean | null;
+  DefaultEffort: string | null;
+}
+export type AnalysisAgentModelChangeList = Array<AnalysisAgentModelChange>;
+export interface AnalysisAgentModelPolicyPatch {
+  ExpectedRevision: string | null;
+  DefaultModelId: string | null;
+  Changes: AnalysisAgentModelChangeList;
+}
 export interface UpdateAnalysisSpaceRequest {
   AnalysisSpaceId: string;
   WorkspaceId: string;
@@ -3737,11 +3780,13 @@ export interface UpdateAnalysisSpaceRequest {
   ShowSql?: number | undefined;
   Avatar?: string | undefined;
   ReportStyle?: string | undefined;
+  ModelPolicyPatch?: AnalysisAgentModelPolicyPatch | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface UpdateAnalysisSpaceRsp {
   AnalysisSpaceId?: string | undefined;
+  PolicyRevision?: string | null | undefined;
 }
 export interface UpdateAnalysisSpaceResponse {
   Data?: UpdateAnalysisSpaceRsp | undefined;
@@ -3950,6 +3995,12 @@ export interface UpdateScheduledTaskRequest {
   WorkspaceId: string;
   ScheduledTaskId: string;
   Files?: ScheduledTaskFileList | undefined;
+  AlarmEnabled?: boolean | undefined;
+  AlarmChannels?: string | undefined;
+  Prompts?: ScheduledTaskPromptBlockList | undefined;
+  AnalysisSpaceId?: string | undefined;
+  TimeZone?: string | undefined;
+  Tags?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4080,6 +4131,8 @@ export interface UpdateViewRequest {
   WorkspaceId: string;
   NewName?: string | undefined;
   NewComment?: string | undefined;
+  ConnectionId?: string | undefined;
+  CatalogSource?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6233,8 +6286,8 @@ export const updateAnalysisSpace: API.OperationMethod<
   UpdateAnalysisSpaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<UpdateAnalysisSpaceRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<UpdateAnalysisSpaceResponse>,
+  input: __S(1091, __c34, 3) as any as S.Schema<UpdateAnalysisSpaceRequest>,
+  output: __S(1093, __c34, 5) as any as S.Schema<UpdateAnalysisSpaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7002,6 +7055,7 @@ function __c10(j: number): any {
           InnerTask: S.optional(S.NullOr(__S(321, __c10, 1))),
           ScheduledTime: S.optional(S.NullOr(S.String)),
           FileArrivalConfig: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          OutputParams: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WorkflowTaskRun" });
     case 3:
@@ -7256,6 +7310,8 @@ function __c16(j: number): any {
           UserTag: S.optional(S.Number),
           IsAdmin: S.optional(S.Boolean),
           Tags: S.optional(__S(387, __c12, 3)),
+          PhoneNum: S.optional(S.String),
+          Email: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkspaceUserInfo" });
     case 2:
@@ -7697,6 +7753,24 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ModelId: S.String,
+          Enabled: S.NullOr(S.Boolean),
+          DefaultEffort: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AnalysisAgentModelChange" });
+    case 1:
+      return S.Array(__S(1088, __c34, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ExpectedRevision: S.NullOr(S.String),
+          DefaultModelId: S.NullOr(S.String),
+          Changes: __S(1089, __c34, 1),
+        }),
+      ).annotate({ identifier: "AnalysisAgentModelPolicyPatch" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           AnalysisSpaceId: S.String,
           WorkspaceId: S.String,
           ExampleQuestions: __S(32, __c1, 0),
@@ -7709,21 +7783,23 @@ function __c34(j: number): any {
           ShowSql: S.optional(S.Number),
           Avatar: S.optional(S.String),
           ReportStyle: S.optional(S.String),
+          ModelPolicyPatch: S.optional(__S(1090, __c34, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateAnalysisSpace" }),
         ),
       ).annotate({ identifier: "UpdateAnalysisSpaceRequest" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           AnalysisSpaceId: S.optional(S.String),
+          PolicyRevision: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAnalysisSpaceRsp" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1089, __c34, 1)),
+          Data: S.optional(__S(1092, __c34, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAnalysisSpaceResponse" });
@@ -8139,6 +8215,12 @@ function __c54(j: number): any {
           WorkspaceId: S.String,
           ScheduledTaskId: S.String,
           Files: S.optional(__S(2369, __c74, 1)),
+          AlarmEnabled: S.optional(S.Boolean),
+          AlarmChannels: S.optional(S.String),
+          Prompts: S.optional(__S(2401, __c75, 1)),
+          AnalysisSpaceId: S.optional(S.String),
+          TimeZone: S.optional(S.String),
+          Tags: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateScheduledTask" }),
@@ -8147,7 +8229,7 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Task: S.optional(S.NullOr(__S(2400, __c75, 0))),
+          Task: S.optional(S.NullOr(__S(2402, __c75, 2))),
         }),
       ).annotate({ identifier: "UpdateScheduledTaskRsp" });
     case 2:
@@ -8348,6 +8430,8 @@ function __c60(j: number): any {
           WorkspaceId: S.String,
           NewName: S.optional(S.String),
           NewComment: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateView" })),
       ).annotate({ identifier: "UpdateViewRequest" });
@@ -8604,10 +8688,10 @@ function __c73(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           Name: S.String,
-          Prompt: S.String,
           Schedule: S.String,
           SessionType: S.Number,
           ScheduleType: S.Number,
+          Prompt: S.optional(S.String),
           AnalysisSpaceId: S.optional(S.String),
           SkillIds: S.optional(S.String),
           ModelId: S.optional(S.String),
@@ -8615,6 +8699,11 @@ function __c73(j: number): any {
           EndTime: S.optional(S.String),
           MCPIds: S.optional(S.String),
           Files: S.optional(__S(2369, __c74, 1)),
+          AlarmEnabled: S.optional(S.Boolean),
+          AlarmChannels: S.optional(S.String),
+          Prompts: S.optional(__S(2401, __c75, 1)),
+          Tags: S.optional(S.String),
+          TimeZone: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateScheduledTask" }),
@@ -8623,7 +8712,7 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Task: S.optional(__S(2400, __c75, 0)),
+          Task: S.optional(__S(2402, __c75, 2)),
         }),
       ).annotate({ identifier: "CreateScheduledTaskRsp" });
     case 2:
@@ -8654,6 +8743,23 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Type: S.optional(S.String),
+          Text: S.optional(S.String),
+          Uri: S.optional(S.String),
+          Name: S.optional(S.String),
+          Title: S.optional(S.String),
+          MimeType: S.optional(S.String),
+          MetaJson: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScheduledTaskPromptBlock" });
+    case 1:
+      return S.Array(__S(2400, __c75, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ScheduledTaskId: S.optional(S.String),
           Name: S.optional(S.String),
           Prompt: S.optional(S.String),
@@ -8672,6 +8778,11 @@ function __c75(j: number): any {
           ScheduleType: S.optional(S.Number),
           UpdateUserUin: S.optional(S.String),
           MCPIds: S.optional(S.String),
+          AlarmEnabled: S.optional(S.Boolean),
+          AlarmChannels: S.optional(S.String),
+          Prompts: S.optional(__S(2401, __c75, 1)),
+          Tags: S.optional(S.String),
+          TimeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduledTaskDetail" });
   }
@@ -9703,6 +9814,8 @@ function __c115(j: number): any {
           SchemaName: S.String,
           ViewName: S.String,
           WorkspaceId: S.String,
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteView" })),
       ).annotate({ identifier: "DeleteViewRequest" });
@@ -11274,6 +11387,8 @@ function __c160(j: number): any {
           ViewName: S.String,
           WorkspaceId: S.String,
           FetchOption: S.optional(__S(4128, __c129, 0)),
+          ConnectionId: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "GetView" })),
       ).annotate({ identifier: "GetViewRequest" });
@@ -11583,6 +11698,7 @@ function __c168(j: number): any {
           InnerWorkflowTaskRun: S.optional(S.NullOr(__S(5381, __c168, 5))),
           ScheduledTime: S.optional(S.NullOr(S.String)),
           FileArrivalConfig: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          OutputParams: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetWorkflowTaskRunRsp" });
     case 7:
@@ -12502,6 +12618,8 @@ function __c196(j: number): any {
           TotalCount: S.optional(S.Number),
           SnapshotId: S.optional(S.String),
           Items: S.optional(__S(6274, __c196, 2)),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListLocationsRsp" });
     case 4:
@@ -12726,7 +12844,7 @@ function __c202(j: number): any {
         ),
       ).annotate({ identifier: "ListScheduledTasksRequest" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2402, __c75, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12902,7 +13020,6 @@ function __c207(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           IdList: S.optional(__S(32, __c1, 0)),
-          KeyWord: S.optional(S.String),
           Keyword: S.optional(S.String),
           OwnerList: S.optional(__S(32, __c1, 0)),
           UpdateUserList: S.optional(__S(32, __c1, 0)),

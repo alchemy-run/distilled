@@ -73,7 +73,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -124,15 +124,23 @@ export type CreateVaultItemRequestSectionsList = Array<CreateVaultItemRequestSec
 export interface FieldInputSection {
   id?: string | undefined;
 }
+/** Field data type. Note that this schema is shared by read and write operations; some types are category-dependent on writes (for example, creating a custom `SSHKEY` or `CREDIT_CARD_NUMBER` field on a `SECURE_NOTE` returns `STRING`, while `PHONE` and `GENDER` round-trip). */
 export type FieldInputType =
   | "STRING"
   | "EMAIL"
   | "CONCEALED"
   | "URL"
-  | "TOTP"
+  | "OTP"
   | "DATE"
   | "MONTH_YEAR"
-  | "MENU";
+  | "MENU"
+  | "SSHKEY"
+  | "ADDRESS"
+  | "PHONE"
+  | "GENDER"
+  | "REFERENCE"
+  | "CREDIT_CARD_NUMBER"
+  | "CREDIT_CARD_TYPE";
 /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
 export type FieldInputPurpose = "" | "USERNAME" | "PASSWORD" | "NOTES";
 export type GeneratorRecipeCharacterSetsItem = "LETTERS" | "DIGITS" | "SYMBOLS";
@@ -150,6 +158,7 @@ export interface GeneratorRecipe {
 export interface FieldInput {
   id: string;
   section?: FieldInputSection | undefined;
+  /** Field data type. Note that this schema is shared by read and write operations; some types are category-dependent on writes (for example, creating a custom `SSHKEY` or `CREDIT_CARD_NUMBER` field on a `SECURE_NOTE` returns `STRING`, while `PHONE` and `GENDER` round-trip). */
   type: FieldInputType | (string & {});
   /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
   purpose?: FieldInputPurpose | (string & {}) | undefined;
@@ -171,7 +180,7 @@ export interface FileInput {
   size?: number | undefined;
   /** For files that are in a section, this field describes the section. */
   section?: FieldInputSection | undefined;
-  /** Base64-encoded contents of the file. Only set if size <= OP_MAX_INLINE_FILE_SIZE_KB kb and `inline_files` is set to `true`. */
+  /** Base64-encoded contents of the file. Only set if size <= OP_MAX_INLINE_FILE_SIZE_KB KiB (default 100) and `inline_content` is set to `true`. */
   content?: string | undefined;
 }
 export type CreateVaultItemRequestFilesList = Array<FileInput>;
@@ -221,20 +230,29 @@ export type CreateVaultItemResponseState = "ARCHIVED" | "DELETED";
 export type CreateVaultItemResponseSectionsItem = CreateVaultItemRequestSectionsItem;
 export type CreateVaultItemResponseSectionsList = Array<CreateVaultItemRequestSectionsItem>;
 export type FieldSection = FieldInputSection;
+/** Field data type. Note that this schema is shared by read and write operations; some types are category-dependent on writes (for example, creating a custom `SSHKEY` or `CREDIT_CARD_NUMBER` field on a `SECURE_NOTE` returns `STRING`, while `PHONE` and `GENDER` round-trip). */
 export type FieldType =
   | "STRING"
   | "EMAIL"
   | "CONCEALED"
   | "URL"
-  | "TOTP"
+  | "OTP"
   | "DATE"
   | "MONTH_YEAR"
-  | "MENU";
+  | "MENU"
+  | "SSHKEY"
+  | "ADDRESS"
+  | "PHONE"
+  | "GENDER"
+  | "REFERENCE"
+  | "CREDIT_CARD_NUMBER"
+  | "CREDIT_CARD_TYPE";
 /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
 export type FieldPurpose = "" | "USERNAME" | "PASSWORD" | "NOTES";
 export interface Field {
   id: string;
   section?: FieldInputSection | undefined;
+  /** Field data type. Note that this schema is shared by read and write operations; some types are category-dependent on writes (for example, creating a custom `SSHKEY` or `CREDIT_CARD_NUMBER` field on a `SECURE_NOTE` returns `STRING`, while `PHONE` and `GENDER` round-trip). */
   type: FieldType;
   /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
   purpose?: FieldPurpose | undefined;
@@ -260,7 +278,7 @@ export interface File {
   content_path?: string | undefined;
   /** For files that are in a section, this field describes the section. */
   section?: FieldInputSection | undefined;
-  /** Base64-encoded contents of the file. Only set if size <= OP_MAX_INLINE_FILE_SIZE_KB kb and `inline_files` is set to `true`. */
+  /** Base64-encoded contents of the file. Only set if size <= OP_MAX_INLINE_FILE_SIZE_KB KiB (default 100) and `inline_content` is set to `true`. */
   content?: string | undefined;
 }
 export type CreateVaultItemResponseFilesList = Array<File>;
@@ -342,7 +360,7 @@ export interface GetDetailsOfFileByIdRequest {
   /** The UUID of the File to fetch */
   fileUuid: string;
   /** Tells server to return the base64-encoded file contents in the response. */
-  inline_files?: boolean | undefined;
+  inline_content?: boolean | undefined;
 }
 export interface GetHeartbeatRequest {}
 export interface GetHeartbeatResponse {}
@@ -352,7 +370,7 @@ export interface GetItemFilesRequest {
   /** The UUID of the Item to fetch files from */
   itemUuid: string;
   /** Tells server to return the base64-encoded file contents in the response. */
-  inline_files?: boolean | undefined;
+  inline_content?: boolean | undefined;
 }
 export type GetItemFilesResponseBodyList = Array<File>;
 export type GetItemFilesResponse = GetItemFilesResponseBodyList;
@@ -605,6 +623,7 @@ export interface PatchItem {
   op: PatchItemOp | (string & {});
   /** An RFC6901 JSON Pointer pointing to the Item document, an Item Attribute, and Item Field by Field ID, or an Item Field Attribute */
   path: string;
+  /** The value to apply for `add` or `replace` operations. Accepts any valid JSON value (such as a string, boolean, number, array, or object depending on the target path). */
   value?: unknown | undefined;
 }
 export type Patch = Array<PatchItem>;
@@ -798,7 +817,7 @@ export const getItemFiles: API.OperationMethod<
 }));
 
 export type GetPrometheusMetricsError = OnepasswordOpError;
-/** Query server for exposed Prometheus metrics See Prometheus documentation for a complete data model. */
+/** Query server for exposed Prometheus metrics See Prometheus documentation for a complete data model. In Connect v1.8.5+, set `OP_METRICS_PORT` to serve `/metrics` on a dedicated internal port instead of exposing it on the API port. */
 export const getPrometheusMetrics: API.OperationMethod<
   GetPrometheusMetricsRequest,
   GetPrometheusMetricsResponse,
@@ -1378,7 +1397,7 @@ function __c21(j: number): any {
           vaultUuid: S.String.pipe(T.Label()),
           itemUuid: S.String.pipe(T.Label()),
           fileUuid: S.String.pipe(T.Label()),
-          inline_files: S.optional(S.Boolean.pipe(T.Query())),
+          inline_content: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1404,7 +1423,7 @@ function __c23(j: number): any {
         S.Struct({
           vaultUuid: S.String.pipe(T.Label()),
           itemUuid: S.String.pipe(T.Label()),
-          inline_files: S.optional(S.Boolean.pipe(T.Query())),
+          inline_content: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/vaults/{vaultUuid}/items/{itemUuid}/files", code: 200 }),
         ),

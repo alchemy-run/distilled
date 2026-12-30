@@ -167,6 +167,36 @@ export interface GetVrfResponse {
   /** Resource annotations as `key:value` pairs. */
   annotations: StringMap;
 }
+export interface ListAccessBindingsRequest {
+  /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
+  resourceId: string;
+  /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
+  pageSize?: bigint | undefined;
+  /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
+  pageToken?: string | undefined;
+}
+/** (-- api-linter: yc::1704::version-format=disabled --) */
+export interface Subject {
+  /** ID of the subject. It can contain one of the following values: * `allAuthenticatedUsers`: A special public group that represents anyone who is authenticated. It can be used only if the [type] is `system`. * `allUsers`: A special public group that represents anyone. No authentication is required. For example, you don't need to specify the IAM token in an API query. It can be used only if the [type] is `system`. * `group:organization:<id>:users`: A special system group that represents all members of organization with given <id>. It can be used only if the [type] is `system`. * `group:federation:<id>:users`: A special system group that represents all users of federation with given <id>. It can be used only if the [type] is `system`. * `group:userpool:<id>:users`: A special system group that represents all users of userpool with given <id>. It can be used only if the [type] is `system`. * `<cloud generated id>`: An identifier that represents a subject. It can be used only if the [type] is `group`, `invitee`, `serviceAccount` or `userAccount`. */
+  id?: string | undefined;
+  /** Type of the subject. It can contain one of the following values: * `invitee`: An existing or new user who has been invited to the organization but has not yet accepted the invitation. * `group`: A group of users. This type represents the [yandex.cloud.organizationmanager.v1.Group] resource. * `userAccount`: An account on Yandex ID. This type represents the [yandex.cloud.iam.v1.UserAccount] resource. * `serviceAccount`: A service account. This type represents the [yandex.cloud.iam.v1.ServiceAccount] resource. * `system`: System group. This type represents several accounts with a common system identifier. For more information, see [Subject to which the role is assigned](/docs/iam/concepts/access-control/#subject). */
+  type?: string | undefined;
+}
+export interface AccessBinding {
+  /** ID of the [yandex.cloud.iam.v1.Role] that is assigned to the [subject]. */
+  roleId?: string | undefined;
+  /** Identity for which access binding is being created. It can represent an account with a unique ID or several accounts with a system identifier. */
+  subject?: Subject | undefined;
+  /** CEL expression that must evaluate to true for the binding to apply. An empty expression does not restrict the binding. Only supported for services: * [yandex.cloud.resourcemanager.v1.CloudService] * [yandex.cloud.resourcemanager.v1.FolderService] * [yandex.cloud.organizationmanager.v1.OrganizationService] */
+  celExpression?: string | undefined;
+}
+export type AccessBindingList = Array<AccessBinding>;
+export interface ListAccessBindingsResponse {
+  /** List of access bindings for the specified resource. */
+  accessBindings: AccessBindingList;
+  /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListAccessBindingsRequest.page_size], use the [next_page_token] as the value for the [ListAccessBindingsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
+  nextPageToken: string;
+}
 export interface ListVrfOperationsRequest {
   /** ID of the parent cloud. To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List] request. */
   cloudId: string;
@@ -175,7 +205,7 @@ export interface ListVrfOperationsRequest {
   /** ID of the VRF to list operations for. To get the VRF ID, use a [VrfService.List] request. */
   vrfId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListVrfOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListVrfOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -213,7 +243,7 @@ export interface ListVrfsRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListVrfsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListVrfsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `vrfId`, `createTime`, `updateTime`. Default order: `vrfId asc`. */
@@ -227,6 +257,70 @@ export interface ListVrfsResponse {
   vrfs: VrfList;
   /** Token for getting the next page of the list. If the number of results is greater than [ListVrfRequest.page_size], use `next_page_token` as the value for the [ListVrfRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
   nextPageToken: string;
+}
+export interface SetAccessBindingsRequest {
+  /** ID of the resource for which access bindings are being set. To get the resource ID, use a corresponding List request. */
+  resourceId: string;
+  /** Access bindings to be set. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
+  accessBindings?: AccessBindingList | undefined;
+}
+export interface SetAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
+export interface AccessBindingDelta {
+  /** The action that is being performed on an access binding. */
+  action?: AccessBindingAction | undefined;
+  /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
+  accessBinding?: AccessBinding | undefined;
+}
+export type AccessBindingDeltaList = Array<AccessBindingDelta>;
+export interface UpdateAccessBindingsRequest {
+  /** ID of the resource for which access bindings are being updated. */
+  resourceId: string;
+  /** Updates to access bindings. */
+  accessBindingDeltas?: AccessBindingDeltaList | undefined;
+}
+export interface UpdateAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
 }
 export type CreateVrfError = YandexCloudOpError;
 /** Creates a VRF in the specified folder. (-- api-linter: yc::1702::method-no-resource=disabled --) */
@@ -282,6 +376,34 @@ export const getVrf: API.OperationMethod<
   span: "GetVrf",
 }));
 
+export type ListAccessBindingsError = YandexCloudOpError;
+/** Lists access bindings for the specified VRF. */
+export const listAccessBindings: API.PaginatedOperationMethod<
+  ListAccessBindingsRequest,
+  ListAccessBindingsResponse,
+  ListAccessBindingsError,
+  YandexCloudOpContext,
+  AccessBinding
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(24, __c6, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(25, __c6, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAccessBindings",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "accessBindings",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type ListVrfOperationsError = YandexCloudOpError;
 /** Lists operations for the specified vrf. (-- api-linter: yc::1702::method-no-resource=disabled --) */
 export const listVrfOperations: API.PaginatedOperationMethod<
@@ -292,8 +414,8 @@ export const listVrfOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c6, 0) as any as S.Schema<ListVrfOperationsRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<ListVrfOperationsResponse>,
+    input: __S(36, __c9, 0) as any as S.Schema<ListVrfOperationsRequest>,
+    output: __S(38, __c9, 2) as any as S.Schema<ListVrfOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -320,8 +442,8 @@ export const listVrfs: API.PaginatedOperationMethod<
   Vrf
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<ListVrfsRequest>,
-    output: __S(30, __c7, 2) as any as S.Schema<ListVrfsResponse>,
+    input: __S(40, __c10, 0) as any as S.Schema<ListVrfsRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListVrfsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -337,6 +459,42 @@ export const listVrfs: API.PaginatedOperationMethod<
   }),
   paginateCursor,
 ) as any;
+
+export type SetAccessBindingsError = YandexCloudOpError;
+/** Sets access bindings for the specified VRF. */
+export const setAccessBindings: API.OperationMethod<
+  SetAccessBindingsRequest,
+  SetAccessBindingsResponse,
+  SetAccessBindingsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(44, __c11, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAccessBindings",
+}));
+
+export type UpdateAccessBindingsError = YandexCloudOpError;
+/** Updates access bindings for the specified VRF. (-- api-linter: yc::1705::http-method-mapping=disabled --) */
+export const updateAccessBindings: API.OperationMethod<
+  UpdateAccessBindingsRequest,
+  UpdateAccessBindingsResponse,
+  UpdateAccessBindingsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(50, __c12, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAccessBindings",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -365,20 +523,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -391,9 +549,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinationCidr: S.optional(S.String),
-          nextHopIpAddress: S.optional(S.String),
-          redistributionType: S.optional(S.String),
+          destinationCidr: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nextHopIpAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          redistributionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("REDISTRIBUTION_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "StaticRoute" });
     case 1:
@@ -407,16 +567,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vrfId: S.optional(S.String),
-          cloudId: S.optional(S.String),
-          folderId: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          staticRoutes: S.optional(__S(9, __c2, 1)),
+          vrfId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          staticRoutes: S.optional(__S(9, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(10, __c2, 2)),
+          annotations: S.optional(__S(10, __c2, 2)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "Vrf" });
   }
@@ -460,16 +620,16 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          vrfId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          state: S.String,
-          staticRoutes: __S(9, __c2, 1),
+          vrfId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          staticRoutes: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(10, __c2, 2),
+          annotations: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetVrfResponse" });
   }
@@ -479,10 +639,61 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/baremetal/v2/vrfs/{resourceId}:listAccessBindings",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccessBindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessBindings: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "ListAccessBindingsResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(33, __c8, 1));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "Subject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subject: S.optional(__S(32, __c8, 0)),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "AccessBinding" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           vrfId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -498,20 +709,20 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(37, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVrfOperationsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -529,10 +740,55 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vrfs: __S(29, __c7, 1),
-          nextPageToken: S.String,
+          vrfs: __S(41, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVrfsResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          accessBindings: S.optional(__S(28, __c7, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/baremetal/v2/vrfs/{resourceId}:setAccessBindings",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "SetAccessBindingsRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          accessBinding: S.optional(__S(33, __c8, 1)),
+        }),
+      ).annotate({ identifier: "AccessBindingDelta" });
+    case 1:
+      return S.Array(__S(48, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          accessBindingDeltas: S.optional(__S(49, __c12, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/baremetal/v2/vrfs/{resourceId}:updateAccessBindings",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

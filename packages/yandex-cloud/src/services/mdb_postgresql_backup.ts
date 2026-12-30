@@ -90,13 +90,13 @@ export interface GetBackupResponse {
   /** Time when the backup operation was started. */
   startedAt?: string | undefined;
   /** Size of backup, in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupCreationType;
   /** Method of backup creation */
   method: BackupBackupMethod;
   /** Size of the journal associated with backup, in bytes */
-  journalSize: string;
+  journalSize: bigint;
   /** Status of backup */
   status: BackupBackupStatus;
   /** ID of assigned BackupRetentionPolicy. */
@@ -110,7 +110,7 @@ export interface ListBackupsRequest {
   /** ID of the folder to list backups in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, Set [page_token] to the [ListBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -127,13 +127,13 @@ export interface Backup {
   /** Time when the backup operation was started. */
   startedAt?: string | undefined;
   /** Size of backup, in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupCreationType;
   /** Method of backup creation */
   method: BackupBackupMethod;
   /** Size of the journal associated with backup, in bytes */
-  journalSize: string;
+  journalSize: bigint;
   /** Status of backup */
   status: BackupBackupStatus;
   /** ID of assigned BackupRetentionPolicy. */
@@ -235,20 +235,20 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(2, __c0, 2)),
           response: S.optional(S.Unknown),
@@ -278,18 +278,18 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String,
-          type: S.String,
-          method: S.String,
-          journalSize: S.String,
-          status: S.String,
-          retentionPolicyId: S.String,
-          retentionPolicyName: S.String,
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          method: S.String.pipe(S.withDecodingDefaultKey("BACKUP_METHOD_UNSPECIFIED")),
+          journalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          status: S.String.pipe(S.withDecodingDefaultKey("BACKUP_STATUS_UNSPECIFIED")),
+          retentionPolicyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          retentionPolicyName: S.String.pipe(S.withDecodingDefaultKey("")),
           retainUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
@@ -301,7 +301,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -317,8 +317,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(13, __c3, 1),
-          nextPageToken: S.String,
+          backups: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }

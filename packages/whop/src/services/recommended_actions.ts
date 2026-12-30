@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -119,6 +119,25 @@ export interface RecommendedActionChangedResource {
 export type RecommendedActionWebsitePreviewChangedResourcesList =
   Array<RecommendedActionChangedResource>;
 export type RecommendedActionWebsitePreviewPagePathsList = Array<string>;
+export interface RecommendedActionSeoPage {
+  /** Description of the page in search results. `null` when the page has none. */
+  description: string | null;
+  /** Main heading of the page. `null` when the page has none. */
+  heading: string | null;
+  /** Number of images on the page with no alt text. */
+  images_missing_alt: number;
+  /** Title of the page in search results. `null` when the page has none. */
+  title: string | null;
+}
+export interface RecommendedActionSeoChange {
+  /** What search engines read on the drafted page. */
+  after: RecommendedActionSeoPage;
+  /** What search engines read on the live page. */
+  before: RecommendedActionSeoPage;
+  /** Path of the page, such as `/pricing`. */
+  path: string;
+}
+export type RecommendedActionWebsitePreviewSeoChangesList = Array<RecommendedActionSeoChange>;
 export interface RecommendedActionWebsitePreview {
   /** App ID of the website, prefixed `app_`. */
   app_id: string;
@@ -132,6 +151,7 @@ export interface RecommendedActionWebsitePreview {
   /** Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor. */
   flag_key: string | null;
   page_paths: RecommendedActionWebsitePreviewPagePathsList;
+  seo_changes: RecommendedActionWebsitePreviewSeoChangesList;
   /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
   traffic_percent: number | null;
 }
@@ -226,6 +246,39 @@ export interface RecommendedActionAdVideoPreview {
   /** URL the ad's video plays from. */
   video_url: string;
 }
+export interface RecommendedActionAdImagePreviewAd {
+  /** Words shown under the image, such as `Meal plans that fit your week`. */
+  headline: string;
+  /** File ID of the ad's image, prefixed `file_`. */
+  image_id: string;
+  /** URL the ad's image loads from. */
+  image_url: string;
+  /** Sentence shown beside the image. */
+  primary_text: string;
+}
+export type RecommendedActionAdImagePreviewAdsList = Array<RecommendedActionAdImagePreviewAd>;
+/** Button on the ad. */
+export type RecommendedActionAdImagePreviewCallToAction =
+  | "shop_now"
+  | "learn_more"
+  | "sign_up"
+  | "subscribe"
+  | "get_offer";
+export interface RecommendedActionAdImagePreview {
+  ads?: RecommendedActionAdImagePreviewAdsList | undefined;
+  /** Button on the ad. */
+  call_to_action: RecommendedActionAdImagePreviewCallToAction;
+  /** Words shown under the image, such as `Meal plans that fit your week`. */
+  headline: string;
+  /** File ID of the ad's image, prefixed `file_`. Running the action creates an ad with this image. */
+  image_id: string;
+  /** URL the ad's image loads from. */
+  image_url: string;
+  /** Sentence shown beside the image. */
+  primary_text: string;
+  /** Page the ad links to. */
+  url: string;
+}
 /** The event that enrolls a member in the automation. `null` when members are enrolled by hand. */
 export type RecommendedActionAutomationPreviewTriggerEvent =
   | "payment.succeeded"
@@ -286,13 +339,14 @@ export interface RecommendedActionAdConversionEventPreview {
   /** The event the ad group optimizes for now, such as `purchase`. */
   previous_conversion_event: string;
 }
-/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. */
+/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. An image ad has `image_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. */
 export type RecommendedActionPreview =
   | RecommendedActionWebsitePreview
   | RecommendedActionCheckoutChangePreview
   | RecommendedActionEmailPreview
   | RecommendedActionBlastPreview
   | RecommendedActionAdVideoPreview
+  | RecommendedActionAdImagePreview
   | RecommendedActionAutomationPreview
   | RecommendedActionAdConversionEventPreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
@@ -323,44 +377,48 @@ export type RecommendedActionType =
   | "create_email_automation"
   | "send_message_blast"
   | "send_email_blast"
-  | "optimize_message_automation"
-  | "optimize_email_automation"
-  | "recover_failed_renewals"
-  | "convert_trials"
-  | "save_cancelling_members"
-  | "cross_sell_after_first_purchase"
-  | "nurture_captured_leads"
+  | "blast_customers_for_feedback"
+  | "test_revised_chat_automation"
+  | "test_revised_email_automation"
+  | "test_revised_automation"
+  | "request_card_update_after_failed_renewal"
+  | "send_trial_ending_reminder"
+  | "ask_why_subscribers_are_cancelling"
+  | "send_first_purchase_follow_up_offer"
+  | "send_new_leads_product_offer"
   | "welcome_new_members"
-  | "encourage_lesson_progress"
+  | "follow_up_after_lesson"
   | "follow_up_refunds"
   | "respond_to_disputes"
   | "acknowledge_resolution_cases"
   | "follow_up_decided_cases"
   | "announce_new_invoices"
-  | "collect_past_due_invoices"
+  | "send_overdue_invoice_reminder"
   | "thank_invoice_payers"
-  | "improve_landing_page"
+  | "revise_landing_page"
   | "fix_broken_website"
   | "fix_conversion_tracking"
-  | "track_buyer_intent"
-  | "preserve_ad_attribution"
+  | "track_earlier_purchase_step"
+  | "fix_ad_tracking_handoff"
   | "improve_seo"
   | "improve_site_speed"
   | "generate_blog_posts"
   | "create_website"
   | "add_seasonal_campaign"
   | "add_order_bump"
-  | "add_lead_capture"
+  | "add_email_signup_form"
   | "add_competitor_comparison"
   | "add_annual_plan"
   | "add_payment_plan"
   | "add_free_trial"
-  | "add_social_proof"
-  | "optimize_checkout"
+  | "show_verified_reviews"
+  | "test_checkout_change"
   | "add_payment_method"
-  | "make_checkout_onbrand"
+  | "test_branded_checkout"
   | "create_and_launch_ad_campaign"
+  | "launch_static_ad_campaign"
   | "refresh_ad_creative"
+  | "create_ad_variation"
   | "change_ad_conversion_event";
 /** Where the step is in the run. `pending` until the run sends it. `skipped` means an earlier step failed, so this step was not sent. */
 export type RecommendedActionWorkflowStepStatus =
@@ -396,7 +454,7 @@ export interface RecommendedAction {
   experiment_id: string | null;
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
-  /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
+  /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url`, an image ad `image_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
   preview: RecommendedActionPreview | null;
   /** Why Whop recommends the action, written for the account owner. */
   reasoning: string;
@@ -415,7 +473,7 @@ export interface RecommendedAction {
   type: RecommendedActionType;
   /** When the action was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
-  /** The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps. */
+  /** The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps. */
   workflow: RecommendedActionWorkflow | null;
 }
 export interface ExecuteRecommendedActionRequest {
@@ -451,7 +509,7 @@ export type ListRecommendedActionsRequestStatusesList = Array<
 export type ListRecommendedActionsRequestOrder = "created_at" | "run_started_at" | "lift";
 export type ListRecommendedActionsRequestDirection = "asc" | "desc";
 export interface ListRecommendedActionsRequest {
-  /** Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account. */
+  /** Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account. */
   account_id?: string | undefined;
   /** Only actions in any of these statuses. Repeat the parameter to pass several. */
   statuses?: ListRecommendedActionsRequestStatusesList | undefined;
@@ -577,7 +635,7 @@ export const generateRecommendedActions: API.OperationMethod<
   span: "GenerateRecommendedActions",
 }));
 
-export type GetRecommendedActionError = Forbidden | NotFound | WhopOpError;
+export type GetRecommendedActionError = NotFound | WhopOpError;
 /** Retrieve Recommended Action Retrieves one recommended action. */
 export const getRecommendedAction: API.OperationMethod<
   GetRecommendedActionRequest,
@@ -587,7 +645,7 @@ export const getRecommendedAction: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetRecommendedActionRequest>,
   output: __S(21, __c2, 5) as any as S.Schema<RecommendedAction>,
-  errors: [Forbidden, NotFound],
+  errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -595,8 +653,8 @@ export const getRecommendedAction: API.OperationMethod<
   span: "GetRecommendedAction",
 }));
 
-export type ListRecommendedActionsError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** List Recommended Actions Lists the actions Whop recommends for accounts with Economic Intelligence, newest first. */
+export type ListRecommendedActionsError = BadRequest | NotFound | WhopOpError;
+/** List Recommended Actions Lists recommended actions, newest first. */
 export const listRecommendedActions: API.PaginatedOperationMethod<
   ListRecommendedActionsRequest,
   ListRecommendedActionsResponse,
@@ -607,7 +665,7 @@ export const listRecommendedActions: API.PaginatedOperationMethod<
   () => ({
     input: __S(49, __c6, 1) as any as S.Schema<ListRecommendedActionsRequest>,
     output: __S(52, __c6, 4) as any as S.Schema<ListRecommendedActionsResponse>,
-    errors: [BadRequest, Forbidden, NotFound],
+    errors: [BadRequest, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
     retry: Retry.Retry,

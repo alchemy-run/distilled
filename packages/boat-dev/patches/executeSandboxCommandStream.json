@@ -134,7 +134,7 @@
     {
       "op": "replace",
       "path": "/shapes/com.boat.api#CommandRequest/members/stream/traits/smithy.api#documentation",
-      "value": "Stream the output as the command writes it: the response is newline-delimited JSON (application/x-ndjson), one CommandStreamFrame per line. Ignored with detached. `executeSandboxCommand.stream(input)` sends it for you and emits each frame; a plain call with it set fails to decode the stream."
+      "value": "Stream the output as the command writes it: the response is newline-delimited JSON (application/x-ndjson), one CommandStreamFrame per line. Ignored with detached. Only `executeSandboxCommand.stream(input)` sends it, and emits each frame; the plain call's input leaves it out."
     }
   ]
 }

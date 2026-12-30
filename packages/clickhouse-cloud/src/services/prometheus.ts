@@ -38,6 +38,8 @@ export interface GetOrganizationPrometheusDiscoveryRequest {
   organizationId: string;
   /** Whether discovered targets scrape a filtered list of metrics. Sets the filtered_metrics parameter on each discovered target. Defaults to true. */
   filtered_metrics?: string | undefined;
+  /** Which services to return targets for: `clickhouse`, `postgres` (Managed Postgres) or `all`. Defaults to `clickhouse`. */
+  service_type?: string | undefined;
 }
 /** Host (and port) of the ClickHouse Cloud API. */
 export type PrometheusDiscoveryTargetGroupTargetsList = Array<string>;
@@ -58,6 +60,8 @@ export interface PrometheusDiscoveryLabels {
   __meta_clickhouse_region?: string | undefined;
   /** Cloud provider, for example `aws`. */
   __meta_clickhouse_provider?: string | undefined;
+  /** Type of service the target scrapes: `clickhouse` or `postgres`. */
+  __meta_clickhouse_service_type?: string | undefined;
   [key: string]: unknown;
 }
 export interface PrometheusDiscoveryTargetGroup {
@@ -86,7 +90,7 @@ export interface GetServicePrometheusMetricsRequest {
 }
 export type GetServicePrometheusMetricsResponse = string;
 export type GetOrganizationPostgresPrometheusMetricsError = ClickHouseCloudOpError;
-/** Get organization PostgreSQL metrics Returns Prometheus metrics for all PostgreSQL services in an organization. Maximum 100 services supported. */
+/** Get organization PostgreSQL metrics Returns Prometheus metrics for all PostgreSQL services in an organization. Maximum 100 services supported. For more, discover and scrape each service with `GET /v1/organizations/{organizationId}/prometheus/discovery?service_type=postgres`. */
 export const getOrganizationPostgresPrometheusMetrics: API.OperationMethod<
   GetOrganizationPostgresPrometheusMetricsRequest,
   GetOrganizationPostgresPrometheusMetricsResponse,
@@ -104,7 +108,7 @@ export const getOrganizationPostgresPrometheusMetrics: API.OperationMethod<
 }));
 
 export type GetOrganizationPrometheusDiscoveryError = ClickHouseCloudOpError;
-/** Get Prometheus service discovery targets Returns one Prometheus scrape target per service in the organization, in the [HTTP service discovery](https://prometheus.io/docs/prometheus/latest/http_sd/) (`http_sd`) format. Only services the API key is authorized to view are included; services that are being deleted or have been deleted are omitted. Point an [`http_sd_configs`](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#http_sd_config) job at this endpoint to discover and scrape all services in the organization automatically. Prometheus refreshes the target list on every discovery poll, so newly created and deleted services are picked up without configuration changes. Filter targets in `relabel_configs` by `__meta_clickhouse_region`, `__meta_clickhouse_provider` or `__meta_clickhouse_tag_<key>`. Invalid label name characters in tag keys become `_`. `__meta_clickhouse_tagpresent_<key>` is `true` for every tag, including tags without a value. Discovered targets scrape with `filtered_metrics=true` by default; pass `?filtered_metrics=false` to this endpoint to discover unfiltered targets. See the [Prometheus integration guide](https://clickhouse.com/docs/integrations/prometheus) for more on the exported metrics. */
+/** Get Prometheus service discovery targets Returns one Prometheus scrape target per service in the organization, in the [HTTP service discovery](https://prometheus.io/docs/prometheus/latest/http_sd/) (`http_sd`) format. By default only ClickHouse services are returned; pass `?service_type=postgres` for Managed Postgres services, or `?service_type=all` for both. Only services the API key is authorized to view are included; services that are being deleted or have been deleted are omitted. Point an [`http_sd_configs`](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#http_sd_config) job at this endpoint to discover and scrape all services in the organization automatically. Prometheus refreshes the target list on every discovery poll, so newly created and deleted services are picked up without configuration changes. Filter targets in `relabel_configs` by `__meta_clickhouse_service_type` (`clickhouse` or `postgres`), `__meta_clickhouse_region`, `__meta_clickhouse_provider` or `__meta_clickhouse_tag_<key>`. Invalid label name characters in tag keys become `_`. `__meta_clickhouse_tagpresent_<key>` is `true` for every tag, including tags without a value. Discovered targets scrape with `filtered_metrics=true` by default; pass `?filtered_metrics=false` to this endpoint to discover unfiltered targets. Managed Postgres targets ignore `filtered_metrics`. See the [Prometheus integration guide](https://clickhouse.com/docs/integrations/prometheus) for more on the exported metrics. */
 export const getOrganizationPrometheusDiscovery: API.OperationMethod<
   GetOrganizationPrometheusDiscoveryRequest,
   GetOrganizationPrometheusDiscoveryResponse,
@@ -189,6 +193,7 @@ function __c2(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           filtered_metrics: S.optional(S.String.pipe(T.Query())),
+          service_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -211,6 +216,7 @@ function __c2(j: number): any {
             clickhouse_discovery_service_name: S.optional(S.String),
             __meta_clickhouse_region: S.optional(S.String),
             __meta_clickhouse_provider: S.optional(S.String),
+            __meta_clickhouse_service_type: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),

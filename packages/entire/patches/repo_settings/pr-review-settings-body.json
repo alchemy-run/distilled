@@ -1,0 +1,43 @@
+{
+  "description": "The spec declares this PATCH body only as application/merge-patch+json, which the converter does not read, so the operation had no body. Add the body of the spec's PrReviewSettingsPatchJSON and a Content-Type header member that names the patch type.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.repo_settings#RepoPRReviewSettingsRequest/members/pr_reviews_enabled",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#documentation": "Whether review agents' findings are posted as reviews on the repository's pull requests. Omitted keeps the setting; null resets it to the default, on."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.repo_settings#MergePatchType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "APPLICATION_MERGE_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/merge-patch+json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.repo_settings#RepoPRReviewSettingsRequest/members/contentType",
+      "value": {
+        "target": "com.entire.cell.repo_settings#MergePatchType",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Type",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Media type of the body: a JSON merge patch."
+        }
+      }
+    }
+  ]
+}

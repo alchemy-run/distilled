@@ -54,7 +54,7 @@ export interface AddDataLakeStoreAccountResponse {}
 /** The Azure Storage account properties to use when adding a new Azure Storage account. */
 export interface AddStorageAccountProperties {
   /** The access key associated with this Azure Storage account that will be used to connect to it. */
-  accessKey: string;
+  accessKey: Redacted.Redacted<string>;
   /** The optional suffix for the storage account. */
   suffix?: string | undefined;
 }
@@ -1080,7 +1080,7 @@ export type UpdateDataLakeAnalyticsAccountPropertiesDataLakeStoreAccountsList =
 /** The Azure Storage account properties to use when updating an Azure Storage account. */
 export interface UpdateStorageAccountProperties {
   /** The updated access key associated with this Azure Storage account that will be used to connect to it. */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** The optional suffix for the storage account. */
   suffix?: string | undefined;
 }
@@ -1941,7 +1941,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessKey: S.String,
+          accessKey: S.String.pipe(T.SensitiveValue({})),
           suffix: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddStorageAccountProperties" });
@@ -2597,7 +2597,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           suffix: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateStorageAccountProperties" });

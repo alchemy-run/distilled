@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -102,8 +102,13 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
-export type CreateAutomationStepRequestActionType = "wait" | "email" | "message" | "logic_branch";
+/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+export type CreateAutomationStepRequestActionType =
+  | "wait"
+  | "email"
+  | "message"
+  | "handwritten_card"
+  | "logic_branch";
 export interface AutomationStepWaitConfig {
   /** Seconds the member waits before the next step, from 1 to 31,536,000 (365 days). */
   delay_seconds: number;
@@ -120,20 +125,25 @@ export interface AutomationStepMessageConfig {
   /** The team member the message comes from, as a user ID prefixed `user_`. Only that member can name themselves. `null` sends as the account owner. */
   sender_id: string | null;
 }
+export interface AutomationStepHandwrittenCardConfig {
+  /** The design for the front of the card, as `external_message.design_id` on `POST /messages` takes it. Needed to publish. */
+  design_id: string | null;
+}
 export type AutomationStepBranchConfigBranchesList = Array<string>;
 export interface AutomationStepBranchConfig {
   branches: AutomationStepBranchConfigBranchesList;
   /** The name shown on the step, such as `Has spent over $1,000?`. Up to 255 characters. */
   name: string;
 }
-/** The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
+/** The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, `design_id` for a `handwritten_card`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
 export type AutomationStepConfig =
   | AutomationStepWaitConfig
   | AutomationStepEmailConfig
   | AutomationStepMessageConfig
+  | AutomationStepHandwrittenCardConfig
   | AutomationStepBranchConfig;
 export interface CreateAutomationStepRequest {
-  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
   action_type: CreateAutomationStepRequestActionType | (string & {});
   /** ID of the automation to add the step to, prefixed `ato_`. */
   automation_id: string;
@@ -142,13 +152,18 @@ export interface CreateAutomationStepRequest {
   previous_step_branch?: string | null | undefined;
   /** ID of the draft step the new one runs after, prefixed `atos_`. Leave it out to make the new step run first. */
   previous_step_id?: string | null | undefined;
-  /** The TSX module for an `email`, `message` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+  /** The TSX module for an `email`, `message`, `handwritten_card` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. A `handwritten_card` step writes its `text` on the card, up to 500 characters with no emoji. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
   source_code?: string | null | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
-export type AutomationStepActionType = "wait" | "email" | "message" | "logic_branch";
+/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+export type AutomationStepActionType =
+  | "wait"
+  | "email"
+  | "message"
+  | "handwritten_card"
+  | "logic_branch";
 export type AutomationStepIssuesList = Array<string>;
 /** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
 export type AutomationStepPurpose = "transactional" | "marketing";
@@ -177,11 +192,11 @@ export interface AutomationStepUserSender {
 /** Who a step's message comes from. `type` picks the shape: an `email_address` for an `email` step, a `user` on the team for a `message` step. */
 export type AutomationStepSender = AutomationStepEmailAddressSender | AutomationStepUserSender;
 export interface AutomationStep {
-  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
   action_type: AutomationStepActionType;
   /** ID of the automation the step belongs to, prefixed `ato_`. */
   automation_id: string;
-  /** The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
+  /** The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, `design_id` for a `handwritten_card`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
   config: AutomationStepConfig;
   /** When the step was created, as an ISO 8601 timestamp. */
   created_at: string;
@@ -198,7 +213,7 @@ export interface AutomationStep {
   purpose: AutomationStepPurpose | null;
   /** The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender. */
   sender: AutomationStepSender | null;
-  /** The TSX module for an `email`, `message` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+  /** The TSX module for an `email`, `message`, `handwritten_card` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. A `handwritten_card` step writes its `text` on the card, up to 500 characters with no emoji. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
   source_code: string | null;
   /** When the step was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
@@ -260,8 +275,12 @@ export interface PreviewAutomationStepRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** The step's action type: `email`, `message` or `logic_branch`. */
-export type AutomationStepPreviewActionType = "email" | "message" | "logic_branch";
+/** The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`. */
+export type AutomationStepPreviewActionType =
+  | "email"
+  | "message"
+  | "handwritten_card"
+  | "logic_branch";
 export interface FileMultipartUrl {
   /** The 1-based index of this part within the multipart upload. */
   part_number: number;
@@ -320,7 +339,7 @@ export type AutomationStepPreviewAttachmentsList = Array<File>;
 /** What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches. */
 export type AutomationStepPreviewOutcome = "sent" | "skipped" | "exited" | "branched";
 export interface AutomationStepPreview {
-  /** The step's action type: `email`, `message` or `logic_branch`. */
+  /** The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`. */
   action_type: AutomationStepPreviewActionType;
   attachments: AutomationStepPreviewAttachmentsList;
   /** The branch the member takes. `null` unless a `logic_branch` step branched. */
@@ -335,18 +354,23 @@ export interface AutomationStepPreview {
   reason: string | null;
   /** The email's subject. `null` unless an `email` step sends. */
   subject: string | null;
-  /** The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends. */
+  /** The message as plain text: the message on a `message` or `handwritten_card` step, or the email's plain-text version with Whop's footer. `null` unless the step sends. */
   text: string | null;
 }
-/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
-export type UpdateAutomationStepRequestActionType = "wait" | "email" | "message" | "logic_branch";
+/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+export type UpdateAutomationStepRequestActionType =
+  | "wait"
+  | "email"
+  | "message"
+  | "handwritten_card"
+  | "logic_branch";
 export interface UpdateAutomationStepRequest {
   /** Automation step ID, prefixed `atos_`. */
   id: string;
-  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
   action_type?: UpdateAutomationStepRequestActionType | (string & {}) | undefined;
   config?: AutomationStepConfig | undefined;
-  /** The TSX module for an `email`, `message` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+  /** The TSX module for an `email`, `message`, `handwritten_card` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. A `handwritten_card` step writes its `text` on the card, up to 500 characters with no emoji. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
   source_code?: string | null | undefined;
 }
 export interface V1ErrorResponseError {
@@ -445,7 +469,7 @@ export const listAutomationSteps: API.PaginatedOperationMethod<
 ) as any;
 
 export type PreviewAutomationStepError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Preview Automation Step Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code. */
+/** Preview Automation Step Runs an `email`, `message`, `handwritten_card` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code. */
 export const previewAutomationStep: API.OperationMethod<
   PreviewAutomationStepRequest,
   AutomationStepPreview,

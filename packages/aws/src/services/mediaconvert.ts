@@ -134,7 +134,7 @@ export class NotFoundException
     "NotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -865,6 +865,8 @@ export interface MotionImageInsertionOffset {
 }
 export type MotionImagePlayback = "ONCE" | "REPEAT" | (string & {});
 export interface MotionImageInserter {
+  Duration?: number | undefined;
+  EndTime?: string | undefined;
   Framerate?: MotionImageInsertionFramerate | undefined;
   Input?: string | undefined;
   InsertionMode?: MotionImageInsertionMode | undefined;
@@ -1069,6 +1071,7 @@ export interface CmafEncryptionSettings {
   StaticKeyProvider?: StaticKeyProvider | undefined;
   Type?: CmafKeyProviderType | undefined;
 }
+export type CmafFinalSegmentFill = "DISABLED" | "BLACK" | "LAST_FRAME" | (string & {});
 export type CmafImageBasedTrickPlay =
   | "NONE"
   | "THUMBNAIL"
@@ -1128,6 +1131,7 @@ export interface CmafGroupSettings {
   Destination?: string | undefined;
   DestinationSettings?: DestinationSettings | undefined;
   Encryption?: CmafEncryptionSettings | undefined;
+  FinalSegmentFill?: CmafFinalSegmentFill | undefined;
   FragmentLength?: number | undefined;
   ImageBasedTrickPlay?: CmafImageBasedTrickPlay | undefined;
   ImageBasedTrickPlaySettings?: CmafImageBasedTrickPlaySettings | undefined;
@@ -1180,6 +1184,7 @@ export interface DashIsoEncryptionSettings {
   PlaybackDeviceCompatibility?: DashIsoPlaybackDeviceCompatibility | undefined;
   SpekeKeyProvider?: SpekeKeyProvider | undefined;
 }
+export type DashIsoFinalSegmentFill = "DISABLED" | "BLACK" | "LAST_FRAME" | (string & {});
 export type DashIsoHbbtvCompliance = "HBBTV_1_5" | "NONE" | (string & {});
 export type DashIsoImageBasedTrickPlay =
   | "NONE"
@@ -1230,6 +1235,7 @@ export interface DashIsoGroupSettings {
   Destination?: string | undefined;
   DestinationSettings?: DestinationSettings | undefined;
   Encryption?: DashIsoEncryptionSettings | undefined;
+  FinalSegmentFill?: DashIsoFinalSegmentFill | undefined;
   FragmentLength?: number | undefined;
   HbbtvCompliance?: DashIsoHbbtvCompliance | undefined;
   ImageBasedTrickPlay?: DashIsoImageBasedTrickPlay | undefined;
@@ -1288,6 +1294,7 @@ export interface HlsEncryptionSettings {
   StaticKeyProvider?: StaticKeyProvider | undefined;
   Type?: HlsKeyProviderType | undefined;
 }
+export type HlsFinalSegmentFill = "DISABLED" | "BLACK" | "LAST_FRAME" | (string & {});
 export type HlsImageBasedTrickPlay =
   | "NONE"
   | "THUMBNAIL"
@@ -1344,6 +1351,7 @@ export interface HlsGroupSettings {
   DestinationSettings?: DestinationSettings | undefined;
   DirectoryStructure?: HlsDirectoryStructure | undefined;
   Encryption?: HlsEncryptionSettings | undefined;
+  FinalSegmentFill?: HlsFinalSegmentFill | undefined;
   ImageBasedTrickPlay?: HlsImageBasedTrickPlay | undefined;
   ImageBasedTrickPlaySettings?: HlsImageBasedTrickPlaySettings | undefined;
   ImageBasedTrickPlayVariants?: HlsImageBasedTrickPlayVariant[] | undefined;
@@ -2339,7 +2347,11 @@ export interface MpdSettings {
   TimedMetadataValue?: string | undefined;
 }
 export type MxfAfdSignaling = "NO_COPY" | "COPY_FROM_VIDEO" | (string & {});
-export type MxfProfile = "D_10" | "XDCAM" | "OP1A" | "XAVC" | "XDCAM_RDD9" | (string & {});
+export type MxfAs10ShimName = "HIGH_HD_2014" | (string & {});
+export interface MxfAs10ProfileSettings {
+  ShimName?: MxfAs10ShimName | undefined;
+}
+export type MxfProfile = "D_10" | "XDCAM" | "OP1A" | "XAVC" | "XDCAM_RDD9" | "AS10" | (string & {});
 export type MxfUncompressedAudioWrapping = "AUTO" | "AES3" | (string & {});
 export type MxfXavcDurationMode =
   | "ALLOW_ANY_DURATION"
@@ -2351,6 +2363,7 @@ export interface MxfXavcProfileSettings {
 }
 export interface MxfSettings {
   AfdSignaling?: MxfAfdSignaling | undefined;
+  As10ProfileSettings?: MxfAs10ProfileSettings | undefined;
   Profile?: MxfProfile | undefined;
   UncompressedAudioWrapping?: MxfUncompressedAudioWrapping | undefined;
   XavcProfileSettings?: MxfXavcProfileSettings | undefined;
@@ -3170,8 +3183,9 @@ export type ColorMetadata = "IGNORE" | "INSERT" | (string & {});
 export type DropFrameTimecode = "DISABLED" | "ENABLED" | (string & {});
 export type DynamicMultiviewSettingsEnabled = "DISABLED" | "ENABLED" | (string & {});
 export type __listOfRectangle = Rectangle[];
-const __listOfRectangle = /*@__PURE__*/ __L.at(__c5, 10);
+const __listOfRectangle = /*@__PURE__*/ __L.at(__c5, 11);
 export interface DynamicMultiviewSettings {
+  BorderWidth?: number | undefined;
   Enabled?: DynamicMultiviewSettingsEnabled | undefined;
   Regions?: Rectangle[] | undefined;
 }
@@ -6756,27 +6770,33 @@ function __c4(j: number): any {
       ).annotate({ identifier: "MpdSettings" });
     case 17:
       return S.suspend(() =>
+        S.Struct({ ShimName: S.optional(S.String) }).pipe(S.encodeKeys({ ShimName: "shimName" })),
+      ).annotate({ identifier: "MxfAs10ProfileSettings" });
+    case 18:
+      return S.suspend(() =>
         S.Struct({ DurationMode: S.optional(S.String), MaxAncDataSize: S.optional(S.Number) }).pipe(
           S.encodeKeys({ DurationMode: "durationMode", MaxAncDataSize: "maxAncDataSize" }),
         ),
       ).annotate({ identifier: "MxfXavcProfileSettings" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           AfdSignaling: S.optional(S.String),
+          As10ProfileSettings: S.optional(__S(145, __c4, 17)),
           Profile: S.optional(S.String),
           UncompressedAudioWrapping: S.optional(S.String),
-          XavcProfileSettings: S.optional(__S(145, __c4, 17)),
+          XavcProfileSettings: S.optional(__S(146, __c4, 18)),
         }).pipe(
           S.encodeKeys({
             AfdSignaling: "afdSignaling",
+            As10ProfileSettings: "as10ProfileSettings",
             Profile: "profile",
             UncompressedAudioWrapping: "uncompressedAudioWrapping",
             XavcProfileSettings: "xavcProfileSettings",
           }),
         ),
       ).annotate({ identifier: "MxfSettings" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           CmfcSettings: S.optional(__S(134, __c4, 6)),
@@ -6787,7 +6807,7 @@ function __c4(j: number): any {
           MovSettings: S.optional(__S(142, __c4, 14)),
           Mp4Settings: S.optional(__S(143, __c4, 15)),
           MpdSettings: S.optional(__S(144, __c4, 16)),
-          MxfSettings: S.optional(__S(146, __c4, 18)),
+          MxfSettings: S.optional(__S(147, __c4, 19)),
         }).pipe(
           S.encodeKeys({
             CmfcSettings: "cmfcSettings",
@@ -6802,7 +6822,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ContainerSettings" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           QvbrQualityLevel: S.optional(S.Number),
@@ -6814,7 +6834,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1QvbrSettings" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -6831,7 +6851,7 @@ function __c4(j: number): any {
           MaxBitrate: S.optional(S.Number),
           NumberBFramesBetweenReferenceFrames: S.optional(S.Number),
           PerFrameMetrics: S.optional(__listOfFrameMetricType),
-          QvbrSettings: S.optional(__S(148, __c4, 20)),
+          QvbrSettings: S.optional(__S(149, __c4, 21)),
           RateControlMode: S.optional(S.String),
           SceneChangeDetect: S.optional(S.String),
           Slices: S.optional(S.Number),
@@ -6866,17 +6886,17 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1Settings" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({ QualityTuningLevel: S.optional(S.String) }).pipe(
           S.encodeKeys({ QualityTuningLevel: "qualityTuningLevel" }),
         ),
       ).annotate({ identifier: "AvcIntraUhdSettings" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           AvcIntraClass: S.optional(S.String),
-          AvcIntraUhdSettings: S.optional(__S(150, __c4, 22)),
+          AvcIntraUhdSettings: S.optional(__S(151, __c4, 23)),
           FramerateControl: S.optional(S.String),
           FramerateConversionAlgorithm: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
@@ -6902,7 +6922,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "AvcIntraSettings" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           FramerateDenominator: S.optional(S.Number),
@@ -6918,7 +6938,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FrameCaptureSettings" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           FramerateControl: S.optional(S.String),
@@ -6934,13 +6954,13 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GifSettings" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({ Sharpening: S.optional(S.String), Strength: S.optional(S.String) }).pipe(
           S.encodeKeys({ Sharpening: "sharpening", Strength: "strength" }),
         ),
       ).annotate({ identifier: "BandwidthReductionFilter" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           MaxAverageBitrate: S.optional(S.Number),
@@ -6954,11 +6974,11 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264QvbrSettings" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
-          BandwidthReductionFilter: S.optional(__S(154, __c4, 26)),
+          BandwidthReductionFilter: S.optional(__S(155, __c4, 27)),
           Bitrate: S.optional(S.Number),
           CodecLevel: S.optional(S.String),
           CodecProfile: S.optional(S.String),
@@ -6989,7 +7009,7 @@ function __c4(j: number): any {
           ParNumerator: S.optional(S.Number),
           PerFrameMetrics: S.optional(__listOfFrameMetricType),
           QualityTuningLevel: S.optional(S.String),
-          QvbrSettings: S.optional(__S(155, __c4, 27)),
+          QvbrSettings: S.optional(__S(156, __c4, 28)),
           RateControlMode: S.optional(S.String),
           RepeatPps: S.optional(S.String),
           SaliencyAwareEncoding: S.optional(S.String),
@@ -7060,12 +7080,12 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264Settings" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
           AlternateTransferFunctionSei: S.optional(S.String),
-          BandwidthReductionFilter: S.optional(__S(154, __c4, 26)),
+          BandwidthReductionFilter: S.optional(__S(155, __c4, 27)),
           Bitrate: S.optional(S.Number),
           CodecLevel: S.optional(S.String),
           CodecProfile: S.optional(S.String),
@@ -7096,7 +7116,7 @@ function __c4(j: number): any {
           ParNumerator: S.optional(S.Number),
           PerFrameMetrics: S.optional(__listOfFrameMetricType),
           QualityTuningLevel: S.optional(S.String),
-          QvbrSettings: S.optional(__S(155, __c4, 27)),
+          QvbrSettings: S.optional(__S(156, __c4, 28)),
           RateControlMode: S.optional(S.String),
           SampleAdaptiveOffsetFilterMode: S.optional(S.String),
           ScanTypeConversionMode: S.optional(S.String),
@@ -7174,7 +7194,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H265Settings" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -7254,7 +7274,11 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Mpeg2Settings" });
-    case 31:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           FrameControl: S.optional(S.String),
@@ -7270,11 +7294,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PassthroughSettings" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ChromaSampling: S.optional(S.String),
@@ -7310,7 +7330,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ProresSettings" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Fourcc: S.optional(S.String),
@@ -7336,7 +7356,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UncompressedSettings" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           FramerateControl: S.optional(S.String),
@@ -7362,7 +7382,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Vc3Settings" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           Bitrate: S.optional(S.Number),
@@ -7396,13 +7416,13 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Vp8Settings" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({ XavcClass: S.optional(S.String) }).pipe(
           S.encodeKeys({ XavcClass: "xavcClass" }),
         ),
       ).annotate({ identifier: "Xavc4kIntraCbgProfileSettings" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           BitrateClass: S.optional(S.String),
@@ -7426,13 +7446,13 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Xavc4kProfileSettings" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({ InterlaceMode: S.optional(S.String), XavcClass: S.optional(S.String) }).pipe(
           S.encodeKeys({ InterlaceMode: "interlaceMode", XavcClass: "xavcClass" }),
         ),
       ).annotate({ identifier: "XavcHdIntraCbgProfileSettings" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           BitrateClass: S.optional(S.String),
@@ -7458,7 +7478,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "XavcHdProfileSettings" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -7473,11 +7493,11 @@ function __c5(j: number): any {
           Softness: S.optional(S.Number),
           SpatialAdaptiveQuantization: S.optional(S.String),
           TemporalAdaptiveQuantization: S.optional(S.String),
-          Xavc4kIntraCbgProfileSettings: S.optional(__S(164, __c5, 4)),
-          Xavc4kIntraVbrProfileSettings: S.optional(__S(164, __c5, 4)),
-          Xavc4kProfileSettings: S.optional(__S(165, __c5, 5)),
-          XavcHdIntraCbgProfileSettings: S.optional(__S(166, __c5, 6)),
-          XavcHdProfileSettings: S.optional(__S(167, __c5, 7)),
+          Xavc4kIntraCbgProfileSettings: S.optional(__S(165, __c5, 5)),
+          Xavc4kIntraVbrProfileSettings: S.optional(__S(165, __c5, 5)),
+          Xavc4kProfileSettings: S.optional(__S(166, __c5, 6)),
+          XavcHdIntraCbgProfileSettings: S.optional(__S(167, __c5, 7)),
+          XavcHdProfileSettings: S.optional(__S(168, __c5, 8)),
         }).pipe(
           S.encodeKeys({
             AdaptiveQuantization: "adaptiveQuantization",
@@ -7500,24 +7520,24 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "XavcSettings" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          Av1Settings: S.optional(__S(149, __c4, 21)),
-          AvcIntraSettings: S.optional(__S(151, __c4, 23)),
+          Av1Settings: S.optional(__S(150, __c4, 22)),
+          AvcIntraSettings: S.optional(__S(152, __c4, 24)),
           Codec: S.optional(S.String),
-          FrameCaptureSettings: S.optional(__S(152, __c4, 24)),
-          GifSettings: S.optional(__S(153, __c4, 25)),
-          H264Settings: S.optional(__S(156, __c4, 28)),
-          H265Settings: S.optional(__S(157, __c4, 29)),
-          Mpeg2Settings: S.optional(__S(158, __c4, 30)),
-          PassthroughSettings: S.optional(__S(159, __c4, 31)),
-          ProresSettings: S.optional(__S(160, __c5, 0)),
-          UncompressedSettings: S.optional(__S(161, __c5, 1)),
-          Vc3Settings: S.optional(__S(162, __c5, 2)),
-          Vp8Settings: S.optional(__S(163, __c5, 3)),
-          Vp9Settings: S.optional(__S(163, __c5, 3)),
-          XavcSettings: S.optional(__S(168, __c5, 8)),
+          FrameCaptureSettings: S.optional(__S(153, __c4, 25)),
+          GifSettings: S.optional(__S(154, __c4, 26)),
+          H264Settings: S.optional(__S(157, __c4, 29)),
+          H265Settings: S.optional(__S(158, __c4, 30)),
+          Mpeg2Settings: S.optional(__S(159, __c4, 31)),
+          PassthroughSettings: S.optional(__S(160, __c5, 0)),
+          ProresSettings: S.optional(__S(161, __c5, 1)),
+          UncompressedSettings: S.optional(__S(162, __c5, 2)),
+          Vc3Settings: S.optional(__S(163, __c5, 3)),
+          Vp8Settings: S.optional(__S(164, __c5, 4)),
+          Vp9Settings: S.optional(__S(164, __c5, 4)),
+          XavcSettings: S.optional(__S(169, __c5, 9)),
         }).pipe(
           S.encodeKeys({
             Av1Settings: "av1Settings",
@@ -7538,15 +7558,19 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VideoCodecSettings" });
-    case 10:
-      return S.Array(__S(100, __c3, 4));
     case 11:
+      return S.Array(__S(100, __c3, 4));
+    case 12:
       return S.suspend(() =>
-        S.Struct({ Enabled: S.optional(S.String), Regions: S.optional(__listOfRectangle) }).pipe(
-          S.encodeKeys({ Enabled: "enabled", Regions: "regions" }),
+        S.Struct({
+          BorderWidth: S.optional(S.Number),
+          Enabled: S.optional(S.String),
+          Regions: S.optional(__listOfRectangle),
+        }).pipe(
+          S.encodeKeys({ BorderWidth: "borderWidth", Enabled: "enabled", Regions: "regions" }),
         ),
       ).annotate({ identifier: "DynamicMultiviewSettings" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           MaximumRGBTolerance: S.optional(S.Number),
@@ -7562,11 +7586,11 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ClipLimits" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           Brightness: S.optional(S.Number),
-          ClipLimits: S.optional(__S(172, __c5, 12)),
+          ClipLimits: S.optional(__S(173, __c5, 13)),
           ColorSpaceConversion: S.optional(S.String),
           Contrast: S.optional(S.Number),
           Hdr10Metadata: S.optional(__S(104, __c3, 8)),
@@ -7592,7 +7616,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ColorCorrector" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           Algorithm: S.optional(S.String),
@@ -7600,17 +7624,17 @@ function __c5(j: number): any {
           Mode: S.optional(S.String),
         }).pipe(S.encodeKeys({ Algorithm: "algorithm", Control: "control", Mode: "mode" })),
       ).annotate({ identifier: "Deinterlacer" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({ MaxCll: S.optional(S.Number), MaxFall: S.optional(S.Number) }).pipe(
           S.encodeKeys({ MaxCll: "maxCll", MaxFall: "maxFall" }),
         ),
       ).annotate({ identifier: "DolbyVisionLevel6Metadata" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           Compatibility: S.optional(S.String),
-          L6Metadata: S.optional(__S(175, __c5, 15)),
+          L6Metadata: S.optional(__S(176, __c5, 16)),
           L6Mode: S.optional(S.String),
           Mapping: S.optional(S.String),
           Profile: S.optional(S.String),
@@ -7624,7 +7648,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DolbyVision" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           IntegerDurationMaximumCompressionDenominator: S.optional(S.Number),
@@ -7640,7 +7664,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DurationControl" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           MasteringMonitorNits: S.optional(S.Number),
@@ -7652,11 +7676,11 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Hdr10Plus" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({ Strength: S.optional(S.Number) }).pipe(S.encodeKeys({ Strength: "strength" })),
       ).annotate({ identifier: "NoiseReducerFilterSettings" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           PostFilterSharpenStrength: S.optional(S.Number),
@@ -7670,7 +7694,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "NoiseReducerSpatialFilterSettings" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           AggressiveMode: S.optional(S.Number),
@@ -7688,13 +7712,13 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "NoiseReducerTemporalFilterSettings" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           Filter: S.optional(S.String),
-          FilterSettings: S.optional(__S(179, __c5, 19)),
-          SpatialFilterSettings: S.optional(__S(180, __c5, 20)),
-          TemporalFilterSettings: S.optional(__S(181, __c5, 21)),
+          FilterSettings: S.optional(__S(180, __c5, 20)),
+          SpatialFilterSettings: S.optional(__S(181, __c5, 21)),
+          TemporalFilterSettings: S.optional(__S(182, __c5, 22)),
         }).pipe(
           S.encodeKeys({
             Filter: "filter",
@@ -7704,7 +7728,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "NoiseReducer" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           License: S.optional(S.String),
@@ -7720,13 +7744,13 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "NexGuardFileMarkerSettings" });
-    case 24:
+    case 25:
       return S.suspend(() =>
-        S.Struct({ NexguardFileMarkerSettings: S.optional(__S(183, __c5, 23)) }).pipe(
+        S.Struct({ NexguardFileMarkerSettings: S.optional(__S(184, __c5, 24)) }).pipe(
           S.encodeKeys({ NexguardFileMarkerSettings: "nexguardFileMarkerSettings" }),
         ),
       ).annotate({ identifier: "PartnerWatermarking" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           FontSize: S.optional(S.Number),
@@ -7734,18 +7758,18 @@ function __c5(j: number): any {
           Prefix: S.optional(S.String),
         }).pipe(S.encodeKeys({ FontSize: "fontSize", Position: "position", Prefix: "prefix" })),
       ).annotate({ identifier: "TimecodeBurnin" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          ColorCorrector: S.optional(__S(173, __c5, 13)),
-          Deinterlacer: S.optional(__S(174, __c5, 14)),
-          DolbyVision: S.optional(__S(176, __c5, 16)),
-          DurationControl: S.optional(__S(177, __c5, 17)),
-          Hdr10Plus: S.optional(__S(178, __c5, 18)),
+          ColorCorrector: S.optional(__S(174, __c5, 14)),
+          Deinterlacer: S.optional(__S(175, __c5, 15)),
+          DolbyVision: S.optional(__S(177, __c5, 17)),
+          DurationControl: S.optional(__S(178, __c5, 18)),
+          Hdr10Plus: S.optional(__S(179, __c5, 19)),
           ImageInserter: S.optional(__S(103, __c3, 7)),
-          NoiseReducer: S.optional(__S(182, __c5, 22)),
-          PartnerWatermarking: S.optional(__S(184, __c5, 24)),
-          TimecodeBurnin: S.optional(__S(185, __c5, 25)),
+          NoiseReducer: S.optional(__S(183, __c5, 23)),
+          PartnerWatermarking: S.optional(__S(185, __c5, 25)),
+          TimecodeBurnin: S.optional(__S(186, __c5, 26)),
         }).pipe(
           S.encodeKeys({
             ColorCorrector: "colorCorrector",
@@ -7760,17 +7784,17 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VideoPreprocessor" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           AfdSignaling: S.optional(S.String),
           AntiAlias: S.optional(S.String),
           ChromaPositionMode: S.optional(S.String),
-          CodecSettings: S.optional(__S(169, __c5, 9)),
+          CodecSettings: S.optional(__S(170, __c5, 10)),
           ColorMetadata: S.optional(S.String),
           Crop: S.optional(__S(100, __c3, 4)),
           DropFrameTimecode: S.optional(S.String),
-          DynamicMultiviewSettings: S.optional(__S(171, __c5, 11)),
+          DynamicMultiviewSettings: S.optional(__S(172, __c5, 12)),
           FixedAfd: S.optional(S.Number),
           Height: S.optional(S.Number),
           Position: S.optional(__S(100, __c3, 4)),
@@ -7779,7 +7803,7 @@ function __c5(j: number): any {
           Sharpness: S.optional(S.Number),
           TimecodeInsertion: S.optional(S.String),
           TimecodeTrack: S.optional(S.String),
-          VideoPreprocessors: S.optional(__S(186, __c5, 26)),
+          VideoPreprocessors: S.optional(__S(187, __c5, 27)),
           Width: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
@@ -8295,6 +8319,8 @@ function __c8(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
+          Duration: S.optional(S.Number),
+          EndTime: S.optional(S.String),
           Framerate: S.optional(__S(245, __c7, 21)),
           Input: S.optional(S.String),
           InsertionMode: S.optional(S.String),
@@ -8303,6 +8329,8 @@ function __c8(j: number): any {
           StartTime: S.optional(S.String),
         }).pipe(
           S.encodeKeys({
+            Duration: "duration",
+            EndTime: "endTime",
             Framerate: "framerate",
             Input: "input",
             InsertionMode: "insertionMode",
@@ -8579,6 +8607,7 @@ function __c9(j: number): any {
           Destination: S.optional(S.String),
           DestinationSettings: S.optional(__S(286, __c8, 30)),
           Encryption: S.optional(__S(290, __c9, 2)),
+          FinalSegmentFill: S.optional(S.String),
           FragmentLength: S.optional(S.Number),
           ImageBasedTrickPlay: S.optional(S.String),
           ImageBasedTrickPlaySettings: S.optional(__S(291, __c9, 3)),
@@ -8611,6 +8640,7 @@ function __c9(j: number): any {
             Destination: "destination",
             DestinationSettings: "destinationSettings",
             Encryption: "encryption",
+            FinalSegmentFill: "finalSegmentFill",
             FragmentLength: "fragmentLength",
             ImageBasedTrickPlay: "imageBasedTrickPlay",
             ImageBasedTrickPlaySettings: "imageBasedTrickPlaySettings",
@@ -8676,6 +8706,7 @@ function __c9(j: number): any {
           Destination: S.optional(S.String),
           DestinationSettings: S.optional(__S(286, __c8, 30)),
           Encryption: S.optional(__S(295, __c9, 7)),
+          FinalSegmentFill: S.optional(S.String),
           FragmentLength: S.optional(S.Number),
           HbbtvCompliance: S.optional(S.String),
           ImageBasedTrickPlay: S.optional(S.String),
@@ -8702,6 +8733,7 @@ function __c9(j: number): any {
             Destination: "destination",
             DestinationSettings: "destinationSettings",
             Encryption: "encryption",
+            FinalSegmentFill: "finalSegmentFill",
             FragmentLength: "fragmentLength",
             HbbtvCompliance: "hbbtvCompliance",
             ImageBasedTrickPlay: "imageBasedTrickPlay",
@@ -8785,6 +8817,7 @@ function __c9(j: number): any {
           DestinationSettings: S.optional(__S(286, __c8, 30)),
           DirectoryStructure: S.optional(S.String),
           Encryption: S.optional(__S(300, __c9, 12)),
+          FinalSegmentFill: S.optional(S.String),
           ImageBasedTrickPlay: S.optional(S.String),
           ImageBasedTrickPlaySettings: S.optional(__S(291, __c9, 3)),
           ImageBasedTrickPlayVariants: S.optional(__listOfHlsImageBasedTrickPlayVariant),
@@ -8820,6 +8853,7 @@ function __c9(j: number): any {
             DestinationSettings: "destinationSettings",
             DirectoryStructure: "directoryStructure",
             Encryption: "encryption",
+            FinalSegmentFill: "finalSegmentFill",
             ImageBasedTrickPlay: "imageBasedTrickPlay",
             ImageBasedTrickPlaySettings: "imageBasedTrickPlaySettings",
             ImageBasedTrickPlayVariants: "imageBasedTrickPlayVariants",
@@ -8952,12 +8986,12 @@ function __c9(j: number): any {
         S.Struct({
           AudioDescriptions: S.optional(__listOfAudioDescription),
           CaptionDescriptions: S.optional(__listOfCaptionDescription),
-          ContainerSettings: S.optional(__S(147, __c4, 19)),
+          ContainerSettings: S.optional(__S(148, __c4, 20)),
           Extension: S.optional(S.String),
           NameModifier: S.optional(S.String),
           OutputSettings: S.optional(__S(308, __c9, 20)),
           Preset: S.optional(S.String),
-          VideoDescription: S.optional(__S(187, __c5, 27)),
+          VideoDescription: S.optional(__S(188, __c5, 28)),
         }).pipe(
           S.encodeKeys({
             AudioDescriptions: "audioDescriptions",
@@ -9601,8 +9635,8 @@ function __c16(j: number): any {
         S.Struct({
           AudioDescriptions: S.optional(__listOfAudioDescription),
           CaptionDescriptions: S.optional(__listOfCaptionDescriptionPreset),
-          ContainerSettings: S.optional(__S(147, __c4, 19)),
-          VideoDescription: S.optional(__S(187, __c5, 27)),
+          ContainerSettings: S.optional(__S(148, __c4, 20)),
+          VideoDescription: S.optional(__S(188, __c5, 28)),
         }).pipe(
           S.encodeKeys({
             AudioDescriptions: "audioDescriptions",

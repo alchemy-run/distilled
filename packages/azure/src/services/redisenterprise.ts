@@ -1063,9 +1063,9 @@ export interface ListDatabaseKeysRequest {
 /** The secret access keys used for authenticating connections to redis */
 export interface AccessKeys {
   /** The current primary key that clients can use to authenticate */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The current secondary key that clients can use to authenticate */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListMigrationsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1362,9 +1362,9 @@ export interface RegenerateDatabaseKeyRequest {
 /** The secret access keys used for authenticating connections to redis */
 export interface RegenerateDatabaseKeyResponse {
   /** The current primary key that clients can use to authenticate */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The current secondary key that clients can use to authenticate */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** A link to the status monitor */
   azureAsyncOperation?: string | undefined;
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -3145,8 +3145,8 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AccessKeys" });
   }
@@ -3504,8 +3504,8 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),

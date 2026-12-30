@@ -1055,13 +1055,13 @@
       "pkg": "grafana",
       "imports": {
         "Credentials": "pkg:credentials",
-        "Op": "pkg:services/grafana"
+        "Op": "pkg:services/legacy"
       },
       "auth": "Credentials.CredentialsFromEnv",
       "call": "Op.listRoles({})",
       "label": "grafana.listRoles",
       "env": {
-        "GRAFANA_ORG_ID": "bench-id",
+        "GRAFANA_ORG_ID": "1",
         "GRAFANA_TOKEN": "bench-secret",
         "GRAFANA_URL": "https://bench.example.com"
       },
@@ -1497,14 +1497,14 @@
       "primary": true
     }
   },
-  "microsoft-graph": {
+  "microsoft": {
     "MicrosoftGraphProtocol": {
-      "pkg": "microsoft-graph",
+      "pkg": "microsoft",
       "protocol": "MicrosoftGraphProtocol",
       "primary": true,
       "imports": {
         "Credentials": "pkg:credentials",
-        "Op": "pkg:services/chats"
+        "Op": "pkg:services/graph/chats"
       },
       "auth": "Credentials.CredentialsFromEnv",
       "call": "Op.listChat({})",

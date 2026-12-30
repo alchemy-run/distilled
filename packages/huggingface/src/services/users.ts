@@ -334,7 +334,11 @@ export type ListUserRepositoriesResponseBodyItemType =
   | "bucket"
   | "kernel"
   | "container";
-export type ListUserRepositoriesResponseBodyItemVisibility = "public" | "private" | "protected";
+export type ListUserRepositoriesResponseBodyItemVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export interface ListUserRepositoriesResponseBodyItem {
   id: string;
   type: ListUserRepositoriesResponseBodyItemType;

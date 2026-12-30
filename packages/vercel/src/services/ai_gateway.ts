@@ -87,7 +87,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1438,7 +1438,7 @@ export interface APIKey {
   /** The ID of the app that created the API key, if any */
   createdByAppId: string | null;
   quota?: APIKeyQuota | undefined;
-  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`. */
+  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets. */
   metadata?: unknown | undefined;
 }
 export interface UpdateApiKeyQuotaResponse {
@@ -1470,7 +1470,7 @@ export interface UpsertAiGatewayBudgetRequest {
   increaseBy?: number | undefined;
   /** Defaults to monthly with `limitAmount`; `increaseBy` keeps the current period. Ignored for a member's own change that lapses (`expiresAt`): it takes the user default's period. */
   refreshPeriod?: UpsertAiGatewayBudgetRequestRefreshPeriod | (string & {}) | undefined;
-  /** Whether BYOK usage counts toward this budget. */
+  /** Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`. */
   includeByokInQuota?: boolean | undefined;
   alertThresholds?: UpsertAiGatewayBudgetRequestAlertThresholdsList | undefined;
   /** Why the budget is being changed, up to 500 characters. Recorded in the activity log and audit log drains, and sent in the ai-gateway.budget.updated webhook. */

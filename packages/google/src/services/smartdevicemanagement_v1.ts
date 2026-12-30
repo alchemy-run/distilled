@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -118,10 +118,10 @@ export class NotFound
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** Request message for SmartDeviceManagementService.ExecuteDeviceCommand */
 export interface GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest {
-  /** The command message to execute, represented as a Struct. */
-  params?: DocumentMap | undefined;
   /** The command name to execute, represented by the fully qualified protobuf message name. */
   command?: string | undefined;
+  /** The command message to execute, represented as a Struct. */
+  params?: DocumentMap | undefined;
 }
 export interface ExecuteCommandEnterprisesDevicesRequest extends GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -151,14 +151,14 @@ export type GoogleHomeEnterpriseSdmV1ParentRelationList =
   Array<GoogleHomeEnterpriseSdmV1ParentRelation>;
 /** Device resource represents an instance of enterprise managed device in the property. */
 export interface GoogleHomeEnterpriseSdmV1Device {
-  /** Output only. Device traits. */
-  traits?: DocumentMap | undefined;
-  /** Assignee details of the device. */
-  parentRelations?: GoogleHomeEnterpriseSdmV1ParentRelationList | undefined;
-  /** Output only. Type of the device for general display purposes. For example: "THERMOSTAT". The device type should not be used to deduce or infer functionality of the actual device it is assigned to. Instead, use the returned traits for the device. */
-  type?: string | undefined;
   /** Required. The resource name of the device. For example: "enterprises/XYZ/devices/123". */
   name?: string | undefined;
+  /** Assignee details of the device. */
+  parentRelations?: GoogleHomeEnterpriseSdmV1ParentRelationList | undefined;
+  /** Output only. Device traits. */
+  traits?: DocumentMap | undefined;
+  /** Output only. Type of the device for general display purposes. For example: "THERMOSTAT". The device type should not be used to deduce or infer functionality of the actual device it is assigned to. Instead, use the returned traits for the device. */
+  type?: string | undefined;
 }
 export interface GetEnterprisesStructuresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -189,10 +189,10 @@ export interface GoogleHomeEnterpriseSdmV1Room {
 export interface ListEnterprisesDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The parent enterprise to list devices under. E.g. "enterprises/XYZ". */
-  parent: string;
   /** Optional filter to list devices. Filters can be done on: Device custom name (substring match): 'customName=wing' */
   filter?: string | undefined;
+  /** The parent enterprise to list devices under. E.g. "enterprises/XYZ". */
+  parent: string;
 }
 export type GoogleHomeEnterpriseSdmV1DeviceList = Array<GoogleHomeEnterpriseSdmV1Device>;
 /** Response message for SmartDeviceManagementService.ListDevices */
@@ -203,10 +203,10 @@ export interface GoogleHomeEnterpriseSdmV1ListDevicesResponse {
 export interface ListEnterprisesStructuresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional filter to list structures. */
-  filter?: string | undefined;
   /** The parent enterprise to list structures under. E.g. "enterprises/XYZ". */
   parent: string;
+  /** Optional filter to list structures. */
+  filter?: string | undefined;
 }
 export type GoogleHomeEnterpriseSdmV1StructureList = Array<GoogleHomeEnterpriseSdmV1Structure>;
 /** Response message for SmartDeviceManagementService.ListStructures */
@@ -389,8 +389,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(8, __c2, 0)),
           command: S.optional(S.String),
+          params: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest" });
     case 1:
@@ -454,10 +454,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          traits: S.optional(__S(8, __c2, 0)),
-          parentRelations: S.optional(__S(17, __c4, 1)),
-          type: S.optional(S.String),
           name: S.optional(S.String),
+          parentRelations: S.optional(__S(17, __c4, 1)),
+          traits: S.optional(__S(8, __c2, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1Device" });
   }
@@ -524,8 +524,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -550,8 +550,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

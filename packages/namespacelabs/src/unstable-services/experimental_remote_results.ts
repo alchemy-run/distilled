@@ -81,7 +81,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -270,7 +270,7 @@ export interface CommandOutput {
   /** An opaque identifier used to retrieve the actual content. Pass this to PrepareDownload to get a downloadable URL. */
   outputId: string;
   /** The size of the output stream in bytes. */
-  size: string;
+  size: bigint;
 }
 /** A cryptographic digest of content. */
 export interface Digest {
@@ -292,7 +292,7 @@ export interface BaseContents {
   /** An opaque identifier used to retrieve the actual content. Pass this to PrepareDownload to get a downloadable URL. */
   outputId: string;
   /** The size of the package in bytes. */
-  size: string;
+  size: bigint;
   /** The content digest of the base contents package. */
   digest?: Digest | undefined;
 }
@@ -303,7 +303,7 @@ export interface LargeFile {
   /** An opaque identifier used to retrieve the actual content. Pass this to PrepareDownload to get a downloadable URL. */
   outputId: string;
   /** The size of the file in bytes. */
-  size: string;
+  size: bigint;
   /** The file mode (permissions) as a POSIX mode_t. */
   mode: number;
   /** The status change time of the file (ctime). */
@@ -317,7 +317,7 @@ export type LargeFileList = Array<LargeFile>;
 /** A packed snapshot stored as a single packed object. */
 export interface PackedSnapshot {
   /** Total size of the packed snapshot in bytes. */
-  totalSize: string;
+  totalSize: bigint;
   /** Digest of the complete packed snapshot. */
   digest?: Digest | undefined;
   /** Opaque identifier used to retrieve the packed snapshot as a single object. Pass this to PrepareDownload to get a downloadable URL. */
@@ -381,7 +381,7 @@ export interface ListResultsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListResults request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Don't return results that were computed before the specified timestamp (in UTC). */
   notOlderThan?: string | undefined;
 }
@@ -412,14 +412,14 @@ export interface ListResultsResponse {
 /** Describes a command's output stream to be uploaded. The stream contains interleaved stdout and stderr chunks in a reproducible format. */
 export interface CommandOutputToUpload {
   /** The size of the output stream in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 /** Base contents of a snapshot to be uploaded. */
 export interface BaseContentsToUpload {
   /** The package kind used for the base contents. */
   kind?: PackageKind | undefined;
   /** The size of the package in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Optional content digest. If provided and content with this digest already exists, no upload is required. */
   digest?: Digest | undefined;
 }
@@ -428,7 +428,7 @@ export interface LargeFileToUpload {
   /** The file path relative to the snapshot root. */
   path?: string | undefined;
   /** The size of the file in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** The file mode (permissions) as a POSIX mode_t. */
   mode?: number | undefined;
   /** The status change time of the file (ctime). */
@@ -442,7 +442,7 @@ export type LargeFileToUploadList = Array<LargeFileToUpload>;
 /** Describes a packed snapshot to be uploaded. */
 export interface PackedSnapshotToUpload {
   /** Total size of the packed snapshot in bytes. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** Digest of the complete packed snapshot. */
   digest?: Digest | undefined;
 }
@@ -499,9 +499,9 @@ export type LargeFileUploadList = Array<LargeFileUpload>;
 /** Upload target for a range within a packed snapshot object. */
 export interface PackedSnapshotUploadSlot {
   /** Byte offset within the packed snapshot object. */
-  offset: string;
+  offset: bigint;
   /** Number of bytes to upload for this slot. */
-  length: string;
+  length: bigint;
   /** The signed URL to upload this slot's content to. */
   uploadUrl: string;
 }
@@ -767,7 +767,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resultId: S.String,
+          resultId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FinalizeUploadResultResponse" });
   }
@@ -778,7 +778,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           notOlderThan: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -791,12 +791,12 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resultId: S.String,
-          inputs: __S(205, __c6, 13),
+          resultId: S.String.pipe(S.withDecodingDefaultKey("")),
+          inputs: __S(205, __c6, 13).pipe(S.withDecodingDefaultKey([])),
           computedAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           commandOutput: S.optional(__S(206, __c6, 14)),
-          snapshots: __S(212, __c6, 20),
+          snapshots: __S(212, __c6, 20).pipe(S.withDecodingDefaultKey([])),
           origin: S.optional(__S(213, __c6, 21)),
         }),
       ).annotate({ identifier: "ResultMetadata" });
@@ -805,8 +805,8 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(34, __c1, 2),
-          paginationCursor: S.String,
+          results: __S(34, __c1, 2).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResultsResponse" });
   }
@@ -816,14 +816,14 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CommandOutputToUpload" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           digest: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "BaseContentsToUpload" });
@@ -831,7 +831,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           mode: S.optional(S.Number),
           ctime: S.optional(S.String),
           digest: S.optional(__S(224, __c7, 0)),
@@ -843,7 +843,7 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           digest: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "PackedSnapshotToUpload" });
@@ -876,14 +876,14 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          uploadUrl: S.String,
+          uploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommandOutputUpload" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          uploadUrl: S.String,
+          uploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
           uploadedAt: S.optional(S.String),
         }),
@@ -891,8 +891,8 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          path: S.String,
-          uploadUrl: S.String,
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          uploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
           uploadedAt: S.optional(S.String),
         }),
@@ -902,9 +902,9 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          offset: S.String,
-          length: S.String,
-          uploadUrl: S.String,
+          offset: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          length: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          uploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PackedSnapshotUploadSlot" });
     case 13:
@@ -912,7 +912,7 @@ function __c2(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          slots: __S(77, __c2, 13),
+          slots: __S(77, __c2, 13).pipe(S.withDecodingDefaultKey([])),
           expiresAt: S.optional(S.String),
           uploadedAt: S.optional(S.String),
         }),
@@ -920,9 +920,9 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
           baseContents: S.optional(__S(73, __c2, 9)),
-          largeFiles: __S(75, __c2, 11),
+          largeFiles: __S(75, __c2, 11).pipe(S.withDecodingDefaultKey([])),
           packed: S.optional(__S(78, __c2, 14)),
         }),
       ).annotate({ identifier: "SnapshotUpload" });
@@ -931,9 +931,9 @@ function __c2(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          finalizeToken: S.String.pipe(T.SensitiveValue({})),
+          finalizeToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           commandOutput: S.optional(__S(72, __c2, 8)),
-          snapshots: __S(80, __c2, 16),
+          snapshots: __S(80, __c2, 16).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PrepareUploadResultResponse" });
   }
@@ -955,14 +955,14 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "RemoteURL" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          path: S.String,
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LocalFile" });
     case 3:
@@ -1015,14 +1015,14 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          notFound: S.Boolean,
-          resultReference: S.String,
-          resultId: S.String,
-          inputs: __S(205, __c6, 13),
+          notFound: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          resultReference: S.String.pipe(S.withDecodingDefaultKey("")),
+          resultId: S.String.pipe(S.withDecodingDefaultKey("")),
+          inputs: __S(205, __c6, 13).pipe(S.withDecodingDefaultKey([])),
           computedAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           commandOutput: S.optional(__S(206, __c6, 14)),
-          snapshots: __S(212, __c6, 20),
+          snapshots: __S(212, __c6, 20).pipe(S.withDecodingDefaultKey([])),
           annotations: S.optional(__S(256, __c8, 0)),
           origin: S.optional(__S(213, __c6, 21)),
         }),
@@ -1034,30 +1034,30 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          digest: S.optional(S.String),
+          url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          digest: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GitRepository" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repository: S.optional(S.String),
-          digest: S.optional(S.String),
+          repository: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          digest: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ContainerImage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          contentType: S.optional(S.String),
-          contentDigest: S.optional(S.String),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          contentType: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          contentDigest: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ContentReference" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inline: S.optional(S.String),
-          digest: S.optional(S.String),
+          inline: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          digest: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StringOrDigest" });
     case 4:
@@ -1065,7 +1065,7 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(195, __c6, 3)),
         }),
       ).annotate({ identifier: "EnvVar" });
@@ -1074,8 +1074,8 @@ function __c6(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          mountPoint: S.optional(S.String),
-          inputKey: S.optional(S.String),
+          mountPoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          inputKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CommandMount" });
     case 8:
@@ -1083,30 +1083,30 @@ function __c6(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          command: S.optional(S.String),
-          args: S.optional(__S(196, __c6, 4)),
-          env: S.optional(__S(198, __c6, 6)),
-          platform: S.optional(S.String),
-          mounts: S.optional(__S(200, __c6, 8)),
+          command: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          args: S.optional(__S(196, __c6, 4)).pipe(S.withDecodingDefaultKey([])),
+          env: S.optional(__S(198, __c6, 6)).pipe(S.withDecodingDefaultKey([])),
+          platform: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mounts: S.optional(__S(200, __c6, 8)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CommandInvocation" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Canonical" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          resultId: S.optional(S.String),
-          snapshotKey: S.optional(S.String),
+          resultId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          snapshotKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SnapshotInput" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           gitRepository: S.optional(__S(192, __c6, 0)),
           containerImage: S.optional(__S(193, __c6, 1)),
           contentReference: S.optional(__S(194, __c6, 2)),
@@ -1120,26 +1120,26 @@ function __c6(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          outputId: S.String,
-          size: S.String,
+          outputId: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CommandOutput" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          kind: S.String,
-          outputId: S.String,
-          size: S.String,
+          kind: S.String.pipe(S.withDecodingDefaultKey("PACKAGE_KIND_UNSPECIFIED")),
+          outputId: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           digest: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "BaseContents" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          path: S.String,
-          outputId: S.String,
-          size: S.String,
-          mode: S.Number,
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          outputId: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          mode: S.Number.pipe(S.withDecodingDefaultKey(0)),
           ctime: S.optional(S.String),
           digest: S.optional(__S(224, __c7, 0)),
           mtime: S.optional(S.String),
@@ -1150,18 +1150,18 @@ function __c6(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.String,
+          totalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           digest: S.optional(__S(224, __c7, 0)),
-          outputId: S.String,
+          outputId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PackedSnapshot" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
           digest: S.optional(__S(224, __c7, 0)),
           baseContents: S.optional(__S(207, __c6, 15)),
-          largeFiles: __S(209, __c6, 17),
+          largeFiles: __S(209, __c6, 17).pipe(S.withDecodingDefaultKey([])),
           packed: S.optional(__S(210, __c6, 18)),
         }),
       ).annotate({ identifier: "Snapshot" });
@@ -1170,7 +1170,7 @@ function __c6(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Origin" });
   }
@@ -1180,8 +1180,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          algorithm: S.optional(S.String),
-          value: S.optional(S.String),
+          algorithm: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Digest" });
   }

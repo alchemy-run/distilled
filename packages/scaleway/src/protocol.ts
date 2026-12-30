@@ -33,6 +33,7 @@ import {
   InternalServerError,
   TooManyRequests,
   type InvalidInput,
+  isRetryableServerStatus,
 } from "@distilled.cloud/core/errors";
 import { setOwnKey } from "@distilled.cloud/core/plain-values";
 import type {
@@ -428,7 +429,7 @@ export const failureFor = (
   if (StatusErrorClass) {
     return new StatusErrorClass({ message, retryAfter: parseRetryAfterForStatus(status, headers) });
   }
-  if (status >= 500) {
+  if (isRetryableServerStatus(status)) {
     return new InternalServerError({
       message,
       retryAfter: parseRetryAfterForStatus(status, headers),

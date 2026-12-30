@@ -48,6 +48,13 @@ export interface WhoamiUser {
   /** Organizations the user belongs to. */
   organizations: WhoamiUserOrganizationsList;
 }
+export interface WhoamiApiKeyClaimable {
+  /** When the organization and all its resources are deleted if nobody claims it. This is the organization's deadline, not the API key's expiry. */
+  expiresAt: string;
+}
+export interface WhoamiApiKeyAttrs {
+  claimable?: WhoamiApiKeyClaimable | undefined;
+}
 export interface WhoamiApiKey {
   /** Discriminator identifying the caller as an organization API key. */
   actorType: string;
@@ -57,11 +64,12 @@ export interface WhoamiApiKey {
   name: string;
   /** ID of the organization that owns the API key. */
   organizationId: string;
+  attrs?: WhoamiApiKeyAttrs | undefined;
 }
 export type Whoami = WhoamiUser | WhoamiApiKey;
 export type GetWhoamiResponse = Whoami;
 export type GetWhoamiError = ClickHouseCloudOpError;
-/** Resolve the caller identity **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the identity of the authenticated caller. For a user (JWT or clickhousectl token) the result carries the user fields; for an organization API key it carries the key fields instead. Use `actorType` to tell the two apart. */
+/** Resolve the caller identity **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the identity of the authenticated caller. For a user (JWT or clickhousectl token) the result carries the user fields; for an organization API key it carries the key fields instead. Use `actorType` to tell the two apart. For an API key, `attrs` carries optional facts about the key and is left out when there is nothing to add. `attrs.claimable` is present while the key's organization waits for a person to claim it, and gone once it is claimed. */
 export const getWhoami: API.OperationMethod<
   GetWhoamiRequest,
   GetWhoamiResponse,
@@ -69,7 +77,7 @@ export const getWhoami: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetWhoamiRequest>,
-  output: __S(6, __c0, 6) as any as S.Schema<GetWhoamiResponse>,
+  output: __S(8, __c0, 8) as any as S.Schema<GetWhoamiResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -107,16 +115,29 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          expiresAt: S.String,
+        }),
+      ).annotate({ identifier: "WhoamiApiKeyClaimable" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          claimable: S.optional(__S(4, __c0, 4)),
+        }),
+      ).annotate({ identifier: "WhoamiApiKeyAttrs" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           actorType: S.String,
           keyId: S.String,
           name: S.String,
           organizationId: S.String,
+          attrs: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "WhoamiApiKey" });
-    case 5:
-      return S.Union([__S(3, __c0, 3), __S(4, __c0, 4)]);
-    case 6:
-      return S.suspend(() => __S(5, __c0, 5).pipe(T.RawResponseRoot())).annotate({
+    case 7:
+      return S.Union([__S(3, __c0, 3), __S(6, __c0, 6)]);
+    case 8:
+      return S.suspend(() => __S(7, __c0, 7).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetWhoamiResponse",
       });
   }

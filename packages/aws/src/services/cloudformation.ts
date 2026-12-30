@@ -124,7 +124,7 @@ export class ChangeSetNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ChangeSetNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ConcurrentResourcesLimitExceededException
   extends /*@__PURE__*/ S.TaggedError<ConcurrentResourcesLimitExceededException>()(
     "ConcurrentResourcesLimitExceededException",
@@ -154,7 +154,7 @@ export class GeneratedTemplateNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "GeneratedTemplateNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class HookResultNotFoundException
   extends /*@__PURE__*/ S.TaggedError<HookResultNotFoundException>()(
     "HookResultNotFoundException",
@@ -163,7 +163,7 @@ export class HookResultNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "HookResultNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InsufficientCapabilitiesException
   extends /*@__PURE__*/ S.TaggedError<InsufficientCapabilitiesException>()(
     "InsufficientCapabilitiesException",
@@ -262,7 +262,7 @@ export class OperationNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "OperationNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class OperationStatusCheckFailedException
   extends /*@__PURE__*/ S.TaggedError<OperationStatusCheckFailedException>()(
     "OperationStatusCheckFailedException",
@@ -310,7 +310,7 @@ export class StackInstanceNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StackNotFound
   extends /*@__PURE__*/ S.TaggedError<StackNotFound>()(
     "StackNotFound",
@@ -328,7 +328,7 @@ export class StackNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "StackNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StackRefactorNotFoundException
   extends /*@__PURE__*/ S.TaggedError<StackRefactorNotFoundException>()(
     "StackRefactorNotFoundException",
@@ -340,7 +340,7 @@ export class StackRefactorNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StackSetNotEmptyException
   extends /*@__PURE__*/ S.TaggedError<StackSetNotEmptyException>()(
     "StackSetNotEmptyException",
@@ -358,7 +358,7 @@ export class StackSetNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "StackSetNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StaleRequestException
   extends /*@__PURE__*/ S.TaggedError<StaleRequestException>()(
     "StaleRequestException",
@@ -388,7 +388,7 @@ export class TypeConfigurationNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TypeNotFoundException
   extends /*@__PURE__*/ S.TaggedError<TypeNotFoundException>()(
     "TypeNotFoundException",
@@ -397,7 +397,7 @@ export class TypeNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "TypeNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TypePolicyNotFoundException
   extends /*@__PURE__*/ S.TaggedError<TypePolicyNotFoundException>()(
     "TypePolicyNotFoundException",
@@ -406,7 +406,7 @@ export class TypePolicyNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "TypePolicyNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ValidationException
   extends /*@__PURE__*/ S.TaggedError<ValidationException>()(
     "ValidationException",

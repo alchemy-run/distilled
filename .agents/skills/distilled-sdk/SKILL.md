@@ -28,6 +28,9 @@ description: Build or update a distilled SDK for an API provider — sourcing it
   packages/<pkg>/src/services/*.ts                                   (committed)
 ```
 
+An SDK supports only the latest version of its provider's API (`AGENTS.md`
+rule 21). Do not build version negotiation or fallbacks for older ones.
+
 Two facts follow from this and shape everything below:
 
 - **The generated output is committed.** PR CI fetches no spec. The merge
@@ -130,7 +133,7 @@ OpenAPI package gets it for free — just declare the mirror path.
 
 Then register the package: `pnpm-workspace.yaml` needs nothing (it globs
 `packages/*`), but add both tsconfig references to the root `tsconfig.json`.
-The generator is the unpublished `@distilled.cloud/dev` package: the new
+The generator is the `@distilled.cloud/dev` package: the new
 package lists it in `devDependencies` (`"workspace:*"`) and its
 `tsconfig.scripts.json` references `../dev`. Copying an existing package
 carries both.

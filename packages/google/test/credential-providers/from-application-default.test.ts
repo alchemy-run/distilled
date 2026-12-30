@@ -2,6 +2,7 @@ import { generateKeyPairSync, verify } from "node:crypto";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -14,6 +15,21 @@ import {
 import { GCPCredentialsError } from "../../src/errors.ts";
 import * as Retry from "../../src/retry.ts";
 import { getProjects } from "../../src/services/cloudresourcemanager_v3.ts";
+
+// These tests change process.env between cases, and Effect's default
+// ConfigProvider reads it once, so each run gets a provider over the
+// environment as it is now.
+const withCurrentEnv = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.suspend(() =>
+    effect.pipe(
+      Effect.provideService(
+        ConfigProvider.ConfigProvider,
+        ConfigProvider.fromEnv({ env: { ...process.env } as Record<string, string> }),
+      ),
+    ),
+  );
+const runPromiseWithEnv = <A, E>(effect: Effect.Effect<A, E>) =>
+  Effect.runPromise(withCurrentEnv(effect));
 
 const ENV = [
   "GOOGLE_APPLICATION_CREDENTIALS",
@@ -114,7 +130,7 @@ const run = <A, E>(
   layer: Layer.Layer<HttpClient.HttpClient>,
   config?: ApplicationDefaultConfig,
 ) =>
-  Effect.runPromise(
+  runPromiseWithEnv(
     effect.pipe(
       Effect.provide(fromApplicationDefault(config)),
       Effect.provide(layer),

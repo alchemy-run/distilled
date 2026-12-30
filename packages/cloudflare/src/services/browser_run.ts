@@ -55,6 +55,18 @@ export interface ActivateDevtoolBrowserTargetResponse {
   /** Target activated. */
   message: string;
 }
+export interface ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  /** Target ID to activate. */
+  targetId: string;
+}
+export interface ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse {
+  /** Target activated. */
+  message: string;
+}
 export interface CloseDevtoolBrowserTargetRequest {
   /** Account ID. */
   accountId: string;
@@ -64,6 +76,18 @@ export interface CloseDevtoolBrowserTargetRequest {
   targetId: string;
 }
 export interface CloseDevtoolBrowserTargetResponse {
+  /** Target is closing. */
+  message: string;
+}
+export interface CloseDevtoolBrowserTargetBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  /** Target ID to close. */
+  targetId: string;
+}
+export interface CloseDevtoolBrowserTargetBrowserRenderingDeprecatedResponse {
   /** Target is closing. */
   message: string;
 }
@@ -81,20 +105,1237 @@ export interface ConnectDevtoolBrowserRequest {
   cfBrapiGuardrails?: string | undefined;
 }
 export interface ConnectDevtoolBrowserResponse {}
-export interface CreateCrawlRequestAddScriptTagItem {
+/** Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateBatchRequestBrowser = "kitesurf";
+/** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+export type CreateBatchRequestContentUse = "reference" | "full";
+export type CreateBatchRequestCrawlPurpose = "search" | "ai-input" | "ai-train";
+/** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+export type CreateBatchRequestCrawlPurposes = Array<CreateBatchRequestCrawlPurpose | (string & {})>;
+export type CreateBatchRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+/** Formats to return for every URL. */
+export type CreateBatchRequestFormats = Array<CreateBatchRequestFormat | (string & {})>;
+export interface CreateBatchRequestOptionsAddScriptTagItem {
   content?: string | undefined;
   id?: string | undefined;
   type?: string | undefined;
   url?: string | undefined;
 }
 /** Adds a script element into the page with the desired URL or content. */
-export type CreateCrawlRequestAddScriptTag = Array<CreateCrawlRequestAddScriptTagItem>;
-export interface CreateCrawlRequestAddStyleTagItem {
+export type CreateBatchRequestOptionsAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export interface CreateBatchRequestOptionsAddStyleTagItem {
   content?: string | undefined;
   url?: string | undefined;
 }
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateCrawlRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateBatchRequestOptionsAddStyleTag = Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateBatchRequestOptionsAllowRequestPattern = Array<string>;
+export type CreateBatchRequestOptionsAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateBatchRequestOptionsAllowResourceTypes = Array<
+  CreateBatchRequestOptionsAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export interface CreateBatchRequestOptionsAuthenticate {
+  password: Redacted.Redacted<string>;
+  username: string;
+}
+export type CreateBatchRequestOptionsCookiePriority = "Low" | "Medium" | "High";
+export type CreateBatchRequestOptionsCookieSameSite = "Strict" | "Lax" | "None";
+export type CreateBatchRequestOptionsCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
+export interface CreateBatchRequestOptionsCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateBatchRequestOptionsCookiePriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateBatchRequestOptionsCookieSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?: CreateBatchRequestOptionsCookieSourceScheme | (string & {}) | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateBatchRequestOptionsCookies = Array<CreateBatchRequestOptionsCookie>;
+export interface CreateBatchRequestOptionsElement {
+  selector: string;
+}
+/** CSS selectors to extract when `formats` includes `scrape`. */
+export type CreateBatchRequestOptionsElements = Array<CreateBatchRequestOptionsElement>;
+export type CreateBatchRequestOptionsGotoOptionsWaitUntilLoad = "load";
+export type CreateBatchRequestGotoOptionsWaitUntilDomcontentloaded = "domcontentloaded";
+export type CreateBatchRequestOptionsGotoOptionsWaitUntilNetworkidle0 = "networkidle0";
+export type CreateBatchRequestOptionsGotoOptionsWaitUntilNetworkidle2 = "networkidle2";
+export type CreateBatchRequestOptionsGotoOptionsWaitUntilListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateBatchRequestOptionsGotoOptionsWaitUntilList = Array<
+  CreateBatchRequestOptionsGotoOptionsWaitUntilListItem | (string & {})
+>;
+export type CreateBatchRequestOptionsGotoOptionsWaitUntil =
+  | CreateBatchRequestOptionsGotoOptionsWaitUntilLoad
+  | (string & {})
+  | CreateBatchRequestGotoOptionsWaitUntilDomcontentloaded
+  | (string & {})
+  | CreateBatchRequestOptionsGotoOptionsWaitUntilNetworkidle0
+  | (string & {})
+  | CreateBatchRequestOptionsGotoOptionsWaitUntilNetworkidle2
+  | (string & {})
+  | CreateBatchRequestOptionsGotoOptionsWaitUntilList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateBatchRequestOptionsGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateBatchRequestOptionsGotoOptionsWaitUntil | undefined;
+}
+export interface CreateBatchRequestOptionsJsonOptionsCustomAiItem {
+  /** Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models. */
+  authorization?: string | undefined;
+  /** AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`. */
+  model: string;
+}
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateBatchRequestOptionsJsonOptionsCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateBatchRequestOptionsJsonOptionsResponseFormatJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateBatchRequestOptionsJsonOptionsResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?: CreateBatchRequestOptionsJsonOptionsResponseFormatJsonSchema | null | undefined;
+  type: string;
+}
+/** Options for JSON extraction. */
+export interface CreateBatchRequestOptionsJsonOptions {
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateBatchRequestOptionsJsonOptionsCustomAi | undefined;
+  prompt?: string | undefined;
+  responseFormat?: CreateBatchRequestOptionsJsonOptionsResponseFormat | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateBatchRequestOptionsPdfOptionsFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateBatchRequestOptionsPdfOptionsHeight = string | number;
+export type CreateBatchRequestOptionsPdfOptionsMarginBottom = string | number;
+export type CreateBatchRequestOptionsPdfOptionsMarginLeft = string | number;
+export type CreateBatchRequestOptionsPdfOptionsMarginRight = string | number;
+export type CreateBatchRequestOptionsPdfOptionsMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateBatchRequestOptionsPdfOptionsMargin {
+  bottom?: CreateBatchRequestOptionsPdfOptionsMarginBottom | undefined;
+  left?: CreateBatchRequestOptionsPdfOptionsMarginLeft | undefined;
+  right?: CreateBatchRequestOptionsPdfOptionsMarginRight | undefined;
+  top?: CreateBatchRequestOptionsPdfOptionsMarginTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateBatchRequestOptionsPdfOptionsWidth = string | number;
+export interface CreateBatchRequestOptionsPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateBatchRequestOptionsPdfOptionsFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateBatchRequestOptionsPdfOptionsHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateBatchRequestOptionsPdfOptionsMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateBatchRequestOptionsPdfOptionsWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateBatchRequestOptionsRejectRequestPattern = Array<string>;
+export type CreateBatchRequestOptionsRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateBatchRequestOptionsRejectResourceTypes = Array<
+  CreateBatchRequestOptionsRejectResourceType | (string & {})
+>;
+export interface CreateBatchRequestOptionsScreenshotOptionsClip {
+  height: number;
+  scale?: number | undefined;
+  width: number;
+  x: number;
+  y: number;
+}
+export type CreateBatchRequestOptionsScreenshotOptionsType = "png" | "jpeg" | "webp";
+export interface CreateBatchRequestOptionsScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateBatchRequestOptionsScreenshotOptionsType | (string & {}) | undefined;
+}
+export type CreateBatchRequestOptionsSetExtraHTTPHeaders = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export interface CreateBatchRequestOptionsViewport {
+  deviceScaleFactor?: number | undefined;
+  hasTouch?: boolean | undefined;
+  height: number;
+  isLandscape?: boolean | undefined;
+  isMobile?: boolean | undefined;
+  width: number;
+}
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export interface CreateBatchRequestOptionsWaitForSelector {
+  hidden?: boolean | undefined;
+  selector: string;
+  timeout?: number | undefined;
+  visible?: boolean | undefined;
+}
+/** Format and page options shared by all URLs. */
+export interface CreateBatchRequestOptions {
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateBatchRequestOptionsAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateBatchRequestOptionsAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateBatchRequestOptionsAllowRequestPattern | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?: CreateBatchRequestOptionsAllowResourceTypes | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateBatchRequestOptionsCookies | undefined;
+  /** CSS selectors to extract when `formats` includes `scrape`. */
+  elements?: CreateBatchRequestOptionsElements | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateBatchRequestOptionsGotoOptions | undefined;
+  interestingOnly?: boolean | undefined;
+  /** Options for JSON extraction. */
+  jsonOptions?: CreateBatchRequestOptionsJsonOptions | undefined;
+  pdfOptions?: CreateBatchRequestOptionsPdfOptions | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateBatchRequestOptionsRejectRequestPattern | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?: CreateBatchRequestOptionsRejectResourceTypes | undefined;
+  root?: string | undefined;
+  screenshotOptions?: CreateBatchRequestOptionsScreenshotOptions | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?: CreateBatchRequestOptionsSetExtraHTTPHeaders | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateBatchRequestUrlOptionsAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateBatchRequestUrlOptionsAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateBatchRequestUrlOptionsAddStyleTagItem = CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateBatchRequestUrlOptionsAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateBatchRequestUrlOptionsAllowRequestPattern = Array<string>;
+export type CreateBatchRequestUrlOptionsAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateBatchRequestUrlOptionsAllowResourceTypes = Array<
+  CreateBatchRequestUrlOptionsAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateBatchRequestUrlOptionsAuthenticate = CreateBatchRequestOptionsAuthenticate;
+export type CreateBatchRequestUrlOptionsCookiePriority = "Low" | "Medium" | "High";
+export type CreateBatchRequestUrlOptionsCookieSameSite = "Strict" | "Lax" | "None";
+export type CreateBatchRequestUrlOptionsCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
+export interface CreateBatchRequestUrlOptionsCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateBatchRequestUrlOptionsCookiePriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateBatchRequestUrlOptionsCookieSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?: CreateBatchRequestUrlOptionsCookieSourceScheme | (string & {}) | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateBatchRequestUrlOptionsCookies = Array<CreateBatchRequestUrlOptionsCookie>;
+export type CreateBatchRequestUrlOptionsElement = CreateBatchRequestOptionsElement;
+/** CSS selectors to extract when `formats` includes `scrape`. */
+export type CreateBatchRequestUrlOptionsElements = Array<CreateBatchRequestOptionsElement>;
+export type CreateBatchRequestUrlOptionsGotoOptionsWaitUntilLoad = "load";
+export type CreateBatchRequestWaitUntilDomcontentloaded = "domcontentloaded";
+export type CreateBatchRequestUrlOptionsGotoOptionsWaitUntilNetworkidle0 = "networkidle0";
+export type CreateBatchRequestUrlOptionsGotoOptionsWaitUntilNetworkidle2 = "networkidle2";
+export type CreateBatchRequestUrlOptionsGotoOptionsWaitUntilListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateBatchRequestUrlOptionsGotoOptionsWaitUntilList = Array<
+  CreateBatchRequestUrlOptionsGotoOptionsWaitUntilListItem | (string & {})
+>;
+export type CreateBatchRequestUrlOptionsGotoOptionsWaitUntil =
+  | CreateBatchRequestUrlOptionsGotoOptionsWaitUntilLoad
+  | (string & {})
+  | CreateBatchRequestWaitUntilDomcontentloaded
+  | (string & {})
+  | CreateBatchRequestUrlOptionsGotoOptionsWaitUntilNetworkidle0
+  | (string & {})
+  | CreateBatchRequestUrlOptionsGotoOptionsWaitUntilNetworkidle2
+  | (string & {})
+  | CreateBatchRequestUrlOptionsGotoOptionsWaitUntilList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateBatchRequestUrlOptionsGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateBatchRequestUrlOptionsGotoOptionsWaitUntil | undefined;
+}
+export type CreateBatchRequestUrlOptionsJsonOptionsCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateBatchRequestUrlOptionsJsonOptionsCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateBatchRequestJsonOptionsResponseFormatJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateBatchRequestUrlOptionsJsonOptionsResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?: CreateBatchRequestJsonOptionsResponseFormatJsonSchema | null | undefined;
+  type: string;
+}
+/** Options for JSON extraction. */
+export interface CreateBatchRequestUrlOptionsJsonOptions {
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateBatchRequestUrlOptionsJsonOptionsCustomAi | undefined;
+  prompt?: string | undefined;
+  responseFormat?: CreateBatchRequestUrlOptionsJsonOptionsResponseFormat | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateBatchRequestUrlOptionsPdfOptionsFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateBatchRequestUrlOptionsPdfOptionsHeight = string | number;
+export type CreateBatchRequestUrlOptionsPdfOptionsMarginBottom = string | number;
+export type CreateBatchRequestUrlOptionsPdfOptionsMarginLeft = string | number;
+export type CreateBatchRequestUrlOptionsPdfOptionsMarginRight = string | number;
+export type CreateBatchRequestUrlOptionsPdfOptionsMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateBatchRequestUrlOptionsPdfOptionsMargin {
+  bottom?: CreateBatchRequestUrlOptionsPdfOptionsMarginBottom | undefined;
+  left?: CreateBatchRequestUrlOptionsPdfOptionsMarginLeft | undefined;
+  right?: CreateBatchRequestUrlOptionsPdfOptionsMarginRight | undefined;
+  top?: CreateBatchRequestUrlOptionsPdfOptionsMarginTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateBatchRequestUrlOptionsPdfOptionsWidth = string | number;
+export interface CreateBatchRequestUrlOptionsPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateBatchRequestUrlOptionsPdfOptionsFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateBatchRequestUrlOptionsPdfOptionsHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateBatchRequestUrlOptionsPdfOptionsMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateBatchRequestUrlOptionsPdfOptionsWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateBatchRequestUrlOptionsRejectRequestPattern = Array<string>;
+export type CreateBatchRequestUrlOptionsRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateBatchRequestUrlOptionsRejectResourceTypes = Array<
+  CreateBatchRequestUrlOptionsRejectResourceType | (string & {})
+>;
+export type CreateBatchRequestUrlOptionsScreenshotOptionsClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateBatchRequestUrlOptionsScreenshotOptionsType = "png" | "jpeg" | "webp";
+export interface CreateBatchRequestUrlOptionsScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateBatchRequestUrlOptionsScreenshotOptionsType | (string & {}) | undefined;
+}
+export type CreateBatchRequestUrlOptionsSetExtraHTTPHeaders = { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateBatchRequestUrlOptionsViewport = CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateBatchRequestUrlOptionsWaitForSelector = CreateBatchRequestOptionsWaitForSelector;
+/** Optional per-URL overrides for job options. Set a field to null to clear an inherited job option. */
+export interface CreateBatchRequestUrlOptions {
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | null | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateBatchRequestUrlOptionsAddScriptTag | null | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateBatchRequestUrlOptionsAddStyleTag | null | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateBatchRequestUrlOptionsAllowRequestPattern | null | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?: CreateBatchRequestUrlOptionsAllowResourceTypes | null | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | null | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | null | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateBatchRequestUrlOptionsCookies | null | undefined;
+  /** CSS selectors to extract when `formats` includes `scrape`. */
+  elements?: CreateBatchRequestUrlOptionsElements | null | undefined;
+  emulateMediaType?: string | null | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateBatchRequestUrlOptionsGotoOptions | null | undefined;
+  interestingOnly?: boolean | null | undefined;
+  /** Options for JSON extraction. */
+  jsonOptions?: CreateBatchRequestUrlOptionsJsonOptions | null | undefined;
+  pdfOptions?: CreateBatchRequestUrlOptionsPdfOptions | null | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateBatchRequestUrlOptionsRejectRequestPattern | null | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?: CreateBatchRequestUrlOptionsRejectResourceTypes | null | undefined;
+  root?: string | null | undefined;
+  screenshotOptions?: CreateBatchRequestUrlOptionsScreenshotOptions | null | undefined;
+  scrollPage?: boolean | null | undefined;
+  selector?: string | null | undefined;
+  setExtraHTTPHeaders?: CreateBatchRequestUrlOptionsSetExtraHTTPHeaders | null | undefined;
+  setJavaScriptEnabled?: boolean | null | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | null | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | null | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | null | undefined;
+}
+export interface CreateBatchRequestUrl {
+  /** Optional caller-defined unique identifier for this entry. */
+  id?: string | undefined;
+  /** Overrides the job's maxAge for this URL, in seconds (0 to 604800). */
+  maxAge?: number | undefined;
+  /** Optional per-URL overrides for job options. Set a field to null to clear an inherited job option. */
+  options?: CreateBatchRequestUrlOptions | undefined;
+  /** HTTP or HTTPS URL to process. */
+  url: string;
+}
+/** List of URLs to process. */
+export type CreateBatchRequestUrls = Array<CreateBatchRequestUrl>;
+export interface CreateBatchRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateBatchRequestBrowser | (string & {}) | undefined;
+  /** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+  contentUse?: CreateBatchRequestContentUse | (string & {}) | undefined;
+  /** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+  crawlPurposes?: CreateBatchRequestCrawlPurposes | undefined;
+  /** Formats to return for every URL. */
+  formats: CreateBatchRequestFormats;
+  /** Oldest cached result to accept, in seconds (0 to 604800). Default is 3600. */
+  maxAge?: number | undefined;
+  /** Format and page options shared by all URLs. */
+  options?: CreateBatchRequestOptions | undefined;
+  /** List of URLs to process. */
+  urls: CreateBatchRequestUrls;
+}
+export type CreateBatchResponse = string;
+/** Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateBatchBrowserRenderingDeprecatedRequestBrowser = "kitesurf";
+/** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+export type CreateBatchBrowserRenderingDeprecatedRequestContentUse = "reference" | "full";
+export type CreateBatchBrowserRenderingDeprecatedRequestCrawlPurpose =
+  | "search"
+  | "ai-input"
+  | "ai-train";
+/** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+export type CreateBatchBrowserRenderingDeprecatedRequestCrawlPurposes = Array<
+  CreateBatchBrowserRenderingDeprecatedRequestCrawlPurpose | (string & {})
+>;
+export type CreateBatchBrowserRenderingDeprecatedRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+/** Formats to return for every URL. */
+export type CreateBatchBrowserRenderingDeprecatedRequestFormats = Array<
+  CreateBatchBrowserRenderingDeprecatedRequestFormat | (string & {})
+>;
+export type CreateBatchBrowserRenderingDeprecatedRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateBatchBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateBatchBrowserRenderingDeprecatedRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateBatchBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateBatchBrowserRenderingDeprecatedAllowRequestPattern = Array<string>;
+export type CreateBatchBrowserRenderingDeprecatedAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateBatchBrowserRenderingDeprecatedAllowResourceTypes = Array<
+  CreateBatchBrowserRenderingDeprecatedAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateBatchBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateBatchBrowserRenderingDeprecatedRequestCookiePriority = "Low" | "Medium" | "High";
+export type CreateBatchBrowserRenderingDeprecatedRequestCookieSameSite = "Strict" | "Lax" | "None";
+export type CreateBatchBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateBatchBrowserRenderingDeprecatedRequestOptionsCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateBatchBrowserRenderingDeprecatedRequestCookiePriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateBatchBrowserRenderingDeprecatedRequestCookieSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateBatchBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateBatchBrowserRenderingDeprecatedRequestOptionsCookies =
+  Array<CreateBatchBrowserRenderingDeprecatedRequestOptionsCookie>;
+export type CreateBatchBrowserRenderingDeprecatedRequestOptionsElement =
+  CreateBatchRequestOptionsElement;
+/** CSS selectors to extract when `formats` includes `scrape`. */
+export type CreateBatchBrowserRenderingDeprecatedRequestOptionsElements =
+  Array<CreateBatchRequestOptionsElement>;
+export type CreateBatchBrowserRenderingDeprecatedRequestWaitUntilLoad = "load";
+export type CreateBatchBrowserRenderingDeprecatedRequestDomcontentloaded = "domcontentloaded";
+export type CreateBatchBrowserRenderingDeprecatedRequestNetworkidle0 = "networkidle0";
+export type CreateBatchBrowserRenderingDeprecatedRequestNetworkidle2 = "networkidle2";
+export type CreateBatchBrowserRenderingDeprecatedRequestListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateBatchBrowserRenderingDeprecatedRequestWaitUntilList = Array<
+  CreateBatchBrowserRenderingDeprecatedRequestListItem | (string & {})
+>;
+export type CreateBatchBrowserRenderingDeprecatedRequestWaitUntil =
+  | CreateBatchBrowserRenderingDeprecatedRequestWaitUntilLoad
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedRequestWaitUntilList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateBatchBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateBatchBrowserRenderingDeprecatedRequestWaitUntil | undefined;
+}
+export type CreateBatchBrowserRenderingDeprecatedRequestCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateBatchBrowserRenderingDeprecatedRequestCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateBatchBrowserRenderingDeprecatedRequestJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateBatchBrowserRenderingDeprecatedRequestResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?: CreateBatchBrowserRenderingDeprecatedRequestJsonSchema | null | undefined;
+  type: string;
+}
+/** Options for JSON extraction. */
+export interface CreateBatchBrowserRenderingDeprecatedRequestJsonOptions {
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateBatchBrowserRenderingDeprecatedRequestCustomAi | undefined;
+  prompt?: string | undefined;
+  responseFormat?: CreateBatchBrowserRenderingDeprecatedRequestResponseFormat | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsHeight = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestMarginBottom = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestMarginLeft = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestMarginRight = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsMargin {
+  bottom?: CreateBatchBrowserRenderingDeprecatedRequestMarginBottom | undefined;
+  left?: CreateBatchBrowserRenderingDeprecatedRequestMarginLeft | undefined;
+  right?: CreateBatchBrowserRenderingDeprecatedRequestMarginRight | undefined;
+  top?: CreateBatchBrowserRenderingDeprecatedRequestMarginTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsWidth = string | number;
+export interface CreateBatchBrowserRenderingDeprecatedRequestPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateBatchBrowserRenderingDeprecatedRequestPdfOptionsWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateBatchBrowserRenderingDeprecatedRejectRequestPattern = Array<string>;
+export type CreateBatchBrowserRenderingDeprecatedRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateBatchBrowserRenderingDeprecatedRejectResourceTypes = Array<
+  CreateBatchBrowserRenderingDeprecatedRejectResourceType | (string & {})
+>;
+export type CreateBatchBrowserRenderingDeprecatedRequestClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateBatchBrowserRenderingDeprecatedRequestType = "png" | "jpeg" | "webp";
+export interface CreateBatchBrowserRenderingDeprecatedScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateBatchBrowserRenderingDeprecatedRequestType | (string & {}) | undefined;
+}
+export type CreateBatchBrowserRenderingDeprecatedSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateBatchBrowserRenderingDeprecatedRequestOptionsViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateBatchBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+/** Format and page options shared by all URLs. */
+export interface CreateBatchBrowserRenderingDeprecatedRequestOptions {
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateBatchBrowserRenderingDeprecatedRequestAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateBatchBrowserRenderingDeprecatedRequestAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateBatchBrowserRenderingDeprecatedAllowRequestPattern | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?: CreateBatchBrowserRenderingDeprecatedAllowResourceTypes | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateBatchBrowserRenderingDeprecatedRequestOptionsCookies | undefined;
+  /** CSS selectors to extract when `formats` includes `scrape`. */
+  elements?: CreateBatchBrowserRenderingDeprecatedRequestOptionsElements | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateBatchBrowserRenderingDeprecatedRequestGotoOptions | undefined;
+  interestingOnly?: boolean | undefined;
+  /** Options for JSON extraction. */
+  jsonOptions?: CreateBatchBrowserRenderingDeprecatedRequestJsonOptions | undefined;
+  pdfOptions?: CreateBatchBrowserRenderingDeprecatedRequestPdfOptions | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateBatchBrowserRenderingDeprecatedRejectRequestPattern | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?: CreateBatchBrowserRenderingDeprecatedRejectResourceTypes | undefined;
+  root?: string | undefined;
+  screenshotOptions?: CreateBatchBrowserRenderingDeprecatedScreenshotOptions | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?: CreateBatchBrowserRenderingDeprecatedSetExtraHTTPHeaders | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateBatchBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateBatchBrowserRenderingDeprecatedUrlOptionsAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateBatchBrowserRenderingDeprecatedOptionsAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateBatchBrowserRenderingDeprecatedUrlOptionsAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateBatchBrowserRenderingDeprecatedRequestAllowRequestPattern = Array<string>;
+export type CreateBatchBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateBatchBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateBatchBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateBatchBrowserRenderingDeprecatedUrlOptionsAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateBatchBrowserRenderingDeprecatedRequestPriority = "Low" | "Medium" | "High";
+export type CreateBatchBrowserRenderingDeprecatedRequestSameSite = "Strict" | "Lax" | "None";
+export type CreateBatchBrowserRenderingDeprecatedCookieSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateBatchBrowserRenderingDeprecatedRequestUrlOptionsCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateBatchBrowserRenderingDeprecatedRequestPriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateBatchBrowserRenderingDeprecatedRequestSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateBatchBrowserRenderingDeprecatedCookieSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateBatchBrowserRenderingDeprecatedRequestCookies =
+  Array<CreateBatchBrowserRenderingDeprecatedRequestUrlOptionsCookie>;
+export type CreateBatchBrowserRenderingDeprecatedRequestElement = CreateBatchRequestOptionsElement;
+/** CSS selectors to extract when `formats` includes `scrape`. */
+export type CreateBatchBrowserRenderingDeprecatedRequestElements =
+  Array<CreateBatchRequestOptionsElement>;
+export type CreateBatchBrowserRenderingDeprecatedRequestLoad = "load";
+export type CreateBatchBrowserRenderingDeprecatedDomcontentloaded = "domcontentloaded";
+export type CreateBatchBrowserRenderingDeprecatedWaitUntilNetworkidle0 = "networkidle0";
+export type CreateBatchBrowserRenderingDeprecatedWaitUntilNetworkidle2 = "networkidle2";
+export type CreateBatchBrowserRenderingDeprecatedWaitUntilListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateBatchBrowserRenderingDeprecatedRequestList = Array<
+  CreateBatchBrowserRenderingDeprecatedWaitUntilListItem | (string & {})
+>;
+export type CreateBatchBrowserRenderingDeprecatedGotoOptionsWaitUntil =
+  | CreateBatchBrowserRenderingDeprecatedRequestLoad
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedDomcontentloaded
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedWaitUntilNetworkidle0
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedWaitUntilNetworkidle2
+  | (string & {})
+  | CreateBatchBrowserRenderingDeprecatedRequestList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateBatchBrowserRenderingDeprecatedUrlOptionsGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateBatchBrowserRenderingDeprecatedGotoOptionsWaitUntil | undefined;
+}
+export type CreateBatchBrowserRenderingDeprecatedJsonOptionsCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateBatchBrowserRenderingDeprecatedJsonOptionsCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateBatchBrowserRenderingDeprecatedJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateBatchBrowserRenderingDeprecatedResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?: CreateBatchBrowserRenderingDeprecatedJsonSchema | null | undefined;
+  type: string;
+}
+/** Options for JSON extraction. */
+export interface CreateBatchBrowserRenderingDeprecatedUrlOptionsJsonOptions {
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateBatchBrowserRenderingDeprecatedJsonOptionsCustomAi | undefined;
+  prompt?: string | undefined;
+  responseFormat?: CreateBatchBrowserRenderingDeprecatedResponseFormat | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateBatchBrowserRenderingDeprecatedOptionsPdfOptionsFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateBatchBrowserRenderingDeprecatedRequestHeight = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestBottom = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestLeft = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestRight = string | number;
+export type CreateBatchBrowserRenderingDeprecatedRequestTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateBatchBrowserRenderingDeprecatedRequestMargin {
+  bottom?: CreateBatchBrowserRenderingDeprecatedRequestBottom | undefined;
+  left?: CreateBatchBrowserRenderingDeprecatedRequestLeft | undefined;
+  right?: CreateBatchBrowserRenderingDeprecatedRequestRight | undefined;
+  top?: CreateBatchBrowserRenderingDeprecatedRequestTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateBatchBrowserRenderingDeprecatedRequestWidth = string | number;
+export interface CreateBatchBrowserRenderingDeprecatedUrlOptionsPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateBatchBrowserRenderingDeprecatedOptionsPdfOptionsFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateBatchBrowserRenderingDeprecatedRequestHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateBatchBrowserRenderingDeprecatedRequestMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateBatchBrowserRenderingDeprecatedRequestWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateBatchBrowserRenderingDeprecatedRequestRejectRequestPattern = Array<string>;
+export type CreateBatchBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateBatchBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateBatchBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type CreateBatchBrowserRenderingDeprecatedScreenshotOptionsClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateBatchBrowserRenderingDeprecatedScreenshotOptionsType = "png" | "jpeg" | "webp";
+export interface CreateBatchBrowserRenderingDeprecatedRequestScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateBatchBrowserRenderingDeprecatedScreenshotOptionsType | (string & {}) | undefined;
+}
+export type CreateBatchBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateBatchBrowserRenderingDeprecatedRequestViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateBatchBrowserRenderingDeprecatedOptionsWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+/** Optional per-URL overrides for job options. Set a field to null to clear an inherited job option. */
+export interface CreateBatchBrowserRenderingDeprecatedRequestUrlOptions {
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | null | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateBatchBrowserRenderingDeprecatedUrlOptionsAddScriptTag | null | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateBatchBrowserRenderingDeprecatedUrlOptionsAddStyleTag | null | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateBatchBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | null
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateBatchBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | null
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | null | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | null | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateBatchBrowserRenderingDeprecatedRequestCookies | null | undefined;
+  /** CSS selectors to extract when `formats` includes `scrape`. */
+  elements?: CreateBatchBrowserRenderingDeprecatedRequestElements | null | undefined;
+  emulateMediaType?: string | null | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateBatchBrowserRenderingDeprecatedUrlOptionsGotoOptions | null | undefined;
+  interestingOnly?: boolean | null | undefined;
+  /** Options for JSON extraction. */
+  jsonOptions?: CreateBatchBrowserRenderingDeprecatedUrlOptionsJsonOptions | null | undefined;
+  pdfOptions?: CreateBatchBrowserRenderingDeprecatedUrlOptionsPdfOptions | null | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateBatchBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | null
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateBatchBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | null
+    | undefined;
+  root?: string | null | undefined;
+  screenshotOptions?:
+    | CreateBatchBrowserRenderingDeprecatedRequestScreenshotOptions
+    | null
+    | undefined;
+  scrollPage?: boolean | null | undefined;
+  selector?: string | null | undefined;
+  setExtraHTTPHeaders?:
+    | CreateBatchBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | null
+    | undefined;
+  setJavaScriptEnabled?: boolean | null | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | null | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | null | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | null | undefined;
+}
+export interface CreateBatchBrowserRenderingDeprecatedRequestUrl {
+  /** Optional caller-defined unique identifier for this entry. */
+  id?: string | undefined;
+  /** Overrides the job's maxAge for this URL, in seconds (0 to 604800). */
+  maxAge?: number | undefined;
+  /** Optional per-URL overrides for job options. Set a field to null to clear an inherited job option. */
+  options?: CreateBatchBrowserRenderingDeprecatedRequestUrlOptions | undefined;
+  /** HTTP or HTTPS URL to process. */
+  url: string;
+}
+/** List of URLs to process. */
+export type CreateBatchBrowserRenderingDeprecatedRequestUrls =
+  Array<CreateBatchBrowserRenderingDeprecatedRequestUrl>;
+export interface CreateBatchBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateBatchBrowserRenderingDeprecatedRequestBrowser | (string & {}) | undefined;
+  /** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+  contentUse?: CreateBatchBrowserRenderingDeprecatedRequestContentUse | (string & {}) | undefined;
+  /** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+  crawlPurposes?: CreateBatchBrowserRenderingDeprecatedRequestCrawlPurposes | undefined;
+  /** Formats to return for every URL. */
+  formats: CreateBatchBrowserRenderingDeprecatedRequestFormats;
+  /** Oldest cached result to accept, in seconds (0 to 604800). Default is 3600. */
+  maxAge?: number | undefined;
+  /** Format and page options shared by all URLs. */
+  options?: CreateBatchBrowserRenderingDeprecatedRequestOptions | undefined;
+  /** List of URLs to process. */
+  urls: CreateBatchBrowserRenderingDeprecatedRequestUrls;
+}
+export type CreateBatchBrowserRenderingDeprecatedResponse = string;
+export type CreateCrawlRequestAddScriptTagItem = CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateCrawlRequestAddScriptTag = Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateCrawlRequestAddStyleTagItem = CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateCrawlRequestAddStyleTag = Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateCrawlRequestAllowRequestPattern = Array<string>;
 export type CreateCrawlRequestAllowResourceType =
@@ -121,10 +1362,7 @@ export type CreateCrawlRequestAllowResourceTypes = Array<
   CreateCrawlRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export interface CreateCrawlRequestAuthenticate {
-  password: Redacted.Redacted<string>;
-  username: string;
-}
+export type CreateCrawlRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 /** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */
 export type CreateCrawlRequestBrowser = "kitesurf";
 /** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
@@ -154,8 +1392,19 @@ export type CreateCrawlRequestCookies = Array<CreateCrawlRequestCookie>;
 export type CreateCrawlRequestCrawlPurpose = "search" | "ai-input" | "ai-train";
 /** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
 export type CreateCrawlRequestCrawlPurposes = Array<CreateCrawlRequestCrawlPurpose | (string & {})>;
-export type CreateCrawlRequestFormat = "html" | "markdown" | "json";
-/** Formats to return. Default is `html`. */
+export type CreateCrawlRequestElement = CreateBatchRequestOptionsElement;
+/** CSS selectors to extract when `formats` includes `scrape`. */
+export type CreateCrawlRequestElements = Array<CreateBatchRequestOptionsElement>;
+export type CreateCrawlRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+/** Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`. */
 export type CreateCrawlRequestFormats = Array<CreateCrawlRequestFormat | (string & {})>;
 export type CreateCrawlRequestGotoOptionsWaitUntilLoad = "load";
 export type CreateCrawlRequestGotoOptionsWaitUntilDomcontentloaded = "domcontentloaded";
@@ -186,15 +1435,11 @@ export interface CreateCrawlRequestGotoOptions {
   timeout?: number | undefined;
   waitUntil?: CreateCrawlRequestGotoOptionsWaitUntil | undefined;
 }
-export interface CreateCrawlRequestJsonOptionsCustomAiItem {
-  /** Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models. */
-  authorization?: string | undefined;
-  /** AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`. */
-  model: string;
-}
+export type CreateCrawlRequestJsonOptionsCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
 /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
 export type CreateCrawlRequestJsonOptionsCustomAi =
-  Array<CreateCrawlRequestJsonOptionsCustomAiItem>;
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
 /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
 export type CreateCrawlRequestJsonOptionsResponseFormatJsonSchema = {
   [key: string]: unknown | undefined;
@@ -226,6 +1471,68 @@ export interface CreateCrawlRequestOptions {
   /** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. */
   includeSubdomains?: boolean | undefined;
 }
+/** Paper format. Takes priority over width and height if set. */
+export type CreateCrawlRequestPdfOptionsFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateCrawlRequestPdfOptionsHeight = string | number;
+export type CreateCrawlRequestPdfOptionsMarginBottom = string | number;
+export type CreateCrawlRequestPdfOptionsMarginLeft = string | number;
+export type CreateCrawlRequestPdfOptionsMarginRight = string | number;
+export type CreateCrawlRequestPdfOptionsMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateCrawlRequestPdfOptionsMargin {
+  bottom?: CreateCrawlRequestPdfOptionsMarginBottom | undefined;
+  left?: CreateCrawlRequestPdfOptionsMarginLeft | undefined;
+  right?: CreateCrawlRequestPdfOptionsMarginRight | undefined;
+  top?: CreateCrawlRequestPdfOptionsMarginTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateCrawlRequestPdfOptionsWidth = string | number;
+export interface CreateCrawlRequestPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateCrawlRequestPdfOptionsFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateCrawlRequestPdfOptionsHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateCrawlRequestPdfOptionsMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateCrawlRequestPdfOptionsWidth | undefined;
+}
 /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 export type CreateCrawlRequestRejectRequestPattern = Array<string>;
 export type CreateCrawlRequestRejectResourceType =
@@ -251,25 +1558,26 @@ export type CreateCrawlRequestRejectResourceType =
 export type CreateCrawlRequestRejectResourceTypes = Array<
   CreateCrawlRequestRejectResourceType | (string & {})
 >;
+export type CreateCrawlRequestScreenshotOptionsClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateCrawlRequestScreenshotOptionsType = "png" | "jpeg" | "webp";
+export interface CreateCrawlRequestScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateCrawlRequestScreenshotOptionsType | (string & {}) | undefined;
+}
 export type CreateCrawlRequestSetExtraHTTPHeaders = { [key: string]: string | undefined };
 /** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
 export type CreateCrawlRequestSource = "sitemaps" | "links" | "all";
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export interface CreateCrawlRequestViewport {
-  deviceScaleFactor?: number | undefined;
-  hasTouch?: boolean | undefined;
-  height: number;
-  isLandscape?: boolean | undefined;
-  isMobile?: boolean | undefined;
-  width: number;
-}
+export type CreateCrawlRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export interface CreateCrawlRequestWaitForSelector {
-  hidden?: boolean | undefined;
-  selector: string;
-  timeout?: number | undefined;
-  visible?: boolean | undefined;
-}
+export type CreateCrawlRequestWaitForSelector = CreateBatchRequestOptionsWaitForSelector;
 export interface CreateCrawlRequest {
   /** Account ID. */
   accountId: string;
@@ -286,7 +1594,7 @@ export interface CreateCrawlRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateCrawlRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */
@@ -299,11 +1607,14 @@ export interface CreateCrawlRequest {
   crawlPurposes?: CreateCrawlRequestCrawlPurposes | undefined;
   /** Maximum number of levels deep the crawler will traverse from the starting URL. */
   depth?: number | undefined;
+  /** CSS selectors to extract when `formats` includes `scrape`. */
+  elements?: CreateCrawlRequestElements | undefined;
   emulateMediaType?: string | undefined;
-  /** Formats to return. Default is `html`. */
+  /** Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`. */
   formats?: CreateCrawlRequestFormats | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
   gotoOptions?: CreateCrawlRequestGotoOptions | undefined;
+  interestingOnly?: boolean | undefined;
   /** Options for JSON extraction. */
   jsonOptions?: CreateCrawlRequestJsonOptions | undefined;
   /** Maximum number of URLs to crawl. */
@@ -314,12 +1625,19 @@ export interface CreateCrawlRequest {
   modifiedSince?: number | undefined;
   /** Additional options for the crawler. */
   options?: CreateCrawlRequestOptions | undefined;
+  /** Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false. */
+  ownedZoneCrawl?: boolean | undefined;
+  pdfOptions?: CreateCrawlRequestPdfOptions | undefined;
   /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
   rejectRequestPattern?: CreateCrawlRequestRejectRequestPattern | undefined;
   /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
   rejectResourceTypes?: CreateCrawlRequestRejectResourceTypes | undefined;
   /** Whether to render the page or fetch static content. True by default. */
   render?: boolean | undefined;
+  root?: string | undefined;
+  screenshotOptions?: CreateCrawlRequestScreenshotOptions | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
   setExtraHTTPHeaders?: CreateCrawlRequestSetExtraHTTPHeaders | undefined;
   setJavaScriptEnabled?: boolean | undefined;
   /** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
@@ -327,22 +1645,376 @@ export interface CreateCrawlRequest {
   /** URL to navigate to, eg. `https://example.com`. */
   url?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateCrawlResponse = string;
+export type CreateCrawlBrowserRenderingDeprecatedRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateCrawlBrowserRenderingDeprecatedAllowRequestPattern = Array<string>;
+export type CreateCrawlBrowserRenderingDeprecatedAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateCrawlBrowserRenderingDeprecatedAllowResourceTypes = Array<
+  CreateCrawlBrowserRenderingDeprecatedAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+/** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestBrowser = "kitesurf";
+/** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestContentUse = "reference" | "full";
+export type CreateCrawlBrowserRenderingDeprecatedRequestCookiePriority = "Low" | "Medium" | "High";
+export type CreateCrawlBrowserRenderingDeprecatedRequestCookieSameSite = "Strict" | "Lax" | "None";
+export type CreateCrawlBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateCrawlBrowserRenderingDeprecatedRequestCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateCrawlBrowserRenderingDeprecatedRequestCookiePriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateCrawlBrowserRenderingDeprecatedRequestCookieSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateCrawlBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateCrawlBrowserRenderingDeprecatedRequestCookies =
+  Array<CreateCrawlBrowserRenderingDeprecatedRequestCookie>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestCrawlPurpose =
+  | "search"
+  | "ai-input"
+  | "ai-train";
+/** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestCrawlPurposes = Array<
+  CreateCrawlBrowserRenderingDeprecatedRequestCrawlPurpose | (string & {})
+>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestElement = CreateBatchRequestOptionsElement;
+/** CSS selectors to extract when `formats` includes `scrape`. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestElements =
+  Array<CreateBatchRequestOptionsElement>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+/** Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestFormats = Array<
+  CreateCrawlBrowserRenderingDeprecatedRequestFormat | (string & {})
+>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestWaitUntilLoad = "load";
+export type CreateCrawlBrowserRenderingDeprecatedRequestDomcontentloaded = "domcontentloaded";
+export type CreateCrawlBrowserRenderingDeprecatedRequestNetworkidle0 = "networkidle0";
+export type CreateCrawlBrowserRenderingDeprecatedRequestNetworkidle2 = "networkidle2";
+export type CreateCrawlBrowserRenderingDeprecatedRequestListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateCrawlBrowserRenderingDeprecatedRequestWaitUntilList = Array<
+  CreateCrawlBrowserRenderingDeprecatedRequestListItem | (string & {})
+>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestWaitUntil =
+  | CreateCrawlBrowserRenderingDeprecatedRequestWaitUntilLoad
+  | (string & {})
+  | CreateCrawlBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateCrawlBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateCrawlBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateCrawlBrowserRenderingDeprecatedRequestWaitUntilList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateCrawlBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateCrawlBrowserRenderingDeprecatedRequestWaitUntil | undefined;
+}
+export type CreateCrawlBrowserRenderingDeprecatedRequestCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateCrawlBrowserRenderingDeprecatedRequestJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateCrawlBrowserRenderingDeprecatedRequestResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?: CreateCrawlBrowserRenderingDeprecatedRequestJsonSchema | null | undefined;
+  type: string;
+}
+/** Options for JSON extraction. */
+export interface CreateCrawlBrowserRenderingDeprecatedRequestJsonOptions {
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateCrawlBrowserRenderingDeprecatedRequestCustomAi | undefined;
+  prompt?: string | undefined;
+  responseFormat?: CreateCrawlBrowserRenderingDeprecatedRequestResponseFormat | undefined;
+}
+/** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestExcludePatterns = Array<string>;
+/** Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestIncludePatterns = Array<string>;
+/** Additional options for the crawler. */
+export interface CreateCrawlBrowserRenderingDeprecatedRequestOptions {
+  /** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. */
+  excludePatterns?: CreateCrawlBrowserRenderingDeprecatedRequestExcludePatterns | undefined;
+  /** Include external links in the crawl job. If set to true, includeSubdomains is ignored. */
+  includeExternalLinks?: boolean | undefined;
+  /** Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'. */
+  includePatterns?: CreateCrawlBrowserRenderingDeprecatedRequestIncludePatterns | undefined;
+  /** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. */
+  includeSubdomains?: boolean | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsHeight = string | number;
+export type CreateCrawlBrowserRenderingDeprecatedRequestMarginBottom = string | number;
+export type CreateCrawlBrowserRenderingDeprecatedRequestMarginLeft = string | number;
+export type CreateCrawlBrowserRenderingDeprecatedRequestMarginRight = string | number;
+export type CreateCrawlBrowserRenderingDeprecatedRequestMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsMargin {
+  bottom?: CreateCrawlBrowserRenderingDeprecatedRequestMarginBottom | undefined;
+  left?: CreateCrawlBrowserRenderingDeprecatedRequestMarginLeft | undefined;
+  right?: CreateCrawlBrowserRenderingDeprecatedRequestMarginRight | undefined;
+  top?: CreateCrawlBrowserRenderingDeprecatedRequestMarginTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsWidth = string | number;
+export interface CreateCrawlBrowserRenderingDeprecatedRequestPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateCrawlBrowserRenderingDeprecatedRequestPdfOptionsWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateCrawlBrowserRenderingDeprecatedRejectRequestPattern = Array<string>;
+export type CreateCrawlBrowserRenderingDeprecatedRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateCrawlBrowserRenderingDeprecatedRejectResourceTypes = Array<
+  CreateCrawlBrowserRenderingDeprecatedRejectResourceType | (string & {})
+>;
+export type CreateCrawlBrowserRenderingDeprecatedRequestClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateCrawlBrowserRenderingDeprecatedRequestType = "png" | "jpeg" | "webp";
+export interface CreateCrawlBrowserRenderingDeprecatedScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateCrawlBrowserRenderingDeprecatedRequestType | (string & {}) | undefined;
+}
+export type CreateCrawlBrowserRenderingDeprecatedSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
+export type CreateCrawlBrowserRenderingDeprecatedRequestSource = "sitemaps" | "links" | "all";
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateCrawlBrowserRenderingDeprecatedRequestViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateCrawlBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateCrawlBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateCrawlBrowserRenderingDeprecatedRequestAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateCrawlBrowserRenderingDeprecatedRequestAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?: CreateCrawlBrowserRenderingDeprecatedAllowRequestPattern | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?: CreateCrawlBrowserRenderingDeprecatedAllowResourceTypes | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`. */
+  browser?: CreateCrawlBrowserRenderingDeprecatedRequestBrowser | (string & {}) | undefined;
+  /** Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. */
+  contentUse?: CreateCrawlBrowserRenderingDeprecatedRequestContentUse | (string & {}) | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateCrawlBrowserRenderingDeprecatedRequestCookies | undefined;
+  /** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train']. */
+  crawlPurposes?: CreateCrawlBrowserRenderingDeprecatedRequestCrawlPurposes | undefined;
+  /** Maximum number of levels deep the crawler will traverse from the starting URL. */
+  depth?: number | undefined;
+  /** CSS selectors to extract when `formats` includes `scrape`. */
+  elements?: CreateCrawlBrowserRenderingDeprecatedRequestElements | undefined;
+  emulateMediaType?: string | undefined;
+  /** Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`. */
+  formats?: CreateCrawlBrowserRenderingDeprecatedRequestFormats | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateCrawlBrowserRenderingDeprecatedRequestGotoOptions | undefined;
+  interestingOnly?: boolean | undefined;
+  /** Options for JSON extraction. */
+  jsonOptions?: CreateCrawlBrowserRenderingDeprecatedRequestJsonOptions | undefined;
+  /** Maximum number of URLs to crawl. */
+  limit?: number | undefined;
+  /** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. */
+  maxAge?: number | undefined;
+  /** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. */
+  modifiedSince?: number | undefined;
+  /** Additional options for the crawler. */
+  options?: CreateCrawlBrowserRenderingDeprecatedRequestOptions | undefined;
+  /** Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false. */
+  ownedZoneCrawl?: boolean | undefined;
+  pdfOptions?: CreateCrawlBrowserRenderingDeprecatedRequestPdfOptions | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?: CreateCrawlBrowserRenderingDeprecatedRejectRequestPattern | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?: CreateCrawlBrowserRenderingDeprecatedRejectResourceTypes | undefined;
+  /** Whether to render the page or fetch static content. True by default. */
+  render?: boolean | undefined;
+  root?: string | undefined;
+  screenshotOptions?: CreateCrawlBrowserRenderingDeprecatedScreenshotOptions | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?: CreateCrawlBrowserRenderingDeprecatedSetExtraHTTPHeaders | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
+  source?: CreateCrawlBrowserRenderingDeprecatedRequestSource | (string & {}) | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateCrawlBrowserRenderingDeprecatedResponse = string;
 /** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. */
 export type CreateDevtoolBrowserRequestGuardrailsAllowedDomainSets = Array<string>;
 /** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
 export type CreateDevtoolBrowserRequestGuardrailsAllowedDomains = Array<string>;
+/** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. */
+export type CreateDevtoolBrowserRequestGuardrailsDeniedDomainSets = Array<string>;
+/** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. */
+export type CreateDevtoolBrowserRequestGuardrailsDeniedDomains = Array<string>;
 export interface CreateDevtoolBrowserRequestGuardrails {
   /** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. */
   allowedDomainSets?: CreateDevtoolBrowserRequestGuardrailsAllowedDomainSets | undefined;
   /** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
   allowedDomains?: CreateDevtoolBrowserRequestGuardrailsAllowedDomains | undefined;
+  /** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. */
+  deniedDomainSets?: CreateDevtoolBrowserRequestGuardrailsDeniedDomainSets | undefined;
+  /** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. */
+  deniedDomains?: CreateDevtoolBrowserRequestGuardrailsDeniedDomains | undefined;
 }
 export interface CreateDevtoolBrowserRequest {
   /** Account ID. */
@@ -407,6 +2079,99 @@ export interface CreateDevtoolBrowserLiveViewResponse {
   /** WebSocket URL for CDP connection */
   webSocketDebuggerUrl: string;
 }
+export type CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedMode = "readonly";
+/** Connection guardrails. Use `{ mode: 'readonly' }` to generate a view-only link. */
+export interface CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequestGuardrails {
+  mode: CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedMode | (string & {});
+}
+/** UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser) */
+export type CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequestMode =
+  | "devtools"
+  | "tab"
+  | "full";
+export interface CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID */
+  sessionId: string;
+  /** How long the live view URLs remain valid, in milliseconds. Default: 5 minutes. Max: 60 minutes. */
+  expiresInMs?: number | undefined;
+  /** Connection guardrails. Use `{ mode: 'readonly' }` to generate a view-only link. */
+  guardrails?: CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequestGuardrails | undefined;
+  /** UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser) */
+  mode?:
+    | CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequestMode
+    | (string & {})
+    | undefined;
+  /** Target ID (page) to connect to. If omitted, auto-resolves to the first active page. */
+  targetId?: string | undefined;
+}
+export type CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseMode = "readonly";
+/** Connection guardrails applied to this link */
+export interface CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseGuardrails {
+  mode: CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseMode;
+}
+/** UI mode for the live view */
+export type CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseOptionsMode =
+  | "devtools"
+  | "tab"
+  | "full";
+export interface CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseOptions {
+  /** Connection guardrails applied to this link */
+  guardrails?:
+    | CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseGuardrails
+    | null
+    | undefined;
+  /** UI mode for the live view */
+  mode: CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseOptionsMode;
+}
+export interface CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponse {
+  /** URL to open the live view in a browser */
+  devtoolsFrontendUrl: string;
+  /** Target ID */
+  id: string;
+  options: CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponseOptions;
+  /** WebSocket URL for CDP connection */
+  webSocketDebuggerUrl: string;
+}
+/** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. */
+export type CreateDevtoolBrowserRenderingDeprecatedAllowedDomainSets = Array<string>;
+/** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
+export type CreateDevtoolBrowserRenderingDeprecatedRequestAllowedDomains = Array<string>;
+/** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. */
+export type CreateDevtoolBrowserRenderingDeprecatedDeniedDomainSets = Array<string>;
+/** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. */
+export type CreateDevtoolBrowserRenderingDeprecatedRequestDeniedDomains = Array<string>;
+export interface CreateDevtoolBrowserRenderingDeprecatedRequestGuardrails {
+  /** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. */
+  allowedDomainSets?: CreateDevtoolBrowserRenderingDeprecatedAllowedDomainSets | undefined;
+  /** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
+  allowedDomains?: CreateDevtoolBrowserRenderingDeprecatedRequestAllowedDomains | undefined;
+  /** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. */
+  deniedDomainSets?: CreateDevtoolBrowserRenderingDeprecatedDeniedDomainSets | undefined;
+  /** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. */
+  deniedDomains?: CreateDevtoolBrowserRenderingDeprecatedRequestDeniedDomains | undefined;
+}
+export interface CreateDevtoolBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Keep-alive time in milliseconds. */
+  keepAlive?: number | undefined;
+  /** Use experimental browser. */
+  lab?: boolean | undefined;
+  /** Include browser targets in response. */
+  targets?: boolean | undefined;
+  /** How long the live view URL remains valid, in milliseconds (max 60 minutes). Only used when targets is true. */
+  liveViewUrlExpiresInMs?: number | undefined;
+  recording?: boolean | undefined;
+  guardrails?: CreateDevtoolBrowserRenderingDeprecatedRequestGuardrails | undefined;
+}
+export interface CreateDevtoolBrowserRenderingDeprecatedResponse {
+  /** Browser session ID. */
+  sessionId: string;
+  /** WebSocket URL for the session. */
+  webSocketDebuggerUrl?: string | null | undefined;
+}
 export interface CreateDevtoolBrowserTargetRequest {
   /** Account ID. */
   accountId: string;
@@ -432,18 +2197,43 @@ export interface CreateDevtoolBrowserTargetResponse {
   /** WebSocket URL for debugging this target. */
   webSocketDebuggerUrl?: string | null | undefined;
 }
+export interface CreateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  url?: string | undefined;
+  /** How long the live view URL remains valid, in milliseconds (max 60 minutes) */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+export interface CreateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse {
+  /** Target description. */
+  description?: string | null | undefined;
+  /** DevTools frontend URL. */
+  devtoolsFrontendUrl?: string | null | undefined;
+  /** Target ID. */
+  id: string;
+  /** Title of the target. */
+  title?: string | null | undefined;
+  /** Target type (page, background_page, worker, etc.). */
+  type: string;
+  /** URL of the target. */
+  url: string;
+  /** WebSocket URL for debugging this target. */
+  webSocketDebuggerUrl?: string | null | undefined;
+}
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
 export type CreateQuickActionAccessibilityTreeRequestBrowser = "kitesurf";
 export type CreateQuickActionAccessibilityTreeRequestAddScriptTagItem =
-  CreateCrawlRequestAddScriptTagItem;
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
 export type CreateQuickActionAccessibilityTreeRequestAddScriptTag =
-  Array<CreateCrawlRequestAddScriptTagItem>;
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
 export type CreateQuickActionAccessibilityTreeRequestAddStyleTagItem =
-  CreateCrawlRequestAddStyleTagItem;
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
 export type CreateQuickActionAccessibilityTreeRequestAddStyleTag =
-  Array<CreateCrawlRequestAddStyleTagItem>;
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionAccessibilityTreeRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionAccessibilityTreeRequestAllowResourceType =
@@ -470,7 +2260,8 @@ export type CreateQuickActionAccessibilityTreeRequestAllowResourceTypes = Array<
   CreateQuickActionAccessibilityTreeRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionAccessibilityTreeRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionAccessibilityTreeRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionAccessibilityTreeRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionAccessibilityTreeRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionAccessibilityTreeRequestCookieSourceScheme =
@@ -558,10 +2349,10 @@ export type CreateQuickActionAccessibilityTreeRequestSetExtraHTTPHeaders = {
   [key: string]: string | undefined;
 };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionAccessibilityTreeRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionAccessibilityTreeRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
 export type CreateQuickActionAccessibilityTreeRequestWaitForSelector =
-  CreateCrawlRequestWaitForSelector;
+  CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionAccessibilityTreeRequest {
   /** Account ID. */
   accountId: string;
@@ -580,7 +2371,7 @@ export interface CreateQuickActionAccessibilityTreeRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionAccessibilityTreeRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -602,9 +2393,9 @@ export interface CreateQuickActionAccessibilityTreeRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
@@ -687,13 +2478,295 @@ export interface CreateQuickActionAccessibilityTreeResponse {
   accessibilityTree: CreateQuickActionAccessibilityTreeResponseAccessibilityTree;
 }
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-export type CreateQuickActionContentRequestBrowser = "kitesurf";
-export type CreateQuickActionContentRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestBrowser = "kitesurf";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
-export type CreateQuickActionContentRequestAddScriptTag = Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionContentRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateQuickActionContentRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAllowResourceTypes =
+  Array<
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAllowResourceType
+    | (string & {})
+  >;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestPriority =
+  | "Low"
+  | "Medium"
+  | "High";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestSameSite =
+  | "Strict"
+  | "Lax"
+  | "None";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestPriority
+    | (string & {})
+    | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestSameSite
+    | (string & {})
+    | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestCookies =
+  Array<CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestCookie>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestLoad = "load";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestNetworkidle0 =
+  "networkidle0";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestNetworkidle2 =
+  "networkidle2";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestList = Array<
+  CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestListItem | (string & {})
+>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestWaitUntil =
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestLoad
+  | (string & {})
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestWaitUntil
+    | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestRejectResourceTypes =
+  Array<
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestRejectResourceType
+    | (string & {})
+  >;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders =
+  { [key: string]: string | undefined };
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestBrowser
+    | (string & {})
+    | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAddScriptTag
+    | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAddStyleTag
+    | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestCookies | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestGotoOptions
+    | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  interestingOnly?: boolean | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  root?: string | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseMixed = "mixed";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseChecked =
+  | boolean
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseMixed;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseChildren =
+  Array<SerializedAXNode>;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponsePressedMixed =
+  "mixed";
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponsePressed =
+  | boolean
+  | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponsePressedMixed;
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseValue =
+  | string
+  | number;
+/** Accessibility tree node */
+export interface CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseAccessibilityTree {
+  autocomplete?: string | null | undefined;
+  checked?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseChecked
+    | null
+    | undefined;
+  children?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseChildren
+    | null
+    | undefined;
+  description?: string | null | undefined;
+  disabled?: boolean | null | undefined;
+  expanded?: boolean | null | undefined;
+  focused?: boolean | null | undefined;
+  haspopup?: string | null | undefined;
+  invalid?: string | null | undefined;
+  keyshortcuts?: string | null | undefined;
+  level?: number | null | undefined;
+  modal?: boolean | null | undefined;
+  multiline?: boolean | null | undefined;
+  multiselectable?: boolean | null | undefined;
+  name?: string | null | undefined;
+  orientation?: string | null | undefined;
+  pressed?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponsePressed
+    | null
+    | undefined;
+  readonly?: boolean | null | undefined;
+  required?: boolean | null | undefined;
+  role: string;
+  roledescription?: string | null | undefined;
+  selected?: boolean | null | undefined;
+  value?:
+    | CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseValue
+    | null
+    | undefined;
+  valuemax?: number | null | undefined;
+  valuemin?: number | null | undefined;
+  valuetext?: string | null | undefined;
+}
+export interface CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponse {
+  /** Accessibility tree node */
+  accessibilityTree: CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponseAccessibilityTree;
+}
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionContentRequestBrowser = "kitesurf";
+export type CreateQuickActionContentRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionContentRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionContentRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionContentRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionContentRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionContentRequestAllowResourceType =
@@ -720,7 +2793,7 @@ export type CreateQuickActionContentRequestAllowResourceTypes = Array<
   CreateQuickActionContentRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionContentRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionContentRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionContentRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionContentRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionContentRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -801,9 +2874,10 @@ export type CreateQuickActionContentRequestSetExtraHTTPHeaders = {
   [key: string]: string | undefined;
 };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionContentRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionContentRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionContentRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionContentRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionContentRequest {
   /** Account ID. */
   accountId: string;
@@ -822,7 +2896,7 @@ export interface CreateQuickActionContentRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionContentRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -842,21 +2916,214 @@ export interface CreateQuickActionContentRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateQuickActionContentResponse = string;
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-export type CreateQuickActionJsonRequestBrowser = "kitesurf";
-export type CreateQuickActionJsonRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionContentBrowserRenderingDeprecatedBrowser = "kitesurf";
+export type CreateQuickActionContentBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
-export type CreateQuickActionJsonRequestAddScriptTag = Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionJsonRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateQuickActionJsonRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionContentBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionContentBrowserRenderingDeprecatedPriority = "Low" | "Medium" | "High";
+export type CreateQuickActionContentBrowserRenderingDeprecatedSameSite = "Strict" | "Lax" | "None";
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionContentBrowserRenderingDeprecatedCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateQuickActionContentBrowserRenderingDeprecatedPriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateQuickActionContentBrowserRenderingDeprecatedSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionContentBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionContentBrowserRenderingDeprecatedCookies =
+  Array<CreateQuickActionContentBrowserRenderingDeprecatedCookie>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedLoad = "load";
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestNetworkidle0 = "networkidle0";
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestNetworkidle2 = "networkidle2";
+export type CreateQuickActionContentBrowserRenderingDeprecatedListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionContentBrowserRenderingDeprecatedList = Array<
+  CreateQuickActionContentBrowserRenderingDeprecatedListItem | (string & {})
+>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedWaitUntil =
+  | CreateQuickActionContentBrowserRenderingDeprecatedLoad
+  | (string & {})
+  | CreateQuickActionContentBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionContentBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateQuickActionContentBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateQuickActionContentBrowserRenderingDeprecatedList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionContentBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionContentBrowserRenderingDeprecatedWaitUntil | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionContentBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionContentBrowserRenderingDeprecatedViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionContentBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionContentBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateQuickActionContentBrowserRenderingDeprecatedBrowser | (string & {}) | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateQuickActionContentBrowserRenderingDeprecatedRequestAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionContentBrowserRenderingDeprecatedRequestAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionContentBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionContentBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionContentBrowserRenderingDeprecatedCookies | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionContentBrowserRenderingDeprecatedRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionContentBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionContentBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionContentBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionContentBrowserRenderingDeprecatedResponse = string;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionJsonRequestBrowser = "kitesurf";
+export type CreateQuickActionJsonRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionJsonRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionJsonRequestAddStyleTagItem = CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionJsonRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionJsonRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionJsonRequestAllowResourceType =
@@ -883,7 +3150,7 @@ export type CreateQuickActionJsonRequestAllowResourceTypes = Array<
   CreateQuickActionJsonRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionJsonRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionJsonRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionJsonRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionJsonRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionJsonRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -906,9 +3173,11 @@ export interface CreateQuickActionJsonRequestCookie {
 }
 /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
 export type CreateQuickActionJsonRequestCookies = Array<CreateQuickActionJsonRequestCookie>;
-export type CreateQuickActionJsonRequestCustomAiItem = CreateCrawlRequestJsonOptionsCustomAiItem;
+export type CreateQuickActionJsonRequestCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
 /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
-export type CreateQuickActionJsonRequestCustomAi = Array<CreateCrawlRequestJsonOptionsCustomAiItem>;
+export type CreateQuickActionJsonRequestCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
 export type CreateQuickActionJsonRequestGotoOptionsWaitUntilLoad = "load";
 export type CreateQuickActionJsonRequestWaitUntilDomcontentloaded = "domcontentloaded";
 export type CreateQuickActionJsonRequestGotoOptionsWaitUntilNetworkidle0 = "networkidle0";
@@ -974,9 +3243,9 @@ export interface CreateQuickActionJsonRequestResponseFormat {
 }
 export type CreateQuickActionJsonRequestSetExtraHTTPHeaders = { [key: string]: string | undefined };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionJsonRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionJsonRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionJsonRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionJsonRequestWaitForSelector = CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionJsonRequest {
   /** Account ID. */
   accountId: string;
@@ -995,7 +3264,7 @@ export interface CreateQuickActionJsonRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionJsonRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -1019,22 +3288,237 @@ export interface CreateQuickActionJsonRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateQuickActionJsonResponseResult = { [key: string]: unknown | null | undefined };
 export type CreateQuickActionJsonResponse = CreateQuickActionJsonResponseResult;
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-export type CreateQuickActionLinksRequestBrowser = "kitesurf";
-export type CreateQuickActionLinksRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedBrowser = "kitesurf";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
-export type CreateQuickActionLinksRequestAddScriptTag = Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionLinksRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateQuickActionLinksRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionJsonBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedPriority = "Low" | "Medium" | "High";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedSameSite = "Strict" | "Lax" | "None";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionJsonBrowserRenderingDeprecatedRequestCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateQuickActionJsonBrowserRenderingDeprecatedPriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateQuickActionJsonBrowserRenderingDeprecatedSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionJsonBrowserRenderingDeprecatedSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedCookies =
+  Array<CreateQuickActionJsonBrowserRenderingDeprecatedRequestCookie>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestLoad = "load";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedNetworkidle0 = "networkidle0";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedNetworkidle2 = "networkidle2";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestList = Array<
+  CreateQuickActionJsonBrowserRenderingDeprecatedListItem | (string & {})
+>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedWaitUntil =
+  | CreateQuickActionJsonBrowserRenderingDeprecatedRequestLoad
+  | (string & {})
+  | CreateQuickActionJsonBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionJsonBrowserRenderingDeprecatedNetworkidle0
+  | (string & {})
+  | CreateQuickActionJsonBrowserRenderingDeprecatedNetworkidle2
+  | (string & {})
+  | CreateQuickActionJsonBrowserRenderingDeprecatedRequestList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionJsonBrowserRenderingDeprecatedGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionJsonBrowserRenderingDeprecatedWaitUntil | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionJsonBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateQuickActionJsonBrowserRenderingDeprecatedRequestResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?: CreateQuickActionJsonBrowserRenderingDeprecatedJsonSchema | null | undefined;
+  type: string;
+}
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionJsonBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionJsonBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateQuickActionJsonBrowserRenderingDeprecatedBrowser | (string & {}) | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateQuickActionJsonBrowserRenderingDeprecatedAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionJsonBrowserRenderingDeprecatedAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionJsonBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionJsonBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionJsonBrowserRenderingDeprecatedCookies | undefined;
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateQuickActionJsonBrowserRenderingDeprecatedCustomAi | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionJsonBrowserRenderingDeprecatedGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  prompt?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionJsonBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionJsonBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  responseFormat?: CreateQuickActionJsonBrowserRenderingDeprecatedRequestResponseFormat | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionJsonBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionJsonBrowserRenderingDeprecatedResult = {
+  [key: string]: unknown | null | undefined;
+};
+export type CreateQuickActionJsonBrowserRenderingDeprecatedResponse =
+  CreateQuickActionJsonBrowserRenderingDeprecatedResult;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionLinksRequestBrowser = "kitesurf";
+export type CreateQuickActionLinksRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionLinksRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionLinksRequestAddStyleTagItem = CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionLinksRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionLinksRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionLinksRequestAllowResourceType =
@@ -1061,7 +3545,7 @@ export type CreateQuickActionLinksRequestAllowResourceTypes = Array<
   CreateQuickActionLinksRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionLinksRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionLinksRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionLinksRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionLinksRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionLinksRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -1142,9 +3626,9 @@ export type CreateQuickActionLinksRequestSetExtraHTTPHeaders = {
   [key: string]: string | undefined;
 };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionLinksRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionLinksRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionLinksRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionLinksRequestWaitForSelector = CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionLinksRequest {
   /** Account ID. */
   accountId: string;
@@ -1163,7 +3647,7 @@ export interface CreateQuickActionLinksRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionLinksRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -1184,24 +3668,221 @@ export interface CreateQuickActionLinksRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   visibleLinksOnly?: boolean | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateQuickActionLinksResponseResult = Array<string>;
 export type CreateQuickActionLinksResponse = CreateQuickActionLinksResponseResult;
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedBrowser = "kitesurf";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionLinksBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedPriority = "Low" | "Medium" | "High";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedSameSite = "Strict" | "Lax" | "None";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionLinksBrowserRenderingDeprecatedCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: CreateQuickActionLinksBrowserRenderingDeprecatedPriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: CreateQuickActionLinksBrowserRenderingDeprecatedSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionLinksBrowserRenderingDeprecatedSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedCookies =
+  Array<CreateQuickActionLinksBrowserRenderingDeprecatedCookie>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestLoad = "load";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedNetworkidle0 = "networkidle0";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedNetworkidle2 = "networkidle2";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestList = Array<
+  CreateQuickActionLinksBrowserRenderingDeprecatedListItem | (string & {})
+>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedWaitUntil =
+  | CreateQuickActionLinksBrowserRenderingDeprecatedRequestLoad
+  | (string & {})
+  | CreateQuickActionLinksBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionLinksBrowserRenderingDeprecatedNetworkidle0
+  | (string & {})
+  | CreateQuickActionLinksBrowserRenderingDeprecatedNetworkidle2
+  | (string & {})
+  | CreateQuickActionLinksBrowserRenderingDeprecatedRequestList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionLinksBrowserRenderingDeprecatedGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionLinksBrowserRenderingDeprecatedWaitUntil | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionLinksBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionLinksBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionLinksBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateQuickActionLinksBrowserRenderingDeprecatedBrowser | (string & {}) | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateQuickActionLinksBrowserRenderingDeprecatedAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionLinksBrowserRenderingDeprecatedAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionLinksBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionLinksBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionLinksBrowserRenderingDeprecatedCookies | undefined;
+  emulateMediaType?: string | undefined;
+  excludeExternalLinks?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionLinksBrowserRenderingDeprecatedGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionLinksBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionLinksBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionLinksBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  visibleLinksOnly?: boolean | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionLinksBrowserRenderingDeprecatedResult = Array<string>;
+export type CreateQuickActionLinksBrowserRenderingDeprecatedResponse =
+  CreateQuickActionLinksBrowserRenderingDeprecatedResult;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
 export type CreateQuickActionMarkdownRequestBrowser = "kitesurf";
-export type CreateQuickActionMarkdownRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionMarkdownRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
 export type CreateQuickActionMarkdownRequestAddScriptTag =
-  Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionMarkdownRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionMarkdownRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateQuickActionMarkdownRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateQuickActionMarkdownRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionMarkdownRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionMarkdownRequestAllowResourceType =
@@ -1228,7 +3909,7 @@ export type CreateQuickActionMarkdownRequestAllowResourceTypes = Array<
   CreateQuickActionMarkdownRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionMarkdownRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionMarkdownRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionMarkdownRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionMarkdownRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionMarkdownRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -1309,9 +3990,10 @@ export type CreateQuickActionMarkdownRequestSetExtraHTTPHeaders = {
   [key: string]: string | undefined;
 };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionMarkdownRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionMarkdownRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionMarkdownRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionMarkdownRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionMarkdownRequest {
   /** Account ID. */
   accountId: string;
@@ -1330,7 +4012,7 @@ export interface CreateQuickActionMarkdownRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionMarkdownRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -1350,21 +4032,219 @@ export interface CreateQuickActionMarkdownRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export type CreateQuickActionMarkdownResponse = string;
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
-export type CreateQuickActionPdfRequestBrowser = "kitesurf";
-export type CreateQuickActionPdfRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedBrowser = "kitesurf";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
-export type CreateQuickActionPdfRequestAddScriptTag = Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionPdfRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateQuickActionPdfRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedPriority = "Low" | "Medium" | "High";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedSameSite = "Strict" | "Lax" | "None";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionMarkdownBrowserRenderingDeprecatedCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedPriority
+    | (string & {})
+    | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedSameSite
+    | (string & {})
+    | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedCookies =
+  Array<CreateQuickActionMarkdownBrowserRenderingDeprecatedCookie>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedLoad = "load";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestNetworkidle0 = "networkidle0";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestNetworkidle2 = "networkidle2";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedList = Array<
+  CreateQuickActionMarkdownBrowserRenderingDeprecatedListItem | (string & {})
+>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedWaitUntil =
+  | CreateQuickActionMarkdownBrowserRenderingDeprecatedLoad
+  | (string & {})
+  | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateQuickActionMarkdownBrowserRenderingDeprecatedList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionMarkdownBrowserRenderingDeprecatedWaitUntil | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionMarkdownBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateQuickActionMarkdownBrowserRenderingDeprecatedBrowser | (string & {}) | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionMarkdownBrowserRenderingDeprecatedCookies | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionMarkdownBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedResponse = string;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionPdfRequestBrowser = "kitesurf";
+export type CreateQuickActionPdfRequestAddScriptTagItem = CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionPdfRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionPdfRequestAddStyleTagItem = CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionPdfRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionPdfRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionPdfRequestAllowResourceType =
@@ -1391,7 +4271,7 @@ export type CreateQuickActionPdfRequestAllowResourceTypes = Array<
   CreateQuickActionPdfRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionPdfRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionPdfRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionPdfRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionPdfRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionPdfRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -1533,9 +4413,9 @@ export type CreateQuickActionPdfRequestRejectResourceTypes = Array<
 >;
 export type CreateQuickActionPdfRequestSetExtraHTTPHeaders = { [key: string]: string | undefined };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionPdfRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionPdfRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionPdfRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionPdfRequestWaitForSelector = CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionPdfRequest {
   /** Account ID. */
   accountId: string;
@@ -1554,7 +4434,7 @@ export interface CreateQuickActionPdfRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionPdfRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -1576,23 +4456,295 @@ export interface CreateQuickActionPdfRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
 export interface CreateQuickActionPdfResponse {}
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestBrowser = "kitesurf";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionPdfBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedCookiePriority =
+  | "Low"
+  | "Medium"
+  | "High";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedCookieSameSite =
+  | "Strict"
+  | "Lax"
+  | "None";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionPdfBrowserRenderingDeprecatedRequestCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedCookiePriority
+    | (string & {})
+    | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedCookieSameSite
+    | (string & {})
+    | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestCookies =
+  Array<CreateQuickActionPdfBrowserRenderingDeprecatedRequestCookie>;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestLoad = "load";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedNetworkidle0 = "networkidle0";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedNetworkidle2 = "networkidle2";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestList = Array<
+  CreateQuickActionPdfBrowserRenderingDeprecatedListItem | (string & {})
+>;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedWaitUntil =
+  | CreateQuickActionPdfBrowserRenderingDeprecatedRequestLoad
+  | (string & {})
+  | CreateQuickActionPdfBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionPdfBrowserRenderingDeprecatedNetworkidle0
+  | (string & {})
+  | CreateQuickActionPdfBrowserRenderingDeprecatedNetworkidle2
+  | (string & {})
+  | CreateQuickActionPdfBrowserRenderingDeprecatedRequestList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionPdfBrowserRenderingDeprecatedGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionPdfBrowserRenderingDeprecatedWaitUntil | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestHeight = string | number;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestBottom = string | number;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestLeft = string | number;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestRight = string | number;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateQuickActionPdfBrowserRenderingDeprecatedRequestMargin {
+  bottom?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestBottom | undefined;
+  left?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestLeft | undefined;
+  right?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestRight | undefined;
+  top?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestWidth = string | number;
+/** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
+export interface CreateQuickActionPdfBrowserRenderingDeprecatedPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestFormat | (string & {}) | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionPdfBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionPdfBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionPdfBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedRequestBrowser
+    | (string & {})
+    | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateQuickActionPdfBrowserRenderingDeprecatedAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionPdfBrowserRenderingDeprecatedAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionPdfBrowserRenderingDeprecatedRequestCookies | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionPdfBrowserRenderingDeprecatedGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
+  pdfOptions?: CreateQuickActionPdfBrowserRenderingDeprecatedPdfOptions | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionPdfBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export interface CreateQuickActionPdfBrowserRenderingDeprecatedResponse {}
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
 export type CreateQuickActionScreenshotRequestBrowser = "kitesurf";
-export type CreateQuickActionScreenshotRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionScreenshotRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
 export type CreateQuickActionScreenshotRequestAddScriptTag =
-  Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionScreenshotRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionScreenshotRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
 export type CreateQuickActionScreenshotRequestAddStyleTag =
-  Array<CreateCrawlRequestAddStyleTagItem>;
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionScreenshotRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionScreenshotRequestAllowResourceType =
@@ -1619,7 +4771,7 @@ export type CreateQuickActionScreenshotRequestAllowResourceTypes = Array<
   CreateQuickActionScreenshotRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionScreenshotRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionScreenshotRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionScreenshotRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionScreenshotRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionScreenshotRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -1697,19 +4849,14 @@ export type CreateQuickActionScreenshotRequestRejectResourceType =
 export type CreateQuickActionScreenshotRequestRejectResourceTypes = Array<
   CreateQuickActionScreenshotRequestRejectResourceType | (string & {})
 >;
-export interface CreateQuickActionScreenshotRequestScreenshotOptionsClip {
-  height: number;
-  scale?: number | undefined;
-  width: number;
-  x: number;
-  y: number;
-}
+export type CreateQuickActionScreenshotRequestScreenshotOptionsClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
 export type CreateQuickActionScreenshotRequestScreenshotOptionsEncoding = "binary" | "base64";
 export type CreateQuickActionScreenshotRequestScreenshotOptionsType = "png" | "jpeg" | "webp";
 /** Check [options](https://pptr.dev/api/puppeteer.screenshotoptions). */
 export interface CreateQuickActionScreenshotRequestScreenshotOptions {
   captureBeyondViewport?: boolean | undefined;
-  clip?: CreateQuickActionScreenshotRequestScreenshotOptionsClip | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
   encoding?:
     | CreateQuickActionScreenshotRequestScreenshotOptionsEncoding
     | (string & {})
@@ -1725,9 +4872,10 @@ export type CreateQuickActionScreenshotRequestSetExtraHTTPHeaders = {
   [key: string]: string | undefined;
 };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionScreenshotRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionScreenshotRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionScreenshotRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionScreenshotRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionScreenshotRequest {
   /** Account ID. */
   accountId: string;
@@ -1746,7 +4894,7 @@ export interface CreateQuickActionScreenshotRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionScreenshotRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -1770,9 +4918,9 @@ export interface CreateQuickActionScreenshotRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
@@ -1790,14 +4938,261 @@ export interface CreateQuickActionScreenshotResponse {
   success: boolean;
 }
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedBrowser = "kitesurf";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestPriority =
+  | "Low"
+  | "Medium"
+  | "High";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestSameSite =
+  | "Strict"
+  | "Lax"
+  | "None";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionScreenshotBrowserRenderingDeprecatedCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestPriority
+    | (string & {})
+    | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestSameSite
+    | (string & {})
+    | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedCookies =
+  Array<CreateQuickActionScreenshotBrowserRenderingDeprecatedCookie>;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedLoad = "load";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestNetworkidle0 =
+  "networkidle0";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestNetworkidle2 =
+  "networkidle2";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedList = Array<
+  CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestListItem | (string & {})
+>;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestWaitUntil =
+  | CreateQuickActionScreenshotBrowserRenderingDeprecatedLoad
+  | (string & {})
+  | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateQuickActionScreenshotBrowserRenderingDeprecatedList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestWaitUntil | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestEncoding =
+  | "binary"
+  | "base64";
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedType = "png" | "jpeg" | "webp";
+/** Check [options](https://pptr.dev/api/puppeteer.screenshotoptions). */
+export interface CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  encoding?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestEncoding
+    | (string & {})
+    | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateQuickActionScreenshotBrowserRenderingDeprecatedType | (string & {}) | undefined;
+}
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionScreenshotBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedBrowser
+    | (string & {})
+    | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAddScriptTag
+    | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionScreenshotBrowserRenderingDeprecatedCookies | undefined;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.screenshotoptions). */
+  screenshotOptions?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestScreenshotOptions
+    | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionScreenshotBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedResponseError =
+  CreateQuickActionScreenshotResponseError;
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedErrors =
+  Array<CreateQuickActionScreenshotResponseError>;
+export interface CreateQuickActionScreenshotBrowserRenderingDeprecatedResponse {
+  errors?: CreateQuickActionScreenshotBrowserRenderingDeprecatedErrors | null | undefined;
+  /** Response status. */
+  success: boolean;
+}
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
 export type CreateQuickActionSnapshotRequestBrowser = "kitesurf";
-export type CreateQuickActionSnapshotRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type CreateQuickActionSnapshotRequestAddScriptTagItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
 export type CreateQuickActionSnapshotRequestAddScriptTag =
-  Array<CreateCrawlRequestAddScriptTagItem>;
-export type CreateQuickActionSnapshotRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionSnapshotRequestAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type CreateQuickActionSnapshotRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type CreateQuickActionSnapshotRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type CreateQuickActionSnapshotRequestAllowRequestPattern = Array<string>;
 export type CreateQuickActionSnapshotRequestAllowResourceType =
@@ -1824,7 +5219,7 @@ export type CreateQuickActionSnapshotRequestAllowResourceTypes = Array<
   CreateQuickActionSnapshotRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type CreateQuickActionSnapshotRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type CreateQuickActionSnapshotRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type CreateQuickActionSnapshotRequestCookiePriority = "Low" | "Medium" | "High";
 export type CreateQuickActionSnapshotRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type CreateQuickActionSnapshotRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -1848,15 +5243,12 @@ export interface CreateQuickActionSnapshotRequestCookie {
 /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
 export type CreateQuickActionSnapshotRequestCookies = Array<CreateQuickActionSnapshotRequestCookie>;
 export type CreateQuickActionSnapshotRequestCustomAiItem =
-  CreateCrawlRequestJsonOptionsCustomAiItem;
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
 /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
 export type CreateQuickActionSnapshotRequestCustomAi =
-  Array<CreateCrawlRequestJsonOptionsCustomAiItem>;
-export interface CreateQuickActionSnapshotRequestElement {
-  selector: string;
-}
-export type CreateQuickActionSnapshotRequestElements =
-  Array<CreateQuickActionSnapshotRequestElement>;
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+export type CreateQuickActionSnapshotRequestElement = CreateBatchRequestOptionsElement;
+export type CreateQuickActionSnapshotRequestElements = Array<CreateBatchRequestOptionsElement>;
 export type CreateQuickActionSnapshotRequestFormat =
   | "content"
   | "screenshot"
@@ -1996,11 +5388,11 @@ export interface CreateQuickActionSnapshotRequestResponseFormat {
   type: string;
 }
 export type CreateQuickActionSnapshotRequestScreenshotOptionsClip =
-  CreateQuickActionScreenshotRequestScreenshotOptionsClip;
+  CreateBatchRequestOptionsScreenshotOptionsClip;
 export type CreateQuickActionSnapshotRequestScreenshotOptionsType = "png" | "jpeg" | "webp";
 export interface CreateQuickActionSnapshotRequestScreenshotOptions {
   captureBeyondViewport?: boolean | undefined;
-  clip?: CreateQuickActionScreenshotRequestScreenshotOptionsClip | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
   fromSurface?: boolean | undefined;
   fullPage?: boolean | undefined;
   omitBackground?: boolean | undefined;
@@ -2012,9 +5404,10 @@ export type CreateQuickActionSnapshotRequestSetExtraHTTPHeaders = {
   [key: string]: string | undefined;
 };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type CreateQuickActionSnapshotRequestViewport = CreateCrawlRequestViewport;
+export type CreateQuickActionSnapshotRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type CreateQuickActionSnapshotRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type CreateQuickActionSnapshotRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
 export interface CreateQuickActionSnapshotRequest {
   /** Account ID. */
   accountId: string;
@@ -2033,7 +5426,7 @@ export interface CreateQuickActionSnapshotRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: CreateQuickActionSnapshotRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -2067,10 +5460,10 @@ export interface CreateQuickActionSnapshotRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   visibleLinksOnly?: boolean | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
@@ -2124,6 +5517,382 @@ export interface CreateQuickActionSnapshotResponse {
   /** Base64 encoded image. */
   screenshot?: string | null | undefined;
 }
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedBrowser = "kitesurf";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAllowRequestPattern =
+  Array<string>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedPriority = "Low" | "Medium" | "High";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedSameSite = "Strict" | "Lax" | "None";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedPriority
+    | (string & {})
+    | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedSameSite
+    | (string & {})
+    | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedCookies =
+  Array<CreateQuickActionSnapshotBrowserRenderingDeprecatedCookie>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestCustomAiItem =
+  CreateBatchRequestOptionsJsonOptionsCustomAiItem;
+/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedCustomAi =
+  Array<CreateBatchRequestOptionsJsonOptionsCustomAiItem>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedElement =
+  CreateBatchRequestOptionsElement;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedElements =
+  Array<CreateBatchRequestOptionsElement>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedFormat =
+  | "content"
+  | "screenshot"
+  | "markdown"
+  | "accessibilityTree"
+  | "pdf"
+  | "links"
+  | "scrape"
+  | "json";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedFormats = Array<
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedFormat | (string & {})
+>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedLoad = "load";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestDomcontentloaded =
+  "domcontentloaded";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestNetworkidle0 = "networkidle0";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestNetworkidle2 = "networkidle2";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedList = Array<
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedListItem | (string & {})
+>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedWaitUntil =
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedLoad
+  | (string & {})
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestDomcontentloaded
+  | (string & {})
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestNetworkidle0
+  | (string & {})
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestNetworkidle2
+  | (string & {})
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: CreateQuickActionSnapshotBrowserRenderingDeprecatedWaitUntil | undefined;
+}
+/** Paper format. Takes priority over width and height if set. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestFormat =
+  | "letter"
+  | "legal"
+  | "tabloid"
+  | "ledger"
+  | "a0"
+  | "a1"
+  | "a2"
+  | "a3"
+  | "a4"
+  | "a5"
+  | "a6";
+/** Sets the height of paper. Can be a number or string with unit. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedHeight = string | number;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedBottom = string | number;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedLeft = string | number;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRight = string | number;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedMarginTop = string | number;
+/** Set the PDF margins. Useful when setting header and footer. */
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedMargin {
+  bottom?: CreateQuickActionSnapshotBrowserRenderingDeprecatedBottom | undefined;
+  left?: CreateQuickActionSnapshotBrowserRenderingDeprecatedLeft | undefined;
+  right?: CreateQuickActionSnapshotBrowserRenderingDeprecatedRight | undefined;
+  top?: CreateQuickActionSnapshotBrowserRenderingDeprecatedMarginTop | undefined;
+}
+/** Sets the width of paper. Can be a number or string with unit. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedWidth = string | number;
+/** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestPdfOptions {
+  /** Whether to show the header and footer. */
+  displayHeaderFooter?: boolean | undefined;
+  /** HTML template for the print footer. */
+  footerTemplate?: string | undefined;
+  /** Paper format. Takes priority over width and height if set. */
+  format?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestFormat
+    | (string & {})
+    | undefined;
+  /** HTML template for the print header. */
+  headerTemplate?: string | undefined;
+  /** Sets the height of paper. Can be a number or string with unit. */
+  height?: CreateQuickActionSnapshotBrowserRenderingDeprecatedHeight | undefined;
+  /** Whether to print in landscape orientation. */
+  landscape?: boolean | undefined;
+  /** Set the PDF margins. Useful when setting header and footer. */
+  margin?: CreateQuickActionSnapshotBrowserRenderingDeprecatedMargin | undefined;
+  /** Hides default white background and allows generating pdfs with transparency. */
+  omitBackground?: boolean | undefined;
+  /** Generate document outline. */
+  outline?: boolean | undefined;
+  /** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+  pageRanges?: string | undefined;
+  /** Give CSS @page size priority over other size declarations. */
+  preferCSSPageSize?: boolean | undefined;
+  /** Set to true to print background graphics. */
+  printBackground?: boolean | undefined;
+  /** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+  scale?: number | undefined;
+  /** Generate tagged (accessible) PDF. */
+  tagged?: boolean | undefined;
+  /** Timeout in milliseconds. */
+  timeout?: number | undefined;
+  /** Sets the width of paper. Can be a number or string with unit. */
+  width?: CreateQuickActionSnapshotBrowserRenderingDeprecatedWidth | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestRejectRequestPattern =
+  Array<string>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+/** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestJsonSchema = {
+  [key: string]: unknown | undefined;
+};
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestResponseFormat {
+  /** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ */
+  jsonSchema?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestJsonSchema
+    | null
+    | undefined;
+  type: string;
+}
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedClip =
+  CreateBatchRequestOptionsScreenshotOptionsClip;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedType = "png" | "jpeg" | "webp";
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestScreenshotOptions {
+  captureBeyondViewport?: boolean | undefined;
+  clip?: CreateBatchRequestOptionsScreenshotOptionsClip | undefined;
+  fromSurface?: boolean | undefined;
+  fullPage?: boolean | undefined;
+  omitBackground?: boolean | undefined;
+  optimizeForSpeed?: boolean | undefined;
+  quality?: number | undefined;
+  type?: CreateQuickActionSnapshotBrowserRenderingDeprecatedType | (string & {}) | undefined;
+}
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: CreateQuickActionSnapshotBrowserRenderingDeprecatedBrowser | (string & {}) | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: CreateQuickActionSnapshotBrowserRenderingDeprecatedCookies | undefined;
+  /** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
+  customAi?: CreateQuickActionSnapshotBrowserRenderingDeprecatedCustomAi | undefined;
+  elements?: CreateQuickActionSnapshotBrowserRenderingDeprecatedElements | undefined;
+  emulateMediaType?: string | undefined;
+  excludeExternalLinks?: boolean | undefined;
+  formats?: CreateQuickActionSnapshotBrowserRenderingDeprecatedFormats | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  interestingOnly?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
+  pdfOptions?: CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestPdfOptions | undefined;
+  prompt?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  responseFormat?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestResponseFormat
+    | undefined;
+  root?: string | undefined;
+  screenshotOptions?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestScreenshotOptions
+    | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?:
+    | CreateQuickActionSnapshotBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  visibleLinksOnly?: boolean | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedJsonMap = {
+  [key: string]: unknown | undefined;
+};
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedJsonList = Array<unknown | null>;
+/** Data extracted from the page HTML by the requested prompt. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedJson =
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedJsonMap
+  | CreateQuickActionSnapshotBrowserRenderingDeprecatedJsonList;
+/** Links found on the page. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedLinks = Array<string>;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedAttribute =
+  CreateQuickActionSnapshotResponseScrapeItemResultAttribute;
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedResponseAttributes =
+  Array<CreateQuickActionSnapshotResponseScrapeItemResultAttribute>;
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedResult {
+  attributes: CreateQuickActionSnapshotBrowserRenderingDeprecatedResponseAttributes;
+  height?: number | null | undefined;
+  html: string;
+  left: number;
+  text?: string | null | undefined;
+  top: number;
+  width?: number | null | undefined;
+}
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedResults =
+  Array<CreateQuickActionSnapshotBrowserRenderingDeprecatedResult>;
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedResponseItem {
+  results: CreateQuickActionSnapshotBrowserRenderingDeprecatedResults;
+  selector: string;
+}
+/** Elements matched by the requested selectors. */
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedScrape =
+  Array<CreateQuickActionSnapshotBrowserRenderingDeprecatedResponseItem>;
+export interface CreateQuickActionSnapshotBrowserRenderingDeprecatedResponse {
+  /** Accessibility tree node */
+  accessibilityTree?: SerializedAXNode | null | undefined;
+  /** HTML content. */
+  content?: string | null | undefined;
+  /** Data extracted from the page HTML by the requested prompt. */
+  json?: CreateQuickActionSnapshotBrowserRenderingDeprecatedJson | null | undefined;
+  /** Links found on the page. */
+  links?: CreateQuickActionSnapshotBrowserRenderingDeprecatedLinks | null | undefined;
+  /** Markdown content. Prefixed with YAML frontmatter (e.g. `title`) when the page provides that metadata. */
+  markdown?: string | null | undefined;
+  /** Base64 encoded PDF. */
+  pdf?: string | null | undefined;
+  /** Elements matched by the requested selectors. */
+  scrape?: CreateQuickActionSnapshotBrowserRenderingDeprecatedScrape | null | undefined;
+  /** Base64 encoded image. */
+  screenshot?: string | null | undefined;
+}
 /** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
 export type CreateScriptRequestBrowser = "kitesurf";
 /** Library the script runs with. Defaults to raw CDP when omitted. */
@@ -2139,7 +5908,7 @@ export interface CreateScriptRequest {
   recording?: boolean | undefined;
   /** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
   browser?: CreateScriptRequestBrowser | (string & {}) | undefined;
-  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
+  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls. */
   code: string;
   /** Library the script runs with. Defaults to raw CDP when omitted. */
   library?: CreateScriptRequestLibrary | (string & {}) | undefined;
@@ -2162,6 +5931,74 @@ export type CreateScriptResponseResult =
   | CreateScriptResponseResultMap
   | CreateScriptResponseResultList;
 export type CreateScriptResponse = CreateScriptResponseResult;
+/** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
+export type CreateScriptBrowserRenderingDeprecatedRequestBrowser = "kitesurf";
+/** Library the script runs with. Defaults to raw CDP when omitted. */
+export type CreateScriptBrowserRenderingDeprecatedRequestLibrary = "playwright" | "puppeteer";
+export interface CreateScriptBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Keep-alive time in milliseconds */
+  keepAlive?: number | undefined;
+  /** Use experimental browser. */
+  lab?: boolean | undefined;
+  /** Record the browser session. Retrieve it with `GET /recording/:session_id`. */
+  recording?: boolean | undefined;
+  /** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
+  browser?: CreateScriptBrowserRenderingDeprecatedRequestBrowser | (string & {}) | undefined;
+  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls. */
+  code: string;
+  /** Library the script runs with. Defaults to raw CDP when omitted. */
+  library?: CreateScriptBrowserRenderingDeprecatedRequestLibrary | (string & {}) | undefined;
+  /** Maximum script run time in milliseconds. */
+  timeout?: number | undefined;
+}
+export type CreateScriptBrowserRenderingDeprecatedResponseResultMap = {
+  [key: string]: unknown | undefined;
+};
+export type CreateScriptBrowserRenderingDeprecatedResponseListItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type CreateScriptBrowserRenderingDeprecatedResponseResultListItem =
+  | string
+  | number
+  | boolean
+  | CreateScriptBrowserRenderingDeprecatedResponseListItemMap;
+export type CreateScriptBrowserRenderingDeprecatedResponseResultList =
+  Array<CreateScriptBrowserRenderingDeprecatedResponseResultListItem>;
+/** The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them. */
+export type CreateScriptBrowserRenderingDeprecatedResponseResult =
+  | string
+  | number
+  | boolean
+  | CreateScriptBrowserRenderingDeprecatedResponseResultMap
+  | CreateScriptBrowserRenderingDeprecatedResponseResultList;
+export type CreateScriptBrowserRenderingDeprecatedResponse =
+  CreateScriptBrowserRenderingDeprecatedResponseResult;
+export interface DeleteBatchRequest {
+  /** Account ID. */
+  accountId: string;
+  /** The ID of the batch job to cancel. */
+  jobId: string;
+}
+export interface DeleteBatchResponse {
+  /** Batch job ID. */
+  id: string;
+  /** Current batch job status. */
+  status: string;
+}
+export interface DeleteBatchBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** The ID of the batch job to cancel. */
+  jobId: string;
+}
+export interface DeleteBatchBrowserRenderingDeprecatedResponse {
+  /** Batch job ID. */
+  id: string;
+  /** Current batch job status. */
+  status: string;
+}
 export interface DeleteCrawlRequest {
   /** Account ID. */
   accountId: string;
@@ -2169,6 +6006,18 @@ export interface DeleteCrawlRequest {
   jobId: string;
 }
 export interface DeleteCrawlResponse {
+  /** The ID of the cancelled job. */
+  jobId: string;
+  /** Cancellation confirmation message. */
+  message: string;
+}
+export interface DeleteCrawlBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** The ID of the crawl job to cancel. */
+  jobId: string;
+}
+export interface DeleteCrawlBrowserRenderingDeprecatedResponse {
   /** The ID of the cancelled job. */
   jobId: string;
   /** Cancellation confirmation message. */
@@ -2184,6 +6033,16 @@ export type DeleteDevtoolBrowserResponseStatus = "closing" | "closed";
 export interface DeleteDevtoolBrowserResponse {
   status: DeleteDevtoolBrowserResponseStatus;
 }
+export interface DeleteDevtoolBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID to close. */
+  sessionId: string;
+}
+export type DeleteDevtoolBrowserRenderingDeprecatedResponseStatus = "closing" | "closed";
+export interface DeleteDevtoolBrowserRenderingDeprecatedResponse {
+  status: DeleteDevtoolBrowserRenderingDeprecatedResponseStatus;
+}
 /** Library the script runs with. Defaults to raw CDP when omitted. */
 export type ExecuteScriptRequestLibrary = "playwright" | "puppeteer";
 export interface ExecuteScriptRequest {
@@ -2191,7 +6050,7 @@ export interface ExecuteScriptRequest {
   accountId: string;
   /** Browser session ID */
   sessionId: string;
-  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
+  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls. */
   code: string;
   /** Library the script runs with. Defaults to raw CDP when omitted. */
   library?: ExecuteScriptRequestLibrary | (string & {}) | undefined;
@@ -2216,6 +6075,519 @@ export type ExecuteScriptResponseResult =
   | ExecuteScriptResponseResultMap
   | ExecuteScriptResponseResultList;
 export type ExecuteScriptResponse = ExecuteScriptResponseResult;
+/** Library the script runs with. Defaults to raw CDP when omitted. */
+export type ExecuteScriptBrowserRenderingDeprecatedRequestLibrary = "playwright" | "puppeteer";
+export interface ExecuteScriptBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID */
+  sessionId: string;
+  /** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls. */
+  code: string;
+  /** Library the script runs with. Defaults to raw CDP when omitted. */
+  library?: ExecuteScriptBrowserRenderingDeprecatedRequestLibrary | (string & {}) | undefined;
+  /** Page target the script attaches to. Defaults to the session's first page. */
+  targetId?: string | undefined;
+  /** Maximum script run time in milliseconds. */
+  timeout?: number | undefined;
+}
+export type ExecuteScriptBrowserRenderingDeprecatedResponseResultMap = {
+  [key: string]: unknown | undefined;
+};
+export type ExecuteScriptBrowserRenderingDeprecatedResponseListItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type ExecuteScriptBrowserRenderingDeprecatedResponseListItem =
+  | string
+  | number
+  | boolean
+  | ExecuteScriptBrowserRenderingDeprecatedResponseListItemMap;
+export type ExecuteScriptBrowserRenderingDeprecatedResponseResultList =
+  Array<ExecuteScriptBrowserRenderingDeprecatedResponseListItem>;
+/** The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them. */
+export type ExecuteScriptBrowserRenderingDeprecatedResponseResult =
+  | string
+  | number
+  | boolean
+  | ExecuteScriptBrowserRenderingDeprecatedResponseResultMap
+  | ExecuteScriptBrowserRenderingDeprecatedResponseResultList;
+export type ExecuteScriptBrowserRenderingDeprecatedResponse =
+  ExecuteScriptBrowserRenderingDeprecatedResponseResult;
+/** Filter records by entry status. */
+export type GetBatchRequestStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetBatchRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Batch job ID. */
+  jobId: string;
+  /** Filter records by entry status. */
+  status?: GetBatchRequestStatus | (string & {}) | undefined;
+  /** Opaque pagination cursor returned by the previous page. */
+  cursor?: string | undefined;
+  /** Maximum records per page (1 to 100). */
+  limit?: number | undefined;
+}
+export type GetBatchResponseFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+/** Requested formats. */
+export type GetBatchResponseFormats = Array<GetBatchResponseFormat>;
+export type GetBatchResponseRecordAccessibilityTreeCheckedMixed = "mixed";
+export type GetBatchResponseRecordAccessibilityTreeChecked =
+  | boolean
+  | GetBatchResponseRecordAccessibilityTreeCheckedMixed;
+export type GetBatchResponseRecordAccessibilityTreeChildren = Array<SerializedAXNode>;
+export type GetBatchResponseRecordAccessibilityTreePressedMixed = "mixed";
+export type GetBatchResponseRecordAccessibilityTreePressed =
+  | boolean
+  | GetBatchResponseRecordAccessibilityTreePressedMixed;
+export type GetBatchResponseRecordAccessibilityTreeValue = string | number;
+/** Accessibility tree node */
+export interface GetBatchResponseRecordAccessibilityTree {
+  autocomplete?: string | null | undefined;
+  checked?: GetBatchResponseRecordAccessibilityTreeChecked | null | undefined;
+  children?: GetBatchResponseRecordAccessibilityTreeChildren | null | undefined;
+  description?: string | null | undefined;
+  disabled?: boolean | null | undefined;
+  expanded?: boolean | null | undefined;
+  focused?: boolean | null | undefined;
+  haspopup?: string | null | undefined;
+  invalid?: string | null | undefined;
+  keyshortcuts?: string | null | undefined;
+  level?: number | null | undefined;
+  modal?: boolean | null | undefined;
+  multiline?: boolean | null | undefined;
+  multiselectable?: boolean | null | undefined;
+  name?: string | null | undefined;
+  orientation?: string | null | undefined;
+  pressed?: GetBatchResponseRecordAccessibilityTreePressed | null | undefined;
+  readonly?: boolean | null | undefined;
+  required?: boolean | null | undefined;
+  role: string;
+  roledescription?: string | null | undefined;
+  selected?: boolean | null | undefined;
+  value?: GetBatchResponseRecordAccessibilityTreeValue | null | undefined;
+  valuemax?: number | null | undefined;
+  valuemin?: number | null | undefined;
+  valuetext?: string | null | undefined;
+}
+export type CrawlJsonValueList = Array<CrawlJsonValue>;
+export type CrawlJsonValueMap = { [key: string]: CrawlJsonValue | undefined };
+export type CrawlJsonValue = string | number | boolean | CrawlJsonValueList | CrawlJsonValueMap;
+export type GetBatchResponseRecordJsonMap = { [key: string]: CrawlJsonValue | undefined };
+export type GetBatchResponseRecordJsonList = Array<CrawlJsonValue>;
+/** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+export type GetBatchResponseRecordJson =
+  | GetBatchResponseRecordJsonMap
+  | GetBatchResponseRecordJsonList
+  | string;
+/** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+export type GetBatchResponseRecordLinks = Array<string>;
+/** Absent for urls that never reached a fetch. */
+export interface GetBatchResponseRecordMetadata {
+  /** Value of the Last-Modified response header, when provided by the origin. */
+  lastModified?: string | null | undefined;
+  /** Open Graph description of the crawled page. */
+  ogDescription?: string | null | undefined;
+  /** Open Graph image of the crawled page. */
+  ogImage?: string | null | undefined;
+  /** Open Graph site name of the crawled page. */
+  ogSiteName?: string | null | undefined;
+  /** Open Graph title of the crawled page. */
+  ogTitle?: string | null | undefined;
+  /** Open Graph type of the crawled page. */
+  ogType?: string | null | undefined;
+  /** HTTP status code of the crawled page. */
+  status: number;
+  /** Title of the crawled page. */
+  title?: string | null | undefined;
+  /** Final URL of the crawled page. */
+  url: string;
+}
+/** Result of processing the URL, including batch-only outcomes. */
+export type GetBatchResponseRecordOutcome =
+  | "success"
+  | "robots_disallowed"
+  | "crawl_purpose_disallowed"
+  | "content_use_disallowed"
+  | "connection_error"
+  | "timeout"
+  | "browser_unavailable"
+  | "format_generation_error"
+  | "unsupported_content_type"
+  | "unclassified_error"
+  | "page_error"
+  | "too_large"
+  | "policy_unavailable";
+/** PDF asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/pdf. Null if unreadable. */
+export interface GetBatchResponseRecordPdf {
+  /** MIME type of the stored asset. */
+  contentType: string;
+  /** Size of the stored asset in bytes. */
+  size: number;
+}
+export type GetBatchResponseRecordScrapeItemResultAttribute =
+  CreateQuickActionSnapshotResponseScrapeItemResultAttribute;
+export type GetBatchResponseRecordScrapeItemResultAttributes =
+  Array<CreateQuickActionSnapshotResponseScrapeItemResultAttribute>;
+export interface GetBatchResponseRecordScrapeItemResult {
+  attributes: GetBatchResponseRecordScrapeItemResultAttributes;
+  height?: number | null | undefined;
+  html: string;
+  left: number;
+  text?: string | null | undefined;
+  top: number;
+  width?: number | null | undefined;
+}
+export type GetBatchResponseRecordScrapeItemResults = Array<GetBatchResponseRecordScrapeItemResult>;
+export interface GetBatchResponseRecordScrapeItem {
+  results: GetBatchResponseRecordScrapeItemResults;
+  selector: string;
+}
+/** Elements matched by the requested selectors. */
+export type GetBatchResponseRecordScrape = Array<GetBatchResponseRecordScrapeItem>;
+/** Screenshot asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/screenshot. Null if unreadable. */
+export type GetBatchResponseRecordScreenshot = GetBatchResponseRecordPdf;
+/** Current status of the crawled URL. */
+export type GetBatchResponseRecordStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetBatchResponseRecord {
+  /** Accessibility tree node */
+  accessibilityTree?: GetBatchResponseRecordAccessibilityTree | null | undefined;
+  /** Whether the result was served from cache. */
+  cacheHit?: boolean | null | undefined;
+  /** HTML content of the crawled URL. Null if unreadable or too large to inline. */
+  html?: string | null | undefined;
+  /** Caller-defined identifier for this entry, if provided. */
+  id?: string | null | undefined;
+  /** Zero-based index in the submitted urls array. */
+  index: number;
+  /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+  json?: GetBatchResponseRecordJson | null | undefined;
+  /** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+  links?: GetBatchResponseRecordLinks | null | undefined;
+  /** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. */
+  markdown?: string | null | undefined;
+  /** Absent for urls that never reached a fetch. */
+  metadata?: GetBatchResponseRecordMetadata | null | undefined;
+  /** Result of processing the URL, including batch-only outcomes. */
+  outcome?: GetBatchResponseRecordOutcome | null | undefined;
+  /** PDF asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/pdf. Null if unreadable. */
+  pdf?: GetBatchResponseRecordPdf | null | undefined;
+  /** Elements matched by the requested selectors. */
+  scrape?: GetBatchResponseRecordScrape | null | undefined;
+  /** Screenshot asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/screenshot. Null if unreadable. */
+  screenshot?: GetBatchResponseRecordPdf | null | undefined;
+  /** Current status of the crawled URL. */
+  status: GetBatchResponseRecordStatus;
+  /** Deduplicated task identifier shared by identical entries. */
+  taskId: string;
+  /** Crawled URL. */
+  url: string;
+}
+/** Paginated batch records. */
+export type GetBatchResponseRecords = Array<GetBatchResponseRecord>;
+export type GetBatchResponseRobotState = "available" | "absent" | "fetch_failed";
+export interface GetBatchResponseRobot {
+  origin: string;
+  state: GetBatchResponseRobotState;
+  status?: number | null | undefined;
+}
+export type GetBatchResponseRobots = Array<GetBatchResponseRobot>;
+export interface GetBatchResponse {
+  /** Total seconds spent in browser so far. */
+  browserSecondsUsed: number;
+  /** Cursor for the next page of records. */
+  cursor?: string | null | undefined;
+  /** ISO 8601 timestamp when the job times out. */
+  deadlineAt: string;
+  /** ISO 8601 timestamp when job results expire. */
+  expiresAt?: string | null | undefined;
+  /** Total finished entries so far. */
+  finished: number;
+  /** Requested formats. */
+  formats: GetBatchResponseFormats;
+  /** Batch job ID. */
+  id: string;
+  /** Paginated batch records. */
+  records: GetBatchResponseRecords;
+  robots: GetBatchResponseRobots;
+  /** Current batch job status. */
+  status: string;
+  /** Total submitted entries in the batch job. */
+  total: number;
+  /** Total deduplicated tasks in the batch job. */
+  uniqueTasks: number;
+}
+/** Filter records by entry status. */
+export type GetBatchBrowserRenderingDeprecatedRequestStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetBatchBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Batch job ID. */
+  jobId: string;
+  /** Filter records by entry status. */
+  status?: GetBatchBrowserRenderingDeprecatedRequestStatus | (string & {}) | undefined;
+  /** Opaque pagination cursor returned by the previous page. */
+  cursor?: string | undefined;
+  /** Maximum records per page (1 to 100). */
+  limit?: number | undefined;
+}
+export type GetBatchBrowserRenderingDeprecatedResponseFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+/** Requested formats. */
+export type GetBatchBrowserRenderingDeprecatedResponseFormats =
+  Array<GetBatchBrowserRenderingDeprecatedResponseFormat>;
+export type GetBatchBrowserRenderingDeprecatedResponseCheckedMixed = "mixed";
+export type GetBatchBrowserRenderingDeprecatedResponseChecked =
+  | boolean
+  | GetBatchBrowserRenderingDeprecatedResponseCheckedMixed;
+export type GetBatchBrowserRenderingDeprecatedResponseChildren = Array<SerializedAXNode>;
+export type GetBatchBrowserRenderingDeprecatedResponsePressedMixed = "mixed";
+export type GetBatchBrowserRenderingDeprecatedResponsePressed =
+  | boolean
+  | GetBatchBrowserRenderingDeprecatedResponsePressedMixed;
+export type GetBatchBrowserRenderingDeprecatedResponseValue = string | number;
+/** Accessibility tree node */
+export interface GetBatchBrowserRenderingDeprecatedResponseAccessibilityTree {
+  autocomplete?: string | null | undefined;
+  checked?: GetBatchBrowserRenderingDeprecatedResponseChecked | null | undefined;
+  children?: GetBatchBrowserRenderingDeprecatedResponseChildren | null | undefined;
+  description?: string | null | undefined;
+  disabled?: boolean | null | undefined;
+  expanded?: boolean | null | undefined;
+  focused?: boolean | null | undefined;
+  haspopup?: string | null | undefined;
+  invalid?: string | null | undefined;
+  keyshortcuts?: string | null | undefined;
+  level?: number | null | undefined;
+  modal?: boolean | null | undefined;
+  multiline?: boolean | null | undefined;
+  multiselectable?: boolean | null | undefined;
+  name?: string | null | undefined;
+  orientation?: string | null | undefined;
+  pressed?: GetBatchBrowserRenderingDeprecatedResponsePressed | null | undefined;
+  readonly?: boolean | null | undefined;
+  required?: boolean | null | undefined;
+  role: string;
+  roledescription?: string | null | undefined;
+  selected?: boolean | null | undefined;
+  value?: GetBatchBrowserRenderingDeprecatedResponseValue | null | undefined;
+  valuemax?: number | null | undefined;
+  valuemin?: number | null | undefined;
+  valuetext?: string | null | undefined;
+}
+export type GetBatchBrowserRenderingDeprecatedResponseRecordJsonMap = {
+  [key: string]: CrawlJsonValue | undefined;
+};
+export type GetBatchBrowserRenderingDeprecatedResponseRecordJsonList = Array<CrawlJsonValue>;
+/** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordJson =
+  | GetBatchBrowserRenderingDeprecatedResponseRecordJsonMap
+  | GetBatchBrowserRenderingDeprecatedResponseRecordJsonList
+  | string;
+/** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordLinks = Array<string>;
+/** Absent for urls that never reached a fetch. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordMetadata =
+  GetBatchResponseRecordMetadata;
+/** Result of processing the URL, including batch-only outcomes. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordOutcome =
+  | "success"
+  | "robots_disallowed"
+  | "crawl_purpose_disallowed"
+  | "content_use_disallowed"
+  | "connection_error"
+  | "timeout"
+  | "browser_unavailable"
+  | "format_generation_error"
+  | "unsupported_content_type"
+  | "unclassified_error"
+  | "page_error"
+  | "too_large"
+  | "policy_unavailable";
+/** PDF asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/pdf. Null if unreadable. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordPdf = GetBatchResponseRecordPdf;
+export type GetBatchBrowserRenderingDeprecatedResponseResultAttribute =
+  CreateQuickActionSnapshotResponseScrapeItemResultAttribute;
+export type GetBatchBrowserRenderingDeprecatedResponseResultAttributes =
+  Array<CreateQuickActionSnapshotResponseScrapeItemResultAttribute>;
+export interface GetBatchBrowserRenderingDeprecatedResponseScrapeItemResult {
+  attributes: GetBatchBrowserRenderingDeprecatedResponseResultAttributes;
+  height?: number | null | undefined;
+  html: string;
+  left: number;
+  text?: string | null | undefined;
+  top: number;
+  width?: number | null | undefined;
+}
+export type GetBatchBrowserRenderingDeprecatedResponseScrapeItemResults =
+  Array<GetBatchBrowserRenderingDeprecatedResponseScrapeItemResult>;
+export interface GetBatchBrowserRenderingDeprecatedResponseRecordScrapeItem {
+  results: GetBatchBrowserRenderingDeprecatedResponseScrapeItemResults;
+  selector: string;
+}
+/** Elements matched by the requested selectors. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordScrape =
+  Array<GetBatchBrowserRenderingDeprecatedResponseRecordScrapeItem>;
+/** Screenshot asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/screenshot. Null if unreadable. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordScreenshot = GetBatchResponseRecordPdf;
+/** Current status of the crawled URL. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecordStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetBatchBrowserRenderingDeprecatedResponseRecord {
+  /** Accessibility tree node */
+  accessibilityTree?:
+    | GetBatchBrowserRenderingDeprecatedResponseAccessibilityTree
+    | null
+    | undefined;
+  /** Whether the result was served from cache. */
+  cacheHit?: boolean | null | undefined;
+  /** HTML content of the crawled URL. Null if unreadable or too large to inline. */
+  html?: string | null | undefined;
+  /** Caller-defined identifier for this entry, if provided. */
+  id?: string | null | undefined;
+  /** Zero-based index in the submitted urls array. */
+  index: number;
+  /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+  json?: GetBatchBrowserRenderingDeprecatedResponseRecordJson | null | undefined;
+  /** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+  links?: GetBatchBrowserRenderingDeprecatedResponseRecordLinks | null | undefined;
+  /** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. */
+  markdown?: string | null | undefined;
+  /** Absent for urls that never reached a fetch. */
+  metadata?: GetBatchResponseRecordMetadata | null | undefined;
+  /** Result of processing the URL, including batch-only outcomes. */
+  outcome?: GetBatchBrowserRenderingDeprecatedResponseRecordOutcome | null | undefined;
+  /** PDF asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/pdf. Null if unreadable. */
+  pdf?: GetBatchResponseRecordPdf | null | undefined;
+  /** Elements matched by the requested selectors. */
+  scrape?: GetBatchBrowserRenderingDeprecatedResponseRecordScrape | null | undefined;
+  /** Screenshot asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/screenshot. Null if unreadable. */
+  screenshot?: GetBatchResponseRecordPdf | null | undefined;
+  /** Current status of the crawled URL. */
+  status: GetBatchBrowserRenderingDeprecatedResponseRecordStatus;
+  /** Deduplicated task identifier shared by identical entries. */
+  taskId: string;
+  /** Crawled URL. */
+  url: string;
+}
+/** Paginated batch records. */
+export type GetBatchBrowserRenderingDeprecatedResponseRecords =
+  Array<GetBatchBrowserRenderingDeprecatedResponseRecord>;
+export type GetBatchBrowserRenderingDeprecatedResponseRobotState =
+  | "available"
+  | "absent"
+  | "fetch_failed";
+export interface GetBatchBrowserRenderingDeprecatedResponseRobot {
+  origin: string;
+  state: GetBatchBrowserRenderingDeprecatedResponseRobotState;
+  status?: number | null | undefined;
+}
+export type GetBatchBrowserRenderingDeprecatedResponseRobots =
+  Array<GetBatchBrowserRenderingDeprecatedResponseRobot>;
+export interface GetBatchBrowserRenderingDeprecatedResponse {
+  /** Total seconds spent in browser so far. */
+  browserSecondsUsed: number;
+  /** Cursor for the next page of records. */
+  cursor?: string | null | undefined;
+  /** ISO 8601 timestamp when the job times out. */
+  deadlineAt: string;
+  /** ISO 8601 timestamp when job results expire. */
+  expiresAt?: string | null | undefined;
+  /** Total finished entries so far. */
+  finished: number;
+  /** Requested formats. */
+  formats: GetBatchBrowserRenderingDeprecatedResponseFormats;
+  /** Batch job ID. */
+  id: string;
+  /** Paginated batch records. */
+  records: GetBatchBrowserRenderingDeprecatedResponseRecords;
+  robots: GetBatchBrowserRenderingDeprecatedResponseRobots;
+  /** Current batch job status. */
+  status: string;
+  /** Total submitted entries in the batch job. */
+  total: number;
+  /** Total deduplicated tasks in the batch job. */
+  uniqueTasks: number;
+}
+/** Batch output format to download. */
+export type GetBatchRecordRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+export interface GetBatchRecordRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Batch job ID. */
+  jobId: string;
+  /** Zero-based entry index of the batch record. */
+  recordId: number;
+  /** Batch output format to download. */
+  format: GetBatchRecordRequestFormat | (string & {});
+}
+export type GetBatchRecordResponse = string;
+/** Batch output format to download. */
+export type GetBatchRecordBrowserRenderingDeprecatedRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+export interface GetBatchRecordBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Batch job ID. */
+  jobId: string;
+  /** Zero-based entry index of the batch record. */
+  recordId: number;
+  /** Batch output format to download. */
+  format: GetBatchRecordBrowserRenderingDeprecatedRequestFormat | (string & {});
+}
+export type GetBatchRecordBrowserRenderingDeprecatedResponse = string;
 /** Filter by URL status. */
 export type GetCrawlRequestStatus =
   | "queued"
@@ -2238,9 +6610,45 @@ export interface GetCrawlRequest {
   /** Limit for pagination. */
   limit?: number | undefined;
 }
-export type CrawlJsonValueList = Array<CrawlJsonValue>;
-export type CrawlJsonValueMap = { [key: string]: CrawlJsonValue | undefined };
-export type CrawlJsonValue = string | number | boolean | CrawlJsonValueList | CrawlJsonValueMap;
+export type GetCrawlResponseRecordAccessibilityTreeCheckedMixed = "mixed";
+export type GetCrawlResponseRecordAccessibilityTreeChecked =
+  | boolean
+  | GetCrawlResponseRecordAccessibilityTreeCheckedMixed;
+export type GetCrawlResponseRecordAccessibilityTreeChildren = Array<SerializedAXNode>;
+export type GetCrawlResponseRecordAccessibilityTreePressedMixed = "mixed";
+export type GetCrawlResponseRecordAccessibilityTreePressed =
+  | boolean
+  | GetCrawlResponseRecordAccessibilityTreePressedMixed;
+export type GetCrawlResponseRecordAccessibilityTreeValue = string | number;
+/** Accessibility tree node */
+export interface GetCrawlResponseRecordAccessibilityTree {
+  autocomplete?: string | null | undefined;
+  checked?: GetCrawlResponseRecordAccessibilityTreeChecked | null | undefined;
+  children?: GetCrawlResponseRecordAccessibilityTreeChildren | null | undefined;
+  description?: string | null | undefined;
+  disabled?: boolean | null | undefined;
+  expanded?: boolean | null | undefined;
+  focused?: boolean | null | undefined;
+  haspopup?: string | null | undefined;
+  invalid?: string | null | undefined;
+  keyshortcuts?: string | null | undefined;
+  level?: number | null | undefined;
+  modal?: boolean | null | undefined;
+  multiline?: boolean | null | undefined;
+  multiselectable?: boolean | null | undefined;
+  name?: string | null | undefined;
+  orientation?: string | null | undefined;
+  pressed?: GetCrawlResponseRecordAccessibilityTreePressed | null | undefined;
+  readonly?: boolean | null | undefined;
+  required?: boolean | null | undefined;
+  role: string;
+  roledescription?: string | null | undefined;
+  selected?: boolean | null | undefined;
+  value?: GetCrawlResponseRecordAccessibilityTreeValue | null | undefined;
+  valuemax?: number | null | undefined;
+  valuemin?: number | null | undefined;
+  valuetext?: string | null | undefined;
+}
 export type GetCrawlResponseRecordJsonMap = { [key: string]: CrawlJsonValue | undefined };
 export type GetCrawlResponseRecordJsonList = Array<CrawlJsonValue>;
 /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
@@ -2248,27 +6656,10 @@ export type GetCrawlResponseRecordJson =
   | GetCrawlResponseRecordJsonMap
   | GetCrawlResponseRecordJsonList
   | string;
+/** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+export type GetCrawlResponseRecordLinks = Array<string>;
 /** Absent for urls that never reached a fetch. */
-export interface GetCrawlResponseRecordMetadata {
-  /** Value of the Last-Modified response header, when provided by the origin. */
-  lastModified?: string | null | undefined;
-  /** Open Graph description of the crawled page. */
-  ogDescription?: string | null | undefined;
-  /** Open Graph image of the crawled page. */
-  ogImage?: string | null | undefined;
-  /** Open Graph site name of the crawled page. */
-  ogSiteName?: string | null | undefined;
-  /** Open Graph title of the crawled page. */
-  ogTitle?: string | null | undefined;
-  /** Open Graph type of the crawled page. */
-  ogType?: string | null | undefined;
-  /** HTTP status code of the crawled page. */
-  status: number;
-  /** Title of the crawled page. */
-  title?: string | null | undefined;
-  /** Final URL of the crawled page. */
-  url: string;
-}
+export type GetCrawlResponseRecordMetadata = GetBatchResponseRecordMetadata;
 /** Result of processing the URL. Absent for older records. */
 export type GetCrawlResponseRecordOutcome =
   | "success"
@@ -2283,6 +6674,30 @@ export type GetCrawlResponseRecordOutcome =
   | "unclassified_error"
   | "page_error"
   | "too_large";
+/** PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable. */
+export type GetCrawlResponseRecordPdf = GetBatchResponseRecordPdf;
+export type GetCrawlResponseRecordScrapeItemResultAttribute =
+  CreateQuickActionSnapshotResponseScrapeItemResultAttribute;
+export type GetCrawlResponseRecordScrapeItemResultAttributes =
+  Array<CreateQuickActionSnapshotResponseScrapeItemResultAttribute>;
+export interface GetCrawlResponseRecordScrapeItemResult {
+  attributes: GetCrawlResponseRecordScrapeItemResultAttributes;
+  height?: number | null | undefined;
+  html: string;
+  left: number;
+  text?: string | null | undefined;
+  top: number;
+  width?: number | null | undefined;
+}
+export type GetCrawlResponseRecordScrapeItemResults = Array<GetCrawlResponseRecordScrapeItemResult>;
+export interface GetCrawlResponseRecordScrapeItem {
+  results: GetCrawlResponseRecordScrapeItemResults;
+  selector: string;
+}
+/** Elements matched by the requested selectors. */
+export type GetCrawlResponseRecordScrape = Array<GetCrawlResponseRecordScrapeItem>;
+/** Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable. */
+export type GetCrawlResponseRecordScreenshot = GetBatchResponseRecordPdf;
 /** Current status of the crawled URL. */
 export type GetCrawlResponseRecordStatus =
   | "queued"
@@ -2292,18 +6707,28 @@ export type GetCrawlResponseRecordStatus =
   | "skipped"
   | "cancelled";
 export interface GetCrawlResponseRecord {
+  /** Accessibility tree node */
+  accessibilityTree?: GetCrawlResponseRecordAccessibilityTree | null | undefined;
   /** HTML content of the crawled URL. Null if unreadable or too large to inline. */
   html?: string | null | undefined;
   /** Record ID within the crawl job. */
   id: number;
   /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
   json?: GetCrawlResponseRecordJson | null | undefined;
+  /** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+  links?: GetCrawlResponseRecordLinks | null | undefined;
   /** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. */
   markdown?: string | null | undefined;
   /** Absent for urls that never reached a fetch. */
-  metadata?: GetCrawlResponseRecordMetadata | null | undefined;
+  metadata?: GetBatchResponseRecordMetadata | null | undefined;
   /** Result of processing the URL. Absent for older records. */
   outcome?: GetCrawlResponseRecordOutcome | null | undefined;
+  /** PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable. */
+  pdf?: GetBatchResponseRecordPdf | null | undefined;
+  /** Elements matched by the requested selectors. */
+  scrape?: GetCrawlResponseRecordScrape | null | undefined;
+  /** Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable. */
+  screenshot?: GetBatchResponseRecordPdf | null | undefined;
   /** Current status of the crawled URL. */
   status: GetCrawlResponseRecordStatus;
   /** Crawled URL. */
@@ -2343,8 +6768,209 @@ export interface GetCrawlResponse {
   /** Total current number of URLs in the crawl job. */
   total: number;
 }
+/** Filter by URL status. */
+export type GetCrawlBrowserRenderingDeprecatedRequestStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetCrawlBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Crawl job ID. */
+  jobId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Filter by URL status. */
+  status?: GetCrawlBrowserRenderingDeprecatedRequestStatus | (string & {}) | undefined;
+  /** Cursor for pagination. */
+  cursor?: number | undefined;
+  /** Limit for pagination. */
+  limit?: number | undefined;
+}
+export type GetCrawlBrowserRenderingDeprecatedResponseCheckedMixed = "mixed";
+export type GetCrawlBrowserRenderingDeprecatedResponseChecked =
+  | boolean
+  | GetCrawlBrowserRenderingDeprecatedResponseCheckedMixed;
+export type GetCrawlBrowserRenderingDeprecatedResponseChildren = Array<SerializedAXNode>;
+export type GetCrawlBrowserRenderingDeprecatedResponsePressedMixed = "mixed";
+export type GetCrawlBrowserRenderingDeprecatedResponsePressed =
+  | boolean
+  | GetCrawlBrowserRenderingDeprecatedResponsePressedMixed;
+export type GetCrawlBrowserRenderingDeprecatedResponseValue = string | number;
+/** Accessibility tree node */
+export interface GetCrawlBrowserRenderingDeprecatedResponseAccessibilityTree {
+  autocomplete?: string | null | undefined;
+  checked?: GetCrawlBrowserRenderingDeprecatedResponseChecked | null | undefined;
+  children?: GetCrawlBrowserRenderingDeprecatedResponseChildren | null | undefined;
+  description?: string | null | undefined;
+  disabled?: boolean | null | undefined;
+  expanded?: boolean | null | undefined;
+  focused?: boolean | null | undefined;
+  haspopup?: string | null | undefined;
+  invalid?: string | null | undefined;
+  keyshortcuts?: string | null | undefined;
+  level?: number | null | undefined;
+  modal?: boolean | null | undefined;
+  multiline?: boolean | null | undefined;
+  multiselectable?: boolean | null | undefined;
+  name?: string | null | undefined;
+  orientation?: string | null | undefined;
+  pressed?: GetCrawlBrowserRenderingDeprecatedResponsePressed | null | undefined;
+  readonly?: boolean | null | undefined;
+  required?: boolean | null | undefined;
+  role: string;
+  roledescription?: string | null | undefined;
+  selected?: boolean | null | undefined;
+  value?: GetCrawlBrowserRenderingDeprecatedResponseValue | null | undefined;
+  valuemax?: number | null | undefined;
+  valuemin?: number | null | undefined;
+  valuetext?: string | null | undefined;
+}
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordJsonMap = {
+  [key: string]: CrawlJsonValue | undefined;
+};
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordJsonList = Array<CrawlJsonValue>;
+/** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordJson =
+  | GetCrawlBrowserRenderingDeprecatedResponseRecordJsonMap
+  | GetCrawlBrowserRenderingDeprecatedResponseRecordJsonList
+  | string;
+/** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordLinks = Array<string>;
+/** Absent for urls that never reached a fetch. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordMetadata =
+  GetBatchResponseRecordMetadata;
+/** Result of processing the URL. Absent for older records. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordOutcome =
+  | "success"
+  | "robots_disallowed"
+  | "crawl_purpose_disallowed"
+  | "content_use_disallowed"
+  | "connection_error"
+  | "timeout"
+  | "browser_unavailable"
+  | "format_generation_error"
+  | "unsupported_content_type"
+  | "unclassified_error"
+  | "page_error"
+  | "too_large";
+/** PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordPdf = GetBatchResponseRecordPdf;
+export type GetCrawlBrowserRenderingDeprecatedResponseResultAttribute =
+  CreateQuickActionSnapshotResponseScrapeItemResultAttribute;
+export type GetCrawlBrowserRenderingDeprecatedResponseResultAttributes =
+  Array<CreateQuickActionSnapshotResponseScrapeItemResultAttribute>;
+export interface GetCrawlBrowserRenderingDeprecatedResponseScrapeItemResult {
+  attributes: GetCrawlBrowserRenderingDeprecatedResponseResultAttributes;
+  height?: number | null | undefined;
+  html: string;
+  left: number;
+  text?: string | null | undefined;
+  top: number;
+  width?: number | null | undefined;
+}
+export type GetCrawlBrowserRenderingDeprecatedResponseScrapeItemResults =
+  Array<GetCrawlBrowserRenderingDeprecatedResponseScrapeItemResult>;
+export interface GetCrawlBrowserRenderingDeprecatedResponseRecordScrapeItem {
+  results: GetCrawlBrowserRenderingDeprecatedResponseScrapeItemResults;
+  selector: string;
+}
+/** Elements matched by the requested selectors. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordScrape =
+  Array<GetCrawlBrowserRenderingDeprecatedResponseRecordScrapeItem>;
+/** Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordScreenshot = GetBatchResponseRecordPdf;
+/** Current status of the crawled URL. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecordStatus =
+  | "queued"
+  | "errored"
+  | "completed"
+  | "disallowed"
+  | "skipped"
+  | "cancelled";
+export interface GetCrawlBrowserRenderingDeprecatedResponseRecord {
+  /** Accessibility tree node */
+  accessibilityTree?:
+    | GetCrawlBrowserRenderingDeprecatedResponseAccessibilityTree
+    | null
+    | undefined;
+  /** HTML content of the crawled URL. Null if unreadable or too large to inline. */
+  html?: string | null | undefined;
+  /** Record ID within the crawl job. */
+  id: number;
+  /** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
+  json?: GetCrawlBrowserRenderingDeprecatedResponseRecordJson | null | undefined;
+  /** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+  links?: GetCrawlBrowserRenderingDeprecatedResponseRecordLinks | null | undefined;
+  /** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. */
+  markdown?: string | null | undefined;
+  /** Absent for urls that never reached a fetch. */
+  metadata?: GetBatchResponseRecordMetadata | null | undefined;
+  /** Result of processing the URL. Absent for older records. */
+  outcome?: GetCrawlBrowserRenderingDeprecatedResponseRecordOutcome | null | undefined;
+  /** PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable. */
+  pdf?: GetBatchResponseRecordPdf | null | undefined;
+  /** Elements matched by the requested selectors. */
+  scrape?: GetCrawlBrowserRenderingDeprecatedResponseRecordScrape | null | undefined;
+  /** Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable. */
+  screenshot?: GetBatchResponseRecordPdf | null | undefined;
+  /** Current status of the crawled URL. */
+  status: GetCrawlBrowserRenderingDeprecatedResponseRecordStatus;
+  /** Crawled URL. */
+  url: string;
+}
+/** List of crawl job records. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRecords =
+  Array<GetCrawlBrowserRenderingDeprecatedResponseRecord>;
+/** Whether usable robots.txt rules were available. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRobotState =
+  | "available"
+  | "absent"
+  | "fetch_failed";
+export interface GetCrawlBrowserRenderingDeprecatedResponseRobot {
+  /** Origin whose robots.txt was checked. */
+  origin: string;
+  /** Whether usable robots.txt rules were available. */
+  state: GetCrawlBrowserRenderingDeprecatedResponseRobotState;
+  /** HTTP status that established the current robots.txt state. Absent when no HTTP response was received. */
+  status?: number | null | undefined;
+}
+/** Robots.txt state for the first 50 origins encountered by the crawl. */
+export type GetCrawlBrowserRenderingDeprecatedResponseRobots =
+  Array<GetCrawlBrowserRenderingDeprecatedResponseRobot>;
+export interface GetCrawlBrowserRenderingDeprecatedResponse {
+  /** Total seconds spent in browser so far. */
+  browserSecondsUsed: number;
+  /** Cursor for pagination. */
+  cursor?: string | null | undefined;
+  /** Total number of URLs that have been crawled so far. */
+  finished: number;
+  /** Crawl job ID. */
+  id: string;
+  /** List of crawl job records. */
+  records: GetCrawlBrowserRenderingDeprecatedResponseRecords;
+  /** Robots.txt state for the first 50 origins encountered by the crawl. */
+  robots: GetCrawlBrowserRenderingDeprecatedResponseRobots;
+  /** Total number of URLs that were skipped due to include/exclude/subdomain filters. Skipped URLs are included in records but are not counted toward total/finished. */
+  skipped: number;
+  /** Current crawl job status. */
+  status: string;
+  /** Total current number of URLs in the crawl job. */
+  total: number;
+}
 /** Crawl output format to download. */
-export type GetCrawlRecordRequestFormat = "html" | "markdown" | "json";
+export type GetCrawlRecordRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
 export interface GetCrawlRecordRequest {
   /** Account ID. */
   accountId: string;
@@ -2356,6 +6982,27 @@ export interface GetCrawlRecordRequest {
   format: GetCrawlRecordRequestFormat | (string & {});
 }
 export type GetCrawlRecordResponse = string;
+/** Crawl output format to download. */
+export type GetCrawlRecordBrowserRenderingDeprecatedRequestFormat =
+  | "html"
+  | "markdown"
+  | "json"
+  | "links"
+  | "screenshot"
+  | "pdf"
+  | "scrape"
+  | "accessibilityTree";
+export interface GetCrawlRecordBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Crawl job ID. */
+  jobId: string;
+  /** Crawl record ID. */
+  recordId: number;
+  /** Crawl output format to download. */
+  format: GetCrawlRecordBrowserRenderingDeprecatedRequestFormat | (string & {});
+}
+export type GetCrawlRecordBrowserRenderingDeprecatedResponse = string;
 export interface GetDevtoolBrowserPageRequest {
   /** Account ID. */
   accountId: string;
@@ -2423,6 +7070,61 @@ export interface GetDevtoolBrowserProtocolResponse {
   /** Protocol version. */
   version?: GetDevtoolBrowserProtocolResponseVersion | null | undefined;
 }
+export interface GetDevtoolBrowserProtocolBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+}
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedCommand = {
+  [key: string]: unknown | null | undefined;
+};
+/** Available commands. */
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedCommands =
+  Array<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedCommand>;
+/** Domain dependencies. */
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedResponseDependencies = Array<string>;
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedEvent = {
+  [key: string]: unknown | null | undefined;
+};
+/** Available events. */
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedEvents =
+  Array<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedEvent>;
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedType = {
+  [key: string]: unknown | null | undefined;
+};
+/** Type definitions. */
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedTypes =
+  Array<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedType>;
+export interface GetDevtoolBrowserProtocolBrowserRenderingDeprecatedDomain {
+  /** Available commands. */
+  commands?: GetDevtoolBrowserProtocolBrowserRenderingDeprecatedCommands | null | undefined;
+  /** Domain dependencies. */
+  dependencies?:
+    | GetDevtoolBrowserProtocolBrowserRenderingDeprecatedResponseDependencies
+    | null
+    | undefined;
+  /** Domain name. */
+  domain: string;
+  /** Available events. */
+  events?: GetDevtoolBrowserProtocolBrowserRenderingDeprecatedEvents | null | undefined;
+  /** Whether this domain is experimental. */
+  experimental?: boolean | null | undefined;
+  /** Type definitions. */
+  types?: GetDevtoolBrowserProtocolBrowserRenderingDeprecatedTypes | null | undefined;
+}
+/** List of protocol domains. */
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedDomains =
+  Array<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedDomain>;
+/** Protocol version. */
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedVersion =
+  GetDevtoolBrowserProtocolResponseVersion;
+export interface GetDevtoolBrowserProtocolBrowserRenderingDeprecatedResponse {
+  /** List of protocol domains. */
+  domains: GetDevtoolBrowserProtocolBrowserRenderingDeprecatedDomains;
+  /** Protocol version. */
+  version?: GetDevtoolBrowserProtocolResponseVersion | null | undefined;
+}
 export interface GetDevtoolBrowserTargetRequest {
   /** Account ID. */
   accountId: string;
@@ -2447,6 +7149,30 @@ export interface GetDevtoolBrowserTargetResponse {
   /** WebSocket URL for debugging this target. */
   webSocketDebuggerUrl?: string | null | undefined;
 }
+export interface GetDevtoolBrowserTargetBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  /** Target ID. */
+  targetId: string;
+}
+export interface GetDevtoolBrowserTargetBrowserRenderingDeprecatedResponse {
+  /** Target description. */
+  description?: string | null | undefined;
+  /** DevTools frontend URL. */
+  devtoolsFrontendUrl?: string | null | undefined;
+  /** Target ID. */
+  id: string;
+  /** Title of the target. */
+  title?: string | null | undefined;
+  /** Target type (page, background_page, worker, etc.). */
+  type: string;
+  /** URL of the target. */
+  url: string;
+  /** WebSocket URL for debugging this target. */
+  webSocketDebuggerUrl?: string | null | undefined;
+}
 export interface GetDevtoolBrowserVersionRequest {
   /** Account ID. */
   accountId: string;
@@ -2454,6 +7180,26 @@ export interface GetDevtoolBrowserVersionRequest {
   sessionId: string;
 }
 export interface GetDevtoolBrowserVersionResponse {
+  /** Browser name and version. */
+  browser: string;
+  /** Chrome DevTools Protocol version. */
+  protocolVersion: string;
+  /** User agent string. */
+  userAgent: string;
+  /** V8 JavaScript engine version. */
+  v8Version: string;
+  /** WebKit version. */
+  webKitVersion: string;
+  /** WebSocket URL for debugging the browser. */
+  webSocketDebuggerUrl: string;
+}
+export interface GetDevtoolBrowserVersionBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+}
+export interface GetDevtoolBrowserVersionBrowserRenderingDeprecatedResponse {
   /** Browser name and version. */
   browser: string;
   /** Chrome DevTools Protocol version. */
@@ -2493,6 +7239,20 @@ export interface GetDevtoolJsonResponseResultItem {
 }
 export type GetDevtoolJsonResponseResult = Array<GetDevtoolJsonResponseResultItem>;
 export type GetDevtoolJsonResponse = GetDevtoolJsonResponseResult;
+export interface GetDevtoolJsonBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  /** How long the live view URLs remain valid, in milliseconds (max 60 minutes) */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+export type GetDevtoolJsonBrowserRenderingDeprecatedResponseResultItem =
+  GetDevtoolJsonResponseResultItem;
+export type GetDevtoolJsonBrowserRenderingDeprecatedResponseResult =
+  Array<GetDevtoolJsonResponseResultItem>;
+export type GetDevtoolJsonBrowserRenderingDeprecatedResponse =
+  GetDevtoolJsonBrowserRenderingDeprecatedResponseResult;
 export interface GetDevtoolSessionRequest {
   /** Account ID. */
   accountId: string;
@@ -2500,6 +7260,36 @@ export interface GetDevtoolSessionRequest {
   sessionId: string;
 }
 export interface GetDevtoolSessionResponse {
+  /** Reason code for session closure. */
+  closeReason?: number | null | undefined;
+  /** Human-readable close reason. */
+  closeReasonText?: string | null | undefined;
+  /** Connection end time. */
+  connectionEndTime?: number | null | undefined;
+  /** Connection ID. */
+  connectionId?: string | null | undefined;
+  /** Connection start time. */
+  connectionStartTime?: number | null | undefined;
+  /** DevTools frontend URL. */
+  devtoolsFrontendUrl?: string | null | undefined;
+  /** Session end time. */
+  endTime?: number | null | undefined;
+  /** Last updated timestamp. */
+  lastUpdated?: number | null | undefined;
+  /** Session ID. */
+  sessionId: string;
+  /** Session start time. */
+  startTime?: number | null | undefined;
+  /** WebSocket URL for debugging this target. */
+  webSocketDebuggerUrl?: string | null | undefined;
+}
+export interface GetDevtoolSessionBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Session ID. */
+  sessionId: string;
+}
+export interface GetDevtoolSessionBrowserRenderingDeprecatedResponse {
   /** Reason code for session closure. */
   closeReason?: number | null | undefined;
   /** Human-readable close reason. */
@@ -2541,6 +7331,29 @@ export interface GetRecordingResponse {
   /** Session ID. */
   sessionId: string;
 }
+export interface GetRecordingBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Session ID. */
+  sessionId: string;
+}
+export type GetRecordingBrowserRenderingDeprecatedResponseEventItem = {
+  [key: string]: unknown | null | undefined;
+};
+export type GetRecordingBrowserRenderingDeprecatedResponseEvent =
+  Array<GetRecordingBrowserRenderingDeprecatedResponseEventItem>;
+/** Recording events by target ID. */
+export type GetRecordingBrowserRenderingDeprecatedResponseEvents = {
+  [key: string]: GetRecordingBrowserRenderingDeprecatedResponseEvent | undefined;
+};
+export interface GetRecordingBrowserRenderingDeprecatedResponse {
+  /** Recording duration in milliseconds. */
+  duration: number;
+  /** Recording events by target ID. */
+  events: GetRecordingBrowserRenderingDeprecatedResponseEvents;
+  /** Session ID. */
+  sessionId: string;
+}
 export interface GetRecordingNetworkRequest {
   /** Account ID. */
   accountId: string;
@@ -2553,6 +7366,21 @@ export interface GetRecordingNetworkRequest {
 }
 export type GetRecordingNetworkResponseResult = { [key: string]: unknown | null | undefined };
 export type GetRecordingNetworkResponse = GetRecordingNetworkResponseResult;
+export interface GetRecordingNetworkBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Session ID. */
+  sessionId: string;
+  /** Set to `har` to return a HAR JSON document. */
+  format?: string | undefined;
+  /** Target ID to include in the response. */
+  target: string;
+}
+export type GetRecordingNetworkBrowserRenderingDeprecatedResponseResult = {
+  [key: string]: unknown | null | undefined;
+};
+export type GetRecordingNetworkBrowserRenderingDeprecatedResponse =
+  GetRecordingNetworkBrowserRenderingDeprecatedResponseResult;
 export interface LaunchDevtoolBrowserRequest {
   /** Account ID. */
   accountId: string;
@@ -2576,6 +7404,20 @@ export interface ListDevtoolBrowserTargetsRequest {
 export type ListDevtoolBrowserTargetsResponseResultItem = GetDevtoolJsonResponseResultItem;
 export type ListDevtoolBrowserTargetsResponseResult = Array<GetDevtoolJsonResponseResultItem>;
 export type ListDevtoolBrowserTargetsResponse = ListDevtoolBrowserTargetsResponseResult;
+export interface ListDevtoolBrowserTargetsBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Browser session ID. */
+  sessionId: string;
+  /** How long the live view URLs remain valid, in milliseconds (max 60 minutes) */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+export type ListDevtoolBrowserTargetsBrowserRenderingDeprecatedItem =
+  GetDevtoolJsonResponseResultItem;
+export type ListDevtoolBrowserTargetsBrowserRenderingDeprecatedResult =
+  Array<GetDevtoolJsonResponseResultItem>;
+export type ListDevtoolBrowserTargetsBrowserRenderingDeprecatedResponse =
+  ListDevtoolBrowserTargetsBrowserRenderingDeprecatedResult;
 export interface ListDevtoolSessionRequest {
   /** Account ID. */
   accountId: string;
@@ -2608,14 +7450,26 @@ export interface ListDevtoolSessionResponseResultItem {
 }
 export type ListDevtoolSessionResponseResult = Array<ListDevtoolSessionResponseResultItem>;
 export type ListDevtoolSessionResponse = ListDevtoolSessionResponseResult;
+export interface ListDevtoolSessionBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  limit?: number | undefined;
+  offset?: number | undefined;
+}
+export type ListDevtoolSessionBrowserRenderingDeprecatedResponseItem =
+  ListDevtoolSessionResponseResultItem;
+export type ListDevtoolSessionBrowserRenderingDeprecatedResponseResult =
+  Array<ListDevtoolSessionResponseResultItem>;
+export type ListDevtoolSessionBrowserRenderingDeprecatedResponse =
+  ListDevtoolSessionBrowserRenderingDeprecatedResponseResult;
 /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
 export type ScrapeQuickActionRequestBrowser = "kitesurf";
-export type ScrapeQuickActionRequestAddScriptTagItem = CreateCrawlRequestAddScriptTagItem;
+export type ScrapeQuickActionRequestAddScriptTagItem = CreateBatchRequestOptionsAddScriptTagItem;
 /** Adds a script element into the page with the desired URL or content. */
-export type ScrapeQuickActionRequestAddScriptTag = Array<CreateCrawlRequestAddScriptTagItem>;
-export type ScrapeQuickActionRequestAddStyleTagItem = CreateCrawlRequestAddStyleTagItem;
+export type ScrapeQuickActionRequestAddScriptTag = Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type ScrapeQuickActionRequestAddStyleTagItem = CreateBatchRequestOptionsAddStyleTagItem;
 /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
-export type ScrapeQuickActionRequestAddStyleTag = Array<CreateCrawlRequestAddStyleTagItem>;
+export type ScrapeQuickActionRequestAddStyleTag = Array<CreateBatchRequestOptionsAddStyleTagItem>;
 /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
 export type ScrapeQuickActionRequestAllowRequestPattern = Array<string>;
 export type ScrapeQuickActionRequestAllowResourceType =
@@ -2642,7 +7496,7 @@ export type ScrapeQuickActionRequestAllowResourceTypes = Array<
   ScrapeQuickActionRequestAllowResourceType | (string & {})
 >;
 /** Provide credentials for HTTP authentication. */
-export type ScrapeQuickActionRequestAuthenticate = CreateCrawlRequestAuthenticate;
+export type ScrapeQuickActionRequestAuthenticate = CreateBatchRequestOptionsAuthenticate;
 export type ScrapeQuickActionRequestCookiePriority = "Low" | "Medium" | "High";
 export type ScrapeQuickActionRequestCookieSameSite = "Strict" | "Lax" | "None";
 export type ScrapeQuickActionRequestCookieSourceScheme = "Unset" | "NonSecure" | "Secure";
@@ -2665,8 +7519,8 @@ export interface ScrapeQuickActionRequestCookie {
 }
 /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
 export type ScrapeQuickActionRequestCookies = Array<ScrapeQuickActionRequestCookie>;
-export type ScrapeQuickActionRequestElement = CreateQuickActionSnapshotRequestElement;
-export type ScrapeQuickActionRequestElements = Array<CreateQuickActionSnapshotRequestElement>;
+export type ScrapeQuickActionRequestElement = CreateBatchRequestOptionsElement;
+export type ScrapeQuickActionRequestElements = Array<CreateBatchRequestOptionsElement>;
 export type ScrapeQuickActionRequestGotoOptionsWaitUntilLoad = "load";
 export type ScrapeQuickActionRequestGotoOptionsWaitUntilDomcontentloaded = "domcontentloaded";
 export type ScrapeQuickActionRequestGotoOptionsWaitUntilNetworkidle0 = "networkidle0";
@@ -2723,9 +7577,9 @@ export type ScrapeQuickActionRequestRejectResourceTypes = Array<
 >;
 export type ScrapeQuickActionRequestSetExtraHTTPHeaders = { [key: string]: string | undefined };
 /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-export type ScrapeQuickActionRequestViewport = CreateCrawlRequestViewport;
+export type ScrapeQuickActionRequestViewport = CreateBatchRequestOptionsViewport;
 /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-export type ScrapeQuickActionRequestWaitForSelector = CreateCrawlRequestWaitForSelector;
+export type ScrapeQuickActionRequestWaitForSelector = CreateBatchRequestOptionsWaitForSelector;
 export interface ScrapeQuickActionRequest {
   /** Account ID. */
   accountId: string;
@@ -2744,7 +7598,7 @@ export interface ScrapeQuickActionRequest {
   /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
   allowResourceTypes?: ScrapeQuickActionRequestAllowResourceTypes | undefined;
   /** Provide credentials for HTTP authentication. */
-  authenticate?: CreateCrawlRequestAuthenticate | undefined;
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
   /** Attempt to proceed when 'awaited' events fail or timeout. */
   bestAttempt?: boolean | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
@@ -2765,9 +7619,9 @@ export interface ScrapeQuickActionRequest {
   url?: string | undefined;
   userAgent?: string | undefined;
   /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
-  viewport?: CreateCrawlRequestViewport | undefined;
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
   /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
-  waitForSelector?: CreateCrawlRequestWaitForSelector | undefined;
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
   /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
   waitForTimeout?: number | undefined;
 }
@@ -2801,6 +7655,225 @@ export interface ScrapeQuickActionResponseResultItem {
 }
 export type ScrapeQuickActionResponseResult = Array<ScrapeQuickActionResponseResultItem>;
 export type ScrapeQuickActionResponse = ScrapeQuickActionResponseResult;
+/** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestBrowser = "kitesurf";
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestItem =
+  CreateBatchRequestOptionsAddScriptTagItem;
+/** Adds a script element into the page with the desired URL or content. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedAddScriptTag =
+  Array<CreateBatchRequestOptionsAddScriptTagItem>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedAddStyleTagItem =
+  CreateBatchRequestOptionsAddStyleTagItem;
+/** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedAddStyleTag =
+  Array<CreateBatchRequestOptionsAddStyleTagItem>;
+/** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestAllowRequestPattern = Array<string>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedAllowResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestAllowResourceTypes = Array<
+  ScrapeQuickActionBrowserRenderingDeprecatedAllowResourceType | (string & {})
+>;
+/** Provide credentials for HTTP authentication. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedAuthenticate =
+  CreateBatchRequestOptionsAuthenticate;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestPriority = "Low" | "Medium" | "High";
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestSameSite = "Strict" | "Lax" | "None";
+export type ScrapeQuickActionBrowserRenderingDeprecatedSourceScheme =
+  | "Unset"
+  | "NonSecure"
+  | "Secure";
+export interface ScrapeQuickActionBrowserRenderingDeprecatedRequestCookie {
+  domain?: string | undefined;
+  expires?: number | undefined;
+  httpOnly?: boolean | undefined;
+  /** Cookie name. */
+  name: string;
+  partitionKey?: string | undefined;
+  path?: string | undefined;
+  priority?: ScrapeQuickActionBrowserRenderingDeprecatedRequestPriority | (string & {}) | undefined;
+  sameParty?: boolean | undefined;
+  sameSite?: ScrapeQuickActionBrowserRenderingDeprecatedRequestSameSite | (string & {}) | undefined;
+  secure?: boolean | undefined;
+  sourcePort?: number | undefined;
+  sourceScheme?:
+    | ScrapeQuickActionBrowserRenderingDeprecatedSourceScheme
+    | (string & {})
+    | undefined;
+  url?: string | undefined;
+  value: string;
+}
+/** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestCookies =
+  Array<ScrapeQuickActionBrowserRenderingDeprecatedRequestCookie>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestElement =
+  CreateBatchRequestOptionsElement;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestElements =
+  Array<CreateBatchRequestOptionsElement>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestLoad = "load";
+export type ScrapeQuickActionBrowserRenderingDeprecatedDomcontentloaded = "domcontentloaded";
+export type ScrapeQuickActionBrowserRenderingDeprecatedNetworkidle0 = "networkidle0";
+export type ScrapeQuickActionBrowserRenderingDeprecatedNetworkidle2 = "networkidle2";
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestListItem =
+  | "load"
+  | "domcontentloaded"
+  | "networkidle0"
+  | "networkidle2";
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestList = Array<
+  ScrapeQuickActionBrowserRenderingDeprecatedRequestListItem | (string & {})
+>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestWaitUntil =
+  | ScrapeQuickActionBrowserRenderingDeprecatedRequestLoad
+  | (string & {})
+  | ScrapeQuickActionBrowserRenderingDeprecatedDomcontentloaded
+  | (string & {})
+  | ScrapeQuickActionBrowserRenderingDeprecatedNetworkidle0
+  | (string & {})
+  | ScrapeQuickActionBrowserRenderingDeprecatedNetworkidle2
+  | (string & {})
+  | ScrapeQuickActionBrowserRenderingDeprecatedRequestList;
+/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+export interface ScrapeQuickActionBrowserRenderingDeprecatedGotoOptions {
+  referer?: string | undefined;
+  referrerPolicy?: string | undefined;
+  timeout?: number | undefined;
+  waitUntil?: ScrapeQuickActionBrowserRenderingDeprecatedRequestWaitUntil | undefined;
+}
+/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestRejectRequestPattern = Array<string>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestRejectResourceType =
+  | "document"
+  | "stylesheet"
+  | "image"
+  | "media"
+  | "font"
+  | "script"
+  | "texttrack"
+  | "xhr"
+  | "fetch"
+  | "prefetch"
+  | "eventsource"
+  | "websocket"
+  | "manifest"
+  | "signedexchange"
+  | "ping"
+  | "cspviolationreport"
+  | "preflight"
+  | "other";
+/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestRejectResourceTypes = Array<
+  ScrapeQuickActionBrowserRenderingDeprecatedRequestRejectResourceType | (string & {})
+>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders = {
+  [key: string]: string | undefined;
+};
+/** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+export type ScrapeQuickActionBrowserRenderingDeprecatedRequestViewport =
+  CreateBatchRequestOptionsViewport;
+/** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+export type ScrapeQuickActionBrowserRenderingDeprecatedWaitForSelector =
+  CreateBatchRequestOptionsWaitForSelector;
+export interface ScrapeQuickActionBrowserRenderingDeprecatedRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Cache TTL default is 5s. Set to 0 to disable. */
+  cacheTTL?: number | undefined;
+  /** Rendering backend. Set to `kitesurf` to use Kitesurf (beta). */
+  browser?: ScrapeQuickActionBrowserRenderingDeprecatedRequestBrowser | (string & {}) | undefined;
+  /** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. */
+  actionTimeout?: number | undefined;
+  /** Adds a script element into the page with the desired URL or content. */
+  addScriptTag?: ScrapeQuickActionBrowserRenderingDeprecatedAddScriptTag | undefined;
+  /** Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content. */
+  addStyleTag?: ScrapeQuickActionBrowserRenderingDeprecatedAddStyleTag | undefined;
+  /** Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first. */
+  allowRequestPattern?:
+    | ScrapeQuickActionBrowserRenderingDeprecatedRequestAllowRequestPattern
+    | undefined;
+  /** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. */
+  allowResourceTypes?:
+    | ScrapeQuickActionBrowserRenderingDeprecatedRequestAllowResourceTypes
+    | undefined;
+  /** Provide credentials for HTTP authentication. */
+  authenticate?: CreateBatchRequestOptionsAuthenticate | undefined;
+  /** Attempt to proceed when 'awaited' events fail or timeout. */
+  bestAttempt?: boolean | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setcookie). */
+  cookies?: ScrapeQuickActionBrowserRenderingDeprecatedRequestCookies | undefined;
+  elements: ScrapeQuickActionBrowserRenderingDeprecatedRequestElements;
+  emulateMediaType?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
+  gotoOptions?: ScrapeQuickActionBrowserRenderingDeprecatedGotoOptions | undefined;
+  /** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
+  html?: string | undefined;
+  /** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
+  rejectRequestPattern?:
+    | ScrapeQuickActionBrowserRenderingDeprecatedRequestRejectRequestPattern
+    | undefined;
+  /** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
+  rejectResourceTypes?:
+    | ScrapeQuickActionBrowserRenderingDeprecatedRequestRejectResourceTypes
+    | undefined;
+  setExtraHTTPHeaders?:
+    | ScrapeQuickActionBrowserRenderingDeprecatedRequestSetExtraHTTPHeaders
+    | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /** URL to navigate to, eg. `https://example.com`. */
+  url?: string | undefined;
+  userAgent?: string | undefined;
+  /** Check [options](https://pptr.dev/api/puppeteer.page.setviewport). */
+  viewport?: CreateBatchRequestOptionsViewport | undefined;
+  /** Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector). */
+  waitForSelector?: CreateBatchRequestOptionsWaitForSelector | undefined;
+  /** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
+  waitForTimeout?: number | undefined;
+}
+export type ScrapeQuickActionBrowserRenderingDeprecatedResponseAttribute =
+  ScrapeQuickActionResponseResultItemResultsAttribute;
+export type ScrapeQuickActionBrowserRenderingDeprecatedResultsAttributes =
+  Array<ScrapeQuickActionResponseResultItemResultsAttribute>;
+export interface ScrapeQuickActionBrowserRenderingDeprecatedResponseResults {
+  attributes: ScrapeQuickActionBrowserRenderingDeprecatedResultsAttributes;
+  /** Element height. */
+  height: number;
+  /** HTML content. */
+  html: string;
+  /** Element left. */
+  left: number;
+  /** Text content. */
+  text: string;
+  /** Element top. */
+  top: number;
+  /** Element width. */
+  width: number;
+}
+export interface ScrapeQuickActionBrowserRenderingDeprecatedResponseItem {
+  results: ScrapeQuickActionBrowserRenderingDeprecatedResponseResults;
+  /** Selector. */
+  selector: string;
+}
+export type ScrapeQuickActionBrowserRenderingDeprecatedResponseResult =
+  Array<ScrapeQuickActionBrowserRenderingDeprecatedResponseItem>;
+export type ScrapeQuickActionBrowserRenderingDeprecatedResponse =
+  ScrapeQuickActionBrowserRenderingDeprecatedResponseResult;
 export type ActivateDevtoolBrowserTargetError = CloudflareOpError;
 /** Activate a browser target. Activates (brings to front) a specific browser target by its ID. */
 export const activateDevtoolBrowserTarget: API.OperationMethod<
@@ -2819,6 +7892,32 @@ export const activateDevtoolBrowserTarget: API.OperationMethod<
   span: "ActivateDevtoolBrowserTarget",
 }));
 
+export type ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Activate a browser target. Activates (brings to front) a specific browser target by its ID. */
+export const activateDevtoolBrowserTargetBrowserRenderingDeprecated: API.OperationMethod<
+  ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest,
+  ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse,
+  ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    32,
+    __c2,
+    0,
+  ) as any as S.Schema<ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    16,
+    __c1,
+    0,
+  ) as any as S.Schema<ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ActivateDevtoolBrowserTargetBrowserRenderingDeprecated",
+}));
+
 export type CloseDevtoolBrowserTargetError = CloudflareOpError;
 /** Close a browser target. Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found. */
 export const closeDevtoolBrowserTarget: API.OperationMethod<
@@ -2827,7 +7926,7 @@ export const closeDevtoolBrowserTarget: API.OperationMethod<
   CloseDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CloseDevtoolBrowserTargetRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<CloseDevtoolBrowserTargetRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CloseDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2835,6 +7934,32 @@ export const closeDevtoolBrowserTarget: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CloseDevtoolBrowserTarget",
+}));
+
+export type CloseDevtoolBrowserTargetBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Close a browser target. Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found. */
+export const closeDevtoolBrowserTargetBrowserRenderingDeprecated: API.OperationMethod<
+  CloseDevtoolBrowserTargetBrowserRenderingDeprecatedRequest,
+  CloseDevtoolBrowserTargetBrowserRenderingDeprecatedResponse,
+  CloseDevtoolBrowserTargetBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    576,
+    __c36,
+    0,
+  ) as any as S.Schema<CloseDevtoolBrowserTargetBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    16,
+    __c1,
+    0,
+  ) as any as S.Schema<CloseDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CloseDevtoolBrowserTargetBrowserRenderingDeprecated",
 }));
 
 export type ConnectDevtoolBrowserError = CloudflareOpError;
@@ -2845,14 +7970,50 @@ export const connectDevtoolBrowser: API.OperationMethod<
   ConnectDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<ConnectDevtoolBrowserRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<ConnectDevtoolBrowserResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ConnectDevtoolBrowserRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<ConnectDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConnectDevtoolBrowser",
+}));
+
+export type CreateBatchError = CloudflareOpError;
+/** Run a batch job over a list of URLs. Starts an asynchronous batch job that renders each supplied URL and returns the requested formats. */
+export const createBatch: API.OperationMethod<
+  CreateBatchRequest,
+  CreateBatchResponse,
+  CreateBatchError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c66, 0) as any as S.Schema<CreateBatchRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<CreateBatchResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBatch",
+}));
+
+export type CreateBatchBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Run a batch job over a list of URLs. Starts an asynchronous batch job that renders each supplied URL and returns the requested formats. */
+export const createBatchBrowserRenderingDeprecated: API.OperationMethod<
+  CreateBatchBrowserRenderingDeprecatedRequest,
+  CreateBatchBrowserRenderingDeprecatedResponse,
+  CreateBatchBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1520, __c95, 0) as any as S.Schema<CreateBatchBrowserRenderingDeprecatedRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<CreateBatchBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBatchBrowserRenderingDeprecated",
 }));
 
 export type CreateCrawlError = CloudflareOpError;
@@ -2863,14 +8024,32 @@ export const createCrawl: API.OperationMethod<
   CreateCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(498, __c31, 2) as any as S.Schema<CreateCrawlRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<CreateCrawlResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<CreateCrawlRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<CreateCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCrawl",
+}));
+
+export type CreateCrawlBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Crawl websites. Starts a crawl job for the provided URL and its children. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
+export const createCrawlBrowserRenderingDeprecated: API.OperationMethod<
+  CreateCrawlBrowserRenderingDeprecatedRequest,
+  CreateCrawlBrowserRenderingDeprecatedResponse,
+  CreateCrawlBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1792, __c112, 0) as any as S.Schema<CreateCrawlBrowserRenderingDeprecatedRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<CreateCrawlBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateCrawlBrowserRenderingDeprecated",
 }));
 
 export type CreateDevtoolBrowserError = CloudflareOpError;
@@ -2881,8 +8060,8 @@ export const createDevtoolBrowser: API.OperationMethod<
   CreateDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(641, __c40, 1) as any as S.Schema<CreateDevtoolBrowserRequest>,
-  output: __S(642, __c40, 2) as any as S.Schema<CreateDevtoolBrowserResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<CreateDevtoolBrowserRequest>,
+  output: __S(1825, __c114, 1) as any as S.Schema<CreateDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2899,14 +8078,58 @@ export const createDevtoolBrowserLiveView: API.OperationMethod<
   CreateDevtoolBrowserLiveViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(657, __c41, 1) as any as S.Schema<CreateDevtoolBrowserLiveViewRequest>,
-  output: __S(659, __c41, 3) as any as S.Schema<CreateDevtoolBrowserLiveViewResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<CreateDevtoolBrowserLiveViewRequest>,
+  output: __S(66, __c4, 2) as any as S.Schema<CreateDevtoolBrowserLiveViewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDevtoolBrowserLiveView",
+}));
+
+export type CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Mint live view URLs for a browser session Generates time-limited URLs to view a remote browser session. Set `guardrails: { mode: 'readonly' }` to create a view-only link. */
+export const createDevtoolBrowserLiveViewBrowserRenderingDeprecated: API.OperationMethod<
+  CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequest,
+  CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponse,
+  CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    80,
+    __c5,
+    0,
+  ) as any as S.Schema<CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    66,
+    __c4,
+    2,
+  ) as any as S.Schema<CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDevtoolBrowserLiveViewBrowserRenderingDeprecated",
+}));
+
+export type CreateDevtoolBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get a browser session ID. Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic. */
+export const createDevtoolBrowserRenderingDeprecated: API.OperationMethod<
+  CreateDevtoolBrowserRenderingDeprecatedRequest,
+  CreateDevtoolBrowserRenderingDeprecatedResponse,
+  CreateDevtoolBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<CreateDevtoolBrowserRenderingDeprecatedRequest>,
+  output: __S(1825, __c114, 1) as any as S.Schema<CreateDevtoolBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDevtoolBrowserRenderingDeprecated",
 }));
 
 export type CreateDevtoolBrowserTargetError = CloudflareOpError;
@@ -2917,14 +8140,40 @@ export const createDevtoolBrowserTarget: API.OperationMethod<
   CreateDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<CreateDevtoolBrowserTargetRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<CreateDevtoolBrowserTargetResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<CreateDevtoolBrowserTargetRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<CreateDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDevtoolBrowserTarget",
+}));
+
+export type CreateDevtoolBrowserTargetBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Open a new browser tab. Opens a new tab in the browser. Optionally specify a URL to navigate to. */
+export const createDevtoolBrowserTargetBrowserRenderingDeprecated: API.OperationMethod<
+  CreateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest,
+  CreateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse,
+  CreateDevtoolBrowserTargetBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    144,
+    __c9,
+    0,
+  ) as any as S.Schema<CreateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    128,
+    __c8,
+    0,
+  ) as any as S.Schema<CreateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDevtoolBrowserTargetBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionAccessibilityTreeError = CloudflareOpError;
@@ -2935,14 +8184,40 @@ export const createQuickActionAccessibilityTree: API.OperationMethod<
   CreateQuickActionAccessibilityTreeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateQuickActionAccessibilityTreeRequest>,
-  output: __S(707, __c44, 3) as any as S.Schema<CreateQuickActionAccessibilityTreeResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<CreateQuickActionAccessibilityTreeRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<CreateQuickActionAccessibilityTreeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionAccessibilityTree",
+}));
+
+export type CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get accessibility tree page Returns the page's accessibility tree. Use `interestingOnly` to only return semantically meaningful nodes; use `root` to scope the tree to a CSS-selector-anchored subtree. Control page loading with `gotoOptions` and `waitFor*` options. */
+export const createQuickActionAccessibilityTreeBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequest,
+  CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponse,
+  CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    224,
+    __c14,
+    0,
+  ) as any as S.Schema<CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    176,
+    __c11,
+    0,
+  ) as any as S.Schema<CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionAccessibilityTreeBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionContentError = CloudflareOpError;
@@ -2953,14 +8228,40 @@ export const createQuickActionContent: API.OperationMethod<
   CreateQuickActionContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<CreateQuickActionContentRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<CreateQuickActionContentResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreateQuickActionContentRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<CreateQuickActionContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionContent",
+}));
+
+export type CreateQuickActionContentBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get HTML content. Fetches rendered HTML content from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
+export const createQuickActionContentBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionContentBrowserRenderingDeprecatedRequest,
+  CreateQuickActionContentBrowserRenderingDeprecatedResponse,
+  CreateQuickActionContentBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    256,
+    __c16,
+    0,
+  ) as any as S.Schema<CreateQuickActionContentBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1152,
+    __c72,
+    0,
+  ) as any as S.Schema<CreateQuickActionContentBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionContentBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionJsonError = CloudflareOpError;
@@ -2971,14 +8272,40 @@ export const createQuickActionJson: API.OperationMethod<
   CreateQuickActionJsonError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<CreateQuickActionJsonRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<CreateQuickActionJsonResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateQuickActionJsonRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<CreateQuickActionJsonResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionJson",
+}));
+
+export type CreateQuickActionJsonBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get json. Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` in the body. Control page loading with `gotoOptions` and `waitFor*` options. */
+export const createQuickActionJsonBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionJsonBrowserRenderingDeprecatedRequest,
+  CreateQuickActionJsonBrowserRenderingDeprecatedResponse,
+  CreateQuickActionJsonBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    336,
+    __c21,
+    0,
+  ) as any as S.Schema<CreateQuickActionJsonBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    304,
+    __c19,
+    0,
+  ) as any as S.Schema<CreateQuickActionJsonBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionJsonBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionLinksError = CloudflareOpError;
@@ -2989,14 +8316,40 @@ export const createQuickActionLinks: API.OperationMethod<
   CreateQuickActionLinksError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateQuickActionLinksRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<CreateQuickActionLinksResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateQuickActionLinksRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<CreateQuickActionLinksResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionLinks",
+}));
+
+export type CreateQuickActionLinksBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get Links. Get links from a web page. */
+export const createQuickActionLinksBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionLinksBrowserRenderingDeprecatedRequest,
+  CreateQuickActionLinksBrowserRenderingDeprecatedResponse,
+  CreateQuickActionLinksBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    384,
+    __c24,
+    0,
+  ) as any as S.Schema<CreateQuickActionLinksBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    368,
+    __c23,
+    0,
+  ) as any as S.Schema<CreateQuickActionLinksBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionLinksBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionMarkdownError = CloudflareOpError;
@@ -3007,14 +8360,40 @@ export const createQuickActionMarkdown: API.OperationMethod<
   CreateQuickActionMarkdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateQuickActionMarkdownRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<CreateQuickActionMarkdownResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<CreateQuickActionMarkdownRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<CreateQuickActionMarkdownResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionMarkdown",
+}));
+
+export type CreateQuickActionMarkdownBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get markdown. Gets markdown of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. */
+export const createQuickActionMarkdownBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionMarkdownBrowserRenderingDeprecatedRequest,
+  CreateQuickActionMarkdownBrowserRenderingDeprecatedResponse,
+  CreateQuickActionMarkdownBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    416,
+    __c26,
+    0,
+  ) as any as S.Schema<CreateQuickActionMarkdownBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1152,
+    __c72,
+    0,
+  ) as any as S.Schema<CreateQuickActionMarkdownBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionMarkdownBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionPdfError = CloudflareOpError;
@@ -3025,14 +8404,40 @@ export const createQuickActionPdf: API.OperationMethod<
   CreateQuickActionPdfError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateQuickActionPdfRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<CreateQuickActionPdfResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateQuickActionPdfRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<CreateQuickActionPdfResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionPdf",
+}));
+
+export type CreateQuickActionPdfBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get PDF. Fetches rendered PDF from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour. */
+export const createQuickActionPdfBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionPdfBrowserRenderingDeprecatedRequest,
+  CreateQuickActionPdfBrowserRenderingDeprecatedResponse,
+  CreateQuickActionPdfBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    448,
+    __c28,
+    0,
+  ) as any as S.Schema<CreateQuickActionPdfBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    832,
+    __c52,
+    0,
+  ) as any as S.Schema<CreateQuickActionPdfBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionPdfBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionScreenshotError = CloudflareOpError;
@@ -3043,14 +8448,40 @@ export const createQuickActionScreenshot: API.OperationMethod<
   CreateQuickActionScreenshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c7, 1) as any as S.Schema<CreateQuickActionScreenshotRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<CreateQuickActionScreenshotResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateQuickActionScreenshotRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<CreateQuickActionScreenshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionScreenshot",
+}));
+
+export type CreateQuickActionScreenshotBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get screenshot. Takes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others. */
+export const createQuickActionScreenshotBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionScreenshotBrowserRenderingDeprecatedRequest,
+  CreateQuickActionScreenshotBrowserRenderingDeprecatedResponse,
+  CreateQuickActionScreenshotBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    496,
+    __c31,
+    0,
+  ) as any as S.Schema<CreateQuickActionScreenshotBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    483,
+    __c30,
+    3,
+  ) as any as S.Schema<CreateQuickActionScreenshotBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionScreenshotBrowserRenderingDeprecated",
 }));
 
 export type CreateQuickActionSnapshotError = CloudflareOpError;
@@ -3061,14 +8492,40 @@ export const createQuickActionSnapshot: API.OperationMethod<
   CreateQuickActionSnapshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<CreateQuickActionSnapshotRequest>,
-  output: __S(152, __c9, 8) as any as S.Schema<CreateQuickActionSnapshotResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateQuickActionSnapshotRequest>,
+  output: __S(530, __c33, 2) as any as S.Schema<CreateQuickActionSnapshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateQuickActionSnapshot",
+}));
+
+export type CreateQuickActionSnapshotBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Capture multiple page formats. Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request. */
+export const createQuickActionSnapshotBrowserRenderingDeprecated: API.OperationMethod<
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedRequest,
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedResponse,
+  CreateQuickActionSnapshotBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    592,
+    __c37,
+    0,
+  ) as any as S.Schema<CreateQuickActionSnapshotBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    530,
+    __c33,
+    2,
+  ) as any as S.Schema<CreateQuickActionSnapshotBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateQuickActionSnapshotBrowserRenderingDeprecated",
 }));
 
 export type CreateScriptError = CloudflareOpError;
@@ -3079,14 +8536,68 @@ export const createScript: API.OperationMethod<
   CreateScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateScriptRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<CreateScriptResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<CreateScriptRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<CreateScriptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateScript",
+}));
+
+export type CreateScriptBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Dynamic Script - execute code and return browser session details. Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout. */
+export const createScriptBrowserRenderingDeprecated: API.OperationMethod<
+  CreateScriptBrowserRenderingDeprecatedRequest,
+  CreateScriptBrowserRenderingDeprecatedResponse,
+  CreateScriptBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<CreateScriptBrowserRenderingDeprecatedRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<CreateScriptBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateScriptBrowserRenderingDeprecated",
+}));
+
+export type DeleteBatchError = CloudflareOpError;
+/** Cancel a batch job. Cancels a running batch job and stops all queued tasks. Idempotent: cancelling an already-ended job returns 200 with its current status. */
+export const deleteBatch: API.OperationMethod<
+  DeleteBatchRequest,
+  DeleteBatchResponse,
+  DeleteBatchError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(656, __c41, 0) as any as S.Schema<DeleteBatchRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DeleteBatchResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBatch",
+}));
+
+export type DeleteBatchBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Cancel a batch job. Cancels a running batch job and stops all queued tasks. Idempotent: cancelling an already-ended job returns 200 with its current status. */
+export const deleteBatchBrowserRenderingDeprecated: API.OperationMethod<
+  DeleteBatchBrowserRenderingDeprecatedRequest,
+  DeleteBatchBrowserRenderingDeprecatedResponse,
+  DeleteBatchBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(688, __c43, 0) as any as S.Schema<DeleteBatchBrowserRenderingDeprecatedRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DeleteBatchBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBatchBrowserRenderingDeprecated",
 }));
 
 export type DeleteCrawlError = CloudflareOpError;
@@ -3097,14 +8608,32 @@ export const deleteCrawl: API.OperationMethod<
   DeleteCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteCrawlRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<DeleteCrawlResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<DeleteCrawlRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<DeleteCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCrawl",
+}));
+
+export type DeleteCrawlBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Cancel a crawl job. Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs. */
+export const deleteCrawlBrowserRenderingDeprecated: API.OperationMethod<
+  DeleteCrawlBrowserRenderingDeprecatedRequest,
+  DeleteCrawlBrowserRenderingDeprecatedResponse,
+  DeleteCrawlBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c46, 0) as any as S.Schema<DeleteCrawlBrowserRenderingDeprecatedRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<DeleteCrawlBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCrawlBrowserRenderingDeprecated",
 }));
 
 export type DeleteDevtoolBrowserError = CloudflareOpError;
@@ -3115,14 +8644,32 @@ export const deleteDevtoolBrowser: API.OperationMethod<
   DeleteDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteDevtoolBrowserRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<DeleteDevtoolBrowserResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<DeleteDevtoolBrowserRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDevtoolBrowser",
+}));
+
+export type DeleteDevtoolBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Close browser session. Closes an existing browser session. */
+export const deleteDevtoolBrowserRenderingDeprecated: API.OperationMethod<
+  DeleteDevtoolBrowserRenderingDeprecatedRequest,
+  DeleteDevtoolBrowserRenderingDeprecatedResponse,
+  DeleteDevtoolBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(784, __c49, 0) as any as S.Schema<DeleteDevtoolBrowserRenderingDeprecatedRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteDevtoolBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDevtoolBrowserRenderingDeprecated",
 }));
 
 export type ExecuteScriptError = CloudflareOpError;
@@ -3133,14 +8680,104 @@ export const executeScript: API.OperationMethod<
   ExecuteScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ExecuteScriptRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<ExecuteScriptResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ExecuteScriptRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<ExecuteScriptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecuteScript",
+}));
+
+export type ExecuteScriptBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Dynamic Script - execute code in an existing browser session. Runs the provided code in an existing browser session. The session stays open; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout. */
+export const executeScriptBrowserRenderingDeprecated: API.OperationMethod<
+  ExecuteScriptBrowserRenderingDeprecatedRequest,
+  ExecuteScriptBrowserRenderingDeprecatedResponse,
+  ExecuteScriptBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(848, __c53, 0) as any as S.Schema<ExecuteScriptBrowserRenderingDeprecatedRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<ExecuteScriptBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExecuteScriptBrowserRenderingDeprecated",
+}));
+
+export type GetBatchError = CloudflareOpError;
+/** Get batch job result. Returns the status and paginated records of a batch job. */
+export const getBatch: API.OperationMethod<
+  GetBatchRequest,
+  GetBatchResponse,
+  GetBatchError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c54, 0) as any as S.Schema<GetBatchRequest>,
+  output: __S(882, __c55, 2) as any as S.Schema<GetBatchResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBatch",
+}));
+
+export type GetBatchBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get batch job result. Returns the status and paginated records of a batch job. */
+export const getBatchBrowserRenderingDeprecated: API.OperationMethod<
+  GetBatchBrowserRenderingDeprecatedRequest,
+  GetBatchBrowserRenderingDeprecatedResponse,
+  GetBatchBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(912, __c57, 0) as any as S.Schema<GetBatchBrowserRenderingDeprecatedRequest>,
+  output: __S(882, __c55, 2) as any as S.Schema<GetBatchBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBatchBrowserRenderingDeprecated",
+}));
+
+export type GetBatchRecordError = CloudflareOpError;
+/** Get batch record asset. Streams the raw stored output for a single format of a batch record. */
+export const getBatchRecord: API.OperationMethod<
+  GetBatchRecordRequest,
+  GetBatchRecordResponse,
+  GetBatchRecordError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(928, __c58, 0) as any as S.Schema<GetBatchRecordRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<GetBatchRecordResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBatchRecord",
+}));
+
+export type GetBatchRecordBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get batch record asset. Streams the raw stored output for a single format of a batch record. */
+export const getBatchRecordBrowserRenderingDeprecated: API.OperationMethod<
+  GetBatchRecordBrowserRenderingDeprecatedRequest,
+  GetBatchRecordBrowserRenderingDeprecatedResponse,
+  GetBatchRecordBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(944, __c59, 0) as any as S.Schema<GetBatchRecordBrowserRenderingDeprecatedRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<GetBatchRecordBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBatchRecordBrowserRenderingDeprecated",
 }));
 
 export type GetCrawlError = CloudflareOpError;
@@ -3151,14 +8788,32 @@ export const getCrawl: API.OperationMethod<
   GetCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetCrawlRequest>,
-  output: __S(268, __c16, 12) as any as S.Schema<GetCrawlResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<GetCrawlRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<GetCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCrawl",
+}));
+
+export type GetCrawlBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get crawl result. Returns the result of a crawl job. */
+export const getCrawlBrowserRenderingDeprecated: API.OperationMethod<
+  GetCrawlBrowserRenderingDeprecatedRequest,
+  GetCrawlBrowserRenderingDeprecatedResponse,
+  GetCrawlBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c62, 0) as any as S.Schema<GetCrawlBrowserRenderingDeprecatedRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<GetCrawlBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCrawlBrowserRenderingDeprecated",
 }));
 
 export type GetCrawlRecordError = CloudflareOpError;
@@ -3169,14 +8824,32 @@ export const getCrawlRecord: API.OperationMethod<
   GetCrawlRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetCrawlRecordRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<GetCrawlRecordResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<GetCrawlRecordRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<GetCrawlRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCrawlRecord",
+}));
+
+export type GetCrawlRecordBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get crawl record asset. Streams the raw stored output for a single format of a crawl record. */
+export const getCrawlRecordBrowserRenderingDeprecated: API.OperationMethod<
+  GetCrawlRecordBrowserRenderingDeprecatedRequest,
+  GetCrawlRecordBrowserRenderingDeprecatedResponse,
+  GetCrawlRecordBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1024, __c64, 0) as any as S.Schema<GetCrawlRecordBrowserRenderingDeprecatedRequest>,
+  output: __S(1152, __c72, 0) as any as S.Schema<GetCrawlRecordBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCrawlRecordBrowserRenderingDeprecated",
 }));
 
 export type GetDevtoolBrowserPageError = CloudflareOpError;
@@ -3187,8 +8860,8 @@ export const getDevtoolBrowserPage: API.OperationMethod<
   GetDevtoolBrowserPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetDevtoolBrowserPageRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<GetDevtoolBrowserPageResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<GetDevtoolBrowserPageRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<GetDevtoolBrowserPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3205,14 +8878,40 @@ export const getDevtoolBrowserProtocol: API.OperationMethod<
   GetDevtoolBrowserProtocolError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetDevtoolBrowserProtocolRequest>,
-  output: __S(340, __c21, 4) as any as S.Schema<GetDevtoolBrowserProtocolResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<GetDevtoolBrowserProtocolRequest>,
+  output: __S(1299, __c81, 3) as any as S.Schema<GetDevtoolBrowserProtocolResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDevtoolBrowserProtocol",
+}));
+
+export type GetDevtoolBrowserProtocolBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get Chrome DevTools Protocol schema. Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface. */
+export const getDevtoolBrowserProtocolBrowserRenderingDeprecated: API.OperationMethod<
+  GetDevtoolBrowserProtocolBrowserRenderingDeprecatedRequest,
+  GetDevtoolBrowserProtocolBrowserRenderingDeprecatedResponse,
+  GetDevtoolBrowserProtocolBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1328,
+    __c83,
+    0,
+  ) as any as S.Schema<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1299,
+    __c81,
+    3,
+  ) as any as S.Schema<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDevtoolBrowserProtocolBrowserRenderingDeprecated",
 }));
 
 export type GetDevtoolBrowserTargetError = CloudflareOpError;
@@ -3223,14 +8922,40 @@ export const getDevtoolBrowserTarget: API.OperationMethod<
   GetDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetDevtoolBrowserTargetRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<GetDevtoolBrowserTargetResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<GetDevtoolBrowserTargetRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<GetDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDevtoolBrowserTarget",
+}));
+
+export type GetDevtoolBrowserTargetBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get a target by ID. Returns the debuggable target with the given ID. */
+export const getDevtoolBrowserTargetBrowserRenderingDeprecated: API.OperationMethod<
+  GetDevtoolBrowserTargetBrowserRenderingDeprecatedRequest,
+  GetDevtoolBrowserTargetBrowserRenderingDeprecatedResponse,
+  GetDevtoolBrowserTargetBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1360,
+    __c85,
+    0,
+  ) as any as S.Schema<GetDevtoolBrowserTargetBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    128,
+    __c8,
+    0,
+  ) as any as S.Schema<GetDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDevtoolBrowserTargetBrowserRenderingDeprecated",
 }));
 
 export type GetDevtoolBrowserVersionError = CloudflareOpError;
@@ -3241,14 +8966,40 @@ export const getDevtoolBrowserVersion: API.OperationMethod<
   GetDevtoolBrowserVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetDevtoolBrowserVersionRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<GetDevtoolBrowserVersionResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<GetDevtoolBrowserVersionRequest>,
+  output: __S(1392, __c87, 0) as any as S.Schema<GetDevtoolBrowserVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDevtoolBrowserVersion",
+}));
+
+export type GetDevtoolBrowserVersionBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get browser version metadata. Get browser version metadata. */
+export const getDevtoolBrowserVersionBrowserRenderingDeprecated: API.OperationMethod<
+  GetDevtoolBrowserVersionBrowserRenderingDeprecatedRequest,
+  GetDevtoolBrowserVersionBrowserRenderingDeprecatedResponse,
+  GetDevtoolBrowserVersionBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<GetDevtoolBrowserVersionBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1392,
+    __c87,
+    0,
+  ) as any as S.Schema<GetDevtoolBrowserVersionBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDevtoolBrowserVersionBrowserRenderingDeprecated",
 }));
 
 export type GetDevtoolJsonError = CloudflareOpError;
@@ -3259,14 +9010,32 @@ export const getDevtoolJson: API.OperationMethod<
   GetDevtoolJsonError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetDevtoolJsonRequest>,
-  output: __S(418, __c26, 2) as any as S.Schema<GetDevtoolJsonResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<GetDevtoolJsonRequest>,
+  output: __S(1442, __c90, 2) as any as S.Schema<GetDevtoolJsonResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDevtoolJson",
+}));
+
+export type GetDevtoolJsonBrowserRenderingDeprecatedError = CloudflareOpError;
+/** List targets. Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts. */
+export const getDevtoolJsonBrowserRenderingDeprecated: API.OperationMethod<
+  GetDevtoolJsonBrowserRenderingDeprecatedRequest,
+  GetDevtoolJsonBrowserRenderingDeprecatedResponse,
+  GetDevtoolJsonBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1456, __c91, 0) as any as S.Schema<GetDevtoolJsonBrowserRenderingDeprecatedRequest>,
+  output: __S(1442, __c90, 2) as any as S.Schema<GetDevtoolJsonBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDevtoolJsonBrowserRenderingDeprecated",
 }));
 
 export type GetDevtoolSessionError = CloudflareOpError;
@@ -3277,14 +9046,36 @@ export const getDevtoolSession: API.OperationMethod<
   GetDevtoolSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetDevtoolSessionRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<GetDevtoolSessionResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<GetDevtoolSessionRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<GetDevtoolSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDevtoolSession",
+}));
+
+export type GetDevtoolSessionBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get session details. Get details for a specific browser session. */
+export const getDevtoolSessionBrowserRenderingDeprecated: API.OperationMethod<
+  GetDevtoolSessionBrowserRenderingDeprecatedRequest,
+  GetDevtoolSessionBrowserRenderingDeprecatedResponse,
+  GetDevtoolSessionBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1504, __c94, 0) as any as S.Schema<GetDevtoolSessionBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1488,
+    __c93,
+    0,
+  ) as any as S.Schema<GetDevtoolSessionBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDevtoolSessionBrowserRenderingDeprecated",
 }));
 
 export type GetRecordingError = CloudflareOpError;
@@ -3295,14 +9086,32 @@ export const getRecording: API.OperationMethod<
   GetRecordingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetRecordingRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<GetRecordingResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<GetRecordingRequest>,
+  output: __S(1553, __c97, 1) as any as S.Schema<GetRecordingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRecording",
+}));
+
+export type GetRecordingBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get recording data. Returns the recording data for a given session as a dictionary of events per targetId. */
+export const getRecordingBrowserRenderingDeprecated: API.OperationMethod<
+  GetRecordingBrowserRenderingDeprecatedRequest,
+  GetRecordingBrowserRenderingDeprecatedResponse,
+  GetRecordingBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1568, __c98, 0) as any as S.Schema<GetRecordingBrowserRenderingDeprecatedRequest>,
+  output: __S(1553, __c97, 1) as any as S.Schema<GetRecordingBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRecordingBrowserRenderingDeprecated",
 }));
 
 export type GetRecordingNetworkError = CloudflareOpError;
@@ -3313,14 +9122,40 @@ export const getRecordingNetwork: API.OperationMethod<
   GetRecordingNetworkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetRecordingNetworkRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<GetRecordingNetworkResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<GetRecordingNetworkRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<GetRecordingNetworkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRecordingNetwork",
+}));
+
+export type GetRecordingNetworkBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Get network recording data. Returns network recording events for the requested target ID. Use ?format=har for a HAR JSON document. */
+export const getRecordingNetworkBrowserRenderingDeprecated: API.OperationMethod<
+  GetRecordingNetworkBrowserRenderingDeprecatedRequest,
+  GetRecordingNetworkBrowserRenderingDeprecatedResponse,
+  GetRecordingNetworkBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1600,
+    __c100,
+    0,
+  ) as any as S.Schema<GetRecordingNetworkBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    304,
+    __c19,
+    0,
+  ) as any as S.Schema<GetRecordingNetworkBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRecordingNetworkBrowserRenderingDeprecated",
 }));
 
 export type LaunchDevtoolBrowserError = CloudflareOpError;
@@ -3331,8 +9166,8 @@ export const launchDevtoolBrowser: API.OperationMethod<
   LaunchDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<LaunchDevtoolBrowserRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<LaunchDevtoolBrowserResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<LaunchDevtoolBrowserRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<LaunchDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3349,14 +9184,40 @@ export const listDevtoolBrowserTargets: API.OperationMethod<
   ListDevtoolBrowserTargetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListDevtoolBrowserTargetsRequest>,
-  output: __S(418, __c26, 2) as any as S.Schema<ListDevtoolBrowserTargetsResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<ListDevtoolBrowserTargetsRequest>,
+  output: __S(1442, __c90, 2) as any as S.Schema<ListDevtoolBrowserTargetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDevtoolBrowserTargets",
+}));
+
+export type ListDevtoolBrowserTargetsBrowserRenderingDeprecatedError = CloudflareOpError;
+/** List targets. Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts. */
+export const listDevtoolBrowserTargetsBrowserRenderingDeprecated: API.OperationMethod<
+  ListDevtoolBrowserTargetsBrowserRenderingDeprecatedRequest,
+  ListDevtoolBrowserTargetsBrowserRenderingDeprecatedResponse,
+  ListDevtoolBrowserTargetsBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1648,
+    __c103,
+    0,
+  ) as any as S.Schema<ListDevtoolBrowserTargetsBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1442,
+    __c90,
+    2,
+  ) as any as S.Schema<ListDevtoolBrowserTargetsBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDevtoolBrowserTargetsBrowserRenderingDeprecated",
 }));
 
 export type ListDevtoolSessionError = CloudflareOpError;
@@ -3367,14 +9228,40 @@ export const listDevtoolSession: API.OperationMethod<
   ListDevtoolSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListDevtoolSessionRequest>,
-  output: __S(611, __c38, 3) as any as S.Schema<ListDevtoolSessionResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<ListDevtoolSessionRequest>,
+  output: __S(1682, __c105, 2) as any as S.Schema<ListDevtoolSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDevtoolSession",
+}));
+
+export type ListDevtoolSessionBrowserRenderingDeprecatedError = CloudflareOpError;
+/** List sessions. List active browser sessions. */
+export const listDevtoolSessionBrowserRenderingDeprecated: API.OperationMethod<
+  ListDevtoolSessionBrowserRenderingDeprecatedRequest,
+  ListDevtoolSessionBrowserRenderingDeprecatedResponse,
+  ListDevtoolSessionBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1696,
+    __c106,
+    0,
+  ) as any as S.Schema<ListDevtoolSessionBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1682,
+    __c105,
+    2,
+  ) as any as S.Schema<ListDevtoolSessionBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDevtoolSessionBrowserRenderingDeprecated",
 }));
 
 export type ScrapeQuickActionError = CloudflareOpError;
@@ -3385,14 +9272,40 @@ export const scrapeQuickAction: API.OperationMethod<
   ScrapeQuickActionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ScrapeQuickActionRequest>,
-  output: __S(628, __c39, 4) as any as S.Schema<ScrapeQuickActionResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<ScrapeQuickActionRequest>,
+  output: __S(1731, __c108, 3) as any as S.Schema<ScrapeQuickActionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ScrapeQuickAction",
+}));
+
+export type ScrapeQuickActionBrowserRenderingDeprecatedError = CloudflareOpError;
+/** Scrape elements. Get meta attributes like height, width, text and others of selected elements. */
+export const scrapeQuickActionBrowserRenderingDeprecated: API.OperationMethod<
+  ScrapeQuickActionBrowserRenderingDeprecatedRequest,
+  ScrapeQuickActionBrowserRenderingDeprecatedResponse,
+  ScrapeQuickActionBrowserRenderingDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1776,
+    __c111,
+    0,
+  ) as any as S.Schema<ScrapeQuickActionBrowserRenderingDeprecatedRequest>,
+  output: __S(
+    1731,
+    __c108,
+    3,
+  ) as any as S.Schema<ScrapeQuickActionBrowserRenderingDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ScrapeQuickActionBrowserRenderingDeprecated",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -3408,7 +9321,7 @@ function __c0(j: number): any {
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/activate/{target_id}",
               code: 200,
             }),
           )
@@ -3438,12 +9351,12 @@ function __c2(j: number): any {
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CloseDevtoolBrowserTargetRequest" });
+      ).annotate({ identifier: "ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest" });
   }
 }
 function __c3(j: number): any {
@@ -3452,29 +9365,597 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          expiresInMs: S.optional(S.Number),
+          guardrails: S.optional(__S(64, __c4, 0)),
+          mode: S.optional(S.String),
+          targetId: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/live_view",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewRequestGuardrails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          guardrails: S.optional(S.NullOr(__S(64, __c4, 0))),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewResponseOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          devtoolsFrontendUrl: S.String,
+          id: S.String,
+          options: __S(65, __c4, 1),
+          webSocketDebuggerUrl: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          expiresInMs: S.optional(S.Number),
+          guardrails: S.optional(__S(64, __c4, 0)),
+          mode: S.optional(S.String),
+          targetId: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          keepAlive: S.optional(S.Number.pipe(T.Query("keep_alive"))),
+          lab: S.optional(S.Boolean.pipe(T.Query())),
+          targets: S.optional(S.Boolean.pipe(T.Query())),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
+          recording: S.optional(S.Boolean.pipe(T.Query())),
+          guardrails: S.optional(__S(1824, __c114, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/browser",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          url: S.optional(S.String.pipe(T.Query())),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserTargetRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserTargetResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          url: S.optional(S.String.pipe(T.Query())),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDevtoolBrowserTargetBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
+          cookies: S.optional(__S(1126, __c70, 6)),
           emulateMediaType: S.optional(S.String),
-          excludeExternalLinks: S.optional(S.Boolean),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
+          interestingOnly: S.optional(S.Boolean),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          root: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-run/accessibilityTree",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionAccessibilityTreeRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: __S(209, __c13, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionAccessibilityTreeResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Boolean, S.String]);
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(194, __c12, 2)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          autocomplete: S.optional(S.NullOr(S.String)),
+          checked: S.optional(S.NullOr(__S(192, __c12, 0))),
+          children: S.optional(S.NullOr(__S(193, __c12, 1))),
+          description: S.optional(S.NullOr(S.String)),
+          disabled: S.optional(S.NullOr(S.Boolean)),
+          expanded: S.optional(S.NullOr(S.Boolean)),
+          focused: S.optional(S.NullOr(S.Boolean)),
+          haspopup: S.optional(S.NullOr(S.String)),
+          invalid: S.optional(S.NullOr(S.String)),
+          keyshortcuts: S.optional(S.NullOr(S.String)),
+          level: S.optional(S.NullOr(S.Number)),
+          modal: S.optional(S.NullOr(S.Boolean)),
+          multiline: S.optional(S.NullOr(S.Boolean)),
+          multiselectable: S.optional(S.NullOr(S.Boolean)),
+          name: S.optional(S.NullOr(S.String)),
+          orientation: S.optional(S.NullOr(S.String)),
+          pressed: S.optional(S.NullOr(__S(192, __c12, 0))),
+          readonly: S.optional(S.NullOr(S.Boolean)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          role: S.String,
+          roledescription: S.optional(S.NullOr(S.String)),
+          selected: S.optional(S.NullOr(S.Boolean)),
+          value: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          valuemax: S.optional(S.NullOr(S.Number)),
+          valuemin: S.optional(S.NullOr(S.Number)),
+          valuetext: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SerializedAXNode" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(194, __c12, 2));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          autocomplete: S.optional(S.NullOr(S.String)),
+          checked: S.optional(S.NullOr(__S(192, __c12, 0))),
+          children: S.optional(S.NullOr(__S(208, __c13, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          disabled: S.optional(S.NullOr(S.Boolean)),
+          expanded: S.optional(S.NullOr(S.Boolean)),
+          focused: S.optional(S.NullOr(S.Boolean)),
+          haspopup: S.optional(S.NullOr(S.String)),
+          invalid: S.optional(S.NullOr(S.String)),
+          keyshortcuts: S.optional(S.NullOr(S.String)),
+          level: S.optional(S.NullOr(S.Number)),
+          modal: S.optional(S.NullOr(S.Boolean)),
+          multiline: S.optional(S.NullOr(S.Boolean)),
+          multiselectable: S.optional(S.NullOr(S.Boolean)),
+          name: S.optional(S.NullOr(S.String)),
+          orientation: S.optional(S.NullOr(S.String)),
+          pressed: S.optional(S.NullOr(__S(192, __c12, 0))),
+          readonly: S.optional(S.NullOr(S.Boolean)),
+          required: S.optional(S.NullOr(S.Boolean)),
+          role: S.String,
+          roledescription: S.optional(S.NullOr(S.String)),
+          selected: S.optional(S.NullOr(S.Boolean)),
+          value: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          valuemax: S.optional(S.NullOr(S.Number)),
+          valuemin: S.optional(S.NullOr(S.Number)),
+          valuetext: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateQuickActionAccessibilityTreeResponseAccessibilityTree" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          interestingOnly: S.optional(S.Boolean),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          root: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/accessibilityTree",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({
+        identifier: "CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedRequest",
+      });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-run/content",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionContentRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/content",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionContentBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          customAi: S.optional(__S(1169, __c73, 1).pipe(T.Body("custom_ai"))),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          prompt: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          responseFormat: S.optional(__S(1170, __c73, 2).pipe(T.Body("response_format"))),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/json", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionJsonRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(288, __c18, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionJsonResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          targetId: S.String.pipe(T.Label("target_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/close/{target_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CloseDevtoolBrowserTargetRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          customAi: S.optional(__S(1169, __c73, 1).pipe(T.Body("custom_ai"))),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          prompt: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          responseFormat: S.optional(__S(1170, __c73, 2).pipe(T.Body("response_format"))),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/json",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionJsonBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          excludeExternalLinks: S.optional(S.Boolean),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
           visibleLinksOnly: S.optional(S.Boolean),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/links", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionLinksRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(1264, __c79, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionLinksResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          excludeExternalLinks: S.optional(S.Boolean),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          visibleLinksOnly: S.optional(S.Boolean),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3485,14 +9966,10 @@ function __c3(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionLinksRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(512, __c32, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionLinksResponse" });
+      ).annotate({ identifier: "CreateQuickActionLinksBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c4(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3501,24 +9978,64 @@ function __c4(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
+          cookies: S.optional(__S(1126, __c70, 6)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-run/markdown",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionMarkdownRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3529,10 +10046,10 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionMarkdownRequest" });
+      ).annotate({ identifier: "CreateQuickActionMarkdownBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c5(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,25 +10058,62 @@ function __c5(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
+          cookies: S.optional(__S(1126, __c70, 6)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
           html: S.optional(S.String),
-          pdfOptions: S.optional(__S(97, __c6, 1)),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/pdf", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionPdfRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3570,50 +10124,59 @@ function __c5(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionPdfRequest" });
+      ).annotate({ identifier: "CreateQuickActionPdfBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c6(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bottom: S.optional(__S(720, __c45, 0)),
-          left: S.optional(__S(720, __c45, 0)),
-          right: S.optional(__S(720, __c45, 0)),
-          top: S.optional(__S(720, __c45, 0)),
-        }),
-      ).annotate({ identifier: "CreateQuickActionPdfRequestPdfOptionsMargin" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayHeaderFooter: S.optional(S.Boolean),
-          footerTemplate: S.optional(S.String),
-          format: S.optional(S.String),
-          headerTemplate: S.optional(S.String),
-          height: S.optional(__S(720, __c45, 0)),
-          landscape: S.optional(S.Boolean),
-          margin: S.optional(__S(96, __c6, 0)),
-          omitBackground: S.optional(S.Boolean),
-          outline: S.optional(S.Boolean),
-          pageRanges: S.optional(S.String),
-          preferCSSPageSize: S.optional(S.Boolean),
-          printBackground: S.optional(S.Boolean),
-          scale: S.optional(S.Number),
-          tagged: S.optional(S.Boolean),
-          timeout: S.optional(S.Number),
-          width: S.optional(__S(720, __c45, 0)),
-        }),
-      ).annotate({ identifier: "CreateQuickActionPdfRequestPdfOptions" });
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          screenshotOptions: S.optional(__S(480, __c30, 0)),
+          scrollPage: S.optional(S.Boolean),
+          selector: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-run/screenshot",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionScreenshotRequest" });
   }
 }
-function __c7(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           captureBeyondViewport: S.optional(S.Boolean),
-          clip: S.optional(__S(128, __c8, 0)),
+          clip: S.optional(__S(1216, __c76, 0)),
           encoding: S.optional(S.String),
           fromSurface: S.optional(S.Boolean),
           fullPage: S.optional(S.Boolean),
@@ -3626,31 +10189,51 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          code: S.Number,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "CreateQuickActionScreenshotResponseError" });
+    case 2:
+      return S.Array(__S(481, __c30, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(482, __c30, 2))),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionScreenshotResponse" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
+          cookies: S.optional(__S(1126, __c70, 6)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          screenshotOptions: S.optional(__S(112, __c7, 0)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          screenshotOptions: S.optional(__S(480, __c30, 0)),
           scrollPage: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3661,92 +10244,183 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionScreenshotRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "CreateQuickActionScreenshotResponseError" });
-    case 3:
-      return S.Array(__S(114, __c7, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(115, __c7, 3))),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionScreenshotResponse" });
+      ).annotate({ identifier: "CreateQuickActionScreenshotBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c8(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.Number,
-          scale: S.optional(S.Number),
-          width: S.Number,
-          x: S.Number,
-          y: S.Number,
-        }),
-      ).annotate({ identifier: "CreateQuickActionScreenshotRequestScreenshotOptionsClip" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          captureBeyondViewport: S.optional(S.Boolean),
-          clip: S.optional(__S(128, __c8, 0)),
-          fromSurface: S.optional(S.Boolean),
-          fullPage: S.optional(S.Boolean),
-          omitBackground: S.optional(S.Boolean),
-          optimizeForSpeed: S.optional(S.Boolean),
-          quality: S.optional(S.Number),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateQuickActionSnapshotRequestScreenshotOptions" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
-          customAi: S.optional(__S(561, __c35, 1).pipe(T.Body("custom_ai"))),
-          elements: S.optional(__S(161, __c10, 1)),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          customAi: S.optional(__S(1169, __c73, 1).pipe(T.Body("custom_ai"))),
+          elements: S.optional(__S(1249, __c78, 1)),
           emulateMediaType: S.optional(S.String),
           excludeExternalLinks: S.optional(S.Boolean),
-          formats: S.optional(__S(532, __c33, 4)),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
+          formats: S.optional(__S(1104, __c69, 0)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
           html: S.optional(S.String),
           interestingOnly: S.optional(S.Boolean),
-          pdfOptions: S.optional(__S(97, __c6, 1)),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
           prompt: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          responseFormat: S.optional(__S(562, __c35, 2).pipe(T.Body("response_format"))),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          responseFormat: S.optional(__S(1170, __c73, 2).pipe(T.Body("response_format"))),
           root: S.optional(S.String),
-          screenshotOptions: S.optional(__S(144, __c9, 0)),
+          screenshotOptions: S.optional(__S(1232, __c77, 0)),
           scrollPage: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
+          viewport: S.optional(__S(1130, __c70, 10)),
           visibleLinksOnly: S.optional(S.Boolean),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-run/snapshot",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionSnapshotRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Unknown));
+    case 1:
+      return S.Union([__S(1184, __c74, 0), __S(528, __c33, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: S.optional(S.NullOr(__S(194, __c12, 2))),
+          content: S.optional(S.NullOr(S.String)),
+          json: S.optional(S.NullOr(__S(529, __c33, 1))),
+          links: S.optional(S.NullOr(__S(1264, __c79, 0))),
+          markdown: S.optional(S.NullOr(S.String)),
+          pdf: S.optional(S.NullOr(S.String)),
+          scrape: S.optional(S.NullOr(__S(547, __c34, 3))),
+          screenshot: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQuickActionSnapshotResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(561, __c35, 1),
+          height: S.optional(S.NullOr(S.Number)),
+          html: S.String,
+          left: S.Number,
+          text: S.optional(S.NullOr(S.String)),
+          top: S.Number,
+          width: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateQuickActionSnapshotResponseScrapeItemResult" });
+    case 1:
+      return S.Array(__S(544, __c34, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(545, __c34, 1),
+          selector: S.String,
+        }),
+      ).annotate({ identifier: "CreateQuickActionSnapshotResponseScrapeItem" });
+    case 3:
+      return S.Array(__S(546, __c34, 2));
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateQuickActionSnapshotResponseScrapeItemResultAttribute" });
+    case 1:
+      return S.Array(__S(560, __c35, 0));
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          targetId: S.String.pipe(T.Label("target_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CloseDevtoolBrowserTargetBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          customAi: S.optional(__S(1169, __c73, 1).pipe(T.Body("custom_ai"))),
+          elements: S.optional(__S(1249, __c78, 1)),
+          emulateMediaType: S.optional(S.String),
+          excludeExternalLinks: S.optional(S.Boolean),
+          formats: S.optional(__S(1104, __c69, 0)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          interestingOnly: S.optional(S.Boolean),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
+          prompt: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          responseFormat: S.optional(__S(1170, __c73, 2).pipe(T.Body("response_format"))),
+          root: S.optional(S.String),
+          screenshotOptions: S.optional(__S(1232, __c77, 0)),
+          scrollPage: S.optional(S.Boolean),
+          selector: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          visibleLinksOnly: S.optional(S.Boolean),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3757,71 +10431,45 @@ function __c9(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionSnapshotRequest" });
-    case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.Unknown));
-    case 3:
-      return S.Union([__S(576, __c36, 0), __S(146, __c9, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: __S(163, __c10, 3),
-          height: S.optional(S.NullOr(S.Number)),
-          html: S.String,
-          left: S.Number,
-          text: S.optional(S.NullOr(S.String)),
-          top: S.Number,
-          width: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CreateQuickActionSnapshotResponseScrapeItemResult" });
-    case 5:
-      return S.Array(__S(148, __c9, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(149, __c9, 5),
-          selector: S.String,
-        }),
-      ).annotate({ identifier: "CreateQuickActionSnapshotResponseScrapeItem" });
-    case 7:
-      return S.Array(__S(150, __c9, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          accessibilityTree: S.optional(S.NullOr(__S(738, __c46, 2))),
-          content: S.optional(S.NullOr(S.String)),
-          json: S.optional(S.NullOr(__S(147, __c9, 3))),
-          links: S.optional(S.NullOr(__S(512, __c32, 0))),
-          markdown: S.optional(S.NullOr(S.String)),
-          pdf: S.optional(S.NullOr(S.String)),
-          scrape: S.optional(S.NullOr(__S(151, __c9, 7))),
-          screenshot: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionSnapshotResponse" });
+      ).annotate({ identifier: "CreateQuickActionSnapshotBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c10(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          selector: S.String,
-        }),
-      ).annotate({ identifier: "CreateQuickActionSnapshotRequestElement" });
-    case 1:
-      return S.Array(__S(160, __c10, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "CreateQuickActionSnapshotResponseScrapeItemResultAttribute" });
-    case 3:
-      return S.Array(__S(162, __c10, 2));
+          accountId: S.String.pipe(T.Label("account_id")),
+          keepAlive: S.optional(S.Number.pipe(T.Query("keep_alive"))),
+          lab: S.optional(S.Boolean.pipe(T.Query())),
+          recording: S.optional(S.Boolean.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          code: S.String,
+          library: S.optional(S.String),
+          timeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/script", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateScriptRequest" });
   }
 }
-function __c11(j: number): any {
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number, S.Boolean, __S(1184, __c74, 0)]);
+    case 1:
+      return S.Array(__S(624, __c39, 0));
+    case 2:
+      return S.Union([S.String, S.Number, S.Boolean, __S(1184, __c74, 0), __S(625, __c39, 1)]);
+    case 3:
+      return S.suspend(() =>
+        __S(626, __c39, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateScriptResponse" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3843,24 +10491,89 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateScriptRequest" });
+      ).annotate({ identifier: "CreateScriptBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c12(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.Number, S.Boolean, __S(576, __c36, 0)]);
-    case 1:
-      return S.Array(__S(192, __c12, 0));
-    case 2:
-      return S.Union([S.String, S.Number, S.Boolean, __S(576, __c36, 0), __S(193, __c12, 1)]);
-    case 3:
       return S.suspend(() =>
-        __S(194, __c12, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateScriptResponse" });
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/browser-run/batch/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBatchRequest" });
   }
 }
-function __c13(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBatchResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/browser-rendering/batch/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBatchBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/browser-run/crawl/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteCrawlRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          jobId: S.String.pipe(T.Body("job_id")),
+          message: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteCrawlResponse" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3876,17 +10589,39 @@ function __c13(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteCrawlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          jobId: S.String.pipe(T.Body("job_id")),
-          message: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteCrawlResponse" });
+      ).annotate({ identifier: "DeleteCrawlBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c14(j: number): any {
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDevtoolBrowserRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDevtoolBrowserResponse" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3902,16 +10637,10 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDevtoolBrowserRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDevtoolBrowserResponse" });
+      ).annotate({ identifier: "DeleteDevtoolBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c15(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3926,7 +10655,7 @@ function __c15(j: number): any {
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/script/{session_id}",
+              uri: "/accounts/{account_id}/browser-run/script/{session_id}",
               code: 200,
             }),
           )
@@ -3934,98 +10663,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ExecuteScriptRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          jobId: S.String.pipe(T.Label("job_id")),
-          cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.Number.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/browser-rendering/crawl/{job_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCrawlRequest" });
-    case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(259, __c16, 3)));
-    case 2:
-      return S.Record(
-        S.String,
-        /*@__PURE__*/ S.suspend(() => __S(259, __c16, 3)),
-      );
-    case 3:
-      return S.Union([S.String, S.Number, S.Boolean, __S(257, __c16, 1), __S(258, __c16, 2)]);
-    case 4:
-      return S.Record(S.String, __S(259, __c16, 3));
-    case 5:
-      return S.Array(__S(259, __c16, 3));
-    case 6:
-      return S.Union([__S(260, __c16, 4), __S(261, __c16, 5), S.String]);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          lastModified: S.optional(S.NullOr(S.String)),
-          ogDescription: S.optional(S.NullOr(S.String).pipe(T.Body("og:description"))),
-          ogImage: S.optional(S.NullOr(S.String).pipe(T.Body("og:image"))),
-          ogSiteName: S.optional(S.NullOr(S.String).pipe(T.Body("og:site_name"))),
-          ogTitle: S.optional(S.NullOr(S.String).pipe(T.Body("og:title"))),
-          ogType: S.optional(S.NullOr(S.String).pipe(T.Body("og:type"))),
-          status: S.Number,
-          title: S.optional(S.NullOr(S.String)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "GetCrawlResponseRecordMetadata" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          html: S.optional(S.NullOr(S.String)),
-          id: S.Number,
-          json: S.optional(S.NullOr(__S(262, __c16, 6))),
-          markdown: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(263, __c16, 7))),
-          outcome: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "GetCrawlResponseRecord" });
-    case 9:
-      return S.Array(__S(264, __c16, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          origin: S.String,
-          state: S.String,
-          status: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "GetCrawlResponseRobot" });
-    case 11:
-      return S.Array(__S(266, __c16, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          browserSecondsUsed: S.Number,
-          cursor: S.optional(S.NullOr(S.Number)),
-          finished: S.Number,
-          id: S.String,
-          records: __S(265, __c16, 9),
-          robots: __S(267, __c16, 11),
-          skipped: S.Number,
-          status: S.String,
-          total: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCrawlResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4048,7 +10686,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ConnectDevtoolBrowserRequest" });
   }
 }
-function __c18(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -4056,7 +10694,329 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          code: S.String,
+          library: S.optional(S.String),
+          targetId: S.optional(S.String),
+          timeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/script/{session_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ExecuteScriptBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          status: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/batch/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBatchRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: S.optional(S.NullOr(__S(209, __c13, 1))),
+          cacheHit: S.optional(S.NullOr(S.Boolean)),
+          html: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          index: S.Number,
+          json: S.optional(S.NullOr(__S(901, __c56, 5))),
+          links: S.optional(S.NullOr(__S(1264, __c79, 0))),
+          markdown: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(__S(902, __c56, 6))),
+          outcome: S.optional(S.NullOr(S.String)),
+          pdf: S.optional(S.NullOr(__S(903, __c56, 7))),
+          scrape: S.optional(S.NullOr(__S(547, __c34, 3))),
+          screenshot: S.optional(S.NullOr(__S(903, __c56, 7))),
+          status: S.String,
+          taskId: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetBatchResponseRecord" });
+    case 1:
+      return S.Array(__S(880, __c55, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          browserSecondsUsed: S.Number,
+          cursor: S.optional(S.NullOr(S.String)),
+          deadlineAt: S.String,
+          expiresAt: S.optional(S.NullOr(S.String)),
+          finished: S.Number,
+          formats: __S(1104, __c69, 0),
+          id: S.String,
+          records: __S(881, __c55, 1),
+          robots: __S(905, __c56, 9),
+          status: S.String,
+          total: S.Number,
+          uniqueTasks: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBatchResponse" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(898, __c56, 2)));
+    case 1:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(898, __c56, 2)),
+      );
+    case 2:
+      return S.Union([S.String, S.Number, S.Boolean, __S(896, __c56, 0), __S(897, __c56, 1)]);
+    case 3:
+      return S.Record(S.String, __S(898, __c56, 2));
+    case 4:
+      return S.Array(__S(898, __c56, 2));
+    case 5:
+      return S.Union([__S(899, __c56, 3), __S(900, __c56, 4), S.String]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          lastModified: S.optional(S.NullOr(S.String)),
+          ogDescription: S.optional(S.NullOr(S.String).pipe(T.Body("og:description"))),
+          ogImage: S.optional(S.NullOr(S.String).pipe(T.Body("og:image"))),
+          ogSiteName: S.optional(S.NullOr(S.String).pipe(T.Body("og:site_name"))),
+          ogTitle: S.optional(S.NullOr(S.String).pipe(T.Body("og:title"))),
+          ogType: S.optional(S.NullOr(S.String).pipe(T.Body("og:type"))),
+          status: S.Number,
+          title: S.optional(S.NullOr(S.String)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetBatchResponseRecordMetadata" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String,
+          size: S.Number,
+        }),
+      ).annotate({ identifier: "GetBatchResponseRecordPdf" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.String,
+          state: S.String,
+          status: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "GetBatchResponseRobot" });
+    case 9:
+      return S.Array(__S(904, __c56, 8));
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          status: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/batch/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBatchBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          recordId: S.Number.pipe(T.Label("record_id")),
+          format: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/batch/{job_id}/records/{record_id}/{format}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBatchRecordRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          recordId: S.Number.pipe(T.Label("record_id")),
+          format: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/batch/{job_id}/records/{record_id}/{format}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBatchRecordBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/crawl/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCrawlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          browserSecondsUsed: S.Number,
+          cursor: S.optional(S.NullOr(S.Number)),
+          finished: S.Number,
+          id: S.String,
+          records: __S(977, __c61, 1),
+          robots: __S(905, __c56, 9),
+          skipped: S.Number,
+          status: S.String,
+          total: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCrawlResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: S.optional(S.NullOr(__S(209, __c13, 1))),
+          html: S.optional(S.NullOr(S.String)),
+          id: S.Number,
+          json: S.optional(S.NullOr(__S(901, __c56, 5))),
+          links: S.optional(S.NullOr(__S(1264, __c79, 0))),
+          markdown: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(__S(902, __c56, 6))),
+          outcome: S.optional(S.NullOr(S.String)),
+          pdf: S.optional(S.NullOr(__S(903, __c56, 7))),
+          scrape: S.optional(S.NullOr(__S(547, __c34, 3))),
+          screenshot: S.optional(S.NullOr(__S(903, __c56, 7))),
+          status: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetCrawlResponseRecord" });
+    case 1:
+      return S.Array(__S(976, __c61, 0));
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/crawl/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCrawlBrowserRenderingDeprecatedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          browserSecondsUsed: S.Number,
+          cursor: S.optional(S.NullOr(S.String)),
+          finished: S.Number,
+          id: S.String,
+          records: __S(977, __c61, 1),
+          robots: __S(905, __c56, 9),
+          skipped: S.Number,
+          status: S.String,
+          total: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCrawlBrowserRenderingDeprecatedResponse" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.String.pipe(T.Label("job_id")),
+          recordId: S.Number.pipe(T.Label("record_id")),
+          format: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/crawl/{job_id}/records/{record_id}/{format}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCrawlRecordRequest" });
+  }
+}
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4074,10 +11034,10 @@ function __c19(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCrawlRecordRequest" });
+      ).annotate({ identifier: "GetCrawlRecordBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c20(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4098,7 +11058,385 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetDevtoolBrowserPageRequest" });
   }
 }
-function __c21(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          browser: S.optional(S.String),
+          contentUse: S.optional(S.String),
+          crawlPurposes: S.optional(__S(1104, __c69, 0)),
+          formats: __S(1104, __c69, 0),
+          maxAge: S.optional(S.Number),
+          options: S.optional(__S(1072, __c67, 0)),
+          urls: __S(1075, __c67, 3),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/batch", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBatchRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          elements: S.optional(__S(1249, __c78, 1)),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          interestingOnly: S.optional(S.Boolean),
+          jsonOptions: S.optional(__S(1088, __c68, 0)),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          root: S.optional(S.String),
+          screenshotOptions: S.optional(__S(1232, __c77, 0)),
+          scrollPage: S.optional(S.Boolean),
+          selector: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          actionTimeout: S.optional(S.NullOr(S.Number)),
+          addScriptTag: S.optional(S.NullOr(__S(1121, __c70, 1))),
+          addStyleTag: S.optional(S.NullOr(__S(1123, __c70, 3))),
+          allowRequestPattern: S.optional(S.NullOr(__S(1264, __c79, 0))),
+          allowResourceTypes: S.optional(S.NullOr(__S(1104, __c69, 0))),
+          authenticate: S.optional(S.NullOr(__S(1124, __c70, 4))),
+          bestAttempt: S.optional(S.NullOr(S.Boolean)),
+          cookies: S.optional(S.NullOr(__S(1126, __c70, 6))),
+          elements: S.optional(S.NullOr(__S(1249, __c78, 1))),
+          emulateMediaType: S.optional(S.NullOr(S.String)),
+          gotoOptions: S.optional(S.NullOr(__S(1128, __c70, 8))),
+          interestingOnly: S.optional(S.NullOr(S.Boolean)),
+          jsonOptions: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          pdfOptions: S.optional(S.NullOr(__S(1201, __c75, 1))),
+          rejectRequestPattern: S.optional(S.NullOr(__S(1264, __c79, 0))),
+          rejectResourceTypes: S.optional(S.NullOr(__S(1104, __c69, 0))),
+          root: S.optional(S.NullOr(S.String)),
+          screenshotOptions: S.optional(S.NullOr(__S(1232, __c77, 0))),
+          scrollPage: S.optional(S.NullOr(S.Boolean)),
+          selector: S.optional(S.NullOr(S.String)),
+          setExtraHTTPHeaders: S.optional(S.NullOr(__S(1129, __c70, 9))),
+          setJavaScriptEnabled: S.optional(S.NullOr(S.Boolean)),
+          viewport: S.optional(S.NullOr(__S(1130, __c70, 10))),
+          waitForSelector: S.optional(S.NullOr(__S(1131, __c70, 11))),
+          waitForTimeout: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestUrlOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          maxAge: S.optional(S.Number),
+          options: S.optional(__S(1073, __c67, 1)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestUrl" });
+    case 3:
+      return S.Array(__S(1074, __c67, 2));
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customAi: S.optional(__S(1169, __c73, 1).pipe(T.Body("custom_ai"))),
+          prompt: S.optional(S.String),
+          responseFormat: S.optional(__S(1170, __c73, 2).pipe(T.Body("response_format"))),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsJsonOptions" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsAddScriptTagItem" });
+    case 1:
+      return S.Array(__S(1120, __c70, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsAddStyleTagItem" });
+    case 3:
+      return S.Array(__S(1122, __c70, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.String.pipe(T.SensitiveValue({})),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsAuthenticate" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          expires: S.optional(S.Number),
+          httpOnly: S.optional(S.Boolean),
+          name: S.String,
+          partitionKey: S.optional(S.String),
+          path: S.optional(S.String),
+          priority: S.optional(S.String),
+          sameParty: S.optional(S.Boolean),
+          sameSite: S.optional(S.String),
+          secure: S.optional(S.Boolean),
+          sourcePort: S.optional(S.Number),
+          sourceScheme: S.optional(S.String),
+          url: S.optional(S.String),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsCookie" });
+    case 6:
+      return S.Array(__S(1125, __c70, 5));
+    case 7:
+      return S.Union([S.String, S.String, S.String, S.String, __S(1104, __c69, 0)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          referer: S.optional(S.String),
+          referrerPolicy: S.optional(S.String),
+          timeout: S.optional(S.Number),
+          waitUntil: S.optional(__S(1127, __c70, 7)),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsGotoOptions" });
+    case 9:
+      return S.Record(S.String, S.String);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          deviceScaleFactor: S.optional(S.Number),
+          hasTouch: S.optional(S.Boolean),
+          height: S.Number,
+          isLandscape: S.optional(S.Boolean),
+          isMobile: S.optional(S.Boolean),
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsViewport" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          hidden: S.optional(S.Boolean),
+          selector: S.String,
+          timeout: S.optional(S.Number),
+          visible: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsWaitForSelector" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBatchResponse" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authorization: S.optional(S.String),
+          model: S.String,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsJsonOptionsCustomAiItem" });
+    case 1:
+      return S.Array(__S(1168, __c73, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          jsonSchema: S.optional(S.NullOr(__S(1184, __c74, 0)).pipe(T.Body("json_schema"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsJsonOptionsResponseFormat" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bottom: S.optional(__S(1136, __c71, 0)),
+          left: S.optional(__S(1136, __c71, 0)),
+          right: S.optional(__S(1136, __c71, 0)),
+          top: S.optional(__S(1136, __c71, 0)),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsPdfOptionsMargin" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          displayHeaderFooter: S.optional(S.Boolean),
+          footerTemplate: S.optional(S.String),
+          format: S.optional(S.String),
+          headerTemplate: S.optional(S.String),
+          height: S.optional(__S(1136, __c71, 0)),
+          landscape: S.optional(S.Boolean),
+          margin: S.optional(__S(1200, __c75, 0)),
+          omitBackground: S.optional(S.Boolean),
+          outline: S.optional(S.Boolean),
+          pageRanges: S.optional(S.String),
+          preferCSSPageSize: S.optional(S.Boolean),
+          printBackground: S.optional(S.Boolean),
+          scale: S.optional(S.Number),
+          tagged: S.optional(S.Boolean),
+          timeout: S.optional(S.Number),
+          width: S.optional(__S(1136, __c71, 0)),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsPdfOptions" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          height: S.Number,
+          scale: S.optional(S.Number),
+          width: S.Number,
+          x: S.Number,
+          y: S.Number,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsScreenshotOptionsClip" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          captureBeyondViewport: S.optional(S.Boolean),
+          clip: S.optional(__S(1216, __c76, 0)),
+          fromSurface: S.optional(S.Boolean),
+          fullPage: S.optional(S.Boolean),
+          omitBackground: S.optional(S.Boolean),
+          optimizeForSpeed: S.optional(S.Boolean),
+          quality: S.optional(S.Number),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsScreenshotOptions" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          selector: S.String,
+        }),
+      ).annotate({ identifier: "CreateBatchRequestOptionsElement" });
+    case 1:
+      return S.Array(__S(1248, __c78, 0));
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolBrowserProtocolRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          commands: S.optional(S.NullOr(__S(1312, __c82, 0))),
+          dependencies: S.optional(S.NullOr(__S(1264, __c79, 0))),
+          domain: S.String,
+          events: S.optional(S.NullOr(__S(1312, __c82, 0))),
+          experimental: S.optional(S.NullOr(S.Boolean)),
+          types: S.optional(S.NullOr(__S(1312, __c82, 0))),
+        }),
+      ).annotate({ identifier: "GetDevtoolBrowserProtocolResponseDomain" });
+    case 1:
+      return S.Array(__S(1296, __c81, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          major: S.String,
+          minor: S.String,
+        }),
+      ).annotate({ identifier: "GetDevtoolBrowserProtocolResponseVersion" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          domains: __S(1297, __c81, 1),
+          version: S.optional(S.NullOr(__S(1298, __c81, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolBrowserProtocolResponse" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(288, __c18, 0));
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4114,43 +11452,30 @@ function __c21(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolBrowserProtocolRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          commands: S.optional(S.NullOr(__S(352, __c22, 0))),
-          dependencies: S.optional(S.NullOr(__S(512, __c32, 0))),
-          domain: S.String,
-          events: S.optional(S.NullOr(__S(352, __c22, 0))),
-          experimental: S.optional(S.NullOr(S.Boolean)),
-          types: S.optional(S.NullOr(__S(352, __c22, 0))),
-        }),
-      ).annotate({ identifier: "GetDevtoolBrowserProtocolResponseDomain" });
-    case 2:
-      return S.Array(__S(337, __c21, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          major: S.String,
-          minor: S.String,
-        }),
-      ).annotate({ identifier: "GetDevtoolBrowserProtocolResponseVersion" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          domains: __S(338, __c21, 2),
-          version: S.optional(S.NullOr(__S(339, __c21, 3))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolBrowserProtocolResponse" });
+      ).annotate({ identifier: "GetDevtoolBrowserProtocolBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c22(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(784, __c49, 0));
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          targetId: S.String.pipe(T.Label("target_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list/{target_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolBrowserTargetRequest" });
   }
 }
-function __c23(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4167,10 +11492,44 @@ function __c23(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolBrowserTargetRequest" });
+      ).annotate({ identifier: "GetDevtoolBrowserTargetBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c24(j: number): any {
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/version",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolBrowserVersionRequest" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          browser: S.String.pipe(T.Body("Browser")),
+          protocolVersion: S.String.pipe(T.Body("Protocol-Version")),
+          userAgent: S.String.pipe(T.Body("User-Agent")),
+          v8Version: S.String.pipe(T.Body("V8-Version")),
+          webKitVersion: S.String.pipe(T.Body("WebKit-Version")),
+          webSocketDebuggerUrl: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolBrowserVersionResponse" });
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4186,21 +11545,52 @@ function __c24(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolBrowserVersionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          browser: S.String.pipe(T.Body("Browser")),
-          protocolVersion: S.String.pipe(T.Body("Protocol-Version")),
-          userAgent: S.String.pipe(T.Body("User-Agent")),
-          v8Version: S.String.pipe(T.Body("V8-Version")),
-          webKitVersion: S.String.pipe(T.Body("WebKit-Version")),
-          webSocketDebuggerUrl: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolBrowserVersionResponse" });
+      ).annotate({ identifier: "GetDevtoolBrowserVersionBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c25(j: number): any {
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolJsonRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetDevtoolJsonResponseResultItem" });
+    case 1:
+      return S.Array(__S(1440, __c90, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(1441, __c90, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolJsonResponse" });
+  }
+}
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4217,32 +11607,10 @@ function __c25(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolJsonRequest" });
+      ).annotate({ identifier: "GetDevtoolJsonBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          title: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetDevtoolJsonResponseResultItem" });
-    case 1:
-      return S.Array(__S(416, __c26, 0));
-    case 2:
-      return S.suspend(() =>
-        __S(417, __c26, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDevtoolJsonResponse" });
-  }
-}
-function __c27(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4253,13 +11621,17 @@ function __c27(j: number): any {
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/browser-rendering/devtools/session/{session_id}",
+              uri: "/accounts/{account_id}/browser-run/devtools/session/{session_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDevtoolSessionRequest" });
-    case 1:
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           closeReason: S.optional(S.NullOr(S.Number)),
@@ -4277,7 +11649,84 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetDevtoolSessionResponse" });
   }
 }
-function __c28(j: number): any {
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-rendering/devtools/session/{session_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDevtoolSessionBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          browser: S.optional(S.String),
+          contentUse: S.optional(S.String),
+          crawlPurposes: S.optional(__S(1104, __c69, 0)),
+          formats: __S(1104, __c69, 0),
+          maxAge: S.optional(S.Number),
+          options: S.optional(__S(1072, __c67, 0)),
+          urls: __S(1075, __c67, 3),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/batch",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBatchBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/recording/{session_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordingRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(1312, __c82, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.Number,
+          events: __S(1552, __c97, 0),
+          sessionId: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordingResponse" });
+  }
+}
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4293,20 +11742,31 @@ function __c28(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRecordingRequest" });
-    case 1:
-      return S.Record(S.String, __S(352, __c22, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          duration: S.Number,
-          events: __S(449, __c28, 1),
-          sessionId: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRecordingResponse" });
+      ).annotate({ identifier: "GetRecordingBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c29(j: number): any {
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          format: S.optional(S.String.pipe(T.Query())),
+          target: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/recording/{session_id}/network",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordingNetworkRequest" });
+  }
+}
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4324,10 +11784,10 @@ function __c29(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRecordingNetworkRequest" });
+      ).annotate({ identifier: "GetRecordingNetworkBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c30(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4349,200 +11809,27 @@ function __c30(j: number): any {
       ).annotate({ identifier: "LaunchDevtoolBrowserRequest" });
   }
 }
-function __c31(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customAi: S.optional(__S(561, __c35, 1).pipe(T.Body("custom_ai"))),
-          prompt: S.optional(S.String),
-          responseFormat: S.optional(__S(562, __c35, 2).pipe(T.Body("response_format"))),
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestJsonOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          excludePatterns: S.optional(__S(512, __c32, 0)),
-          includeExternalLinks: S.optional(S.Boolean),
-          includePatterns: S.optional(__S(512, __c32, 0)),
-          includeSubdomains: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestOptions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
-          bestAttempt: S.optional(S.Boolean),
-          browser: S.optional(S.String),
-          contentUse: S.optional(S.String),
-          cookies: S.optional(__S(535, __c33, 7)),
-          crawlPurposes: S.optional(__S(532, __c33, 4)),
-          depth: S.optional(S.Number),
-          emulateMediaType: S.optional(S.String),
-          formats: S.optional(__S(532, __c33, 4)),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
-          jsonOptions: S.optional(__S(496, __c31, 0)),
-          limit: S.optional(S.Number),
-          maxAge: S.optional(S.Number),
-          modifiedSince: S.optional(S.Number),
-          options: S.optional(__S(497, __c31, 1)),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          render: S.optional(S.Boolean),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
-          setJavaScriptEnabled: S.optional(S.Boolean),
-          source: S.optional(S.String),
-          url: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
-          waitForTimeout: S.optional(S.Number),
+          sessionId: S.String.pipe(T.Label("session_id")),
+          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/crawl",
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCrawlRequest" });
+      ).annotate({ identifier: "ListDevtoolBrowserTargetsRequest" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.String),
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestAddScriptTagItem" });
-    case 1:
-      return S.Array(__S(528, __c33, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestAddStyleTagItem" });
-    case 3:
-      return S.Array(__S(530, __c33, 2));
-    case 4:
-      return S.Array(S.String);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          password: S.String.pipe(T.SensitiveValue({})),
-          username: S.String,
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestAuthenticate" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.optional(S.String),
-          expires: S.optional(S.Number),
-          httpOnly: S.optional(S.Boolean),
-          name: S.String,
-          partitionKey: S.optional(S.String),
-          path: S.optional(S.String),
-          priority: S.optional(S.String),
-          sameParty: S.optional(S.Boolean),
-          sameSite: S.optional(S.String),
-          secure: S.optional(S.Boolean),
-          sourcePort: S.optional(S.Number),
-          sourceScheme: S.optional(S.String),
-          url: S.optional(S.String),
-          value: S.String,
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestCookie" });
-    case 7:
-      return S.Array(__S(534, __c33, 6));
-    case 8:
-      return S.Union([S.String, S.String, S.String, S.String, __S(532, __c33, 4)]);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(536, __c33, 8)),
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestGotoOptions" });
-    case 10:
-      return S.Record(S.String, S.String);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          deviceScaleFactor: S.optional(S.Number),
-          hasTouch: S.optional(S.Boolean),
-          height: S.Number,
-          isLandscape: S.optional(S.Boolean),
-          isMobile: S.optional(S.Boolean),
-          width: S.Number,
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestViewport" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          hidden: S.optional(S.Boolean),
-          selector: S.String,
-          timeout: S.optional(S.Number),
-          visible: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestWaitForSelector" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCrawlResponse" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authorization: S.optional(S.String),
-          model: S.String,
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestJsonOptionsCustomAiItem" });
-    case 1:
-      return S.Array(__S(560, __c35, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          jsonSchema: S.optional(S.NullOr(__S(576, __c36, 0)).pipe(T.Body("json_schema"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreateCrawlRequestJsonOptionsResponseFormat" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c37(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4559,10 +11846,56 @@ function __c37(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDevtoolBrowserTargetsRequest" });
+      ).annotate({ identifier: "ListDevtoolBrowserTargetsBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c38(j: number): any {
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/browser-run/devtools/session",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDevtoolSessionRequest" });
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          closeReason: S.optional(S.NullOr(S.Number)),
+          closeReasonText: S.optional(S.NullOr(S.String)),
+          connectionEndTime: S.optional(S.NullOr(S.Number)),
+          connectionId: S.optional(S.NullOr(S.String)),
+          connectionStartTime: S.optional(S.NullOr(S.Number)),
+          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
+          endTime: S.optional(S.NullOr(S.Number)),
+          lastUpdated: S.optional(S.NullOr(S.Number)),
+          sessionId: S.String,
+          startTime: S.optional(S.NullOr(S.Number)),
+          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListDevtoolSessionResponseResultItem" });
+    case 1:
+      return S.Array(__S(1680, __c105, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(1681, __c105, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDevtoolSessionResponse" });
+  }
+}
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4579,32 +11912,10 @@ function __c38(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDevtoolSessionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          closeReason: S.optional(S.NullOr(S.Number)),
-          closeReasonText: S.optional(S.NullOr(S.String)),
-          connectionEndTime: S.optional(S.NullOr(S.Number)),
-          connectionId: S.optional(S.NullOr(S.String)),
-          connectionStartTime: S.optional(S.NullOr(S.Number)),
-          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
-          endTime: S.optional(S.NullOr(S.Number)),
-          lastUpdated: S.optional(S.NullOr(S.Number)),
-          sessionId: S.String,
-          startTime: S.optional(S.NullOr(S.Number)),
-          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ListDevtoolSessionResponseResultItem" });
-    case 2:
-      return S.Array(__S(609, __c38, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(610, __c38, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDevtoolSessionResponse" });
+      ).annotate({ identifier: "ListDevtoolSessionBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c39(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4613,25 +11924,157 @@ function __c39(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           browser: S.optional(S.String.pipe(T.Query())),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
-          elements: __S(161, __c10, 1),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          elements: __S(1249, __c78, 1),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           url: S.optional(S.String),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/scrape", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ScrapeQuickActionRequest" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(561, __c35, 1),
+          height: S.Number,
+          html: S.String,
+          left: S.Number,
+          text: S.String,
+          top: S.Number,
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "ScrapeQuickActionResponseResultItemResults" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(1728, __c108, 0),
+          selector: S.String,
+        }),
+      ).annotate({ identifier: "ScrapeQuickActionResponseResultItem" });
+    case 2:
+      return S.Array(__S(1729, __c108, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(1730, __c108, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ScrapeQuickActionResponse" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          browser: S.optional(S.String),
+          contentUse: S.optional(S.String),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          crawlPurposes: S.optional(__S(1104, __c69, 0)),
+          depth: S.optional(S.Number),
+          elements: S.optional(__S(1249, __c78, 1)),
+          emulateMediaType: S.optional(S.String),
+          formats: S.optional(__S(1104, __c69, 0)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          interestingOnly: S.optional(S.Boolean),
+          jsonOptions: S.optional(__S(1088, __c68, 0)),
+          limit: S.optional(S.Number),
+          maxAge: S.optional(S.Number),
+          modifiedSince: S.optional(S.Number),
+          options: S.optional(__S(1760, __c110, 0)),
+          ownedZoneCrawl: S.optional(S.Boolean),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          render: S.optional(S.Boolean),
+          root: S.optional(S.String),
+          screenshotOptions: S.optional(__S(1232, __c77, 0)),
+          scrollPage: S.optional(S.Boolean),
+          selector: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          url: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/browser-run/crawl", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCrawlRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          excludePatterns: S.optional(__S(1264, __c79, 0)),
+          includeExternalLinks: S.optional(S.Boolean),
+          includePatterns: S.optional(__S(1264, __c79, 0)),
+          includeSubdomains: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateCrawlRequestOptions" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          browser: S.optional(S.String.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          elements: __S(1249, __c78, 1),
+          emulateMediaType: S.optional(S.String),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          html: S.optional(S.String),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4642,44 +12085,69 @@ function __c39(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScrapeQuickActionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: __S(163, __c10, 3),
-          height: S.Number,
-          html: S.String,
-          left: S.Number,
-          text: S.String,
-          top: S.Number,
-          width: S.Number,
-        }),
-      ).annotate({ identifier: "ScrapeQuickActionResponseResultItemResults" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(625, __c39, 1),
-          selector: S.String,
-        }),
-      ).annotate({ identifier: "ScrapeQuickActionResponseResultItem" });
-    case 3:
-      return S.Array(__S(626, __c39, 2));
-    case 4:
-      return S.suspend(() =>
-        __S(627, __c39, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScrapeQuickActionResponse" });
+      ).annotate({ identifier: "ScrapeQuickActionBrowserRenderingDeprecatedRequest" });
   }
 }
-function __c40(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedDomainSets: S.optional(__S(512, __c32, 0)),
-          allowedDomains: S.optional(__S(512, __c32, 0)),
-        }),
-      ).annotate({ identifier: "CreateDevtoolBrowserRequestGuardrails" });
-    case 1:
+          accountId: S.String.pipe(T.Label("account_id")),
+          cacheTTL: S.optional(S.Number.pipe(T.Query())),
+          actionTimeout: S.optional(S.Number),
+          addScriptTag: S.optional(__S(1121, __c70, 1)),
+          addStyleTag: S.optional(__S(1123, __c70, 3)),
+          allowRequestPattern: S.optional(__S(1264, __c79, 0)),
+          allowResourceTypes: S.optional(__S(1104, __c69, 0)),
+          authenticate: S.optional(__S(1124, __c70, 4)),
+          bestAttempt: S.optional(S.Boolean),
+          browser: S.optional(S.String),
+          contentUse: S.optional(S.String),
+          cookies: S.optional(__S(1126, __c70, 6)),
+          crawlPurposes: S.optional(__S(1104, __c69, 0)),
+          depth: S.optional(S.Number),
+          elements: S.optional(__S(1249, __c78, 1)),
+          emulateMediaType: S.optional(S.String),
+          formats: S.optional(__S(1104, __c69, 0)),
+          gotoOptions: S.optional(__S(1128, __c70, 8)),
+          interestingOnly: S.optional(S.Boolean),
+          jsonOptions: S.optional(__S(1088, __c68, 0)),
+          limit: S.optional(S.Number),
+          maxAge: S.optional(S.Number),
+          modifiedSince: S.optional(S.Number),
+          options: S.optional(__S(1760, __c110, 0)),
+          ownedZoneCrawl: S.optional(S.Boolean),
+          pdfOptions: S.optional(__S(1201, __c75, 1)),
+          rejectRequestPattern: S.optional(__S(1264, __c79, 0)),
+          rejectResourceTypes: S.optional(__S(1104, __c69, 0)),
+          render: S.optional(S.Boolean),
+          root: S.optional(S.String),
+          screenshotOptions: S.optional(__S(1232, __c77, 0)),
+          scrollPage: S.optional(S.Boolean),
+          selector: S.optional(S.String),
+          setExtraHTTPHeaders: S.optional(__S(1129, __c70, 9)),
+          setJavaScriptEnabled: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          url: S.optional(S.String),
+          viewport: S.optional(__S(1130, __c70, 10)),
+          waitForSelector: S.optional(__S(1131, __c70, 11)),
+          waitForTimeout: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/browser-rendering/crawl",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCrawlBrowserRenderingDeprecatedRequest" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -4688,329 +12156,37 @@ function __c40(j: number): any {
           targets: S.optional(S.Boolean.pipe(T.Query())),
           liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
           recording: S.optional(S.Boolean.pipe(T.Query())),
-          guardrails: S.optional(__S(640, __c40, 0)),
+          guardrails: S.optional(__S(1824, __c114, 0)),
         })
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/devtools/browser",
+              uri: "/accounts/{account_id}/browser-run/devtools/browser",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDevtoolBrowserRequest" });
-    case 2:
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowedDomainSets: S.optional(__S(1264, __c79, 0)),
+          allowedDomains: S.optional(__S(1264, __c79, 0)),
+          deniedDomainSets: S.optional(__S(1264, __c79, 0)),
+          deniedDomains: S.optional(__S(1264, __c79, 0)),
+        }),
+      ).annotate({ identifier: "CreateDevtoolBrowserRequestGuardrails" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
           webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDevtoolBrowserResponse" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewRequestGuardrails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          sessionId: S.String.pipe(T.Label("session_id")),
-          expiresInMs: S.optional(S.Number),
-          guardrails: S.optional(__S(656, __c41, 0)),
-          mode: S.optional(S.String),
-          targetId: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          guardrails: S.optional(S.NullOr(__S(656, __c41, 0))),
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewResponseOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          devtoolsFrontendUrl: S.String,
-          id: S.String,
-          options: __S(658, __c41, 2),
-          webSocketDebuggerUrl: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDevtoolBrowserLiveViewResponse" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          sessionId: S.String.pipe(T.Label("session_id")),
-          url: S.optional(S.String.pipe(T.Query())),
-          liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDevtoolBrowserTargetRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          devtoolsFrontendUrl: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          title: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          webSocketDebuggerUrl: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDevtoolBrowserTargetResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          browser: S.optional(S.String.pipe(T.Query())),
-          actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
-          bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
-          emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
-          html: S.optional(S.String),
-          interestingOnly: S.optional(S.Boolean),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          root: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
-          setJavaScriptEnabled: S.optional(S.Boolean),
-          url: S.optional(S.String),
-          userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
-          waitForTimeout: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/accessibilityTree",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionAccessibilityTreeRequest" });
-    case 1:
-      return S.Array(__S(738, __c46, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          autocomplete: S.optional(S.NullOr(S.String)),
-          checked: S.optional(S.NullOr(__S(736, __c46, 0))),
-          children: S.optional(S.NullOr(__S(705, __c44, 1))),
-          description: S.optional(S.NullOr(S.String)),
-          disabled: S.optional(S.NullOr(S.Boolean)),
-          expanded: S.optional(S.NullOr(S.Boolean)),
-          focused: S.optional(S.NullOr(S.Boolean)),
-          haspopup: S.optional(S.NullOr(S.String)),
-          invalid: S.optional(S.NullOr(S.String)),
-          keyshortcuts: S.optional(S.NullOr(S.String)),
-          level: S.optional(S.NullOr(S.Number)),
-          modal: S.optional(S.NullOr(S.Boolean)),
-          multiline: S.optional(S.NullOr(S.Boolean)),
-          multiselectable: S.optional(S.NullOr(S.Boolean)),
-          name: S.optional(S.NullOr(S.String)),
-          orientation: S.optional(S.NullOr(S.String)),
-          pressed: S.optional(S.NullOr(__S(736, __c46, 0))),
-          readonly: S.optional(S.NullOr(S.Boolean)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          role: S.String,
-          roledescription: S.optional(S.NullOr(S.String)),
-          selected: S.optional(S.NullOr(S.Boolean)),
-          value: S.optional(S.NullOr(__S(720, __c45, 0))),
-          valuemax: S.optional(S.NullOr(S.Number)),
-          valuemin: S.optional(S.NullOr(S.Number)),
-          valuetext: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateQuickActionAccessibilityTreeResponseAccessibilityTree" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accessibilityTree: __S(706, __c44, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionAccessibilityTreeResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.String, S.Number]);
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.Boolean, S.String]);
-    case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(738, __c46, 2)));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          autocomplete: S.optional(S.NullOr(S.String)),
-          checked: S.optional(S.NullOr(__S(736, __c46, 0))),
-          children: S.optional(S.NullOr(__S(737, __c46, 1))),
-          description: S.optional(S.NullOr(S.String)),
-          disabled: S.optional(S.NullOr(S.Boolean)),
-          expanded: S.optional(S.NullOr(S.Boolean)),
-          focused: S.optional(S.NullOr(S.Boolean)),
-          haspopup: S.optional(S.NullOr(S.String)),
-          invalid: S.optional(S.NullOr(S.String)),
-          keyshortcuts: S.optional(S.NullOr(S.String)),
-          level: S.optional(S.NullOr(S.Number)),
-          modal: S.optional(S.NullOr(S.Boolean)),
-          multiline: S.optional(S.NullOr(S.Boolean)),
-          multiselectable: S.optional(S.NullOr(S.Boolean)),
-          name: S.optional(S.NullOr(S.String)),
-          orientation: S.optional(S.NullOr(S.String)),
-          pressed: S.optional(S.NullOr(__S(736, __c46, 0))),
-          readonly: S.optional(S.NullOr(S.Boolean)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          role: S.String,
-          roledescription: S.optional(S.NullOr(S.String)),
-          selected: S.optional(S.NullOr(S.Boolean)),
-          value: S.optional(S.NullOr(__S(720, __c45, 0))),
-          valuemax: S.optional(S.NullOr(S.Number)),
-          valuemin: S.optional(S.NullOr(S.Number)),
-          valuetext: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SerializedAXNode" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          browser: S.optional(S.String.pipe(T.Query())),
-          actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
-          bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
-          emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
-          html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
-          setJavaScriptEnabled: S.optional(S.Boolean),
-          url: S.optional(S.String),
-          userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
-          waitForTimeout: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/content",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionContentRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cacheTTL: S.optional(S.Number.pipe(T.Query())),
-          browser: S.optional(S.String.pipe(T.Query())),
-          actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(529, __c33, 1)),
-          addStyleTag: S.optional(__S(531, __c33, 3)),
-          allowRequestPattern: S.optional(__S(512, __c32, 0)),
-          allowResourceTypes: S.optional(__S(532, __c33, 4)),
-          authenticate: S.optional(__S(533, __c33, 5)),
-          bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(535, __c33, 7)),
-          customAi: S.optional(__S(561, __c35, 1).pipe(T.Body("custom_ai"))),
-          emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(537, __c33, 9)),
-          html: S.optional(S.String),
-          prompt: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(512, __c32, 0)),
-          rejectResourceTypes: S.optional(__S(532, __c33, 4)),
-          responseFormat: S.optional(__S(562, __c35, 2).pipe(T.Body("response_format"))),
-          setExtraHTTPHeaders: S.optional(__S(538, __c33, 10)),
-          setJavaScriptEnabled: S.optional(S.Boolean),
-          url: S.optional(S.String),
-          userAgent: S.optional(S.String),
-          viewport: S.optional(__S(539, __c33, 11)),
-          waitForSelector: S.optional(__S(540, __c33, 12)),
-          waitForTimeout: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/browser-rendering/json",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionJsonRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(784, __c49, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQuickActionJsonResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

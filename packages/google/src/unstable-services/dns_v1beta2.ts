@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -124,25 +124,14 @@ export interface CancelOperationsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export type StringList = Array<string>;
-export type RRSetRoutingPolicyLoadBalancerTargetIpProtocolEnum = "undefined" | "tcp" | "udp";
 export type RRSetRoutingPolicyLoadBalancerTargetLoadBalancerTypeEnum =
   | "none"
   | "globalL7ilb"
   | "regionalL4ilb"
   | "regionalL7ilb";
+export type RRSetRoutingPolicyLoadBalancerTargetIpProtocolEnum = "undefined" | "tcp" | "udp";
 /** The configuration for an individual load balancer to health check. */
 export interface RRSetRoutingPolicyLoadBalancerTarget {
-  /** The protocol of the load balancer to health check. */
-  ipProtocol?: RRSetRoutingPolicyLoadBalancerTargetIpProtocolEnum | (string & {}) | undefined;
-  /** The region in which the load balancer is located. */
-  region?: string | undefined;
-  /** The frontend IP address of the load balancer to health check. */
-  ipAddress?: string | undefined;
-  /** The fully qualified URL of the network that the load balancer is attached to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}`. */
-  networkUrl?: string | undefined;
-  kind?: string | undefined;
-  /** The configured port of the load balancer. */
-  port?: string | undefined;
   /** The project ID in which the load balancer is located. */
   project?: string | undefined;
   /** The type of load balancer specified by this target. This value must match the configuration of the load balancer located at the LoadBalancerTarget's IP address, port, and region. Use the following: - *regionalL4ilb*: for a regional internal passthrough Network Load Balancer. - *regionalL7ilb*: for a regional internal Application Load Balancer. - *globalL7ilb*: for a global internal Application Load Balancer. */
@@ -150,6 +139,17 @@ export interface RRSetRoutingPolicyLoadBalancerTarget {
     | RRSetRoutingPolicyLoadBalancerTargetLoadBalancerTypeEnum
     | (string & {})
     | undefined;
+  kind?: string | undefined;
+  /** The frontend IP address of the load balancer to health check. */
+  ipAddress?: string | undefined;
+  /** The configured port of the load balancer. */
+  port?: string | undefined;
+  /** The region in which the load balancer is located. */
+  region?: string | undefined;
+  /** The protocol of the load balancer to health check. */
+  ipProtocol?: RRSetRoutingPolicyLoadBalancerTargetIpProtocolEnum | (string & {}) | undefined;
+  /** The fully qualified URL of the network that the load balancer is attached to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}`. */
+  networkUrl?: string | undefined;
 }
 export type RRSetRoutingPolicyLoadBalancerTargetList = Array<RRSetRoutingPolicyLoadBalancerTarget>;
 /** HealthCheckTargets describes endpoints to health-check when responding to Routing Policy queries. Only the healthy endpoints will be included in the response. Set either `internal_load_balancer` or `external_endpoints`. Do not set both. */
@@ -161,12 +161,12 @@ export interface RRSetRoutingPolicyHealthCheckTargets {
 }
 /** ResourceRecordSet data for one geo location. */
 export interface RRSetRoutingPolicyGeoPolicyGeoPolicyItem {
-  kind?: string | undefined;
   /** The geo-location granularity is a GCP region. This location string should correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-east1", etc. */
   location?: string | undefined;
+  kind?: string | undefined;
+  rrdatas?: StringList | undefined;
   /** For A and AAAA types only. Endpoints to return in the query result only if they are healthy. These can be specified along with `rrdata` within this item. */
   healthCheckedTargets?: RRSetRoutingPolicyHealthCheckTargets | undefined;
-  rrdatas?: StringList | undefined;
   /** DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. */
   signatureRrdatas?: StringList | undefined;
 }
@@ -174,9 +174,9 @@ export type RRSetRoutingPolicyGeoPolicyGeoPolicyItemList =
   Array<RRSetRoutingPolicyGeoPolicyGeoPolicyItem>;
 /** Configures a `RRSetRoutingPolicy` that routes based on the geo location of the querying user. */
 export interface RRSetRoutingPolicyGeoPolicy {
+  kind?: string | undefined;
   /** The primary geo routing configuration. If there are multiple items with the same location, an error is returned instead. */
   items?: RRSetRoutingPolicyGeoPolicyGeoPolicyItemList | undefined;
-  kind?: string | undefined;
   /** Without fencing, if health check fails for all configured items in the current geo bucket, we failover to the next nearest geo bucket. With fencing, if health checking is enabled, as long as some targets in the current geo bucket are healthy, we return only the healthy targets. However, if all targets are unhealthy, we don't failover to the next nearest bucket; instead, we return all the items in the current bucket even when all targets are unhealthy. */
   enableFencing?: boolean | undefined;
 }
@@ -184,12 +184,12 @@ export interface RRSetRoutingPolicyGeoPolicy {
 export interface RRSetRoutingPolicyWrrPolicyWrrPolicyItem {
   /** The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects are configured, the probability of returning an `WrrPolicyItem` object's data is proportional to its weight relative to the sum of weights configured for all items. This weight must be non-negative. */
   weight?: number | undefined;
+  rrdatas?: StringList | undefined;
+  kind?: string | undefined;
   /** DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item. */
   signatureRrdatas?: StringList | undefined;
   /** Endpoints that are health checked before making the routing decision. The unhealthy endpoints are omitted from the result. If all endpoints within a bucket are unhealthy, we choose a different bucket (sampled with respect to its weight) for responding. If DNSSEC is enabled for this zone, only one of `rrdata` or `health_checked_targets` can be set. */
   healthCheckedTargets?: RRSetRoutingPolicyHealthCheckTargets | undefined;
-  rrdatas?: StringList | undefined;
-  kind?: string | undefined;
 }
 export type RRSetRoutingPolicyWrrPolicyWrrPolicyItemList =
   Array<RRSetRoutingPolicyWrrPolicyWrrPolicyItem>;
@@ -200,80 +200,76 @@ export interface RRSetRoutingPolicyWrrPolicy {
 }
 /** Configures a RRSetRoutingPolicy such that all queries are responded with the primary_targets if they are healthy. And if all of them are unhealthy, then we fallback to a geo localized policy. */
 export interface RRSetRoutingPolicyPrimaryBackupPolicy {
-  /** Backup targets provide a regional failover policy for the otherwise global primary targets. If serving state is set to `BACKUP`, this policy essentially becomes a geo routing policy. */
-  backupGeoTargets?: RRSetRoutingPolicyGeoPolicy | undefined;
+  /** When serving state is `PRIMARY`, this field provides the option of sending a small percentage of the traffic to the backup targets. */
+  trickleTraffic?: number | undefined;
   kind?: string | undefined;
   /** Endpoints that are health checked before making the routing decision. Unhealthy endpoints are omitted from the results. If all endpoints are unhealthy, we serve a response based on the `backup_geo_targets`. */
   primaryTargets?: RRSetRoutingPolicyHealthCheckTargets | undefined;
-  /** When serving state is `PRIMARY`, this field provides the option of sending a small percentage of the traffic to the backup targets. */
-  trickleTraffic?: number | undefined;
+  /** Backup targets provide a regional failover policy for the otherwise global primary targets. If serving state is set to `BACKUP`, this policy essentially becomes a geo routing policy. */
+  backupGeoTargets?: RRSetRoutingPolicyGeoPolicy | undefined;
 }
 /** A RRSetRoutingPolicy represents ResourceRecordSet data that is returned dynamically with the response varying based on configured properties such as geolocation or by weighted random selection. */
 export interface RRSetRoutingPolicy {
-  geoPolicy?: RRSetRoutingPolicyGeoPolicy | undefined;
-  geo?: RRSetRoutingPolicyGeoPolicy | undefined;
-  wrrPolicy?: RRSetRoutingPolicyWrrPolicy | undefined;
-  primaryBackup?: RRSetRoutingPolicyPrimaryBackupPolicy | undefined;
-  kind?: string | undefined;
   /** The fully qualified URL of the HealthCheck to use for this RRSetRoutingPolicy. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project}/global/healthChecks/{healthCheck}`. https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks */
   healthCheck?: string | undefined;
+  geoPolicy?: RRSetRoutingPolicyGeoPolicy | undefined;
+  wrrPolicy?: RRSetRoutingPolicyWrrPolicy | undefined;
   wrr?: RRSetRoutingPolicyWrrPolicy | undefined;
+  kind?: string | undefined;
+  primaryBackup?: RRSetRoutingPolicyPrimaryBackupPolicy | undefined;
+  geo?: RRSetRoutingPolicyGeoPolicy | undefined;
 }
 /** A unit of data that is returned by the DNS servers. */
 export interface ResourceRecordSet {
-  /** As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples. */
-  rrdatas?: StringList | undefined;
-  /** The identifier of a supported record type. See the list of Supported DNS record types. */
-  type?: string | undefined;
-  /** Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid `ResourceRecordSet` contains only `rrdata` (for static resolution) or a `routing_policy` (for dynamic resolution). */
-  routingPolicy?: RRSetRoutingPolicy | undefined;
+  signatureRrdatas?: StringList | undefined;
   /** For example, www.example.com. */
   name?: string | undefined;
+  /** As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples. */
+  rrdatas?: StringList | undefined;
+  /** Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid `ResourceRecordSet` contains only `rrdata` (for static resolution) or a `routing_policy` (for dynamic resolution). */
+  routingPolicy?: RRSetRoutingPolicy | undefined;
+  kind?: string | undefined;
   /** Number of seconds that this `ResourceRecordSet` can be cached by resolvers. */
   ttl?: number | undefined;
-  kind?: string | undefined;
-  signatureRrdatas?: StringList | undefined;
+  /** The identifier of a supported record type. See the list of Supported DNS record types. */
+  type?: string | undefined;
 }
 export type ResourceRecordSetList = Array<ResourceRecordSet>;
 export type ChangeStatusEnum = "pending" | "done";
 /** A Change represents a set of `ResourceRecordSet` additions and deletions applied atomically to a ManagedZone. ResourceRecordSets within a ManagedZone are modified by creating a new Change element in the Changes collection. In turn the Changes collection also records the past modifications to the `ResourceRecordSets` in a `ManagedZone`. The current state of the `ManagedZone` is the sum effect of applying all `Change` elements in the `Changes` collection in sequence. */
 export interface Change {
-  /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
+  kind?: string | undefined;
+  /** The time that this operation was started by the server (output only). This is in RFC3339 text format. */
+  startTime?: string | undefined;
   /** Which ResourceRecordSets to add? */
   additions?: ResourceRecordSetList | undefined;
   /** Which ResourceRecordSets to remove? Must match existing data exactly. */
   deletions?: ResourceRecordSetList | undefined;
   /** If the DNS queries for the zone will be served. */
   isServing?: boolean | undefined;
-  kind?: string | undefined;
   /** Status of the operation (output only). A status of "done" means that the request to update the authoritative servers has been sent, but the servers might not be updated yet. */
   status?: ChangeStatusEnum | (string & {}) | undefined;
-  /** The time that this operation was started by the server (output only). This is in RFC3339 text format. */
-  startTime?: string | undefined;
+  /** Unique identifier for the resource; defined by the server (output only). */
+  id?: string | undefined;
 }
 export interface CreateChangesRequest extends Change {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
+  /** Identifies the project addressed by this request. */
+  project: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
 }
-export interface ManagedZonePeeringConfigTargetNetwork {
-  /** The fully qualified URL of the VPC network to forward queries to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}` */
+export type ManagedZoneVisibilityEnum = "public" | "private";
+export interface ManagedZonePrivateVisibilityConfigNetwork {
+  kind?: string | undefined;
+  /** The fully qualified URL of the VPC network to bind to. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}` */
   networkUrl?: string | undefined;
-  kind?: string | undefined;
-  /** The time at which the zone was deactivated, in RFC 3339 date-time format. An empty string indicates that the peering connection is active. The producer network can deactivate a zone. The zone is automatically deactivated if the producer network that the zone targeted is deleted. Output only. */
-  deactivateTime?: string | undefined;
 }
-export interface ManagedZonePeeringConfig {
-  kind?: string | undefined;
-  /** The network with which to peer. */
-  targetNetwork?: ManagedZonePeeringConfigTargetNetwork | undefined;
-}
+export type ManagedZonePrivateVisibilityConfigNetworkList =
+  Array<ManagedZonePrivateVisibilityConfigNetwork>;
 export interface ManagedZonePrivateVisibilityConfigGKECluster {
   /** The resource name of the cluster to bind this ManagedZone to. This should be specified in the format like: projects/*\/locations/*\/clusters/*. This is referenced from GKE projects.locations.clusters.get API: https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters/get */
   gkeClusterName?: string | undefined;
@@ -281,22 +277,25 @@ export interface ManagedZonePrivateVisibilityConfigGKECluster {
 }
 export type ManagedZonePrivateVisibilityConfigGKEClusterList =
   Array<ManagedZonePrivateVisibilityConfigGKECluster>;
-export interface ManagedZonePrivateVisibilityConfigNetwork {
-  /** The fully qualified URL of the VPC network to bind to. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}` */
-  networkUrl?: string | undefined;
-  kind?: string | undefined;
-}
-export type ManagedZonePrivateVisibilityConfigNetworkList =
-  Array<ManagedZonePrivateVisibilityConfigNetwork>;
 export interface ManagedZonePrivateVisibilityConfig {
+  /** The list of VPC networks that can see this zone. */
+  networks?: ManagedZonePrivateVisibilityConfigNetworkList | undefined;
   /** The list of Google Kubernetes Engine clusters that can see this zone. */
   gkeClusters?: ManagedZonePrivateVisibilityConfigGKEClusterList | undefined;
   kind?: string | undefined;
-  /** The list of VPC networks that can see this zone. */
-  networks?: ManagedZonePrivateVisibilityConfigNetworkList | undefined;
 }
-export interface ManagedZoneReverseLookupConfig {
+export interface ManagedZoneServiceDirectoryConfigNamespace {
+  /** The time that the namespace backing this zone was deleted; an empty string if it still exists. This is in RFC3339 text format. Output only. */
+  deletionTime?: string | undefined;
   kind?: string | undefined;
+  /** The fully qualified URL of the namespace associated with the zone. Format must be `https://servicedirectory.googleapis.com/v1/projects/{project}/locations/{location}/namespaces/{namespace}` */
+  namespaceUrl?: string | undefined;
+}
+/** Contains information about Service Directory-backed zones. */
+export interface ManagedZoneServiceDirectoryConfig {
+  kind?: string | undefined;
+  /** Contains information about the namespace associated with the zone. */
+  namespace?: ManagedZoneServiceDirectoryConfigNamespace | undefined;
 }
 export interface ManagedZoneForwardingConfigOutboundEndpoint {
   kind?: string | undefined;
@@ -307,6 +306,8 @@ export type ManagedZoneForwardingConfigOutboundEndpointList =
   Array<ManagedZoneForwardingConfigOutboundEndpoint>;
 export type ManagedZoneForwardingConfigNameServerTargetForwardingPathEnum = "default" | "private";
 export interface ManagedZoneForwardingConfigNameServerTarget {
+  /** Fully qualified domain name for the forwarding target. */
+  domainName?: string | undefined;
   /** Forwarding path for this NameServerTarget. If unset or set to DEFAULT, Cloud DNS makes forwarding decisions based on IP address ranges; that is, RFC1918 addresses go to the VPC network, non-RFC1918 addresses go to the internet. When set to PRIVATE, Cloud DNS always sends queries through the VPC network for this target. */
   forwardingPath?:
     | ManagedZoneForwardingConfigNameServerTargetForwardingPathEnum
@@ -314,11 +315,9 @@ export interface ManagedZoneForwardingConfigNameServerTarget {
     | undefined;
   /** IPv4 address of a target name server. */
   ipv4Address?: string | undefined;
-  /** Fully qualified domain name for the forwarding target. */
-  domainName?: string | undefined;
-  kind?: string | undefined;
   /** IPv6 address of a target name server. Does not accept both fields (ipv4 & ipv6) being populated. Public preview as of November 2022. */
   ipv6Address?: string | undefined;
+  kind?: string | undefined;
 }
 export type ManagedZoneForwardingConfigNameServerTargetList =
   Array<ManagedZoneForwardingConfigNameServerTarget>;
@@ -329,6 +328,7 @@ export interface ManagedZoneForwardingConfig {
   /** List of target name servers to forward to. Cloud DNS selects the best available name server if more than one target is given. */
   targetNameServers?: ManagedZoneForwardingConfigNameServerTargetList | undefined;
 }
+export type ManagedZoneDnsSecConfigStateEnum = "off" | "on" | "transfer";
 export type ManagedZoneDnsSecConfigNonExistenceEnum = "nsec" | "nsec3";
 export type DnsKeySpecKeyTypeEnum = "keySigning" | "zoneSigning";
 export type DnsKeySpecAlgorithmEnum =
@@ -343,76 +343,76 @@ export interface DnsKeySpec {
   keyType?: DnsKeySpecKeyTypeEnum | (string & {}) | undefined;
   /** String mnemonic specifying the DNSSEC algorithm of this key. */
   algorithm?: DnsKeySpecAlgorithmEnum | (string & {}) | undefined;
-  kind?: string | undefined;
   /** Length of the keys in bits. */
   keyLength?: number | undefined;
+  kind?: string | undefined;
 }
 export type DnsKeySpecList = Array<DnsKeySpec>;
-export type ManagedZoneDnsSecConfigStateEnum = "off" | "on" | "transfer";
 export interface ManagedZoneDnsSecConfig {
+  kind?: string | undefined;
+  /** Specifies whether DNSSEC is enabled, and what mode it is in. */
+  state?: ManagedZoneDnsSecConfigStateEnum | (string & {}) | undefined;
   /** Specifies the mechanism for authenticated denial-of-existence responses. Can only be changed while the state is OFF. */
   nonExistence?: ManagedZoneDnsSecConfigNonExistenceEnum | (string & {}) | undefined;
   /** Specifies parameters for generating initial DnsKeys for this ManagedZone. Can only be changed while the state is OFF. */
   defaultKeySpecs?: DnsKeySpecList | undefined;
-  kind?: string | undefined;
-  /** Specifies whether DNSSEC is enabled, and what mode it is in. */
-  state?: ManagedZoneDnsSecConfigStateEnum | (string & {}) | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+export interface ManagedZonePeeringConfigTargetNetwork {
+  kind?: string | undefined;
+  /** The time at which the zone was deactivated, in RFC 3339 date-time format. An empty string indicates that the peering connection is active. The producer network can deactivate a zone. The zone is automatically deactivated if the producer network that the zone targeted is deleted. Output only. */
+  deactivateTime?: string | undefined;
+  /** The fully qualified URL of the VPC network to forward queries to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}` */
+  networkUrl?: string | undefined;
+}
+export interface ManagedZonePeeringConfig {
+  kind?: string | undefined;
+  /** The network with which to peer. */
+  targetNetwork?: ManagedZonePeeringConfigTargetNetwork | undefined;
+}
+export interface ManagedZoneReverseLookupConfig {
+  kind?: string | undefined;
+}
 /** Cloud Logging configurations for publicly visible zones. */
 export interface ManagedZoneCloudLoggingConfig {
   /** If set, enable query logging for this ManagedZone. False by default, making logging opt-in. */
   enableLogging?: boolean | undefined;
   kind?: string | undefined;
 }
-export interface ManagedZoneServiceDirectoryConfigNamespace {
-  /** The fully qualified URL of the namespace associated with the zone. Format must be `https://servicedirectory.googleapis.com/v1/projects/{project}/locations/{location}/namespaces/{namespace}` */
-  namespaceUrl?: string | undefined;
-  /** The time that the namespace backing this zone was deleted; an empty string if it still exists. This is in RFC3339 text format. Output only. */
-  deletionTime?: string | undefined;
-  kind?: string | undefined;
-}
-/** Contains information about Service Directory-backed zones. */
-export interface ManagedZoneServiceDirectoryConfig {
-  kind?: string | undefined;
-  /** Contains information about the namespace associated with the zone. */
-  namespace?: ManagedZoneServiceDirectoryConfigNamespace | undefined;
-}
-export type ManagedZoneVisibilityEnum = "public" | "private";
+export type StringMap = { [key: string]: string | undefined };
 /** A zone is a subtree of the DNS namespace under one administrative responsibility. A ManagedZone is a resource that represents a DNS zone hosted by the Cloud DNS service. */
 export interface ManagedZone {
-  /** The presence of this field indicates that DNS Peering is enabled for this zone. The value of this field contains the network to peer with. */
-  peeringConfig?: ManagedZonePeeringConfig | undefined;
-  /** The DNS name of this managed zone, for instance "example.com.". */
-  dnsName?: string | undefined;
-  /** For privately visible zones, the set of Virtual Private Cloud resources that the zone is visible from. */
-  privateVisibilityConfig?: ManagedZonePrivateVisibilityConfig | undefined;
-  /** The presence of this field indicates that this is a managed reverse lookup zone and Cloud DNS resolves reverse lookup queries using automatically configured records for VPC resources. This only applies to networks listed under private_visibility_config. */
-  reverseLookupConfig?: ManagedZoneReverseLookupConfig | undefined;
-  /** Unique identifier for the resource; defined by the server (output only) */
-  id?: string | undefined;
   kind?: string | undefined;
-  /** The presence for this field indicates that outbound forwarding is enabled for this zone. The value of this field contains the set of destinations to forward to. */
-  forwardingConfig?: ManagedZoneForwardingConfig | undefined;
   /** User assigned name for this resource. Must be unique within the project. The name must be 1-63 characters long, must begin with a letter, end with a letter or digit, and only contain lowercase letters, digits or dashes. */
   name?: string | undefined;
-  /** DNSSEC configuration. */
-  dnssecConfig?: ManagedZoneDnsSecConfig | undefined;
-  /** User labels. */
-  labels?: StringMap | undefined;
-  /** The time that this resource was created on the server. This is in RFC3339 text format. Output only. */
-  creationTime?: string | undefined;
-  cloudLoggingConfig?: ManagedZoneCloudLoggingConfig | undefined;
-  /** A mutable string of at most 1024 characters associated with this resource for the user's convenience. Has no effect on the managed zone's function. */
-  description?: string | undefined;
-  /** This field links to the associated service directory namespace. Do not set this field for public zones or forwarding zones. */
-  serviceDirectoryConfig?: ManagedZoneServiceDirectoryConfig | undefined;
   /** The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources. */
   visibility?: ManagedZoneVisibilityEnum | (string & {}) | undefined;
+  /** For privately visible zones, the set of Virtual Private Cloud resources that the zone is visible from. */
+  privateVisibilityConfig?: ManagedZonePrivateVisibilityConfig | undefined;
+  /** This field links to the associated service directory namespace. Do not set this field for public zones or forwarding zones. */
+  serviceDirectoryConfig?: ManagedZoneServiceDirectoryConfig | undefined;
+  /** The presence for this field indicates that outbound forwarding is enabled for this zone. The value of this field contains the set of destinations to forward to. */
+  forwardingConfig?: ManagedZoneForwardingConfig | undefined;
+  /** The DNS name of this managed zone, for instance "example.com.". */
+  dnsName?: string | undefined;
   /** Optionally specifies the NameServerSet for this ManagedZone. A NameServerSet is a set of DNS name servers that all host the same ManagedZones. Most users leave this field unset. If you need to use this field, contact your account team. */
   nameServerSet?: string | undefined;
+  /** The time that this resource was created on the server. This is in RFC3339 text format. Output only. */
+  creationTime?: string | undefined;
+  /** Unique identifier for the resource; defined by the server (output only) */
+  id?: bigint | undefined;
+  /** DNSSEC configuration. */
+  dnssecConfig?: ManagedZoneDnsSecConfig | undefined;
+  /** The presence of this field indicates that DNS Peering is enabled for this zone. The value of this field contains the network to peer with. */
+  peeringConfig?: ManagedZonePeeringConfig | undefined;
+  /** The presence of this field indicates that this is a managed reverse lookup zone and Cloud DNS resolves reverse lookup queries using automatically configured records for VPC resources. This only applies to networks listed under private_visibility_config. */
+  reverseLookupConfig?: ManagedZoneReverseLookupConfig | undefined;
+  cloudLoggingConfig?: ManagedZoneCloudLoggingConfig | undefined;
+  /** User labels. */
+  labels?: StringMap | undefined;
   /** Delegate your managed_zone to these virtual name servers; defined by the server (output only) */
   nameServers?: StringList | undefined;
+  /** A mutable string of at most 1024 characters associated with this resource for the user's convenience. Has no effect on the managed zone's function. */
+  description?: string | undefined;
 }
 export interface CreateManagedZonesRequest extends ManagedZone {
   /** Selector specifying which fields to include in a partial response. */
@@ -424,26 +424,26 @@ export interface CreateManagedZonesRequest extends ManagedZone {
 }
 /** An OutboundEndpoint is a regional resource to enable outbound forwarding from a private IP range in VPCs to on-premise or other networks. */
 export interface OutboundEndpoint {
-  /** Optional. User provided description. */
-  description?: string | undefined;
   /** Optional. Immutable. User provided IP address to use for outbound DNS forwarding. This address must be a free address on the subnetwork. If omitted, a free IP address from the subnetwork is automatically allocated. */
   endpointIp?: string | undefined;
-  /** Required. Immutable. The subnetwork holding the endpoint_ip, specified as full path. */
-  subnetwork?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Identifier. The resource name of the OutboundEndpoint. Format: `projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint}` */
-  name?: string | undefined;
-  /** Optional. Annotations as key value pairs */
-  annotations?: StringMap | undefined;
   /** Output only. [Output only] Create time stamp */
   createTime?: string | undefined;
-  /** Output only. [Output only] Update time stamp */
-  updateTime?: string | undefined;
-  /** Optional. Tag bindings as key value pairs */
-  tags?: StringMap | undefined;
   /** Required. Immutable. The VPC network containing the outbound endpoint, specified as full path. */
   network?: string | undefined;
+  /** Required. Immutable. The subnetwork holding the endpoint_ip, specified as full path. */
+  subnetwork?: string | undefined;
+  /** Optional. User provided description. */
+  description?: string | undefined;
+  /** Optional. Annotations as key value pairs */
+  annotations?: StringMap | undefined;
+  /** Identifier. The resource name of the OutboundEndpoint. Format: `projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint}` */
+  name?: string | undefined;
+  /** Optional. Tag bindings as key value pairs */
+  tags?: StringMap | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. [Output only] Update time stamp */
+  updateTime?: string | undefined;
 }
 export interface CreateOutboundEndpointsRequest extends OutboundEndpoint {
   /** Selector specifying which fields to include in a partial response. */
@@ -452,10 +452,10 @@ export interface CreateOutboundEndpointsRequest extends OutboundEndpoint {
   outboundEndpointId?: string | undefined;
   /** Required. The parent project and location where this OutboundEndpoint will be created. Format: projects/{project}/locations/{location} */
   parent: string;
-  /** Optional. An optional request ID to identify requests. */
-  requestId?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -470,44 +470,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-}
-export type PolicyAlternativeNameServerConfigOutboundEndpoint =
-  ManagedZoneForwardingConfigOutboundEndpoint;
-export type PolicyAlternativeNameServerConfigOutboundEndpointList =
-  Array<ManagedZoneForwardingConfigOutboundEndpoint>;
-export type PolicyAlternativeNameServerConfigTargetNameServerForwardingPathEnum =
-  | "default"
-  | "private";
-export interface PolicyAlternativeNameServerConfigTargetNameServer {
-  /** IPv4 address to forward queries to. */
-  ipv4Address?: string | undefined;
-  /** Forwarding path for this TargetNameServer. If unset or set to DEFAULT, Cloud DNS makes forwarding decisions based on address ranges; that is, RFC1918 addresses go to the VPC network, non-RFC1918 addresses go to the internet. When set to PRIVATE, Cloud DNS always sends queries through the VPC network for this target. */
-  forwardingPath?:
-    | PolicyAlternativeNameServerConfigTargetNameServerForwardingPathEnum
-    | (string & {})
-    | undefined;
-  kind?: string | undefined;
-  /** IPv6 address to forward to. Does not accept both fields (ipv4 & ipv6) being populated. Public preview as of November 2022. */
-  ipv6Address?: string | undefined;
-}
-export type PolicyAlternativeNameServerConfigTargetNameServerList =
-  Array<PolicyAlternativeNameServerConfigTargetNameServer>;
-export interface PolicyAlternativeNameServerConfig {
-  kind?: string | undefined;
-  /** The list of outbound endpoints to use for queries. */
-  outboundEndpoints?: PolicyAlternativeNameServerConfigOutboundEndpointList | undefined;
-  /** Sets an alternative name server for the associated networks. When specified, all DNS queries are forwarded to a name server that you choose. Names such as .internal are not available when an alternative name server is specified. */
-  targetNameServers?: PolicyAlternativeNameServerConfigTargetNameServerList | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export interface PolicyNetwork {
   /** The fully qualified URL of the VPC network to bind to. This should be formatted like https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network} */
@@ -515,6 +487,37 @@ export interface PolicyNetwork {
   kind?: string | undefined;
 }
 export type PolicyNetworkList = Array<PolicyNetwork>;
+export type PolicyAlternativeNameServerConfigTargetNameServerForwardingPathEnum =
+  | "default"
+  | "private";
+export interface PolicyAlternativeNameServerConfigTargetNameServer {
+  /** Forwarding path for this TargetNameServer. If unset or set to DEFAULT, Cloud DNS makes forwarding decisions based on address ranges; that is, RFC1918 addresses go to the VPC network, non-RFC1918 addresses go to the internet. When set to PRIVATE, Cloud DNS always sends queries through the VPC network for this target. */
+  forwardingPath?:
+    | PolicyAlternativeNameServerConfigTargetNameServerForwardingPathEnum
+    | (string & {})
+    | undefined;
+  kind?: string | undefined;
+  /** IPv4 address to forward queries to. */
+  ipv4Address?: string | undefined;
+  /** IPv6 address to forward to. Does not accept both fields (ipv4 & ipv6) being populated. Public preview as of November 2022. */
+  ipv6Address?: string | undefined;
+}
+export type PolicyAlternativeNameServerConfigTargetNameServerList =
+  Array<PolicyAlternativeNameServerConfigTargetNameServer>;
+export interface PolicyAlternativeNameServerConfigOutboundEndpoint {
+  /** Specified as a resource path including project and region. This should be formatted like projects/{project}/locations/{location}/outboundEndpoints/{endpoint} */
+  name?: string | undefined;
+  kind?: string | undefined;
+}
+export type PolicyAlternativeNameServerConfigOutboundEndpointList =
+  Array<PolicyAlternativeNameServerConfigOutboundEndpoint>;
+export interface PolicyAlternativeNameServerConfig {
+  /** Sets an alternative name server for the associated networks. When specified, all DNS queries are forwarded to a name server that you choose. Names such as .internal are not available when an alternative name server is specified. */
+  targetNameServers?: PolicyAlternativeNameServerConfigTargetNameServerList | undefined;
+  /** The list of outbound endpoints to use for queries. */
+  outboundEndpoints?: PolicyAlternativeNameServerConfigOutboundEndpointList | undefined;
+  kind?: string | undefined;
+}
 export interface PolicyDns64ConfigScope {
   kind?: string | undefined;
   /** Controls whether DNS64 is enabled globally for all networks bound to the policy. */
@@ -522,83 +525,83 @@ export interface PolicyDns64ConfigScope {
 }
 /** DNS64 policies */
 export interface PolicyDns64Config {
+  kind?: string | undefined;
   /** The scope to which DNS64 config will be applied to. */
   scope?: PolicyDns64ConfigScope | undefined;
-  kind?: string | undefined;
 }
 /** A policy is a collection of DNS rules applied to one or more Virtual Private Cloud resources. */
 export interface Policy {
-  /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
   kind?: string | undefined;
   /** User-assigned name for this policy. */
   name?: string | undefined;
-  /** Sets an alternative name server for the associated networks. When specified, all DNS queries are forwarded to a name server that you choose. Names such as .internal are not available when an alternative name server is specified. */
-  alternativeNameServerConfig?: PolicyAlternativeNameServerConfig | undefined;
   /** Allows networks bound to this policy to receive DNS queries sent by VMs or applications over VPN connections. When enabled, a virtual IP address is allocated from each of the subnetworks that are bound to this policy. */
   enableInboundForwarding?: boolean | undefined;
+  /** Unique identifier for the resource; defined by the server (output only). */
+  id?: bigint | undefined;
+  /** Controls whether logging is enabled for the networks bound to this policy. Defaults to no logging if not set. */
+  enableLogging?: boolean | undefined;
   /** A mutable string of at most 1024 characters associated with this resource for the user's convenience. Has no effect on the policy's function. */
   description?: string | undefined;
   /** List of network names specifying networks to which this policy is applied. */
   networks?: PolicyNetworkList | undefined;
-  /** Controls whether logging is enabled for the networks bound to this policy. Defaults to no logging if not set. */
-  enableLogging?: boolean | undefined;
+  /** Sets an alternative name server for the associated networks. When specified, all DNS queries are forwarded to a name server that you choose. Names such as .internal are not available when an alternative name server is specified. */
+  alternativeNameServerConfig?: PolicyAlternativeNameServerConfig | undefined;
   /** Configurations related to DNS64 for this policy. */
   dns64Config?: PolicyDns64Config | undefined;
 }
 export interface CreatePoliciesRequest extends Policy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
 }
 export interface CreateResourceRecordSetsRequest extends ResourceRecordSet {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
-  managedZone: string;
   /** Identifies the project addressed by this request. */
   project: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
+  managedZone: string;
 }
-export interface ResponsePolicyNetwork {
-  kind?: string | undefined;
-  /** The fully qualified URL of the VPC network to bind to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}` */
-  networkUrl?: string | undefined;
-}
-export type ResponsePolicyNetworkList = Array<ResponsePolicyNetwork>;
 export interface ResponsePolicyGKECluster {
   kind?: string | undefined;
   /** The resource name of the cluster to bind this response policy to. This should be specified in the format like: projects/*\/locations/*\/clusters/*. This is referenced from GKE projects.locations.clusters.get API: https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters/get */
   gkeClusterName?: string | undefined;
 }
 export type ResponsePolicyGKEClusterList = Array<ResponsePolicyGKECluster>;
+export interface ResponsePolicyNetwork {
+  /** The fully qualified URL of the VPC network to bind to. This should be formatted like `https://www.googleapis.com/compute/v1/projects/{project}/global/networks/{network}` */
+  networkUrl?: string | undefined;
+  kind?: string | undefined;
+}
+export type ResponsePolicyNetworkList = Array<ResponsePolicyNetwork>;
 /** A Response Policy is a collection of selectors that apply to queries made against one or more Virtual Private Cloud networks. */
 export interface ResponsePolicy {
   /** User labels. */
   labels?: StringMap | undefined;
-  /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
-  /** List of network names specifying networks to which this policy is applied. */
-  networks?: ResponsePolicyNetworkList | undefined;
   /** User assigned name for this Response Policy. */
   responsePolicyName?: string | undefined;
-  /** User-provided description for this Response Policy. */
-  description?: string | undefined;
+  kind?: string | undefined;
   /** The list of Google Kubernetes Engine clusters to which this response policy is applied. */
   gkeClusters?: ResponsePolicyGKEClusterList | undefined;
-  kind?: string | undefined;
+  /** List of network names specifying networks to which this policy is applied. */
+  networks?: ResponsePolicyNetworkList | undefined;
+  /** Unique identifier for the resource; defined by the server (output only). */
+  id?: bigint | undefined;
+  /** User-provided description for this Response Policy. */
+  description?: string | undefined;
 }
 export interface CreateResponsePoliciesRequest extends ResponsePolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
 }
 export interface ResponsePolicyRuleLocalData {
   /** All resource record sets for this selector, one per resource record type. The name must match the dns_name. */
@@ -607,23 +610,23 @@ export interface ResponsePolicyRuleLocalData {
 export type ResponsePolicyRuleBehaviorEnum = "behaviorUnspecified" | "bypassResponsePolicy";
 /** A Response Policy Rule is a selector that applies its behavior to queries that match the selector. Selectors are DNS names, which may be wildcards or exact matches. Each DNS query subject to a Response Policy matches at most one ResponsePolicyRule, as identified by the dns_name field with the longest matching suffix. */
 export interface ResponsePolicyRule {
-  /** Answer this query directly with DNS data. These ResourceRecordSets override any other DNS behavior for the matched name; in particular they override private zones, the public internet, and GCP internal DNS. No SOA nor NS types are allowed. */
-  localData?: ResponsePolicyRuleLocalData | undefined;
+  /** The DNS name (wildcard or exact) to apply this rule to. Must be unique within the Response Policy Rule. */
+  dnsName?: string | undefined;
   /** An identifier for this rule. Must be unique with the ResponsePolicy. */
   ruleName?: string | undefined;
   kind?: string | undefined;
+  /** Answer this query directly with DNS data. These ResourceRecordSets override any other DNS behavior for the matched name; in particular they override private zones, the public internet, and GCP internal DNS. No SOA nor NS types are allowed. */
+  localData?: ResponsePolicyRuleLocalData | undefined;
   /** Answer this query with a behavior rather than DNS data. */
   behavior?: ResponsePolicyRuleBehaviorEnum | (string & {}) | undefined;
-  /** The DNS name (wildcard or exact) to apply this rule to. Must be unique within the Response Policy Rule. */
-  dnsName?: string | undefined;
 }
 export interface CreateResponsePolicyRulesRequest extends ResponsePolicyRule {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** User assigned name of the Response Policy containing the Response Policy Rule. */
-  responsePolicy: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** User assigned name of the Response Policy containing the Response Policy Rule. */
+  responsePolicy: string;
   /** Identifies the project addressed by this request. */
   project: string;
 }
@@ -657,27 +660,27 @@ export interface DeleteOutboundEndpointsRequest {
 export interface DeletePoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** User given friendly name of the policy addressed by this request. */
-  policy: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** User given friendly name of the policy addressed by this request. */
+  policy: string;
 }
 export interface DeletePoliciesResponse {}
 export interface DeleteResourceRecordSetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** RRSet type. */
-  type: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
   /** Fully qualified domain name. */
   name: string;
   /** Identifies the project addressed by this request. */
   project: string;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
+  /** RRSet type. */
+  type: string;
 }
 export interface DeleteResourceRecordSetsResponse {}
 export interface DeleteResponsePoliciesRequest {
@@ -694,41 +697,41 @@ export interface DeleteResponsePoliciesResponse {}
 export interface DeleteResponsePolicyRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** User assigned name of the Response Policy Rule addressed by this request. */
-  responsePolicyRule: string;
-  /** Identifies the project addressed by this request. */
-  project: string;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
   responsePolicy: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
+  /** User assigned name of the Response Policy Rule addressed by this request. */
+  responsePolicyRule: string;
 }
 export interface DeleteResponsePolicyRulesResponse {}
 export interface GetChangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
-  /** The identifier of the requested change, from a previous ResourceRecordSetsChangeResponse. */
-  changeId: string;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** The identifier of the requested change, from a previous ResourceRecordSetsChangeResponse. */
+  changeId: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
 }
 export interface GetDnsKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
-  /** The identifier of the requested DnsKey. */
-  dnsKeyId: string;
-  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
-  managedZone: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** The identifier of the requested DnsKey. */
+  dnsKeyId: string;
   /** An optional comma-separated list of digest types to compute and display for key signing keys. If omitted, the recommended digest type is computed and displayed. */
   digestType?: string | undefined;
+  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
+  managedZone: string;
+  /** Identifies the project addressed by this request. */
+  project: string;
 }
 export type DnsKeyDigestTypeEnum = "sha1" | "sha256" | "sha384";
 export interface DnsKeyDigest {
@@ -747,27 +750,27 @@ export type DnsKeyAlgorithmEnum =
 export type DnsKeyTypeEnum = "keySigning" | "zoneSigning";
 /** A DNSSEC key pair. */
 export interface DnsKey {
-  /** Cryptographic hashes of the DNSKEY resource record associated with this DnsKey. These digests are needed to construct a DS record that points at this DNS key. Output only. */
-  digests?: DnsKeyDigestList | undefined;
-  /** Active keys are used to sign subsequent changes to the ManagedZone. Inactive keys are still present as DNSKEY Resource Records for the use of resolvers validating existing signatures. */
-  isActive?: boolean | undefined;
-  /** Base64 encoded public half of this key. Output only. */
-  publicKey?: string | undefined;
-  /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
-  /** String mnemonic specifying the DNSSEC algorithm of this key. Immutable after creation time. */
-  algorithm?: DnsKeyAlgorithmEnum | undefined;
-  /** A mutable string of at most 1024 characters associated with this resource for the user's convenience. Has no effect on the resource's function. */
-  description?: string | undefined;
-  /** One of "KEY_SIGNING" or "ZONE_SIGNING". Keys of type KEY_SIGNING have the Secure Entry Point flag set and, when active, are used to sign only resource record sets of type DNSKEY. Otherwise, the Secure Entry Point flag is cleared, and this key is used to sign only resource record sets of other types. Immutable after creation time. */
-  type?: DnsKeyTypeEnum | undefined;
   kind?: string | undefined;
   /** The time that this resource was created in the control plane. This is in RFC3339 text format. Output only. */
   creationTime?: string | undefined;
   /** The key tag is a non-cryptographic hash of the a DNSKEY resource record associated with this DnsKey. The key tag can be used to identify a DNSKEY more quickly (but it is not a unique identifier). In particular, the key tag is used in a parent zone's DS record to point at the DNSKEY in this child ManagedZone. The key tag is a number in the range [0, 65535] and the algorithm to calculate it is specified in RFC4034 Appendix B. Output only. */
   keyTag?: number | undefined;
+  /** Base64 encoded public half of this key. Output only. */
+  publicKey?: string | undefined;
   /** Length of the key in bits. Specified at creation time, and then immutable. */
   keyLength?: number | undefined;
+  /** Cryptographic hashes of the DNSKEY resource record associated with this DnsKey. These digests are needed to construct a DS record that points at this DNS key. Output only. */
+  digests?: DnsKeyDigestList | undefined;
+  /** A mutable string of at most 1024 characters associated with this resource for the user's convenience. Has no effect on the resource's function. */
+  description?: string | undefined;
+  /** Active keys are used to sign subsequent changes to the ManagedZone. Inactive keys are still present as DNSKEY Resource Records for the use of resolvers validating existing signatures. */
+  isActive?: boolean | undefined;
+  /** String mnemonic specifying the DNSSEC algorithm of this key. Immutable after creation time. */
+  algorithm?: DnsKeyAlgorithmEnum | undefined;
+  /** Unique identifier for the resource; defined by the server (output only). */
+  id?: string | undefined;
+  /** One of "KEY_SIGNING" or "ZONE_SIGNING". Keys of type KEY_SIGNING have the Secure Entry Point flag set and, when active, are used to sign only resource record sets of type DNSKEY. Otherwise, the Secure Entry Point flag is cleared, and this key is used to sign only resource record sets of other types. Immutable after creation time. */
+  type?: DnsKeyTypeEnum | undefined;
 }
 /** Encapsulates settings provided to GetIamPolicy. */
 export interface GoogleIamV1GetPolicyOptions {
@@ -785,27 +788,6 @@ export interface GetIamPolicyManagedZonesRequest extends GoogleIamV1GetIamPolicy
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface GoogleIamV1Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-}
-export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -827,16 +809,37 @@ export interface GoogleIamV1AuditConfig {
   auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
 }
 export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface GoogleIamV1Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface GoogleIamV1Policy {
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: GoogleIamV1BindingList | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: GoogleIamV1AuditConfigList | undefined;
 }
 export interface GetLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -846,69 +849,69 @@ export interface GetLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
 }
 export interface GetManagedZoneOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
-  /** Identifies the managed zone addressed by this request. */
-  managedZone: string;
-  /** Identifies the operation addressed by this request (ID of the operation). */
-  operation: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** Identifies the managed zone addressed by this request. */
+  managedZone: string;
+  /** Identifies the project addressed by this request. */
+  project: string;
+  /** Identifies the operation addressed by this request (ID of the operation). */
+  operation: string;
 }
-export interface OperationDnsKeyContext {
-  /** The pre-operation DnsKey resource. */
-  oldValue?: DnsKey | undefined;
-  /** The post-operation DnsKey resource. */
-  newValue?: DnsKey | undefined;
-}
-export type OperationStatusEnum = "pending" | "done";
 export interface OperationManagedZoneContext {
   /** The post-operation ManagedZone resource. */
   newValue?: ManagedZone | undefined;
   /** The pre-operation ManagedZone resource. */
   oldValue?: ManagedZone | undefined;
 }
+export interface OperationDnsKeyContext {
+  /** The post-operation DnsKey resource. */
+  newValue?: DnsKey | undefined;
+  /** The pre-operation DnsKey resource. */
+  oldValue?: DnsKey | undefined;
+}
+export type OperationStatusEnum = "pending" | "done";
 /** An operation represents a successful mutation performed on a Cloud DNS resource. Operations provide: - An audit log of server resource mutations. - A way to recover/retry API calls in the case where the response is never received by the caller. Use the caller specified client_operation_id. */
 export interface Operation {
-  /** Only populated if the operation targeted a DnsKey (output only). */
-  dnsKeyContext?: OperationDnsKeyContext | undefined;
-  /** Unique identifier for the resource. This is the client_operation_id if the client specified it when the mutation was initiated, otherwise, it is generated by the server. The name must be 1-63 characters long and match the regular expression [-a-z0-9]? (output only) */
-  id?: string | undefined;
-  /** Type of the operation. Operations include insert, update, and delete (output only). */
-  type?: string | undefined;
-  /** Status of the operation. Can be one of the following: "PENDING" or "DONE" (output only). A status of "DONE" means that the request to update the authoritative servers has been sent, but the servers might not be updated yet. */
-  status?: OperationStatusEnum | undefined;
   /** Only populated if the operation targeted a ManagedZone (output only). */
   zoneContext?: OperationManagedZoneContext | undefined;
+  /** Unique identifier for the resource. This is the client_operation_id if the client specified it when the mutation was initiated, otherwise, it is generated by the server. The name must be 1-63 characters long and match the regular expression [-a-z0-9]? (output only) */
+  id?: string | undefined;
+  /** Only populated if the operation targeted a DnsKey (output only). */
+  dnsKeyContext?: OperationDnsKeyContext | undefined;
   kind?: string | undefined;
-  /** User who requested the operation, for example: user@example.com. cloud-dns-system for operations automatically done by the system. (output only) */
-  user?: string | undefined;
   /** The time that this operation was started by the server. This is in RFC3339 text format (output only). */
   startTime?: string | undefined;
+  /** User who requested the operation, for example: user@example.com. cloud-dns-system for operations automatically done by the system. (output only) */
+  user?: string | undefined;
+  /** Status of the operation. Can be one of the following: "PENDING" or "DONE" (output only). A status of "DONE" means that the request to update the authoritative servers has been sent, but the servers might not be updated yet. */
+  status?: OperationStatusEnum | undefined;
+  /** Type of the operation. Operations include insert, update, and delete (output only). */
+  type?: string | undefined;
 }
 export interface GetManagedZonesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -919,20 +922,20 @@ export interface GetOperationsRequest {
 export interface GetOutboundEndpointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** Required. The name of the OutboundEndpoint to retrieve. Format: projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint} */
   name: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
 }
 export interface GetPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** User given friendly name of the policy addressed by this request. */
   policy: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
 }
 export interface GetProjectsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -942,155 +945,155 @@ export interface GetProjectsRequest {
 }
 /** Limits associated with a Project. */
 export interface Quota {
-  /** Maximum number of nameservers per delegation, meant to prevent abuse */
-  nameserversPerDelegation?: number | undefined;
-  /** Maximum allowed number of managed zones in the project. */
-  managedZones?: number | undefined;
-  /** Maximum allowed number of GKE clusters per response policy. */
-  gkeClustersPerResponsePolicy?: number | undefined;
-  /** Maximum allowed number of ResourceRecordSets to add per ChangesCreateRequest. */
-  rrsetAdditionsPerChange?: number | undefined;
-  /** Maximum allowed number of target name servers per managed forwarding zone. */
-  targetNameServersPerManagedZone?: number | undefined;
-  /** Maximum allowed number of GKE clusters to which a privately scoped zone can be attached. */
-  gkeClustersPerManagedZone?: number | undefined;
-  /** Maximum allowed number of consumer peering zones per target network owned by this producer project */
-  peeringZonesPerTargetNetwork?: number | undefined;
-  /** Maximum allowed number of outbound endpoints per managed zone. */
-  outboundEndpointsPerManagedZone?: number | undefined;
-  /** Maximum allowed number of DnsKeys per ManagedZone. */
-  dnsKeysPerManagedZone?: number | undefined;
-  /** Maximum allowed number of rules per response policy. */
-  responsePolicyRulesPerResponsePolicy?: number | undefined;
+  /** Maximum allowed number of networks per policy. */
+  networksPerPolicy?: number | undefined;
+  internetHealthChecksPerManagedZone?: number | undefined;
   /** Maximum allowed number of networks to which a privately scoped zone can be attached. */
   networksPerManagedZone?: number | undefined;
+  /** Maximum allowed number of DnsKeys per ManagedZone. */
+  dnsKeysPerManagedZone?: number | undefined;
+  /** Maximum allowed number of outbound endpoints per managed zone. */
+  outboundEndpointsPerManagedZone?: number | undefined;
+  /** Maximum allowed number of managed zones in the project. */
+  managedZones?: number | undefined;
+  /** Maximum allowed number of rules per response policy. */
+  responsePolicyRulesPerResponsePolicy?: number | undefined;
   /** Maximum allowed size for total rrdata in one ChangesCreateRequest in bytes. */
   totalRrdataSizePerChange?: number | undefined;
-  /** Maximum allowed number of ResourceRecords per ResourceRecordSet. */
-  resourceRecordsPerRrset?: number | undefined;
   /** Maximum allowed number of ResourceRecordSets to delete per ChangesCreateRequest. */
   rrsetDeletionsPerChange?: number | undefined;
+  /** Maximum allowed number of consumer peering zones per target network owned by this producer project */
+  peeringZonesPerTargetNetwork?: number | undefined;
+  /** Maximum allowed number of GKE clusters per policy. */
+  gkeClustersPerPolicy?: number | undefined;
+  /** Maximum allowed number of response policies per project. */
+  responsePolicies?: number | undefined;
+  /** Maximum allowed number of items per routing policy. */
+  itemsPerRoutingPolicy?: number | undefined;
+  /** Maximum allowed number of alternative target name servers per policy. */
+  targetNameServersPerPolicy?: number | undefined;
+  /** Maximum allowed number of ResourceRecordSets to add per ChangesCreateRequest. */
+  rrsetAdditionsPerChange?: number | undefined;
+  /** Maximum allowed number of GKE clusters to which a privately scoped zone can be attached. */
+  gkeClustersPerManagedZone?: number | undefined;
+  /** Maximum allowed number of managed zones which can be attached to a GKE cluster. */
+  managedZonesPerGkeCluster?: number | undefined;
+  /** Maximum allowed number of networks per response policy. */
+  networksPerResponsePolicy?: number | undefined;
+  /** Maximum allowed number of ResourceRecords per ResourceRecordSet. */
+  resourceRecordsPerRrset?: number | undefined;
+  /** Maximum allowed number of target name servers per managed forwarding zone. */
+  targetNameServersPerManagedZone?: number | undefined;
+  kind?: string | undefined;
+  /** Maximum number of nameservers per delegation, meant to prevent abuse */
+  nameserversPerDelegation?: number | undefined;
   /** Maximum allowed number of managed zones which can be attached to a network. */
   managedZonesPerNetwork?: number | undefined;
   /** DNSSEC algorithm and key length types that can be used for DnsKeys. */
   whitelistedKeySpecs?: DnsKeySpecList | undefined;
-  /** Maximum allowed number of policies per project. */
-  policies?: number | undefined;
-  /** Maximum allowed number of GKE clusters per policy. */
-  gkeClustersPerPolicy?: number | undefined;
-  /** Maximum allowed number of managed zones which can be attached to a GKE cluster. */
-  managedZonesPerGkeCluster?: number | undefined;
-  /** Maximum allowed number of alternative target name servers per policy. */
-  targetNameServersPerPolicy?: number | undefined;
-  /** Maximum allowed number of ResourceRecordSets per zone in the project. */
-  rrsetsPerManagedZone?: number | undefined;
-  internetHealthChecksPerManagedZone?: number | undefined;
   /** Maximum allowed number of outbound endpoints per policy. */
   outboundEndpointsPerPolicy?: number | undefined;
-  /** Maximum allowed number of networks per response policy. */
-  networksPerResponsePolicy?: number | undefined;
-  /** Maximum allowed number of items per routing policy. */
-  itemsPerRoutingPolicy?: number | undefined;
-  kind?: string | undefined;
-  /** Maximum allowed number of networks per policy. */
-  networksPerPolicy?: number | undefined;
-  /** Maximum allowed number of response policies per project. */
-  responsePolicies?: number | undefined;
+  /** Maximum allowed number of ResourceRecordSets per zone in the project. */
+  rrsetsPerManagedZone?: number | undefined;
+  /** Maximum allowed number of GKE clusters per response policy. */
+  gkeClustersPerResponsePolicy?: number | undefined;
+  /** Maximum allowed number of policies per project. */
+  policies?: number | undefined;
 }
 /** A project resource. The project is a top level container for resources including Cloud DNS ManagedZones. Projects can be created only in the APIs console. */
 export interface Project {
+  /** Unique numeric identifier for the resource; defined by the server (output only). */
+  number?: bigint | undefined;
   /** Quotas assigned to this project (output only). */
   quota?: Quota | undefined;
-  kind?: string | undefined;
-  /** Unique numeric identifier for the resource; defined by the server (output only). */
-  number?: string | undefined;
   /** User assigned unique identifier for the resource (output only). */
   id?: string | undefined;
+  kind?: string | undefined;
 }
 export interface GetResourceRecordSetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
+  /** RRSet type. */
+  type: string;
+  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
+  managedZone: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Fully qualified domain name. */
   name: string;
-  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
-  managedZone: string;
-  /** RRSet type. */
-  type: string;
+  /** Identifies the project addressed by this request. */
+  project: string;
 }
 export interface GetResponsePoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** User assigned name of the Response Policy addressed by this request. */
   responsePolicy: string;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
 }
 export interface GetResponsePolicyRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** User assigned name of the Response Policy Rule addressed by this request. */
-  responsePolicyRule: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
   responsePolicy: string;
+  /** User assigned name of the Response Policy Rule addressed by this request. */
+  responsePolicyRule: string;
 }
 export type ListChangesSortByEnum = "changeSequence";
 export interface ListChangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Sorting criterion. The only supported value is change sequence. */
-  sortBy?: ListChangesSortByEnum | (string & {}) | undefined;
+  /** Sorting order direction: 'ascending' or 'descending'. */
+  sortOrder?: string | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
-  /** Sorting order direction: 'ascending' or 'descending'. */
-  sortOrder?: string | undefined;
-  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
-  maxResults?: number | undefined;
+  /** Sorting criterion. The only supported value is change sequence. */
+  sortBy?: ListChangesSortByEnum | (string & {}) | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
+  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
+  maxResults?: number | undefined;
 }
 export type ChangeList = Array<Change>;
 /** The response to a request to enumerate Changes to a ResourceRecordSets collection. */
 export interface ChangesListResponse {
   /** The requested changes. */
   changes?: ChangeList | undefined;
-  /** Output only. Type of resource. */
-  kind?: string | undefined;
   /** This field indicates that more results are available beyond the last page displayed. To fetch the results, make another list request and use this value as your page token. This lets you retrieve the complete contents of a very large collection one page at a time. However, if the contents of the collection change between the first and last paginated list request, the set of all elements returned are an inconsistent view of the collection. You can't retrieve a consistent snapshot of a collection larger than the maximum page size. */
   nextPageToken?: string | undefined;
+  /** Output only. Type of resource. */
+  kind?: string | undefined;
 }
 export interface ListDnsKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
-  pageToken?: string | undefined;
-  /** An optional comma-separated list of digest types to compute and display for key signing keys. If omitted, the recommended digest type is computed and displayed. */
-  digestType?: string | undefined;
-  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
-  maxResults?: number | undefined;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
+  /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
+  maxResults?: number | undefined;
+  /** An optional comma-separated list of digest types to compute and display for key signing keys. If omitted, the recommended digest type is computed and displayed. */
+  digestType?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
 }
 export type DnsKeyList = Array<DnsKey>;
 /** The response to a request to enumerate DnsKeys in a ManagedZone. */
 export interface DnsKeysListResponse {
-  /** Output only. Type of resource. */
-  kind?: string | undefined;
   /** The requested resources. */
   dnsKeys?: DnsKeyList | undefined;
+  /** Output only. Type of resource. */
+  kind?: string | undefined;
   /** This field indicates that more results are available beyond the last page displayed. To fetch the results, make another list request and use this value as your page token. This lets you retrieve the complete contents of a very large collection one page at a time. However, if the contents of the collection change between the first and last paginated list request, the set of all elements returned are an inconsistent view of the collection. You can't retrieve a consistent snapshot of a collection larger than the maximum page size. */
   nextPageToken?: string | undefined;
 }
@@ -1099,22 +1102,22 @@ export interface ListLocationsRequest {
   fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export type ListManagedZoneOperationsSortByEnum = "startTime" | "id";
 export interface ListManagedZoneOperationsRequest {
@@ -1124,10 +1127,10 @@ export interface ListManagedZoneOperationsRequest {
   sortBy?: ListManagedZoneOperationsSortByEnum | (string & {}) | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
   maxResults?: number | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
   /** Identifies the managed zone addressed by this request. */
   managedZone: string;
 }
@@ -1145,33 +1148,33 @@ export interface ListManagedZonesRequest {
   fields?: string | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
-  maxResults?: number | undefined;
-  /** Restricts the list to return only zones with this domain name. */
-  dnsName?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** Restricts the list to return only zones with this domain name. */
+  dnsName?: string | undefined;
+  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
+  maxResults?: number | undefined;
 }
 export type ManagedZoneList = Array<ManagedZone>;
 export interface ManagedZonesListResponse {
-  /** Output only. Type of resource. */
-  kind?: string | undefined;
-  /** The managed zone resources. */
-  managedZones?: ManagedZoneList | undefined;
   /** This field indicates that more results are available beyond the last page displayed. To fetch the results, make another list request and use this value as your page token. This lets you retrieve the complete contents of a very large collection one page at a time. However, if the contents of the collection change between the first and last paginated list request, the set of all elements returned are an inconsistent view of the collection. You can't retrieve a consistent snapshot of a collection larger than the maximum page size. */
   nextPageToken?: string | undefined;
+  /** The managed zone resources. */
+  managedZones?: ManagedZoneList | undefined;
+  /** Output only. Type of resource. */
+  kind?: string | undefined;
 }
 export interface ListOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
@@ -1180,86 +1183,86 @@ export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 export interface GoogleLongrunningListOperationsResponse {
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: GoogleLongrunningOperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: GoogleLongrunningOperationList | undefined;
 }
 export interface ListOutboundEndpointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. A page token received from a previous List call. */
   pageToken?: string | undefined;
+  /** Required. The parent project and location from which to list resources. Format: projects/{project}/locations/{location} */
+  parent: string;
   clientOperationId?: string | undefined;
   /** Optional. The maximum number of results to return. */
   pageSize?: number | undefined;
-  /** Required. The parent project and location from which to list resources. Format: projects/{project}/locations/{location} */
-  parent: string;
 }
 export type OutboundEndpointList = Array<OutboundEndpoint>;
 /** Response message for OutboundEndpointsService.ListOutboundEndpoints */
 export interface ListOutboundEndpointsResponse {
+  /** The list of OutboundEndpoints. */
+  outboundEndpoints?: OutboundEndpointList | undefined;
   /** Unordered list. The resource names of the unreachable locations. Format: `projects/{project}/locations/{location}` */
   unreachable?: StringList | undefined;
   /** A token to retrieve the next page of results. Set to empty if there are no remaining results. */
   nextPageToken?: string | undefined;
-  /** The list of OutboundEndpoints. */
-  outboundEndpoints?: OutboundEndpointList | undefined;
 }
 export interface ListPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
   maxResults?: number | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
-  /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
-  pageToken?: string | undefined;
 }
 export type PolicyList = Array<Policy>;
 export interface PoliciesListResponse {
+  /** This field indicates that more results are available beyond the last page displayed. To fetch the results, make another list request and use this value as your page token. This lets you retrieve the complete contents of a very large collection one page at a time. However, if the contents of the collection change between the first and last paginated list request, the set of all elements returned are an inconsistent view of the collection. You can't retrieve a consistent snapshot of a collection larger than the maximum page size. */
+  nextPageToken?: string | undefined;
   /** The policy resources. */
   policies?: PolicyList | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
-  /** This field indicates that more results are available beyond the last page displayed. To fetch the results, make another list request and use this value as your page token. This lets you retrieve the complete contents of a very large collection one page at a time. However, if the contents of the collection change between the first and last paginated list request, the set of all elements returned are an inconsistent view of the collection. You can't retrieve a consistent snapshot of a collection larger than the maximum page size. */
-  nextPageToken?: string | undefined;
 }
 export interface ListResourceRecordSetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
   maxResults?: number | undefined;
-  /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
-  pageToken?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
-  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
-  managedZone: string;
   /** Specify a fully qualified domain name to view only those records. The `name` parameter is not supported and must be omitted when you use `filter`. */
   name?: string | undefined;
-  /** Specify a filter expression to view records that exactly match the specified domain. Both the `name` and `type` parameters are not supported and must be omitted when you use `filter`. Your `filter` expression must conform to AIP-160 and you must specify a domain in the `name` field. Optionally, you can include the `type` field to filter records by type. You can also include the `has_suffix` function to view records that match by domain suffix. Examples: * `name`="example.com." * `name`="example.com." AND type="A" * `name`=`has_suffix`("example.com.") * `name`=`has_suffix`("example.com.") AND type="A" */
-  filter?: string | undefined;
+  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
+  managedZone: string;
+  /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
+  pageToken?: string | undefined;
   /** Specify a record type to view only those records. You must also specify the `name` parameter. The `type` parameter is not supported and must be omitted when you use `filter`. */
   type?: string | undefined;
+  /** Specify a filter expression to view records that exactly match the specified domain. Both the `name` and `type` parameters are not supported and must be omitted when you use `filter`. Your `filter` expression must conform to AIP-160 and you must specify a domain in the `name` field. Optionally, you can include the `type` field to filter records by type. You can also include the `has_suffix` function to view records that match by domain suffix. Examples: * `name`="example.com." * `name`="example.com." AND type="A" * `name`=`has_suffix`("example.com.") * `name`=`has_suffix`("example.com.") AND type="A" */
+  filter?: string | undefined;
 }
 export interface ResourceRecordSetsListResponse {
-  /** Output only. Type of resource. */
-  kind?: string | undefined;
   /** This field indicates that more results are available beyond the last page displayed. To fetch the results, make another list request and use this value as your page token. This lets you retrieve the complete contents of a very large collection one page at a time. However, if the contents of the collection change between the first and last paginated list request, the set of all elements returned are an inconsistent view of the collection. You can't retrieve a consistent snapshot of a collection larger than the maximum page size. */
   nextPageToken?: string | undefined;
   /** The resource record set resources. */
   rrsets?: ResourceRecordSetList | undefined;
+  /** Output only. Type of resource. */
+  kind?: string | undefined;
 }
 export interface ListResponsePoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
-  maxResults?: number | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
+  maxResults?: number | undefined;
 }
 export type ResponsePolicyList = Array<ResponsePolicy>;
 export interface ResponsePoliciesListResponse {
@@ -1271,10 +1274,10 @@ export interface ResponsePoliciesListResponse {
 export interface ListResponsePolicyRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
-  maxResults?: number | undefined;
   /** Optional. A tag returned by a previous list request that was truncated. Use this parameter to continue a previous list request. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of results to be returned. If unspecified, the server decides how many results to return. */
+  maxResults?: number | undefined;
   /** User assigned name of the Response Policy to list. */
   responsePolicy: string;
   /** Identifies the project addressed by this request. */
@@ -1290,22 +1293,22 @@ export interface ResponsePolicyRulesListResponse {
 export interface PatchManagedZonesRequest extends ManagedZone {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
+  managedZone: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
-  /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
-  managedZone: string;
 }
 export interface PatchOutboundEndpointsRequest extends Omit<OutboundEndpoint, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
   /** Identifier. The resource name of the OutboundEndpoint. Format: `projects/{project}/locations/{location}/outboundEndpoints/{outboundEndpoint}` */
   name: string;
   /** Optional. An optional request ID to identify requests. */
   requestId?: string | undefined;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** Required. The list of fields to be updated. */
   updateMask?: string | undefined;
 }
@@ -1322,19 +1325,19 @@ export interface PatchPoliciesRequest extends Policy {
 export interface PoliciesPatchResponse {
   policy?: Policy | undefined;
 }
-export interface PatchResourceRecordSetsRequest extends Omit<ResourceRecordSet, "type" | "name"> {
+export interface PatchResourceRecordSetsRequest extends Omit<ResourceRecordSet, "name" | "type"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** RRSet type. */
-  type: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
   /** Fully qualified domain name. */
   name: string;
-  /** Identifies the project addressed by this request. */
-  project: string;
+  /** RRSet type. */
+  type: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
 }
 export interface PatchResponsePoliciesRequest extends ResponsePolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -1352,24 +1355,24 @@ export interface ResponsePoliciesPatchResponse {
 export interface PatchResponsePolicyRulesRequest extends ResponsePolicyRule {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Identifies the project addressed by this request. */
+  project: string;
   /** User assigned name of the Response Policy containing the Response Policy Rule. */
   responsePolicy: string;
   /** User assigned name of the Response Policy Rule addressed by this request. */
   responsePolicyRule: string;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
-  /** Identifies the project addressed by this request. */
-  project: string;
 }
 export interface ResponsePolicyRulesPatchResponse {
   responsePolicyRule?: ResponsePolicyRule | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface GoogleIamV1SetIamPolicyRequest {
-  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
-  policy?: GoogleIamV1Policy | undefined;
   /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
   updateMask?: string | undefined;
+  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
+  policy?: GoogleIamV1Policy | undefined;
 }
 export interface SetIamPolicyManagedZonesRequest extends GoogleIamV1SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1396,22 +1399,22 @@ export interface GoogleIamV1TestIamPermissionsResponse {
 export interface UpdateManagedZonesRequest extends ManagedZone {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
   /** Identifies the managed zone addressed by this request. Can be the managed zone name or ID. */
   managedZone: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
 }
 export interface UpdatePoliciesRequest extends Policy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** User given friendly name of the policy addressed by this request. */
   policy: string;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
 }
 export interface PoliciesUpdateResponse {
   policy?: Policy | undefined;
@@ -1419,12 +1422,12 @@ export interface PoliciesUpdateResponse {
 export interface UpdateResponsePoliciesRequest extends ResponsePolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** User assigned name of the Response Policy addressed by this request. */
-  responsePolicy: string;
-  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
-  clientOperationId?: string | undefined;
   /** Identifies the project addressed by this request. */
   project: string;
+  /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
+  clientOperationId?: string | undefined;
+  /** User assigned name of the Response Policy addressed by this request. */
+  responsePolicy: string;
 }
 export interface ResponsePoliciesUpdateResponse {
   responsePolicy?: ResponsePolicy | undefined;
@@ -1434,12 +1437,12 @@ export interface UpdateResponsePolicyRulesRequest extends ResponsePolicyRule {
   fields?: string | undefined;
   /** For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection. */
   clientOperationId?: string | undefined;
-  /** User assigned name of the Response Policy containing the Response Policy Rule. */
-  responsePolicy: string;
-  /** Identifies the project addressed by this request. */
-  project: string;
   /** User assigned name of the Response Policy Rule addressed by this request. */
   responsePolicyRule: string;
+  /** Identifies the project addressed by this request. */
+  project: string;
+  /** User assigned name of the Response Policy containing the Response Policy Rule. */
+  responsePolicy: string;
 }
 export interface ResponsePolicyRulesUpdateResponse {
   responsePolicyRule?: ResponsePolicyRule | undefined;
@@ -1452,8 +1455,8 @@ export const cancelOperations: API.OperationMethod<
   CancelOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CancelOperationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Empty>,
+  input: __S(1152, __c36, 0) as any as S.Schema<CancelOperationsRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1470,8 +1473,8 @@ export const createChanges: API.OperationMethod<
   CreateChangesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateChangesRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<Change>,
+  input: __S(1632, __c51, 0) as any as S.Schema<CreateChangesRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<Change>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1488,8 +1491,8 @@ export const createManagedZones: API.OperationMethod<
   CreateManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<CreateManagedZonesRequest>,
-  output: __S(1021, __c63, 13) as any as S.Schema<ManagedZone>,
+  input: __S(1952, __c61, 0) as any as S.Schema<CreateManagedZonesRequest>,
+  output: __S(2033, __c63, 17) as any as S.Schema<ManagedZone>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1511,8 +1514,8 @@ export const createOutboundEndpoints: API.OperationMethod<
   CreateOutboundEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<CreateOutboundEndpointsRequest>,
-  output: __S(1090, __c68, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateOutboundEndpointsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1529,8 +1532,8 @@ export const createPolicies: API.OperationMethod<
   CreatePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<CreatePoliciesRequest>,
-  output: __S(1141, __c71, 5) as any as S.Schema<Policy>,
+  input: __S(2208, __c69, 0) as any as S.Schema<CreatePoliciesRequest>,
+  output: __S(2279, __c71, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1552,8 +1555,8 @@ export const createResourceRecordSets: API.OperationMethod<
   CreateResourceRecordSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<CreateResourceRecordSetsRequest>,
-  output: __S(891, __c55, 11) as any as S.Schema<ResourceRecordSet>,
+  input: __S(2304, __c72, 0) as any as S.Schema<CreateResourceRecordSetsRequest>,
+  output: __S(1771, __c55, 11) as any as S.Schema<ResourceRecordSet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1571,7 +1574,7 @@ export const createResponsePolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateResponsePoliciesRequest>,
-  output: __S(20, __c1, 4) as any as S.Schema<ResponsePolicy>,
+  output: __S(34, __c1, 2) as any as S.Schema<ResponsePolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1593,8 +1596,8 @@ export const createResponsePolicyRules: API.OperationMethod<
   CreateResponsePolicyRulesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateResponsePolicyRulesRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<ResponsePolicyRule>,
+  input: __S(64, __c2, 0) as any as S.Schema<CreateResponsePolicyRulesRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<ResponsePolicyRule>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1611,8 +1614,8 @@ export const deleteManagedZones: API.OperationMethod<
   DeleteManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteManagedZonesRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteManagedZonesResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteManagedZonesRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DeleteManagedZonesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1629,8 +1632,8 @@ export const deleteOperations: API.OperationMethod<
   DeleteOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DeleteOperationsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<Empty>,
+  input: __S(160, __c5, 0) as any as S.Schema<DeleteOperationsRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1652,8 +1655,8 @@ export const deleteOutboundEndpoints: API.OperationMethod<
   DeleteOutboundEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteOutboundEndpointsRequest>,
-  output: __S(1090, __c68, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteOutboundEndpointsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1670,8 +1673,8 @@ export const deletePolicies: API.OperationMethod<
   DeletePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DeletePoliciesRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeletePoliciesResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<DeletePoliciesRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DeletePoliciesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1693,8 +1696,8 @@ export const deleteResourceRecordSets: API.OperationMethod<
   DeleteResourceRecordSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DeleteResourceRecordSetsRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteResourceRecordSetsResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<DeleteResourceRecordSetsRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DeleteResourceRecordSetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1711,8 +1714,8 @@ export const deleteResponsePolicies: API.OperationMethod<
   DeleteResponsePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteResponsePoliciesRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteResponsePoliciesResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteResponsePoliciesRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DeleteResponsePoliciesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1734,8 +1737,8 @@ export const deleteResponsePolicyRules: API.OperationMethod<
   DeleteResponsePolicyRulesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DeleteResponsePolicyRulesRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteResponsePolicyRulesResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<DeleteResponsePolicyRulesRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DeleteResponsePolicyRulesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1752,8 +1755,8 @@ export const getChanges: API.OperationMethod<
   GetChangesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetChangesRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<Change>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetChangesRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<Change>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1770,8 +1773,8 @@ export const getDnsKeys: API.OperationMethod<
   GetDnsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetDnsKeysRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<DnsKey>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetDnsKeysRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<DnsKey>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1793,8 +1796,8 @@ export const getIamPolicyManagedZones: API.OperationMethod<
   GetIamPolicyManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c14, 2) as any as S.Schema<GetIamPolicyManagedZonesRequest>,
-  output: __S(247, __c15, 7) as any as S.Schema<GoogleIamV1Policy>,
+  input: __S(450, __c14, 2) as any as S.Schema<GetIamPolicyManagedZonesRequest>,
+  output: __S(487, __c15, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1811,8 +1814,8 @@ export const getLocations: API.OperationMethod<
   GetLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetLocationsRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<Location>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetLocationsRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1829,8 +1832,8 @@ export const getManagedZoneOperations: API.OperationMethod<
   GetManagedZoneOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetManagedZoneOperationsRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<Operation>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetManagedZoneOperationsRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1847,8 +1850,8 @@ export const getManagedZones: API.OperationMethod<
   GetManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetManagedZonesRequest>,
-  output: __S(1021, __c63, 13) as any as S.Schema<ManagedZone>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetManagedZonesRequest>,
+  output: __S(2033, __c63, 17) as any as S.Schema<ManagedZone>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1865,8 +1868,8 @@ export const getOperations: API.OperationMethod<
   GetOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetOperationsRequest>,
-  output: __S(1090, __c68, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetOperationsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1883,8 +1886,8 @@ export const getOutboundEndpoints: API.OperationMethod<
   GetOutboundEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetOutboundEndpointsRequest>,
-  output: __S(1104, __c69, 0) as any as S.Schema<OutboundEndpoint>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetOutboundEndpointsRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<OutboundEndpoint>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1901,8 +1904,8 @@ export const getPolicies: API.OperationMethod<
   GetPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetPoliciesRequest>,
-  output: __S(1141, __c71, 5) as any as S.Schema<Policy>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetPoliciesRequest>,
+  output: __S(2279, __c71, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1919,8 +1922,8 @@ export const getProjects: API.OperationMethod<
   GetProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetProjectsRequest>,
-  output: __S(386, __c24, 2) as any as S.Schema<Project>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetProjectsRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<Project>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1937,8 +1940,8 @@ export const getResourceRecordSets: API.OperationMethod<
   GetResourceRecordSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetResourceRecordSetsRequest>,
-  output: __S(891, __c55, 11) as any as S.Schema<ResourceRecordSet>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetResourceRecordSetsRequest>,
+  output: __S(1771, __c55, 11) as any as S.Schema<ResourceRecordSet>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1955,8 +1958,8 @@ export const getResponsePolicies: API.OperationMethod<
   GetResponsePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetResponsePoliciesRequest>,
-  output: __S(20, __c1, 4) as any as S.Schema<ResponsePolicy>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetResponsePoliciesRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<ResponsePolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1973,8 +1976,8 @@ export const getResponsePolicyRules: API.OperationMethod<
   GetResponsePolicyRulesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetResponsePolicyRulesRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<ResponsePolicyRule>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetResponsePolicyRulesRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<ResponsePolicyRule>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1992,8 +1995,8 @@ export const listChanges: API.PaginatedOperationMethod<
   GcpOpContext,
   ChangesListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListChangesRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<ChangesListResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<ListChangesRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<ChangesListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2012,8 +2015,8 @@ export const listDnsKeys: API.PaginatedOperationMethod<
   GcpOpContext,
   DnsKeysListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ListDnsKeysRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<DnsKeysListResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<ListDnsKeysRequest>,
+  output: __S(930, __c29, 2) as any as S.Schema<DnsKeysListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2032,8 +2035,8 @@ export const listLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ListLocationsRequest>,
-  output: __S(482, __c30, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<ListLocationsRequest>,
+  output: __S(962, __c30, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2052,8 +2055,8 @@ export const listManagedZoneOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ManagedZoneOperationsListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ListManagedZoneOperationsRequest>,
-  output: __S(498, __c31, 2) as any as S.Schema<ManagedZoneOperationsListResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<ListManagedZoneOperationsRequest>,
+  output: __S(994, __c31, 2) as any as S.Schema<ManagedZoneOperationsListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2072,8 +2075,8 @@ export const listManagedZones: API.PaginatedOperationMethod<
   GcpOpContext,
   ManagedZonesListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ListManagedZonesRequest>,
-  output: __S(514, __c32, 2) as any as S.Schema<ManagedZonesListResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListManagedZonesRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<ManagedZonesListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2092,8 +2095,8 @@ export const listOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleLongrunningListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ListOperationsRequest>,
-  output: __S(530, __c33, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ListOperationsRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2112,8 +2115,8 @@ export const listOutboundEndpoints: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOutboundEndpointsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ListOutboundEndpointsRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<ListOutboundEndpointsResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ListOutboundEndpointsRequest>,
+  output: __S(1090, __c34, 2) as any as S.Schema<ListOutboundEndpointsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2132,8 +2135,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   GcpOpContext,
   PoliciesListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(562, __c35, 2) as any as S.Schema<PoliciesListResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(1122, __c35, 2) as any as S.Schema<PoliciesListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2152,8 +2155,8 @@ export const listResourceRecordSets: API.PaginatedOperationMethod<
   GcpOpContext,
   ResourceRecordSetsListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListResourceRecordSetsRequest>,
-  output: __S(609, __c38, 1) as any as S.Schema<ResourceRecordSetsListResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListResourceRecordSetsRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<ResourceRecordSetsListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2172,8 +2175,8 @@ export const listResponsePolicies: API.PaginatedOperationMethod<
   GcpOpContext,
   ResponsePoliciesListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ListResponsePoliciesRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<ResponsePoliciesListResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListResponsePoliciesRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<ResponsePoliciesListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2192,8 +2195,8 @@ export const listResponsePolicyRules: API.PaginatedOperationMethod<
   GcpOpContext,
   ResponsePolicyRulesListResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ListResponsePolicyRulesRequest>,
-  output: __S(642, __c40, 2) as any as S.Schema<ResponsePolicyRulesListResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<ListResponsePolicyRulesRequest>,
+  output: __S(1282, __c40, 2) as any as S.Schema<ResponsePolicyRulesListResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2211,8 +2214,8 @@ export const patchManagedZones: API.OperationMethod<
   PatchManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<PatchManagedZonesRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<Operation>,
+  input: __S(1312, __c41, 0) as any as S.Schema<PatchManagedZonesRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2229,8 +2232,8 @@ export const patchOutboundEndpoints: API.OperationMethod<
   PatchOutboundEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<PatchOutboundEndpointsRequest>,
-  output: __S(1090, __c68, 2) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(1344, __c42, 0) as any as S.Schema<PatchOutboundEndpointsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2247,8 +2250,8 @@ export const patchPolicies: API.OperationMethod<
   PatchPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<PatchPoliciesRequest>,
-  output: __S(704, __c44, 0) as any as S.Schema<PoliciesPatchResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<PatchPoliciesRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<PoliciesPatchResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2270,8 +2273,8 @@ export const patchResourceRecordSets: API.OperationMethod<
   PatchResourceRecordSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<PatchResourceRecordSetsRequest>,
-  output: __S(891, __c55, 11) as any as S.Schema<ResourceRecordSet>,
+  input: __S(1440, __c45, 0) as any as S.Schema<PatchResourceRecordSetsRequest>,
+  output: __S(1771, __c55, 11) as any as S.Schema<ResourceRecordSet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2288,8 +2291,8 @@ export const patchResponsePolicies: API.OperationMethod<
   PatchResponsePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<PatchResponsePoliciesRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ResponsePoliciesPatchResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<PatchResponsePoliciesRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<ResponsePoliciesPatchResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2311,8 +2314,8 @@ export const patchResponsePolicyRules: API.OperationMethod<
   PatchResponsePolicyRulesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<PatchResponsePolicyRulesRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<ResponsePolicyRulesPatchResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<PatchResponsePolicyRulesRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ResponsePolicyRulesPatchResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2334,8 +2337,8 @@ export const setIamPolicyManagedZones: API.OperationMethod<
   SetIamPolicyManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(801, __c50, 1) as any as S.Schema<SetIamPolicyManagedZonesRequest>,
-  output: __S(247, __c15, 7) as any as S.Schema<GoogleIamV1Policy>,
+  input: __S(1601, __c50, 1) as any as S.Schema<SetIamPolicyManagedZonesRequest>,
+  output: __S(487, __c15, 7) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2357,8 +2360,8 @@ export const testIamPermissionsManagedZones: API.OperationMethod<
   TestIamPermissionsManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(897, __c56, 1) as any as S.Schema<TestIamPermissionsManagedZonesRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
+  input: __S(1793, __c56, 1) as any as S.Schema<TestIamPermissionsManagedZonesRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<GoogleIamV1TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2375,8 +2378,8 @@ export const updateManagedZones: API.OperationMethod<
   UpdateManagedZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<UpdateManagedZonesRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<Operation>,
+  input: __S(1824, __c57, 0) as any as S.Schema<UpdateManagedZonesRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2393,8 +2396,8 @@ export const updatePolicies: API.OperationMethod<
   UpdatePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<UpdatePoliciesRequest>,
-  output: __S(704, __c44, 0) as any as S.Schema<PoliciesUpdateResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<UpdatePoliciesRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<PoliciesUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2411,8 +2414,8 @@ export const updateResponsePolicies: API.OperationMethod<
   UpdateResponsePoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<UpdateResponsePoliciesRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ResponsePoliciesUpdateResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UpdateResponsePoliciesRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<ResponsePoliciesUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2434,8 +2437,8 @@ export const updateResponsePolicyRules: API.OperationMethod<
   UpdateResponsePolicyRulesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<UpdateResponsePolicyRulesRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<ResponsePolicyRulesUpdateResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateResponsePolicyRulesRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ResponsePolicyRulesUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2450,11 +2453,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(20, __c1, 4),
+          __S(34, __c1, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            clientOperationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2472,30 +2475,21 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          networkUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResponsePolicyNetwork" });
-    case 1:
-      return S.Array(__S(16, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
           gkeClusterName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResponsePolicyGKECluster" });
-    case 3:
-      return S.Array(__S(18, __c1, 2));
-    case 4:
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1024, __c64, 0)),
-          id: S.optional(S.String),
-          networks: S.optional(__S(17, __c1, 1)),
+          labels: S.optional(__S(2048, __c64, 0)),
           responsePolicyName: S.optional(S.String),
-          description: S.optional(S.String),
-          gkeClusters: S.optional(__S(19, __c1, 3)),
           kind: S.optional(S.String),
+          gkeClusters: S.optional(__S(33, __c1, 1)),
+          networks: S.optional(__S(2241, __c70, 1)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResponsePolicy" });
   }
@@ -2505,11 +2499,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(49, __c3, 1),
+          __S(97, __c3, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            responsePolicy: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
+            responsePolicy: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2527,17 +2521,17 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          localDatas: S.optional(__S(832, __c52, 0)),
+          localDatas: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "ResponsePolicyRuleLocalData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          localData: S.optional(__S(48, __c3, 0)),
+          dnsName: S.optional(S.String),
           ruleName: S.optional(S.String),
           kind: S.optional(S.String),
+          localData: S.optional(__S(96, __c3, 0)),
           behavior: S.optional(S.String),
-          dnsName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResponsePolicyRule" });
   }
@@ -2603,9 +2597,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          policy: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          policy: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2622,11 +2616,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          type: S.String.pipe(T.Label()),
           managedZone: S.String.pipe(T.Label()),
+          clientOperationId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
-          clientOperationId: S.optional(S.String.pipe(T.Query())),
+          type: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2662,10 +2656,10 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          responsePolicyRule: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
           responsePolicy: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
+          responsePolicyRule: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2682,10 +2676,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          clientOperationId: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
-          changeId: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
+          changeId: S.String.pipe(T.Label()),
+          clientOperationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2702,11 +2696,11 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
-          dnsKeyId: S.String.pipe(T.Label()),
-          managedZone: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
+          dnsKeyId: S.String.pipe(T.Label()),
           digestType: S.optional(S.String.pipe(T.Query())),
+          managedZone: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2727,21 +2721,21 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "DnsKeyDigest" });
     case 1:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          digests: S.optional(__S(209, __c13, 1)),
-          isActive: S.optional(S.Boolean),
-          publicKey: S.optional(S.String),
-          id: S.optional(S.String),
-          algorithm: S.optional(S.String),
-          description: S.optional(S.String),
-          type: S.optional(S.String),
           kind: S.optional(S.String),
           creationTime: S.optional(S.String),
           keyTag: S.optional(S.Number),
+          publicKey: S.optional(S.String),
           keyLength: S.optional(S.Number),
+          digests: S.optional(__S(417, __c13, 1)),
+          description: S.optional(S.String),
+          isActive: S.optional(S.Boolean),
+          algorithm: S.optional(S.String),
+          id: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsKey" });
   }
@@ -2757,13 +2751,13 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(224, __c14, 0)),
+          options: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "GoogleIamV1GetIamPolicyRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(225, __c14, 1),
+          __S(449, __c14, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -2783,47 +2777,47 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
-          location: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          condition: S.optional(__S(240, __c15, 0)),
-          members: S.optional(__S(864, __c54, 0)),
-          role: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleIamV1Binding" });
-    case 2:
-      return S.Array(__S(241, __c15, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          exemptedMembers: S.optional(__S(864, __c54, 0)),
+          exemptedMembers: S.optional(__S(1728, __c54, 0)),
           logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamV1AuditLogConfig" });
-    case 4:
-      return S.Array(__S(243, __c15, 3));
-    case 5:
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(244, __c15, 4)),
+          auditLogConfigs: S.optional(__S(481, __c15, 1)),
         }),
       ).annotate({ identifier: "GoogleIamV1AuditConfig" });
+    case 3:
+      return S.Array(__S(482, __c15, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
+          expression: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Expr" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(484, __c15, 4)),
+          members: S.optional(__S(1728, __c54, 0)),
+          role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleIamV1Binding" });
     case 6:
-      return S.Array(__S(245, __c15, 5));
+      return S.Array(__S(485, __c15, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
+          auditConfigs: S.optional(__S(483, __c15, 3)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(242, __c15, 2)),
-          auditConfigs: S.optional(__S(246, __c15, 6)),
+          bindings: S.optional(__S(486, __c15, 6)),
         }),
       ).annotate({ identifier: "GoogleIamV1Policy" });
   }
@@ -2850,11 +2844,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1072, __c67, 0)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
+          name: S.optional(S.String),
           locationId: S.optional(S.String),
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          labels: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2865,10 +2859,10 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
-          managedZone: S.String.pipe(T.Label()),
-          operation: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
+          managedZone: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          operation: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2884,28 +2878,28 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          oldValue: S.optional(__S(210, __c13, 2)),
-          newValue: S.optional(__S(210, __c13, 2)),
+          newValue: S.optional(__S(2033, __c63, 17)),
+          oldValue: S.optional(__S(2033, __c63, 17)),
         }),
-      ).annotate({ identifier: "OperationDnsKeyContext" });
+      ).annotate({ identifier: "OperationManagedZoneContext" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          newValue: S.optional(__S(1021, __c63, 13)),
-          oldValue: S.optional(__S(1021, __c63, 13)),
+          newValue: S.optional(__S(418, __c13, 2)),
+          oldValue: S.optional(__S(418, __c13, 2)),
         }),
-      ).annotate({ identifier: "OperationManagedZoneContext" });
+      ).annotate({ identifier: "OperationDnsKeyContext" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dnsKeyContext: S.optional(__S(304, __c19, 0)),
+          zoneContext: S.optional(__S(608, __c19, 0)),
           id: S.optional(S.String),
-          type: S.optional(S.String),
-          status: S.optional(S.String),
-          zoneContext: S.optional(__S(305, __c19, 1)),
+          dnsKeyContext: S.optional(__S(609, __c19, 1)),
           kind: S.optional(S.String),
-          user: S.optional(S.String),
           startTime: S.optional(S.String),
+          user: S.optional(S.String),
+          status: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2916,9 +2910,9 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
           managedZone: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2952,8 +2946,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          clientOperationId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          clientOperationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2970,9 +2964,9 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
-          clientOperationId: S.optional(S.String.pipe(T.Query())),
           policy: S.String.pipe(T.Label()),
+          clientOperationId: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3001,43 +2995,43 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nameserversPerDelegation: S.optional(S.Number),
-          managedZones: S.optional(S.Number),
-          gkeClustersPerResponsePolicy: S.optional(S.Number),
-          rrsetAdditionsPerChange: S.optional(S.Number),
-          targetNameServersPerManagedZone: S.optional(S.Number),
-          gkeClustersPerManagedZone: S.optional(S.Number),
-          peeringZonesPerTargetNetwork: S.optional(S.Number),
-          outboundEndpointsPerManagedZone: S.optional(S.Number),
-          dnsKeysPerManagedZone: S.optional(S.Number),
-          responsePolicyRulesPerResponsePolicy: S.optional(S.Number),
-          networksPerManagedZone: S.optional(S.Number),
-          totalRrdataSizePerChange: S.optional(S.Number),
-          resourceRecordsPerRrset: S.optional(S.Number),
-          rrsetDeletionsPerChange: S.optional(S.Number),
-          managedZonesPerNetwork: S.optional(S.Number),
-          whitelistedKeySpecs: S.optional(__S(993, __c62, 1)),
-          policies: S.optional(S.Number),
-          gkeClustersPerPolicy: S.optional(S.Number),
-          managedZonesPerGkeCluster: S.optional(S.Number),
-          targetNameServersPerPolicy: S.optional(S.Number),
-          rrsetsPerManagedZone: S.optional(S.Number),
-          internetHealthChecksPerManagedZone: S.optional(S.Number),
-          outboundEndpointsPerPolicy: S.optional(S.Number),
-          networksPerResponsePolicy: S.optional(S.Number),
-          itemsPerRoutingPolicy: S.optional(S.Number),
-          kind: S.optional(S.String),
           networksPerPolicy: S.optional(S.Number),
+          internetHealthChecksPerManagedZone: S.optional(S.Number),
+          networksPerManagedZone: S.optional(S.Number),
+          dnsKeysPerManagedZone: S.optional(S.Number),
+          outboundEndpointsPerManagedZone: S.optional(S.Number),
+          managedZones: S.optional(S.Number),
+          responsePolicyRulesPerResponsePolicy: S.optional(S.Number),
+          totalRrdataSizePerChange: S.optional(S.Number),
+          rrsetDeletionsPerChange: S.optional(S.Number),
+          peeringZonesPerTargetNetwork: S.optional(S.Number),
+          gkeClustersPerPolicy: S.optional(S.Number),
           responsePolicies: S.optional(S.Number),
+          itemsPerRoutingPolicy: S.optional(S.Number),
+          targetNameServersPerPolicy: S.optional(S.Number),
+          rrsetAdditionsPerChange: S.optional(S.Number),
+          gkeClustersPerManagedZone: S.optional(S.Number),
+          managedZonesPerGkeCluster: S.optional(S.Number),
+          networksPerResponsePolicy: S.optional(S.Number),
+          resourceRecordsPerRrset: S.optional(S.Number),
+          targetNameServersPerManagedZone: S.optional(S.Number),
+          kind: S.optional(S.String),
+          nameserversPerDelegation: S.optional(S.Number),
+          managedZonesPerNetwork: S.optional(S.Number),
+          whitelistedKeySpecs: S.optional(__S(1985, __c62, 1)),
+          outboundEndpointsPerPolicy: S.optional(S.Number),
+          rrsetsPerManagedZone: S.optional(S.Number),
+          gkeClustersPerResponsePolicy: S.optional(S.Number),
+          policies: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Quota" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          quota: S.optional(__S(385, __c24, 1)),
-          kind: S.optional(S.String),
-          number: S.optional(S.String),
+          number: S.optional(S.BigInt.pipe(T.BigIntString())),
+          quota: S.optional(__S(769, __c24, 1)),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Project" });
   }
@@ -3048,11 +3042,11 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
+          type: S.String.pipe(T.Label()),
+          managedZone: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          managedZone: S.String.pipe(T.Label()),
-          type: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3069,9 +3063,9 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          clientOperationId: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           responsePolicy: S.String.pipe(T.Label()),
-          clientOperationId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3088,10 +3082,10 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          responsePolicyRule: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           responsePolicy: S.String.pipe(T.Label()),
+          responsePolicyRule: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3108,12 +3102,12 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          sortBy: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          sortBy: S.optional(S.String.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3123,13 +3117,13 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "ListChangesRequest" });
     case 1:
-      return S.Array(__S(848, __c53, 0));
+      return S.Array(__S(1696, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: S.optional(__S(449, __c28, 1)),
-          kind: S.optional(S.String),
+          changes: S.optional(__S(897, __c28, 1)),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChangesListResponse" });
   }
@@ -3140,10 +3134,10 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          digestType: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           managedZone: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          digestType: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3154,12 +3148,12 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "ListDnsKeysRequest" });
     case 1:
-      return S.Array(__S(210, __c13, 2));
+      return S.Array(__S(418, __c13, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          dnsKeys: S.optional(__S(929, __c29, 1)),
           kind: S.optional(S.String),
-          dnsKeys: S.optional(__S(465, __c29, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsKeysListResponse" });
@@ -3172,10 +3166,10 @@ function __c30(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(864, __c54, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3185,12 +3179,12 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "ListLocationsRequest" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(544, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          locations: S.optional(__S(961, __c30, 1)),
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(481, __c30, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -3203,8 +3197,8 @@ function __c31(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           sortBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
           managedZone: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3215,13 +3209,13 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "ListManagedZoneOperationsRequest" });
     case 1:
-      return S.Array(__S(306, __c19, 2));
+      return S.Array(__S(610, __c19, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          operations: S.optional(__S(497, __c31, 1)),
+          operations: S.optional(__S(993, __c31, 1)),
         }),
       ).annotate({ identifier: "ManagedZoneOperationsListResponse" });
   }
@@ -3233,9 +3227,9 @@ function __c32(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          dnsName: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          dnsName: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3245,13 +3239,13 @@ function __c32(j: number): any {
         ),
       ).annotate({ identifier: "ListManagedZonesRequest" });
     case 1:
-      return S.Array(__S(1021, __c63, 13));
+      return S.Array(__S(2033, __c63, 17));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          managedZones: S.optional(__S(513, __c32, 1)),
           nextPageToken: S.optional(S.String),
+          managedZones: S.optional(__S(1025, __c32, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedZonesListResponse" });
   }
@@ -3262,10 +3256,10 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3276,13 +3270,13 @@ function __c33(j: number): any {
         ),
       ).annotate({ identifier: "ListOperationsRequest" });
     case 1:
-      return S.Array(__S(1090, __c68, 2));
+      return S.Array(__S(2146, __c67, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(864, __c54, 0)),
-          operations: S.optional(__S(529, __c33, 1)),
+          unreachable: S.optional(__S(1728, __c54, 0)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -3294,9 +3288,9 @@ function __c34(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           clientOperationId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3306,13 +3300,13 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "ListOutboundEndpointsRequest" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(864, __c54, 0)),
+          outboundEndpoints: S.optional(__S(1089, __c34, 1)),
+          unreachable: S.optional(__S(1728, __c54, 0)),
           nextPageToken: S.optional(S.String),
-          outboundEndpoints: S.optional(__S(545, __c34, 1)),
         }),
       ).annotate({ identifier: "ListOutboundEndpointsResponse" });
   }
@@ -3323,9 +3317,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3335,13 +3329,13 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListPoliciesRequest" });
     case 1:
-      return S.Array(__S(1141, __c71, 5));
+      return S.Array(__S(2279, __c71, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policies: S.optional(__S(561, __c35, 1)),
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          policies: S.optional(__S(1121, __c35, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PoliciesListResponse" });
   }
@@ -3376,12 +3370,12 @@ function __c38(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          managedZone: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          managedZone: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3393,9 +3387,9 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          rrsets: S.optional(__S(832, __c52, 0)),
+          rrsets: S.optional(__S(1664, __c52, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceRecordSetsListResponse" });
   }
@@ -3407,8 +3401,8 @@ function __c39(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3418,11 +3412,11 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListResponsePoliciesRequest" });
     case 1:
-      return S.Array(__S(20, __c1, 4));
+      return S.Array(__S(34, __c1, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          responsePolicies: S.optional(__S(625, __c39, 1)),
+          responsePolicies: S.optional(__S(1249, __c39, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResponsePoliciesListResponse" });
@@ -3434,8 +3428,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           responsePolicy: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
         }).pipe(
@@ -3447,12 +3441,12 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListResponsePolicyRulesRequest" });
     case 1:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(97, __c3, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          responsePolicyRules: S.optional(__S(641, __c40, 1)),
+          responsePolicyRules: S.optional(__S(1281, __c40, 1)),
         }),
       ).annotate({ identifier: "ResponsePolicyRulesListResponse" });
   }
@@ -3462,12 +3456,12 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1021, __c63, 13),
+          __S(2033, __c63, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            managedZone: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            managedZone: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3484,12 +3478,12 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1104, __c69, 0),
+          __S(2176, __c68, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            clientOperationId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            clientOperationId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3507,7 +3501,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1141, __c71, 5),
+          __S(2279, __c71, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -3529,7 +3523,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(1141, __c71, 5)),
+          policy: S.optional(__S(2279, __c71, 7)),
         }),
       ).annotate({ identifier: "PoliciesPatchResponse" });
   }
@@ -3539,14 +3533,14 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(891, __c55, 11),
+          __S(1771, __c55, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            type: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
-            project: S.String.pipe(T.Label()),
+            type: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3563,7 +3557,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(20, __c1, 4),
+          __S(34, __c1, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
@@ -3585,7 +3579,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          responsePolicy: S.optional(__S(20, __c1, 4)),
+          responsePolicy: S.optional(__S(34, __c1, 2)),
         }),
       ).annotate({ identifier: "ResponsePoliciesPatchResponse" });
   }
@@ -3595,13 +3589,13 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(49, __c3, 1),
+          __S(97, __c3, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
             responsePolicy: S.String.pipe(T.Label()),
             responsePolicyRule: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3618,7 +3612,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          responsePolicyRule: S.optional(__S(49, __c3, 1)),
+          responsePolicyRule: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "ResponsePolicyRulesPatchResponse" });
   }
@@ -3628,14 +3622,14 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(247, __c15, 7)),
           updateMask: S.optional(S.String),
+          policy: S.optional(__S(487, __c15, 7)),
         }),
       ).annotate({ identifier: "GoogleIamV1SetIamPolicyRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(800, __c50, 0),
+          __S(1600, __c50, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -3655,11 +3649,11 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(848, __c53, 0),
+          __S(1696, __c53, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3675,7 +3669,7 @@ function __c51(j: number): any {
 function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(891, __c55, 11));
+      return S.Array(__S(1771, __c55, 11));
   }
 }
 function __c53(j: number): any {
@@ -3683,13 +3677,13 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          additions: S.optional(__S(832, __c52, 0)),
-          deletions: S.optional(__S(832, __c52, 0)),
-          isServing: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          status: S.optional(S.String),
           startTime: S.optional(S.String),
+          additions: S.optional(__S(1664, __c52, 0)),
+          deletions: S.optional(__S(1664, __c52, 0)),
+          isServing: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Change" });
   }
@@ -3705,42 +3699,42 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipProtocol: S.optional(S.String),
-          region: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          networkUrl: S.optional(S.String),
-          kind: S.optional(S.String),
-          port: S.optional(S.String),
           project: S.optional(S.String),
           loadBalancerType: S.optional(S.String),
+          kind: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          port: S.optional(S.String),
+          region: S.optional(S.String),
+          ipProtocol: S.optional(S.String),
+          networkUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyLoadBalancerTarget" });
     case 1:
-      return S.Array(__S(880, __c55, 0));
+      return S.Array(__S(1760, __c55, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          internalLoadBalancers: S.optional(__S(881, __c55, 1)),
-          externalEndpoints: S.optional(__S(864, __c54, 0)),
+          internalLoadBalancers: S.optional(__S(1761, __c55, 1)),
+          externalEndpoints: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyHealthCheckTargets" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           location: S.optional(S.String),
-          healthCheckedTargets: S.optional(__S(882, __c55, 2)),
-          rrdatas: S.optional(__S(864, __c54, 0)),
-          signatureRrdatas: S.optional(__S(864, __c54, 0)),
+          kind: S.optional(S.String),
+          rrdatas: S.optional(__S(1728, __c54, 0)),
+          healthCheckedTargets: S.optional(__S(1762, __c55, 2)),
+          signatureRrdatas: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyGeoPolicyGeoPolicyItem" });
     case 4:
-      return S.Array(__S(883, __c55, 3));
+      return S.Array(__S(1763, __c55, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(884, __c55, 4)),
           kind: S.optional(S.String),
+          items: S.optional(__S(1764, __c55, 4)),
           enableFencing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyGeoPolicy" });
@@ -3748,52 +3742,52 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           weight: S.optional(S.Number),
-          signatureRrdatas: S.optional(__S(864, __c54, 0)),
-          healthCheckedTargets: S.optional(__S(882, __c55, 2)),
-          rrdatas: S.optional(__S(864, __c54, 0)),
+          rrdatas: S.optional(__S(1728, __c54, 0)),
           kind: S.optional(S.String),
+          signatureRrdatas: S.optional(__S(1728, __c54, 0)),
+          healthCheckedTargets: S.optional(__S(1762, __c55, 2)),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyWrrPolicyWrrPolicyItem" });
     case 7:
-      return S.Array(__S(886, __c55, 6));
+      return S.Array(__S(1766, __c55, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(887, __c55, 7)),
+          items: S.optional(__S(1767, __c55, 7)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyWrrPolicy" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          backupGeoTargets: S.optional(__S(885, __c55, 5)),
-          kind: S.optional(S.String),
-          primaryTargets: S.optional(__S(882, __c55, 2)),
           trickleTraffic: S.optional(S.Number),
+          kind: S.optional(S.String),
+          primaryTargets: S.optional(__S(1762, __c55, 2)),
+          backupGeoTargets: S.optional(__S(1765, __c55, 5)),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicyPrimaryBackupPolicy" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          geoPolicy: S.optional(__S(885, __c55, 5)),
-          geo: S.optional(__S(885, __c55, 5)),
-          wrrPolicy: S.optional(__S(888, __c55, 8)),
-          primaryBackup: S.optional(__S(889, __c55, 9)),
-          kind: S.optional(S.String),
           healthCheck: S.optional(S.String),
-          wrr: S.optional(__S(888, __c55, 8)),
+          geoPolicy: S.optional(__S(1765, __c55, 5)),
+          wrrPolicy: S.optional(__S(1768, __c55, 8)),
+          wrr: S.optional(__S(1768, __c55, 8)),
+          kind: S.optional(S.String),
+          primaryBackup: S.optional(__S(1769, __c55, 9)),
+          geo: S.optional(__S(1765, __c55, 5)),
         }),
       ).annotate({ identifier: "RRSetRoutingPolicy" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          rrdatas: S.optional(__S(864, __c54, 0)),
-          type: S.optional(S.String),
-          routingPolicy: S.optional(__S(890, __c55, 10)),
+          signatureRrdatas: S.optional(__S(1728, __c54, 0)),
           name: S.optional(S.String),
-          ttl: S.optional(S.Number),
+          rrdatas: S.optional(__S(1728, __c54, 0)),
+          routingPolicy: S.optional(__S(1770, __c55, 10)),
           kind: S.optional(S.String),
-          signatureRrdatas: S.optional(__S(864, __c54, 0)),
+          ttl: S.optional(S.Number),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceRecordSet" });
   }
@@ -3803,13 +3797,13 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(864, __c54, 0)),
+          permissions: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "GoogleIamV1TestIamPermissionsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(896, __c56, 0),
+          __S(1792, __c56, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -3829,12 +3823,12 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1021, __c63, 13),
+          __S(2033, __c63, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
             managedZone: S.String.pipe(T.Label()),
+            clientOperationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3851,12 +3845,12 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1141, __c71, 5),
+          __S(2279, __c71, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clientOperationId: S.optional(S.String.pipe(T.Query())),
             policy: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
+            clientOperationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3873,12 +3867,12 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(20, __c1, 4),
+          __S(34, __c1, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            responsePolicy: S.String.pipe(T.Label()),
-            clientOperationId: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            clientOperationId: S.optional(S.String.pipe(T.Query())),
+            responsePolicy: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3895,13 +3889,13 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(49, __c3, 1),
+          __S(97, __c3, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
-            responsePolicy: S.String.pipe(T.Label()),
-            project: S.String.pipe(T.Label()),
             responsePolicyRule: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
+            responsePolicy: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3918,7 +3912,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1021, __c63, 13),
+          __S(2033, __c63, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -3941,12 +3935,12 @@ function __c62(j: number): any {
         S.Struct({
           keyType: S.optional(S.String),
           algorithm: S.optional(S.String),
-          kind: S.optional(S.String),
           keyLength: S.optional(S.Number),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsKeySpec" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
+      return S.Array(__S(1984, __c62, 0));
   }
 }
 function __c63(j: number): any {
@@ -3954,18 +3948,12 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           networkUrl: S.optional(S.String),
-          kind: S.optional(S.String),
-          deactivateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ManagedZonePeeringConfigTargetNetwork" });
+      ).annotate({ identifier: "ManagedZonePrivateVisibilityConfigNetwork" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          targetNetwork: S.optional(__S(1008, __c63, 0)),
-        }),
-      ).annotate({ identifier: "ManagedZonePeeringConfig" });
+      return S.Array(__S(2016, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3974,92 +3962,116 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ManagedZonePrivateVisibilityConfigGKECluster" });
     case 3:
-      return S.Array(__S(1010, __c63, 2));
+      return S.Array(__S(2018, __c63, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          gkeClusters: S.optional(__S(1011, __c63, 3)),
+          networks: S.optional(__S(2017, __c63, 1)),
+          gkeClusters: S.optional(__S(2019, __c63, 3)),
           kind: S.optional(S.String),
-          networks: S.optional(__S(1041, __c65, 1)),
         }),
       ).annotate({ identifier: "ManagedZonePrivateVisibilityConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          deletionTime: S.optional(S.String),
           kind: S.optional(S.String),
+          namespaceUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ManagedZoneReverseLookupConfig" });
+      ).annotate({ identifier: "ManagedZoneServiceDirectoryConfigNamespace" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          forwardingPath: S.optional(S.String),
-          ipv4Address: S.optional(S.String),
-          domainName: S.optional(S.String),
           kind: S.optional(S.String),
-          ipv6Address: S.optional(S.String),
+          namespace: S.optional(__S(2021, __c63, 5)),
         }),
-      ).annotate({ identifier: "ManagedZoneForwardingConfigNameServerTarget" });
+      ).annotate({ identifier: "ManagedZoneServiceDirectoryConfig" });
     case 7:
-      return S.Array(__S(1014, __c63, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          outboundEndpoints: S.optional(__S(1043, __c65, 3)),
           kind: S.optional(S.String),
-          targetNameServers: S.optional(__S(1015, __c63, 7)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ManagedZoneForwardingConfig" });
+      ).annotate({ identifier: "ManagedZoneForwardingConfigOutboundEndpoint" });
+    case 8:
+      return S.Array(__S(2023, __c63, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          nonExistence: S.optional(S.String),
-          defaultKeySpecs: S.optional(__S(993, __c62, 1)),
+          domainName: S.optional(S.String),
+          forwardingPath: S.optional(S.String),
+          ipv4Address: S.optional(S.String),
+          ipv6Address: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagedZoneForwardingConfigNameServerTarget" });
+    case 10:
+      return S.Array(__S(2025, __c63, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          outboundEndpoints: S.optional(__S(2024, __c63, 8)),
+          kind: S.optional(S.String),
+          targetNameServers: S.optional(__S(2026, __c63, 10)),
+        }),
+      ).annotate({ identifier: "ManagedZoneForwardingConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           kind: S.optional(S.String),
           state: S.optional(S.String),
+          nonExistence: S.optional(S.String),
+          defaultKeySpecs: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "ManagedZoneDnsSecConfig" });
-    case 10:
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          deactivateTime: S.optional(S.String),
+          networkUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagedZonePeeringConfigTargetNetwork" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          targetNetwork: S.optional(__S(2029, __c63, 13)),
+        }),
+      ).annotate({ identifier: "ManagedZonePeeringConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagedZoneReverseLookupConfig" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           enableLogging: S.optional(S.Boolean),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedZoneCloudLoggingConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          namespaceUrl: S.optional(S.String),
-          deletionTime: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedZoneServiceDirectoryConfigNamespace" });
-    case 12:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          namespace: S.optional(__S(1019, __c63, 11)),
-        }),
-      ).annotate({ identifier: "ManagedZoneServiceDirectoryConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          peeringConfig: S.optional(__S(1009, __c63, 1)),
-          dnsName: S.optional(S.String),
-          privateVisibilityConfig: S.optional(__S(1012, __c63, 4)),
-          reverseLookupConfig: S.optional(__S(1013, __c63, 5)),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-          forwardingConfig: S.optional(__S(1016, __c63, 8)),
           name: S.optional(S.String),
-          dnssecConfig: S.optional(__S(1017, __c63, 9)),
-          labels: S.optional(__S(1024, __c64, 0)),
-          creationTime: S.optional(S.String),
-          cloudLoggingConfig: S.optional(__S(1018, __c63, 10)),
-          description: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1020, __c63, 12)),
           visibility: S.optional(S.String),
+          privateVisibilityConfig: S.optional(__S(2020, __c63, 4)),
+          serviceDirectoryConfig: S.optional(__S(2022, __c63, 6)),
+          forwardingConfig: S.optional(__S(2027, __c63, 11)),
+          dnsName: S.optional(S.String),
           nameServerSet: S.optional(S.String),
-          nameServers: S.optional(__S(864, __c54, 0)),
+          creationTime: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dnssecConfig: S.optional(__S(2028, __c63, 12)),
+          peeringConfig: S.optional(__S(2030, __c63, 14)),
+          reverseLookupConfig: S.optional(__S(2031, __c63, 15)),
+          cloudLoggingConfig: S.optional(__S(2032, __c63, 16)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          nameServers: S.optional(__S(1728, __c54, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedZone" });
   }
@@ -4074,36 +4086,14 @@ function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          networkUrl: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedZonePrivateVisibilityConfigNetwork" });
-    case 1:
-      return S.Array(__S(1040, __c65, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedZoneForwardingConfigOutboundEndpoint" });
-    case 3:
-      return S.Array(__S(1042, __c65, 2));
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(1104, __c69, 0),
+          __S(2176, __c68, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             outboundEndpointId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4115,65 +4105,65 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreateOutboundEndpointsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1072, __c67, 0));
+      return S.Array(__S(2112, __c66, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(1088, __c68, 0)),
+          details: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(1072, __c67, 0)),
-          error: S.optional(__S(1089, __c68, 1)),
-          metadata: S.optional(__S(1072, __c67, 0)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(2112, __c66, 0)),
+          response: S.optional(__S(2112, __c66, 0)),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(2145, __c67, 1)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endpointIp: S.optional(S.String),
+          createTime: S.optional(S.String),
+          network: S.optional(S.String),
+          subnetwork: S.optional(S.String),
+          description: S.optional(S.String),
+          annotations: S.optional(__S(2048, __c64, 0)),
+          name: S.optional(S.String),
+          tags: S.optional(__S(2048, __c64, 0)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OutboundEndpoint" });
   }
 }
 function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          endpointIp: S.optional(S.String),
-          subnetwork: S.optional(S.String),
-          labels: S.optional(__S(1024, __c64, 0)),
-          name: S.optional(S.String),
-          annotations: S.optional(__S(1024, __c64, 0)),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          tags: S.optional(__S(1024, __c64, 0)),
-          network: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OutboundEndpoint" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(1141, __c71, 5),
+          __S(2279, __c71, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4185,53 +4175,75 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreatePoliciesRequest" });
   }
 }
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkUrl: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyNetwork" });
+    case 1:
+      return S.Array(__S(2240, __c70, 0));
+  }
+}
 function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipv4Address: S.optional(S.String),
           forwardingPath: S.optional(S.String),
           kind: S.optional(S.String),
+          ipv4Address: S.optional(S.String),
           ipv6Address: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyAlternativeNameServerConfigTargetNameServer" });
     case 1:
-      return S.Array(__S(1136, __c71, 0));
+      return S.Array(__S(2272, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           kind: S.optional(S.String),
-          outboundEndpoints: S.optional(__S(1043, __c65, 3)),
-          targetNameServers: S.optional(__S(1137, __c71, 1)),
+        }),
+      ).annotate({ identifier: "PolicyAlternativeNameServerConfigOutboundEndpoint" });
+    case 3:
+      return S.Array(__S(2274, __c71, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          targetNameServers: S.optional(__S(2273, __c71, 1)),
+          outboundEndpoints: S.optional(__S(2275, __c71, 3)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyAlternativeNameServerConfig" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           allQueries: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PolicyDns64ConfigScope" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(1139, __c71, 3)),
           kind: S.optional(S.String),
+          scope: S.optional(__S(2277, __c71, 5)),
         }),
       ).annotate({ identifier: "PolicyDns64Config" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           kind: S.optional(S.String),
           name: S.optional(S.String),
-          alternativeNameServerConfig: S.optional(__S(1138, __c71, 2)),
           enableInboundForwarding: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          networks: S.optional(__S(1041, __c65, 1)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableLogging: S.optional(S.Boolean),
-          dns64Config: S.optional(__S(1140, __c71, 4)),
+          description: S.optional(S.String),
+          networks: S.optional(__S(2241, __c70, 1)),
+          alternativeNameServerConfig: S.optional(__S(2276, __c71, 4)),
+          dns64Config: S.optional(__S(2278, __c71, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -4241,12 +4253,12 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(891, __c55, 11),
+          __S(1771, __c55, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            managedZone: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             clientOperationId: S.optional(S.String.pipe(T.Query())),
+            managedZone: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

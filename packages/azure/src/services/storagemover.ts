@@ -469,7 +469,7 @@ export interface AzureKeyVaultSmbCredentials {
   /** The Azure Key Vault secret URI which stores the username. Use empty string to clean-up existing value. */
   usernameUri?: string | undefined;
   /** The Azure Key Vault secret URI which stores the password. Use empty string to clean-up existing value. */
-  passwordUri?: Redacted.Redacted<string> | undefined;
+  passwordUri?: string | undefined;
 }
 /** Source type to differentiate SMBMount and FSX-SMB endpoints. Default is SMBMount. */
 export type SmbMountEndpointPropertiesInputSourceType = "SmbMount" | "FSX-SMB";
@@ -3984,7 +3984,7 @@ function __c48(j: number): any {
         S.Struct({
           type: S.String,
           usernameUri: S.optional(S.String),
-          passwordUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "AzureKeyVaultSmbCredentials" });
     case 2:

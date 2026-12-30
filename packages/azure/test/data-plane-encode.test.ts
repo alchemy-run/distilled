@@ -12,6 +12,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
+import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
@@ -904,5 +905,59 @@ describe("ACR token cache", () => {
         .pipe(Retry.none, Effect.provide(creds), Effect.provide(layer)),
     );
     expect(counts).toEqual({ exchange: 2, token: 2, catalog: 2 });
+  });
+
+  test("a new refresh token reaches the next access-token request", async () => {
+    let refreshes = 0;
+    const sent: string[] = [];
+    const json = (request: HttpClientRequest.HttpClientRequest, body: unknown) =>
+      Effect.succeed(
+        HttpClientResponse.fromWeb(
+          request,
+          new Response(JSON.stringify(body), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          }),
+        ),
+      );
+    const layer = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.suspend(() => {
+          // Stale one second after it is minted: 61 s lifetime, 60 s slack.
+          const exp = Math.floor(Date.now() / 1000) + 61;
+          if (url.pathname === "/oauth2/exchange") {
+            refreshes++;
+            return json(request, { refresh_token: jwt({ exp, n: refreshes }) });
+          }
+          if (url.pathname === "/oauth2/token") {
+            const body = new TextDecoder().decode(
+              (request.body as { readonly body: Uint8Array }).body,
+            );
+            sent.push(new URLSearchParams(body).get("refresh_token")!);
+            return json(request, {
+              access_token: jwt({
+                exp,
+                access: [{ type: "registry", name: "catalog", actions: ["*"] }],
+              }),
+            });
+          }
+          return json(request, { repositories: [] });
+        }),
+      ),
+    );
+    const call = acr
+      .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+      .pipe(Retry.none);
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        yield* call;
+        yield* Effect.sleep("1100 millis");
+        yield* call;
+      }).pipe(Effect.provide(credentials()), Effect.provide(layer)),
+    );
+    const generation = (token: string) =>
+      JSON.parse(Buffer.from(token.split(".")[1]!, "base64url").toString()).n;
+    expect(sent.map(generation)).toEqual([1, 2]);
   });
 });

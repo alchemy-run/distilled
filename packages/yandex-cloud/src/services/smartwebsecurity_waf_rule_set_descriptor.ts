@@ -38,9 +38,9 @@ export interface RuleSetDescriptorRuleDescription {
   /** ID of the rule */
   id: string;
   /** Numeric anomaly value, i.e., a potential attack indicator. The higher this value, the more likely it is that the request that satisfies the rule is an attack. See [documentation](/docs/smartwebsecurity/concepts/waf#anomaly). */
-  anomalyScore: string;
+  anomalyScore: bigint;
   /** Paranoia level classifies rules according to their aggression. The higher the paranoia level, the better your protection, but also the higher the probability of WAF false positives. See [documentation](/docs/smartwebsecurity/concepts/waf#paranoia). */
-  paranoiaLevel: string;
+  paranoiaLevel: bigint;
 }
 export type RuleSetDescriptorRuleDescriptionList = Array<RuleSetDescriptorRuleDescription>;
 export interface GetRuleSetDescriptorResponse {
@@ -91,9 +91,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          anomalyScore: S.String,
-          paranoiaLevel: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          anomalyScore: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          paranoiaLevel: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "RuleSetDescriptorRuleDescription" });
     case 2:
@@ -101,10 +101,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          version: S.String,
-          id: S.String,
-          rules: __S(2, __c0, 2),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          rules: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRuleSetDescriptorResponse" });
   }

@@ -144,7 +144,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -172,7 +172,7 @@ export class RoutingUrlInvalidHostname
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error422Body | Error422Body2 | string;
+  declare readonly body?: Error422Body | Error422Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -247,7 +247,7 @@ export class RoutingUrlServiceOnAnotherBranch
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error422Body2 | string;
+  declare readonly body?: Error422Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -271,7 +271,7 @@ export class UnprocessableEntity
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error404Body | Error422Body | Error422Body2 | string;
+  declare readonly body?: Error404Body | Error422Body | Error422Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -2618,21 +2618,21 @@ export interface Error422BodyError {
 export interface Error422Body {
   error: Error422BodyError;
 }
-export type Error422BodyErrorCode2 =
+export type Error422BodyErrorCode3 =
   | "validation-error"
   | "invalid-hostname"
   | "service-on-another-branch";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error422BodyErrorVerification2 = CreateDomainOwnershipVerifyResponseDataVerification;
-export interface Error422BodyError2 {
-  code: Error422BodyErrorCode2;
+export type Error422BodyErrorVerification3 = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error422BodyError3 {
+  code: Error422BodyErrorCode3;
   message: string;
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
   verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
 }
-export interface Error422Body2 {
-  error: Error422BodyError2;
+export interface Error422Body3 {
+  error: Error422BodyError3;
 }
 export type CreateAuthGithubActionsPostgresError = BadRequest | PrismaOpError;
 /** Find the Prisma Postgres database of a GitHub Actions job's branch U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Verifies a GitHub Actions OIDC token with audience `prisma-postgres` from a push. Returns the username of the database on the Prisma branch with the same name, and the audience of the token to send as its Postgres password. The project must have GitHub Actions database login turned on. */
@@ -3272,7 +3272,13 @@ export const deleteProjectBranchAlchemyStateStateStackStageResource: API.Operati
   span: "DeleteProjectBranchAlchemyStateStateStackStageResource",
 }));
 
-export type DeleteServiceError = BadRequest | Forbidden | NotFound | Conflict | PrismaOpError;
+export type DeleteServiceError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PrismaOpError;
 /** Delete service U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Deletes a service. Deployments under the service are deleted before the service is deleted. */
 export const deleteService: API.OperationMethod<
   DeleteServiceRequest,
@@ -3282,7 +3288,7 @@ export const deleteService: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(848, __c53, 0) as any as S.Schema<DeleteServiceRequest>,
   output: __S(224, __c14, 0) as any as S.Schema<DeleteServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,

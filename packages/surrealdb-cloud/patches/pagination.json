@@ -1,0 +1,25 @@
+{
+  "description": "The two paged lists, `GET /organizations/{orgID}/products` and `GET /organizations/{orgID}/clusters`, take `page` (\"counting from 1\") and `page_size` (at most 100) and answer `{ items, total, total_pages }` (https://api.surrealdb.com/openapi/public.yaml read 2026-12-21). Nothing in the response names the next page, so the trait has no `outputToken`: core's `paginatePageNumber` advances `page` by one until a page has no items. Live on 2026-12-21, three clusters at `page_size=1` came back one each on pages 1 to 3 (requests b7682e9a-624e-40dd-b1b6-47db92fe3f23, 67fdd842-8593-4550-a9ff-317fab814c62, 612a5e39-82f1-4b29-b77b-5471585ef9c8), and a page past the end answered 200 with `\"items\": []` on both (`listProducts` page 2 of 1, request 178f8a84-4f5c-44d3-bc07-b6ed6ffb7821; `listClusters` page 99, request 12932e82-d246-4f2c-bb34-b1e0afce7797). `total_pages` is not a next-page number, so it is not the `outputToken`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudListProducts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudListClusters/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    }
+  ]
+}

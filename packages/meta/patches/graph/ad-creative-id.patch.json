@@ -1,0 +1,13 @@
+{
+  "description": "Allow referencing an existing ad creative by `creative_id` on `AdCreative`. Meta's `AdCreative` node spec lists `id` (the field returned when reading a creative) but omits `creative_id`, which the Marketing API requires inside the `creative` parameter when creating or updating an ad from an existing creative (`POST /act_{ad_account_id}/ads`, `POST /{ad_id}`: `creative: { \"creative_id\": \"<id>\" }`; see https://developers.facebook.com/docs/marketing-api/reference/adgroup, https://github.com/facebook/facebook-nodejs-business-sdk/blob/main/examples/ad_account_ads_post.js, and the `id` -> `creative_id` trigger in https://github.com/facebook/facebook-python-business-sdk/blob/main/facebook_business/adobjects/adcreative.py). Without `creative_id` on `AdCreative`, Effect Schema strips it during request serialization.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#AdCreative/members/creative_id",
+      "before": "creative_sourcing_spec",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

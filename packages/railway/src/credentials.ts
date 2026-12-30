@@ -41,65 +41,69 @@ export interface Config {
 }
 
 /**
- * Build a {@link Config} from a raw or already-redacted token. A raw string
- * is wrapped with this package's `Redacted` so protocol-side
- * `Redacted.value` works.
+ * Build a {@link Config} from a redacted token, trimming whitespace and
+ * defaulting an empty or blank `apiBaseUrl` to {@link DEFAULT_API_BASE_URL}.
  */
 export const toConfig = (config: {
   readonly token: Redacted.Redacted<string>;
-  readonly tokenKind?: TokenKind | undefined;
+  readonly tokenKind: TokenKind;
   readonly apiBaseUrl?: string | undefined;
-}): Config => ({
-  token: config.token,
-  tokenKind: config.tokenKind ?? "account",
-  apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-});
+}): Config => {
+  const apiBaseUrl = config.apiBaseUrl?.trim();
+  return {
+    token: Redacted.make(Redacted.value(config.token).trim()),
+    tokenKind: config.tokenKind,
+    apiBaseUrl: apiBaseUrl ? apiBaseUrl : DEFAULT_API_BASE_URL,
+  };
+};
 
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "RailwayCredentials",
   ) {}
 
-/** Build {@link Credentials} from an explicit token. */
-export const CredentialsFromToken = (config: {
+type TokenInput = {
   readonly token: Redacted.Redacted<string>;
-  /** Defaults to `"account"` (the `Authorization: Bearer` header). */
-  readonly tokenKind?: TokenKind | undefined;
   readonly apiBaseUrl?: string | undefined;
-}): Layer.Layer<Credentials> => Layer.succeed(Credentials, Effect.succeed(toConfig(config)));
+};
+
+/** Build {@link Credentials} from a project token, sent as `Project-Access-Token`. */
+export const CredentialsFromProjectToken = (config: TokenInput): Layer.Layer<Credentials> =>
+  Layer.succeed(Credentials, Effect.succeed(toConfig({ ...config, tokenKind: "project" })));
+
+/**
+ * Build {@link Credentials} from an account or workspace token, sent as
+ * `Authorization: Bearer`.
+ */
+export const CredentialsFromApiToken = (config: TokenInput): Layer.Layer<Credentials> =>
+  Layer.succeed(Credentials, Effect.succeed(toConfig({ ...config, tokenKind: "account" })));
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiToken: /*@__PURE__*/ EffectConfig.option(
-    /*@__PURE__*/ EffectConfig.String("RAILWAY_API_TOKEN"),
+    /*@__PURE__*/ EffectConfig.Redacted("RAILWAY_API_TOKEN"),
   ),
   railwayToken: /*@__PURE__*/ EffectConfig.option(
-    /*@__PURE__*/ EffectConfig.String("RAILWAY_TOKEN"),
+    /*@__PURE__*/ EffectConfig.Redacted("RAILWAY_TOKEN"),
   ),
-  projectToken: /*@__PURE__*/ EffectConfig.option(
-    /*@__PURE__*/ EffectConfig.String("RAILWAY_PROJECT_TOKEN"),
-  ),
-  apiBaseUrl: /*@__PURE__*/ EffectConfig.String("RAILWAY_API_URL").pipe(
-    /*@__PURE__*/ EffectConfig.withDefault(DEFAULT_API_BASE_URL),
+  apiBaseUrl: /*@__PURE__*/ EffectConfig.option(
+    /*@__PURE__*/ EffectConfig.String("RAILWAY_API_URL"),
   ),
 });
 
 const MISSING_TOKEN =
-  "RAILWAY_API_TOKEN (or RAILWAY_TOKEN / RAILWAY_PROJECT_TOKEN) environment variable is required";
+  "Railway credentials not found. Set RAILWAY_API_TOKEN (account or workspace token) or RAILWAY_TOKEN (project token).";
 
 /**
- * Build {@link Credentials} from environment variables.
+ * Build {@link Credentials} from environment variables, read the way the
+ * Railway CLI reads them:
  *
- * - `RAILWAY_API_TOKEN` or `RAILWAY_TOKEN` -- an account/team token, sent as
- *   `Authorization: Bearer`. (`RAILWAY_TOKEN` is the name the Railway CLI
- *   uses.)
- * - `RAILWAY_PROJECT_TOKEN` -- a project-scoped token, sent as
- *   `Project-Access-Token`.
+ * - `RAILWAY_TOKEN` -- a project token, sent as `Project-Access-Token`.
+ * - `RAILWAY_API_TOKEN` -- an account or workspace token, sent as
+ *   `Authorization: Bearer`.
  * - `RAILWAY_API_URL` (optional) -- override the host. Defaults to
  *   `https://backboard.railway.com`.
  *
- * An account token wins when both kinds are set: it is the broader
- * credential, so preferring it keeps every operation reachable instead of
- * silently confining the client to one project environment.
+ * `RAILWAY_TOKEN` wins when both are set.
  *
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
@@ -109,22 +113,25 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const config = yield* envConfig.pipe(
-        Effect.mapError(() => new ConfigError({ message: MISSING_TOKEN })),
+        Effect.mapError(
+          (error) =>
+            new ConfigError({
+              message: `Failed to read Railway credentials: ${error.message}`,
+            }),
+        ),
       );
 
-      const account =
-        Option.getOrUndefined(config.apiToken) ?? Option.getOrUndefined(config.railwayToken);
-      const project = Option.getOrUndefined(config.projectToken);
-      const token = account ?? project;
-
-      if (!token) {
+      const project = Option.getOrUndefined(config.railwayToken);
+      const token = project ?? Option.getOrUndefined(config.apiToken);
+      if (token === undefined) {
         return yield* new ConfigError({ message: MISSING_TOKEN });
       }
 
+      const apiBaseUrl = Option.getOrUndefined(config.apiBaseUrl)?.trim();
       return {
-        token: Redacted.make(token),
-        tokenKind: account !== undefined ? "account" : "project",
-        apiBaseUrl: config.apiBaseUrl,
+        token,
+        tokenKind: project !== undefined ? "project" : "account",
+        apiBaseUrl: apiBaseUrl ? apiBaseUrl : DEFAULT_API_BASE_URL,
       } satisfies Config;
     }),
     (config) => Effect.succeed(config),

@@ -1,0 +1,15 @@
+{
+  "description": "`AWSV4Signature.accessKey` is the AWS S3 secret access key: the Discovery document describes it as \"The access key used for s3 bucket authentication. Required for updating or creating a backend that uses AWS v4 signature authentication, but will not be returned as part of the configuration when queried with a REST API GET request. @InputOnly\", while its sibling `accessKeyId` is \"The identifier of an access key used for s3 bucket authentication.\" `CustomerEncryptionKey.rawKey` is \"[DEPRECATED] CSEK is no longer supported. Use CMEK instead. Specifies a 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to either encrypt or decrypt this resource\" (CSEK; `rsaEncryptedKey` is the RSA-wrapped ciphertext). The shared secret-name rule misses both names, so they stay plain strings; mark them sensitive. Docs: https://cloud.google.com/cdn/docs/configure-private-origin-authentication and https://cloud.google.com/compute/docs/disks/customer-supplied-encryption. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_stable#AWSV4Signature/members/accessKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_stable#CustomerEncryptionKey/members/rawKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

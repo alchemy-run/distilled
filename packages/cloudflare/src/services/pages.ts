@@ -229,13 +229,13 @@ export class ProjectNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** List of file content hashes to check for existence in the asset store. */
+/** List of asset IDs to check before uploading. */
 export type CheckAssetHashRequestHashes = Array<string>;
 export interface CheckAssetHashRequest {
-  /** List of file content hashes to check for existence in the asset store. */
+  /** List of asset IDs to check before uploading. */
   hashes: CheckAssetHashRequestHashes;
 }
-/** List of file content hashes that are missing from the asset store and need to be uploaded. */
+/** List of asset IDs that need to be uploaded. */
 export type CheckAssetHashResponseResult = Array<string>;
 export type CheckAssetHashResponse = CheckAssetHashResponseResult;
 /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
@@ -704,7 +704,7 @@ export interface CreateDeploymentRequest {
   commitMessage?: string | undefined;
   /** Functions routing configuration file. */
   functionsFilepathRoutingConfigJson?: string | File | Blob | undefined;
-  /** JSON-encoded object mapping deployment file paths to their uploaded content hashes. Required for Direct Upload deployments. Maximum 20,000 entries. */
+  /** JSON-encoded object mapping paths relative to the deployment root, each starting with `/`, to the corresponding asset upload `key`. Each asset ID is the first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`, where `extension` is the file extension without the leading dot (or the empty string if none). For example, the asset ID for `hello.txt` containing `Hello, World!` with no trailing newline is `7d210d8a1c7bde2e87e5d0e0a8d701ba`. Required for Direct Upload deployments. Maximum 20,000 entries. */
   manifest?: string | undefined;
   /** The build output directory path. */
   pagesBuildOutputDir?: string | undefined;
@@ -2594,7 +2594,7 @@ export interface PagesAssetsUploadRequestItemMetadata {
 export interface PagesAssetsUploadRequestItem {
   /** Whether value is base64 encoded. */
   base64: boolean;
-  /** File content hash used as the object key in the Pages asset store. */
+  /** The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`. Use the file extension without its leading dot, or the empty string for a file without an extension. Reuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`. This example is for `hello.txt` containing `Hello, World!` with no trailing newline. */
   key: string;
   metadata: PagesAssetsUploadRequestItemMetadata;
   /** File content. When base64 is true, this value is base64 encoded. */
@@ -2620,10 +2620,10 @@ export interface UploadAssetResponse {
   /** Whether the API call was successful. */
   success: boolean;
 }
-/** List of file content hashes to register in the asset store. */
+/** List of asset IDs to register as uploaded. */
 export type UpsertAssetHashRequestHashes = Array<string>;
 export interface UpsertAssetHashRequest {
-  /** List of file content hashes to register in the asset store. */
+  /** List of asset IDs to register as uploaded. */
   hashes: UpsertAssetHashRequestHashes;
 }
 export type CheckAssetHashError = CloudflareOpError;
@@ -2932,7 +2932,7 @@ export const getPage: API.OperationMethod<
 }));
 
 export type GetUploadTokenError = CloudflareOpError;
-/** Get upload token Get a short-lived JWT for Pages Direct Upload asset operations. */
+/** Get upload token Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`. Use the same asset IDs in these requests and in the deployment `manifest`. */
 export const getUploadToken: API.OperationMethod<
   GetUploadTokenRequest,
   GetUploadTokenResponse,

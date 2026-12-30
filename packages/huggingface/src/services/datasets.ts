@@ -1420,8 +1420,12 @@ export interface SquashRefResponse {
   /** The new commit ID after the squash */
   commitId: string;
 }
-/** Repository visibility. `protected` is only supported for Spaces. */
-export type UpdateRepoSettingsRequestVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type UpdateRepoSettingsRequestVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type UpdateRepoSettingsRequestDiscussionsSorting =
   | "recently-created"
   | "trending"
@@ -1443,7 +1447,7 @@ export interface UpdateRepoSettingsRequest {
   namespace: string;
   repo: string;
   private?: boolean | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: UpdateRepoSettingsRequestVisibility | (string & {}) | undefined;
   discussionsDisabled?: boolean | undefined;
   discussionsSorting?: UpdateRepoSettingsRequestDiscussionsSorting | (string & {}) | undefined;
@@ -1458,8 +1462,12 @@ export interface UpdateRepoSettingsRequest {
     | (string & {})
     | undefined;
 }
-/** Repository visibility. `protected` is only supported for Spaces. */
-export type UpdateRepoSettingsResponseVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type UpdateRepoSettingsResponseVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type UpdateRepoSettingsResponseDiscussionsSorting =
   | "recently-created"
   | "trending"
@@ -1477,7 +1485,7 @@ export type UpdateRepoSettingsResponseGatedProfileSharing =
 export type UpdateRepoSettingsResponseGatedNotificationsMode = "bulk" | "real-time";
 export interface UpdateRepoSettingsResponse {
   private?: boolean | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: UpdateRepoSettingsResponseVisibility | undefined;
   discussionsDisabled?: boolean | undefined;
   discussionsSorting?: UpdateRepoSettingsResponseDiscussionsSorting | undefined;

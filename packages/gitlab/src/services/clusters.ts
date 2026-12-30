@@ -254,9 +254,9 @@ export interface CreateProjectClustersUserRequest {
   /** Platform Kubernetes data. */
   platform_kubernetes_attributes: CreateProjectClustersUserRequestPlatformKubernetesAttributes | null;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -306,9 +306,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -359,18 +359,21 @@ export interface DeleteAdminClusterRequest {
   /** ID of the cluster. */
   cluster_id: number;
 }
+export interface DeleteAdminClusterResponse {}
 export interface DeleteGroupClusterRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
   /** ID of the cluster. */
   cluster_id: number;
 }
+export interface DeleteGroupClusterResponse {}
 export interface DeleteProjectClusterRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** ID of the cluster. */
   cluster_id: number;
 }
+export interface DeleteProjectClusterResponse {}
 export interface GetAdminClusterRequest {
   /** ID of the cluster. */
   cluster_id: number;
@@ -574,12 +577,12 @@ export type DeleteAdminClusterError = GitLabOpError;
 /** Delete instance cluster Deletes an existing instance cluster. Does not remove existing resources in the connected Kubernetes cluster. */
 export const deleteAdminCluster: API.OperationMethod<
   DeleteAdminClusterRequest,
-  APIEntitiesCluster,
+  DeleteAdminClusterResponse,
   DeleteAdminClusterError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<DeleteAdminClusterRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesCluster>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteAdminClusterResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -592,12 +595,12 @@ export type DeleteGroupClusterError = GitLabOpError;
 /** Delete a group cluster Deletes a specified group cluster. Does not remove existing resources in the connected Kubernetes cluster. */
 export const deleteGroupCluster: API.OperationMethod<
   DeleteGroupClusterRequest,
-  APIEntitiesClusterGroup,
+  DeleteGroupClusterResponse,
   DeleteGroupClusterError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteGroupClusterRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<APIEntitiesClusterGroup>,
+  input: __S(136, __c17, 0) as any as S.Schema<DeleteGroupClusterRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteGroupClusterResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -610,12 +613,12 @@ export type DeleteProjectClusterError = GitLabOpError;
 /** Delete cluster from a project Deletes a specified cluster from a project. Does not remove existing resources in the connected Kubernetes cluster. */
 export const deleteProjectCluster: API.OperationMethod<
   DeleteProjectClusterRequest,
-  APIEntitiesClusterProject,
+  DeleteProjectClusterResponse,
   DeleteProjectClusterError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteProjectClusterRequest>,
-  output: __S(116, __c14, 4) as any as S.Schema<APIEntitiesClusterProject>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteProjectClusterRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteProjectClusterResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -632,7 +635,7 @@ export const getAdminCluster: API.OperationMethod<
   GetAdminClusterError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetAdminClusterRequest>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetAdminClusterRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesCluster>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -650,8 +653,8 @@ export const getAdminClusters: API.OperationMethod<
   GetAdminClustersError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetAdminClustersRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<GetAdminClustersResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetAdminClustersRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<GetAdminClustersResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -668,8 +671,8 @@ export const getDiscoverCertBasedClusters: API.OperationMethod<
   GetDiscoverCertBasedClustersError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetDiscoverCertBasedClustersRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<APIEntitiesDiscoveredClusters>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetDiscoverCertBasedClustersRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<APIEntitiesDiscoveredClusters>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -686,7 +689,7 @@ export const getGroupCluster: API.OperationMethod<
   GetGroupClusterError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetGroupClusterRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetGroupClusterRequest>,
   output: __S(41, __c5, 1) as any as S.Schema<APIEntitiesClusterGroup>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -707,7 +710,7 @@ export const getGroupClusters: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(48, __c6, 0) as any as S.Schema<GetGroupClustersRequest>,
-    output: __S(161, __c20, 1) as any as S.Schema<GetGroupClustersResponse>,
+    output: __S(169, __c21, 1) as any as S.Schema<GetGroupClustersResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -748,7 +751,7 @@ export const getProjectClusters: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c8, 0) as any as S.Schema<GetProjectClustersRequest>,
-    output: __S(161, __c20, 1) as any as S.Schema<GetProjectClustersResponse>,
+    output: __S(169, __c21, 1) as any as S.Schema<GetProjectClustersResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -1204,6 +1207,12 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAdminClusterResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1214,7 +1223,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1231,7 +1240,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteProjectClusterRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1241,7 +1250,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetAdminClusterRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1249,17 +1258,17 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetAdminClustersRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(24, __c3, 0));
     case 1:
-      return S.suspend(() => __S(160, __c20, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(168, __c21, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAdminClustersResponse",
       });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1276,7 +1285,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "APIEntitiesDiscoveredClusters" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

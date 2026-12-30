@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -516,6 +516,16 @@ export type AlertChecksList = Array<AlertCheck>;
 export type SearchMatchTypeEnum = "exact" | "similar";
 /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
 export type AlertManagedViaMap = { [key: string]: string | undefined };
+export interface AlertSameCheck {
+  /** The oldest other enabled alert in the project that runs the same check. */
+  id: string;
+  /** That alert's name. */
+  name: string;
+  /** That alert's page. */
+  url: string;
+  /** How many enabled alerts in the project run this check, this one included. Counting stops at the limit of 5: a create past it is refused. */
+  copies: number;
+}
 export interface Alert {
   id?: string | undefined;
   created_by?: UserBasic | null | undefined;
@@ -578,6 +588,8 @@ export interface Alert {
   search_match_type?: SearchMatchTypeEnum | null | undefined;
   /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
   managed_via: AlertManagedViaMap;
+  /** Set on create when other enabled alerts in the project already run the same check: the same insight, threshold and schedule, whatever the names and destinations. Null otherwise. To send one check to more places, add destinations to one alert. A create past 5 copies is refused. */
+  same_check_as: AlertSameCheck | null;
 }
 /** * `slack` - slack */
 export type AlertCreateDestinationTypeEnum = "slack";
@@ -1053,7 +1065,7 @@ export const createAlert: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<CreateAlertRequest>,
-  output: __S(285, __c17, 13) as any as S.Schema<Alert>,
+  output: __S(286, __c17, 14) as any as S.Schema<Alert>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1161,7 +1173,7 @@ export const createAlertsTakeOwnership: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<CreateAlertsTakeOwnershipRequest>,
-  output: __S(285, __c17, 13) as any as S.Schema<Alert>,
+  output: __S(286, __c17, 14) as any as S.Schema<Alert>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1196,7 +1208,7 @@ export const getAlert: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetAlertRequest>,
-  output: __S(285, __c17, 13) as any as S.Schema<Alert>,
+  output: __S(286, __c17, 14) as any as S.Schema<Alert>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1266,7 +1278,7 @@ export const updateAlert: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<UpdateAlertRequest>,
-  output: __S(285, __c17, 13) as any as S.Schema<Alert>,
+  output: __S(286, __c17, 14) as any as S.Schema<Alert>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1283,7 +1295,7 @@ export const updateAlertsPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<UpdateAlertsPartialRequest>,
-  output: __S(285, __c17, 13) as any as S.Schema<Alert>,
+  output: __S(286, __c17, 14) as any as S.Schema<Alert>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1479,7 +1491,7 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/projects/{project_id}/alerts/", code: 200 })),
       ).annotate({ identifier: "ListAlertsRequest" });
     case 1:
-      return S.Array(__S(285, __c17, 13));
+      return S.Array(__S(286, __c17, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1802,6 +1814,15 @@ function __c17(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.String,
+          url: S.String,
+          copies: S.Number,
+        }),
+      ).annotate({ identifier: "AlertSameCheck" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           created_by: S.optional(S.NullOr(__S(278, __c17, 6))),
           created_at: S.optional(S.String),
@@ -1836,6 +1857,7 @@ function __c17(j: number): any {
           investigation_inconclusive_action: S.optional(S.String),
           search_match_type: S.optional(S.NullOr(S.String)),
           managed_via: __S(280, __c17, 8),
+          same_check_as: S.NullOr(__S(285, __c17, 13)),
         }),
       ).annotate({ identifier: "Alert" });
   }

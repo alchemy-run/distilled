@@ -1,0 +1,433 @@
+{
+  "description": "The messages of a macOS instance's `/tunnel` WebSocket (protocol version 1), which Limrun publishes no description of. Taken from this SDK's earlier hand-written module, which followed `MacosClient.startTunnel` in limrun-inc/typescript-sdk.",
+  "schemas": {
+    "SelectorBind": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "osCode": {
+          "type": "string"
+        }
+      },
+      "required": ["address", "status"]
+    },
+    "SelectorReport": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "description": "`route` or `domain`."
+        },
+        "value": {
+          "type": "string"
+        },
+        "binds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/SelectorBind"
+          }
+        }
+      },
+      "required": ["id", "kind", "value"]
+    },
+    "TcpTransport": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["tcp"]
+        }
+      },
+      "required": ["type"]
+    },
+    "TlsTransport": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["tls"]
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "alpnProtocols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["type", "serverName", "alpnProtocols"]
+    },
+    "TunnelReady": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ready"]
+        },
+        "version": {
+          "type": "number"
+        },
+        "tunnelId": {
+          "type": "string"
+        },
+        "selectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/schemas/SelectorReport"
+          }
+        },
+        "configHash": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": ["type", "version", "tunnelId", "selectors", "configHash"],
+      "description": "The instance accepted `start`."
+    },
+    "TunnelOpen": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["open"]
+        },
+        "connId": {
+          "type": "number"
+        },
+        "selectorId": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "number"
+        },
+        "transport": {
+          "oneOf": [
+            {
+              "$ref": "#/schemas/TcpTransport"
+            },
+            {
+              "$ref": "#/schemas/TlsTransport"
+            }
+          ]
+        },
+        "window": {
+          "type": "number",
+          "description": "Bytes the client may send before more is granted."
+        }
+      },
+      "required": ["type", "connId", "selectorId", "host", "port", "transport", "window"],
+      "description": "The guest connected; answer `openOk` or `openFail`."
+    },
+    "TunnelData": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["data"]
+        },
+        "connId": {
+          "type": "number"
+        },
+        "data": {
+          "type": "string",
+          "format": "binary"
+        }
+      },
+      "required": ["type", "connId", "data"],
+      "description": "A binary frame: four bytes for the connection, then its payload."
+    },
+    "TunnelFin": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["fin"]
+        },
+        "connId": {
+          "type": "number"
+        }
+      },
+      "required": ["type", "connId"]
+    },
+    "TunnelReset": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["reset"]
+        },
+        "connId": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "osCode": {
+          "type": "string"
+        }
+      },
+      "required": ["type", "connId", "reason"]
+    },
+    "TunnelWindowUpdate": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["windowUpdate"]
+        },
+        "connId": {
+          "type": "number"
+        },
+        "increment": {
+          "type": "number"
+        }
+      },
+      "required": ["type", "connId", "increment"]
+    },
+    "TunnelEnded": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["error"]
+        },
+        "code": {
+          "type": "string",
+          "description": "`unsupported_version`, `invalid_message`, `invalid_selector`, `already_active`, `unavailable` or `internal`."
+        }
+      },
+      "required": ["type", "code"],
+      "description": "The instance refused or ended the tunnel."
+    },
+    "TunnelFrame": {
+      "oneOf": [
+        {
+          "$ref": "#/schemas/TunnelReady"
+        },
+        {
+          "$ref": "#/schemas/TunnelOpen"
+        },
+        {
+          "$ref": "#/schemas/TunnelData"
+        },
+        {
+          "$ref": "#/schemas/TunnelFin"
+        },
+        {
+          "$ref": "#/schemas/TunnelReset"
+        },
+        {
+          "$ref": "#/schemas/TunnelWindowUpdate"
+        },
+        {
+          "$ref": "#/schemas/TunnelEnded"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "StartTunnel",
+      "kind": "notification",
+      "type": "start",
+      "description": "Starts the tunnel. The instance answers `ready` or `error`.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number"
+          },
+          "selectors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inspection": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "captureBodies": {
+                "type": "boolean"
+              },
+              "maxBodyBytes": {
+                "type": "number"
+              },
+              "persist": {
+                "type": "boolean"
+              },
+              "ttlSeconds": {
+                "type": "number"
+              }
+            },
+            "required": ["enabled", "captureBodies", "maxBodyBytes", "persist", "ttlSeconds"]
+          },
+          "window": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "resetsInactivityTimeout": {
+            "type": "boolean"
+          }
+        },
+        "required": ["version", "selectors", "inspection", "window"]
+      }
+    },
+    {
+      "name": "AcceptConnection",
+      "kind": "notification",
+      "type": "openOk",
+      "description": "The client reached the destination.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "connId": {
+            "type": "number"
+          },
+          "transport": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "alpnProtocol": {
+                "type": "string"
+              },
+              "remoteAddress": {
+                "type": "string"
+              }
+            },
+            "required": ["type"]
+          },
+          "window": {
+            "type": "number"
+          }
+        },
+        "required": ["connId", "transport", "window"]
+      }
+    },
+    {
+      "name": "RefuseConnection",
+      "kind": "notification",
+      "type": "openFail",
+      "description": "The client did not reach the destination.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "connId": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string",
+            "description": "`dns_not_found`, `connection_refused`, `connection_timed_out`, `selector_not_allowed`, ..."
+          },
+          "osCode": {
+            "type": "string"
+          }
+        },
+        "required": ["connId", "reason"]
+      }
+    },
+    {
+      "name": "SendData",
+      "kind": "notification",
+      "type": "data",
+      "description": "Sends bytes on a connection, at most as many as the guest granted.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "connId": {
+            "type": "number"
+          },
+          "data": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "required": ["connId", "data"]
+      }
+    },
+    {
+      "name": "FinishSending",
+      "kind": "notification",
+      "type": "fin",
+      "description": "Finishes sending on a connection; the other direction goes on.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "connId": {
+            "type": "number"
+          }
+        },
+        "required": ["connId"]
+      }
+    },
+    {
+      "name": "ResetConnection",
+      "kind": "notification",
+      "type": "reset",
+      "description": "Ends a connection.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "connId": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "osCode": {
+            "type": "string"
+          }
+        },
+        "required": ["connId", "reason"]
+      }
+    },
+    {
+      "name": "GrantWindow",
+      "kind": "notification",
+      "type": "windowUpdate",
+      "description": "Lets the guest send `increment` more bytes on a connection.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "connId": {
+            "type": "number"
+          },
+          "increment": {
+            "type": "number"
+          }
+        },
+        "required": ["connId", "increment"]
+      }
+    },
+    {
+      "name": "TunnelFrames",
+      "kind": "event",
+      "type": "frame",
+      "description": "What the instance sends, in arrival order.",
+      "input": {
+        "$ref": "#/schemas/TunnelFrame"
+      }
+    }
+  ]
+}

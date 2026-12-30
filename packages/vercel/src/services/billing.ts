@@ -83,7 +83,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -391,6 +391,59 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5 {
   output: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5Output;
   type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5Type;
 }
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0Type =
+  "subscription";
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0 {
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0Type;
+}
+/** Product aliases identifying items on the selected Plan */
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1ProductAliasesList =
+  Array<string>;
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1Type =
+  "items";
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1 {
+  /** Product aliases identifying items on the selected Plan */
+  productAliases: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1ProductAliasesList;
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1Type;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesTo =
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1;
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscountType =
+  "percentage";
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscount {
+  /** The percentage reduction, from 0 to 100 */
+  percentage: string;
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscountType;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0Type =
+  "cycles";
+/** Starts at subscription activation. Finite targets must share a supported billing cadence. */
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0 {
+  /** The number of billing cycles, including the initial cycle */
+  count: number;
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0Type;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1Type =
+  "forever";
+/** Starts at subscription activation. Finite targets must share a supported billing cadence. */
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1 {
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1Type;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDuration =
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1;
+/** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItem {
+  appliesTo: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesTo;
+  discount: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscount;
+  duration: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDuration;
+  /** Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution */
+  name?: string | undefined;
+}
+/** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsList =
+  Array<BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItem>;
 /** Additional source subscriptions replaced by this purchase */
 export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlanAdditionalSubscriptionsItem {
   /** The end of the additional source subscription billing cycle */
@@ -504,6 +557,10 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6Opti
 }
 /** Restart-cycle purchase options */
 export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0 {
+  /** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
+  discounts?:
+    | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsList
+    | undefined;
   /** The current plan being replaced by this purchase */
   fromPlan?:
     | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlan

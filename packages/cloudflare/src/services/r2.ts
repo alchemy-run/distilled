@@ -947,7 +947,7 @@ export interface DeleteObjectRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** The key (name) of the object to delete. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
+  /** The key (name) of the object to delete. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: DeleteObjectRequestJurisdiction | (string & {}) | undefined;
@@ -1470,7 +1470,7 @@ export interface GetObjectRequest {
   accountId: string;
   /** Name of the bucket. */
   bucketName: string;
-  /** The key (name) of the object to retrieve. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
+  /** The key (name) of the object to retrieve. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: GetObjectRequestJurisdiction | (string & {}) | undefined;
@@ -1982,7 +1982,7 @@ export interface PutObjectRequest {
   cfR2StorageClass?: StorageClass | (string & {}) | undefined;
   /** The object content -- sent verbatim as the request body. */
   body?: RawBody | undefined;
-  /** The key (name) to assign to the object. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual. */
+  /** The key (name) to assign to the object. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign. */
   objectName: string;
   /** Jurisdiction where objects in this bucket are guaranteed to be stored. */
   jurisdiction?: PutObjectRequestJurisdiction | (string & {}) | undefined;
@@ -2189,7 +2189,12 @@ export const abortSuperSlurperJobAll: API.OperationMethod<
   span: "AbortSuperSlurperJobAll",
 }));
 
-export type BulkDeleteObjectsError = NoSuchBucket | InvalidRoute | NoRoute | CloudflareOpError;
+export type BulkDeleteObjectsError =
+  | NoSuchBucket
+  | NoSuchKey
+  | InvalidRoute
+  | NoRoute
+  | CloudflareOpError;
 /** Delete Objects Deletes the listed objects from an R2 bucket. Provide a JSON array of 1 to 1000 object keys in the request body. If any key cannot be deleted (for example, because it does not exist or is locked), the remaining keys are still deleted, but the response is HTTP 200 with `success: false`, `result: null` and one entry in `errors` per failed key. The entries in `errors` do not identify which key failed. To delete every object under a prefix, or to empty a bucket, create a `prefixDelete` job with the Create Bucket Job endpoint instead. The `prefix` query parameter on this endpoint is deprecated; it creates the same job, but responses to it carry a `Deprecation` header and a message pointing to Create Bucket Job. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. */
 export const bulkDeleteObjects: API.OperationMethod<
   BulkDeleteObjectsRequest,
@@ -2199,7 +2204,7 @@ export const bulkDeleteObjects: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<BulkDeleteObjectsRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<BulkDeleteObjectsResponse>,
-  errors: [NoSuchBucket, InvalidRoute, NoRoute],
+  errors: [NoSuchBucket, NoSuchKey, InvalidRoute, NoRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,

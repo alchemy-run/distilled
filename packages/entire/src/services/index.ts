@@ -14,6 +14,7 @@ export * as gitMeta from "./git_meta.ts";
 export * as identity from "./identity.ts";
 export * as insights from "./insights.ts";
 export * as limits from "./limits.ts";
+export * as liveSessions from "./live_sessions.ts";
 export * as me from "./me.ts";
 export * as meta from "./meta.ts";
 export * as mirrors from "./mirrors.ts";

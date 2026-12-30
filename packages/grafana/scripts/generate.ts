@@ -4,7 +4,7 @@
  * Effect SDK.
  *
  * Input:  .generated-specs/*.json  (written by scripts/convert.ts)
- * Output: src/services/grafana.ts (the legacy `/api` routes), one
+ * Output: src/services/legacy.ts (the legacy `/api` routes), one
  *         src/services/<module>_<version>.ts per stable `/apis` group version,
  *         and src/services/index.ts. What convert marks unstable (alpha and
  *         beta group versions, and the alpha search and trash operations of

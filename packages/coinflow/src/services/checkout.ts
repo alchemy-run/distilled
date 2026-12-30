@@ -92,7 +92,7 @@ export class Gone
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410 }],
   )
 {
@@ -1127,6 +1127,7 @@ export interface ApplePayPayment {
 }
 export interface ApplePayRequest {
   merchantId: string;
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -1156,6 +1157,8 @@ export interface ApplePayRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   applePayPayment: ApplePayPayment;
@@ -1279,7 +1282,7 @@ export interface CardDataWithoutAddress {
 export type CardCheckoutArgsCard = CardData | CardDataWithoutAddress;
 export interface CardCheckoutRequest {
   merchantId: string;
-  /** - (Optional) If you are using Coinflow Chargeback Protection, you must pass the device id of the customer's device. */
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -1308,6 +1311,8 @@ export interface CardCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   presentment?: Currency | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
@@ -1364,6 +1369,8 @@ export interface CardOnFileCheckoutArgsWithOriginalPaymentId {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
@@ -1399,6 +1406,8 @@ export interface CardOnFileCheckoutArgsWithExternalNetworkTransactionId {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
@@ -1438,6 +1447,8 @@ export interface CardOnFileCheckoutArgsWithToken {
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   l2l3Data?: L2L3Data | undefined;
@@ -1449,6 +1460,7 @@ export type CardOnFileCheckoutArgs =
   | CardOnFileCheckoutArgsWithExternalNetworkTransactionId
   | CardOnFileCheckoutArgsWithToken;
 export interface CardOnFileCheckoutRequest {
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   xCoinflowClientIp?: string | undefined;
   body?: CardOnFileCheckoutArgs | undefined;
@@ -1663,6 +1675,96 @@ export interface HeadlessCheckoutSession {
   /** When the deposit address or invoice stops accepting funds, if the provider sets one. */
   expiresAt?: string | undefined;
 }
+export type DecryptedGooglePayAuthMethod = "CRYPTOGRAM_3DS" | "PAN_ONLY";
+/** Card network enum string. Options: - `AMEX`: American Express card network. - `DISCOVER`: Discover card network. - `ELECTRON`: Visa's Electron card network. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`, and [[CardParameters.allowedCardNetworks|`CardParameters.allowedCardNetworks`]] must also contain [[CardNetwork|`VISA`]] For processing purposes, you should use this as an indication that the card must be processed through the Electron debit network. - `ELO`: Elo card network. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`. - `ELO_DEBIT`: Elo's debit network rail. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`, and [[CardParameters.allowedCardNetworks|`CardParameters.allowedCardNetworks`]] must also contain [[CardNetwork|`ELO`]] For processing purposes, you should use this as an indication that the card must be processed through the ELO debit network. - `INTERAC`: Interac card network. - `JCB`: JCB card network. - `MAESTRO`: Maestro card network. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`, and [[CardParameters.allowedCardNetworks|`CardParameters.allowedCardNetworks`]] must also contain [[CardNetwork|`MASTERCARD`]] For processing purposes, you should use this as an indication that the card must be processed through the Maestro debit network. - `MASTERCARD`: Mastercard card network. - `VISA`: Visa card network. */
+export type GooglePaymentsApiCardNetwork =
+  | "AMEX"
+  | "DISCOVER"
+  | "ELECTRON"
+  | "ELO"
+  | "ELO_DEBIT"
+  | "INTERAC"
+  | "JCB"
+  | "MAESTRO"
+  | "MASTERCARD"
+  | "VISA";
+/** Description of a user's address. */
+export interface GooglePaymentsApiAddress {
+  /** Name of the recipient at this address. */
+  name?: string | undefined;
+  /** The first line of the address. Will be set to empty string if the address does not have a first line. */
+  address1?: string | undefined;
+  /** The second line of the address. Will be set to empty string if the address does not have a second line. */
+  address2?: string | undefined;
+  /** The third line of the address. Will be set to empty string if the address does not have a third line. */
+  address3?: string | undefined;
+  /** The locality (e.g. city or town). */
+  locality: string;
+  /** The administrative area (e.g. state or province). */
+  administrativeArea: string;
+  /** The two-letter ISO-3166 country code. */
+  countryCode: string;
+  /** The postal code (also known in some places as ZIP code). Note: some regions do not have postal codes. In those cases this field will be set to an empty string. */
+  postalCode: string;
+  /** The sorting code. Note: some regions do not have sorting codes. In those cases this field will be set to an empty string. */
+  sortingCode?: string | undefined;
+  /** The phone number. This field will only be present if the caller requested that a phone number be returned. */
+  phoneNumber?: string | undefined;
+}
+export interface DecryptedGooglePayRequest {
+  merchantId: string;
+  xDeviceId?: string | undefined;
+  /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
+  xCoinflowClientIp?: string | undefined;
+  subtotal: Subtotal;
+  webhookInfo?: AnyObject | undefined;
+  chargebackProtectionData?: CartClassOmitted | undefined;
+  customerInfo?: CustomerInfo | undefined;
+  settlementType?: SettlementType | (string & {}) | undefined;
+  rent?: LamportsAmount | undefined;
+  transactionData?: EvmTransactionData | undefined;
+  /** Only authorize the purchase. This will not actually capture the payment.(default: false) */
+  authOnly?: boolean | undefined;
+  /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
+  feePercentage?: number | undefined;
+  fixedFee?: Cents | undefined;
+  /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
+  jwtToken?: Redacted.Redacted<string> | undefined;
+  threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
+  /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
+  destinationAuthKey?: Redacted.Redacted<string> | undefined;
+  customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
+  customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
+  userLocation?: IUserLocation | undefined;
+  customPayInFees?: CustomPayInFeesConfig | undefined;
+  overrideChargebackProtectionDecision?: boolean | undefined;
+  doNotReviewChargebackProtection?: boolean | undefined;
+  chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
+  authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
+  presentment?: Currency | (string & {}) | undefined;
+  accountFundingTransaction?: AccountFundingTransaction | undefined;
+  /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
+  statementDescriptor?: string | undefined;
+  /** Card token returned by `POST /tokenize/card-only` for the decrypted PAN or DPAN. Raw card numbers are rejected. */
+  token: Redacted.Redacted<string>;
+  authMethod: DecryptedGooglePayAuthMethod | (string & {});
+  /** Expiration month from the decrypted token, `1`-`12` (leading zero allowed). */
+  expMonth: string;
+  /** Four-digit expiration year from the decrypted token. */
+  expYear: string;
+  /** Online payment cryptogram from the decrypted token. Required for `CRYPTOGRAM_3DS`, not allowed for `PAN_ONLY`. Each cryptogram can be charged only once. */
+  cryptogram?: string | undefined;
+  /** ECI indicator from the decrypted token, when Google Pay provides one. Not allowed for `PAN_ONLY`. */
+  eci?: string | undefined;
+  cardNetwork: GooglePaymentsApiCardNetwork | (string & {});
+  /** Customer email from the Google Pay payment data. */
+  email: string;
+  billingAddress: GooglePaymentsApiAddress;
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
+}
 /** Coinflow Types * */
 export type CoinflowBlockchain =
   | "solana"
@@ -1818,6 +1920,8 @@ export interface GetCheckoutJwtTokenRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destination which is the address to send the USDC to. */
@@ -1829,6 +1933,8 @@ export interface GetCheckoutJwtTokenRequest {
   statementDescriptor?: string | undefined;
   l2l3Data?: L2L3Data | undefined;
   expiresIn?: CheckoutJwtExpiresIn | undefined;
+  /** (Optional) The language the checkout page opens in, as a language code: `en`, `es-ES`, `es-419`, `pt-BR`, `pt-PT`, `it`, `ko` or `ja`. `es` opens Spanish for Spain and `pt` opens Brazilian Portuguese. Codes with a region, such as `ko-KR`, open in the closest supported language. Languages that are not supported open in English. Available starting with checkout v3. Earlier versions open in English. */
+  lang?: string | undefined;
 }
 export interface CheckoutGetCheckoutJwtTokenResponse200 {
   /** Any type */
@@ -1892,6 +1998,8 @@ export interface GetCheckoutLinkRequest {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destination which is the address to send the USDC to. */
@@ -1903,6 +2011,8 @@ export interface GetCheckoutLinkRequest {
   statementDescriptor?: string | undefined;
   l2l3Data?: L2L3Data | undefined;
   expiresIn?: CheckoutJwtExpiresIn | undefined;
+  /** (Optional) The language the checkout page opens in, as a language code: `en`, `es-ES`, `es-419`, `pt-BR`, `pt-PT`, `it`, `ko` or `ja`. `es` opens Spanish for Spain and `pt` opens Brazilian Portuguese. Codes with a region, such as `ko-KR`, open in the closest supported language. Languages that are not supported open in English. Available starting with checkout v3. Earlier versions open in English. */
+  lang?: string | undefined;
   /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authUserId: string;
 }
@@ -2245,29 +2355,6 @@ export interface GetUsdcAuthorizationResponse {
   /** Structured message data for transparency */
   messageData: GetUsdcAuthorizationResponseMessageData;
 }
-/** Description of a user's address. */
-export interface GooglePaymentsApiAddress {
-  /** Name of the recipient at this address. */
-  name?: string | undefined;
-  /** The first line of the address. Will be set to empty string if the address does not have a first line. */
-  address1?: string | undefined;
-  /** The second line of the address. Will be set to empty string if the address does not have a second line. */
-  address2?: string | undefined;
-  /** The third line of the address. Will be set to empty string if the address does not have a third line. */
-  address3?: string | undefined;
-  /** The locality (e.g. city or town). */
-  locality: string;
-  /** The administrative area (e.g. state or province). */
-  administrativeArea: string;
-  /** The two-letter ISO-3166 country code. */
-  countryCode: string;
-  /** The postal code (also known in some places as ZIP code). Note: some regions do not have postal codes. In those cases this field will be set to an empty string. */
-  postalCode: string;
-  /** The sorting code. Note: some regions do not have sorting codes. In those cases this field will be set to an empty string. */
-  sortingCode?: string | undefined;
-  /** The phone number. This field will only be present if the caller requested that a phone number be returned. */
-  phoneNumber?: string | undefined;
-}
 /** Payment method type enum string. Options: - `CARD`: CARD payment method. Note that the payment method information that may be returned to you or your processor for a credit card transaction is meant to be used only once. If you need to charge the user again you must call the APIs to obtain new payment credentials. Also note that when we transfer information like PAN (personal account number) to either you or your gateway/processor, they may not correspond to the user's physical card. For support purposes, please use user's card info returned in [[CardInfo|`CardInfo`]] instead. - `PAYPAL`: PAYPAL payment method. */
 export type GooglePaymentsApiPaymentMethodType = "CARD" | "PAYPAL";
 /** Assurance details about what validation has been performed on the returned payment credentials so that appropriate instrument risk checks can be applied. Note: If both cardHolderAuthenticated and accountVerified are true, you don't need to step up the returned credentials. If both aren't, we recommend you to run the same risk checks and , authentication including 3D Secure flow if applicable. */
@@ -2277,18 +2364,6 @@ export interface GooglePaymentsApiAssuranceDetails {
   /** If true, indicates that identification and verifications (ID&V) was performed on the returned payment credential. If false, the same risk-based authentication can be performed as you would for card transactions. This risk-based authentication can include, but not limited to, step-up with 3D Secure protocol if applicable. */
   cardHolderAuthenticated?: boolean | undefined;
 }
-/** Card network enum string. Options: - `AMEX`: American Express card network. - `DISCOVER`: Discover card network. - `ELECTRON`: Visa's Electron card network. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`, and [[CardParameters.allowedCardNetworks|`CardParameters.allowedCardNetworks`]] must also contain [[CardNetwork|`VISA`]] For processing purposes, you should use this as an indication that the card must be processed through the Electron debit network. - `ELO`: Elo card network. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`. - `ELO_DEBIT`: Elo's debit network rail. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`, and [[CardParameters.allowedCardNetworks|`CardParameters.allowedCardNetworks`]] must also contain [[CardNetwork|`ELO`]] For processing purposes, you should use this as an indication that the card must be processed through the ELO debit network. - `INTERAC`: Interac card network. - `JCB`: JCB card network. - `MAESTRO`: Maestro card network. Note that this option can only be set when [[TransactionInfo.countryCode|`TransactionInfo.countryCode`]] is set to `"BR"`, and [[CardParameters.allowedCardNetworks|`CardParameters.allowedCardNetworks`]] must also contain [[CardNetwork|`MASTERCARD`]] For processing purposes, you should use this as an indication that the card must be processed through the Maestro debit network. - `MASTERCARD`: Mastercard card network. - `VISA`: Visa card network. */
-export type GooglePaymentsApiCardNetwork =
-  | "AMEX"
-  | "DISCOVER"
-  | "ELECTRON"
-  | "ELO"
-  | "ELO_DEBIT"
-  | "INTERAC"
-  | "JCB"
-  | "MAESTRO"
-  | "MASTERCARD"
-  | "VISA";
 /** Data for a [[PaymentMethodType|`PaymentMethodType.CARD`]] payment method. */
 export interface GooglePaymentsApiCardInfo {
   assuranceDetails?: GooglePaymentsApiAssuranceDetails | undefined;
@@ -2341,6 +2416,7 @@ export interface GooglePayCheckoutArgsPaymentData {
 }
 export interface GooglePayRequest {
   merchantId: string;
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -2369,6 +2445,8 @@ export interface GooglePayRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   presentment?: Currency | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
@@ -2561,6 +2639,8 @@ export interface MerchantInitiatedStandardTransactionArgs {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** (Optional) Unique key to safely retry this request. A request reusing the key of a successful payment within 24 hours returns 409 with the original paymentId instead of charging again. A declined or failed request does not consume the key, so it can be retried with the same key. After 24 hours the key is forgotten and a request reusing it creates a new charge. */
@@ -2576,6 +2656,8 @@ export interface MerchantInitiatedSubscriptionTransactionArgs {
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
   l2l3Data?: L2L3Data | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** Specify if using Subscription Plans that are Merchant Initiated - otherwise must specify originalPaymentId. */
   subscriptionPlanCode: string;
 }
@@ -2609,6 +2691,8 @@ export interface MerchantInitiatedExternalNetworkTransactionArgs {
   rent?: LamportsAmount | undefined;
   transactionData?: EvmTransactionData | undefined;
   presentment?: Currency | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: Redacted.Redacted<string> | undefined;
   /** Token for the saved card. Must belong to this customer. */
@@ -2885,7 +2969,7 @@ export interface TokenCheckoutArgsAddress {
 }
 export interface TokenCheckoutRequest {
   merchantId: string;
-  /** - (Optional) If you are using Coinflow Chargeback Protection, you must pass the device id of the customer's device. */
+  /** Required if chargeback protection is enabled on your account. Send the value returned by the Coinflow Fraud SDK, unchanged. Without it, checkout can fail with a 400. */
   xDeviceId?: string | undefined;
   /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
@@ -2914,6 +2998,8 @@ export interface TokenCheckoutRequest {
   doNotReviewChargebackProtection?: boolean | undefined;
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   presentment?: Currency | (string & {}) | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
@@ -3146,6 +3232,8 @@ export interface ZeroAuthorizationCheckoutArgsNewCardWithoutReason {
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
 }
 export interface ZeroAuthorizationCheckoutArgsSavedCardWithoutReason {
   token: Redacted.Redacted<string>;
@@ -3160,6 +3248,8 @@ export interface ZeroAuthorizationCheckoutArgsSavedCardWithoutReason {
   chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
   doNotReviewChargebackProtection?: boolean | undefined;
   authentication3DS?: Authentication3DS | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
 }
 export type ZeroAuthorizationCheckoutArgsWithoutReason =
   | ZeroAuthorizationCheckoutArgsNewCardWithoutReason
@@ -3455,6 +3545,38 @@ export const cryptoCheckoutHeadless: API.OperationMethod<
   span: "CryptoCheckoutHeadless",
 }));
 
+export type DecryptedGooglePayError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | PreconditionFailed
+  | CustomerBlocked
+  | VerificationRequired
+  | CoinflowOpError;
+/** Decrypted Google Pay Checkout */
+export const decryptedGooglePay: API.OperationMethod<
+  DecryptedGooglePayRequest,
+  CheckoutResponse,
+  DecryptedGooglePayError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<DecryptedGooglePayRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<CheckoutResponse>,
+  errors: [
+    BadRequest,
+    PaymentRequired,
+    Forbidden,
+    PreconditionFailed,
+    CustomerBlocked,
+    VerificationRequired,
+  ],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DecryptedGooglePay",
+}));
+
 export type GetBankLinkError = CoinflowOpError;
 /** Get Bank Link Gets a standalone link where a customer links a bank account to be used for future ACH checkouts. The link can be opened directly by the customer or embedded in an iframe. */
 export const getBankLink: API.OperationMethod<
@@ -3463,8 +3585,8 @@ export const getBankLink: API.OperationMethod<
   GetBankLinkError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetBankLinkRequest>,
-  output: __S(416, __c26, 0) as any as S.Schema<CheckoutGetBankLinkResponse200>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetBankLinkRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<CheckoutGetBankLinkResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3481,8 +3603,8 @@ export const getCheckoutJwtToken: API.OperationMethod<
   GetCheckoutJwtTokenError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetCheckoutJwtTokenRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<CheckoutGetCheckoutJwtTokenResponse200>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetCheckoutJwtTokenRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<CheckoutGetCheckoutJwtTokenResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3499,8 +3621,8 @@ export const getCheckoutLink: API.OperationMethod<
   GetCheckoutLinkError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetCheckoutLinkRequest>,
-  output: __S(416, __c26, 0) as any as S.Schema<CheckoutGetCheckoutLinkResponse200>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetCheckoutLinkRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<CheckoutGetCheckoutLinkResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3517,8 +3639,8 @@ export const getDestinationAuthKey: API.OperationMethod<
   GetDestinationAuthKeyError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetDestinationAuthKeyRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<CheckoutGetDestinationAuthKeyResponse200>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetDestinationAuthKeyRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<CheckoutGetDestinationAuthKeyResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3535,10 +3657,10 @@ export const getFees: API.OperationMethod<
   GetFeesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetFeesRequest>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetFeesRequest>,
   output: __S(
-    497,
-    __c31,
+    529,
+    __c33,
     1,
   ) as any as S.Schema<PartialRecordPaymentMethodsFeeOptionArrayOrFeeDetailOrCurrencyCents>,
   errors: [],
@@ -3557,8 +3679,8 @@ export const getSupportedChainsAndTokensForMerchant: API.OperationMethod<
   GetSupportedChainsAndTokensForMerchantError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetSupportedChainsAndTokensForMerchantRequest>,
-  output: __S(517, __c32, 5) as any as S.Schema<SupportedChainTokenCombos>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetSupportedChainsAndTokensForMerchantRequest>,
+  output: __S(549, __c34, 5) as any as S.Schema<SupportedChainTokenCombos>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3575,10 +3697,10 @@ export const getTotals: API.OperationMethod<
   GetTotalsError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetTotalsRequest>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetTotalsRequest>,
   output: __S(
-    531,
-    __c33,
+    563,
+    __c35,
     3,
   ) as any as S.Schema<RecordPaymentMethodsTotalsResponseSettlementOrUndefined>,
   errors: [],
@@ -3597,8 +3719,8 @@ export const getUsdcAuthorizationMessage: API.OperationMethod<
   GetUsdcAuthorizationMessageError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetUsdcAuthorizationMessageRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<GetUsdcAuthorizationResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetUsdcAuthorizationMessageRequest>,
+  output: __S(578, __c36, 2) as any as S.Schema<GetUsdcAuthorizationResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3620,7 +3742,7 @@ export const googlePay: API.OperationMethod<
   GooglePayError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c35, 8) as any as S.Schema<GooglePayRequest>,
+  input: __S(599, __c37, 7) as any as S.Schema<GooglePayRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<CheckoutResponse>,
   errors: [PaymentRequired, PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
@@ -3643,8 +3765,8 @@ export const ibanCheckout: API.OperationMethod<
   IbanCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(577, __c36, 1) as any as S.Schema<IbanCheckoutRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<IbanPaymentDetails>,
+  input: __S(609, __c38, 1) as any as S.Schema<IbanCheckoutRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<IbanPaymentDetails>,
   errors: [CustomerBlocked, UpgradeRequired, PreconditionRequired, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3665,8 +3787,8 @@ export const ibanTokenCheckout: API.OperationMethod<
   IbanTokenCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<IbanTokenCheckoutRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<IbanPaymentDetails>,
+  input: __S(640, __c40, 0) as any as S.Schema<IbanTokenCheckoutRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<IbanPaymentDetails>,
   errors: [CustomerBlocked, PreconditionRequired, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3683,8 +3805,8 @@ export const interacCheckout: API.OperationMethod<
   InteracCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<InteracCheckoutRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<InteracCheckoutResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<InteracCheckoutRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<InteracCheckoutResponse>,
   errors: [CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3701,8 +3823,8 @@ export const interacTokenCheckout: API.OperationMethod<
   InteracTokenCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<InteracTokenCheckoutRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<InteracCheckoutResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<InteracTokenCheckoutRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<InteracCheckoutResponse>,
   errors: [CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3719,7 +3841,7 @@ export const merchantInitiatedTransaction: API.OperationMethod<
   MerchantInitiatedTransactionError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<MerchantInitiatedTransactionRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<MerchantInitiatedTransactionRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<CheckoutResponse>,
   errors: [Forbidden, Conflict, Gone],
   serviceErrors: CoinflowServiceErrors,
@@ -3741,7 +3863,7 @@ export const newPayPalCheckout: API.OperationMethod<
   NewPayPalCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<NewPayPalCheckoutRequest>,
+  input: __S(720, __c45, 0) as any as S.Schema<NewPayPalCheckoutRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<PayPalCheckoutResponse>,
   errors: [PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
@@ -3763,8 +3885,8 @@ export const newVenmoCheckout: API.OperationMethod<
   NewVenmoCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<NewVenmoCheckoutRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<VenmoCheckoutResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<NewVenmoCheckoutRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<VenmoCheckoutResponse>,
   errors: [PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3781,8 +3903,8 @@ export const reviewPayment: API.OperationMethod<
   ReviewPaymentError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ReviewPaymentRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ReviewPaymentResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ReviewPaymentRequest>,
+  output: __S(784, __c49, 0) as any as S.Schema<ReviewPaymentResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3799,8 +3921,8 @@ export const revokeAchAuthorization: API.OperationMethod<
   RevokeAchAuthorizationError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<RevokeAchAuthorizationRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<RevokeAchAuthorizationResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<RevokeAchAuthorizationRequest>,
+  output: __S(784, __c49, 0) as any as S.Schema<RevokeAchAuthorizationResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3821,7 +3943,7 @@ export const savedPayPalCheckout: API.OperationMethod<
   SavedPayPalCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<SavedPayPalCheckoutRequest>,
+  input: __S(816, __c51, 0) as any as S.Schema<SavedPayPalCheckoutRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<PayPalCheckoutResponse>,
   errors: [PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
@@ -3843,8 +3965,8 @@ export const savedVenmoCheckout: API.OperationMethod<
   SavedVenmoCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<SavedVenmoCheckoutRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<VenmoCheckoutResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<SavedVenmoCheckoutRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<VenmoCheckoutResponse>,
   errors: [PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3861,8 +3983,8 @@ export const setAchAuthorizationStatus: API.OperationMethod<
   SetAchAuthorizationStatusError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<SetAchAuthorizationStatusRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<SetAchAuthorizationStatusResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<SetAchAuthorizationStatusRequest>,
+  output: __S(784, __c49, 0) as any as S.Schema<SetAchAuthorizationStatusResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3884,7 +4006,7 @@ export const tokenCheckout: API.OperationMethod<
   TokenCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(833, __c52, 1) as any as S.Schema<TokenCheckoutRequest>,
+  input: __S(865, __c54, 1) as any as S.Schema<TokenCheckoutRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<CheckoutResponse>,
   errors: [PreconditionFailed, UnprocessableEntity, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
@@ -3902,8 +4024,8 @@ export const validateMerchant: API.OperationMethod<
   ValidateMerchantError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ValidateMerchantRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<ValidateMerchantResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ValidateMerchantRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<ValidateMerchantResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3925,7 +4047,7 @@ export const vaultedPayPalCheckout: API.OperationMethod<
   VaultedPayPalCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<VaultedPayPalCheckoutRequest>,
+  input: __S(896, __c56, 0) as any as S.Schema<VaultedPayPalCheckoutRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<PayPalCheckoutResponse>,
   errors: [BadRequest, PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
@@ -3948,8 +4070,8 @@ export const vaultedVenmoCheckout: API.OperationMethod<
   VaultedVenmoCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<VaultedVenmoCheckoutRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<VenmoCheckoutResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<VaultedVenmoCheckoutRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<VenmoCheckoutResponse>,
   errors: [BadRequest, PreconditionFailed, CustomerBlocked, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3966,8 +4088,8 @@ export const voidPayment: API.OperationMethod<
   VoidPaymentError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<VoidPaymentRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<VoidPaymentResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<VoidPaymentRequest>,
+  output: __S(784, __c49, 0) as any as S.Schema<VoidPaymentResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3989,8 +4111,8 @@ export const wireCheckout: API.OperationMethod<
   WireCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(913, __c57, 1) as any as S.Schema<WireCheckoutRequest>,
-  output: __S(929, __c58, 1) as any as S.Schema<USWirePaymentDetails>,
+  input: __S(945, __c59, 1) as any as S.Schema<WireCheckoutRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<USWirePaymentDetails>,
   errors: [PreconditionFailed, CustomerBlocked, PreconditionRequired, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4012,8 +4134,8 @@ export const wireTokenCheckout: API.OperationMethod<
   WireTokenCheckoutError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<WireTokenCheckoutRequest>,
-  output: __S(929, __c58, 1) as any as S.Schema<USWirePaymentDetails>,
+  input: __S(976, __c61, 0) as any as S.Schema<WireTokenCheckoutRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<USWirePaymentDetails>,
   errors: [PreconditionFailed, CustomerBlocked, PreconditionRequired, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4030,7 +4152,7 @@ export const zeroAuthorization: API.OperationMethod<
   ZeroAuthorizationError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ZeroAuthorizationRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<ZeroAuthorizationRequest>,
   output: __S(256, __c16, 0) as any as S.Schema<CardCheckoutResponse>,
   errors: [Forbidden, Gone, PreconditionFailed],
   serviceErrors: CoinflowServiceErrors,
@@ -4308,6 +4430,7 @@ function __c10(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           presentment: S.optional(S.String),
+          require3DS: S.optional(S.Boolean),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           applePayPayment: __S(168, __c10, 8),
           authSessionKey: S.String.pipe(
@@ -4416,6 +4539,7 @@ function __c15(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           presentment: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
           statementDescriptor: S.optional(S.String),
@@ -4648,9 +4772,77 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          merchantId: S.String.pipe(T.Label()),
+          xDeviceId: S.optional(S.String.pipe(T.Header("x-device-id"))),
+          xCoinflowClientIp: S.optional(S.String.pipe(T.Header("x-coinflow-client-ip"))),
+          subtotal: S.Unknown,
+          webhookInfo: S.optional(__S(80, __c5, 0)),
+          chargebackProtectionData: S.optional(__S(112, __c7, 0)),
+          customerInfo: S.optional(S.Unknown),
+          settlementType: S.optional(S.String),
+          rent: S.optional(__S(16, __c1, 0)),
+          transactionData: S.optional(S.Unknown),
+          authOnly: S.optional(S.Boolean),
+          feePercentage: S.optional(S.Number),
+          fixedFee: S.optional(__S(32, __c2, 0)),
+          jwtToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          threeDsChallengePreference: S.optional(S.String),
+          destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          customerUsdcTransferData: S.optional(__S(176, __c11, 0)),
+          customerUsdcTransferDataV2: S.optional(__S(144, __c9, 0)),
+          userLocation: S.optional(__S(64, __c4, 0)),
+          customPayInFees: S.optional(__S(49, __c3, 1)),
+          overrideChargebackProtectionDecision: S.optional(S.Boolean),
+          doNotReviewChargebackProtection: S.optional(S.Boolean),
+          chargebackProtectionAccountType: S.optional(S.String),
+          authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
+          presentment: S.optional(S.String),
+          accountFundingTransaction: S.optional(__S(193, __c12, 1)),
+          statementDescriptor: S.optional(S.String),
+          token: S.String.pipe(T.SensitiveValue({})),
+          authMethod: S.String,
+          expMonth: S.String,
+          expYear: S.String,
+          cryptogram: S.optional(S.String),
+          eci: S.optional(S.String),
+          cardNetwork: S.String,
+          email: S.String,
+          billingAddress: __S(400, __c25, 0),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/checkout/google-pay/decrypted/{merchantId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DecryptedGooglePayRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          address1: S.optional(S.String),
+          address2: S.optional(S.String),
+          address3: S.optional(S.String),
+          locality: S.String,
+          administrativeArea: S.String,
+          countryCode: S.String,
+          postalCode: S.String,
+          sortingCode: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GooglePaymentsApiAddress" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           xCoinflowSubmerchantId: S.optional(S.String.pipe(T.Header("x-coinflow-submerchant-id"))),
           blockchain: S.optional(S.String),
-          theme: S.optional(__S(400, __c25, 0)),
+          theme: S.optional(__S(432, __c27, 0)),
           email: S.optional(S.String),
           customerInfo: S.optional(S.Unknown),
           callbackUrl: S.optional(S.String),
@@ -4659,7 +4851,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetBankLinkRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4686,7 +4878,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "MerchantTheme" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4696,7 +4888,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CheckoutGetBankLinkResponse200" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4714,20 +4906,20 @@ function __c27(j: number): any {
           deviceId: S.optional(S.String),
           authOnly: S.optional(S.Boolean),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
-          allowedPaymentMethods: S.optional(__S(448, __c28, 0)),
+          allowedPaymentMethods: S.optional(__S(480, __c30, 0)),
           presentment: S.optional(S.String),
           planCode: S.optional(S.String),
           checkoutVersion: S.optional(S.String),
           useNativeSubtotal: S.optional(S.Boolean),
           inlineCryptoCheckout: S.optional(S.Boolean),
           sessionKey: S.optional(S.String),
-          allowedCardFunding: S.optional(__S(448, __c28, 0)),
+          allowedCardFunding: S.optional(__S(480, __c30, 0)),
           isZeroAuthorization: S.optional(S.Boolean),
           zeroAuthorizationConfig: S.optional(S.Unknown),
           partialUsdcChecked: S.optional(S.Boolean),
           origins: S.optional(__S(208, __c13, 0)),
-          depositAmounts: S.optional(__S(449, __c28, 1)),
-          theme: S.optional(__S(400, __c25, 0)),
+          depositAmounts: S.optional(__S(481, __c30, 1)),
+          theme: S.optional(__S(432, __c27, 0)),
           userLocation: S.optional(__S(64, __c4, 0)),
           customPayInFees: S.optional(__S(49, __c3, 1)),
           fixedFee: S.optional(__S(32, __c2, 0)),
@@ -4739,13 +4931,15 @@ function __c27(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           destination: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
-          standaloneLinkConfig: S.optional(__S(450, __c28, 2)),
+          standaloneLinkConfig: S.optional(__S(482, __c30, 2)),
           statementDescriptor: S.optional(S.String),
           l2l3Data: S.optional(S.Unknown),
           expiresIn: S.optional(S.Unknown),
+          lang: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/checkout/jwt-token", code: 200 })),
       ).annotate({ identifier: "GetCheckoutJwtTokenRequest" });
     case 1:
@@ -4756,7 +4950,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CheckoutGetCheckoutJwtTokenResponse200" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -4771,7 +4965,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "StandaloneLinkConfig" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4790,20 +4984,20 @@ function __c29(j: number): any {
           deviceId: S.optional(S.String),
           authOnly: S.optional(S.Boolean),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
-          allowedPaymentMethods: S.optional(__S(448, __c28, 0)),
+          allowedPaymentMethods: S.optional(__S(480, __c30, 0)),
           presentment: S.optional(S.String),
           planCode: S.optional(S.String),
           checkoutVersion: S.optional(S.String),
           useNativeSubtotal: S.optional(S.Boolean),
           inlineCryptoCheckout: S.optional(S.Boolean),
           sessionKey: S.optional(S.String),
-          allowedCardFunding: S.optional(__S(448, __c28, 0)),
+          allowedCardFunding: S.optional(__S(480, __c30, 0)),
           isZeroAuthorization: S.optional(S.Boolean),
           zeroAuthorizationConfig: S.optional(S.Unknown),
           partialUsdcChecked: S.optional(S.Boolean),
           origins: S.optional(__S(208, __c13, 0)),
-          depositAmounts: S.optional(__S(449, __c28, 1)),
-          theme: S.optional(__S(400, __c25, 0)),
+          depositAmounts: S.optional(__S(481, __c30, 1)),
+          theme: S.optional(__S(432, __c27, 0)),
           userLocation: S.optional(__S(64, __c4, 0)),
           customPayInFees: S.optional(__S(49, __c3, 1)),
           fixedFee: S.optional(__S(32, __c2, 0)),
@@ -4815,19 +5009,21 @@ function __c29(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           destination: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
-          standaloneLinkConfig: S.optional(__S(450, __c28, 2)),
+          standaloneLinkConfig: S.optional(__S(482, __c30, 2)),
           statementDescriptor: S.optional(S.String),
           l2l3Data: S.optional(S.Unknown),
           expiresIn: S.optional(S.Unknown),
+          lang: S.optional(S.String),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/checkout/link", code: 200 })),
       ).annotate({ identifier: "GetCheckoutLinkRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4843,7 +5039,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "CheckoutGetDestinationAuthKeyResponse200" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4884,7 +5080,7 @@ function __c31(j: number): any {
       });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4908,27 +5104,27 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "SupportedToken" });
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           chainId: S.String,
           name: S.String,
           image: S.String,
-          tokens: __S(514, __c32, 2),
+          tokens: __S(546, __c34, 2),
         }),
       ).annotate({ identifier: "SupportedTokenChainCombo" });
     case 4:
-      return S.Array(__S(515, __c32, 3));
+      return S.Array(__S(547, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          chains: __S(516, __c32, 4),
+          chains: __S(548, __c34, 4),
         }),
       ).annotate({ identifier: "SupportedChainTokenCombos" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5003,7 +5199,7 @@ function __c33(j: number): any {
           invoicedNetworkFees: S.optional(__S(352, __c22, 0)),
           rebate: S.optional(__S(352, __c22, 0)),
           invoicedRebate: S.optional(__S(352, __c22, 0)),
-          settlement: __S(529, __c33, 1),
+          settlement: __S(561, __c35, 1),
           basis: __S(352, __c22, 0),
           exchangeRate: S.Number,
         }),
@@ -5011,28 +5207,28 @@ function __c33(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          card: __S(530, __c33, 2),
-          ach: __S(530, __c33, 2),
-          fasterPayments: __S(530, __c33, 2),
-          sepa: __S(530, __c33, 2),
-          pix: __S(530, __c33, 2),
-          usdc: __S(530, __c33, 2),
-          googlePay: __S(530, __c33, 2),
-          applePay: __S(530, __c33, 2),
-          paze: __S(530, __c33, 2),
-          credits: __S(530, __c33, 2),
-          crypto: __S(530, __c33, 2),
-          wire: __S(530, __c33, 2),
-          cashApp: __S(530, __c33, 2),
-          apa: __S(530, __c33, 2),
-          paypal: __S(530, __c33, 2),
-          venmo: __S(530, __c33, 2),
-          interac: __S(530, __c33, 2),
+          card: __S(562, __c35, 2),
+          ach: __S(562, __c35, 2),
+          fasterPayments: __S(562, __c35, 2),
+          sepa: __S(562, __c35, 2),
+          pix: __S(562, __c35, 2),
+          usdc: __S(562, __c35, 2),
+          googlePay: __S(562, __c35, 2),
+          applePay: __S(562, __c35, 2),
+          paze: __S(562, __c35, 2),
+          credits: __S(562, __c35, 2),
+          crypto: __S(562, __c35, 2),
+          wire: __S(562, __c35, 2),
+          cashApp: __S(562, __c35, 2),
+          apa: __S(562, __c35, 2),
+          paypal: __S(562, __c35, 2),
+          venmo: __S(562, __c35, 2),
+          interac: __S(562, __c35, 2),
         }),
       ).annotate({ identifier: "RecordPaymentMethodsTotalsResponseSettlementOrUndefined" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5060,86 +5256,71 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.String,
-          messageData: __S(545, __c34, 1),
+          messageData: __S(577, __c36, 1),
         }),
       ).annotate({ identifier: "GetUsdcAuthorizationResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          address1: S.optional(S.String),
-          address2: S.optional(S.String),
-          address3: S.optional(S.String),
-          locality: S.String,
-          administrativeArea: S.String,
-          countryCode: S.String,
-          postalCode: S.String,
-          sortingCode: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GooglePaymentsApiAddress" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountVerified: S.optional(S.Boolean),
           cardHolderAuthenticated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GooglePaymentsApiAssuranceDetails" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          assuranceDetails: S.optional(__S(561, __c35, 1)),
+          assuranceDetails: S.optional(__S(592, __c37, 0)),
           cardNetwork: S.String,
           cardDetails: S.String,
-          billingAddress: S.optional(__S(560, __c35, 0)),
+          billingAddress: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "GooglePaymentsApiCardInfo" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "GooglePaymentsApiPaymentMethodTokenizationData" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          info: S.optional(__S(562, __c35, 2)),
+          info: S.optional(__S(593, __c37, 1)),
           description: S.optional(S.String),
-          tokenizationData: __S(563, __c35, 3),
+          tokenizationData: __S(594, __c37, 2),
         }),
       ).annotate({ identifier: "GooglePaymentsApiPaymentMethodData" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           redemptionCodes: __S(208, __c13, 0),
         }),
       ).annotate({ identifier: "GooglePaymentsApiOfferData" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
         }),
       ).annotate({ identifier: "GooglePaymentsApiSelectionOptionData" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           apiVersion: S.Number,
           apiVersionMinor: S.Number,
           email: S.optional(S.String),
-          shippingAddress: S.optional(__S(560, __c35, 0)),
-          paymentMethodData: __S(564, __c35, 4),
-          offerData: S.optional(__S(565, __c35, 5)),
-          shippingOptionData: S.optional(__S(566, __c35, 6)),
+          shippingAddress: S.optional(__S(400, __c25, 0)),
+          paymentMethodData: __S(595, __c37, 3),
+          offerData: S.optional(__S(596, __c37, 4)),
+          shippingOptionData: S.optional(__S(597, __c37, 5)),
           bin: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePayCheckoutArgsPaymentData" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           merchantId: S.String.pipe(T.Label()),
@@ -5166,10 +5347,11 @@ function __c35(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           presentment: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
           statementDescriptor: S.optional(S.String),
-          paymentData: __S(567, __c35, 7),
+          paymentData: __S(598, __c37, 6),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -5178,7 +5360,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GooglePayRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5216,7 +5398,7 @@ function __c36(j: number): any {
           transactionData: S.optional(S.Unknown),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           merchantId: S.String,
-          data: __S(576, __c36, 0),
+          data: __S(608, __c38, 0),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -5225,7 +5407,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "IbanCheckoutRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5245,7 +5427,7 @@ function __c37(j: number): any {
           sortCode: S.optional(S.String),
           expires: S.String,
           amount: __S(352, __c22, 0),
-          address: __S(592, __c37, 0),
+          address: __S(624, __c39, 0),
           accountHolderName: S.String,
           reference: S.optional(S.String),
           exactPayeeDetails: S.optional(S.Boolean),
@@ -5253,7 +5435,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "IbanPaymentDetails" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5285,7 +5467,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "IbanTokenCheckoutRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5320,7 +5502,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "InteracCheckoutRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5332,7 +5514,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "InteracCheckoutResponse" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5364,7 +5546,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "InteracTokenCheckoutRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5377,7 +5559,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "MerchantInitiatedTransactionRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5423,7 +5605,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "NewPayPalCheckoutRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5469,7 +5651,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "NewVenmoCheckoutRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5480,7 +5662,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "VenmoCheckoutResponse" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5491,13 +5673,13 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ReviewPaymentRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "ReviewPaymentResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5513,7 +5695,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "RevokeAchAuthorizationRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5558,7 +5740,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "SavedPayPalCheckoutRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5603,7 +5785,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SavedVenmoCheckoutRequest" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5621,7 +5803,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "SetAchAuthorizationStatusRequest" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5660,12 +5842,13 @@ function __c52(j: number): any {
           doNotReviewChargebackProtection: S.optional(S.Boolean),
           chargebackProtectionAccountType: S.optional(S.String),
           authentication3DS: S.optional(S.Unknown),
+          require3DS: S.optional(S.Boolean),
           presentment: S.optional(S.String),
           accountFundingTransaction: S.optional(__S(193, __c12, 1)),
           statementDescriptor: S.optional(S.String),
           token: S.String.pipe(T.SensitiveValue({})),
           l2l3Data: S.optional(S.Unknown),
-          address: S.optional(__S(832, __c52, 0)),
+          address: S.optional(__S(864, __c54, 0)),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -5674,7 +5857,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "TokenCheckoutRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5689,7 +5872,7 @@ function __c53(j: number): any {
       });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5735,7 +5918,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "VaultedPayPalCheckoutRequest" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5779,7 +5962,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "VaultedVenmoCheckoutRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5789,7 +5972,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "VoidPaymentRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5836,7 +6019,7 @@ function __c57(j: number): any {
           transactionData: S.optional(S.Unknown),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           merchantId: S.String,
-          data: __S(912, __c57, 0),
+          data: __S(944, __c59, 0),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -5845,7 +6028,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "WireCheckoutRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5861,7 +6044,7 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          address: __S(928, __c58, 0),
+          address: __S(960, __c60, 0),
           paymentId: S.String,
           memo: S.String,
           account_number: S.String,
@@ -5873,7 +6056,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "USWirePaymentDetails" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5907,7 +6090,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "WireTokenCheckoutRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

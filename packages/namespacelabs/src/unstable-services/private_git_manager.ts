@@ -80,7 +80,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -151,20 +151,22 @@ export interface GitSnapshotRepositoryStatus {
   /** Normalized HTTPS repository URL matching an entry in configuration.repositories. */
   repositoryUrl: string;
   status: GitSnapshotRepositoryStatusStatus;
+  /** Size in bytes of the latest cached mirror blob, when status is STATUS_CACHED. */
+  sizeBytes: bigint;
 }
 export type GitSnapshotRepositoryStatusList = Array<GitSnapshotRepositoryStatus>;
 export interface GetGitSnapshotsConfigurationResponse {
-  metadataVersion: string;
+  metadataVersion: bigint;
   configuration?: GitSnapshotsConfiguration | undefined;
   repositoryStatuses: GitSnapshotRepositoryStatusList;
 }
 export interface UpdateGitSnapshotsConfigurationRequest {
   /** Required optimistic concurrency token returned by GetGitSnapshotsConfiguration. */
-  matchMetadataVersion?: string | undefined;
+  matchMetadataVersion?: bigint | undefined;
   configuration?: GitSnapshotsConfiguration | undefined;
 }
 export interface UpdateGitSnapshotsConfigurationResponse {
-  metadataVersion: string;
+  metadataVersion: bigint;
   configuration?: GitSnapshotsConfiguration | undefined;
   repositoryStatuses: GitSnapshotRepositoryStatusList;
 }
@@ -256,14 +258,15 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(__S(8, __c1, 0)),
+          repositories: S.optional(__S(8, __c1, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GitSnapshotsConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repositoryUrl: S.String,
-          status: S.String,
+          repositoryUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GitSnapshotRepositoryStatus" });
     case 3:
@@ -271,9 +274,9 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadataVersion: S.String,
+          metadataVersion: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           configuration: S.optional(__S(9, __c1, 1)),
-          repositoryStatuses: __S(11, __c1, 3),
+          repositoryStatuses: __S(11, __c1, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetGitSnapshotsConfigurationResponse" });
   }
@@ -283,7 +286,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matchMetadataVersion: S.optional(S.String),
+          matchMetadataVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           configuration: S.optional(__S(9, __c1, 1)),
         }).pipe(
           T.Http({

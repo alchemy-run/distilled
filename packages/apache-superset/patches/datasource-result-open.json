@@ -1,0 +1,10 @@
+{
+  "description": "`GET /api/v1/datasource/{datasource_type}/{datasource_id}` returns \"Datasource metadata plus a capabilities block\" (the 200 response's description), but the `result` schema lists only `capabilities` and omits `additionalProperties`. A closed struct would drop every metadata field from the decoded result; this marks `result` open so the other keys are kept.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/org.apache.superset.api#GetApiV1DatasourceDatasourceTypeDatasourceIdResponseResult/traits",
+      "value": { "com.distilled.openapi#additionalProperties": {} }
+    }
+  ]
+}

@@ -69,7 +69,7 @@ export interface MountFile {
   /** SHA-256 checksum of the file. */
   sha256Hex?: string | undefined;
   /** Size of the file in bytes -- ignored in MountBuild(). */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Unix file permission bits `st_mode`. */
   mode?: number | undefined;
 }
@@ -187,7 +187,7 @@ function __c1(j: number): any {
         S.Struct({
           filename: S.optional(S.String),
           sha256Hex: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MountFile" });

@@ -127,7 +127,7 @@ export class AccountNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "AccountNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class AccountNotRegisteredException
   extends /*@__PURE__*/ S.TaggedError<AccountNotRegisteredException>()(
     "AccountNotRegisteredException",
@@ -202,7 +202,7 @@ export class ChannelNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ChannelNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CloudTrailAccessNotEnabledException
   extends /*@__PURE__*/ S.TaggedError<CloudTrailAccessNotEnabledException>()(
     "CloudTrailAccessNotEnabledException",
@@ -346,7 +346,7 @@ export class EventDataStoreNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "EventDataStoreNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class EventDataStoreTerminationProtectedException
   extends /*@__PURE__*/ S.TaggedError<EventDataStoreTerminationProtectedException>()(
     "EventDataStoreTerminationProtectedException",
@@ -376,7 +376,7 @@ export class ImportNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ImportNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InactiveEventDataStoreException
   extends /*@__PURE__*/ S.TaggedError<InactiveEventDataStoreException>()(
     "InactiveEventDataStoreException",
@@ -817,7 +817,7 @@ export class OrganizationsNotInUseException
       /*@__PURE__*/ T.AwsQueryError({ code: "OrganizationsNotInUse", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class QueryIdNotFoundException
   extends /*@__PURE__*/ S.TaggedError<QueryIdNotFoundException>()(
     "QueryIdNotFoundException",
@@ -826,7 +826,7 @@ export class QueryIdNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "QueryIdNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceARNNotValidException
   extends /*@__PURE__*/ S.TaggedError<ResourceARNNotValidException>()(
     "ResourceARNNotValidException",
@@ -853,7 +853,7 @@ export class ResourcePolicyNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourcePolicyNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourcePolicyNotValidException
   extends /*@__PURE__*/ S.TaggedError<ResourcePolicyNotValidException>()(
     "ResourcePolicyNotValidException",
@@ -880,7 +880,7 @@ export class S3BucketDoesNotExistException
       /*@__PURE__*/ T.AwsQueryError({ code: "S3BucketDoesNotExist", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -925,7 +925,7 @@ export class TrailNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "TrailNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TrailNotProvidedException
   extends /*@__PURE__*/ S.TaggedError<TrailNotProvidedException>()(
     "TrailNotProvidedException",
@@ -934,7 +934,7 @@ export class TrailNotProvidedException
       /*@__PURE__*/ T.AwsQueryError({ code: "TrailNotProvided", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnsupportedOperationException
   extends /*@__PURE__*/ S.TaggedError<UnsupportedOperationException>()(
     "UnsupportedOperationException",

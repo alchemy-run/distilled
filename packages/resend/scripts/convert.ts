@@ -80,6 +80,7 @@ await runOpenApiConvert({
       "POST /suppressions/batch/add": "batchAddSuppressions",
       "POST /suppressions/batch/remove": "batchDeleteSuppressions",
       "POST /webhooks/{webhook_id}/events/{event_id}/replay": "replayWebhookEvent",
+      "POST /security-checks/recheck": "recheckSecurityChecks",
     },
   },
 });

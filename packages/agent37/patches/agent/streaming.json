@@ -29,7 +29,7 @@
     {
       "op": "replace",
       "path": "/shapes/com.agent37.agent#CreateResponseRequest/members/stream/traits/smithy.api#documentation",
-      "value": "Stream the turn as Server-Sent Events instead of one JSON body. `createResponse.stream(input)` sends it for you and emits each `AgentStreamEvent`; a plain call with it set fails to decode the stream."
+      "value": "Stream the turn as Server-Sent Events instead of one JSON body. Only `createResponse.stream(input)` sends it, and emits each `AgentStreamEvent`; the plain call's input leaves it out."
     },
     {
       "op": "add",

@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -350,6 +350,33 @@ export interface PackageArtifactResponse {
   version?: string | undefined;
   artifact?: PackageArtifactResponseArtifact | undefined;
 }
+export type GetPackageCategoryPositionsRequestKind = "skill" | "plugin" | "template";
+export interface GetPackageCategoryPositionsRequest {
+  kind: GetPackageCategoryPositionsRequestKind | (string & {});
+  category: string;
+  /** Publisher handle. */
+  publisher: string;
+}
+export type GetPackageCategoryPositionsResponseKind = "skill" | "plugin" | "template";
+export interface GetPackageCategoryPositionsResponseItemsItem {
+  /** Owner-qualified skill ref or canonical package name */
+  ref: string;
+  position: number;
+}
+export type GetPackageCategoryPositionsResponseItemsList =
+  Array<GetPackageCategoryPositionsResponseItemsItem>;
+export interface GetPackageCategoryPositionsResponse {
+  kind: GetPackageCategoryPositionsResponseKind;
+  category: string;
+  /** Canonical lowercase publisher handle without @. Clients must verify it exactly matches the requested canonical handle before using the report. */
+  publisher: string;
+  /** Observation time (Unix milliseconds) */
+  asOf: number;
+  /** True if the full category browse order was exhausted and verified before filtering to this publisher. The filtered item count is never a category total. */
+  complete: boolean;
+  items: GetPackageCategoryPositionsResponseItemsList;
+  cacheControl?: string | undefined;
+}
 export interface GetPackageFileRequest {
   /** Package name. Scoped package names must be URL path encoded. */
   name: string;
@@ -580,6 +607,58 @@ export interface SdkUsagePluginPage {
   items: SdkUsagePluginPageItemsList;
   nextCursor: string | null;
   releaseCreatedAt?: number | null | undefined;
+}
+export type GetPublisherStatsRequestKind = "skill" | "plugin" | "template";
+export interface GetPublisherStatsRequest {
+  /** Publisher handle. */
+  handle: string;
+  /** First UTC date, inclusive. */
+  from?: string | undefined;
+  /** Last UTC date, inclusive. At most 30 complete UTC days. */
+  to?: string | undefined;
+  /** Filter by artifact kind. */
+  kind?: GetPublisherStatsRequestKind | (string & {}) | undefined;
+  /** Skill slug or package name; requires kind. */
+  artifact?: string | undefined;
+  /** Maximum items per page. */
+  limit?: number | undefined;
+  /** Continue with the same filters. The cursor retains the resolved UTC dates; explicit dates must match. */
+  cursor?: string | undefined;
+}
+export type GetPublisherStatsResponseItemsItemKind = "skill" | "plugin" | "template";
+export type GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsItemSource =
+  | "openclaw-control-ui"
+  | "openclaw-chat"
+  | "openclaw-cli"
+  | "openclaw-welcome";
+export interface GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsItem {
+  source: GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsItemSource;
+  downloads: number;
+}
+/** Recorded labeled downloads for plugins only. These do not measure completed installations. */
+export type GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsList =
+  Array<GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsItem>;
+export interface GetPublisherStatsResponseItemsItemDaysItem {
+  date: string;
+  /** Null when no daily row exists. */
+  downloads: number | null;
+  /** Recorded labeled downloads for plugins only. These do not measure completed installations. */
+  labeledDownloads?: GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsList | undefined;
+}
+export type GetPublisherStatsResponseItemsItemDaysList =
+  Array<GetPublisherStatsResponseItemsItemDaysItem>;
+export interface GetPublisherStatsResponseItemsItem {
+  kind: GetPublisherStatsResponseItemsItemKind;
+  artifact: string;
+  days: GetPublisherStatsResponseItemsItemDaysList;
+}
+export type GetPublisherStatsResponseItemsList = Array<GetPublisherStatsResponseItemsItem>;
+export interface GetPublisherStatsResponse {
+  handle: string;
+  from: string;
+  to: string;
+  items: GetPublisherStatsResponseItemsList;
+  nextCursor: string | null;
 }
 export interface GetSkillRequest {
   slug: string;
@@ -990,6 +1069,8 @@ export type ListSkillsRequestSort =
   | "installs"
   | "trending";
 export interface ListSkillsRequest {
+  /** Case-insensitive publisher handle (alias: ownerHandle). Public profile skills only, even with owner credentials. Supports limit, cursor and updated order only. */
+  owner?: string | undefined;
   limit?: number | undefined;
   /** Pagination cursor for any non-trending sort. */
   cursor?: string | undefined;
@@ -1017,6 +1098,8 @@ export interface SkillListItem {
 }
 export type SkillListResponseItemsList = Array<SkillListItem>;
 export interface SkillListResponse {
+  /** Normalized requested publisher handle, present only for owner-filtered listings. */
+  owner?: string | undefined;
   items: SkillListResponseItemsList;
   nextCursor?: string | null | undefined;
 }
@@ -1164,8 +1247,8 @@ export const deleteSkill: API.OperationMethod<
   DeleteSkillError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DeleteSkillRequest>,
-  output: __S(376, __c47, 0) as any as S.Schema<DeleteResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<DeleteSkillRequest>,
+  output: __S(392, __c49, 0) as any as S.Schema<DeleteResponse>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1182,8 +1265,8 @@ export const downloadPackage: API.OperationMethod<
   DownloadPackageError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<DownloadPackageRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<DownloadPackageResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<DownloadPackageRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<DownloadPackageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1200,8 +1283,8 @@ export const downloadPackageArtifact: API.OperationMethod<
   DownloadPackageArtifactError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<DownloadPackageArtifactRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<DownloadPackageArtifactResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<DownloadPackageArtifactRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<DownloadPackageArtifactResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1218,8 +1301,8 @@ export const downloadSkill: API.OperationMethod<
   DownloadSkillError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<DownloadSkillRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<DownloadSkillResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<DownloadSkillRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<DownloadSkillResponse>,
   errors: [Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1264,6 +1347,24 @@ export const getPackageArtifact: API.OperationMethod<
   span: "GetPackageArtifact",
 }));
 
+export type GetPackageCategoryPositionsError = BadRequest | Forbidden | ClawhubOpError;
+/** Read one publisher's verified category browse positions Requires the same publisher access as publisher stats. Positions are one-based ordinals in the default public browse order, not download ranks. Only the requested publisher's items are returned; gaps are preserved. The report does not provide a category total. Responses use Cache-Control: private, no-store and Vary: Authorization. */
+export const getPackageCategoryPositions: API.OperationMethod<
+  GetPackageCategoryPositionsRequest,
+  GetPackageCategoryPositionsResponse,
+  GetPackageCategoryPositionsError,
+  ClawhubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetPackageCategoryPositionsRequest>,
+  output: __S(75, __c9, 3) as any as S.Schema<GetPackageCategoryPositionsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: ClawhubServiceErrors,
+  protocol: ClawhubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPackageCategoryPositions",
+}));
+
 export type GetPackageFileError =
   | BadRequest
   | NotFound
@@ -1277,8 +1378,8 @@ export const getPackageFile: API.OperationMethod<
   GetPackageFileError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetPackageFileRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<GetPackageFileResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetPackageFileRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<GetPackageFileResponse>,
   errors: [BadRequest, NotFound, PayloadTooLarge, UnsupportedMediaType],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1295,8 +1396,8 @@ export const getPackageReadiness: API.OperationMethod<
   GetPackageReadinessError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetPackageReadinessRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<PackageReadinessResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetPackageReadinessRequest>,
+  output: __S(92, __c11, 4) as any as S.Schema<PackageReadinessResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1313,8 +1414,8 @@ export const getPackageVersion: API.OperationMethod<
   GetPackageVersionError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetPackageVersionRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<PackageVersionResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetPackageVersionRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<PackageVersionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1331,8 +1432,8 @@ export const getPackageVersionSecurity: API.OperationMethod<
   GetPackageVersionSecurityError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetPackageVersionSecurityRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<PackageSecurityResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetPackageVersionSecurityRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<PackageSecurityResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1351,14 +1452,43 @@ export const getPluginSdkUsage: API.PaginatedOperationMethod<
   SdkUsageEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<GetPluginSdkUsageRequest>,
-    output: __S(115, __c14, 3) as any as S.Schema<SdkUsagePluginPage>,
+    input: __S(120, __c15, 0) as any as S.Schema<GetPluginSdkUsageRequest>,
+    output: __S(123, __c15, 3) as any as S.Schema<SdkUsagePluginPage>,
     errors: [BadRequest, NotFound],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetPluginSdkUsage",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type GetPublisherStatsError = BadRequest | Forbidden | ClawhubOpError;
+/** Read recorded daily downloads for one publisher */
+export const getPublisherStats: API.PaginatedOperationMethod<
+  GetPublisherStatsRequest,
+  GetPublisherStatsResponse,
+  GetPublisherStatsError,
+  ClawhubOpContext,
+  GetPublisherStatsResponseItemsItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(136, __c17, 0) as any as S.Schema<GetPublisherStatsRequest>,
+    output: __S(143, __c17, 7) as any as S.Schema<GetPublisherStatsResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: ClawhubServiceErrors,
+    protocol: ClawhubProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetPublisherStats",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -1378,8 +1508,8 @@ export const getSkill: API.OperationMethod<
   GetSkillError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetSkillRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<SkillResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetSkillRequest>,
+  output: __S(147, __c18, 3) as any as S.Schema<SkillResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1396,8 +1526,8 @@ export const getSkillFile: API.OperationMethod<
   GetSkillFileError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetSkillFileRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<GetSkillFileResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetSkillFileRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<GetSkillFileResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1414,8 +1544,8 @@ export const getSkillModeration: API.OperationMethod<
   GetSkillModerationError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetSkillModerationRequest>,
-  output: __S(155, __c19, 3) as any as S.Schema<GetSkillModerationResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetSkillModerationRequest>,
+  output: __S(171, __c21, 3) as any as S.Schema<GetSkillModerationResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1432,8 +1562,8 @@ export const getSkillScan: API.OperationMethod<
   GetSkillScanError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetSkillScanRequest>,
-  output: __S(164, __c20, 4) as any as S.Schema<SkillScanResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetSkillScanRequest>,
+  output: __S(180, __c22, 4) as any as S.Schema<SkillScanResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1450,8 +1580,8 @@ export const getSkillVersion: API.OperationMethod<
   GetSkillVersionError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetSkillVersionRequest>,
-  output: __S(178, __c22, 2) as any as S.Schema<SkillVersionResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetSkillVersionRequest>,
+  output: __S(194, __c24, 2) as any as S.Schema<SkillVersionResponse>,
   errors: [Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1468,8 +1598,8 @@ export const getTemplatesFeed: API.OperationMethod<
   GetTemplatesFeedError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetTemplatesFeedRequest>,
-  output: __S(198, __c24, 6) as any as S.Schema<ExperimentalTemplateFeed>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetTemplatesFeedRequest>,
+  output: __S(214, __c26, 6) as any as S.Schema<ExperimentalTemplateFeed>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1486,8 +1616,8 @@ export const getTemplatesFeedV1: API.OperationMethod<
   GetTemplatesFeedV1Error,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetTemplatesFeedV1Request>,
-  output: __S(198, __c24, 6) as any as S.Schema<ExperimentalTemplateFeed>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetTemplatesFeedV1Request>,
+  output: __S(214, __c26, 6) as any as S.Schema<ExperimentalTemplateFeed>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1506,8 +1636,8 @@ export const listBundlePlugins: API.PaginatedOperationMethod<
   PackageCatalogItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c26, 0) as any as S.Schema<ListBundlePluginsRequest>,
-    output: __S(217, __c27, 1) as any as S.Schema<PackageListResponse>,
+    input: __S(224, __c28, 0) as any as S.Schema<ListBundlePluginsRequest>,
+    output: __S(233, __c29, 1) as any as S.Schema<PackageListResponse>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1535,8 +1665,8 @@ export const listCodePlugins: API.PaginatedOperationMethod<
   PackageCatalogItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(232, __c29, 0) as any as S.Schema<ListCodePluginsRequest>,
-    output: __S(217, __c27, 1) as any as S.Schema<PackageListResponse>,
+    input: __S(248, __c31, 0) as any as S.Schema<ListCodePluginsRequest>,
+    output: __S(233, __c29, 1) as any as S.Schema<PackageListResponse>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1564,8 +1694,8 @@ export const listPackages: API.PaginatedOperationMethod<
   PackageCatalogItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ListPackagesRequest>,
-    output: __S(217, __c27, 1) as any as S.Schema<PackageListResponse>,
+    input: __S(256, __c32, 0) as any as S.Schema<ListPackagesRequest>,
+    output: __S(233, __c29, 1) as any as S.Schema<PackageListResponse>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1593,8 +1723,8 @@ export const listPackageVersions: API.PaginatedOperationMethod<
   PackageVersionListResponseItemsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(248, __c31, 0) as any as S.Schema<ListPackageVersionsRequest>,
-    output: __S(251, __c31, 3) as any as S.Schema<PackageVersionListResponse>,
+    input: __S(264, __c33, 0) as any as S.Schema<ListPackageVersionsRequest>,
+    output: __S(267, __c33, 3) as any as S.Schema<PackageVersionListResponse>,
     errors: [NotFound],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1622,8 +1752,8 @@ export const listPlugins: API.PaginatedOperationMethod<
   PackageCatalogItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c32, 0) as any as S.Schema<ListPluginsRequest>,
-    output: __S(217, __c27, 1) as any as S.Schema<PackageListResponse>,
+    input: __S(272, __c34, 0) as any as S.Schema<ListPluginsRequest>,
+    output: __S(233, __c29, 1) as any as S.Schema<PackageListResponse>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1651,8 +1781,8 @@ export const listSdkUsage: API.PaginatedOperationMethod<
   SdkUsageLookupPageItemsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(264, __c33, 0) as any as S.Schema<ListSdkUsageRequest>,
-    output: __S(268, __c33, 4) as any as S.Schema<SdkUsageLookupPage>,
+    input: __S(280, __c35, 0) as any as S.Schema<ListSdkUsageRequest>,
+    output: __S(284, __c35, 4) as any as S.Schema<SdkUsageLookupPage>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1680,8 +1810,8 @@ export const listSdkUsageCoverage: API.PaginatedOperationMethod<
   SdkUsageCoveragePageItemsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(280, __c35, 0) as any as S.Schema<ListSdkUsageCoverageRequest>,
-    output: __S(275, __c34, 3) as any as S.Schema<SdkUsageCoveragePage>,
+    input: __S(296, __c37, 0) as any as S.Schema<ListSdkUsageCoverageRequest>,
+    output: __S(291, __c36, 3) as any as S.Schema<SdkUsageCoveragePage>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1709,8 +1839,8 @@ export const listSkills: API.PaginatedOperationMethod<
   SkillListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c36, 0) as any as S.Schema<ListSkillsRequest>,
-    output: __S(291, __c36, 3) as any as S.Schema<SkillListResponse>,
+    input: __S(304, __c38, 0) as any as S.Schema<ListSkillsRequest>,
+    output: __S(307, __c38, 3) as any as S.Schema<SkillListResponse>,
     errors: [BadRequest],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1738,8 +1868,8 @@ export const listSkillVersions: API.PaginatedOperationMethod<
   SkillVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(296, __c37, 0) as any as S.Schema<ListSkillVersionsRequest>,
-    output: __S(299, __c37, 3) as any as S.Schema<SkillVersionListResponse>,
+    input: __S(312, __c39, 0) as any as S.Schema<ListSkillVersionsRequest>,
+    output: __S(315, __c39, 3) as any as S.Schema<SkillVersionListResponse>,
     errors: [Conflict],
     serviceErrors: ClawhubServiceErrors,
     protocol: ClawhubProtocol,
@@ -1765,8 +1895,8 @@ export const publishSkill: API.OperationMethod<
   PublishSkillError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(307, __c38, 3) as any as S.Schema<PublishSkillRequest>,
-  output: __S(308, __c38, 4) as any as S.Schema<PublishResponse>,
+  input: __S(323, __c40, 3) as any as S.Schema<PublishSkillRequest>,
+  output: __S(324, __c40, 4) as any as S.Schema<PublishResponse>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1783,8 +1913,8 @@ export const resolveSkillVersion: API.OperationMethod<
   ResolveSkillVersionError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ResolveSkillVersionRequest>,
-  output: __S(314, __c39, 2) as any as S.Schema<ResolveResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<ResolveSkillVersionRequest>,
+  output: __S(330, __c41, 2) as any as S.Schema<ResolveResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1801,8 +1931,8 @@ export const searchPackages: API.OperationMethod<
   SearchPackagesError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<SearchPackagesRequest>,
-  output: __S(330, __c41, 2) as any as S.Schema<PackageSearchResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<SearchPackagesRequest>,
+  output: __S(346, __c43, 2) as any as S.Schema<PackageSearchResponse>,
   errors: [BadRequest],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1819,8 +1949,8 @@ export const searchPlugins: API.OperationMethod<
   SearchPluginsError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<SearchPluginsRequest>,
-  output: __S(330, __c41, 2) as any as S.Schema<PackageSearchResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<SearchPluginsRequest>,
+  output: __S(346, __c43, 2) as any as S.Schema<PackageSearchResponse>,
   errors: [BadRequest],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1837,8 +1967,8 @@ export const searchSkills: API.OperationMethod<
   SearchSkillsError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<SearchSkillsRequest>,
-  output: __S(347, __c43, 3) as any as S.Schema<SearchResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<SearchSkillsRequest>,
+  output: __S(363, __c45, 3) as any as S.Schema<SearchResponse>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1855,8 +1985,8 @@ export const undeleteSkill: API.OperationMethod<
   UndeleteSkillError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<UndeleteSkillRequest>,
-  output: __S(376, __c47, 0) as any as S.Schema<DeleteResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<UndeleteSkillRequest>,
+  output: __S(392, __c49, 0) as any as S.Schema<DeleteResponse>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -1873,8 +2003,8 @@ export const whoami: API.OperationMethod<
   WhoamiError,
   ClawhubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<WhoamiRequest>,
-  output: __S(362, __c45, 2) as any as S.Schema<WhoamiResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<WhoamiRequest>,
+  output: __S(378, __c47, 2) as any as S.Schema<WhoamiResponse>,
   errors: [],
   serviceErrors: ClawhubServiceErrors,
   protocol: ClawhubProtocol,
@@ -2147,6 +2277,39 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String.pipe(T.Query()),
+          category: S.String.pipe(T.Query()),
+          publisher: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/packages/-/category-positions", code: 200 })),
+      ).annotate({ identifier: "GetPackageCategoryPositionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.String,
+          position: S.Number,
+        }),
+      ).annotate({ identifier: "GetPackageCategoryPositionsResponseItemsItem" });
+    case 2:
+      return S.Array(__S(73, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          category: S.String,
+          publisher: S.String,
+          asOf: S.Number,
+          complete: S.Boolean,
+          items: __S(74, __c9, 2),
+          cacheControl: S.optional(S.String.pipe(T.Header("Cache-Control"))),
+        }),
+      ).annotate({ identifier: "GetPackageCategoryPositionsResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Query()),
           version: S.optional(S.String.pipe(T.Query())),
@@ -2155,7 +2318,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetPackageFileRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2183,19 +2346,19 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "PackageReadinessResponseChecksItem" });
     case 3:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(90, __c11, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          package: S.optional(__S(81, __c10, 1)),
+          package: S.optional(__S(89, __c11, 1)),
           ready: S.optional(S.Boolean),
-          checks: S.optional(__S(83, __c10, 3)),
+          checks: S.optional(__S(91, __c11, 3)),
           blockers: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "PackageReadinessResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2213,7 +2376,7 @@ function __c11(j: number): any {
           createdAt: S.optional(S.Number),
           changelog: S.optional(S.String),
           distTags: S.optional(__S(8, __c1, 0)),
-          files: S.optional(__S(97, __c12, 1)),
+          files: S.optional(__S(105, __c13, 1)),
           compatibility: S.optional(S.NullOr(__S(16, __c2, 0))),
           verification: S.optional(S.NullOr(__S(17, __c2, 1))),
           artifact: S.optional(S.NullOr(__S(18, __c2, 2))),
@@ -2232,12 +2395,12 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           package: S.optional(S.NullOr(__S(64, __c8, 0))),
-          version: S.optional(S.NullOr(__S(89, __c11, 1))),
+          version: S.optional(S.NullOr(__S(97, __c12, 1))),
         }),
       ).annotate({ identifier: "PackageVersionResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2249,10 +2412,10 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "PackageFileEntry" });
     case 1:
-      return S.Array(__S(96, __c12, 0));
+      return S.Array(__S(104, __c13, 0));
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2298,14 +2461,14 @@ function __c13(j: number): any {
           overview: S.optional(S.String),
           securityAuditUrl: S.optional(S.String),
           package: S.optional(__S(64, __c8, 0)),
-          release: S.optional(__S(105, __c13, 1)),
-          trust: S.optional(__S(106, __c13, 2)),
+          release: S.optional(__S(113, __c14, 1)),
+          trust: S.optional(__S(114, __c14, 2)),
           verdict: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PackageSecurityResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2322,29 +2485,29 @@ function __c14(j: number): any {
           kind: S.String,
           identity: S.String,
           classification: S.String,
-          referenceKinds: __S(124, __c15, 4),
+          referenceKinds: __S(132, __c16, 4),
           deprecationCodes: __S(8, __c1, 0),
           evidenceCount: S.Number,
-          evidence: __S(126, __c15, 6),
+          evidence: __S(134, __c16, 6),
         }),
       ).annotate({ identifier: "SdkUsageEntry" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(121, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           packageName: S.String,
           version: S.String,
           releaseId: S.String,
-          scan: __S(123, __c15, 3),
-          items: __S(114, __c14, 2),
+          scan: __S(131, __c16, 3),
+          items: __S(122, __c15, 2),
           nextCursor: S.NullOr(S.String),
           releaseCreatedAt: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SdkUsagePluginPage" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2356,7 +2519,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "SdkUsageScanUnknownsItem" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2380,8 +2543,8 @@ function __c15(j: number): any {
           unknownCount: S.optional(S.Number),
           evidenceLimit: S.optional(S.Number),
           unknownLimit: S.optional(S.Number),
-          unknowns: S.optional(__S(121, __c15, 1)),
-          coverage: S.optional(__S(122, __c15, 2)),
+          unknowns: S.optional(__S(129, __c16, 1)),
+          coverage: S.optional(__S(130, __c16, 2)),
           reason: S.optional(S.String),
           inputKind: S.optional(S.String),
         }),
@@ -2398,10 +2561,65 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "SdkUsageEntryEvidenceItem" });
     case 6:
-      return S.Array(__S(125, __c15, 5));
+      return S.Array(__S(133, __c16, 5));
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          handle: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
+          artifact: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/publishers/{handle}/stats", code: 200 })),
+      ).annotate({ identifier: "GetPublisherStatsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          downloads: S.Number,
+        }),
+      ).annotate({ identifier: "GetPublisherStatsResponseItemsItemDaysItemLabeledDownloadsItem" });
+    case 2:
+      return S.Array(__S(137, __c17, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          downloads: S.NullOr(S.Number),
+          labeledDownloads: S.optional(__S(138, __c17, 2)),
+        }),
+      ).annotate({ identifier: "GetPublisherStatsResponseItemsItemDaysItem" });
+    case 4:
+      return S.Array(__S(139, __c17, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          artifact: S.String,
+          days: __S(140, __c17, 4),
+        }),
+      ).annotate({ identifier: "GetPublisherStatsResponseItemsItem" });
+    case 6:
+      return S.Array(__S(141, __c17, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          handle: S.String,
+          from: S.String,
+          to: S.String,
+          items: __S(142, __c17, 6),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetPublisherStatsResponse" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2416,7 +2634,7 @@ function __c16(j: number): any {
           slug: S.optional(S.String),
           displayName: S.optional(S.String),
           summary: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(136, __c17, 0)),
+          tags: S.optional(__S(152, __c19, 0)),
           stats: S.optional(__S(24, __c3, 0)),
           createdAt: S.optional(S.Number),
           updatedAt: S.optional(S.Number),
@@ -2441,16 +2659,16 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          skill: S.optional(S.NullOr(__S(129, __c16, 1))),
-          latestVersion: S.optional(S.NullOr(__S(137, __c17, 1))),
+          skill: S.optional(S.NullOr(__S(145, __c18, 1))),
+          latestVersion: S.optional(S.NullOr(__S(153, __c19, 1))),
           owner: S.optional(S.NullOr(__S(40, __c5, 0))),
-          moderation: S.optional(S.NullOr(__S(130, __c16, 2))),
+          moderation: S.optional(S.NullOr(__S(146, __c18, 2))),
           metadata: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "SkillResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -2465,7 +2683,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SkillResponseLatestVersion" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2479,7 +2697,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSkillFileRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2501,18 +2719,18 @@ function __c19(j: number): any {
           engineVersion: S.optional(S.NullOr(S.String)),
           updatedAt: S.optional(S.NullOr(S.Number)),
           legacyReason: S.optional(S.NullOr(S.String)),
-          evidence: S.optional(__S(153, __c19, 1)),
+          evidence: S.optional(__S(169, __c21, 1)),
         }),
       ).annotate({ identifier: "GetSkillModerationResponseModeration" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          moderation: S.optional(S.NullOr(__S(154, __c19, 2))),
+          moderation: S.optional(S.NullOr(__S(170, __c21, 2))),
         }),
       ).annotate({ identifier: "GetSkillModerationResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2542,7 +2760,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scope: S.optional(S.String),
-          sourceVersion: S.optional(S.NullOr(__S(162, __c20, 2))),
+          sourceVersion: S.optional(S.NullOr(__S(178, __c22, 2))),
           matchesRequestedVersion: S.optional(S.Boolean),
           isPendingScan: S.optional(S.Boolean),
           isMalwareBlocked: S.optional(S.Boolean),
@@ -2554,15 +2772,15 @@ function __c20(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          skill: S.optional(__S(168, __c21, 0)),
-          version: S.optional(__S(161, __c20, 1)),
-          moderation: S.optional(S.NullOr(__S(163, __c20, 3))),
-          security: S.optional(S.NullOr(__S(169, __c21, 1))),
+          skill: S.optional(__S(184, __c23, 0)),
+          version: S.optional(__S(177, __c22, 1)),
+          moderation: S.optional(S.NullOr(__S(179, __c22, 3))),
+          security: S.optional(S.NullOr(__S(185, __c23, 1))),
         }),
       ).annotate({ identifier: "SkillScanResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2585,7 +2803,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SecuritySnapshot" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2604,21 +2822,21 @@ function __c22(j: number): any {
           createdAt: S.optional(S.Number),
           changelog: S.optional(S.String),
           changelogSource: S.optional(S.NullOr(S.String)),
-          files: S.optional(__S(97, __c12, 1)),
-          security: S.optional(__S(169, __c21, 1)),
+          files: S.optional(__S(105, __c13, 1)),
+          security: S.optional(__S(185, __c23, 1)),
           license: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillVersionResponseVersion" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          skill: S.optional(S.NullOr(__S(168, __c21, 0))),
-          version: S.optional(S.NullOr(__S(177, __c22, 1))),
+          skill: S.optional(S.NullOr(__S(184, __c23, 0))),
+          version: S.optional(S.NullOr(__S(193, __c24, 1))),
         }),
       ).annotate({ identifier: "SkillVersionResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2629,7 +2847,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetTemplatesFeedRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2648,11 +2866,11 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentalTemplateFeedEntryInstallCandidatesItem" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(209, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          candidates: __S(194, __c24, 2),
+          candidates: __S(210, __c26, 2),
         }),
       ).annotate({ identifier: "ExperimentalTemplateFeedEntryInstall" });
     case 4:
@@ -2665,13 +2883,13 @@ function __c24(j: number): any {
           icon: S.optional(S.String),
           version: S.String,
           state: S.String,
-          publisher: __S(192, __c24, 0),
+          publisher: __S(208, __c26, 0),
           templateManifestSummary: __S(37, __c4, 5),
-          install: __S(195, __c24, 3),
+          install: __S(211, __c26, 3),
         }),
       ).annotate({ identifier: "ExperimentalTemplateFeedEntry" });
     case 5:
-      return S.Array(__S(196, __c24, 4));
+      return S.Array(__S(212, __c26, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2681,7 +2899,7 @@ function __c24(j: number): any {
           sequence: S.Number,
           expiresAt: S.String,
           description: S.optional(S.String),
-          entries: __S(197, __c24, 5),
+          entries: __S(213, __c26, 5),
           cacheControl: S.optional(S.String.pipe(T.Header("Cache-Control"))),
           eTag: S.optional(S.String.pipe(T.Header("ETag"))),
           lastModified: S.optional(S.String.pipe(T.Header("Last-Modified"))),
@@ -2689,7 +2907,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ExperimentalTemplateFeed" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2700,7 +2918,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetTemplatesFeedV1Request" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2714,21 +2932,21 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ListBundlePluginsRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(240, __c30, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(216, __c27, 0),
+          items: __S(232, __c29, 0),
           nextCursor: S.optional(S.NullOr(S.String)),
           totalCount: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "PackageListResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2756,7 +2974,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "PackageCatalogItem" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2770,7 +2988,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ListCodePluginsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2786,7 +3004,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ListPackagesRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2806,17 +3024,17 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "PackageVersionListResponseItemsItem" });
     case 2:
-      return S.Array(__S(249, __c31, 1));
+      return S.Array(__S(265, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(250, __c31, 2),
+          items: __S(266, __c33, 2),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PackageVersionListResponse" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2830,7 +3048,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ListPluginsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2847,19 +3065,19 @@ function __c33(j: number): any {
           kind: S.String,
           identity: S.String,
           classification: S.String,
-          referenceKinds: __S(124, __c15, 4),
+          referenceKinds: __S(132, __c16, 4),
           deprecationCodes: __S(8, __c1, 0),
           evidenceCount: S.Number,
-          evidence: __S(126, __c15, 6),
+          evidence: __S(134, __c16, 6),
           packageName: S.String,
           version: S.String,
           releaseId: S.String,
-          scan: __S(123, __c15, 3),
+          scan: __S(131, __c16, 3),
           releaseCreatedAt: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SdkUsageLookupPageItemsItem" });
     case 2:
-      return S.Array(__S(265, __c33, 1));
+      return S.Array(__S(281, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2871,17 +3089,17 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          items: __S(266, __c33, 2),
-          counts: __S(267, __c33, 3),
+          items: __S(282, __c35, 2),
+          counts: __S(283, __c35, 3),
           nextCursor: S.NullOr(S.String),
-          coverage: __S(275, __c34, 3),
+          coverage: __S(291, __c36, 3),
           coverageUrl: S.String,
           releasedSince: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SdkUsageLookupPage" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2906,21 +3124,21 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "SdkUsageCoveragePageItemsItem" });
     case 2:
-      return S.Array(__S(273, __c34, 1));
+      return S.Array(__S(289, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           scope: S.String,
-          counts: __S(272, __c34, 0),
+          counts: __S(288, __c36, 0),
           unresolvedReferences: S.Number,
-          items: __S(274, __c34, 2),
+          items: __S(290, __c36, 2),
           nextCursor: S.NullOr(S.String),
           releasedSince: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SdkUsageCoveragePage" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2931,11 +3149,12 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ListSdkUsageCoverageRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          owner: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
@@ -2950,11 +3169,11 @@ function __c36(j: number): any {
           slug: S.optional(S.String),
           displayName: S.optional(S.String),
           summary: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(136, __c17, 0)),
+          tags: S.optional(__S(152, __c19, 0)),
           stats: S.optional(__S(24, __c3, 0)),
           createdAt: S.optional(S.Number),
           updatedAt: S.optional(S.Number),
-          latestVersion: S.NullOr(__S(137, __c17, 1)),
+          latestVersion: S.NullOr(__S(153, __c19, 1)),
           description: S.optional(S.NullOr(S.String)),
           categories: S.optional(S.NullOr(__S(8, __c1, 0))),
           topics: S.optional(S.NullOr(__S(8, __c1, 0))),
@@ -2962,17 +3181,18 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "SkillListItem" });
     case 2:
-      return S.Array(__S(289, __c36, 1));
+      return S.Array(__S(305, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(290, __c36, 2),
+          owner: S.optional(S.String),
+          items: __S(306, __c38, 2),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillListResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2993,17 +3213,17 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "SkillVersion" });
     case 2:
-      return S.Array(__S(297, __c37, 1));
+      return S.Array(__S(313, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(298, __c37, 2),
+          items: __S(314, __c39, 2),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillVersionListResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3023,7 +3243,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "PublishSkillRequestFilesItem" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(321, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3032,8 +3252,8 @@ function __c38(j: number): any {
           version: S.String,
           changelog: S.String,
           tags: S.optional(__S(8, __c1, 0)),
-          forkOf: S.optional(__S(304, __c38, 0)),
-          files: __S(306, __c38, 2),
+          forkOf: S.optional(__S(320, __c40, 0)),
+          files: __S(322, __c40, 2),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/skills", code: 200 })),
       ).annotate({ identifier: "PublishSkillRequest" });
     case 4:
@@ -3046,7 +3266,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "PublishResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3065,14 +3285,14 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(S.NullOr(__S(313, __c39, 1))),
-          latestVersion: S.optional(S.NullOr(__S(313, __c39, 1))),
+          match: S.optional(S.NullOr(__S(329, __c41, 1))),
+          latestVersion: S.optional(S.NullOr(__S(329, __c41, 1))),
           slug: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResolveResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3087,26 +3307,26 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SearchPackagesRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           score: S.optional(S.Number),
-          package: S.optional(__S(224, __c28, 0)),
+          package: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "PackageSearchResponseResultsItem" });
     case 1:
-      return S.Array(__S(328, __c41, 0));
+      return S.Array(__S(344, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(329, __c41, 1)),
+          results: S.optional(__S(345, __c43, 1)),
         }),
       ).annotate({ identifier: "PackageSearchResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3119,7 +3339,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "SearchPluginsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3160,16 +3380,16 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "SearchResult" });
     case 2:
-      return S.Array(__S(345, __c43, 1));
+      return S.Array(__S(361, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(346, __c43, 2)),
+          results: S.optional(__S(362, __c45, 2)),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3179,7 +3399,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UndeleteSkillRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3196,12 +3416,12 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(361, __c45, 1)),
+          user: S.optional(__S(377, __c47, 1)),
         }),
       ).annotate({ identifier: "WhoamiResponse" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3211,7 +3431,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteSkillRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3221,7 +3441,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DeleteResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3233,7 +3453,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DownloadPackageRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3244,7 +3464,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DownloadPackageResponse" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3261,7 +3481,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DownloadPackageArtifactRequest" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

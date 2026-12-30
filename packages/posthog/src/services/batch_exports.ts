@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -288,8 +288,6 @@ export interface PostgresDestinationConfig {
   schema?: string | undefined;
   /** PostgreSQL table name to write exported rows into. */
   table_name?: string | undefined;
-  /** Legacy SSL option for direct credential configuration. Ignored when using a PostgreSQL integration. */
-  has_self_signed_cert?: boolean | undefined;
 }
 /** Request shape for creating or updating a PostgreSQL batch-export destination. */
 export interface PostgresDestinationRequest {
@@ -1378,6 +1376,10 @@ export interface BatchExportOutput {
   offset_day?: number | null | undefined;
   /** Hour-of-day offset (0-23) for daily and weekly intervals. Only valid when interval is 'day' or 'week'. */
   offset_hour?: number | null | undefined;
+  /** ID of the user whose data access the runs of a hogql model export use. Changing the query or its modifiers sets it to the user who made the change. Changing the destination does too, unless that user is an organization admin or owner. Null for other models, and for an older export that still runs as the user who last saved it: the next save by anyone but an organization admin or owner sets it to them. */
+  run_as_user_id: number | null;
+  /** Whether the user the export runs as is active and can access this project. When false, runs fail until someone saves hogql_query again. Null for other models and in list responses. */
+  run_as_user_has_access: boolean | null;
 }
 export interface CreateBatchExportsBackfillRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -3296,6 +3298,8 @@ function __c32(j: number): any {
           timezone: S.optional(S.NullOr(S.String)),
           offset_day: S.optional(S.NullOr(S.Number)),
           offset_hour: S.optional(S.NullOr(S.Number)),
+          run_as_user_id: S.NullOr(S.Number),
+          run_as_user_has_access: S.NullOr(S.Boolean),
         }),
       ).annotate({ identifier: "BatchExportOutput" });
   }

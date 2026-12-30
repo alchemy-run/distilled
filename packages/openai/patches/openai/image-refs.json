@@ -1,0 +1,44 @@
+{
+  "description": "`ImageRefParam` came out as `unknown`: the spec says \"Provide exactly one of `image_url` or `file_id`\" with an `anyOf` of two `required` lists beside its `properties` (https://github.com/openai/openai-openapi/blob/main/openapi.json), which the converter does not read.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#ImageRefParam",
+      "value": {
+        "type": "structure",
+        "members": {
+          "image_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A fully qualified URL or base64-encoded data URL."
+            }
+          },
+          "file_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The File API ID of an uploaded image to use as input."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An input image, by either URL or uploaded file ID. Provide exactly one."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateImageEditRequestImagesList/member/target",
+      "value": "com.openai.openai#ImageRefParam"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateImageEditRequest/members/mask/target",
+      "value": "com.openai.openai#ImageRefParam"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateImageEditRequest/members/markup/target",
+      "value": "com.openai.openai#ImageRefParam"
+    }
+  ]
+}

@@ -764,7 +764,7 @@ export interface CreatePortalResponseServerAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface CreatePortalResponseServerAuthConfigSummary {
   authMode?: CreatePortalResponseServerAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -818,13 +818,19 @@ export type CreatePortalResponseServerUpdatedPrompts =
   Array<CreatePortalResponseServerUpdatedPrompt>;
 export type CreatePortalResponseServerUpdatedTool = CreatePortalResponseServerUpdatedPrompt;
 export type CreatePortalResponseServerUpdatedTools = Array<CreatePortalResponseServerUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type CreatePortalResponseServerXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type CreatePortalResponseServerXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface CreatePortalResponseServer {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: CreatePortalResponseServerAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: CreatePortalResponseServerAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: CreatePortalResponseServerAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -858,6 +864,12 @@ export interface CreatePortalResponseServer {
   tools: CreatePortalResponseServerTools;
   updatedPrompts?: CreatePortalResponseServerUpdatedPrompts | null | undefined;
   updatedTools?: CreatePortalResponseServerUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: CreatePortalResponseServerXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: CreatePortalResponseServerXaaSupport | null | undefined;
 }
 export type CreatePortalResponseServers = Array<CreatePortalResponseServer>;
 export interface CreatePortalResponse {
@@ -889,12 +901,16 @@ export type CreateServerRequestUpdatedPrompts = Array<CreatePortalRequestServerU
 export type CreateServerRequestUpdatedTool = CreatePortalRequestServerUpdatedPrompt;
 /** Server-wide tool capability overrides. */
 export type CreateServerRequestUpdatedTools = Array<CreatePortalRequestServerUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type CreateServerRequestXaaMode = "automatic" | "allow_unadvertised" | "off";
 export interface CreateServerRequest {
   accountId: string;
   /** Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration. */
   authCredentials?: Redacted.Redacted<string> | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: CreateServerRequestAuthType | (string & {});
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | undefined;
   /** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. */
   clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional description of the MCP server. */
@@ -913,6 +929,8 @@ export interface CreateServerRequest {
   updatedPrompts?: CreateServerRequestUpdatedPrompts | undefined;
   /** Server-wide tool capability overrides. */
   updatedTools?: CreateServerRequestUpdatedTools | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: CreateServerRequestXaaMode | (string & {}) | undefined;
 }
 export type CreateServerResponseAuthConfigSummaryAuthMode = "dcr" | "manual";
 export type CreateServerResponseAuthConfigSummaryConfig =
@@ -924,7 +942,7 @@ export interface CreateServerResponseAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface CreateServerResponseAuthConfigSummary {
   authMode?: CreateServerResponseAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -965,13 +983,19 @@ export type CreateServerResponseUpdatedPrompts = Array<CreateServerResponseUpdat
 export type CreateServerResponseUpdatedTool = CreateServerResponseUpdatedPrompt;
 /** Server-wide tool capability overrides. */
 export type CreateServerResponseUpdatedTools = Array<CreateServerResponseUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type CreateServerResponseXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type CreateServerResponseXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface CreateServerResponse {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: CreateServerResponseAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: CreateServerResponseAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: CreateServerResponseAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Optional description of the MCP server. */
@@ -1002,6 +1026,12 @@ export interface CreateServerResponse {
   updatedPrompts?: CreateServerResponseUpdatedPrompts | null | undefined;
   /** Server-wide tool capability overrides. */
   updatedTools?: CreateServerResponseUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: CreateServerResponseXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: CreateServerResponseXaaSupport | null | undefined;
 }
 export interface DeletePortalRequest {
   accountId: string;
@@ -1045,7 +1075,7 @@ export interface DeleteServerResponseAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface DeleteServerResponseAuthConfigSummary {
   authMode?: DeleteServerResponseAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1077,13 +1107,19 @@ export type DeleteServerResponseUpdatedPrompts = Array<CreateServerResponseUpdat
 export type DeleteServerResponseUpdatedTool = CreateServerResponseUpdatedPrompt;
 /** Server-wide tool capability overrides. */
 export type DeleteServerResponseUpdatedTools = Array<CreateServerResponseUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type DeleteServerResponseXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type DeleteServerResponseXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface DeleteServerResponse {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: DeleteServerResponseAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: DeleteServerResponseAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: DeleteServerResponseAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Optional description of the MCP server. */
@@ -1114,6 +1150,12 @@ export interface DeleteServerResponse {
   updatedPrompts?: DeleteServerResponseUpdatedPrompts | null | undefined;
   /** Server-wide tool capability overrides. */
   updatedTools?: DeleteServerResponseUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: DeleteServerResponseXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: DeleteServerResponseXaaSupport | null | undefined;
 }
 export type GetPortalAccountToolCallAnalyticsRequestGranularity = "daily" | "monthly";
 /** Response status to count; 'all' counts every status */
@@ -1244,7 +1286,7 @@ export interface ListPortalsResponseServerAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface ListPortalsResponseResultItemServerAuthConfigSummary {
   authMode?: ListPortalsResponseResultItemServerAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1281,13 +1323,22 @@ export type ListPortalsResponseResultItemServerUpdatedTool =
   CreatePortalResponseServerUpdatedPrompt;
 export type ListPortalsResponseResultItemServerUpdatedTools =
   Array<CreatePortalResponseServerUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type ListPortalsResponseResultItemServerXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type ListPortalsResponseResultItemServerXaaSupport =
+  | "unknown"
+  | "advertised"
+  | "not_advertised";
 export interface ListPortalsResponseResultItemServer {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: ListPortalsResponseResultItemServerAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: ListPortalsResponseResultItemServerAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: ListPortalsResponseResultItemServerAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -1321,6 +1372,12 @@ export interface ListPortalsResponseResultItemServer {
   tools: ListPortalsResponseResultItemServerTools;
   updatedPrompts?: ListPortalsResponseResultItemServerUpdatedPrompts | null | undefined;
   updatedTools?: ListPortalsResponseResultItemServerUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: ListPortalsResponseResultItemServerXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: ListPortalsResponseResultItemServerXaaSupport | null | undefined;
 }
 export type ListPortalsResponseResultItemServers = Array<ListPortalsResponseResultItemServer>;
 export interface ListPortalsResponseResultItem {
@@ -1367,7 +1424,7 @@ export interface ListServersResponseItemAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface ListServersResponseResultItemAuthConfigSummary {
   authMode?: ListServersResponseResultItemAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1399,13 +1456,19 @@ export type ListServersResponseResultItemUpdatedPrompts = Array<CreateServerResp
 export type ListServersResponseResultItemUpdatedTool = CreateServerResponseUpdatedPrompt;
 /** Server-wide tool capability overrides. */
 export type ListServersResponseResultItemUpdatedTools = Array<CreateServerResponseUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type ListServersResponseResultItemXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type ListServersResponseResultItemXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface ListServersResponseResultItem {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: ListServersResponseResultItemAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: ListServersResponseResultItemAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: ListServersResponseResultItemAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Optional description of the MCP server. */
@@ -1436,6 +1499,12 @@ export interface ListServersResponseResultItem {
   updatedPrompts?: ListServersResponseResultItemUpdatedPrompts | null | undefined;
   /** Server-wide tool capability overrides. */
   updatedTools?: ListServersResponseResultItemUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: ListServersResponseResultItemXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: ListServersResponseResultItemXaaSupport | null | undefined;
 }
 export type ListServersResponseResult = Array<ListServersResponseResultItem>;
 export interface ListServersResponse {
@@ -1460,7 +1529,7 @@ export interface ReadPortalResponseServerAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface ReadPortalResponseServerAuthConfigSummary {
   authMode?: ReadPortalResponseServerAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1490,13 +1559,19 @@ export type ReadPortalResponseServerUpdatedPrompt = CreatePortalResponseServerUp
 export type ReadPortalResponseServerUpdatedPrompts = Array<CreatePortalResponseServerUpdatedPrompt>;
 export type ReadPortalResponseServerUpdatedTool = CreatePortalResponseServerUpdatedPrompt;
 export type ReadPortalResponseServerUpdatedTools = Array<CreatePortalResponseServerUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type ReadPortalResponseServerXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type ReadPortalResponseServerXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface ReadPortalResponseServer {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: ReadPortalResponseServerAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: ReadPortalResponseServerAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: ReadPortalResponseServerAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -1530,6 +1605,12 @@ export interface ReadPortalResponseServer {
   tools: ReadPortalResponseServerTools;
   updatedPrompts?: ReadPortalResponseServerUpdatedPrompts | null | undefined;
   updatedTools?: ReadPortalResponseServerUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: ReadPortalResponseServerXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: ReadPortalResponseServerXaaSupport | null | undefined;
 }
 export type ReadPortalResponseServers = Array<ReadPortalResponseServer>;
 export interface ReadPortalResponse {
@@ -1568,7 +1649,7 @@ export interface ReadServerResponseAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface ReadServerResponseAuthConfigSummary {
   authMode?: ReadServerResponseAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1600,13 +1681,19 @@ export type ReadServerResponseUpdatedPrompts = Array<CreateServerResponseUpdated
 export type ReadServerResponseUpdatedTool = CreateServerResponseUpdatedPrompt;
 /** Server-wide tool capability overrides. */
 export type ReadServerResponseUpdatedTools = Array<CreateServerResponseUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type ReadServerResponseXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type ReadServerResponseXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface ReadServerResponse {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: ReadServerResponseAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: ReadServerResponseAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: ReadServerResponseAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Optional description of the MCP server. */
@@ -1637,6 +1724,12 @@ export interface ReadServerResponse {
   updatedPrompts?: ReadServerResponseUpdatedPrompts | null | undefined;
   /** Server-wide tool capability overrides. */
   updatedTools?: ReadServerResponseUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: ReadServerResponseXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: ReadServerResponseXaaSupport | null | undefined;
 }
 export interface ResolvePortalOauthRedirectUriRequest {
   accountId: string;
@@ -1715,7 +1808,7 @@ export interface UpdatePortalResponseServerAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface UpdatePortalResponseServerAuthConfigSummary {
   authMode?: UpdatePortalResponseServerAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1746,13 +1839,19 @@ export type UpdatePortalResponseServerUpdatedPrompts =
   Array<CreatePortalResponseServerUpdatedPrompt>;
 export type UpdatePortalResponseServerUpdatedTool = CreatePortalResponseServerUpdatedPrompt;
 export type UpdatePortalResponseServerUpdatedTools = Array<CreatePortalResponseServerUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type UpdatePortalResponseServerXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type UpdatePortalResponseServerXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface UpdatePortalResponseServer {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: UpdatePortalResponseServerAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: UpdatePortalResponseServerAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: UpdatePortalResponseServerAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -1786,6 +1885,12 @@ export interface UpdatePortalResponseServer {
   tools: UpdatePortalResponseServerTools;
   updatedPrompts?: UpdatePortalResponseServerUpdatedPrompts | null | undefined;
   updatedTools?: UpdatePortalResponseServerUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: UpdatePortalResponseServerXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: UpdatePortalResponseServerXaaSupport | null | undefined;
 }
 export type UpdatePortalResponseServers = Array<UpdatePortalResponseServer>;
 export interface UpdatePortalResponse {
@@ -1815,12 +1920,16 @@ export type UpdateServerRequestUpdatedPrompts = Array<CreatePortalRequestServerU
 export type UpdateServerRequestUpdatedTool = CreatePortalRequestServerUpdatedPrompt;
 /** Tool overrides. Omit to preserve, send [] to clear, or null to reset the field to absence. */
 export type UpdateServerRequestUpdatedTools = Array<CreatePortalRequestServerUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type UpdateServerRequestXaaMode = "automatic" | "allow_unadvertised" | "off";
 export interface UpdateServerRequest {
   accountId: string;
   /** Unique identifier for the MCP server. */
   id: string;
   /** Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration. */
   authCredentials?: Redacted.Redacted<string> | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | undefined;
   /** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. */
   clientSecret?: Redacted.Redacted<string> | undefined;
   /** Optional description of the MCP server. */
@@ -1835,6 +1944,8 @@ export interface UpdateServerRequest {
   updatedPrompts?: UpdateServerRequestUpdatedPrompts | null | undefined;
   /** Tool overrides. Omit to preserve, send [] to clear, or null to reset the field to absence. */
   updatedTools?: UpdateServerRequestUpdatedTools | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: UpdateServerRequestXaaMode | (string & {}) | undefined;
 }
 export type UpdateServerResponseAuthConfigSummaryAuthMode = "dcr" | "manual";
 export type UpdateServerResponseAuthConfigSummaryConfig =
@@ -1846,7 +1957,7 @@ export interface UpdateServerResponseAuthConfigSummaryRegistrationInfo {
   scope?: string | null | undefined;
   tokenEndpointAuthMethod?: string | null | undefined;
 }
-/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 export interface UpdateServerResponseAuthConfigSummary {
   authMode?: UpdateServerResponseAuthConfigSummaryAuthMode | null | undefined;
   clientSecretVersion?: number | null | undefined;
@@ -1878,13 +1989,19 @@ export type UpdateServerResponseUpdatedPrompts = Array<CreateServerResponseUpdat
 export type UpdateServerResponseUpdatedTool = CreateServerResponseUpdatedPrompt;
 /** Server-wide tool capability overrides. */
 export type UpdateServerResponseUpdatedTools = Array<CreateServerResponseUpdatedPrompt>;
+/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+export type UpdateServerResponseXaaMode = "automatic" | "allow_unadvertised" | "off";
+/** Whether the authorization server advertises Cross App Access (XAA) support. */
+export type UpdateServerResponseXaaSupport = "unknown" | "advertised" | "not_advertised";
 export interface UpdateServerResponse {
-  /** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+  /** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
   authConfigSummary?: UpdateServerResponseAuthConfigSummary | null | undefined;
   /** Authentication method used to connect to the upstream MCP server. */
   authType: UpdateServerResponseAuthType;
   /** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
   authenticationStatus?: UpdateServerResponseAuthenticationStatus | null | undefined;
+  /** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
+  automaticXaaEnabled?: boolean | null | undefined;
   createdAt?: string | null | undefined;
   createdBy?: string | null | undefined;
   /** Optional description of the MCP server. */
@@ -1915,6 +2032,12 @@ export interface UpdateServerResponse {
   updatedPrompts?: UpdateServerResponseUpdatedPrompts | null | undefined;
   /** Server-wide tool capability overrides. */
   updatedTools?: UpdateServerResponseUpdatedTools | null | undefined;
+  /** Time of the last successful XAA discovery for this registration. */
+  xaaLastCheckedAt?: string | null | undefined;
+  /** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
+  xaaMode?: UpdateServerResponseXaaMode | null | undefined;
+  /** Whether the authorization server advertises Cross App Access (XAA) support. */
+  xaaSupport?: UpdateServerResponseXaaSupport | null | undefined;
 }
 export type Error400BodyErrorPath = Array<string>;
 export interface Error400BodyError2 {
@@ -2441,6 +2564,9 @@ function __c7(j: number): any {
           authenticationStatus: S.optional(
             S.NullOr(S.String).pipe(T.Body("authentication_status")),
           ),
+          automaticXaaEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("automatic_xaa_enabled")),
+          ),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
           description: S.optional(S.NullOr(S.String)),
@@ -2463,6 +2589,9 @@ function __c7(j: number): any {
           tools: __S(172, __c21, 4),
           updatedPrompts: S.optional(S.NullOr(__S(185, __c23, 1)).pipe(T.Body("updated_prompts"))),
           updatedTools: S.optional(S.NullOr(__S(185, __c23, 1)).pipe(T.Body("updated_tools"))),
+          xaaLastCheckedAt: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_last_checked_at"))),
+          xaaMode: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_mode"))),
+          xaaSupport: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_support"))),
         }),
       ).annotate({ identifier: "ListServersResponseResultItem" });
     case 2:
@@ -2624,6 +2753,7 @@ function __c14(j: number): any {
           authCredentials: S.optional(
             S.String.pipe(T.Body("auth_credentials"), T.SensitiveValue({})),
           ),
+          automaticXaaEnabled: S.optional(S.Boolean.pipe(T.Body("automatic_xaa_enabled"))),
           clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
           description: S.optional(S.NullOr(S.String)),
           isSharedOauthCallbackEnabled: S.optional(
@@ -2633,6 +2763,7 @@ function __c14(j: number): any {
           secureWebGateway: S.optional(S.Boolean.pipe(T.Body("secure_web_gateway"))),
           updatedPrompts: S.optional(S.NullOr(__S(153, __c19, 1)).pipe(T.Body("updated_prompts"))),
           updatedTools: S.optional(S.NullOr(__S(153, __c19, 1)).pipe(T.Body("updated_tools"))),
+          xaaMode: S.optional(S.String.pipe(T.Body("xaa_mode"))),
         })
           .pipe(
             T.Http({
@@ -2698,6 +2829,9 @@ function __c16(j: number): any {
           authenticationStatus: S.optional(
             S.NullOr(S.String).pipe(T.Body("authentication_status")),
           ),
+          automaticXaaEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("automatic_xaa_enabled")),
+          ),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
           defaultDisabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("default_disabled"))),
@@ -2723,6 +2857,9 @@ function __c16(j: number): any {
           tools: __S(172, __c21, 4),
           updatedPrompts: S.optional(S.NullOr(__S(129, __c16, 1)).pipe(T.Body("updated_prompts"))),
           updatedTools: S.optional(S.NullOr(__S(129, __c16, 1)).pipe(T.Body("updated_tools"))),
+          xaaLastCheckedAt: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_last_checked_at"))),
+          xaaMode: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_mode"))),
+          xaaSupport: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_support"))),
         }),
       ).annotate({ identifier: "CreatePortalResponseServer" });
     case 3:
@@ -2848,6 +2985,7 @@ function __c22(j: number): any {
             S.String.pipe(T.Body("auth_credentials"), T.SensitiveValue({})),
           ),
           authType: S.String.pipe(T.Body("auth_type")),
+          automaticXaaEnabled: S.optional(S.Boolean.pipe(T.Body("automatic_xaa_enabled"))),
           clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
           description: S.optional(S.NullOr(S.String)),
           hostname: S.String,
@@ -2859,6 +2997,7 @@ function __c22(j: number): any {
           secureWebGateway: S.optional(S.Boolean.pipe(T.Body("secure_web_gateway"))),
           updatedPrompts: S.optional(__S(153, __c19, 1).pipe(T.Body("updated_prompts"))),
           updatedTools: S.optional(__S(153, __c19, 1).pipe(T.Body("updated_tools"))),
+          xaaMode: S.optional(S.String.pipe(T.Body("xaa_mode"))),
         })
           .pipe(
             T.Http({
@@ -2898,6 +3037,9 @@ function __c24(j: number): any {
           authenticationStatus: S.optional(
             S.NullOr(S.String).pipe(T.Body("authentication_status")),
           ),
+          automaticXaaEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("automatic_xaa_enabled")),
+          ),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
           description: S.optional(S.NullOr(S.String)),
@@ -2920,6 +3062,9 @@ function __c24(j: number): any {
           tools: __S(172, __c21, 4),
           updatedPrompts: S.optional(S.NullOr(__S(185, __c23, 1)).pipe(T.Body("updated_prompts"))),
           updatedTools: S.optional(S.NullOr(__S(185, __c23, 1)).pipe(T.Body("updated_tools"))),
+          xaaLastCheckedAt: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_last_checked_at"))),
+          xaaMode: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_mode"))),
+          xaaSupport: S.optional(S.NullOr(S.String).pipe(T.Body("xaa_support"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateServerResponse" });
   }

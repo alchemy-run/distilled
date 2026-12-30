@@ -135,7 +135,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1222,6 +1222,8 @@ export type ModelType =
   | "transcription"
   | "speech"
   | (string & {});
+export type ModelToolUpdate = "add" | "remove" | "replace";
+export type ModelCompatibilitySupportsToolUpdatesList = Array<ModelToolUpdate>;
 export interface ModelCompatibility {
   reasoningField?: ModelReasoningField | undefined;
   requireReasoning?: boolean | undefined;
@@ -1235,6 +1237,7 @@ export interface ModelCompatibility {
   supportsThinkingBlockBinding?: boolean | undefined;
   supportsEffortUpdates?: boolean | undefined;
   supportsSystemUpdates?: boolean | undefined;
+  supportsToolUpdates?: ModelCompatibilitySupportsToolUpdatesList | undefined;
   mediaInput?: ModelMediaInput | undefined;
 }
 export type ModelRealtimeTransportsItem = "webrtc" | "websocket";
@@ -1439,28 +1442,21 @@ export interface ConfigInfoEncodedExperimental {
   console_watches?: boolean | undefined;
   model_promotions?: boolean | undefined;
   model_speeds?: boolean | undefined;
+  tool_updates?: boolean | undefined;
   full_codemode?: boolean | undefined;
-  codemode_wait?: boolean | undefined;
-  subagent_join?: boolean | undefined;
   codemode_repl?: boolean | undefined;
-  codemode_shell_timeout?: boolean | undefined;
   codemode_agents?: boolean | undefined;
   machines?: boolean | undefined;
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
-  opencode_api?: boolean | undefined;
-  idle_compaction?: boolean | undefined;
-  compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
   portkey?: boolean | undefined;
   bifrost?: boolean | undefined;
-  identity_status?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
   rich_media?: boolean | undefined;
   mcp_apps?: boolean | undefined;
-  no_project?: boolean | undefined;
   sidebar_multi_select?: boolean | undefined;
-  env_secrets?: boolean | undefined;
+  side_threads?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
   image_generate?: ConfigInfoEncodedExperimentalImageGenerate | undefined;
@@ -3181,7 +3177,6 @@ export type SubscribeEventRequestTypesCase0 =
   | "session.asset.added"
   | "session.asset.updated"
   | "session.asset.removed"
-  | "env_secret.updated"
   | "session.status"
   | "session.idle"
   | "tui.prompt.append"
@@ -3287,7 +3282,6 @@ export type SubscribeEventRequestTypesCase2Item =
   | "session.asset.added"
   | "session.asset.updated"
   | "session.asset.removed"
-  | "env_secret.updated"
   | "session.status"
   | "session.idle"
   | "tui.prompt.append"
@@ -4957,21 +4951,6 @@ export interface SessionAssetRemoved {
   location?: LocationRef | undefined;
   data: SessionAssetRemovedData;
 }
-export type EnvSecretUpdatedType = "env_secret.updated";
-export type EnvSecretScope = "global" | "project";
-export interface EnvSecretUpdatedData {
-  name: string;
-  scope: EnvSecretScope;
-  projectID?: string | undefined;
-}
-export interface EnvSecretUpdated {
-  id: string;
-  created: number;
-  metadata?: unknown | undefined;
-  type: EnvSecretUpdatedType;
-  location?: LocationRef | undefined;
-  data: EnvSecretUpdatedData;
-}
 export type SessionStatusUpdatedType = "session.status";
 export type SessionStatusCase0Type = "idle";
 export interface SessionStatusCase0 {
@@ -5319,7 +5298,6 @@ export type V2Event =
   | SessionAssetAdded
   | SessionAssetUpdated
   | SessionAssetRemoved
-  | EnvSecretUpdated
   | SessionStatusUpdated
   | SessionIdle
   | TuiPromptAppend
@@ -9735,6 +9713,8 @@ function __c104(j: number): any {
 function __c105(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           reasoningField: S.optional(S.String),
@@ -9749,16 +9729,15 @@ function __c105(j: number): any {
           supportsThinkingBlockBinding: S.optional(S.Boolean),
           supportsEffortUpdates: S.optional(S.Boolean),
           supportsSystemUpdates: S.optional(S.Boolean),
+          supportsToolUpdates: S.optional(__S(3360, __c105, 0)),
           mediaInput: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelCompatibility" });
-    case 1:
-      return S.Array(S.String);
     case 2:
       return S.suspend(() =>
         S.Struct({
           protocol: S.String,
-          transports: S.optional(__S(3361, __c105, 1)),
+          transports: S.optional(__S(3360, __c105, 0)),
           auth: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelRealtime" });
@@ -9805,7 +9784,7 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tools: S.Boolean,
-          freeform: S.optional(__S(3361, __c105, 1)),
+          freeform: S.optional(__S(3360, __c105, 0)),
           input: __S(1216, __c38, 0),
           output: __S(1216, __c38, 0),
           temperature: S.optional(S.Boolean),
@@ -9869,7 +9848,7 @@ function __c105(j: number): any {
           type: S.optional(S.String),
           family: S.optional(S.String),
           name: S.String,
-          compatibility: S.optional(__S(3360, __c105, 0)),
+          compatibility: S.optional(__S(3361, __c105, 1)),
           package: S.optional(S.String),
           realtime: S.optional(__S(3362, __c105, 2)),
           settings: S.optional(__S(3363, __c105, 3)),

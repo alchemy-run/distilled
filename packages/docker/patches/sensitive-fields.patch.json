@@ -1,0 +1,94 @@
+{
+  "description": "Docker Engine API v1.57 describes registry authentication configurations, Swarm join tokens and unlock keys, CA signing private keys, and secret payloads, but the generated model does not mark these nine fields sensitive. Mark these members (including the separate Swarm update CA configuration shape). Evidence: the official Swagger at mirror 79418fbccaf4efba08539131627875b35f045e25, https://docs.docker.com/reference/api/engine/version/v1.57/, and controlled synthetic SDK telemetry and wire probes on 2026-12-29. The Engine also accepts optional X-Registry-Auth headers for distribution inspection, image search, plugin privileges and plugin push, but the Swagger omits them. Add these four optional sensitive String members using the existing header convention; no change to the existing ImagePush required header. Evidence: official Moby client and routes at commit 06db1734267bf7770914b417bff6556d835bf8cc (client/distribution_inspect.go#L19-L36, daemon/server/router/distribution/distribution_routes.go#L40-L54; client/image_search.go#L43-L45, daemon/server/router/image/image_routes.go#L626-L637; client/plugin_install.go#L96-L103, client/plugin_push.go#L13-L27, daemon/server/router/plugin/plugin_routes.go#L22-L32/#L65-L77/#L237-L247; api/pkg/authconfig/authconfig.go#L18-L44).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageBuildRequest/members/xRegistryConfig/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#JoinTokens/members/Worker/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#JoinTokens/members/Manager/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUnlockkeyResponse/members/UnlockKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUnlockRequest/members/UnlockKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmSpecCAConfig/members/SigningCAKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SwarmUpdateRequestCAConfig/members/SigningCAKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SecretCreateRequest/members/Data/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#SecretUpdateRequest/members/Data/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#DistributionInspectRequest/members/xRegistryAuth",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "X-Registry-Auth",
+          "smithy.api#sensitive": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ImageSearchRequest/members/xRegistryAuth",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "X-Registry-Auth",
+          "smithy.api#sensitive": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#GetPluginPrivilegesRequest/members/xRegistryAuth",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "X-Registry-Auth",
+          "smithy.api#sensitive": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#PluginPushRequest/members/xRegistryAuth",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "X-Registry-Auth",
+          "smithy.api#sensitive": {}
+        }
+      }
+    }
+  ]
+}

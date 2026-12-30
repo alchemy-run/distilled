@@ -236,13 +236,13 @@ export interface TickerPair {
   /** Side of the market (yes or no). */
   side: TickerPairSide | (string & {});
 }
-/** Legs of the combo, at most 6, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
+/** Legs of the combo, up to 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
 export type CreateRFQBatchChildSelectedMarketsList = Array<TickerPair>;
 /** One combo to request quotes on. Set exactly one of market_ticker and selected_markets, and optionally the child's own size. */
 export interface CreateRFQBatchChild {
   /** Ticker of an existing combo market */
   market_ticker?: string | undefined;
-  /** Legs of the combo, at most 6, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
+  /** Legs of the combo, up to 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
   selected_markets?: CreateRFQBatchChildSelectedMarketsList | undefined;
   /** Number of contracts requested on this child, in place of the batch's size. Provide at most one of contracts_fp and target_cost_dollars. */
   contracts_fp?: string | null | undefined;
@@ -593,7 +593,7 @@ export interface GetRFQBatchesRequest {
   cursor?: string | undefined;
   /** Subaccount number (0 for primary, 1-63 for subaccounts). If omitted, defaults to all subaccounts. Subaccount-restricted API keys can pass only their locked subaccount; on portfolio and historical endpoints, omitting it scopes the request to that subaccount. */
   subaccount?: number | undefined;
-  /** Maximum number of batches per page. Defaults to 20. A page also stops before its child RFQs would exceed 100. */
+  /** Maximum number of batches per page. Defaults to 20. A page can exceed 100 child RFQs only when returning a single batch. */
   limit?: number | undefined;
   /** Filter RFQ batches by status */
   status?: RFQBatchStatus | (string & {}) | undefined;
@@ -717,7 +717,7 @@ export const confirmRFQBatchQuote: API.OperationMethod<
 }));
 
 export type CreateFlightDisruptionMarketError = KalshiOpError;
-/** Create Flight Disruption Market Returns the cover market on whether a flight is canceled or delayed, creating it if it doesn't exist yet. A market is defined by the flight (`carrier`, `flight_number`, `departure_airport`, `arrival_airport` and `scheduled_date`), the `cover` (`cancelled`, `delayed` or `either`) and, for `delayed` and `either`, the `delay_basis` and `delay_minutes`. The same request always returns the same market, so call this before sending an RFQ for a market you haven't seen. `created` tells you whether the market is new. Take the flight's five fields from `GET /flight_disruption_markets/flights`. A flight is one nonstop leg: a flight number that flies several legs in a day is several flights. `carrier` and `flight_number` are the operating carrier's, which the lookup returns even when you searched by a codeshare number. `delay_minutes` is a multiple of `delay_step_minutes`, up to `max_delay_minutes`, both from `GET /flight_disruption_markets/availability`. A `cancelled` market takes neither `delay_basis` nor `delay_minutes`. An existing market is returned until it closes, even when new markets are no longer offered. A new market's flight must be scheduled to leave more than `min_lead_minutes` from now and within `max_days_ahead` days, from an airport in one of `departure_countries`. A market is traded through RFQs: pass the returned `market_ticker` to `POST /communications/rfqs`. These markets are in series starting with `KXRFQ` and are left out of unscoped market listings. A market created a moment ago may not be readable yet: if `GET /markets/{ticker}` returns 404 right after creation, retry. Errors carry the specific reason in `details`: */
+/** Create Flight Disruption Market Returns the cover market on whether a flight is canceled or delayed, creating it if it doesn't exist yet. A market is defined by the flight (`carrier`, `flight_number`, `departure_airport`, `arrival_airport`, and `scheduled_date`), the `cover` (`cancelled`, `delayed` or `either`) and, for `delayed` and `either`, the `delay_basis` and `delay_minutes`. The same request always returns the same market, so call this before sending an RFQ for a market you haven't seen. `created` tells you whether the market is new. Take the flight's five fields from `GET /flight_disruption_markets/flights`. A flight is one nonstop leg: a flight number that flies several legs in a day is several flights. `carrier` and `flight_number` are the operating carrier's, which the lookup returns even when you searched by a codeshare number. `delay_minutes` is a multiple of `delay_step_minutes`, up to `max_delay_minutes`, both from `GET /flight_disruption_markets/availability`. A `cancelled` market takes neither `delay_basis` nor `delay_minutes`. An existing market is returned until it closes, even when new markets are no longer offered. A new market's flight must be scheduled to leave more than `min_lead_minutes` from now and within `max_days_ahead` days, from an airport in one of `departure_countries`. A market is traded through RFQs: pass the returned `market_ticker` to `POST /communications/rfqs`. These markets are in series starting with `KXRFQ` and are left out of unscoped market listings. A market created a moment ago may not be readable yet: if `GET /markets/{ticker}` returns 404 right after creation, retry. Errors carry the specific reason in `details`: */
 export const createFlightDisruptionMarket: API.OperationMethod<
   CreateFlightDisruptionMarketRequest,
   CreateFlightDisruptionMarketResponse,
@@ -753,7 +753,7 @@ export const createOrderWithExitTrigger: API.OperationMethod<
 }));
 
 export type CreateRFQBatchError = KalshiOpError;
-/** Create RFQ Batch Request quotes on several combos at once, for example every parlay of a round robin. Each child is an ordinary RFQ on one combo market. Makers quote the whole batch, but each child is accepted from whichever maker quotes it best on your side, so the batch may fill from several makers. Accepting takes every child or none, and the children then execute together as one fill-or-kill: nothing trades unless every child can fill in full. In the rare case that filling one child cancels a maker order another child needed, the batch closes partially executed. Name each child's combo by its market ticker, or by its legs to look up or create the combo in mve_collection_ticker. Size each child with its own contracts_fp or target_cost_dollars, or set one on the batch for every child that has none; every child must be sized the same way, by contracts or by target cost. rest_remainder must be false, and FCM members cannot create RFQ batches yet (403 rfq_batch_unavailable). An account blocked from creating RFQs gets 403 rfq_creation_blocked, or in some cases 400 invalid_parameters. Makers also see each child as an ordinary RFQ, with rfq_batch_id set, and can quote it as a single RFQ; its best quote counts toward the batch's. */
+/** Create RFQ Batch Request quotes on several combos at once, for example every parlay of a round robin. Each child is an ordinary RFQ on one combo market. Makers quote the whole batch, but each child is accepted from whichever maker quotes it best on your side, so the batch may fill from several makers. Accepting takes every child or none, and the children then execute together as one fill-or-kill: nothing trades unless every child can fill in full. In the rare case that filling one child cancels a maker order another child needed, the batch closes partially executed. Name each child's combo by its market ticker, or by its legs to look up or create the combo in mve_collection_ticker. Size each child with its own contracts_fp or target_cost_dollars, or set one on the batch for every child that has none; every child must be sized the same way, by contracts or by target cost. rest_remainder must be false, and FCM members cannot create RFQ batches yet (403 rfq_batch_unavailable). An account blocked from creating RFQs gets 403 rfq_creation_blocked, or in some cases 400 invalid_parameters. When few of your RFQs end with an accepted quote, a batch can cost more tokens than your Write bucket holds; it then gets 403 rfq_cost_exceeds_limit, and retrying does not help until the cost falls. Makers also see each child as an ordinary RFQ, with rfq_batch_id set, and can quote it as a single RFQ; its best quote counts toward the batch's. */
 export const createRFQBatch: API.OperationMethod<
   CreateRFQBatchRequest,
   CreateRFQBatchResponse,
@@ -933,7 +933,7 @@ export const getRFQBatchBestQuotes: API.OperationMethod<
 }));
 
 export type GetRFQBatchesError = KalshiOpError;
-/** Get RFQ Batches List RFQ batches, most recently updated first, each with its child RFQs in request order. A page holds at most limit batches and stops before its child RFQs would exceed 100; a batch is never split across pages. Pass pagination cursors back unchanged; a malformed cursor returns HTTP 400. Use user_filter=self to list only your own batches. */
+/** Get RFQ Batches List RFQ batches, most recently updated first, each with its child RFQs in request order. A page holds up to `limit` whole batches. The first batch is returned in full even if it exceeds 100 child RFQs. Additional batches are included only while the total stays at or below 100. Pass pagination cursors back unchanged. A malformed cursor returns HTTP 400. Use user_filter=self to list only your own batches. */
 export const getRFQBatches: API.PaginatedOperationMethod<
   GetRFQBatchesRequest,
   GetRFQBatchesResponse,

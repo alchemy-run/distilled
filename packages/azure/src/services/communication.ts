@@ -882,9 +882,9 @@ export interface ListCommunicationServiceKeysRequest {
 /** A class representing the access keys of a CommunicationService. */
 export interface CommunicationServiceKeys {
   /** The primary access key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary access key. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** CommunicationService connection string constructed via the primaryKey */
   primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** CommunicationService connection string constructed via the secondaryKey */
@@ -3012,8 +3012,8 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           primaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secondaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),

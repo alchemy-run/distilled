@@ -19857,9 +19857,9 @@ export interface AwsRedshiftClusterProperties {
   /** The number of days to retain newly copied snapshots in the destination AWS Region after they are copied from the source AWS Region. If the value is -1, the manual snapshot is retained indefinitely.The value must be either -1 or an integer between 1 and 3,653. */
   manualSnapshotRetentionPeriod?: number | undefined;
   /** The Amazon Resource Name (ARN) for the cluster's admin user credentials secret. */
-  masterPasswordSecretArn?: Redacted.Redacted<string> | undefined;
+  masterPasswordSecretArn?: string | undefined;
   /** The ID of the Key Management Service (KMS) key used to encrypt and store the cluster's admin user credentials secret. */
-  masterPasswordSecretKmsKeyId?: Redacted.Redacted<string> | undefined;
+  masterPasswordSecretKmsKeyId?: string | undefined;
   /** The password associated with the master user account for the cluster that is being created. You can't use MasterUserPassword if ManageMasterPassword is true. Password must be between 8 and 64 characters in length, should have at least one uppercase letter.Must contain at least one lowercase letter.Must contain one number.Can be any printable ASCII character. */
   masterUserPassword?: Redacted.Redacted<string> | undefined;
   /** The user name associated with the master user account for the cluster that is being created. The user name can't be PUBLIC and first character must be a letter. */
@@ -61596,8 +61596,8 @@ function __c379(j: number): any {
           maintenanceTrackName: S.optional(S.String),
           manageMasterPassword: S.optional(S.Boolean),
           manualSnapshotRetentionPeriod: S.optional(S.Number),
-          masterPasswordSecretArn: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          masterPasswordSecretKmsKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          masterPasswordSecretArn: S.optional(S.String),
+          masterPasswordSecretKmsKeyId: S.optional(S.String),
           masterUserPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           masterUsername: S.optional(S.String),
           multiAZ: S.optional(S.Boolean),

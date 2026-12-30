@@ -515,7 +515,7 @@ export interface GetApiV4GroupsIdDashWorkItemsRequest {
   sort?: GetApiV4GroupsIdDashWorkItemsRequestSort | (string & {}) | undefined;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Include work items from ancestor groups. Ignored for project namespaces. */
   include_ancestors?: boolean | undefined;
@@ -970,6 +970,36 @@ export interface APIEntitiesWorkItemsFeaturesLinkedItems {
   /** Number of work items that block this work item. */
   blocked_by_count?: number | undefined;
 }
+/** Kind of initiator that started the session. */
+export type APIEntitiesWorkItemsFeaturesAgentPresenceTriggerSource =
+  | "human"
+  | "system"
+  | "scheduled"
+  | "verification"
+  | "flow";
+export interface APIEntitiesWorkItemsFeaturesAgentPresenceUserPermissions {
+  read_duo_workflow?: boolean | undefined;
+}
+export interface APIEntitiesWorkItemsFeaturesAgentPresence {
+  /** Global ID of the session that created the object. */
+  session_id?: string | undefined;
+  /** Web path of the session. Null unless the current user can read the session. */
+  session_web_path?: string | null | undefined;
+  /** Name of the agent that ran the session. */
+  agent_name?: string | undefined;
+  /** Web path of the agent in the AI Catalog. Null when the agent has no catalog profile. */
+  agent_catalog_web_path?: string | null | undefined;
+  /** Type of source that initiated the session. */
+  source_type?: string | undefined;
+  /** URL or deep link to where the session was triggered from. Null unless the current user can read the session. */
+  source_link?: string | null | undefined;
+  /** Kind of initiator that started the session. */
+  trigger_source?: APIEntitiesWorkItemsFeaturesAgentPresenceTriggerSource | undefined;
+  /** User the session ran as. For triggered sessions, the account the trigger runs with. */
+  user?: APIEntitiesUserBasic | undefined;
+  /** Permissions of the current user on the session. */
+  user_permissions?: APIEntitiesWorkItemsFeaturesAgentPresenceUserPermissions | undefined;
+}
 export interface APIEntitiesWorkItemsFeaturesAgentPlan {
   /** Whether planning is turned on for the work item. Becomes `true` when planning is turned on, or when workplan content or a readiness score is saved. Stays `true` unless the work item changes to a type without a workplan. */
   ai_planning_enabled?: boolean | undefined;
@@ -1084,6 +1114,8 @@ export interface APIEntitiesWorkItemsFeaturesEntity {
   verification_status?: APIEntitiesWorkItemsFeaturesVerificationStatus | undefined;
   /** Counts of blocking links. Blocking links are available in Premium and Ultimate only. To list the linked items, use the `linked_items` endpoint. */
   linked_items?: APIEntitiesWorkItemsFeaturesLinkedItems | undefined;
+  /** Agent session that created the work item. Null if no session created it. */
+  agent_presence?: APIEntitiesWorkItemsFeaturesAgentPresence | null | undefined;
   /** Workplan of the work item. Premium and Ultimate only. Requires the `workplan` feature flag for the root namespace. Not returned unless the current user can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role. */
   agent_plan?: APIEntitiesWorkItemsFeaturesAgentPlan | undefined;
   /** Custom fields available for the work item type and their values on this work item. Premium and Ultimate only. */
@@ -1156,7 +1188,7 @@ export interface GetApiV4GroupsIdDashWorkItemsWorkItemIidRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
 }
 export interface GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiRequest {
@@ -1191,7 +1223,7 @@ export interface GetApiV4GroupsIdDashWorkItemsWorkItemIidChildrenRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Filter child work items by state. Supported values: opened, closed. */
   state?: GetApiV4GroupsIdDashWorkItemsWorkItemIidChildrenRequestState | (string & {}) | undefined;
@@ -1501,6 +1533,7 @@ export interface APIEntitiesNote {
   noteable_type?: string | undefined;
   /** ID of the project the note belongs to. */
   project_id?: number | undefined;
+  /** SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests. */
   commit_id?: string | undefined;
   /** Position of the note in the diff. Returned only for diff notes. */
   position?: unknown | undefined;
@@ -1514,11 +1547,17 @@ export interface APIEntitiesNote {
   resolved_at?: string | undefined;
   /** Suggestions in the note. Returned only for diff notes on merge requests. */
   suggestions?: APIEntitiesNoteSuggestionsList | undefined;
+  /** Earlier name of `internal`, with the same value. Use `internal` instead. */
   confidential?: boolean | undefined;
+  /** Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes. */
   internal?: boolean | undefined;
+  /** Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported?: boolean | undefined;
+  /** Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported_from?: string | undefined;
+  /** Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages. */
   noteable_iid?: number | undefined;
+  /** Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note. */
   commands_changes?: unknown | undefined;
 }
 /** Notes in the discussion. */
@@ -1528,7 +1567,9 @@ export interface APIEntitiesDiscussion {
   id?: string | undefined;
   /** If `true`, the discussion is a single note and not a thread. */
   individual_note?: boolean | undefined;
+  /** If `true`, the thread can be resolved. True for a thread that has at least one thread or diff note that is not a system note, on an issue, work item, merge request, design, wiki page, epic (Premium and Ultimate only), or compliance violation (Ultimate only). False for a single note that is not a thread, for threads on commits and snippets, and for threads of older-format diff notes (`type` is `LegacyDiffNote`), such as most diff comments imported from GitHub. */
   resolvable?: boolean | undefined;
+  /** If `true`, every note in the thread that can be resolved is resolved. Changes back to `false` when the thread is unresolved. A reply to a resolved thread is resolved too, so it does not change the value. Returned only for resolvable threads. */
   resolved?: boolean | undefined;
   /** Notes in the discussion. */
   notes?: APIEntitiesDiscussionNotesList | undefined;
@@ -1635,7 +1676,7 @@ export interface GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Filter linked items by state. Supported values: opened, closed. */
   state?:
@@ -1854,6 +1895,46 @@ export type GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse
   Array<APIEntitiesMergeRequestBasic>;
 export type GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse =
   GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponseBodyList;
+export interface GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest {
+  /** The ID or URL-encoded path of the group */
+  id: string;
+  /** The internal ID of the work item */
+  work_item_iid: number;
+  /** Cursor for obtaining the next set of records. */
+  cursor?: string | undefined;
+  /** Number of items to list per page (maximum 100). */
+  per_page?: number | undefined;
+}
+export interface APIEntitiesLabelBasic {
+  id?: number | undefined;
+  name?: string | undefined;
+  description?: string | undefined;
+  text_color?: string | undefined;
+  description_html?: string | undefined;
+  color?: string | undefined;
+  archived?: boolean | undefined;
+}
+export interface APIEntitiesResourceLabelEvent {
+  id?: number | undefined;
+  user?: APIEntitiesUserBasic | undefined;
+  created_at?: string | undefined;
+  resource_type?: string | undefined;
+  resource_id?: number | undefined;
+  label?: APIEntitiesLabelBasic | undefined;
+  action?: string | undefined;
+}
+export type GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsResponseBodyList =
+  Array<APIEntitiesResourceLabelEvent>;
+export type GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse =
+  GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsResponseBodyList;
+export interface GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest {
+  /** The ID or URL-encoded path of the group */
+  id: string;
+  /** The internal ID of the work item */
+  work_item_iid: number;
+  /** The ID of the label event */
+  event_id: number;
+}
 export type GetApiV4NamespacesIdDashWorkItemsRequestIdsList = Array<number>;
 export type GetApiV4NamespacesIdDashWorkItemsRequestIidsList = Array<string>;
 export type GetApiV4NamespacesIdDashWorkItemsRequestState = "opened" | "closed" | "all";
@@ -2249,7 +2330,7 @@ export interface GetApiV4NamespacesIdDashWorkItemsRequest {
   sort?: GetApiV4NamespacesIdDashWorkItemsRequestSort | (string & {}) | undefined;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Include work items from ancestor groups. Ignored for project namespaces. */
   include_ancestors?: boolean | undefined;
@@ -2268,7 +2349,7 @@ export interface GetApiV4NamespacesIdDashWorkItemsWorkItemIidRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
 }
 export interface GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiRequest {
@@ -2293,7 +2374,7 @@ export interface GetApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Filter child work items by state. Supported values: opened, closed. */
   state?:
@@ -2452,7 +2533,7 @@ export interface GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsRequest 
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Filter linked items by state. Supported values: opened, closed. */
   state?:
@@ -2557,6 +2638,28 @@ export type GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsResp
   Array<APIEntitiesMergeRequestBasic>;
 export type GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse =
   GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponseBodyList;
+export interface GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsRequest {
+  /** ID or URL-encoded path of the namespace. */
+  id: string;
+  /** The internal ID of the work item */
+  work_item_iid: number;
+  /** Cursor for obtaining the next set of records. */
+  cursor?: string | undefined;
+  /** Number of items to list per page (maximum 100). */
+  per_page?: number | undefined;
+}
+export type GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsResponseBodyList =
+  Array<APIEntitiesResourceLabelEvent>;
+export type GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsResponse =
+  GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsResponseBodyList;
+export interface GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest {
+  /** ID or URL-encoded path of the namespace. */
+  id: string;
+  /** The internal ID of the work item */
+  work_item_iid: number;
+  /** The ID of the label event */
+  event_id: number;
+}
 export type GetApiV4ProjectsIdDashWorkItemsRequestIdsList = Array<number>;
 export type GetApiV4ProjectsIdDashWorkItemsRequestIidsList = Array<string>;
 export type GetApiV4ProjectsIdDashWorkItemsRequestState = "opened" | "closed" | "all";
@@ -2948,7 +3051,7 @@ export interface GetApiV4ProjectsIdDashWorkItemsRequest {
   sort?: GetApiV4ProjectsIdDashWorkItemsRequestSort | (string & {}) | undefined;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
 }
 export type GetApiV4ProjectsIdDashWorkItemsResponseBodyList = Array<APIEntitiesWorkItemBasic>;
@@ -2961,7 +3064,7 @@ export interface GetApiV4ProjectsIdDashWorkItemsWorkItemIidRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
 }
 export interface GetApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiRequest {
@@ -2986,7 +3089,7 @@ export interface GetApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Filter child work items by state. Supported values: opened, closed. */
   state?:
@@ -3143,7 +3246,7 @@ export interface GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsRequest {
   work_item_iid: number;
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | undefined;
-  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields. */
+  /** Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields. */
   features?: string | undefined;
   /** Filter linked items by state. Supported values: opened, closed. */
   state?:
@@ -3248,6 +3351,28 @@ export type GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsRespon
   Array<APIEntitiesMergeRequestBasic>;
 export type GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse =
   GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponseBodyList;
+export interface GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest {
+  /** The ID or URL-encoded path of the project */
+  id: string;
+  /** The internal ID of the work item */
+  work_item_iid: number;
+  /** Cursor for obtaining the next set of records. */
+  cursor?: string | undefined;
+  /** Number of items to list per page (maximum 100). */
+  per_page?: number | undefined;
+}
+export type GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsResponseBodyList =
+  Array<APIEntitiesResourceLabelEvent>;
+export type GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse =
+  GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsResponseBodyList;
+export interface GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest {
+  /** The ID or URL-encoded path of the project */
+  id: string;
+  /** The internal ID of the work item */
+  work_item_iid: number;
+  /** The ID of the label event */
+  event_id: number;
+}
 /** Close or reopen the work item. Supported values: close, reopen. */
 export type PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestStateEvent = "close" | "reopen";
 /** Input for description feature. */
@@ -4102,17 +4227,6 @@ export interface PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequest {
   /** Comma-separated list of base fields to include. Defaults to id, iid, global_id, title. */
   fields?: string | null | undefined;
 }
-/** Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
-export type PostApiV4GroupsIdDashWorkItemsRequestWorkItemTypeName =
-  | "issue"
-  | "incident"
-  | "test_case"
-  | "requirement"
-  | "task"
-  | "objective"
-  | "key_result"
-  | "epic"
-  | "ticket";
 /** Input for description feature. */
 export type PostApiV4GroupsIdDashWorkItemsRequestFeaturesDescription =
   PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesDescription;
@@ -4189,8 +4303,10 @@ export type PostApiV4GroupsIdDashWorkItemsRequestFeaturesWeight =
   PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesWeight;
 /** Input for status feature. Premium and Ultimate only. */
 export interface PostApiV4GroupsIdDashWorkItemsRequestFeaturesStatus {
-  /** ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. */
+  /** ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with `name`. A status in a closed category creates the work item as closed. */
   status_id?: number | null | undefined;
+  /** Name of the status to assign to the work item. Resolved case-insensitively against the work item's status lifecycle. Cannot be used with `status_id`. A status in a closed category creates the work item as closed. Introduced in GitLab 19.8. */
+  name?: string | undefined;
 }
 /** Input for agent plan feature. */
 export type PostApiV4GroupsIdDashWorkItemsRequestFeaturesAgentPlan =
@@ -4263,12 +4379,8 @@ export interface PostApiV4GroupsIdDashWorkItemsRequest {
   id: string;
   /** Title of the work item. */
   title: string | null;
-  /** Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
-  work_item_type_name?:
-    | PostApiV4GroupsIdDashWorkItemsRequestWorkItemTypeName
-    | (string & {})
-    | null
-    | undefined;
+  /** Name of the work item type, such as `Issue`, `Task`, or a custom type name. Custom types are Premium and Ultimate only. If no type has that name, GitLab looks up the base type identifier: `issue`, `incident`, `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`, `requirement`, or `test_case` (the last four are Ultimate only). The identifier works even when the name differs, such as `test_case` for `Test Case`, or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive. Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331) in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
+  work_item_type_name?: string | undefined;
   /** Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
   work_item_type_id?: number | null | undefined;
   /** Whether the work item is confidential. */
@@ -4324,17 +4436,6 @@ export interface PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest {
   /** The creation date of the note */
   created_at?: string | null | undefined;
 }
-/** Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
-export type PostApiV4NamespacesIdDashWorkItemsRequestWorkItemTypeName =
-  | "issue"
-  | "incident"
-  | "test_case"
-  | "requirement"
-  | "task"
-  | "objective"
-  | "key_result"
-  | "epic"
-  | "ticket";
 /** Input for description feature. */
 export type PostApiV4NamespacesIdDashWorkItemsRequestFeaturesDescription =
   PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesDescription;
@@ -4486,12 +4587,8 @@ export interface PostApiV4NamespacesIdDashWorkItemsRequest {
   id: string;
   /** Title of the work item. */
   title: string | null;
-  /** Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
-  work_item_type_name?:
-    | PostApiV4NamespacesIdDashWorkItemsRequestWorkItemTypeName
-    | (string & {})
-    | null
-    | undefined;
+  /** Name of the work item type, such as `Issue`, `Task`, or a custom type name. Custom types are Premium and Ultimate only. If no type has that name, GitLab looks up the base type identifier: `issue`, `incident`, `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`, `requirement`, or `test_case` (the last four are Ultimate only). The identifier works even when the name differs, such as `test_case` for `Test Case`, or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive. Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331) in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
+  work_item_type_name?: string | undefined;
   /** Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
   work_item_type_id?: number | null | undefined;
   /** Whether the work item is confidential. */
@@ -4547,17 +4644,6 @@ export interface PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest {
   /** The creation date of the note */
   created_at?: string | null | undefined;
 }
-/** Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
-export type PostApiV4ProjectsIdDashWorkItemsRequestWorkItemTypeName =
-  | "issue"
-  | "incident"
-  | "test_case"
-  | "requirement"
-  | "task"
-  | "objective"
-  | "key_result"
-  | "epic"
-  | "ticket";
 /** Input for description feature. */
 export type PostApiV4ProjectsIdDashWorkItemsRequestFeaturesDescription =
   PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesDescription;
@@ -4708,12 +4794,8 @@ export interface PostApiV4ProjectsIdDashWorkItemsRequest {
   id: string;
   /** Title of the work item. */
   title: string | null;
-  /** Name of the work item type (for example, "task", "issue", "epic"). At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
-  work_item_type_name?:
-    | PostApiV4ProjectsIdDashWorkItemsRequestWorkItemTypeName
-    | (string & {})
-    | null
-    | undefined;
+  /** Name of the work item type, such as `Issue`, `Task`, or a custom type name. Custom types are Premium and Ultimate only. If no type has that name, GitLab looks up the base type identifier: `issue`, `incident`, `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`, `requirement`, or `test_case` (the last four are Ultimate only). The identifier works even when the name differs, such as `test_case` for `Test Case`, or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive. Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331) in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
+  work_item_type_name?: string | undefined;
   /** Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided. */
   work_item_type_id?: number | null | undefined;
   /** Whether the work item is confidential. */
@@ -4961,8 +5043,8 @@ export const deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdN
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    992,
-    __c31,
+    1056,
+    __c33,
     0,
   ) as any as S.Schema<DeleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
   output: __S(
@@ -4987,8 +5069,8 @@ export const deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId: API.Operati
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c49,
+    1632,
+    __c51,
     0,
   ) as any as S.Schema<DeleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
   output: __S(
@@ -5013,8 +5095,8 @@ export const deleteApiV4NamespacesIdDashWorkItemsWorkItemIid: API.OperationMetho
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1920,
-    __c60,
+    2048,
+    __c64,
     0,
   ) as any as S.Schema<DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidRequest>,
   output: __S(
@@ -5039,8 +5121,8 @@ export const deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId: API
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2272,
-    __c71,
+    2400,
+    __c75,
     0,
   ) as any as S.Schema<DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
   output: __S(
@@ -5066,8 +5148,8 @@ export const deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussio
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2624,
-    __c82,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
   output: __S(
@@ -5092,8 +5174,8 @@ export const deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId: API.Ope
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3072,
-    __c96,
+    3104,
+    __c97,
     0,
   ) as any as S.Schema<DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
   output: __S(
@@ -5118,8 +5200,8 @@ export const deleteApiV4ProjectsIdDashWorkItemsWorkItemIid: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3424,
-    __c107,
+    3552,
+    __c111,
     0,
   ) as any as S.Schema<DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidRequest>,
   output: __S(
@@ -5144,8 +5226,8 @@ export const deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId: API.O
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3776,
-    __c118,
+    3904,
+    __c122,
     0,
   ) as any as S.Schema<DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
   output: __S(
@@ -5197,8 +5279,8 @@ export const deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId: API.Opera
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    128,
-    __c4,
+    192,
+    __c6,
     0,
   ) as any as S.Schema<DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
   output: __S(
@@ -5222,8 +5304,8 @@ export const getApiV4GroupsIdDashWorkItems: API.OperationMethod<
   GetApiV4GroupsIdDashWorkItemsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5240,8 +5322,8 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIid: API.OperationMethod<
   GetApiV4GroupsIdDashWorkItemsWorkItemIidError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5259,13 +5341,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji: API.OperationMe
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    544,
-    __c17,
+    608,
+    __c19,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiRequest>,
   output: __S(
-    578,
-    __c18,
+    642,
+    __c20,
     2,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiResponse>,
   errors: [],
@@ -5285,13 +5367,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidChildren: API.OperationMeth
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    608,
-    __c19,
+    672,
+    __c21,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidChildrenRequest>,
   output: __S(
-    385,
-    __c12,
+    449,
+    __c14,
     1,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidChildrenResponse>,
   errors: [],
@@ -5311,13 +5393,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests: API.O
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    640,
-    __c20,
+    704,
+    __c22,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsRequest>,
   output: __S(
-    706,
-    __c22,
+    770,
+    __c24,
     2,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse>,
   errors: [],
@@ -5337,13 +5419,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos: API.Opera
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c23,
+    800,
+    __c25,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosRequest>,
   output: __S(
-    771,
-    __c24,
+    835,
+    __c26,
     3,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse>,
   errors: [],
@@ -5363,13 +5445,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions: API.OperationM
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    800,
-    __c25,
+    864,
+    __c27,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest>,
   output: __S(
-    929,
-    __c29,
+    993,
+    __c31,
     1,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsResponse>,
   errors: [],
@@ -5389,11 +5471,11 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId: AP
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    960,
-    __c30,
+    1024,
+    __c32,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5412,13 +5494,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNote
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1024,
-    __c32,
+    1088,
+    __c34,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest>,
   output: __S(
-    1056,
-    __c33,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse>,
   errors: [],
@@ -5439,11 +5521,11 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNote
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1088,
-    __c34,
+    1152,
+    __c36,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5461,13 +5543,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants: API.Oper
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1120,
-    __c35,
+    1184,
+    __c37,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsRequest>,
   output: __S(
-    1154,
-    __c36,
+    1218,
+    __c38,
     2,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsResponse>,
   errors: [],
@@ -5487,13 +5569,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags: API.Operation
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1184,
-    __c37,
+    1248,
+    __c39,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsRequest>,
   output: __S(
-    1218,
-    __c38,
+    1282,
+    __c40,
     2,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsResponse>,
   errors: [],
@@ -5513,13 +5595,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems: API.OperationM
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1248,
-    __c39,
+    1312,
+    __c41,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsRequest>,
   output: __S(
-    1282,
-    __c40,
+    1346,
+    __c42,
     2,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsResponse>,
   errors: [],
@@ -5539,13 +5621,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1312,
-    __c41,
+    1376,
+    __c43,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesRequest>,
   output: __S(
-    1346,
-    __c42,
+    1410,
+    __c44,
     2,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesResponse>,
   errors: [],
@@ -5565,13 +5647,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidNotes: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1376,
-    __c43,
+    1440,
+    __c45,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest>,
   output: __S(
-    1056,
-    __c33,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesResponse>,
   errors: [],
@@ -5591,11 +5673,11 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId: API.OperationM
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1408,
-    __c44,
+    1472,
+    __c46,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5613,13 +5695,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1440,
-    __c45,
+    1504,
+    __c47,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesRequest>,
   output: __S(
-    1476,
-    __c46,
+    1540,
+    __c48,
     4,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesResponse>,
   errors: [],
@@ -5639,13 +5721,13 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests: API.O
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1504,
-    __c47,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsRequest>,
   output: __S(
-    1537,
-    __c48,
+    1601,
+    __c50,
     1,
   ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse>,
   errors: [],
@@ -5656,6 +5738,54 @@ export const getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests: API.O
   span: "GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests",
 }));
 
+export type GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsError = GitLabOpError;
+/** List label events of a work item in a group. This feature was introduced in GitLab 19.8. Get a paginated list of label events for a work item in a group, ordered by ID. */
+export const getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents: API.OperationMethod<
+  GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest,
+  GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse,
+  GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1664,
+    __c52,
+    0,
+  ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest>,
+  output: __S(
+    1729,
+    __c54,
+    1,
+  ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+}));
+
+export type GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdError = GitLabOpError;
+/** Get a label event of a work item in a group. This feature was introduced in GitLab 19.8. Get a single label event for a work item in a group. */
+export const getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId: API.OperationMethod<
+  GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest,
+  APIEntitiesResourceLabelEvent,
+  GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1760,
+    __c55,
+    0,
+  ) as any as S.Schema<GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<APIEntitiesResourceLabelEvent>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+}));
+
 export type GetApiV4NamespacesIdDashWorkItemsError = GitLabOpError;
 /** List work items. This feature was introduced in GitLab 18.10. Get a list of work items in a namespace. Project and group namespaces are supported. */
 export const getApiV4NamespacesIdDashWorkItems: API.OperationMethod<
@@ -5664,8 +5794,8 @@ export const getApiV4NamespacesIdDashWorkItems: API.OperationMethod<
   GetApiV4NamespacesIdDashWorkItemsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5683,11 +5813,11 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIid: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5705,13 +5835,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji: API.Operati
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1856,
+    __c58,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiRequest>,
   output: __S(
-    578,
-    __c18,
+    642,
+    __c20,
     2,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiResponse>,
   errors: [],
@@ -5731,13 +5861,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren: API.Operation
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1696,
-    __c53,
+    1888,
+    __c59,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenRequest>,
   output: __S(
-    385,
-    __c12,
+    449,
+    __c14,
     1,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenResponse>,
   errors: [],
@@ -5757,13 +5887,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests: A
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1920,
+    __c60,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsRequest>,
   output: __S(
-    706,
-    __c22,
+    770,
+    __c24,
     2,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse>,
   errors: [],
@@ -5783,13 +5913,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos: API.O
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1760,
-    __c55,
+    1952,
+    __c61,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosRequest>,
   output: __S(
-    771,
-    __c24,
+    835,
+    __c26,
     3,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodosResponse>,
   errors: [],
@@ -5809,13 +5939,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1792,
-    __c56,
+    1984,
+    __c62,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest>,
   output: __S(
-    929,
-    __c29,
+    993,
+    __c31,
     1,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsResponse>,
   errors: [],
@@ -5836,11 +5966,11 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1824,
-    __c57,
+    2016,
+    __c63,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5859,13 +5989,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1856,
-    __c58,
+    2080,
+    __c65,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest>,
   output: __S(
-    1056,
-    __c33,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse>,
   errors: [],
@@ -5886,11 +6016,11 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1888,
-    __c59,
+    2112,
+    __c66,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5908,13 +6038,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants: API.
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1952,
-    __c61,
+    2144,
+    __c67,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsRequest>,
   output: __S(
-    1154,
-    __c36,
+    1218,
+    __c38,
     2,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipantsResponse>,
   errors: [],
@@ -5934,13 +6064,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags: API.Opera
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1984,
-    __c62,
+    2176,
+    __c68,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsRequest>,
   output: __S(
-    1218,
-    __c38,
+    1282,
+    __c40,
     2,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsResponse>,
   errors: [],
@@ -5960,13 +6090,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2016,
-    __c63,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsRequest>,
   output: __S(
-    1282,
-    __c40,
+    1346,
+    __c42,
     2,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsResponse>,
   errors: [],
@@ -5986,13 +6116,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources: API.Op
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2048,
-    __c64,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesRequest>,
   output: __S(
-    1346,
-    __c42,
+    1410,
+    __c44,
     2,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResourcesResponse>,
   errors: [],
@@ -6012,13 +6142,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes: API.OperationMet
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2080,
-    __c65,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest>,
   output: __S(
-    1056,
-    __c33,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesResponse>,
   errors: [],
@@ -6038,11 +6168,11 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2112,
-    __c66,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6060,13 +6190,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches: API.Op
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2144,
-    __c67,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesRequest>,
   output: __S(
-    1476,
-    __c46,
+    1540,
+    __c48,
     4,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranchesResponse>,
   errors: [],
@@ -6086,13 +6216,13 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests: A
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2176,
-    __c68,
+    2368,
+    __c74,
     0,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsRequest>,
   output: __S(
-    1537,
-    __c48,
+    1601,
+    __c50,
     1,
   ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse>,
   errors: [],
@@ -6103,6 +6233,55 @@ export const getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests: A
   span: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests",
 }));
 
+export type GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsError = GitLabOpError;
+/** List label events of a work item. This feature was introduced in GitLab 19.8. Get a paginated list of label events for a work item in a namespace, ordered by ID. Project and group namespaces are supported. */
+export const getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents: API.OperationMethod<
+  GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsRequest,
+  GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsResponse,
+  GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2432,
+    __c76,
+    0,
+  ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsRequest>,
+  output: __S(
+    1729,
+    __c54,
+    1,
+  ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsResponse>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents",
+}));
+
+export type GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdError =
+  GitLabOpError;
+/** Get a label event of a work item. This feature was introduced in GitLab 19.8. Get a single label event for a work item in a namespace. Project and group namespaces are supported. */
+export const getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId: API.OperationMethod<
+  GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest,
+  APIEntitiesResourceLabelEvent,
+  GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2464,
+    __c77,
+    0,
+  ) as any as S.Schema<GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<APIEntitiesResourceLabelEvent>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+}));
+
 export type GetApiV4ProjectsIdDashWorkItemsError = GitLabOpError;
 /** List work items in a project. This feature was introduced in GitLab 18.10. Get a list of work items in a project. */
 export const getApiV4ProjectsIdDashWorkItems: API.OperationMethod<
@@ -6111,8 +6290,8 @@ export const getApiV4ProjectsIdDashWorkItems: API.OperationMethod<
   GetApiV4ProjectsIdDashWorkItemsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6129,8 +6308,8 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIid: API.OperationMethod<
   GetApiV4ProjectsIdDashWorkItemsWorkItemIidError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6148,13 +6327,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji: API.Operation
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2304,
-    __c72,
+    2560,
+    __c80,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiRequest>,
   output: __S(
-    578,
-    __c18,
+    642,
+    __c20,
     2,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiResponse>,
   errors: [],
@@ -6174,13 +6353,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidChildren: API.OperationMe
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2336,
-    __c73,
+    2592,
+    __c81,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenRequest>,
   output: __S(
-    385,
-    __c12,
+    449,
+    __c14,
     1,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenResponse>,
   errors: [],
@@ -6200,13 +6379,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests: API
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2368,
-    __c74,
+    2624,
+    __c82,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsRequest>,
   output: __S(
-    706,
-    __c22,
+    770,
+    __c24,
     2,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse>,
   errors: [],
@@ -6226,13 +6405,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos: API.Ope
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2400,
-    __c75,
+    2656,
+    __c83,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosRequest>,
   output: __S(
-    771,
-    __c24,
+    835,
+    __c26,
     3,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse>,
   errors: [],
@@ -6252,13 +6431,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions: API.Operatio
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c76,
+    2688,
+    __c84,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest>,
   output: __S(
-    929,
-    __c29,
+    993,
+    __c31,
     1,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsResponse>,
   errors: [],
@@ -6278,11 +6457,11 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId: 
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2464,
-    __c77,
+    2720,
+    __c85,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6301,13 +6480,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNo
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2496,
-    __c78,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest>,
   output: __S(
-    1056,
-    __c33,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse>,
   errors: [],
@@ -6328,11 +6507,11 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNo
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2528,
-    __c79,
+    2816,
+    __c88,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6350,13 +6529,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants: API.Op
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2560,
-    __c80,
+    2848,
+    __c89,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsRequest>,
   output: __S(
-    1154,
-    __c36,
+    1218,
+    __c38,
     2,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsResponse>,
   errors: [],
@@ -6376,13 +6555,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags: API.Operati
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2592,
-    __c81,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsRequest>,
   output: __S(
-    1218,
-    __c38,
+    1282,
+    __c40,
     2,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsResponse>,
   errors: [],
@@ -6402,13 +6581,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems: API.Operatio
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2656,
-    __c83,
+    2912,
+    __c91,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsRequest>,
   output: __S(
-    1282,
-    __c40,
+    1346,
+    __c42,
     2,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsResponse>,
   errors: [],
@@ -6428,13 +6607,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources: API.Oper
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2688,
-    __c84,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesRequest>,
   output: __S(
-    1346,
-    __c42,
+    1410,
+    __c44,
     2,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResourcesResponse>,
   errors: [],
@@ -6454,13 +6633,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidNotes: API.OperationMetho
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2720,
-    __c85,
+    2976,
+    __c93,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest>,
   output: __S(
-    1056,
-    __c33,
+    1120,
+    __c35,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesResponse>,
   errors: [],
@@ -6480,11 +6659,11 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId: API.Operatio
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2752,
-    __c86,
+    3008,
+    __c94,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6502,13 +6681,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches: API.Oper
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2784,
-    __c87,
+    3040,
+    __c95,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesRequest>,
   output: __S(
-    1476,
-    __c46,
+    1540,
+    __c48,
     4,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranchesResponse>,
   errors: [],
@@ -6528,13 +6707,13 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests: API
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2816,
-    __c88,
+    3072,
+    __c96,
     0,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsRequest>,
   output: __S(
-    1537,
-    __c48,
+    1601,
+    __c50,
     1,
   ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse>,
   errors: [],
@@ -6545,6 +6724,55 @@ export const getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests: API
   span: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests",
 }));
 
+export type GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsError = GitLabOpError;
+/** List label events of a work item in a project. This feature was introduced in GitLab 19.8. Get a paginated list of label events for a work item in a project, ordered by ID. */
+export const getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents: API.OperationMethod<
+  GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest,
+  GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse,
+  GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    3136,
+    __c98,
+    0,
+  ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest>,
+  output: __S(
+    1729,
+    __c54,
+    1,
+  ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+}));
+
+export type GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdError =
+  GitLabOpError;
+/** Get a label event of a work item in a project. This feature was introduced in GitLab 19.8. Get a single label event for a work item in a project. */
+export const getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId: API.OperationMethod<
+  GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest,
+  APIEntitiesResourceLabelEvent,
+  GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    3168,
+    __c99,
+    0,
+  ) as any as S.Schema<GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<APIEntitiesResourceLabelEvent>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+}));
+
 export type PatchApiV4GroupsIdDashWorkItemsWorkItemIidError = GitLabOpError;
 /** Update a work item in a group. This feature was introduced in GitLab 19.0. Update a work item in a group. */
 export const patchApiV4GroupsIdDashWorkItemsWorkItemIid: API.OperationMethod<
@@ -6553,8 +6781,8 @@ export const patchApiV4GroupsIdDashWorkItemsWorkItemIid: API.OperationMethod<
   PatchApiV4GroupsIdDashWorkItemsWorkItemIidError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  input: __S(3200, __c100, 0) as any as S.Schema<PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6572,11 +6800,11 @@ export const patchApiV4NamespacesIdDashWorkItemsWorkItemIid: API.OperationMethod
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2944,
-    __c92,
+    3296,
+    __c103,
     0,
   ) as any as S.Schema<PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6594,11 +6822,11 @@ export const patchApiV4ProjectsIdDashWorkItemsWorkItemIid: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2976,
-    __c93,
+    3328,
+    __c104,
     0,
   ) as any as S.Schema<PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6615,8 +6843,8 @@ export const postApiV4GroupsIdDashWorkItems: API.OperationMethod<
   PostApiV4GroupsIdDashWorkItemsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<PostApiV4GroupsIdDashWorkItemsRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  input: __S(3360, __c105, 0) as any as S.Schema<PostApiV4GroupsIdDashWorkItemsRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6634,11 +6862,11 @@ export const postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId: API.Opera
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3104,
-    __c97,
+    3424,
+    __c107,
     0,
   ) as any as S.Schema<PostApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6656,11 +6884,11 @@ export const postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions: API.Operation
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3136,
-    __c98,
+    3456,
+    __c108,
     0,
   ) as any as S.Schema<PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6679,11 +6907,11 @@ export const postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNot
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3168,
-    __c99,
+    3488,
+    __c109,
     0,
   ) as any as S.Schema<PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6701,11 +6929,11 @@ export const postApiV4GroupsIdDashWorkItemsWorkItemIidNotes: API.OperationMethod
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3200,
-    __c100,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6722,8 +6950,8 @@ export const postApiV4NamespacesIdDashWorkItems: API.OperationMethod<
   PostApiV4NamespacesIdDashWorkItemsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<PostApiV4NamespacesIdDashWorkItemsRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  input: __S(3584, __c112, 0) as any as S.Schema<PostApiV4NamespacesIdDashWorkItemsRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6741,11 +6969,11 @@ export const postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId: API.O
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3264,
-    __c102,
+    3616,
+    __c113,
     0,
   ) as any as S.Schema<PostApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6763,11 +6991,11 @@ export const postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions: API.Opera
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3296,
-    __c103,
+    3648,
+    __c114,
     0,
   ) as any as S.Schema<PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6786,11 +7014,11 @@ export const postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionI
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3328,
-    __c104,
+    3680,
+    __c115,
     0,
   ) as any as S.Schema<PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6808,11 +7036,11 @@ export const postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes: API.OperationMe
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3360,
-    __c105,
+    3712,
+    __c116,
     0,
   ) as any as S.Schema<PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6829,8 +7057,8 @@ export const postApiV4ProjectsIdDashWorkItems: API.OperationMethod<
   PostApiV4ProjectsIdDashWorkItemsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<PostApiV4ProjectsIdDashWorkItemsRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  input: __S(3744, __c117, 0) as any as S.Schema<PostApiV4ProjectsIdDashWorkItemsRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6848,11 +7076,11 @@ export const postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId: API.Ope
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3456,
-    __c108,
+    3776,
+    __c118,
     0,
   ) as any as S.Schema<PostApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6870,11 +7098,11 @@ export const postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions: API.Operati
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3488,
-    __c109,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6893,11 +7121,11 @@ export const postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdN
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3520,
-    __c110,
+    3840,
+    __c120,
     0,
   ) as any as S.Schema<PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6915,11 +7143,11 @@ export const postApiV4ProjectsIdDashWorkItemsWorkItemIidNotes: API.OperationMeth
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3552,
-    __c111,
+    3872,
+    __c121,
     0,
   ) as any as S.Schema<PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6937,11 +7165,11 @@ export const putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3584,
-    __c112,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6959,11 +7187,11 @@ export const putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId: AP
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3616,
-    __c113,
+    3968,
+    __c124,
     0,
   ) as any as S.Schema<PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6982,11 +7210,11 @@ export const putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNote
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3648,
-    __c114,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7004,11 +7232,11 @@ export const putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId: API.OperationM
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3680,
-    __c115,
+    4032,
+    __c126,
     0,
   ) as any as S.Schema<PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7026,11 +7254,11 @@ export const putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId: API.Op
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3712,
-    __c116,
+    4064,
+    __c127,
     0,
   ) as any as S.Schema<PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7049,11 +7277,11 @@ export const putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3744,
-    __c117,
+    4096,
+    __c128,
     0,
   ) as any as S.Schema<PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7072,11 +7300,11 @@ export const putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3808,
-    __c119,
+    4128,
+    __c129,
     0,
   ) as any as S.Schema<PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7094,11 +7322,11 @@ export const putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId: API.Operat
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3840,
-    __c120,
+    4160,
+    __c130,
     0,
   ) as any as S.Schema<PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7116,11 +7344,11 @@ export const putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId: API.Oper
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3872,
-    __c121,
+    4192,
+    __c131,
     0,
   ) as any as S.Schema<PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
+  output: __S(416, __c13, 0) as any as S.Schema<APIEntitiesWorkItemBasic>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7138,11 +7366,11 @@ export const putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId: 
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3904,
-    __c122,
+    4224,
+    __c132,
     0,
   ) as any as S.Schema<PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<APIEntitiesDiscussion>,
+  output: __S(960, __c30, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7161,11 +7389,11 @@ export const putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNo
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3936,
-    __c123,
+    128,
+    __c4,
     0,
   ) as any as S.Schema<PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7183,11 +7411,11 @@ export const putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId: API.Operatio
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    160,
+    __c5,
     0,
   ) as any as S.Schema<PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<APIEntitiesNote>,
+  output: __S(898, __c28, 2) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -7271,6 +7499,49 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           work_item_iid: S.Number.pipe(T.Label()),
+          discussion_id: S.String.pipe(T.Label()),
+          note_id: S.Number.pipe(T.Label()),
+          body: S.optional(S.NullOr(S.String)),
+          resolved: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier:
+          "PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          note_id: S.Number.pipe(T.Label()),
+          body: S.String,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
           note_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7282,7 +7553,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7290,16 +7561,16 @@ function __c5(j: number): any {
           id: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
-          iids: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          iids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           state: S.optional(S.String.pipe(T.Query())),
-          work_item_type_ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
-          work_item_type_names: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          work_item_type_ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          work_item_type_names: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           author_username: S.optional(S.String.pipe(T.Query())),
-          assignee_usernames: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          assignee_usernames: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           assignee_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          label_name: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
-          milestone_title: S.optional(__S(416, __c13, 0).pipe(T.Query())),
+          label_name: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          milestone_title: S.optional(__S(480, __c15, 0).pipe(T.Query())),
           milestone_wildcard_id: S.optional(S.String.pipe(T.Query())),
           my_reaction_emoji: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -7384,73 +7655,73 @@ function __c5(j: number): any {
             T.Query("relative_date_filters[due_before][unit]"),
           ),
           search: S.optional(S.String.pipe(T.Query())),
-          in: S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          in: S.optional(__S(512, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
           timeframe: S.optional(S.Unknown.pipe(T.Query())),
           timeframe_start_: S.optional(S.String.pipe(T.Query("timeframe[start]"))),
           timeframe_end_: S.optional(S.String.pipe(T.Query("timeframe[end]"))),
           confidential: S.optional(S.Boolean.pipe(T.Query())),
           subscribed: S.optional(S.String.pipe(T.Query())),
-          parent_ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          parent_ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           parent_wildcard_id: S.optional(S.String.pipe(T.Query())),
           include_descendant_work_items: S.optional(S.Boolean.pipe(T.Query())),
-          release_tag: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          release_tag: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           release_tag_wildcard_id: S.optional(S.String.pipe(T.Query())),
           crm_contact_id: S.optional(S.String.pipe(T.Query())),
           crm_organization_id: S.optional(S.String.pipe(T.Query())),
           not: S.optional(S.Unknown.pipe(T.Query())),
           not_assignee_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[assignee_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[assignee_usernames]"), T.CommaDelimited()),
           ),
           not_author_username_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[author_username]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[author_username]"), T.CommaDelimited()),
           ),
           not_label_name_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
           ),
           not_milestone_title_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[milestone_title]")),
+            __S(480, __c15, 0).pipe(T.Query("not[milestone_title]")),
           ),
           not_milestone_wildcard_id_: S.optional(
             S.String.pipe(T.Query("not[milestone_wildcard_id]")),
           ),
           not_my_reaction_emoji_: S.optional(S.String.pipe(T.Query("not[my_reaction_emoji]"))),
           not_parent_ids_: S.optional(
-            __S(480, __c15, 0).pipe(T.Query("not[parent_ids]"), T.CommaDelimited()),
+            __S(544, __c17, 0).pipe(T.Query("not[parent_ids]"), T.CommaDelimited()),
           ),
           not_release_tag_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[release_tag]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[release_tag]"), T.CommaDelimited()),
           ),
           not_work_item_type_ids_: S.optional(
-            __S(480, __c15, 0).pipe(T.Query("not[work_item_type_ids]"), T.CommaDelimited()),
+            __S(544, __c17, 0).pipe(T.Query("not[work_item_type_ids]"), T.CommaDelimited()),
           ),
           not_work_item_type_names_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[work_item_type_names]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[work_item_type_names]"), T.CommaDelimited()),
           ),
           not_iteration_id_: S.optional(S.Number.pipe(T.Query("not[iteration_id]"))),
           not_iteration_wildcard_id_: S.optional(
             S.String.pipe(T.Query("not[iteration_wildcard_id]")),
           ),
           not_health_status_filter_: S.optional(
-            __S(448, __c14, 0).pipe(T.Query("not[health_status_filter]"), T.CommaDelimited()),
+            __S(512, __c16, 0).pipe(T.Query("not[health_status_filter]"), T.CommaDelimited()),
           ),
           not_weight_: S.optional(S.String.pipe(T.Query("not[weight]"))),
           or: S.optional(S.Unknown.pipe(T.Query())),
           or_assignee_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[assignee_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[assignee_usernames]"), T.CommaDelimited()),
           ),
           or_author_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[author_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[author_usernames]"), T.CommaDelimited()),
           ),
           or_label_names_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[label_names]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[label_names]"), T.CommaDelimited()),
           ),
           iteration_id: S.optional(S.Number.pipe(T.Query())),
           iteration_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          iteration_cadence_id: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          iteration_cadence_id: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           health_status_filter: S.optional(S.String.pipe(T.Query())),
           weight: S.optional(S.String.pipe(T.Query())),
           weight_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          custom_field: S.optional(__S(449, __c14, 1).pipe(T.Query())),
+          custom_field: S.optional(__S(513, __c16, 1).pipe(T.Query())),
           custom_field_custom_field_id_: S.optional(
             S.Number.pipe(T.Query("custom_field[custom_field_id]")),
           ),
@@ -7458,13 +7729,13 @@ function __c5(j: number): any {
             S.String.pipe(T.Query("custom_field[custom_field_name]")),
           ),
           custom_field_selected_option_ids_: S.optional(
-            __S(480, __c15, 0).pipe(
+            __S(544, __c17, 0).pipe(
               T.Query("custom_field[selected_option_ids]"),
               T.CommaDelimited(),
             ),
           ),
           custom_field_selected_option_values_: S.optional(
-            __S(416, __c13, 0).pipe(
+            __S(480, __c15, 0).pipe(
               T.Query("custom_field[selected_option_values]"),
               T.CommaDelimited(),
             ),
@@ -7494,7 +7765,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7504,7 +7775,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesCustomAttribute" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7516,13 +7787,13 @@ function __c6(j: number): any {
           locked: S.optional(S.Boolean),
           avatar_url: S.optional(S.String),
           avatar_path: S.optional(S.String),
-          custom_attributes: S.optional(__S(193, __c6, 1)),
+          custom_attributes: S.optional(__S(257, __c8, 1)),
           web_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesUserBasic" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7532,7 +7803,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesTaskCompletionStatus" });
     case 1:
-      return S.Array(__S(194, __c6, 2));
+      return S.Array(__S(258, __c8, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7553,7 +7824,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "APIEntitiesMilestone" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7570,7 +7841,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "APIEntitiesNamespaceBasic" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7583,7 +7854,7 @@ function __c9(j: number): any {
           locked: S.optional(S.Boolean),
           avatar_url: S.optional(S.String),
           avatar_path: S.optional(S.String),
-          custom_attributes: S.optional(__S(193, __c6, 1)),
+          custom_attributes: S.optional(__S(257, __c8, 1)),
           web_url: S.optional(S.String),
           web_path: S.optional(S.String),
         }),
@@ -7621,8 +7892,8 @@ function __c9(j: number): any {
           description_html: S.optional(S.String),
           edited: S.optional(S.Boolean),
           last_edited_at: S.optional(S.String),
-          last_edited_by: S.optional(__S(194, __c6, 2)),
-          task_completion_status: S.optional(__S(224, __c7, 0)),
+          last_edited_by: S.optional(__S(258, __c8, 2)),
+          task_completion_status: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesDescription" });
     case 4:
@@ -7636,12 +7907,12 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsLabel" });
     case 5:
-      return S.Array(__S(292, __c9, 4));
+      return S.Array(__S(356, __c11, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           allows_scoped_labels: S.optional(S.Boolean),
-          labels: S.optional(__S(293, __c9, 5)),
+          labels: S.optional(__S(357, __c11, 5)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesLabels" });
     case 7:
@@ -7654,7 +7925,7 @@ function __c9(j: number): any {
           title_html: S.optional(S.String),
           state: S.optional(S.String),
           confidential: S.optional(S.Boolean),
-          work_item_type: S.optional(__S(289, __c9, 1)),
+          work_item_type: S.optional(__S(353, __c11, 1)),
           reference: S.optional(S.String),
           web_url: S.optional(S.String),
           web_path: S.optional(S.String),
@@ -7667,10 +7938,10 @@ function __c9(j: number): any {
           due_date: S.optional(S.String),
           roll_up: S.optional(S.Boolean),
           is_fixed: S.optional(S.Boolean),
-          start_date_sourcing_work_item: S.optional(__S(295, __c9, 7)),
-          start_date_sourcing_milestone: S.optional(__S(226, __c7, 2)),
-          due_date_sourcing_work_item: S.optional(__S(295, __c9, 7)),
-          due_date_sourcing_milestone: S.optional(__S(226, __c7, 2)),
+          start_date_sourcing_work_item: S.optional(__S(359, __c11, 7)),
+          start_date_sourcing_milestone: S.optional(__S(290, __c9, 2)),
+          due_date_sourcing_work_item: S.optional(__S(359, __c11, 7)),
+          due_date_sourcing_milestone: S.optional(__S(290, __c9, 2)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesStartAndDueDate" });
     case 9:
@@ -7682,7 +7953,7 @@ function __c9(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          design_collection: S.optional(__S(297, __c9, 9)),
+          design_collection: S.optional(__S(361, __c11, 9)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesDesigns" });
     case 11:
@@ -7698,19 +7969,19 @@ function __c9(j: number): any {
           id: S.optional(S.Number),
           spent_at: S.optional(S.String),
           time_spent: S.optional(S.Number),
-          user: S.optional(__S(194, __c6, 2)),
+          user: S.optional(__S(258, __c8, 2)),
           summary: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesTimeTrackingTimelog" });
     case 13:
-      return S.Array(__S(300, __c9, 12));
+      return S.Array(__S(364, __c11, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           time_estimate: S.optional(S.Number),
           total_time_spent: S.optional(S.Number),
-          human_readable_attributes: S.optional(__S(299, __c9, 11)),
-          timelogs: S.optional(__S(301, __c9, 13)),
+          human_readable_attributes: S.optional(__S(363, __c11, 11)),
+          timelogs: S.optional(__S(365, __c11, 13)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesTimeTracking" });
     case 15:
@@ -7729,17 +8000,17 @@ function __c9(j: number): any {
           title_html: S.optional(S.String),
           state: S.optional(S.String),
           confidential: S.optional(S.Boolean),
-          work_item_type: S.optional(__S(289, __c9, 1)),
+          work_item_type: S.optional(__S(353, __c11, 1)),
           reference: S.optional(S.String),
           web_url: S.optional(S.String),
           web_path: S.optional(S.String),
-          namespace: S.optional(__S(256, __c8, 0)),
+          namespace: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesHierarchyParent" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(__S(304, __c9, 16)),
+          parent: S.optional(__S(368, __c11, 16)),
           has_parent: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesHierarchy" });
@@ -7801,7 +8072,7 @@ function __c9(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          iteration: S.optional(__S(311, __c9, 23)),
+          iteration: S.optional(__S(375, __c11, 23)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesIteration" });
     case 25:
@@ -7839,7 +8110,7 @@ function __c9(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(316, __c9, 28)),
+          status: S.optional(__S(380, __c11, 28)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesStatus" });
     case 30:
@@ -7857,9 +8128,29 @@ function __c9(j: number): any {
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesLinkedItems" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          read_duo_workflow: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesAgentPresenceUserPermissions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.optional(S.String),
+          session_web_path: S.optional(S.NullOr(S.String)),
+          agent_name: S.optional(S.String),
+          agent_catalog_web_path: S.optional(S.NullOr(S.String)),
+          source_type: S.optional(S.String),
+          source_link: S.optional(S.NullOr(S.String)),
+          trigger_source: S.optional(S.String),
+          user: S.optional(__S(258, __c8, 2)),
+          user_permissions: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesAgentPresence" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ai_planning_enabled: S.optional(S.Boolean),
@@ -7867,18 +8158,18 @@ function __c10(j: number): any {
           readiness_score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesAgentPlan" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesCustomFieldsSelectOption" });
-    case 2:
-      return S.Array(__S(321, __c10, 1));
-    case 3:
-      return S.Array(__S(289, __c9, 1));
     case 4:
+      return S.Array(__S(387, __c12, 3));
+    case 5:
+      return S.Array(__S(353, __c11, 1));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
@@ -7887,59 +8178,60 @@ function __c10(j: number): any {
           active: S.optional(S.Boolean),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
-          created_by: S.optional(__S(194, __c6, 2)),
-          updated_by: S.optional(__S(194, __c6, 2)),
-          select_options: S.optional(__S(322, __c10, 2)),
-          work_item_types: S.optional(__S(323, __c10, 3)),
+          created_by: S.optional(__S(258, __c8, 2)),
+          updated_by: S.optional(__S(258, __c8, 2)),
+          select_options: S.optional(__S(388, __c12, 4)),
+          work_item_types: S.optional(__S(389, __c12, 5)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesCustomFieldsCustomField" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          custom_field: S.optional(__S(324, __c10, 4)),
-          value: S.optional(S.String),
-          selected_options: S.optional(__S(322, __c10, 2)),
-        }),
-      ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValue" });
-    case 6:
-      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          custom_field_values: S.optional(__S(326, __c10, 6)),
+          custom_field: S.optional(__S(390, __c12, 6)),
+          value: S.optional(S.String),
+          selected_options: S.optional(__S(388, __c12, 4)),
         }),
-      ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesCustomFields" });
+      ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesCustomFieldsCustomFieldValue" });
     case 8:
+      return S.Array(__S(391, __c12, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(__S(291, __c9, 3)),
-          assignees: S.optional(__S(225, __c7, 1)),
-          labels: S.optional(__S(294, __c9, 6)),
-          milestone: S.optional(__S(226, __c7, 2)),
-          start_and_due_date: S.optional(__S(296, __c9, 8)),
-          designs: S.optional(__S(298, __c9, 10)),
-          time_tracking: S.optional(__S(302, __c9, 14)),
-          error_tracking: S.optional(__S(303, __c9, 15)),
-          hierarchy: S.optional(__S(305, __c9, 17)),
-          award_emoji: S.optional(__S(306, __c9, 18)),
-          development: S.optional(__S(307, __c9, 19)),
-          notifications: S.optional(__S(308, __c9, 20)),
-          color: S.optional(__S(309, __c9, 21)),
-          progress: S.optional(__S(310, __c9, 22)),
-          iteration: S.optional(__S(312, __c9, 24)),
-          health_status: S.optional(__S(313, __c9, 25)),
-          weight: S.optional(__S(314, __c9, 26)),
-          requirement_legacy: S.optional(__S(315, __c9, 27)),
-          status: S.optional(__S(317, __c9, 29)),
-          verification_status: S.optional(__S(318, __c9, 30)),
-          linked_items: S.optional(__S(319, __c9, 31)),
-          agent_plan: S.optional(__S(320, __c10, 0)),
-          custom_fields: S.optional(__S(327, __c10, 7)),
+          custom_field_values: S.optional(__S(392, __c12, 8)),
+        }),
+      ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesCustomFields" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(__S(355, __c11, 3)),
+          assignees: S.optional(__S(289, __c9, 1)),
+          labels: S.optional(__S(358, __c11, 6)),
+          milestone: S.optional(__S(290, __c9, 2)),
+          start_and_due_date: S.optional(__S(360, __c11, 8)),
+          designs: S.optional(__S(362, __c11, 10)),
+          time_tracking: S.optional(__S(366, __c11, 14)),
+          error_tracking: S.optional(__S(367, __c11, 15)),
+          hierarchy: S.optional(__S(369, __c11, 17)),
+          award_emoji: S.optional(__S(370, __c11, 18)),
+          development: S.optional(__S(371, __c11, 19)),
+          notifications: S.optional(__S(372, __c11, 20)),
+          color: S.optional(__S(373, __c11, 21)),
+          progress: S.optional(__S(374, __c11, 22)),
+          iteration: S.optional(__S(376, __c11, 24)),
+          health_status: S.optional(__S(377, __c11, 25)),
+          weight: S.optional(__S(378, __c11, 26)),
+          requirement_legacy: S.optional(__S(379, __c11, 27)),
+          status: S.optional(__S(381, __c11, 29)),
+          verification_status: S.optional(__S(382, __c11, 30)),
+          linked_items: S.optional(__S(383, __c11, 31)),
+          agent_presence: S.optional(S.NullOr(__S(385, __c12, 1))),
+          agent_plan: S.optional(__S(386, __c12, 2)),
+          custom_fields: S.optional(__S(393, __c12, 9)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesEntity" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7957,11 +8249,11 @@ function __c11(j: number): any {
           updated_at: S.optional(S.String),
           closed_at: S.optional(S.String),
           title_html: S.optional(S.String),
-          author: S.optional(__S(288, __c9, 0)),
+          author: S.optional(__S(352, __c11, 0)),
           external_author: S.optional(S.String),
-          closed_by: S.optional(__S(288, __c9, 0)),
-          work_item_type: S.optional(__S(289, __c9, 1)),
-          namespace: S.optional(__S(256, __c8, 0)),
+          closed_by: S.optional(__S(352, __c11, 0)),
+          work_item_type: S.optional(__S(353, __c11, 1)),
+          namespace: S.optional(__S(320, __c10, 0)),
           create_note_email: S.optional(S.String),
           duplicated_to_work_item_url: S.optional(S.String),
           moved_to_work_item_url: S.optional(S.String),
@@ -7969,31 +8261,31 @@ function __c11(j: number): any {
           reference: S.optional(S.String),
           web_url: S.optional(S.String),
           web_path: S.optional(S.String),
-          user_permissions: S.optional(__S(290, __c9, 2)),
+          user_permissions: S.optional(__S(354, __c11, 2)),
           user_discussions_count: S.optional(S.Number),
           has_children: S.optional(S.Boolean),
-          features: S.optional(__S(328, __c10, 8)),
+          features: S.optional(__S(394, __c12, 10)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemBasic" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(416, __c13, 0));
     case 1:
-      return S.suspend(() => __S(384, __c12, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(448, __c14, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsResponse",
       });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -8001,13 +8293,13 @@ function __c14(j: number): any {
       return S.Array(S.Unknown);
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8026,7 +8318,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8045,14 +8337,14 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
-          user: S.optional(__S(194, __c6, 2)),
+          user: S.optional(__S(258, __c8, 2)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
           awardable_id: S.optional(S.Number),
@@ -8061,14 +8353,14 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesAwardEmoji" });
     case 1:
-      return S.Array(__S(576, __c18, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
-      return S.suspend(() => __S(577, __c18, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(641, __c20, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmojiResponse",
       });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8090,7 +8382,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidChildrenRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8111,7 +8403,7 @@ function __c20(j: number): any {
       });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8124,7 +8416,7 @@ function __c21(j: number): any {
           locked: S.optional(S.Boolean),
           avatar_url: S.optional(S.String),
           avatar_path: S.optional(S.String),
-          custom_attributes: S.optional(__S(193, __c6, 1)),
+          custom_attributes: S.optional(__S(257, __c8, 1)),
           web_url: S.optional(S.String),
           bot: S.optional(S.Boolean),
         }),
@@ -8157,10 +8449,10 @@ function __c21(j: number): any {
           state: S.optional(S.String),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
-          merged_by: S.optional(__S(194, __c6, 2)),
-          merge_user: S.optional(__S(194, __c6, 2)),
+          merged_by: S.optional(__S(258, __c8, 2)),
+          merge_user: S.optional(__S(258, __c8, 2)),
           merged_at: S.optional(S.String),
-          closed_by: S.optional(__S(194, __c6, 2)),
+          closed_by: S.optional(__S(258, __c8, 2)),
           closed_at: S.optional(S.String),
           title_html: S.optional(S.String),
           description_html: S.optional(S.String),
@@ -8169,18 +8461,18 @@ function __c21(j: number): any {
           user_notes_count: S.optional(S.Number),
           upvotes: S.optional(S.Number),
           downvotes: S.optional(S.Number),
-          author: S.optional(__S(672, __c21, 0)),
-          assignees: S.optional(__S(225, __c7, 1)),
-          assignee: S.optional(__S(194, __c6, 2)),
-          reviewers: S.optional(__S(225, __c7, 1)),
+          author: S.optional(__S(736, __c23, 0)),
+          assignees: S.optional(__S(289, __c9, 1)),
+          assignee: S.optional(__S(258, __c8, 2)),
+          reviewers: S.optional(__S(289, __c9, 1)),
           source_project_id: S.optional(S.Number),
           target_project_id: S.optional(S.Number),
-          labels: S.optional(__S(416, __c13, 0)),
+          labels: S.optional(__S(480, __c15, 0)),
           draft: S.optional(S.Boolean),
           imported: S.optional(S.Boolean),
           imported_from: S.optional(S.String),
           work_in_progress: S.optional(S.Boolean),
-          milestone: S.optional(__S(226, __c7, 2)),
+          milestone: S.optional(__S(290, __c9, 2)),
           merge_when_pipeline_succeeds: S.optional(S.Boolean),
           merge_status: S.optional(S.String),
           detailed_merge_status: S.optional(S.String),
@@ -8195,12 +8487,12 @@ function __c21(j: number): any {
           allow_collaboration: S.optional(S.Boolean),
           allow_maintainer_to_push: S.optional(S.Boolean),
           reference: S.optional(S.String),
-          references: S.optional(__S(673, __c21, 1)),
+          references: S.optional(__S(737, __c23, 1)),
           web_url: S.optional(S.String),
-          time_stats: S.optional(__S(674, __c21, 2)),
+          time_stats: S.optional(__S(738, __c23, 2)),
           squash: S.optional(S.Boolean),
           squash_on_merge: S.optional(S.Boolean),
-          task_completion_status: S.optional(__S(224, __c7, 0)),
+          task_completion_status: S.optional(__S(288, __c9, 0)),
           has_conflicts: S.optional(S.Boolean),
           blocking_discussions_resolved: S.optional(S.Boolean),
           approvals_before_merge: S.optional(S.Number),
@@ -8208,25 +8500,25 @@ function __c21(j: number): any {
       ).annotate({ identifier: "APIEntitiesMergeRequestBasic" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           from_mr_description: S.optional(S.Boolean),
-          merge_request: S.optional(__S(675, __c21, 3)),
+          merge_request: S.optional(__S(739, __c23, 3)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesClosingMergeRequest" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
-      return S.suspend(() => __S(705, __c22, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(769, __c24, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequestsResponse",
       });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8246,7 +8538,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8264,9 +8556,9 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          project: S.optional(__S(768, __c24, 0)),
-          group: S.optional(__S(256, __c8, 0)),
-          author: S.optional(__S(194, __c6, 2)),
+          project: S.optional(__S(832, __c26, 0)),
+          group: S.optional(__S(320, __c10, 0)),
+          author: S.optional(__S(258, __c8, 2)),
           action_name: S.optional(S.String),
           target_type: S.optional(S.String),
           target: S.optional(S.Unknown),
@@ -8278,14 +8570,14 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesTodo" });
     case 2:
-      return S.Array(__S(769, __c24, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
-      return S.suspend(() => __S(770, __c24, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(834, __c26, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodosResponse",
       });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8306,7 +8598,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8321,14 +8613,14 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesSuggestion" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(896, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           type: S.optional(S.String),
           body: S.optional(S.String),
-          author: S.optional(__S(194, __c6, 2)),
+          author: S.optional(__S(258, __c8, 2)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
           system: S.optional(S.Boolean),
@@ -8339,9 +8631,9 @@ function __c26(j: number): any {
           position: S.optional(S.Unknown),
           resolvable: S.optional(S.Boolean),
           resolved: S.optional(S.Boolean),
-          resolved_by: S.optional(__S(194, __c6, 2)),
+          resolved_by: S.optional(__S(258, __c8, 2)),
           resolved_at: S.optional(S.String),
-          suggestions: S.optional(__S(833, __c26, 1)),
+          suggestions: S.optional(__S(897, __c28, 1)),
           confidential: S.optional(S.Boolean),
           internal: S.optional(S.Boolean),
           imported: S.optional(S.Boolean),
@@ -8352,13 +8644,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "APIEntitiesNote" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(834, __c26, 2));
+      return S.Array(__S(898, __c28, 2));
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8367,22 +8659,22 @@ function __c28(j: number): any {
           individual_note: S.optional(S.Boolean),
           resolvable: S.optional(S.Boolean),
           resolved: S.optional(S.Boolean),
-          notes: S.optional(__S(864, __c27, 0)),
+          notes: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "APIEntitiesDiscussion" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(896, __c28, 0));
+      return S.Array(__S(960, __c30, 0));
     case 1:
-      return S.suspend(() => __S(928, __c29, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(992, __c31, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsResponse",
       });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8402,7 +8694,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8424,7 +8716,7 @@ function __c31(j: number): any {
       });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8446,15 +8738,15 @@ function __c32(j: number): any {
       });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(864, __c27, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(928, __c29, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesResponse",
       });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8476,7 +8768,7 @@ function __c34(j: number): any {
       });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8498,7 +8790,7 @@ function __c35(j: number): any {
       });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8510,14 +8802,14 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsEmailParticipant" });
     case 1:
-      return S.Array(__S(1152, __c36, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 2:
-      return S.suspend(() => __S(1153, __c36, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1217, __c38, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipantsResponse",
       });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8536,7 +8828,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8549,14 +8841,14 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesFeatureFlag" });
     case 1:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(1280, __c40, 0));
     case 2:
-      return S.suspend(() => __S(1217, __c38, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1281, __c40, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlagsResponse",
       });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8579,7 +8871,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8597,11 +8889,11 @@ function __c40(j: number): any {
           updated_at: S.optional(S.String),
           closed_at: S.optional(S.String),
           title_html: S.optional(S.String),
-          author: S.optional(__S(288, __c9, 0)),
+          author: S.optional(__S(352, __c11, 0)),
           external_author: S.optional(S.String),
-          closed_by: S.optional(__S(288, __c9, 0)),
-          work_item_type: S.optional(__S(289, __c9, 1)),
-          namespace: S.optional(__S(256, __c8, 0)),
+          closed_by: S.optional(__S(352, __c11, 0)),
+          work_item_type: S.optional(__S(353, __c11, 1)),
+          namespace: S.optional(__S(320, __c10, 0)),
           create_note_email: S.optional(S.String),
           duplicated_to_work_item_url: S.optional(S.String),
           moved_to_work_item_url: S.optional(S.String),
@@ -8609,10 +8901,10 @@ function __c40(j: number): any {
           reference: S.optional(S.String),
           web_url: S.optional(S.String),
           web_path: S.optional(S.String),
-          user_permissions: S.optional(__S(290, __c9, 2)),
+          user_permissions: S.optional(__S(354, __c11, 2)),
           user_discussions_count: S.optional(S.Number),
           has_children: S.optional(S.Boolean),
-          features: S.optional(__S(328, __c10, 8)),
+          features: S.optional(__S(394, __c12, 10)),
           link_id: S.optional(S.Number),
           link_type: S.optional(S.String),
           link_created_at: S.optional(S.String),
@@ -8620,14 +8912,14 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsLinkedWorkItem" });
     case 1:
-      return S.Array(__S(1280, __c40, 0));
+      return S.Array(__S(1344, __c42, 0));
     case 2:
-      return S.suspend(() => __S(1281, __c40, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1345, __c42, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItemsResponse",
       });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8646,7 +8938,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8655,14 +8947,14 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsLinkedResource" });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
-      return S.suspend(() => __S(1345, __c42, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1409, __c44, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResourcesResponse",
       });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8684,7 +8976,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8702,7 +8994,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8721,7 +9013,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesRequest" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8746,7 +9038,7 @@ function __c46(j: number): any {
           details_path: S.optional(S.String),
           illustration: S.optional(S.Unknown),
           favicon: S.optional(S.String),
-          action: S.optional(__S(1472, __c46, 0)),
+          action: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "DetailedStatusEntity" });
     case 2:
@@ -8754,18 +9046,18 @@ function __c46(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           compare_path: S.optional(S.String),
-          pipeline_status: S.optional(__S(1473, __c46, 1)),
+          pipeline_status: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "APIEntitiesWorkItemsFeaturesRelatedBranch" });
     case 3:
-      return S.Array(__S(1474, __c46, 2));
+      return S.Array(__S(1538, __c48, 2));
     case 4:
-      return S.suspend(() => __S(1475, __c46, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1539, __c48, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranchesResponse",
       });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8786,17 +9078,17 @@ function __c47(j: number): any {
       });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(675, __c21, 3));
+      return S.Array(__S(739, __c23, 3));
     case 1:
-      return S.suspend(() => __S(1536, __c48, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1600, __c50, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequestsResponse",
       });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8814,7 +9106,86 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DeleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest",
+      });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          text_color: S.optional(S.String),
+          description_html: S.optional(S.String),
+          color: S.optional(S.String),
+          archived: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "APIEntitiesLabelBasic" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          user: S.optional(__S(258, __c8, 2)),
+          created_at: S.optional(S.String),
+          resource_type: S.optional(S.String),
+          resource_id: S.optional(S.Number),
+          label: S.optional(__S(1696, __c53, 0)),
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "APIEntitiesResourceLabelEvent" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1697, __c53, 1));
+    case 1:
+      return S.suspend(() => __S(1728, __c54, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsResponse",
+      });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          event_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest",
+      });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8822,16 +9193,16 @@ function __c50(j: number): any {
           id: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
-          iids: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          iids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           state: S.optional(S.String.pipe(T.Query())),
-          work_item_type_ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
-          work_item_type_names: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          work_item_type_ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          work_item_type_names: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           author_username: S.optional(S.String.pipe(T.Query())),
-          assignee_usernames: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          assignee_usernames: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           assignee_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          label_name: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
-          milestone_title: S.optional(__S(416, __c13, 0).pipe(T.Query())),
+          label_name: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          milestone_title: S.optional(__S(480, __c15, 0).pipe(T.Query())),
           milestone_wildcard_id: S.optional(S.String.pipe(T.Query())),
           my_reaction_emoji: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -8916,73 +9287,73 @@ function __c50(j: number): any {
             T.Query("relative_date_filters[due_before][unit]"),
           ),
           search: S.optional(S.String.pipe(T.Query())),
-          in: S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          in: S.optional(__S(512, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
           timeframe: S.optional(S.Unknown.pipe(T.Query())),
           timeframe_start_: S.optional(S.String.pipe(T.Query("timeframe[start]"))),
           timeframe_end_: S.optional(S.String.pipe(T.Query("timeframe[end]"))),
           confidential: S.optional(S.Boolean.pipe(T.Query())),
           subscribed: S.optional(S.String.pipe(T.Query())),
-          parent_ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          parent_ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           parent_wildcard_id: S.optional(S.String.pipe(T.Query())),
           include_descendant_work_items: S.optional(S.Boolean.pipe(T.Query())),
-          release_tag: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          release_tag: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           release_tag_wildcard_id: S.optional(S.String.pipe(T.Query())),
           crm_contact_id: S.optional(S.String.pipe(T.Query())),
           crm_organization_id: S.optional(S.String.pipe(T.Query())),
           not: S.optional(S.Unknown.pipe(T.Query())),
           not_assignee_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[assignee_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[assignee_usernames]"), T.CommaDelimited()),
           ),
           not_author_username_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[author_username]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[author_username]"), T.CommaDelimited()),
           ),
           not_label_name_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
           ),
           not_milestone_title_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[milestone_title]")),
+            __S(480, __c15, 0).pipe(T.Query("not[milestone_title]")),
           ),
           not_milestone_wildcard_id_: S.optional(
             S.String.pipe(T.Query("not[milestone_wildcard_id]")),
           ),
           not_my_reaction_emoji_: S.optional(S.String.pipe(T.Query("not[my_reaction_emoji]"))),
           not_parent_ids_: S.optional(
-            __S(480, __c15, 0).pipe(T.Query("not[parent_ids]"), T.CommaDelimited()),
+            __S(544, __c17, 0).pipe(T.Query("not[parent_ids]"), T.CommaDelimited()),
           ),
           not_release_tag_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[release_tag]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[release_tag]"), T.CommaDelimited()),
           ),
           not_work_item_type_ids_: S.optional(
-            __S(480, __c15, 0).pipe(T.Query("not[work_item_type_ids]"), T.CommaDelimited()),
+            __S(544, __c17, 0).pipe(T.Query("not[work_item_type_ids]"), T.CommaDelimited()),
           ),
           not_work_item_type_names_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[work_item_type_names]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[work_item_type_names]"), T.CommaDelimited()),
           ),
           not_iteration_id_: S.optional(S.Number.pipe(T.Query("not[iteration_id]"))),
           not_iteration_wildcard_id_: S.optional(
             S.String.pipe(T.Query("not[iteration_wildcard_id]")),
           ),
           not_health_status_filter_: S.optional(
-            __S(448, __c14, 0).pipe(T.Query("not[health_status_filter]"), T.CommaDelimited()),
+            __S(512, __c16, 0).pipe(T.Query("not[health_status_filter]"), T.CommaDelimited()),
           ),
           not_weight_: S.optional(S.String.pipe(T.Query("not[weight]"))),
           or: S.optional(S.Unknown.pipe(T.Query())),
           or_assignee_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[assignee_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[assignee_usernames]"), T.CommaDelimited()),
           ),
           or_author_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[author_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[author_usernames]"), T.CommaDelimited()),
           ),
           or_label_names_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[label_names]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[label_names]"), T.CommaDelimited()),
           ),
           iteration_id: S.optional(S.Number.pipe(T.Query())),
           iteration_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          iteration_cadence_id: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          iteration_cadence_id: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           health_status_filter: S.optional(S.String.pipe(T.Query())),
           weight: S.optional(S.String.pipe(T.Query())),
           weight_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          custom_field: S.optional(__S(449, __c14, 1).pipe(T.Query())),
+          custom_field: S.optional(__S(513, __c16, 1).pipe(T.Query())),
           custom_field_custom_field_id_: S.optional(
             S.Number.pipe(T.Query("custom_field[custom_field_id]")),
           ),
@@ -8990,13 +9361,13 @@ function __c50(j: number): any {
             S.String.pipe(T.Query("custom_field[custom_field_name]")),
           ),
           custom_field_selected_option_ids_: S.optional(
-            __S(480, __c15, 0).pipe(
+            __S(544, __c17, 0).pipe(
               T.Query("custom_field[selected_option_ids]"),
               T.CommaDelimited(),
             ),
           ),
           custom_field_selected_option_values_: S.optional(
-            __S(416, __c13, 0).pipe(
+            __S(480, __c15, 0).pipe(
               T.Query("custom_field[selected_option_values]"),
               T.CommaDelimited(),
             ),
@@ -9026,7 +9397,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9045,7 +9416,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidRequest" });
   }
 }
-function __c52(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9064,7 +9435,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmojiRequest" });
   }
 }
-function __c53(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9086,7 +9457,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenRequest" });
   }
 }
-function __c54(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9107,7 +9478,7 @@ function __c54(j: number): any {
       });
   }
 }
-function __c55(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9129,7 +9500,7 @@ function __c55(j: number): any {
       });
   }
 }
-function __c56(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9150,7 +9521,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9170,7 +9541,24 @@ function __c57(j: number): any {
       });
   }
 }
-function __c58(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidRequest" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9193,7 +9581,7 @@ function __c58(j: number): any {
       });
   }
 }
-function __c59(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9215,24 +9603,7 @@ function __c59(j: number): any {
       });
   }
 }
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidRequest" });
-  }
-}
-function __c61(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9254,7 +9625,7 @@ function __c61(j: number): any {
       });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9273,7 +9644,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlagsRequest" });
   }
 }
-function __c63(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9296,7 +9667,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItemsRequest" });
   }
 }
-function __c64(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9317,7 +9688,7 @@ function __c64(j: number): any {
       });
   }
 }
-function __c65(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9339,7 +9710,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest" });
   }
 }
-function __c66(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9357,7 +9728,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c67(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9378,7 +9749,7 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9399,7 +9770,68 @@ function __c68(j: number): any {
       });
   }
 }
-function __c69(j: number): any {
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          child_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest",
+      });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsRequest",
+      });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          event_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest",
+      });
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9407,16 +9839,16 @@ function __c69(j: number): any {
           id: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
-          iids: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          iids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           state: S.optional(S.String.pipe(T.Query())),
-          work_item_type_ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
-          work_item_type_names: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          work_item_type_ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          work_item_type_names: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           author_username: S.optional(S.String.pipe(T.Query())),
-          assignee_usernames: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          assignee_usernames: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           assignee_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          label_name: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
-          milestone_title: S.optional(__S(416, __c13, 0).pipe(T.Query())),
+          label_name: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          milestone_title: S.optional(__S(480, __c15, 0).pipe(T.Query())),
           milestone_wildcard_id: S.optional(S.String.pipe(T.Query())),
           my_reaction_emoji: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -9501,73 +9933,73 @@ function __c69(j: number): any {
             T.Query("relative_date_filters[due_before][unit]"),
           ),
           search: S.optional(S.String.pipe(T.Query())),
-          in: S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          in: S.optional(__S(512, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
           timeframe: S.optional(S.Unknown.pipe(T.Query())),
           timeframe_start_: S.optional(S.String.pipe(T.Query("timeframe[start]"))),
           timeframe_end_: S.optional(S.String.pipe(T.Query("timeframe[end]"))),
           confidential: S.optional(S.Boolean.pipe(T.Query())),
           subscribed: S.optional(S.String.pipe(T.Query())),
-          parent_ids: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          parent_ids: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           parent_wildcard_id: S.optional(S.String.pipe(T.Query())),
           include_descendant_work_items: S.optional(S.Boolean.pipe(T.Query())),
-          release_tag: S.optional(__S(416, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          release_tag: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           release_tag_wildcard_id: S.optional(S.String.pipe(T.Query())),
           crm_contact_id: S.optional(S.String.pipe(T.Query())),
           crm_organization_id: S.optional(S.String.pipe(T.Query())),
           not: S.optional(S.Unknown.pipe(T.Query())),
           not_assignee_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[assignee_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[assignee_usernames]"), T.CommaDelimited()),
           ),
           not_author_username_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[author_username]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[author_username]"), T.CommaDelimited()),
           ),
           not_label_name_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
           ),
           not_milestone_title_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[milestone_title]")),
+            __S(480, __c15, 0).pipe(T.Query("not[milestone_title]")),
           ),
           not_milestone_wildcard_id_: S.optional(
             S.String.pipe(T.Query("not[milestone_wildcard_id]")),
           ),
           not_my_reaction_emoji_: S.optional(S.String.pipe(T.Query("not[my_reaction_emoji]"))),
           not_parent_ids_: S.optional(
-            __S(480, __c15, 0).pipe(T.Query("not[parent_ids]"), T.CommaDelimited()),
+            __S(544, __c17, 0).pipe(T.Query("not[parent_ids]"), T.CommaDelimited()),
           ),
           not_release_tag_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[release_tag]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[release_tag]"), T.CommaDelimited()),
           ),
           not_work_item_type_ids_: S.optional(
-            __S(480, __c15, 0).pipe(T.Query("not[work_item_type_ids]"), T.CommaDelimited()),
+            __S(544, __c17, 0).pipe(T.Query("not[work_item_type_ids]"), T.CommaDelimited()),
           ),
           not_work_item_type_names_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("not[work_item_type_names]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("not[work_item_type_names]"), T.CommaDelimited()),
           ),
           not_iteration_id_: S.optional(S.Number.pipe(T.Query("not[iteration_id]"))),
           not_iteration_wildcard_id_: S.optional(
             S.String.pipe(T.Query("not[iteration_wildcard_id]")),
           ),
           not_health_status_filter_: S.optional(
-            __S(448, __c14, 0).pipe(T.Query("not[health_status_filter]"), T.CommaDelimited()),
+            __S(512, __c16, 0).pipe(T.Query("not[health_status_filter]"), T.CommaDelimited()),
           ),
           not_weight_: S.optional(S.String.pipe(T.Query("not[weight]"))),
           or: S.optional(S.Unknown.pipe(T.Query())),
           or_assignee_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[assignee_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[assignee_usernames]"), T.CommaDelimited()),
           ),
           or_author_usernames_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[author_usernames]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[author_usernames]"), T.CommaDelimited()),
           ),
           or_label_names_: S.optional(
-            __S(416, __c13, 0).pipe(T.Query("or[label_names]"), T.CommaDelimited()),
+            __S(480, __c15, 0).pipe(T.Query("or[label_names]"), T.CommaDelimited()),
           ),
           iteration_id: S.optional(S.Number.pipe(T.Query())),
           iteration_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          iteration_cadence_id: S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          iteration_cadence_id: S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           health_status_filter: S.optional(S.String.pipe(T.Query())),
           weight: S.optional(S.String.pipe(T.Query())),
           weight_wildcard_id: S.optional(S.String.pipe(T.Query())),
-          custom_field: S.optional(__S(449, __c14, 1).pipe(T.Query())),
+          custom_field: S.optional(__S(513, __c16, 1).pipe(T.Query())),
           custom_field_custom_field_id_: S.optional(
             S.Number.pipe(T.Query("custom_field[custom_field_id]")),
           ),
@@ -9575,13 +10007,13 @@ function __c69(j: number): any {
             S.String.pipe(T.Query("custom_field[custom_field_name]")),
           ),
           custom_field_selected_option_ids_: S.optional(
-            __S(480, __c15, 0).pipe(
+            __S(544, __c17, 0).pipe(
               T.Query("custom_field[selected_option_ids]"),
               T.CommaDelimited(),
             ),
           ),
           custom_field_selected_option_values_: S.optional(
-            __S(416, __c13, 0).pipe(
+            __S(480, __c15, 0).pipe(
               T.Query("custom_field[selected_option_values]"),
               T.CommaDelimited(),
             ),
@@ -9608,7 +10040,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9627,27 +10059,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidRequest" });
   }
 }
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          child_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier: "DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest",
-      });
-  }
-}
-function __c72(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9666,7 +10078,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmojiRequest" });
   }
 }
-function __c73(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9688,7 +10100,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenRequest" });
   }
 }
-function __c74(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9709,7 +10121,7 @@ function __c74(j: number): any {
       });
   }
 }
-function __c75(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9731,7 +10143,7 @@ function __c75(j: number): any {
       });
   }
 }
-function __c76(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9752,7 +10164,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9772,92 +10184,7 @@ function __c77(j: number): any {
       });
   }
 }
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          discussion_id: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest",
-      });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          discussion_id: S.String.pipe(T.Label()),
-          note_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier:
-          "GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest",
-      });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          fields: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsRequest",
-      });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsRequest" });
-  }
-}
-function __c82(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9879,7 +10206,92 @@ function __c82(j: number): any {
       });
   }
 }
-function __c83(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          discussion_id: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest",
+      });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          discussion_id: S.String.pipe(T.Label()),
+          note_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier:
+          "GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest",
+      });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipantsRequest",
+      });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlagsRequest" });
+  }
+}
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9902,7 +10314,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItemsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9923,7 +10335,7 @@ function __c84(j: number): any {
       });
   }
 }
-function __c85(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9945,7 +10357,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest" });
   }
 }
-function __c86(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9963,7 +10375,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c87(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9984,7 +10396,7 @@ function __c87(j: number): any {
       });
   }
 }
-function __c88(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10005,7 +10417,68 @@ function __c88(j: number): any {
       });
   }
 }
-function __c89(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          note_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest",
+      });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsRequest",
+      });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          event_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventIdRequest",
+      });
+  }
+}
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10018,7 +10491,7 @@ function __c89(j: number): any {
           lock_version: S.optional(S.Number),
           work_item_type_name: S.optional(S.String),
           work_item_type_id: S.optional(S.Number),
-          features: S.optional(S.NullOr(__S(2891, __c90, 11))),
+          features: S.optional(S.NullOr(__S(3242, __c101, 10))),
           fields: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -10030,19 +10503,19 @@ function __c89(j: number): any {
       ).annotate({ identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequest" });
   }
 }
-function __c90(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          add_label_ids: S.optional(S.NullOr(__S(480, __c15, 0))),
-          remove_label_ids: S.optional(S.NullOr(__S(480, __c15, 0))),
+          add_label_ids: S.optional(S.NullOr(__S(544, __c17, 0))),
+          remove_label_ids: S.optional(S.NullOr(__S(544, __c17, 0))),
         }),
       ).annotate({ identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesLabels" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contact_ids: S.NullOr(__S(480, __c15, 0)),
+          contact_ids: S.NullOr(__S(544, __c17, 0)),
           operation_mode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
@@ -10094,7 +10567,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           time_estimate: S.optional(S.NullOr(S.String)),
-          timelog: S.optional(S.NullOr(__S(2886, __c90, 6))),
+          timelog: S.optional(S.NullOr(__S(3238, __c101, 6))),
         }),
       ).annotate({
         identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesTimeTracking",
@@ -10120,39 +10593,32 @@ function __c90(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          status_id: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesStatus" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          assignees: S.optional(S.NullOr(__S(2913, __c91, 1))),
-          labels: S.optional(S.NullOr(__S(2880, __c90, 0))),
-          milestone: S.optional(S.NullOr(__S(2914, __c91, 2))),
-          hierarchy: S.optional(S.NullOr(__S(2915, __c91, 3))),
-          start_and_due_date: S.optional(S.NullOr(__S(2916, __c91, 4))),
-          crm_contacts: S.optional(S.NullOr(__S(2881, __c90, 1))),
-          notes: S.optional(S.NullOr(__S(2882, __c90, 2))),
-          notifications: S.optional(S.NullOr(__S(2883, __c90, 3))),
-          current_user_todos: S.optional(S.NullOr(__S(2884, __c90, 4))),
-          award_emoji: S.optional(S.NullOr(__S(2885, __c90, 5))),
-          time_tracking: S.optional(S.NullOr(__S(2887, __c90, 7))),
-          color: S.optional(S.NullOr(__S(2917, __c91, 5))),
-          health_status: S.optional(S.NullOr(__S(2918, __c91, 6))),
-          iteration: S.optional(S.NullOr(__S(2919, __c91, 7))),
-          weight: S.optional(S.NullOr(__S(2920, __c91, 8))),
-          progress: S.optional(S.NullOr(__S(2888, __c90, 8))),
-          verification_status: S.optional(S.NullOr(__S(2889, __c90, 9))),
-          status: S.optional(S.NullOr(__S(2890, __c90, 10))),
-          agent_plan: S.optional(S.NullOr(__S(2921, __c91, 9))),
-          custom_fields: S.optional(S.NullOr(__S(2923, __c91, 11))),
+          description: S.optional(S.NullOr(__S(3264, __c102, 0))),
+          assignees: S.optional(S.NullOr(__S(3265, __c102, 1))),
+          labels: S.optional(S.NullOr(__S(3232, __c101, 0))),
+          milestone: S.optional(S.NullOr(__S(3266, __c102, 2))),
+          hierarchy: S.optional(S.NullOr(__S(3267, __c102, 3))),
+          start_and_due_date: S.optional(S.NullOr(__S(3268, __c102, 4))),
+          crm_contacts: S.optional(S.NullOr(__S(3233, __c101, 1))),
+          notes: S.optional(S.NullOr(__S(3234, __c101, 2))),
+          notifications: S.optional(S.NullOr(__S(3235, __c101, 3))),
+          current_user_todos: S.optional(S.NullOr(__S(3236, __c101, 4))),
+          award_emoji: S.optional(S.NullOr(__S(3237, __c101, 5))),
+          time_tracking: S.optional(S.NullOr(__S(3239, __c101, 7))),
+          color: S.optional(S.NullOr(__S(3269, __c102, 5))),
+          health_status: S.optional(S.NullOr(__S(3270, __c102, 6))),
+          iteration: S.optional(S.NullOr(__S(3271, __c102, 7))),
+          weight: S.optional(S.NullOr(__S(3272, __c102, 8))),
+          progress: S.optional(S.NullOr(__S(3240, __c101, 8))),
+          verification_status: S.optional(S.NullOr(__S(3241, __c101, 9))),
+          status: S.optional(S.NullOr(__S(3273, __c102, 9))),
+          agent_plan: S.optional(S.NullOr(__S(3274, __c102, 10))),
+          custom_fields: S.optional(S.NullOr(__S(3276, __c102, 12))),
         }),
       ).annotate({ identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeatures" });
   }
 }
-function __c91(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10165,7 +10631,7 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assignee_ids: S.NullOr(__S(480, __c15, 0)),
+          assignee_ids: S.NullOr(__S(544, __c17, 0)),
         }),
       ).annotate({
         identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesAssignees",
@@ -10226,6 +10692,13 @@ function __c91(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          status_id: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesStatus" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           content: S.optional(S.NullOr(S.String)),
           readiness_score: S.optional(S.NullOr(S.Number)),
           readiness_score_feedback: S.optional(S.NullOr(S.String)),
@@ -10233,23 +10706,23 @@ function __c91(j: number): any {
       ).annotate({
         identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesAgentPlan",
       });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           custom_field_id: S.optional(S.NullOr(S.Number)),
           text_value: S.optional(S.NullOr(S.String)),
           number_value: S.optional(S.NullOr(S.Number)),
           date_value: S.optional(S.NullOr(S.String)),
-          selected_option_ids: S.optional(S.NullOr(__S(480, __c15, 0))),
+          selected_option_ids: S.optional(S.NullOr(__S(544, __c17, 0))),
         }),
       ).annotate({
         identifier: "PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesCustomFieldsItem",
       });
-    case 11:
-      return S.Array(__S(2922, __c91, 10));
+    case 12:
+      return S.Array(__S(3275, __c102, 11));
   }
 }
-function __c92(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10262,7 +10735,7 @@ function __c92(j: number): any {
           lock_version: S.optional(S.Number),
           work_item_type_name: S.optional(S.String),
           work_item_type_id: S.optional(S.Number),
-          features: S.optional(S.NullOr(__S(2891, __c90, 11))),
+          features: S.optional(S.NullOr(__S(3242, __c101, 10))),
           fields: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -10274,7 +10747,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequest" });
   }
 }
-function __c93(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10287,7 +10760,7 @@ function __c93(j: number): any {
           lock_version: S.optional(S.Number),
           work_item_type_name: S.optional(S.String),
           work_item_type_id: S.optional(S.Number),
-          features: S.optional(S.NullOr(__S(2891, __c90, 11))),
+          features: S.optional(S.NullOr(__S(3242, __c101, 10))),
           fields: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -10299,93 +10772,67 @@ function __c93(j: number): any {
       ).annotate({ identifier: "PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequest" });
   }
 }
-function __c94(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           title: S.NullOr(S.String),
-          work_item_type_name: S.optional(S.NullOr(S.String)),
+          work_item_type_name: S.optional(S.String),
           work_item_type_id: S.optional(S.NullOr(S.Number)),
           confidential: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.NullOr(S.String)),
-          features: S.optional(S.NullOr(__S(3044, __c95, 4))),
+          features: S.optional(S.NullOr(__S(3395, __c106, 3))),
           fields: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/groups/{id}/-/work_items", code: 200 })),
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          label_ids: S.NullOr(__S(480, __c15, 0)),
+          label_ids: S.NullOr(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsRequestFeaturesLabels" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          work_items_ids: S.NullOr(__S(480, __c15, 0)),
+          work_items_ids: S.NullOr(__S(544, __c17, 0)),
           link_type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsRequestFeaturesLinkedItems" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contact_ids: S.NullOr(__S(480, __c15, 0)),
+          contact_ids: S.NullOr(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsRequestFeaturesCrmContacts" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          status_id: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsRequestFeaturesStatus" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          assignees: S.optional(S.NullOr(__S(2913, __c91, 1))),
-          labels: S.optional(S.NullOr(__S(3040, __c95, 0))),
-          milestone: S.optional(S.NullOr(__S(2914, __c91, 2))),
-          hierarchy: S.optional(S.NullOr(__S(2915, __c91, 3))),
-          start_and_due_date: S.optional(S.NullOr(__S(2916, __c91, 4))),
-          linked_items: S.optional(S.NullOr(__S(3041, __c95, 1))),
-          crm_contacts: S.optional(S.NullOr(__S(3042, __c95, 2))),
-          color: S.optional(S.NullOr(__S(2917, __c91, 5))),
-          health_status: S.optional(S.NullOr(__S(2918, __c91, 6))),
-          iteration: S.optional(S.NullOr(__S(2919, __c91, 7))),
-          weight: S.optional(S.NullOr(__S(2920, __c91, 8))),
-          status: S.optional(S.NullOr(__S(3043, __c95, 3))),
-          agent_plan: S.optional(S.NullOr(__S(2921, __c91, 9))),
-          custom_fields: S.optional(S.NullOr(__S(2923, __c91, 11))),
+          description: S.optional(S.NullOr(__S(3264, __c102, 0))),
+          assignees: S.optional(S.NullOr(__S(3265, __c102, 1))),
+          labels: S.optional(S.NullOr(__S(3392, __c106, 0))),
+          milestone: S.optional(S.NullOr(__S(3266, __c102, 2))),
+          hierarchy: S.optional(S.NullOr(__S(3267, __c102, 3))),
+          start_and_due_date: S.optional(S.NullOr(__S(3268, __c102, 4))),
+          linked_items: S.optional(S.NullOr(__S(3393, __c106, 1))),
+          crm_contacts: S.optional(S.NullOr(__S(3394, __c106, 2))),
+          color: S.optional(S.NullOr(__S(3269, __c102, 5))),
+          health_status: S.optional(S.NullOr(__S(3270, __c102, 6))),
+          iteration: S.optional(S.NullOr(__S(3271, __c102, 7))),
+          weight: S.optional(S.NullOr(__S(3272, __c102, 8))),
+          status: S.optional(S.NullOr(__S(3273, __c102, 9))),
+          agent_plan: S.optional(S.NullOr(__S(3274, __c102, 10))),
+          custom_fields: S.optional(S.NullOr(__S(3276, __c102, 12))),
         }),
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsRequestFeatures" });
   }
 }
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          note_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier: "DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest",
-      });
-  }
-}
-function __c97(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10403,7 +10850,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest" });
   }
 }
-function __c98(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10423,7 +10870,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10445,7 +10892,7 @@ function __c99(j: number): any {
       });
   }
 }
-function __c100(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10465,24 +10912,41 @@ function __c100(j: number): any {
       ).annotate({ identifier: "PostApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidRequest" });
+  }
+}
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           title: S.NullOr(S.String),
-          work_item_type_name: S.optional(S.NullOr(S.String)),
+          work_item_type_name: S.optional(S.String),
           work_item_type_id: S.optional(S.NullOr(S.Number)),
           confidential: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.NullOr(S.String)),
-          features: S.optional(S.NullOr(__S(3044, __c95, 4))),
+          features: S.optional(S.NullOr(__S(3395, __c106, 3))),
           fields: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/namespaces/{id}/-/work_items", code: 200 })),
       ).annotate({ identifier: "PostApiV4NamespacesIdDashWorkItemsRequest" });
   }
 }
-function __c102(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10502,7 +10966,7 @@ function __c102(j: number): any {
       });
   }
 }
-function __c103(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10522,7 +10986,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10545,7 +11009,7 @@ function __c104(j: number): any {
       });
   }
 }
-function __c105(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10565,41 +11029,24 @@ function __c105(j: number): any {
       ).annotate({ identifier: "PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest" });
   }
 }
-function __c106(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           title: S.NullOr(S.String),
-          work_item_type_name: S.optional(S.NullOr(S.String)),
+          work_item_type_name: S.optional(S.String),
           work_item_type_id: S.optional(S.NullOr(S.Number)),
           confidential: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.NullOr(S.String)),
-          features: S.optional(S.NullOr(__S(3044, __c95, 4))),
+          features: S.optional(S.NullOr(__S(3395, __c106, 3))),
           fields: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/projects/{id}/-/work_items", code: 200 })),
       ).annotate({ identifier: "PostApiV4ProjectsIdDashWorkItemsRequest" });
   }
 }
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidRequest" });
-  }
-}
-function __c108(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10619,7 +11066,7 @@ function __c108(j: number): any {
       });
   }
 }
-function __c109(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10639,7 +11086,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10662,7 +11109,7 @@ function __c110(j: number): any {
       });
   }
 }
-function __c111(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10682,7 +11129,27 @@ function __c111(j: number): any {
       ).annotate({ identifier: "PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest" });
   }
 }
-function __c112(j: number): any {
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          work_item_iid: S.Number.pipe(T.Label()),
+          child_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({
+        identifier: "DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest",
+      });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10702,7 +11169,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest" });
   }
 }
-function __c113(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10723,7 +11190,7 @@ function __c113(j: number): any {
       });
   }
 }
-function __c114(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10747,7 +11214,7 @@ function __c114(j: number): any {
       });
   }
 }
-function __c115(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10766,7 +11233,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c116(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10788,7 +11255,7 @@ function __c116(j: number): any {
       });
   }
 }
-function __c117(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10809,27 +11276,7 @@ function __c117(j: number): any {
       });
   }
 }
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          child_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier: "DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest",
-      });
-  }
-}
-function __c119(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10853,7 +11300,7 @@ function __c119(j: number): any {
       });
   }
 }
-function __c120(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10872,7 +11319,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
-function __c121(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10894,7 +11341,7 @@ function __c121(j: number): any {
       });
   }
 }
-function __c122(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10913,49 +11360,6 @@ function __c122(j: number): any {
       ).annotate({
         identifier: "PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest",
       });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          discussion_id: S.String.pipe(T.Label()),
-          note_id: S.Number.pipe(T.Label()),
-          body: S.optional(S.NullOr(S.String)),
-          resolved: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({
-        identifier:
-          "PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest",
-      });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          work_item_iid: S.Number.pipe(T.Label()),
-          note_id: S.Number.pipe(T.Label()),
-          body: S.String,
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

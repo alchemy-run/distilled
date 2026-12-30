@@ -82,6 +82,7 @@ await runOpenApiConvert({
           "POST /query_batch": "queryBatch",
           "POST /mutation": "mutation",
           "POST /action": "action",
+          "POST /function": "runFunction",
           "POST /run/{*functionIdentifier}": "runFunctionByPath",
         },
       },

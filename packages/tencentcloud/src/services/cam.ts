@@ -526,10 +526,17 @@ export interface DescribeUserSAMLConfigRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
+export interface IdPMetadataCertificate {
+  Fingerprint?: string | undefined;
+  NotBefore?: string | undefined;
+  NotAfter?: string | undefined;
+}
+export type IdPMetadataCertificateList = Array<IdPMetadataCertificate>;
 export interface DescribeUserSAMLConfigResponse {
   SAMLMetadata?: string | undefined;
   Status?: number | undefined;
   AuxiliaryDomain?: string | undefined;
+  Certificates?: IdPMetadataCertificateList | undefined;
   RequestId?: string | undefined;
 }
 export interface DetachGroupPolicyRequest {
@@ -608,6 +615,7 @@ export interface GroupMemberInfo {
   CreateTime?: string | undefined;
   IsReceiverOwner?: number | undefined;
   Remark?: string | null | undefined;
+  JoinTime?: string | undefined;
 }
 export type GroupMemberInfoList = Array<GroupMemberInfo>;
 export interface GetGroupResponse {
@@ -704,6 +712,7 @@ export interface GetSAMLProviderResponse {
   CreateTime?: string | undefined;
   ModifyTime?: string | undefined;
   SAMLMetadata?: string | undefined;
+  Certificates?: IdPMetadataCertificateList | undefined;
   RequestId?: string | undefined;
 }
 export interface GetSecurityLastUsedRequest {
@@ -1450,7 +1459,7 @@ export const attachUserPolicy: API.OperationMethod<
   AttachUserPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<AttachUserPolicyRequest>,
+  input: __S(720, __c45, 0) as any as S.Schema<AttachUserPolicyRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<AttachUserPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1467,8 +1476,8 @@ export const buildDataFlowAuthToken: API.OperationMethod<
   BuildDataFlowAuthTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<BuildDataFlowAuthTokenRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<BuildDataFlowAuthTokenResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<BuildDataFlowAuthTokenRequest>,
+  output: __S(930, __c58, 2) as any as S.Schema<BuildDataFlowAuthTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1484,7 +1493,7 @@ export const consumeCustomMFAToken: API.OperationMethod<
   ConsumeCustomMFATokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<ConsumeCustomMFATokenRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<ConsumeCustomMFATokenRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ConsumeCustomMFATokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1501,8 +1510,8 @@ export const createAccessKey: API.OperationMethod<
   CreateAccessKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<CreateAccessKeyRequest>,
-  output: __S(1330, __c83, 2) as any as S.Schema<CreateAccessKeyResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<CreateAccessKeyRequest>,
+  output: __S(1346, __c84, 2) as any as S.Schema<CreateAccessKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1518,8 +1527,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<CreateGroupRequest>,
-  output: __S(1505, __c94, 1) as any as S.Schema<CreateGroupResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<CreateGroupRequest>,
+  output: __S(1521, __c95, 1) as any as S.Schema<CreateGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1535,8 +1544,8 @@ export const createMessageReceiver: API.OperationMethod<
   CreateMessageReceiverError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<CreateMessageReceiverRequest>,
-  output: __S(1681, __c105, 1) as any as S.Schema<CreateMessageReceiverResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<CreateMessageReceiverRequest>,
+  output: __S(1697, __c106, 1) as any as S.Schema<CreateMessageReceiverResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2045,7 +2054,7 @@ export const detachGroupPolicy: API.OperationMethod<
   DetachGroupPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<DetachGroupPolicyRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<DetachGroupPolicyRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DetachGroupPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2062,7 +2071,7 @@ export const detachRolePolicy: API.OperationMethod<
   DetachRolePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<DetachRolePolicyRequest>,
+  input: __S(736, __c46, 0) as any as S.Schema<DetachRolePolicyRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DetachRolePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2079,7 +2088,7 @@ export const detachUserPolicy: API.OperationMethod<
   DetachUserPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<DetachUserPolicyRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<DetachUserPolicyRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DetachUserPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2096,7 +2105,7 @@ export const disableUserSSO: API.OperationMethod<
   DisableUserSSOError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DisableUserSSORequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<DisableUserSSORequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DisableUserSSOResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2113,8 +2122,8 @@ export const getAccountSummary: API.OperationMethod<
   GetAccountSummaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetAccountSummaryRequest>,
-  output: __S(769, __c48, 1) as any as S.Schema<GetAccountSummaryResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetAccountSummaryRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<GetAccountSummaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2130,8 +2139,8 @@ export const getCustomMFATokenInfo: API.OperationMethod<
   GetCustomMFATokenInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetCustomMFATokenInfoRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<GetCustomMFATokenInfoResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<GetCustomMFATokenInfoRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<GetCustomMFATokenInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2147,8 +2156,8 @@ export const getGroup: API.OperationMethod<
   GetGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetGroupRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<GetGroupResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<GetGroupRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<GetGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2164,8 +2173,8 @@ export const getPasswordRules: API.OperationMethod<
   GetPasswordRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetPasswordRulesRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<GetPasswordRulesResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<GetPasswordRulesRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<GetPasswordRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2181,8 +2190,8 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetPolicyRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<GetPolicyResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<GetPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2198,8 +2207,8 @@ export const getPolicyVersion: API.OperationMethod<
   GetPolicyVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<GetPolicyVersionRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<GetPolicyVersionResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<GetPolicyVersionRequest>,
+  output: __S(898, __c56, 2) as any as S.Schema<GetPolicyVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2215,8 +2224,8 @@ export const getRole: API.OperationMethod<
   GetRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetRoleRequest>,
-  output: __S(897, __c56, 1) as any as S.Schema<GetRoleResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<GetRoleRequest>,
+  output: __S(913, __c57, 1) as any as S.Schema<GetRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2232,8 +2241,8 @@ export const getRolePermissionBoundary: API.OperationMethod<
   GetRolePermissionBoundaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<GetRolePermissionBoundaryRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<GetRolePermissionBoundaryResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<GetRolePermissionBoundaryRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<GetRolePermissionBoundaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2249,8 +2258,8 @@ export const getSAMLProvider: API.OperationMethod<
   GetSAMLProviderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetSAMLProviderRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<GetSAMLProviderResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetSAMLProviderRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<GetSAMLProviderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2266,8 +2275,8 @@ export const getSecurityLastUsed: API.OperationMethod<
   GetSecurityLastUsedError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<GetSecurityLastUsedRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<GetSecurityLastUsedResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetSecurityLastUsedRequest>,
+  output: __S(995, __c62, 3) as any as S.Schema<GetSecurityLastUsedResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2283,8 +2292,8 @@ export const getServiceLinkedRoleDeletionStatus: API.OperationMethod<
   GetServiceLinkedRoleDeletionStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<GetServiceLinkedRoleDeletionStatusRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<GetServiceLinkedRoleDeletionStatusResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<GetServiceLinkedRoleDeletionStatusRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<GetServiceLinkedRoleDeletionStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2300,8 +2309,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<GetUserResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(1025, __c64, 1) as any as S.Schema<GetUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2317,8 +2326,8 @@ export const getUserAppId: API.OperationMethod<
   GetUserAppIdError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<GetUserAppIdRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<GetUserAppIdResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<GetUserAppIdRequest>,
+  output: __S(1041, __c65, 1) as any as S.Schema<GetUserAppIdResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2334,8 +2343,8 @@ export const getUserPermissionBoundary: API.OperationMethod<
   GetUserPermissionBoundaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<GetUserPermissionBoundaryRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<GetUserPermissionBoundaryResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<GetUserPermissionBoundaryRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<GetUserPermissionBoundaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2351,8 +2360,8 @@ export const listAccessKeys: API.OperationMethod<
   ListAccessKeysError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ListAccessKeysRequest>,
-  output: __S(1059, __c66, 3) as any as S.Schema<ListAccessKeysResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ListAccessKeysRequest>,
+  output: __S(1075, __c67, 3) as any as S.Schema<ListAccessKeysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2368,8 +2377,8 @@ export const listAccounts: API.OperationMethod<
   ListAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ListAccountsRequest>,
-  output: __S(1075, __c67, 3) as any as S.Schema<ListAccountsResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<ListAccountsRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<ListAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2385,8 +2394,8 @@ export const listAttachedGroupPolicies: API.OperationMethod<
   ListAttachedGroupPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<ListAttachedGroupPoliciesRequest>,
-  output: __S(1106, __c69, 2) as any as S.Schema<ListAttachedGroupPoliciesResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<ListAttachedGroupPoliciesRequest>,
+  output: __S(1122, __c70, 2) as any as S.Schema<ListAttachedGroupPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2402,8 +2411,8 @@ export const listAttachedRolePolicies: API.OperationMethod<
   ListAttachedRolePoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<ListAttachedRolePoliciesRequest>,
-  output: __S(1139, __c71, 3) as any as S.Schema<ListAttachedRolePoliciesResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ListAttachedRolePoliciesRequest>,
+  output: __S(1155, __c72, 3) as any as S.Schema<ListAttachedRolePoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2419,8 +2428,8 @@ export const listAttachedUserAllPolicies: API.OperationMethod<
   ListAttachedUserAllPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<ListAttachedUserAllPoliciesRequest>,
-  output: __S(1157, __c72, 5) as any as S.Schema<ListAttachedUserAllPoliciesResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ListAttachedUserAllPoliciesRequest>,
+  output: __S(1173, __c73, 5) as any as S.Schema<ListAttachedUserAllPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2436,8 +2445,8 @@ export const listAttachedUserPolicies: API.OperationMethod<
   ListAttachedUserPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ListAttachedUserPoliciesRequest>,
-  output: __S(1106, __c69, 2) as any as S.Schema<ListAttachedUserPoliciesResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<ListAttachedUserPoliciesRequest>,
+  output: __S(1122, __c70, 2) as any as S.Schema<ListAttachedUserPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2453,8 +2462,8 @@ export const listCollaborators: API.OperationMethod<
   ListCollaboratorsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ListCollaboratorsRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<ListCollaboratorsResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<ListCollaboratorsRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<ListCollaboratorsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2470,8 +2479,8 @@ export const listEntitiesForPolicy: API.OperationMethod<
   ListEntitiesForPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ListEntitiesForPolicyRequest>,
-  output: __S(1219, __c76, 3) as any as S.Schema<ListEntitiesForPolicyResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ListEntitiesForPolicyRequest>,
+  output: __S(1235, __c77, 3) as any as S.Schema<ListEntitiesForPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2487,8 +2496,8 @@ export const listGroups: API.OperationMethod<
   ListGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(1250, __c78, 2) as any as S.Schema<ListGroupsResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<ListGroupsRequest>,
+  output: __S(1266, __c79, 2) as any as S.Schema<ListGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2504,8 +2513,8 @@ export const listGroupsForUser: API.OperationMethod<
   ListGroupsForUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<ListGroupsForUserRequest>,
-  output: __S(1250, __c78, 2) as any as S.Schema<ListGroupsForUserResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<ListGroupsForUserRequest>,
+  output: __S(1266, __c79, 2) as any as S.Schema<ListGroupsForUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2521,8 +2530,8 @@ export const listPolicies: API.OperationMethod<
   ListPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(1283, __c80, 3) as any as S.Schema<ListPoliciesResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(1299, __c81, 3) as any as S.Schema<ListPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2538,8 +2547,8 @@ export const listPoliciesGrantingServiceAccess: API.OperationMethod<
   ListPoliciesGrantingServiceAccessError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<ListPoliciesGrantingServiceAccessRequest>,
-  output: __S(1304, __c81, 8) as any as S.Schema<ListPoliciesGrantingServiceAccessResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<ListPoliciesGrantingServiceAccessRequest>,
+  output: __S(1320, __c82, 8) as any as S.Schema<ListPoliciesGrantingServiceAccessResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2555,8 +2564,8 @@ export const listPolicyVersions: API.OperationMethod<
   ListPolicyVersionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<ListPolicyVersionsRequest>,
-  output: __S(1315, __c82, 3) as any as S.Schema<ListPolicyVersionsResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<ListPolicyVersionsRequest>,
+  output: __S(1331, __c83, 3) as any as S.Schema<ListPolicyVersionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2572,8 +2581,8 @@ export const listReceiver: API.OperationMethod<
   ListReceiverError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<ListReceiverRequest>,
-  output: __S(1347, __c84, 3) as any as S.Schema<ListReceiverResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<ListReceiverRequest>,
+  output: __S(1363, __c85, 3) as any as S.Schema<ListReceiverResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2589,8 +2598,8 @@ export const listSAMLProviders: API.OperationMethod<
   ListSAMLProvidersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<ListSAMLProvidersRequest>,
-  output: __S(1363, __c85, 3) as any as S.Schema<ListSAMLProvidersResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<ListSAMLProvidersRequest>,
+  output: __S(1379, __c86, 3) as any as S.Schema<ListSAMLProvidersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2606,8 +2615,8 @@ export const listUsers: API.OperationMethod<
   ListUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(1377, __c86, 1) as any as S.Schema<ListUsersResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(1393, __c87, 1) as any as S.Schema<ListUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2623,8 +2632,8 @@ export const listUsersForGroup: API.OperationMethod<
   ListUsersForGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<ListUsersForGroupRequest>,
-  output: __S(1393, __c87, 1) as any as S.Schema<ListUsersForGroupResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<ListUsersForGroupRequest>,
+  output: __S(1409, __c88, 1) as any as S.Schema<ListUsersForGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2640,8 +2649,8 @@ export const listWeChatWorkSubAccounts: API.OperationMethod<
   ListWeChatWorkSubAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<ListWeChatWorkSubAccountsRequest>,
-  output: __S(1411, __c88, 3) as any as S.Schema<ListWeChatWorkSubAccountsResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<ListWeChatWorkSubAccountsRequest>,
+  output: __S(1427, __c89, 3) as any as S.Schema<ListWeChatWorkSubAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2657,7 +2666,7 @@ export const putRolePermissionsBoundary: API.OperationMethod<
   PutRolePermissionsBoundaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<PutRolePermissionsBoundaryRequest>,
+  input: __S(1440, __c90, 0) as any as S.Schema<PutRolePermissionsBoundaryRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<PutRolePermissionsBoundaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2674,7 +2683,7 @@ export const putUserPermissionsBoundary: API.OperationMethod<
   PutUserPermissionsBoundaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<PutUserPermissionsBoundaryRequest>,
+  input: __S(1456, __c91, 0) as any as S.Schema<PutUserPermissionsBoundaryRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<PutUserPermissionsBoundaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2691,7 +2700,7 @@ export const removeUserFromGroup: API.OperationMethod<
   RemoveUserFromGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<RemoveUserFromGroupRequest>,
+  input: __S(1472, __c92, 0) as any as S.Schema<RemoveUserFromGroupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<RemoveUserFromGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2708,7 +2717,7 @@ export const setDefaultPolicyVersion: API.OperationMethod<
   SetDefaultPolicyVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<SetDefaultPolicyVersionRequest>,
+  input: __S(1488, __c93, 0) as any as S.Schema<SetDefaultPolicyVersionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<SetDefaultPolicyVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2725,7 +2734,7 @@ export const setMfaFlag: API.OperationMethod<
   SetMfaFlagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1489, __c93, 1) as any as S.Schema<SetMfaFlagRequest>,
+  input: __S(1505, __c94, 1) as any as S.Schema<SetMfaFlagRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<SetMfaFlagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2742,7 +2751,7 @@ export const tagRole: API.OperationMethod<
   TagRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<TagRoleRequest>,
+  input: __S(1536, __c96, 0) as any as S.Schema<TagRoleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<TagRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2759,7 +2768,7 @@ export const untagRole: API.OperationMethod<
   UntagRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<UntagRoleRequest>,
+  input: __S(1552, __c97, 0) as any as S.Schema<UntagRoleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UntagRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2776,7 +2785,7 @@ export const updateAccessKey: API.OperationMethod<
   UpdateAccessKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<UpdateAccessKeyRequest>,
+  input: __S(1568, __c98, 0) as any as S.Schema<UpdateAccessKeyRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateAccessKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2793,7 +2802,7 @@ export const updateAssumeRolePolicy: API.OperationMethod<
   UpdateAssumeRolePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateAssumeRolePolicyRequest>,
+  input: __S(1584, __c99, 0) as any as S.Schema<UpdateAssumeRolePolicyRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateAssumeRolePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2810,7 +2819,7 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<UpdateGroupRequest>,
+  input: __S(1600, __c100, 0) as any as S.Schema<UpdateGroupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2827,7 +2836,7 @@ export const updateOIDCConfig: API.OperationMethod<
   UpdateOIDCConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateOIDCConfigRequest>,
+  input: __S(1616, __c101, 0) as any as S.Schema<UpdateOIDCConfigRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateOIDCConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2844,7 +2853,7 @@ export const updatePasswordRules: API.OperationMethod<
   UpdatePasswordRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<UpdatePasswordRulesRequest>,
+  input: __S(1632, __c102, 0) as any as S.Schema<UpdatePasswordRulesRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdatePasswordRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2861,7 +2870,7 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<UpdatePolicyRequest>,
+  input: __S(1648, __c103, 0) as any as S.Schema<UpdatePolicyRequest>,
   output: __S(128, __c8, 0) as any as S.Schema<UpdatePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2878,7 +2887,7 @@ export const updateRoleConsoleLogin: API.OperationMethod<
   UpdateRoleConsoleLoginError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<UpdateRoleConsoleLoginRequest>,
+  input: __S(1664, __c104, 0) as any as S.Schema<UpdateRoleConsoleLoginRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateRoleConsoleLoginResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2895,7 +2904,7 @@ export const updateRoleDescription: API.OperationMethod<
   UpdateRoleDescriptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<UpdateRoleDescriptionRequest>,
+  input: __S(1680, __c105, 0) as any as S.Schema<UpdateRoleDescriptionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateRoleDescriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2912,7 +2921,7 @@ export const updateRoleSessionDuration: API.OperationMethod<
   UpdateRoleSessionDurationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<UpdateRoleSessionDurationRequest>,
+  input: __S(1712, __c107, 0) as any as S.Schema<UpdateRoleSessionDurationRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateRoleSessionDurationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2929,7 +2938,7 @@ export const updateSAMLProvider: API.OperationMethod<
   UpdateSAMLProviderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<UpdateSAMLProviderRequest>,
+  input: __S(1728, __c108, 0) as any as S.Schema<UpdateSAMLProviderRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateSAMLProviderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2946,7 +2955,7 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<UpdateUserRequest>,
+  input: __S(1744, __c109, 0) as any as S.Schema<UpdateUserRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2963,7 +2972,7 @@ export const updateUserOIDCConfig: API.OperationMethod<
   UpdateUserOIDCConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<UpdateUserOIDCConfigRequest>,
+  input: __S(1760, __c110, 0) as any as S.Schema<UpdateUserOIDCConfigRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateUserOIDCConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2980,7 +2989,7 @@ export const updateUserSAMLConfig: API.OperationMethod<
   UpdateUserSAMLConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<UpdateUserSAMLConfigRequest>,
+  input: __S(1776, __c111, 0) as any as S.Schema<UpdateUserSAMLConfigRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateUserSAMLConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3694,12 +3703,27 @@ function __c42(j: number): any {
           SAMLMetadata: S.optional(S.String),
           Status: S.optional(S.Number),
           AuxiliaryDomain: S.optional(S.String),
+          Certificates: S.optional(__S(689, __c43, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUserSAMLConfigResponse" });
   }
 }
 function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Fingerprint: S.optional(S.String),
+          NotBefore: S.optional(S.String),
+          NotAfter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdPMetadataCertificate" });
+    case 1:
+      return S.Array(__S(688, __c43, 0));
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3711,7 +3735,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DetachGroupPolicyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3723,7 +3747,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "AttachUserPolicyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3737,7 +3761,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DetachRolePolicyRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3749,7 +3773,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DetachUserPolicyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3759,7 +3783,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DisableUserSSORequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3781,7 +3805,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetAccountSummaryResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3801,7 +3825,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetCustomMFATokenInfoResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3818,13 +3842,13 @@ function __c50(j: number): any {
           GroupNum: S.optional(S.Number),
           Remark: S.optional(S.String),
           CreateTime: S.optional(S.String),
-          UserInfo: S.optional(__S(817, __c51, 1)),
+          UserInfo: S.optional(__S(833, __c52, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetGroupResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3841,13 +3865,14 @@ function __c51(j: number): any {
           CreateTime: S.optional(S.String),
           IsReceiverOwner: S.optional(S.Number),
           Remark: S.optional(S.NullOr(S.String)),
+          JoinTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GroupMemberInfo" });
     case 1:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(832, __c52, 0));
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3858,7 +3883,7 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Rules: S.optional(__S(848, __c53, 0)),
+          Rules: S.optional(__S(864, __c54, 0)),
           UpdateTime: S.optional(S.String),
           Modifier: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -3866,7 +3891,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetPasswordRulesResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3881,7 +3906,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "PassWordRule" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3907,7 +3932,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetPolicyResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3929,13 +3954,13 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PolicyVersion: S.optional(__S(881, __c55, 1)),
+          PolicyVersion: S.optional(__S(897, __c56, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPolicyVersionResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3954,7 +3979,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetRoleResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3981,13 +4006,13 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(S.NullOr(__S(913, __c57, 1))),
+          Credentials: S.optional(S.NullOr(__S(929, __c58, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BuildDataFlowAuthTokenResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4000,7 +4025,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetRolePermissionBoundaryRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4015,7 +4040,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetRolePermissionBoundaryResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4032,12 +4057,13 @@ function __c60(j: number): any {
           CreateTime: S.optional(S.String),
           ModifyTime: S.optional(S.String),
           SAMLMetadata: S.optional(S.String),
+          Certificates: S.optional(__S(689, __c43, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSAMLProviderResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4055,17 +4081,17 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "SecretIdLastUsed" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(993, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SecretIdLastUsedRows: S.optional(__S(978, __c61, 2)),
+          SecretIdLastUsedRows: S.optional(__S(994, __c62, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecurityLastUsedResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4092,7 +4118,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetServiceLinkedRoleDeletionStatusResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4119,7 +4145,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4138,7 +4164,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetUserAppIdResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4151,7 +4177,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetUserPermissionBoundaryRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4170,17 +4196,17 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "AccessKey" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(1073, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AccessKeys: S.optional(S.NullOr(__S(1058, __c66, 2))),
+          AccessKeys: S.optional(S.NullOr(__S(1074, __c67, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccessKeysResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4207,11 +4233,11 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "ListAllUser" });
     case 2:
-      return S.Array(__S(1073, __c67, 1));
+      return S.Array(__S(1089, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Users: S.optional(__S(1074, __c67, 2)),
+          Users: S.optional(__S(1090, __c68, 2)),
           Marker: S.optional(S.String),
           IsTruncated: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
@@ -4219,7 +4245,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4235,7 +4261,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ListAttachedGroupPoliciesRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4254,18 +4280,18 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "AttachPolicyInfo" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(1120, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          List: S.optional(__S(1105, __c69, 1)),
+          List: S.optional(__S(1121, __c70, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAttachedGroupPoliciesResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4278,7 +4304,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ConsumeCustomMFATokenRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4308,18 +4334,18 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "AttachedPolicyOfRole" });
     case 2:
-      return S.Array(__S(1137, __c71, 1));
+      return S.Array(__S(1153, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(1138, __c71, 2)),
+          List: S.optional(__S(1154, __c72, 2)),
           TotalNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAttachedRolePoliciesResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4347,7 +4373,7 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "AttachedUserPolicyGroupInfo" });
     case 2:
-      return S.Array(__S(1153, __c72, 1));
+      return S.Array(__S(1169, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4357,24 +4383,24 @@ function __c72(j: number): any {
           AddTime: S.optional(S.String),
           StrategyType: S.optional(S.String),
           CreateMode: S.optional(S.String),
-          Groups: S.optional(__S(1154, __c72, 2)),
+          Groups: S.optional(__S(1170, __c73, 2)),
           Deactived: S.optional(S.Number),
           DeactivedDetail: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "AttachedUserPolicy" });
     case 4:
-      return S.Array(__S(1155, __c72, 3));
+      return S.Array(__S(1171, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          PolicyList: S.optional(__S(1156, __c72, 4)),
+          PolicyList: S.optional(__S(1172, __c73, 4)),
           TotalNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAttachedUserAllPoliciesResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4389,7 +4415,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ListAttachedUserPoliciesRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4403,13 +4429,13 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          Data: S.optional(__S(1201, __c75, 1)),
+          Data: S.optional(__S(1217, __c76, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCollaboratorsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4427,10 +4453,10 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "SubAccountInfo" });
     case 1:
-      return S.Array(__S(1200, __c75, 0));
+      return S.Array(__S(1216, __c76, 0));
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4455,18 +4481,18 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "AttachEntityOfPolicy" });
     case 2:
-      return S.Array(__S(1217, __c76, 1));
+      return S.Array(__S(1233, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          List: S.optional(__S(1218, __c76, 2)),
+          List: S.optional(__S(1234, __c77, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEntitiesForPolicyResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4479,7 +4505,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ListGroupsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4491,18 +4517,18 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "GroupInfo" });
     case 1:
-      return S.Array(__S(1248, __c78, 0));
+      return S.Array(__S(1264, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          GroupInfo: S.optional(__S(1249, __c78, 1)),
+          GroupInfo: S.optional(__S(1265, __c79, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4516,7 +4542,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "ListGroupsForUserRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4551,19 +4577,19 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "StrategyInfo" });
     case 2:
-      return S.Array(__S(1281, __c80, 1));
+      return S.Array(__S(1297, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          List: S.optional(__S(1282, __c80, 2)),
+          List: S.optional(__S(1298, __c81, 2)),
           ServiceTypeList: S.optional(__S(80, __c5, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4596,7 +4622,7 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "ListGrantServiceAccessActionNode" });
     case 3:
-      return S.Array(__S(1298, __c81, 2));
+      return S.Array(__S(1314, __c82, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4607,27 +4633,27 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "ListGrantServiceAccessPolicy" });
     case 5:
-      return S.Array(__S(1300, __c81, 4));
+      return S.Array(__S(1316, __c82, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Service: S.optional(__S(1297, __c81, 1)),
-          Action: S.optional(__S(1299, __c81, 3)),
-          Policy: S.optional(__S(1301, __c81, 5)),
+          Service: S.optional(__S(1313, __c82, 1)),
+          Action: S.optional(__S(1315, __c82, 3)),
+          Policy: S.optional(__S(1317, __c82, 5)),
         }),
       ).annotate({ identifier: "ListGrantServiceAccessNode" });
     case 7:
-      return S.Array(__S(1302, __c81, 6));
+      return S.Array(__S(1318, __c82, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          List: S.optional(__S(1303, __c81, 7)),
+          List: S.optional(__S(1319, __c82, 7)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPoliciesGrantingServiceAccessResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4645,17 +4671,17 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "PolicyVersionItem" });
     case 2:
-      return S.Array(__S(1313, __c82, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Versions: S.optional(__S(1314, __c82, 2)),
+          Versions: S.optional(__S(1330, __c83, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPolicyVersionsResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4678,13 +4704,13 @@ function __c83(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AccessKey: S.optional(S.NullOr(__S(1329, __c83, 1))),
+          AccessKey: S.optional(S.NullOr(__S(1345, __c84, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAccessKeyResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4711,18 +4737,18 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "Receiver" });
     case 2:
-      return S.Array(__S(1345, __c84, 1));
+      return S.Array(__S(1361, __c85, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Receivers: S.optional(__S(1346, __c84, 2)),
+          Receivers: S.optional(__S(1362, __c85, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReceiverResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4740,18 +4766,18 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "SAMLProviderInfo" });
     case 2:
-      return S.Array(__S(1361, __c85, 1));
+      return S.Array(__S(1377, __c86, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SAMLProviderSet: S.optional(__S(1362, __c85, 2)),
+          SAMLProviderSet: S.optional(__S(1378, __c86, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSAMLProvidersResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4762,13 +4788,13 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1201, __c75, 1)),
+          Data: S.optional(__S(1217, __c76, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4783,13 +4809,13 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalNum: S.optional(S.Number),
-          UserInfo: S.optional(__S(817, __c51, 1)),
+          UserInfo: S.optional(__S(833, __c52, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUsersForGroupResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4817,18 +4843,18 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "WeChatWorkSubAccount" });
     case 2:
-      return S.Array(__S(1409, __c88, 1));
+      return S.Array(__S(1425, __c89, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1410, __c88, 2)),
+          Data: S.optional(__S(1426, __c89, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWeChatWorkSubAccountsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4843,7 +4869,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "PutRolePermissionsBoundaryRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4857,7 +4883,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "PutUserPermissionsBoundaryRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4868,7 +4894,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "RemoveUserFromGroupRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4882,7 +4908,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "SetDefaultPolicyVersionRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4896,14 +4922,14 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           OpUin: S.optional(S.Number),
-          LoginFlag: S.optional(__S(1488, __c93, 0)),
-          ActionFlag: S.optional(__S(1488, __c93, 0)),
+          LoginFlag: S.optional(__S(1504, __c94, 0)),
+          ActionFlag: S.optional(__S(1504, __c94, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cam", version: "2019-01-16", action: "SetMfaFlag" })),
       ).annotate({ identifier: "SetMfaFlagRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4922,7 +4948,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateGroupResponse" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4935,7 +4961,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "TagRoleRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4948,7 +4974,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UntagRoleRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4961,7 +4987,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateAccessKeyRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4976,7 +5002,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateAssumeRolePolicyRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4989,7 +5015,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5005,18 +5031,18 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateOIDCConfigRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Rules: __S(848, __c53, 0),
+          Rules: __S(864, __c54, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cam", version: "2019-01-16", action: "UpdatePasswordRules" })),
       ).annotate({ identifier: "UpdatePasswordRulesRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5031,7 +5057,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5046,7 +5072,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateRoleConsoleLoginRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5061,7 +5087,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateRoleDescriptionRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5085,7 +5111,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CreateMessageReceiverResponse" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5100,7 +5126,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateRoleSessionDurationRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5113,7 +5139,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdateSAMLProviderRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5131,7 +5157,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5153,7 +5179,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateUserOIDCConfigRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

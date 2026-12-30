@@ -427,9 +427,9 @@ export interface SharedAccessSignatureAuthorizationRuleAccessRightsDescription {
   /** Name of the key. */
   keyName: string;
   /** Primary SAS key value. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary SAS key value. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Rights that this key has. */
   rights: AccessRightsDescription | (string & {});
 }
@@ -2402,8 +2402,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           keyName: S.String,
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           rights: S.String,
         }),
       ).annotate({ identifier: "SharedAccessSignatureAuthorizationRuleAccessRightsDescription" });

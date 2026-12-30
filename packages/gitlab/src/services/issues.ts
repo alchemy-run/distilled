@@ -520,7 +520,7 @@ export interface GetIssuesRequest {
   epic_id?: GetIssuesRequestEpicId | undefined;
   /** The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only. */
   health_status?: GetIssuesRequestHealthStatus | (string & {}) | undefined;
-  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
+  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project's group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
   iteration_id?: GetIssuesRequestIterationId | undefined;
   /** Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`. */
   iteration_title?: string | undefined;
@@ -618,7 +618,7 @@ export interface GetIssuesStatisticsRequest {
   epic_id?: GetIssuesStatisticsRequestEpicId | undefined;
   /** The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only. */
   health_status?: GetIssuesStatisticsRequestHealthStatus | (string & {}) | undefined;
-  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
+  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project's group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
   iteration_id?: GetIssuesStatisticsRequestIterationId | undefined;
   /** Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`. */
   iteration_title?: string | undefined;

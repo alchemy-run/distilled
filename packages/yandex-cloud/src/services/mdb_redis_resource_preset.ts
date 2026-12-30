@@ -40,13 +40,13 @@ export interface GetResourcePresetResponse {
   /** IDs of the availability zones where the resource preset is available. */
   zoneIds: StringList;
   /** RAM volume for a Valkey host created with the preset, in bytes. */
-  memory: string;
+  memory: bigint;
   /** Number of CPU cores for a Valkey host created with the preset. */
-  cores: string;
+  cores: bigint;
 }
 export interface ListResourcePresetsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListResourcePresetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListResourcePresetsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -57,9 +57,9 @@ export interface ResourcePreset {
   /** IDs of the availability zones where the resource preset is available. */
   zoneIds: StringList;
   /** RAM volume for a Valkey host created with the preset, in bytes. */
-  memory: string;
+  memory: bigint;
   /** Number of CPU cores for a Valkey host created with the preset. */
-  cores: string;
+  cores: bigint;
 }
 export type ResourcePresetList = Array<ResourcePreset>;
 export interface ListResourcePresetsResponse {
@@ -139,10 +139,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          zoneIds: __S(4, __c1, 0),
-          memory: S.String,
-          cores: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneIds: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetResourcePresetResponse" });
   }
@@ -152,7 +152,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -168,8 +168,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourcePresets: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          resourcePresets: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcePresetsResponse" });
   }

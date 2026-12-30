@@ -1,0 +1,26 @@
+{
+  "description": "PUT /orgs/{org}/seats answers 202 with `pendingSeats` and `paymentUrl` when the card needs a confirmation (spec, setOrganizationSeats 202 response). Convert reads only the 200 body, so the response had no payment link to open.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#SetOrganizationSeatsResponse/members/pendingSeats",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "The seat count that waits for a card confirmation. Set when the card needs one."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#SetOrganizationSeatsResponse/members/paymentUrl",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The page that confirms the pending payment. Set when the card needs a confirmation.",
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Type the rate limit rejections of createRuleForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rulesets#CreateZoneRulesetRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        }
+      ]
+    }
+  ]
+}

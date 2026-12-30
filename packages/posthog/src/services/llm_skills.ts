@@ -62,7 +62,7 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+/** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
 export type CreateLlmSkillRequestAllowedToolsList = Array<string>;
 /** Arbitrary key-value metadata. */
 export type CreateLlmSkillRequestMetadataMap = { [key: string]: unknown | undefined };
@@ -91,7 +91,7 @@ export interface CreateLlmSkillRequest {
   license?: string | undefined;
   /** Environment requirements (intended product, system packages, network access, etc.). */
   compatibility?: string | undefined;
-  /** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+  /** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
   allowed_tools?: CreateLlmSkillRequestAllowedToolsList | undefined;
   /** Arbitrary key-value metadata. */
   metadata?: CreateLlmSkillRequestMetadataMap | undefined;
@@ -102,7 +102,7 @@ export interface CreateLlmSkillRequest {
   /** Optional note on where this skill came from, such as written from scratch or ported from another skill. Stored on version 1 and shown in the version history. */
   version_description?: string | undefined;
 }
-/** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+/** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
 export type LLMSkillAllowedToolsList = Array<string>;
 /** Arbitrary key-value metadata. */
 export type LLMSkillMetadataMap = { [key: string]: unknown | undefined };
@@ -185,7 +185,7 @@ export interface LLMSkill {
   license?: string | undefined;
   /** Environment requirements (intended product, system packages, network access, etc.). */
   compatibility?: string | undefined;
-  /** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+  /** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
   allowed_tools?: LLMSkillAllowedToolsList | undefined;
   /** Arbitrary key-value metadata. */
   metadata?: LLMSkillMetadataMap | undefined;
@@ -415,7 +415,7 @@ export interface ListLlmSkillsRequest {
   /** Optional substring filter applied to skill names and descriptions. */
   search?: string | undefined;
 }
-/** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+/** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
 export type LLMSkillListAllowedToolsList = Array<string>;
 /** Arbitrary key-value metadata. */
 export type LLMSkillListMetadataMap = { [key: string]: unknown | undefined };
@@ -436,7 +436,7 @@ export interface LLMSkillList {
   license?: string | undefined;
   /** Environment requirements (intended product, system packages, network access, etc.). */
   compatibility?: string | undefined;
-  /** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+  /** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
   allowed_tools?: LLMSkillListAllowedToolsList | undefined;
   /** Arbitrary key-value metadata. */
   metadata?: LLMSkillListMetadataMap | undefined;
@@ -675,7 +675,7 @@ export interface LLMSkillEditOperation {
 }
 /** List of find/replace operations to apply to the current skill body. Each edit's 'old' text must match exactly once. Edits are applied sequentially. Mutually exclusive with body. */
 export type UpdateLlmSkillsNamePartialRequestEditsList = Array<LLMSkillEditOperation>;
-/** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+/** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
 export type UpdateLlmSkillsNamePartialRequestAllowedToolsList = Array<string>;
 /** Arbitrary key-value metadata. */
 export type UpdateLlmSkillsNamePartialRequestMetadataMap = { [key: string]: unknown | undefined };
@@ -707,7 +707,7 @@ export interface UpdateLlmSkillsNamePartialRequest {
   license?: string | undefined;
   /** Environment requirements. */
   compatibility?: string | undefined;
-  /** Tools the skill asks to use. Tool names cannot contain whitespace. A harness that reads the skill from a file (zip export, git marketplace, a content=full bundle) treats the list as pre-approved. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
+  /** Tools the skill asks to use. Tool names cannot contain whitespace. The list is a request, not a grant. A skill file (zip export, git marketplace, a content=full bundle) carries it as metadata.requested-tools, which no harness pre-approves. A harness that loads the skill over MCP, including the default content=stub bundle, ignores the list until the user approves that grant. */
   allowed_tools?: UpdateLlmSkillsNamePartialRequestAllowedToolsList | undefined;
   /** Arbitrary key-value metadata. */
   metadata?: UpdateLlmSkillsNamePartialRequestMetadataMap | undefined;

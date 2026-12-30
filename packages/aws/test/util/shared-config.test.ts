@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import {
@@ -10,6 +11,23 @@ import {
   loadSharedConfigFiles,
   parseKnownFiles,
 } from "../../src/util/shared-config.ts";
+
+// These tests change process.env between cases, and Effect's default
+// ConfigProvider reads it once, so each run gets a provider over the
+// environment as it is now.
+const withCurrentEnv = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.suspend(() =>
+    effect.pipe(
+      Effect.provideService(
+        ConfigProvider.ConfigProvider,
+        ConfigProvider.fromEnv({ env: { ...process.env } as Record<string, string> }),
+      ),
+    ),
+  );
+const runSyncWithEnv = <A, E>(effect: Effect.Effect<A, E>) =>
+  Effect.runSync(withCurrentEnv(effect));
+const runPromiseWithEnv = <A, E>(effect: Effect.Effect<A, E>) =>
+  Effect.runPromise(withCurrentEnv(effect));
 
 const ENV_KEYS = [
   "HOME",
@@ -22,9 +40,9 @@ const ENV_KEYS = [
 
 let home: string;
 
-const load = () => Effect.runPromise(loadSharedConfigFiles);
-const known = () => Effect.runPromise(parseKnownFiles);
-const loadError = () => Effect.runPromise(Effect.flip(loadSharedConfigFiles));
+const load = () => runPromiseWithEnv(loadSharedConfigFiles);
+const known = () => runPromiseWithEnv(parseKnownFiles);
+const loadError = () => runPromiseWithEnv(Effect.flip(loadSharedConfigFiles));
 const saved: Record<string, string | undefined> = {};
 
 const write = (name: "config" | "credentials", contents: string) => {
@@ -51,26 +69,26 @@ afterEach(() => {
 
 describe("paths", () => {
   test("default to ~/.aws", () => {
-    expect(Effect.runSync(getHomeDir())).toBe(home);
-    expect(Effect.runSync(getConfigFilepath())).toBe(join(home, ".aws", "config"));
-    expect(Effect.runSync(getCredentialsFilepath())).toBe(join(home, ".aws", "credentials"));
+    expect(runSyncWithEnv(getHomeDir())).toBe(home);
+    expect(runSyncWithEnv(getConfigFilepath())).toBe(join(home, ".aws", "config"));
+    expect(runSyncWithEnv(getCredentialsFilepath())).toBe(join(home, ".aws", "credentials"));
   });
 
   test("the environment overrides both files", () => {
     process.env.AWS_CONFIG_FILE = "/etc/aws/config";
     process.env.AWS_SHARED_CREDENTIALS_FILE = "/etc/aws/credentials";
-    expect(Effect.runSync(getConfigFilepath())).toBe("/etc/aws/config");
-    expect(Effect.runSync(getCredentialsFilepath())).toBe("/etc/aws/credentials");
+    expect(runSyncWithEnv(getConfigFilepath())).toBe("/etc/aws/config");
+    expect(runSyncWithEnv(getCredentialsFilepath())).toBe("/etc/aws/credentials");
   });
 
   test("the Windows spellings stand in for HOME", () => {
     delete process.env.HOME;
     process.env.USERPROFILE = "C:\\Users\\jane";
-    expect(Effect.runSync(getHomeDir())).toBe("C:\\Users\\jane");
+    expect(runSyncWithEnv(getHomeDir())).toBe("C:\\Users\\jane");
     delete process.env.USERPROFILE;
     process.env.HOMEDRIVE = "D:\\";
     process.env.HOMEPATH = "Users\\jane";
-    expect(Effect.runSync(getHomeDir())).toBe("D:\\Users\\jane");
+    expect(runSyncWithEnv(getHomeDir())).toBe("D:\\Users\\jane");
   });
 });
 

@@ -1,0 +1,41 @@
+{
+  "description": "The spec describes a stream event as `{ data }` (Messages: `{ event, data }`), the Speakeasy form of a Server-Sent Event (https://openrouter.ai/openapi.json). `data` is the message itself: the chunk of a chat completion, the event of a response. In Messages the event's name repeats `data.type`, as in Anthropic's API (the example has `event: \"content_block_delta\"` beside `data.type: \"content_block_delta\"`). So each operation streams its `data`, the shape the OpenAI SDK gives.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#SendChatCompletionRequest/traits/com.distilled.openapi#streamWhen/items",
+      "value": "com.openrouter.api#ChatStreamChunk"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#SendChatCompletionRequest/traits/com.distilled.openapi#streamWhen/envelope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#CreateImages/traits/com.distilled.openapi#streamWhen/items",
+      "value": "com.openrouter.api#ImageStreamingResponseData"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#CreateImages/traits/com.distilled.openapi#streamWhen/envelope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#CreateMessages/traits/com.distilled.openapi#streamWhen/items",
+      "value": "com.openrouter.api#MessagesStreamEvents"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#CreateMessages/traits/com.distilled.openapi#streamWhen/envelope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#CreateResponses/traits/com.distilled.openapi#streamWhen/items",
+      "value": "com.openrouter.api#StreamEvents"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#CreateResponses/traits/com.distilled.openapi#streamWhen/envelope"
+    }
+  ]
+}

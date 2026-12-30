@@ -239,6 +239,14 @@ export class TokenNotFound
 /** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
 export type PatchPoolsNotificationEmail = "";
 export interface BulkEditLoadBalancerPoolsRequest {
+  /** Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided. */
+  page?: number | undefined;
+  /** Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided. */
+  limit?: number | undefined;
+  /** Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page. */
+  offset?: number | undefined;
   /** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
   notificationEmail?: PatchPoolsNotificationEmail | (string & {}) | undefined;
 }
@@ -2068,7 +2076,16 @@ export type ListLoadBalancerMonitorReferencesResponseResult =
   Array<ListLoadBalancerMonitorReferencesResponseResultItem>;
 export type ListLoadBalancerMonitorReferencesResponse =
   ListLoadBalancerMonitorReferencesResponseResult;
-export interface ListLoadBalancerMonitorsRequest {}
+export interface ListLoadBalancerMonitorsRequest {
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
+}
 export interface LoadBalancingMonitor {
   /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | null | undefined;
@@ -2107,7 +2124,11 @@ export interface LoadBalancingMonitor {
   modifiedOn?: string | null | undefined;
 }
 export type ListLoadBalancerMonitorsResponseResult = Array<LoadBalancingMonitor>;
-export type ListLoadBalancerMonitorsResponse = ListLoadBalancerMonitorsResponseResult;
+export interface ListLoadBalancerMonitorsResponse {
+  result: ListLoadBalancerMonitorsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListLoadBalancerPoolReferencesRequest {
   poolId: string;
 }
@@ -2123,11 +2144,23 @@ export type ListLoadBalancerPoolReferencesResponseResult =
   Array<ListLoadBalancerPoolReferencesResponseResultItem>;
 export type ListLoadBalancerPoolReferencesResponse = ListLoadBalancerPoolReferencesResponseResult;
 export interface ListLoadBalancerPoolsRequest {
+  /** Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records. */
+  page?: number | undefined;
+  /** Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records. */
+  limit?: number | undefined;
+  /** Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. */
+  offset?: number | undefined;
   /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | undefined;
 }
 export type ListLoadBalancerPoolsResponseResult = Array<LoadBalancingPool>;
-export type ListLoadBalancerPoolsResponse = ListLoadBalancerPoolsResponseResult;
+export interface ListLoadBalancerPoolsResponse {
+  result: ListLoadBalancerPoolsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListLoadBalancerRegionsRequest {
   /** Two-letter subdivision code followed in ISO 3166-2. */
   subdivisionCode?: string | undefined;
@@ -2136,6 +2169,10 @@ export interface ListLoadBalancerRegionsRequest {
 }
 export type ListLoadBalancerRegionsResponse = unknown;
 export interface ListLoadBalancingAnalyticsEventsRequest {
+  /** Page number of health events, starting at 1. */
+  page?: number | undefined;
+  /** Number of health events per page. */
+  perPage?: number | undefined;
   /** End date and time of requesting data period in the ISO8601 format. */
   until?: string | undefined;
   /** The name for the pool to filter. */
@@ -2174,8 +2211,11 @@ export interface LoadBalancingAnalytics {
   timestamp?: string | null | undefined;
 }
 export type ListLoadBalancingAnalyticsEventsResponseResult = Array<LoadBalancingAnalytics>;
-export type ListLoadBalancingAnalyticsEventsResponse =
-  ListLoadBalancingAnalyticsEventsResponseResult;
+export interface ListLoadBalancingAnalyticsEventsResponse {
+  result: ListLoadBalancingAnalyticsEventsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 /** Field to order memberships by. */
 export type ListMembershipsRequestOrder = "id" | "account.name" | "status";
 /** Direction to order memberships. */
@@ -2377,6 +2417,7 @@ export interface LegacyTenant {
   /** Which top-level dashboard experiences to render for this tenant; both may be true. */
   uiFlags: LegacyTenantUiFlags;
 }
+/** Tenants in which the authenticated user has direct membership. */
 export type ListTenantsResponseResult = Array<LegacyTenant>;
 export interface ListTenantsResponse {
   result: ListTenantsResponseResult;
@@ -2772,7 +2813,7 @@ export const bulkEditLoadBalancerPools: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<BulkEditLoadBalancerPoolsRequest>,
-  output: __S(2498, __c78, 2) as any as S.Schema<BulkEditLoadBalancerPoolsResponse>,
+  output: __S(2433, __c76, 1) as any as S.Schema<BulkEditLoadBalancerPoolsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3490,21 +3531,32 @@ export const listLoadBalancerMonitorReferences: API.OperationMethod<
 
 export type ListLoadBalancerMonitorsError = CloudflareOpError;
 /** List Monitors List configured monitors for a user. */
-export const listLoadBalancerMonitors: API.OperationMethod<
+export const listLoadBalancerMonitors: API.PaginatedOperationMethod<
   ListLoadBalancerMonitorsRequest,
   ListLoadBalancerMonitorsResponse,
   ListLoadBalancerMonitorsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListLoadBalancerMonitorsRequest>,
-  output: __S(1827, __c57, 3) as any as S.Schema<ListLoadBalancerMonitorsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListLoadBalancerMonitors",
-}));
+  CloudflareOpContext,
+  LoadBalancingMonitor
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1824, __c57, 0) as any as S.Schema<ListLoadBalancerMonitorsRequest>,
+    output: __S(1827, __c57, 3) as any as S.Schema<ListLoadBalancerMonitorsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListLoadBalancerMonitors",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListLoadBalancerPoolReferencesError = CloudflareOpError;
 /** List Pool References Get the list of resources that reference the provided pool. */
@@ -3526,21 +3578,32 @@ export const listLoadBalancerPoolReferences: API.OperationMethod<
 
 export type ListLoadBalancerPoolsError = CloudflareOpError;
 /** List Pools List configured pools. */
-export const listLoadBalancerPools: API.OperationMethod<
+export const listLoadBalancerPools: API.PaginatedOperationMethod<
   ListLoadBalancerPoolsRequest,
   ListLoadBalancerPoolsResponse,
   ListLoadBalancerPoolsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListLoadBalancerPoolsRequest>,
-  output: __S(2498, __c78, 2) as any as S.Schema<ListLoadBalancerPoolsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListLoadBalancerPools",
-}));
+  CloudflareOpContext,
+  LoadBalancingPool
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1888, __c59, 0) as any as S.Schema<ListLoadBalancerPoolsRequest>,
+    output: __S(1889, __c59, 1) as any as S.Schema<ListLoadBalancerPoolsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListLoadBalancerPools",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListLoadBalancerRegionsError = CloudflareOpError;
 /** List Regions List all region mappings in the user context. */
@@ -3562,21 +3625,32 @@ export const listLoadBalancerRegions: API.OperationMethod<
 
 export type ListLoadBalancingAnalyticsEventsError = CloudflareOpError;
 /** List Healthcheck Events List origin health changes. */
-export const listLoadBalancingAnalyticsEvents: API.OperationMethod<
+export const listLoadBalancingAnalyticsEvents: API.PaginatedOperationMethod<
   ListLoadBalancingAnalyticsEventsRequest,
   ListLoadBalancingAnalyticsEventsResponse,
   ListLoadBalancingAnalyticsEventsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListLoadBalancingAnalyticsEventsRequest>,
-  output: __S(1957, __c61, 5) as any as S.Schema<ListLoadBalancingAnalyticsEventsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListLoadBalancingAnalyticsEvents",
-}));
+  CloudflareOpContext,
+  LoadBalancingAnalytics
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1952, __c61, 0) as any as S.Schema<ListLoadBalancingAnalyticsEventsRequest>,
+    output: __S(1957, __c61, 5) as any as S.Schema<ListLoadBalancingAnalyticsEventsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListLoadBalancingAnalyticsEvents",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListMembershipsError = CloudflareOpError;
 /** List Memberships List memberships of accounts the user can access. */
@@ -5351,7 +5425,12 @@ function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({})
+        S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        })
           .pipe(T.Http({ method: "GET", uri: "/user/load_balancers/monitors", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoadBalancerMonitorsRequest" });
@@ -5383,7 +5462,10 @@ function __c57(j: number): any {
       return S.Array(__S(1825, __c57, 1));
     case 3:
       return S.suspend(() =>
-        __S(1826, __c57, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(1826, __c57, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoadBalancerMonitorsResponse" });
   }
 }
@@ -5410,11 +5492,22 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
           monitor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/user/load_balancers/pools", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoadBalancerPoolsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(2497, __c78, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerPoolsResponse" });
   }
 }
 function __c60(j: number): any {
@@ -5435,6 +5528,8 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           until: S.optional(S.String.pipe(T.Query())),
           poolName: S.optional(S.String.pipe(T.Query("pool_name"))),
           originHealthy: S.optional(S.Boolean.pipe(T.Query("origin_healthy"))),
@@ -5473,7 +5568,10 @@ function __c61(j: number): any {
       return S.Array(__S(1955, __c61, 3));
     case 5:
       return S.suspend(() =>
-        __S(1956, __c61, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(1956, __c61, 4).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoadBalancingAnalyticsEventsResponse" });
   }
 }
@@ -5954,11 +6052,19 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
           notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/user/load_balancers/pools", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkEditLoadBalancerPoolsRequest" });
+    case 1:
+      return S.suspend(() =>
+        __S(2497, __c78, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkEditLoadBalancerPoolsResponse" });
   }
 }
 function __c77(j: number): any {
@@ -6050,10 +6156,6 @@ function __c78(j: number): any {
       ).annotate({ identifier: "LoadBalancingPool" });
     case 1:
       return S.Array(__S(2496, __c78, 0));
-    case 2:
-      return S.suspend(() =>
-        __S(2497, __c78, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkEditLoadBalancerPoolsResponse" });
   }
 }
 function __c79(j: number): any {

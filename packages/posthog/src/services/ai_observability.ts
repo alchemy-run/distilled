@@ -116,7 +116,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -683,6 +683,10 @@ export interface NumericScorePassingRule {
   /** Finite passing threshold within any configured score bounds. */
   threshold: number;
 }
+/** * `higher_is_better` - Higher is better * `lower_is_better` - Lower is better */
+export type NumericScoreDefinitionConfigSerializerDirectionEnum =
+  | "higher_is_better"
+  | "lower_is_better";
 export interface NumericScoreDefinitionConfig {
   /** Optional inclusive minimum score. */
   min?: number | null | undefined;
@@ -692,6 +696,8 @@ export interface NumericScoreDefinitionConfig {
   step?: number | null | undefined;
   /** Optional passing rule. Omit or set null for neutral scores. Each scorer version keeps its own rule. */
   passing_rule?: NumericScorePassingRule | null | undefined;
+  /** Optional direction for comparing scores without a passing rule. The passing rule's operator wins when both are set. Omit for neutral comparisons. * `higher_is_better` - Higher is better * `lower_is_better` - Lower is better */
+  direction?: NumericScoreDefinitionConfigSerializerDirectionEnum | (string & {}) | undefined;
 }
 export interface BooleanScoreDefinitionConfig {
   /** Whether true means failure. False, omitted, or null means true passes in offline evaluations. */
@@ -1896,6 +1902,7 @@ export interface GetAiObservabilityPatternEvaluationRequest {
   timestamp: string;
 }
 export type PatternEvaluationMetricEnum = "pass" | "negative" | "mean" | "category";
+export type PatternEvaluationTargetEnum = "generation" | "trace" | "session";
 export interface PatternCategory {
   key: string;
   label: string;
@@ -1921,6 +1928,9 @@ export interface PatternEvaluation {
   id: string;
   name: string;
   metric: PatternEvaluationMetricEnum;
+  target: PatternEvaluationTargetEnum;
+  scoreMin: number | null;
+  scoreMax: number | null;
   categories: PatternEvaluationCategoriesList;
   /** One result per pattern and category, including zero coverage. */
   results: PatternEvaluationResultsList;
@@ -2426,6 +2436,7 @@ export interface TraceEvaluationResult {
   label: string;
   /** The numeric result of a numeric evaluation, null for every other type. */
   score: number | null;
+  /** The evaluator's reasoning. For a skipped run, why it was skipped, in a fixed message when the run's own could quote the provider, the judge or the data. */
   reasoning: string | null;
   timestamp: string;
   isBackfill: boolean;
@@ -7942,6 +7953,9 @@ function __c73(j: number): any {
           id: S.String,
           name: S.String,
           metric: S.String,
+          target: S.String,
+          scoreMin: S.NullOr(S.Number),
+          scoreMax: S.NullOr(S.Number),
           categories: __S(2338, __c73, 2),
           results: __S(2340, __c73, 4),
         }),

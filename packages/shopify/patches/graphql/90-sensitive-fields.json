@@ -1,0 +1,39 @@
+{
+  "description": "Mark credential, gift-card redemption code, and single-use account activation URL fields sensitive so output values come back as Redacted<string> and secret inputs require Redacted<string>. Unmark QueryRoot.appByKey(apiKey), which takes an app's public client ID rather than a secret.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/types/DelegateAccessToken/fields/accessToken/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/StorefrontAccessToken/fields/accessToken/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/GiftCardCreatePayload/fields/giftCardCode/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CustomerGenerateAccountActivationUrlPayload/fields/accountActivationUrl/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/GiftCardCreateInput/inputFields/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/ExchangeLineItemInput/inputFields/giftCardCodes/sensitive",
+      "value": true
+    },
+    {
+      "op": "remove",
+      "path": "/types/QueryRoot/fields/appByKey/args/apiKey/sensitive"
+    }
+  ]
+}
