@@ -51354,7 +51354,7 @@ export type CaseSortableField = "created_at" | "priority" | "status";
 export interface SearchCasesRequest {
   /** Number of items to return per page. The maximum allowed value is 100. */
   page_size_?: number | undefined;
-  /** Specific page number to return. */
+  /** Page number to return, starting at 1. */
   page_number_?: number | undefined;
   /** Specify which field to sort */
   sort_field_?: CaseSortableField | (string & {}) | undefined;
