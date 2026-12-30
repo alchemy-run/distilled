@@ -44,6 +44,7 @@ export * as deployResources from "./deploy_resources.ts";
 export * as discussions from "./discussions.ts";
 export * as doraMetrics from "./dora_metrics.ts";
 export * as draftNotes from "./draft_notes.ts";
+export * as encryptionKeyRotations from "./encryption_key_rotations.ts";
 export * as enterpriseUsers from "./enterprise_users.ts";
 export * as environments from "./environments.ts";
 export * as epics from "./epics.ts";

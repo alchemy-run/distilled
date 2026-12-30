@@ -96,7 +96,7 @@ export interface GetApiV4GroupsIdDashSearchRequest {
   target_branch?: string | undefined;
   /** Filter by author username. A username that matches no user is ignored. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
   author_username?: string | undefined;
-  /** Filter by label name. A result must carry every name that resolves to an existing label; names that match no label are ignored. Maximum 30 names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
+  /** Filter by label name. Maximum 30 names. For the `issues` and `work_items` scopes, a result must carry every name, and a name that matches no label returns no results. Use `None` to return results with no labels, or `Any` to return results with at least one label. Other names are ignored when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*` to match any label in that scope. For the `merge_requests` scope, a result must carry every name that resolves to an existing label, names that match no label are ignored, and `None`, `Any`, and `::*` wildcards are treated as literal label names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
   label_name?: GetApiV4GroupsIdDashSearchRequestLabelNameList | undefined;
   /** Filter out results matching the parameters supplied. Supplying a filter together with its negation matches either condition, which widens the result set. */
   not?: unknown | undefined;
@@ -182,7 +182,7 @@ export interface APIEntitiesCommitDetail {
   extended_trailers?: unknown | undefined;
   /** URL to view the commit in the GitLab UI. */
   web_url?: string | undefined;
-  /** Number of lines added and deleted in the commit, and their total. Returned only when `stats` is `true`, which is the default where the endpoint supports it. */
+  /** Number of lines added and deleted in the commit, and their total. Returned only when `stats` is `true`, which is the default where the endpoint supports it. Omitted if the statistics cannot be loaded, for example because of a timeout on a large commit. */
   stats?: APIEntitiesCommitStats | undefined;
   /** Status of the latest pipeline for the commit. */
   status?: string | undefined;
@@ -259,6 +259,7 @@ export interface APIEntitiesNote {
   noteable_type?: string | undefined;
   /** ID of the project the note belongs to. */
   project_id?: number | undefined;
+  /** SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests. */
   commit_id?: string | undefined;
   /** Position of the note in the diff. Returned only for diff notes. */
   position?: unknown | undefined;
@@ -272,16 +273,22 @@ export interface APIEntitiesNote {
   resolved_at?: string | undefined;
   /** Suggestions in the note. Returned only for diff notes on merge requests. */
   suggestions?: APIEntitiesNoteSuggestionsList | undefined;
+  /** Earlier name of `internal`, with the same value. Use `internal` instead. */
   confidential?: boolean | undefined;
+  /** Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes. */
   internal?: boolean | undefined;
+  /** Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported?: boolean | undefined;
+  /** Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported_from?: string | undefined;
+  /** Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages. */
   noteable_iid?: number | undefined;
+  /** Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note. */
   commands_changes?: unknown | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -331,9 +338,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -827,7 +834,7 @@ export interface GetApiV4ProjectsIdDashSearchRequest {
   target_branch?: string | undefined;
   /** Filter by author username. A username that matches no user is ignored. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
   author_username?: string | undefined;
-  /** Filter by label name. A result must carry every name that resolves to an existing label; names that match no label are ignored. Maximum 30 names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
+  /** Filter by label name. Maximum 30 names. For the `issues` and `work_items` scopes, a result must carry every name, and a name that matches no label returns no results. Use `None` to return results with no labels, or `Any` to return results with at least one label. Other names are ignored when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*` to match any label in that scope. For the `merge_requests` scope, a result must carry every name that resolves to an existing label, names that match no label are ignored, and `None`, `Any`, and `::*` wildcards are treated as literal label names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
   label_name?: GetApiV4ProjectsIdDashSearchRequestLabelNameList | undefined;
   /** Filter out results matching the parameters supplied. Supplying a filter together with its negation matches either condition, which widens the result set. */
   not?: unknown | undefined;
@@ -932,7 +939,7 @@ export interface GetSearchRequest {
   target_branch?: string | undefined;
   /** Filter by author username. A username that matches no user is ignored. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
   author_username?: string | undefined;
-  /** Filter by label name. A result must carry every name that resolves to an existing label; names that match no label are ignored. Maximum 30 names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
+  /** Filter by label name. Maximum 30 names. For the `issues` and `work_items` scopes, a result must carry every name, and a name that matches no label returns no results. Use `None` to return results with no labels, or `Any` to return results with at least one label. Other names are ignored when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*` to match any label in that scope. For the `merge_requests` scope, a result must carry every name that resolves to an existing label, names that match no label are ignored, and `None`, `Any`, and `::*` wildcards are treated as literal label names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5. */
   label_name?: GetSearchRequestLabelNameList | undefined;
   /** Filter out results matching the parameters supplied. Supplying a filter together with its negation matches either condition, which widens the result set. */
   not?: unknown | undefined;
