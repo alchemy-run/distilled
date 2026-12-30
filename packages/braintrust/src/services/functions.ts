@@ -254,56 +254,68 @@ export interface PromptBlockDataNullishCase1 {
   type: PromptBlockDataNullishCase1Type;
   content: string;
 }
-export type PromptBlockDataNullishCase2Type = "decisions";
-export type PromptBlockDataNullishCase2InputCase1ItemRole =
+export type PromptBlockDataNullishCase2Type = "model_request";
+/** Provider-native request body for the specified model */
+export type PromptBlockDataNullishCase2RequestMap = { [key: string]: unknown | undefined };
+/** Provider-native request for a model from the model catalog */
+export interface PromptBlockDataNullishCase2 {
+  type: PromptBlockDataNullishCase2Type;
+  /** Model ID from the model catalog in `{provider}/{model}` format, for example `braintrust/jev-latest` */
+  model: string;
+  /** Provider-native request body for the specified model */
+  request: PromptBlockDataNullishCase2RequestMap;
+}
+export type PromptBlockDataNullishCase3Type = "decisions";
+export type PromptBlockDataNullishCase3InputCase1ItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant";
-export type PromptBlockDataNullishCase2InputCase1ItemContentCase1List =
+export type PromptBlockDataNullishCase3InputCase1ItemContentCase1List =
   Array<ChatCompletionContentPartText>;
-export type PromptBlockDataNullishCase2InputCase1ItemContent =
+export type PromptBlockDataNullishCase3InputCase1ItemContent =
   | string
-  | PromptBlockDataNullishCase2InputCase1ItemContentCase1List;
-export interface PromptBlockDataNullishCase2InputCase1Item {
-  role: PromptBlockDataNullishCase2InputCase1ItemRole | (string & {});
-  content: PromptBlockDataNullishCase2InputCase1ItemContent;
+  | PromptBlockDataNullishCase3InputCase1ItemContentCase1List;
+export interface PromptBlockDataNullishCase3InputCase1Item {
+  role: PromptBlockDataNullishCase3InputCase1ItemRole | (string & {});
+  content: PromptBlockDataNullishCase3InputCase1ItemContent;
 }
-export type PromptBlockDataNullishCase2InputCase1List =
-  Array<PromptBlockDataNullishCase2InputCase1Item>;
-export type PromptBlockDataNullishCase2Input = string | PromptBlockDataNullishCase2InputCase1List;
-export type PromptBlockDataNullishCase2QuestionsItemType = "predicate";
-export type PromptBlockDataNullishCase2QuestionsItemChoicesItemValue = string | boolean;
-export interface PromptBlockDataNullishCase2QuestionsItemChoicesItem {
-  value: PromptBlockDataNullishCase2QuestionsItemChoicesItemValue;
+export type PromptBlockDataNullishCase3InputCase1List =
+  Array<PromptBlockDataNullishCase3InputCase1Item>;
+export type PromptBlockDataNullishCase3Input = string | PromptBlockDataNullishCase3InputCase1List;
+export type PromptBlockDataNullishCase3QuestionsItemType = "predicate";
+export type PromptBlockDataNullishCase3QuestionsItemChoicesItemValue = string | boolean;
+export interface PromptBlockDataNullishCase3QuestionsItemChoicesItem {
+  value: PromptBlockDataNullishCase3QuestionsItemChoicesItemValue;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemChoicesList =
-  Array<PromptBlockDataNullishCase2QuestionsItemChoicesItem>;
-export interface PromptBlockDataNullishCase2QuestionsItemLevelsItem {
+export type PromptBlockDataNullishCase3QuestionsItemChoicesList =
+  Array<PromptBlockDataNullishCase3QuestionsItemChoicesItem>;
+export interface PromptBlockDataNullishCase3QuestionsItemLevelsItem {
   label: string;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemLevelsList =
-  Array<PromptBlockDataNullishCase2QuestionsItemLevelsItem>;
-export interface PromptBlockDataNullishCase2QuestionsItem {
+export type PromptBlockDataNullishCase3QuestionsItemLevelsList =
+  Array<PromptBlockDataNullishCase3QuestionsItemLevelsItem>;
+export interface PromptBlockDataNullishCase3QuestionsItem {
   name?: string | undefined;
   instructions: string;
-  type?: PromptBlockDataNullishCase2QuestionsItemType | (string & {}) | undefined;
-  choices?: PromptBlockDataNullishCase2QuestionsItemChoicesList | undefined;
-  levels?: PromptBlockDataNullishCase2QuestionsItemLevelsList | undefined;
+  type?: PromptBlockDataNullishCase3QuestionsItemType | (string & {}) | undefined;
+  choices?: PromptBlockDataNullishCase3QuestionsItemChoicesList | undefined;
+  levels?: PromptBlockDataNullishCase3QuestionsItemLevelsList | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsList =
-  Array<PromptBlockDataNullishCase2QuestionsItem>;
-export interface PromptBlockDataNullishCase2 {
-  type: PromptBlockDataNullishCase2Type;
-  input: PromptBlockDataNullishCase2Input;
-  questions: PromptBlockDataNullishCase2QuestionsList;
+export type PromptBlockDataNullishCase3QuestionsList =
+  Array<PromptBlockDataNullishCase3QuestionsItem>;
+export interface PromptBlockDataNullishCase3 {
+  type: PromptBlockDataNullishCase3Type;
+  input: PromptBlockDataNullishCase3Input;
+  questions: PromptBlockDataNullishCase3QuestionsList;
 }
 export type PromptBlockDataNullish =
   | PromptBlockDataNullishCase0
   | PromptBlockDataNullishCase1
-  | PromptBlockDataNullishCase2;
+  | PromptBlockDataNullishCase2
+  | PromptBlockDataNullishCase3;
 export type ModelParamsCase0ReasoningMode = "between_tools";
 export type ResponseFormatNullishCase0Type = "json_object";
 export interface ResponseFormatNullishCase0 {
@@ -449,6 +461,8 @@ export type PromptParserNullishChoiceList = Array<string>;
 export interface PromptParserNullish {
   type: PromptParserNullishType | (string & {});
   use_cot: boolean;
+  /** Minimum probability for a yes/no answer to count as yes. Only valid when the prompt type is `model_request`. */
+  threshold?: number | undefined;
   /** Map of choices to scores (0-1). Used by scorers. */
   choice_scores?: PromptParserNullishChoiceScoresMap | undefined;
   /** List of valid choices without score mapping. Used by classifiers that deposit output to tags. */
@@ -779,45 +793,60 @@ export interface PromptBlockDataCase1 {
   type: PromptBlockDataCase1Type;
   content: string;
 }
-export type PromptBlockDataCase2Type = "decisions";
-export type PromptBlockDataCase2InputCase1ItemRole = "system" | "developer" | "user" | "assistant";
-export type PromptBlockDataCase2InputCase1ItemContentCase1List =
-  Array<ChatCompletionContentPartText>;
-export type PromptBlockDataCase2InputCase1ItemContent =
-  | string
-  | PromptBlockDataCase2InputCase1ItemContentCase1List;
-export interface PromptBlockDataCase2InputCase1Item {
-  role: PromptBlockDataCase2InputCase1ItemRole | (string & {});
-  content: PromptBlockDataCase2InputCase1ItemContent;
-}
-export type PromptBlockDataCase2InputCase1List = Array<PromptBlockDataCase2InputCase1Item>;
-export type PromptBlockDataCase2Input = string | PromptBlockDataCase2InputCase1List;
-export type PromptBlockDataCase2QuestionsItemType = "predicate";
-export type PromptBlockDataCase2QuestionsItemChoicesItemValue = string | boolean;
-export interface PromptBlockDataCase2QuestionsItemChoicesItem {
-  value: PromptBlockDataCase2QuestionsItemChoicesItemValue;
-  description?: string | undefined;
-}
-export type PromptBlockDataCase2QuestionsItemChoicesList =
-  Array<PromptBlockDataCase2QuestionsItemChoicesItem>;
-export type PromptBlockDataCase2QuestionsItemLevelsItem =
-  PromptBlockDataNullishCase2QuestionsItemLevelsItem;
-export type PromptBlockDataCase2QuestionsItemLevelsList =
-  Array<PromptBlockDataNullishCase2QuestionsItemLevelsItem>;
-export interface PromptBlockDataCase2QuestionsItem {
-  name?: string | undefined;
-  instructions: string;
-  type?: PromptBlockDataCase2QuestionsItemType | (string & {}) | undefined;
-  choices?: PromptBlockDataCase2QuestionsItemChoicesList | undefined;
-  levels?: PromptBlockDataCase2QuestionsItemLevelsList | undefined;
-}
-export type PromptBlockDataCase2QuestionsList = Array<PromptBlockDataCase2QuestionsItem>;
+export type PromptBlockDataCase2Type = "model_request";
+/** Provider-native request body for the specified model */
+export type PromptBlockDataCase2RequestMap = { [key: string]: unknown | undefined };
+/** Provider-native request for a model from the model catalog */
 export interface PromptBlockDataCase2 {
   type: PromptBlockDataCase2Type;
-  input: PromptBlockDataCase2Input;
-  questions: PromptBlockDataCase2QuestionsList;
+  /** Model ID from the model catalog in `{provider}/{model}` format, for example `braintrust/jev-latest` */
+  model: string;
+  /** Provider-native request body for the specified model */
+  request: PromptBlockDataCase2RequestMap;
 }
-export type PromptBlockData = PromptBlockDataCase0 | PromptBlockDataCase1 | PromptBlockDataCase2;
+export type PromptBlockDataCase3Type = "decisions";
+export type PromptBlockDataCase3InputCase1ItemRole = "system" | "developer" | "user" | "assistant";
+export type PromptBlockDataCase3InputCase1ItemContentCase1List =
+  Array<ChatCompletionContentPartText>;
+export type PromptBlockDataCase3InputCase1ItemContent =
+  | string
+  | PromptBlockDataCase3InputCase1ItemContentCase1List;
+export interface PromptBlockDataCase3InputCase1Item {
+  role: PromptBlockDataCase3InputCase1ItemRole | (string & {});
+  content: PromptBlockDataCase3InputCase1ItemContent;
+}
+export type PromptBlockDataCase3InputCase1List = Array<PromptBlockDataCase3InputCase1Item>;
+export type PromptBlockDataCase3Input = string | PromptBlockDataCase3InputCase1List;
+export type PromptBlockDataCase3QuestionsItemType = "predicate";
+export type PromptBlockDataCase3QuestionsItemChoicesItemValue = string | boolean;
+export interface PromptBlockDataCase3QuestionsItemChoicesItem {
+  value: PromptBlockDataCase3QuestionsItemChoicesItemValue;
+  description?: string | undefined;
+}
+export type PromptBlockDataCase3QuestionsItemChoicesList =
+  Array<PromptBlockDataCase3QuestionsItemChoicesItem>;
+export type PromptBlockDataCase3QuestionsItemLevelsItem =
+  PromptBlockDataNullishCase3QuestionsItemLevelsItem;
+export type PromptBlockDataCase3QuestionsItemLevelsList =
+  Array<PromptBlockDataNullishCase3QuestionsItemLevelsItem>;
+export interface PromptBlockDataCase3QuestionsItem {
+  name?: string | undefined;
+  instructions: string;
+  type?: PromptBlockDataCase3QuestionsItemType | (string & {}) | undefined;
+  choices?: PromptBlockDataCase3QuestionsItemChoicesList | undefined;
+  levels?: PromptBlockDataCase3QuestionsItemLevelsList | undefined;
+}
+export type PromptBlockDataCase3QuestionsList = Array<PromptBlockDataCase3QuestionsItem>;
+export interface PromptBlockDataCase3 {
+  type: PromptBlockDataCase3Type;
+  input: PromptBlockDataCase3Input;
+  questions: PromptBlockDataCase3QuestionsList;
+}
+export type PromptBlockData =
+  | PromptBlockDataCase0
+  | PromptBlockDataCase1
+  | PromptBlockDataCase2
+  | PromptBlockDataCase3;
 export interface GraphNodeCase7 {
   /** The description of the node */
   description?: string | null | undefined;
@@ -1902,6 +1931,7 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           use_cot: S.Boolean,
+          threshold: S.optional(S.Number),
           choice_scores: S.optional(__S(33, __c2, 1)),
           choice: S.optional(__S(17, __c1, 1)),
           allow_no_match: S.optional(S.Boolean),

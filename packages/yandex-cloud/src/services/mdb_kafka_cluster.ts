@@ -40,7 +40,7 @@ export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory, etc.). All available presets are listed in the [documentation](/docs/managed-kafka/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. Must be greater than 2 * partition segment size in bytes * partitions count, so each partition can have one active segment file and one closed segment file that can be deleted. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage environment for the host. */
   diskTypeId?: string | undefined;
 }
@@ -70,45 +70,45 @@ export interface KafkaConfig2_8 {
   /** Cluster topics compression type. */
   compressionType?: CompressionType | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.flush_messages] setting. */
-  logFlushIntervalMessages?: string | undefined;
+  logFlushIntervalMessages?: bigint | undefined;
   /** The maximum time (in milliseconds) that a message in any topic is kept in memory before flushed to disk. If not set, the value of [log_flush_scheduler_interval_ms] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.flush_ms] setting. */
-  logFlushIntervalMs?: string | undefined;
+  logFlushIntervalMs?: bigint | undefined;
   /** The frequency of checks (in milliseconds) for any logs that need to be flushed to disk. This check is done by the log flusher. */
-  logFlushSchedulerIntervalMs?: string | undefined;
+  logFlushSchedulerIntervalMs?: bigint | undefined;
   /** Partition size limit; Kafka will discard old log segments to free up space if `delete` [TopicConfig2_8.cleanup_policy] is in effect. This setting is helpful if you need to control the size of a log due to limited disk space. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.retention_bytes] setting. */
-  logRetentionBytes?: string | undefined;
+  logRetentionBytes?: bigint | undefined;
   /** The number of hours to keep a log segment file before deleting it. */
-  logRetentionHours?: string | undefined;
+  logRetentionHours?: bigint | undefined;
   /** The number of minutes to keep a log segment file before deleting it. If not set, the value of [log_retention_hours] is used. */
-  logRetentionMinutes?: string | undefined;
+  logRetentionMinutes?: bigint | undefined;
   /** The number of milliseconds to keep a log segment file before deleting it. If not set, the value of [log_retention_minutes] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.retention_ms] setting. */
-  logRetentionMs?: string | undefined;
+  logRetentionMs?: bigint | undefined;
   /** The maximum size of a single log file. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.segment_bytes] setting. */
-  logSegmentBytes?: string | undefined;
+  logSegmentBytes?: bigint | undefined;
   /** Should pre allocate file when create new segment? This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.preallocate] setting. Deprecated. Feature useless for Yandex Cloud. */
   logPreallocate?: boolean | undefined;
   /** The SO_SNDBUF buffer of the socket server sockets. If the value is -1, the OS default will be used. */
-  socketSendBufferBytes?: string | undefined;
+  socketSendBufferBytes?: bigint | undefined;
   /** The SO_RCVBUF buffer of the socket server sockets. If the value is -1, the OS default will be used. */
-  socketReceiveBufferBytes?: string | undefined;
+  socketReceiveBufferBytes?: bigint | undefined;
   /** Enable auto creation of topic on the server */
   autoCreateTopicsEnable?: boolean | undefined;
   /** Default number of partitions per topic on the whole cluster */
-  numPartitions?: string | undefined;
+  numPartitions?: bigint | undefined;
   /** Default replication factor of the topic on the whole cluster */
-  defaultReplicationFactor?: string | undefined;
+  defaultReplicationFactor?: bigint | undefined;
   /** The largest record batch size allowed by Kafka. Default value: 1048588. */
-  messageMaxBytes?: string | undefined;
+  messageMaxBytes?: bigint | undefined;
   /** The number of bytes of messages to attempt to fetch for each partition. Default value: 1048576. */
-  replicaFetchMaxBytes?: string | undefined;
+  replicaFetchMaxBytes?: bigint | undefined;
   /** A list of cipher suites. */
   sslCipherSuites?: StringList | undefined;
   /** Offset storage time after a consumer group loses all its consumers. Default: 10080. */
-  offsetsRetentionMinutes?: string | undefined;
+  offsetsRetentionMinutes?: bigint | undefined;
   /** The list of SASL mechanisms enabled in the Kafka server. Default: [SCRAM_SHA_512]. */
   saslEnabledMechanisms?: SaslMechanismList | undefined;
   /** Timeout for transactional ids to expire in ms. Default: 604800000 (7 days). */
-  transactionalIdExpirationMs?: string | undefined;
+  transactionalIdExpirationMs?: bigint | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
   logMessageTimestampType?: MessageTimestampType | undefined;
 }
@@ -117,45 +117,45 @@ export interface KafkaConfig3 {
   /** Cluster topics compression type. */
   compressionType?: CompressionType | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.flush_messages] setting. */
-  logFlushIntervalMessages?: string | undefined;
+  logFlushIntervalMessages?: bigint | undefined;
   /** The maximum time (in milliseconds) that a message in any topic is kept in memory before flushed to disk. If not set, the value of [log_flush_scheduler_interval_ms] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.flush_ms] setting. */
-  logFlushIntervalMs?: string | undefined;
+  logFlushIntervalMs?: bigint | undefined;
   /** The frequency of checks (in milliseconds) for any logs that need to be flushed to disk. This check is done by the log flusher. */
-  logFlushSchedulerIntervalMs?: string | undefined;
+  logFlushSchedulerIntervalMs?: bigint | undefined;
   /** Partition size limit; Kafka will discard old log segments to free up space if `delete` [TopicConfig3.cleanup_policy] is in effect. This setting is helpful if you need to control the size of a log due to limited disk space. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.retention_bytes] setting. */
-  logRetentionBytes?: string | undefined;
+  logRetentionBytes?: bigint | undefined;
   /** The number of hours to keep a log segment file before deleting it. */
-  logRetentionHours?: string | undefined;
+  logRetentionHours?: bigint | undefined;
   /** The number of minutes to keep a log segment file before deleting it. If not set, the value of [log_retention_hours] is used. */
-  logRetentionMinutes?: string | undefined;
+  logRetentionMinutes?: bigint | undefined;
   /** The number of milliseconds to keep a log segment file before deleting it. If not set, the value of [log_retention_minutes] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.retention_ms] setting. */
-  logRetentionMs?: string | undefined;
+  logRetentionMs?: bigint | undefined;
   /** The maximum size of a single log file. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.segment_bytes] setting. */
-  logSegmentBytes?: string | undefined;
+  logSegmentBytes?: bigint | undefined;
   /** Should pre allocate file when create new segment? This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.preallocate] setting. Deprecated. Feature useless for Yandex Cloud. */
   logPreallocate?: boolean | undefined;
   /** The SO_SNDBUF buffer of the socket server sockets. If the value is -1, the OS default will be used. */
-  socketSendBufferBytes?: string | undefined;
+  socketSendBufferBytes?: bigint | undefined;
   /** The SO_RCVBUF buffer of the socket server sockets. If the value is -1, the OS default will be used. */
-  socketReceiveBufferBytes?: string | undefined;
+  socketReceiveBufferBytes?: bigint | undefined;
   /** Enable auto creation of topic on the server */
   autoCreateTopicsEnable?: boolean | undefined;
   /** Default number of partitions per topic on the whole cluster */
-  numPartitions?: string | undefined;
+  numPartitions?: bigint | undefined;
   /** Default replication factor of the topic on the whole cluster */
-  defaultReplicationFactor?: string | undefined;
+  defaultReplicationFactor?: bigint | undefined;
   /** The largest record batch size allowed by Kafka. Default value: 1048588. */
-  messageMaxBytes?: string | undefined;
+  messageMaxBytes?: bigint | undefined;
   /** The number of bytes of messages to attempt to fetch for each partition. Default value: 1048576. */
-  replicaFetchMaxBytes?: string | undefined;
+  replicaFetchMaxBytes?: bigint | undefined;
   /** A list of cipher suites. */
   sslCipherSuites?: StringList | undefined;
   /** Offset storage time after a consumer group loses all its consumers. Default: 10080. */
-  offsetsRetentionMinutes?: string | undefined;
+  offsetsRetentionMinutes?: bigint | undefined;
   /** The list of SASL mechanisms enabled in the Kafka server. Default: [SCRAM_SHA_512]. */
   saslEnabledMechanisms?: SaslMechanismList | undefined;
   /** Timeout for transactional ids to expire in ms. Default: 604800000 (7 days). */
-  transactionalIdExpirationMs?: string | undefined;
+  transactionalIdExpirationMs?: bigint | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
   logMessageTimestampType?: MessageTimestampType | undefined;
 }
@@ -164,43 +164,43 @@ export interface KafkaConfig4 {
   /** Cluster topics compression type. */
   compressionType?: CompressionType | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.flush_messages] setting. */
-  logFlushIntervalMessages?: string | undefined;
+  logFlushIntervalMessages?: bigint | undefined;
   /** The maximum time (in milliseconds) that a message in any topic is kept in memory before flushed to disk. If not set, the value of [log_flush_scheduler_interval_ms] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig4.flush_ms] setting. */
-  logFlushIntervalMs?: string | undefined;
+  logFlushIntervalMs?: bigint | undefined;
   /** The frequency of checks (in milliseconds) for any logs that need to be flushed to disk. This check is done by the log flusher. */
-  logFlushSchedulerIntervalMs?: string | undefined;
+  logFlushSchedulerIntervalMs?: bigint | undefined;
   /** Partition size limit; Kafka will discard old log segments to free up space if `delete` [TopicConfig4.cleanup_policy] is in effect. This setting is helpful if you need to control the size of a log due to limited disk space. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.retention_bytes] setting. */
-  logRetentionBytes?: string | undefined;
+  logRetentionBytes?: bigint | undefined;
   /** The number of hours to keep a log segment file before deleting it. */
-  logRetentionHours?: string | undefined;
+  logRetentionHours?: bigint | undefined;
   /** The number of minutes to keep a log segment file before deleting it. If not set, the value of [log_retention_hours] is used. */
-  logRetentionMinutes?: string | undefined;
+  logRetentionMinutes?: bigint | undefined;
   /** The number of milliseconds to keep a log segment file before deleting it. If not set, the value of [log_retention_minutes] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig4.retention_ms] setting. */
-  logRetentionMs?: string | undefined;
+  logRetentionMs?: bigint | undefined;
   /** The maximum size of a single log file. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig4.segment_bytes] setting. */
-  logSegmentBytes?: string | undefined;
+  logSegmentBytes?: bigint | undefined;
   /** The SO_SNDBUF buffer of the socket server sockets. If the value is -1, the OS default will be used. */
-  socketSendBufferBytes?: string | undefined;
+  socketSendBufferBytes?: bigint | undefined;
   /** The SO_RCVBUF buffer of the socket server sockets. If the value is -1, the OS default will be used. */
-  socketReceiveBufferBytes?: string | undefined;
+  socketReceiveBufferBytes?: bigint | undefined;
   /** Enable auto creation of topic on the server */
   autoCreateTopicsEnable?: boolean | undefined;
   /** Default number of partitions per topic on the whole cluster */
-  numPartitions?: string | undefined;
+  numPartitions?: bigint | undefined;
   /** Default replication factor of the topic on the whole cluster */
-  defaultReplicationFactor?: string | undefined;
+  defaultReplicationFactor?: bigint | undefined;
   /** The largest record batch size allowed by Kafka. Default value: 1048588. */
-  messageMaxBytes?: string | undefined;
+  messageMaxBytes?: bigint | undefined;
   /** The number of bytes of messages to attempt to fetch for each partition. Default value: 1048576. */
-  replicaFetchMaxBytes?: string | undefined;
+  replicaFetchMaxBytes?: bigint | undefined;
   /** A list of cipher suites. */
   sslCipherSuites?: StringList | undefined;
   /** Offset storage time after a consumer group loses all its consumers. Default: 10080. */
-  offsetsRetentionMinutes?: string | undefined;
+  offsetsRetentionMinutes?: bigint | undefined;
   /** The list of SASL mechanisms enabled in the Kafka server. Default: [SCRAM_SHA_512]. */
   saslEnabledMechanisms?: SaslMechanismList | undefined;
   /** Timeout for transactional ids to expire in ms. Default: 604800000 (7 days). */
-  transactionalIdExpirationMs?: string | undefined;
+  transactionalIdExpirationMs?: bigint | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
   logMessageTimestampType?: MessageTimestampType | undefined;
 }
@@ -236,11 +236,11 @@ export interface ConfigSpecKRaft {
 }
 export interface DiskSizeAutoscaling {
   /** Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold. */
-  plannedUsageThreshold?: string | undefined;
+  plannedUsageThreshold?: bigint | undefined;
   /** Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold. */
-  emergencyUsageThreshold?: string | undefined;
+  emergencyUsageThreshold?: bigint | undefined;
   /** New storage size (in bytes) that is set when one of the thresholds is achieved. */
-  diskSizeLimit?: string | undefined;
+  diskSizeLimit?: bigint | undefined;
 }
 export interface ConfigSpecKafkaUIConfig {
   /** Is Kafka UI enabled for this cluster. */
@@ -256,7 +256,7 @@ export interface ConfigSpec {
   /** IDs of availability zones where Kafka brokers reside. */
   zoneId?: StringList | undefined;
   /** The number of Kafka brokers deployed in each availability zone. */
-  brokersCount?: string | undefined;
+  brokersCount?: bigint | undefined;
   /** The flag that defines whether a public IP address is assigned to the cluster. If the value is `true`, then Apache Kafka® cluster is available on the Internet via it's public IP address. */
   assignPublicIp?: boolean | undefined;
   /** Allows to manage topics via AdminAPI Deprecated. Feature enabled permanently. */
@@ -289,25 +289,25 @@ export interface TopicConfig2_8 {
   /** The compression type for a given topic. */
   compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
-  deleteRetentionMs?: string | undefined;
+  deleteRetentionMs?: bigint | undefined;
   /** The time to wait before deleting a file from the filesystem. */
-  fileDeleteDelayMs?: string | undefined;
+  fileDeleteDelayMs?: bigint | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This setting overrides the cluster-level [KafkaConfig2_8.log_flush_interval_messages] setting on the topic level. */
-  flushMessages?: string | undefined;
+  flushMessages?: bigint | undefined;
   /** The maximum time in milliseconds that a message in the topic is kept in memory before flushed to disk. This setting overrides the cluster-level [KafkaConfig2_8.log_flush_interval_ms] setting on the topic level. */
-  flushMs?: string | undefined;
+  flushMs?: bigint | undefined;
   /** The minimum time in milliseconds a message will remain uncompacted in the log. */
-  minCompactionLagMs?: string | undefined;
+  minCompactionLagMs?: bigint | undefined;
   /** The maximum size a partition can grow to before Kafka will discard old log segments to free up space if the `delete` [cleanup_policy] is in effect. It is helpful if you need to control the size of log due to limited disk space. This setting overrides the cluster-level [KafkaConfig2_8.log_retention_bytes] setting on the topic level. */
-  retentionBytes?: string | undefined;
+  retentionBytes?: bigint | undefined;
   /** The number of milliseconds to keep a log segment's file before deleting it. This setting overrides the cluster-level [KafkaConfig2_8.log_retention_ms] setting on the topic level. */
-  retentionMs?: string | undefined;
+  retentionMs?: bigint | undefined;
   /** The largest record batch size allowed in topic. */
-  maxMessageBytes?: string | undefined;
+  maxMessageBytes?: bigint | undefined;
   /** This configuration specifies the minimum number of replicas that must acknowledge a write to topic for the write to be considered successful (when a producer sets acks to "all"). */
-  minInsyncReplicas?: string | undefined;
+  minInsyncReplicas?: bigint | undefined;
   /** This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. This setting overrides the cluster-level [KafkaConfig2_8.log_segment_bytes] setting on the topic level. */
-  segmentBytes?: string | undefined;
+  segmentBytes?: bigint | undefined;
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig2_8.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
@@ -326,25 +326,25 @@ export interface TopicConfig3 {
   /** The compression type for a given topic. */
   compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
-  deleteRetentionMs?: string | undefined;
+  deleteRetentionMs?: bigint | undefined;
   /** The time to wait before deleting a file from the filesystem. */
-  fileDeleteDelayMs?: string | undefined;
+  fileDeleteDelayMs?: bigint | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This setting overrides the cluster-level [KafkaConfig3.log_flush_interval_messages] setting on the topic level. */
-  flushMessages?: string | undefined;
+  flushMessages?: bigint | undefined;
   /** The maximum time in milliseconds that a message in the topic is kept in memory before flushed to disk. This setting overrides the cluster-level [KafkaConfig3.log_flush_interval_ms] setting on the topic level. */
-  flushMs?: string | undefined;
+  flushMs?: bigint | undefined;
   /** The minimum time in milliseconds a message will remain uncompacted in the log. */
-  minCompactionLagMs?: string | undefined;
+  minCompactionLagMs?: bigint | undefined;
   /** The maximum size a partition can grow to before Kafka will discard old log segments to free up space if the `delete` [cleanup_policy] is in effect. It is helpful if you need to control the size of log due to limited disk space. This setting overrides the cluster-level [KafkaConfig3.log_retention_bytes] setting on the topic level. */
-  retentionBytes?: string | undefined;
+  retentionBytes?: bigint | undefined;
   /** The number of milliseconds to keep a log segment's file before deleting it. This setting overrides the cluster-level [KafkaConfig3.log_retention_ms] setting on the topic level. */
-  retentionMs?: string | undefined;
+  retentionMs?: bigint | undefined;
   /** The largest record batch size allowed in topic. */
-  maxMessageBytes?: string | undefined;
+  maxMessageBytes?: bigint | undefined;
   /** This configuration specifies the minimum number of replicas that must acknowledge a write to topic for the write to be considered successful (when a producer sets acks to "all"). */
-  minInsyncReplicas?: string | undefined;
+  minInsyncReplicas?: bigint | undefined;
   /** This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. This setting overrides the cluster-level [KafkaConfig3.log_segment_bytes] setting on the topic level. */
-  segmentBytes?: string | undefined;
+  segmentBytes?: bigint | undefined;
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig3.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
@@ -363,25 +363,25 @@ export interface TopicConfig4 {
   /** The compression type for a given topic. */
   compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
-  deleteRetentionMs?: string | undefined;
+  deleteRetentionMs?: bigint | undefined;
   /** The time to wait before deleting a file from the filesystem. */
-  fileDeleteDelayMs?: string | undefined;
+  fileDeleteDelayMs?: bigint | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This setting overrides the cluster-level [KafkaConfig4.log_flush_interval_messages] setting on the topic level. */
-  flushMessages?: string | undefined;
+  flushMessages?: bigint | undefined;
   /** The maximum time in milliseconds that a message in the topic is kept in memory before flushed to disk. This setting overrides the cluster-level [KafkaConfig4.log_flush_interval_ms] setting on the topic level. */
-  flushMs?: string | undefined;
+  flushMs?: bigint | undefined;
   /** The minimum time in milliseconds a message will remain uncompacted in the log. */
-  minCompactionLagMs?: string | undefined;
+  minCompactionLagMs?: bigint | undefined;
   /** The maximum size a partition can grow to before Kafka will discard old log segments to free up space if the `delete` [cleanup_policy] is in effect. It is helpful if you need to control the size of log due to limited disk space. This setting overrides the cluster-level [KafkaConfig4.log_retention_bytes] setting on the topic level. */
-  retentionBytes?: string | undefined;
+  retentionBytes?: bigint | undefined;
   /** The number of milliseconds to keep a log segment's file before deleting it. This setting overrides the cluster-level [KafkaConfig4.log_retention_ms] setting on the topic level. */
-  retentionMs?: string | undefined;
+  retentionMs?: bigint | undefined;
   /** The largest record batch size allowed in topic. */
-  maxMessageBytes?: string | undefined;
+  maxMessageBytes?: bigint | undefined;
   /** This configuration specifies the minimum number of replicas that must acknowledge a write to topic for the write to be considered successful (when a producer sets acks to "all"). */
-  minInsyncReplicas?: string | undefined;
+  minInsyncReplicas?: bigint | undefined;
   /** This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. This setting overrides the cluster-level [KafkaConfig4.log_segment_bytes] setting on the topic level. */
-  segmentBytes?: string | undefined;
+  segmentBytes?: bigint | undefined;
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig4.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
@@ -391,9 +391,9 @@ export interface TopicSpec {
   /** Name of the topic. */
   name?: string | undefined;
   /** The number of the topic's partitions. */
-  partitions?: string | undefined;
+  partitions?: bigint | undefined;
   /** Amount of copies of a topic data kept in the cluster. */
-  replicationFactor?: string | undefined;
+  replicationFactor?: bigint | undefined;
   /** Configuration of the Apache Kafka® 2.8 topic. */
   topicConfig28?: TopicConfig2_8 | undefined;
   /** Configuration of the Apache Kafka® 3.x topic. */
@@ -445,7 +445,7 @@ export type WeeklyMaintenanceWindowWeekDay =
 export interface WeeklyMaintenanceWindow {
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 export interface MaintenanceWindow {
   anytime?: AnytimeMaintenanceWindow | undefined;
@@ -665,7 +665,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -695,7 +695,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Apache Kafka® clusters in. To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Filter support is not currently implemented. Any filters are ignored. */
@@ -757,7 +757,7 @@ export interface ListHostsRequest {
   /** ID of the Apache Kafka® cluster. To get the Apache Kafka® cluster ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -799,7 +799,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** The flag that defines behavior of providing the next page token. If this flag is set to `true`, this API method will always return [ListClusterLogsResponse.next_page_token], even if current page is empty. */
@@ -827,7 +827,7 @@ export interface ListOperationsRequest {
   /** ID of the Apache Kafka® cluster to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1405,16 +1405,16 @@ function __c0(j: number): any {
         S.Struct({
           cleanupPolicy: S.optional(S.String),
           compressionType: S.optional(S.String),
-          deleteRetentionMs: S.optional(S.String),
-          fileDeleteDelayMs: S.optional(S.String),
-          flushMessages: S.optional(S.String),
-          flushMs: S.optional(S.String),
-          minCompactionLagMs: S.optional(S.String),
-          retentionBytes: S.optional(S.String),
-          retentionMs: S.optional(S.String),
-          maxMessageBytes: S.optional(S.String),
-          minInsyncReplicas: S.optional(S.String),
-          segmentBytes: S.optional(S.String),
+          deleteRetentionMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fileDeleteDelayMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          flushMessages: S.optional(S.BigInt.pipe(T.BigIntString())),
+          flushMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minCompactionLagMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          retentionBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          retentionMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMessageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minInsyncReplicas: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           preallocate: S.optional(S.Boolean),
           messageTimestampType: S.optional(S.String),
         }),
@@ -1423,8 +1423,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          partitions: S.optional(S.String),
-          replicationFactor: S.optional(S.String),
+          partitions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicationFactor: S.optional(S.BigInt.pipe(T.BigIntString())),
           topicConfig28: S.optional(__S(0, __c0, 0).pipe(T.Body("topicConfig_2_8"))),
           topicConfig3: S.optional(__S(0, __c0, 0).pipe(T.Body("topicConfig_3"))),
           topicConfig4: S.optional(__S(0, __c0, 0).pipe(T.Body("topicConfig_4"))),
@@ -1489,20 +1489,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1517,54 +1517,62 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compressionType: S.optional(S.String),
-          logFlushIntervalMessages: S.optional(S.String),
-          logFlushIntervalMs: S.optional(S.String),
-          logFlushSchedulerIntervalMs: S.optional(S.String),
-          logRetentionBytes: S.optional(S.String),
-          logRetentionHours: S.optional(S.String),
-          logRetentionMinutes: S.optional(S.String),
-          logRetentionMs: S.optional(S.String),
-          logSegmentBytes: S.optional(S.String),
+          compressionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMPRESSION_TYPE_UNSPECIFIED"),
+          ),
+          logFlushIntervalMessages: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logFlushIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logFlushSchedulerIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionHours: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logSegmentBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           logPreallocate: S.optional(S.Boolean),
-          socketSendBufferBytes: S.optional(S.String),
-          socketReceiveBufferBytes: S.optional(S.String),
+          socketSendBufferBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          socketReceiveBufferBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoCreateTopicsEnable: S.optional(S.Boolean),
-          numPartitions: S.optional(S.String),
-          defaultReplicationFactor: S.optional(S.String),
-          messageMaxBytes: S.optional(S.String),
-          replicaFetchMaxBytes: S.optional(S.String),
-          sslCipherSuites: S.optional(__S(129, __c4, 1)),
-          offsetsRetentionMinutes: S.optional(S.String),
-          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)),
-          transactionalIdExpirationMs: S.optional(S.String),
-          logMessageTimestampType: S.optional(S.String),
+          numPartitions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          defaultReplicationFactor: S.optional(S.BigInt.pipe(T.BigIntString())),
+          messageMaxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicaFetchMaxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sslCipherSuites: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
+          offsetsRetentionMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          transactionalIdExpirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logMessageTimestampType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "KafkaConfig2_8" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          compressionType: S.optional(S.String),
-          logFlushIntervalMessages: S.optional(S.String),
-          logFlushIntervalMs: S.optional(S.String),
-          logFlushSchedulerIntervalMs: S.optional(S.String),
-          logRetentionBytes: S.optional(S.String),
-          logRetentionHours: S.optional(S.String),
-          logRetentionMinutes: S.optional(S.String),
-          logRetentionMs: S.optional(S.String),
-          logSegmentBytes: S.optional(S.String),
-          socketSendBufferBytes: S.optional(S.String),
-          socketReceiveBufferBytes: S.optional(S.String),
+          compressionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMPRESSION_TYPE_UNSPECIFIED"),
+          ),
+          logFlushIntervalMessages: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logFlushIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logFlushSchedulerIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionHours: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logRetentionMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logSegmentBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          socketSendBufferBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          socketReceiveBufferBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoCreateTopicsEnable: S.optional(S.Boolean),
-          numPartitions: S.optional(S.String),
-          defaultReplicationFactor: S.optional(S.String),
-          messageMaxBytes: S.optional(S.String),
-          replicaFetchMaxBytes: S.optional(S.String),
-          sslCipherSuites: S.optional(__S(129, __c4, 1)),
-          offsetsRetentionMinutes: S.optional(S.String),
-          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)),
-          transactionalIdExpirationMs: S.optional(S.String),
-          logMessageTimestampType: S.optional(S.String),
+          numPartitions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          defaultReplicationFactor: S.optional(S.BigInt.pipe(T.BigIntString())),
+          messageMaxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicaFetchMaxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sslCipherSuites: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
+          offsetsRetentionMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          transactionalIdExpirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logMessageTimestampType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "KafkaConfig4" });
     case 3:
@@ -1580,46 +1588,52 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resources: S.optional(__S(96, __c3, 0)),
-          zoneIds: S.optional(__S(129, __c4, 1)),
+          zoneIds: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConfigSpecZookeeper" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dataTransfer: S.optional(S.Boolean),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConfigSpecRestAPIConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          emergencyUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          diskSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           kafka: S.optional(__S(67, __c2, 3)),
           zookeeper: S.optional(__S(68, __c2, 4)),
-          zoneId: S.optional(__S(129, __c4, 1)),
-          brokersCount: S.optional(S.String),
-          assignPublicIp: S.optional(S.Boolean),
-          unmanagedTopics: S.optional(S.Boolean),
-          schemaRegistry: S.optional(S.Boolean),
+          zoneId: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
+          brokersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assignPublicIp: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          unmanagedTopics: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          schemaRegistry: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           access: S.optional(__S(69, __c2, 5)),
           restApiConfig: S.optional(__S(70, __c2, 6)),
           kraft: S.optional(__S(68, __c2, 4)),
           diskSizeAutoscaling: S.optional(__S(71, __c2, 7)),
           kafkaUiConfig: S.optional(__S(70, __c2, 6)),
-          patchVersion: S.optional(S.String),
+          patchVersion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConfigSpec" });
     case 9:
@@ -1627,8 +1641,8 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 11:
@@ -1641,19 +1655,19 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(76, __c2, 12)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 14:
@@ -1661,7 +1675,7 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(78, __c2, 14)),
+          slots: S.optional(__S(78, __c2, 14)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 16:
@@ -1678,9 +1692,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -1839,9 +1853,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -1849,37 +1863,37 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClusterKafkaUI" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(128, __c4, 0),
-          environment: S.String,
-          monitoring: __S(385, __c12, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(128, __c4, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(385, __c12, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(72, __c2, 8)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
-          securityGroupIds: __S(129, __c4, 1),
-          hostGroupIds: __S(129, __c4, 1),
-          deletionProtection: S.Boolean,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          securityGroupIds: __S(129, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          hostGroupIds: __S(129, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(75, __c2, 11)),
           plannedOperation: S.optional(__S(386, __c12, 2)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           kafkaUi: S.optional(__S(387, __c12, 3)),
           diskEncryptionKeyId: S.optional(S.String),
           maintenanceWindows: S.optional(__S(80, __c2, 16)),
@@ -1893,7 +1907,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1907,8 +1921,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1924,16 +1938,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(480, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1944,7 +1958,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1961,8 +1975,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(513, __c16, 1),
-          nextPageToken: S.String,
+          clusters: __S(513, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -1973,7 +1987,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1987,14 +2001,14 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
-          role: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
           resources: S.optional(__S(96, __c3, 0)),
-          health: S.String,
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
+          health: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Host" });
     case 2:
@@ -2002,8 +2016,8 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(546, __c17, 2),
-          nextPageToken: S.String,
+          hosts: __S(546, __c17, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -2017,7 +2031,7 @@ function __c18(j: number): any {
           columnFilter: S.optional(__S(129, __c4, 1).pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2035,7 +2049,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(128, __c4, 0),
+          message: __S(128, __c4, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2043,8 +2057,8 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(578, __c18, 2),
-          nextPageToken: S.String,
+          logs: __S(578, __c18, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2055,7 +2069,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2071,8 +2085,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(609, __c19, 1),
-          nextPageToken: S.String,
+          operations: __S(609, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

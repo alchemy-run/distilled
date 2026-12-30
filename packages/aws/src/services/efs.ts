@@ -170,7 +170,7 @@ export class AccessPointNotFound
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class AvailabilityZonesMismatch
   extends /*@__PURE__*/ S.TaggedError<AvailabilityZonesMismatch>()(
     "AvailabilityZonesMismatch",
@@ -243,7 +243,7 @@ export class FileSystemNotFound
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class IncorrectFileSystemLifeCycleState
   extends /*@__PURE__*/ S.TaggedError<IncorrectFileSystemLifeCycleState>()(
     "IncorrectFileSystemLifeCycleState",
@@ -315,7 +315,7 @@ export class MountTargetNotFound
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NetworkInterfaceLimitExceeded
   extends /*@__PURE__*/ S.TaggedError<NetworkInterfaceLimitExceeded>()(
     "NetworkInterfaceLimitExceeded",
@@ -342,7 +342,7 @@ export class PolicyNotFound
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReplicationAlreadyExists
   extends /*@__PURE__*/ S.TaggedError<ReplicationAlreadyExists>()(
     "ReplicationAlreadyExists",
@@ -360,7 +360,7 @@ export class ReplicationNotFound
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SecurityGroupLimitExceeded
   extends /*@__PURE__*/ S.TaggedError<SecurityGroupLimitExceeded>()(
     "SecurityGroupLimitExceeded",

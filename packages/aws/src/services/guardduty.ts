@@ -140,7 +140,7 @@ export class ResourceNotFoundException
       Type: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type DetectorId = string;
 export interface AcceptAdministratorInvitationRequest {
   DetectorId: string;

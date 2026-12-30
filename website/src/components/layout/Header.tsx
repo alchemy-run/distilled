@@ -1,6 +1,7 @@
 import { A, useLocation } from "@solidjs/router";
 import { DISCORD_URL, NPM_ORG_URL, REPO_URL } from "../../lib/site.ts";
 import { BrandMark, DiscordIcon, GitHubIcon, NpmIcon } from "../ui/Icons.tsx";
+import { SantaHat, Seasonal } from "./Festive.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 
 const iconLink =
@@ -21,7 +22,10 @@ export const Header = () => {
           class="inline-flex items-center gap-2.5 text-fg hover:no-underline"
           aria-label="Distilled home"
         >
-          <BrandMark class="size-[1.6rem]" />
+          <span class="relative">
+            <BrandMark class="size-[1.6rem]" />
+            <SantaHat class="absolute -top-[0.6rem] -left-[0.3rem] w-[1.7rem] -rotate-[12deg]" />
+          </span>
           <span class="display-48 text-[1.3rem] leading-none font-medium tracking-[-0.01em] max-sm:text-[1.15rem]">
             Distilled
           </span>
@@ -45,8 +49,12 @@ export const Header = () => {
             class="text-rose hover:text-rose-2! aria-[current=page]:text-rose!"
             aria-current={current("/shame")}
           >
-            <span class="max-sm:hidden">Wall of Shame</span>
-            <span class="sm:hidden">Shame</span>
+            <span class="max-sm:hidden">
+              <Seasonal xmas="Naughty & Nice" usual="Wall of Shame" />
+            </span>
+            <span class="sm:hidden">
+              <Seasonal xmas="Naughty" usual="Shame" />
+            </span>
           </A>
           <span class="ml-1 inline-flex items-center gap-1.5 border-l border-line pl-3.5 max-sm:ml-0 max-sm:gap-0.5 max-sm:pl-2">
             <a class={iconLink} href={REPO_URL} rel="noopener" aria-label="GitHub" title="GitHub">

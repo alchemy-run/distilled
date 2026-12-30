@@ -44,7 +44,7 @@ export interface GetDiskTypeResponse {
 }
 export interface ListDiskTypesRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListDiskTypesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListDiskTypesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -134,9 +134,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
-          zoneIds: __S(4, __c1, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneIds: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetDiskTypeResponse" });
   }
@@ -146,7 +146,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -162,8 +162,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          diskTypes: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          diskTypes: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDiskTypesResponse" });
   }

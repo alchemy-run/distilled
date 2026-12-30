@@ -46,19 +46,46 @@ const rawUrl = (path: string) =>
     .map(encodeURIComponent)
     .join("/")}`;
 
+const MAX_ATTEMPTS = 5;
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`${status} ${statusText}`);
+    this.status = status;
+  }
+}
+
+// raw.githubusercontent.com sometimes answers "503 Backend.max_conn reached".
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
+const fetchBytes = async (url: string): Promise<Uint8Array> => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new HttpError(response.status, response.statusText);
+      return new Uint8Array(await response.arrayBuffer());
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+};
+
 async function main() {
   for (const file of FILES) {
     const url = rawUrl(file.path);
     console.log(`Fetching ${url}...`);
 
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
-    }
+    const bytes = await fetchBytes(url);
 
     const outputPath = `${SPECS_DIR}/${file.output}`;
     console.log(`Writing ${outputPath}...`);
-    await writeFile(outputPath, new Uint8Array(await response.arrayBuffer()));
+    await writeFile(outputPath, bytes);
   }
 
   console.log("Done!");

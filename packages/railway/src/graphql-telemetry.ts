@@ -381,6 +381,10 @@ export const TELEMETRY: GraphQLTelemetry = {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
       sessionId: [{ name: "railway.session_id" }],
     },
+    "mutation.cloudAgentTempVolumePromote": {
+      cloudAgentId: [{ name: "railway.cloud_agent_id" }],
+      environmentId: [{ name: "railway.environment_id" }],
+    },
     "mutation.cloudAgentUnarchive": { id: [{ name: "railway.boolean_id" }] },
     "mutation.cloudAgentWake": { id: [{ name: "railway.cloud_agent_id" }] },
     "mutation.customDomainDelete": { id: [{ name: "railway.boolean_id" }] },
@@ -485,6 +489,10 @@ export const TELEMETRY: GraphQLTelemetry = {
       id: [{ name: "railway.sandbox_id" }],
     },
     "mutation.sandboxTemplateBuild": { environmentId: [{ name: "railway.environment_id" }] },
+    "mutation.sandboxTempVolumePromote": {
+      environmentId: [{ name: "railway.environment_id" }],
+      sandboxId: [{ name: "railway.sandbox_id" }],
+    },
     "mutation.serviceConnect": { id: [{ name: "railway.service_id" }] },
     "mutation.serviceDelete": {
       environmentId: [{ name: "railway.environment_id" }],

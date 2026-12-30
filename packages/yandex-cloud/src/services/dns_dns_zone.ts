@@ -150,7 +150,7 @@ export interface GetRecordSetResponse {
   /** Record type. */
   type: string;
   /** Time to live in seconds. */
-  ttl: string;
+  ttl: bigint;
   /** Data of the record set. */
   data: StringList;
   /** Description of the record set. */
@@ -160,7 +160,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -190,7 +190,7 @@ export interface ListDnsZonesRequest {
   /** ID of the folder to list DNS zones in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDnsZonesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDnsZonesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters DNS zones listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [DnsZone.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-dns-zone`. */
@@ -230,7 +230,7 @@ export interface ListOperationsRequest {
   /** ID of the DNS zone to list operations for. To get a DNS zone ID, make a [DnsZoneService.List] request. */
   dnsZoneId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListDnsZoneOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListDnsZoneOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters DNS zones listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [DnsZone.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-dns-zone`. */
@@ -268,7 +268,7 @@ export interface ListRecordSetsRequest {
   /** ID of the DNS zone to list record sets in. To get a DNS zone ID, make a [DnsZoneService.List] request. */
   dnsZoneId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDnsZoneRecordSetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDnsZoneRecordSetsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters record sets listed in the response. The expression consists of one or more conditions united by `AND` operator: `<condition1> [AND <condition2> [<...> AND <conditionN>]]`. Each condition has the form `<field> <operator> <value>`, where: 1. `<field>` is the field name. Currently you can use filtering only on the [RecordSet.name] and [RecordSet.type] fields. 2. `<operator>` is a logical operator, one of `=`, `!=`, `IN`, `NOT IN`. 3. `<value>` represents a value. 3.1. In case of single value condition (`=` or `!=`), the value is a string in double (`"`) or single (`'`) quotes. C-style escape sequences are supported (`\"` turns to `"`, `\'` to `'`, `\\` to backslash). 3.2. In case of a list of values condition (`IN` or `NOT IN`), the value is `(<string1>, <string2>, .., <stringN>)`, where `<string>` is a string in double (`"`) or single (`'`) quotes. Examples of a filter: `name="my-record-set"`, `type IN ("MX","A") AND name="works.on.my.machine."`. */
@@ -281,7 +281,7 @@ export interface RecordSet {
   /** Record type. */
   type?: string | undefined;
   /** Time to live in seconds. */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** Data of the record set. */
   data?: StringList | undefined;
   /** Description of the record set. */
@@ -850,20 +850,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -884,7 +884,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          networkIds: S.optional(__S(8, __c2, 0)),
+          networkIds: S.optional(__S(8, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PrivateVisibility" });
     case 2:
@@ -1039,16 +1039,16 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(12, __c3, 0),
-          zone: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          zone: S.String.pipe(S.withDecodingDefaultKey("")),
           privateVisibility: S.optional(__S(13, __c3, 1)),
           publicVisibility: S.optional(__S(14, __c3, 2)),
-          deletionProtection: S.Boolean,
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetDnsZoneResponse" });
   }
@@ -1073,11 +1073,11 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          type: S.String,
-          ttl: S.String,
-          data: __S(8, __c2, 0),
-          description: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          data: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetRecordSetResponse" });
   }
@@ -1088,7 +1088,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1102,8 +1102,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(56, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(56, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1119,16 +1119,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(60, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1139,7 +1139,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1156,8 +1156,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dnsZones: __S(65, __c16, 1),
-          nextPageToken: S.String,
+          dnsZones: __S(65, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDnsZonesResponse" });
   }
@@ -1168,7 +1168,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dnsZoneId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1185,8 +1185,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(69, __c17, 1),
-          nextPageToken: S.String,
+          operations: __S(69, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1197,7 +1197,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dnsZoneId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1212,8 +1212,8 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          recordSets: __S(77, __c19, 1),
-          nextPageToken: S.String,
+          recordSets: __S(77, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRecordSetsResponse" });
   }
@@ -1223,11 +1223,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          ttl: S.optional(S.String),
-          data: S.optional(__S(8, __c2, 0)),
-          description: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          data: S.optional(__S(8, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RecordSet" });
     case 1:

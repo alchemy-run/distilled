@@ -5,9 +5,12 @@
  * RunReveal serves its OpenAPI 3.0 document only to signed-in callers
  * (`GET https://api.runreveal.com/openapi`), and its official CLI embeds the
  * same document: `runreveal openapi` writes it with no token and no network.
- * This script downloads the latest CLI release from RunReveal's own Homebrew
- * tap (https://github.com/runreveal/homebrew-runreveal/releases), checks the
- * archive against the release's checksums.txt, and runs that command.
+ * This script downloads the CLI release with the highest version from
+ * RunReveal's own Homebrew tap
+ * (https://github.com/runreveal/homebrew-runreveal/releases), checks the
+ * archive against the release's checksums.txt, and runs that command. GitHub's
+ * `releases/latest` can be a patch of an older line: v2026.9.7 came out after
+ * v2026.12.3.
  *
  * Usage:
  *   node fetch-specs.ts
@@ -22,7 +25,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const RELEASES = "https://github.com/runreveal/homebrew-runreveal/releases/latest/download";
+const REPOSITORY = "https://github.com/runreveal/homebrew-runreveal";
 const SPECS_DIR = "../specs";
 const OUTPUT_PATH = `${SPECS_DIR}/openapi.json`;
 
@@ -33,8 +36,21 @@ const ARCHIVES: Record<string, string> = {
   "darwin-arm64": "runreveal-darwin-arm64.tar.gz",
 };
 
-async function download(name: string): Promise<Buffer> {
-  const response = await fetch(`${RELEASES}/${name}`, {
+function highestVersionTag(): string {
+  const refs = execFileSync("git", ["ls-remote", "--tags", "--refs", `${REPOSITORY}.git`], {
+    encoding: "utf8",
+    timeout: 60_000,
+  });
+  const tag = [...refs.matchAll(/refs\/tags\/(v\d+\.\d+\.\d+)$/gm)]
+    .map(([, name]) => name!)
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .at(-1);
+  if (tag === undefined) throw new Error(`No version tag in ${REPOSITORY}`);
+  return tag;
+}
+
+async function download(tag: string, name: string): Promise<Buffer> {
+  const response = await fetch(`${REPOSITORY}/releases/download/${tag}/${name}`, {
     headers: { "user-agent": "distilled.cloud-runreveal-spec-mirror" },
     signal: AbortSignal.timeout(120_000),
   });
@@ -50,8 +66,12 @@ async function main() {
     throw new Error(`No RunReveal CLI build for ${process.platform}-${process.arch}`);
   }
 
-  console.log(`Downloading ${archive} from ${RELEASES}...`);
-  const [tarball, checksums] = await Promise.all([download(archive), download("checksums.txt")]);
+  const tag = highestVersionTag();
+  console.log(`Downloading ${archive} from ${REPOSITORY} ${tag}...`);
+  const [tarball, checksums] = await Promise.all([
+    download(tag, archive),
+    download(tag, "checksums.txt"),
+  ]);
   const expected = checksums
     .toString("utf8")
     .split("\n")

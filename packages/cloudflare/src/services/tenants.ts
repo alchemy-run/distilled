@@ -117,6 +117,7 @@ export interface LegacyAccount {
   createdOn: string;
   settings: LegacyAccountSettings;
 }
+/** Accounts in the tenant matching the query. */
 export type ListAccountsResponseResult = Array<LegacyAccount>;
 export interface ListAccountsResponse {
   result: ListAccountsResponseResult;

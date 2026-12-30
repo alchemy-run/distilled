@@ -104,52 +104,6 @@ export interface AcceptDealResponse {
   /** A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are. */
   status: AcceptDealResponseStatus;
 }
-export interface PPUZoneCanBeEnabledUpdate {
-  canBeEnabled?: boolean | undefined;
-  id: string;
-}
-export type BulkEditZoneEligibilityRequestZones = Array<PPUZoneCanBeEnabledUpdate>;
-export interface BulkEditZoneEligibilityRequest {
-  /** account id */
-  accountId: string;
-  zones: BulkEditZoneEligibilityRequestZones;
-}
-export type PayPerCrawlMsgErrorChain = Array<PayPerCrawlMsg>;
-/** Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute. */
-export type PayPerCrawlSourcePointer = Array<string>;
-export interface PayPerCrawlSource {
-  /** Parameter is a string indicating which URI query parameter caused the error. */
-  parameter?: string | null | undefined;
-  /** ParameterPosition indicates position of parameter value which caused the error, for cases when there are multiple values for the same parameter. */
-  parameterValueIndex?: number | null | undefined;
-  /** Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute. */
-  pointer?: PayPerCrawlSourcePointer | null | undefined;
-}
-export interface PayPerCrawlMsg {
-  code?: number | null | undefined;
-  documentationUrl?: string | null | undefined;
-  errorChain?: PayPerCrawlMsgErrorChain | null | undefined;
-  message?: string | null | undefined;
-  /** Meta object containing non-standard meta-information about the error. This field must be an object or null! */
-  meta?: unknown | null | undefined;
-  source?: PayPerCrawlSource | null | undefined;
-}
-export type BulkEditZoneEligibilityResponseErrors = Array<PayPerCrawlMsg>;
-export type BulkEditZoneEligibilityResponseMessages = Array<PayPerCrawlMsg>;
-export interface PayPerCrawlResultInfo {
-  count?: number | null | undefined;
-  page?: number | null | undefined;
-  perPage?: number | null | undefined;
-  totalCount?: number | null | undefined;
-  /** TotalPages is a pointer so that if TotalPages == 0 we return that there are indeed 0 pages. omitempty would have removed the field otherwise. This is important as a customer may be relying on always reading this property and it should not be absent just because it is 0, only absent if a value is never provided. */
-  totalPages?: number | null | undefined;
-}
-export interface BulkEditZoneEligibilityResponse {
-  errors?: BulkEditZoneEligibilityResponseErrors | null | undefined;
-  messages?: BulkEditZoneEligibilityResponseMessages | null | undefined;
-  resultInfo?: PayPerCrawlResultInfo | null | undefined;
-  success?: boolean | null | undefined;
-}
 /** Labels that describe the deal. Each must be known to Cloudflare and listed once. The terms labels are refused, because they record an acceptance that only Cloudflare sets. */
 export type CreateDealRequestLabels = Array<string>;
 /** Labels that say what the price agreement prices, such as its content type and its unit. Each must be known to Cloudflare and listed once, and the terms labels are refused. They may be omitted when suggested_unit says what is priced. */
@@ -219,53 +173,17 @@ export interface CreateDealResponse {
   /** A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are. */
   status: CreateDealResponseStatus;
 }
-export type DecideProposalRequestAction = "accept" | "reject";
-export interface DecideProposalRequest {
-  /** account id */
-  accountId: string;
-  action: DecideProposalRequestAction | (string & {});
-  /** Pending pay-per-use price id returned in the operator proposal queue. */
-  priceId: number;
-}
-export type DecideProposalResponseStatus = "proposed" | "accepted" | "rejected";
-export interface DecideProposalResponse {
-  createdAt: string;
-  /** The first accepted price is effective from the start of the current UTC day. A replacement becomes effective at the start of the next UTC day. */
-  effectiveAt?: string | null | undefined;
-  /** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. */
-  expiresAt?: string | null | undefined;
-  /** Price of one use in microcents. 1 USD = 100,000,000 microcents. */
-  priceUsdMicrocents: number;
-  status: DecideProposalResponseStatus;
-}
 export interface EditBuyerConfigurationRequest {
   /** account id */
   accountId: string;
-  /** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. */
-  defaultPriceUsdMicrocents?: number | undefined;
-  enabled?: boolean | undefined;
-  name?: string | undefined;
+  name: string;
 }
 export interface EditBuyerConfigurationResponse {
   /** Whether Cloudflare has verified the operator. Set by Cloudflare only. */
   cfVerified: boolean;
-  /** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. */
-  defaultPriceUsdMicrocents: number | null;
+  /** Whether Cloudflare has enabled the operator. Set by Cloudflare only. */
   enabled: boolean;
   name: string;
-}
-export interface EditZoneConfigurationRequest {
-  /** zone id */
-  zoneId: string;
-  enabled?: boolean | undefined;
-}
-export interface EditZoneConfigurationResponse {
-  canBeEnabled: boolean;
-  /** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. */
-  disabledAt: string | null;
-  enabled: boolean;
-  /** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. */
-  expiresAt: string | null;
 }
 export interface GetBuyerConfigurationRequest {
   /** account id */
@@ -278,8 +196,7 @@ export interface GetBuyerConfigurationResponse {
   billingMethod: GetBuyerConfigurationResponseBillingMethod;
   /** Whether Cloudflare has verified the operator. Set by Cloudflare only. */
   cfVerified: boolean;
-  /** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. */
-  defaultPriceUsdMicrocents: number | null;
+  /** Whether Cloudflare has enabled the operator. Set by Cloudflare only. */
   enabled: boolean;
   /** Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name. */
   id: string;
@@ -472,7 +389,7 @@ export interface PPUPublisherBalanceStatement {
   grossUsdMicrocents: number;
   /** Complete UTC month in YYYY-MM form. */
   month: string;
-  /** Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut. */
+  /** Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross. */
   netUsdMicrocents: number;
   /** Identifier of the active payout containing this statement, or null when it has not entered a payout. */
   payoutId: string | null;
@@ -497,18 +414,10 @@ export interface GetPublisherConfigurationRequest {
   /** account id */
   accountId: string;
 }
-export interface GetPublisherConfigurationResponse {
-  /** The publisher's display name. */
-  displayName: string;
-  /** Whether Pay Per Use is enabled for the publisher. */
-  enabled: boolean;
-  /** Stable pay-per-use publisher identifier, which deals and usage reports name. */
-  id: string;
-}
-export interface GetPublisherSuggestedPricingRequest {
-  /** account id */
-  accountId: string;
-}
+/** The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher. */
+export type GetPublisherConfigurationResponseDomains = Array<string>;
+/** Sorted labels that classify the publisher, such as its category and topics. */
+export type GetPublisherConfigurationResponseLabels = Array<string>;
 /** A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text. */
 export interface PPUPublisherSuggestedPrice {
   /** Lowercase content-type label slug or publisher-defined content type. */
@@ -519,6 +428,28 @@ export interface PPUPublisherSuggestedPrice {
   priceUsdMicrocents: number;
   /** Lowercase pricing-unit label slug or publisher-defined unit. */
   unit: string;
+}
+/** Ordered non-binding prices shown to buyers. */
+export type GetPublisherConfigurationResponseSuggestedPrices = Array<PPUPublisherSuggestedPrice>;
+export interface GetPublisherConfigurationResponse {
+  /** Plain-text description shown in the buyer catalog, or null when it is not set. */
+  description: string | null;
+  /** The publisher's display name. */
+  displayName: string;
+  /** The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher. */
+  domains: GetPublisherConfigurationResponseDomains;
+  /** Whether Pay Per Use is enabled for the publisher. */
+  enabled: boolean;
+  /** Stable pay-per-use publisher identifier, which deals and usage reports name. */
+  id: string;
+  /** Sorted labels that classify the publisher, such as its category and topics. */
+  labels: GetPublisherConfigurationResponseLabels;
+  /** Ordered non-binding prices shown to buyers. */
+  suggestedPrices: GetPublisherConfigurationResponseSuggestedPrices;
+}
+export interface GetPublisherSuggestedPricingRequest {
+  /** account id */
+  accountId: string;
 }
 /** Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique. */
 export type GetPublisherSuggestedPricingResponsePrices = Array<PPUPublisherSuggestedPrice>;
@@ -612,132 +543,6 @@ export interface GetPublisherUsageStatResponse {
   /** Exclusive end of the resolved range after UTC interval alignment. */
   until: string;
 }
-export interface GetUsageStatsForAccountRequest {
-  /** account id */
-  accountId: string;
-  /** Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. */
-  since: string;
-  /** Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days. */
-  until: string;
-  /** Page number. */
-  page?: number | undefined;
-  /** Results per page. */
-  perPage?: number | undefined;
-}
-export interface PPUUsageStatsBuyer {
-  /** Stable identifier for the buyer. */
-  operatorId: string;
-  operatorName: string;
-  /** Full gross value attributed to this buyer over the resolved range before the publisher revenue share. */
-  totalPriceUsdMicrocents: number;
-  /** Number of units attributed to this buyer over the resolved range. */
-  unitCount: number;
-  /** Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports. */
-  usageCount: number;
-}
-/** Range-wide usage and gross value totals for the current buyer page, ordered by buyer name and operator ID. */
-export type GetUsageStatsForAccountResponseBuyers = Array<PPUUsageStatsBuyer>;
-export interface PPUUsageStatsDataPoint {
-  /** Stable identifier for the buyer represented by this data point. */
-  operatorId: string;
-  operatorName: string;
-  /** Inclusive start of the UTC hour or day represented by this data point. */
-  periodStart: string;
-  /** Full gross value of this data point in USD microcents before the publisher revenue share. */
-  totalPriceUsdMicrocents: number;
-  /** Number of units represented by this data point. */
-  unitCount: number;
-  usageCount: number;
-}
-/** Sparse time-series data for buyers on the current page. */
-export type GetUsageStatsForAccountResponseData = Array<PPUUsageStatsDataPoint>;
-/** UTC aggregation interval selected from the requested range duration. */
-export type GetUsageStatsForAccountResponseInterval = "hour" | "day";
-export interface PPUUsageStatsTotals {
-  /** Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents. */
-  totalPriceUsdMicrocents: number;
-  /** Number of units reported by those usage events. A zone usage event contributes one unit. */
-  unitCount: number;
-  /** Number of reported usage events in the selected window. An event counts once, however many units it reports. */
-  usageCount: number;
-}
-export interface GetUsageStatsForAccountResponse {
-  /** Range-wide usage and gross value totals for the current buyer page, ordered by buyer name and operator ID. */
-  buyers: GetUsageStatsForAccountResponseBuyers;
-  /** Sparse time-series data for buyers on the current page. */
-  data: GetUsageStatsForAccountResponseData;
-  /** UTC aggregation interval selected from the requested range duration. */
-  interval: GetUsageStatsForAccountResponseInterval;
-  /** Time the latest included usage-report rollup run finished, or null before the first run completes. */
-  lastUpdatedAt: string | null;
-  /** Inclusive beginning of the resolved range after UTC interval alignment. */
-  since: string;
-  totals: PPUUsageStatsTotals;
-  /** Exclusive end of the resolved range after UTC interval alignment. */
-  until: string;
-}
-export interface GetUsageStatsForZoneRequest {
-  /** zone id */
-  zoneId: string;
-  /** Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. */
-  since: string;
-  /** Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days. */
-  until: string;
-  /** Page number. */
-  page?: number | undefined;
-  /** Results per page. */
-  perPage?: number | undefined;
-}
-/** Range-wide usage and gross value totals for the current buyer page, ordered by buyer name and operator ID. */
-export type GetUsageStatsForZoneResponseBuyers = Array<PPUUsageStatsBuyer>;
-/** Sparse time-series data for buyers on the current page. */
-export type GetUsageStatsForZoneResponseData = Array<PPUUsageStatsDataPoint>;
-/** UTC aggregation interval selected from the requested range duration. */
-export type GetUsageStatsForZoneResponseInterval = "hour" | "day";
-export interface GetUsageStatsForZoneResponse {
-  /** Range-wide usage and gross value totals for the current buyer page, ordered by buyer name and operator ID. */
-  buyers: GetUsageStatsForZoneResponseBuyers;
-  /** Sparse time-series data for buyers on the current page. */
-  data: GetUsageStatsForZoneResponseData;
-  /** UTC aggregation interval selected from the requested range duration. */
-  interval: GetUsageStatsForZoneResponseInterval;
-  /** Time the latest included usage-report rollup run finished, or null before the first run completes. */
-  lastUpdatedAt: string | null;
-  /** Inclusive beginning of the resolved range after UTC interval alignment. */
-  since: string;
-  totals: PPUUsageStatsTotals;
-  /** Exclusive end of the resolved range after UTC interval alignment. */
-  until: string;
-}
-export interface GetZoneConfigurationRequest {
-  /** zone id */
-  zoneId: string;
-}
-export interface GetZoneConfigurationResponse {
-  canBeEnabled: boolean;
-  /** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. */
-  disabledAt: string | null;
-  enabled: boolean;
-  /** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. */
-  expiresAt: string | null;
-  /** When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable. */
-  nonBillableSince: string | null;
-}
-export interface GetZoneEligibilityRequest {
-  /** zone id */
-  zoneId: string;
-}
-export interface GetZoneEligibilityResponse {
-  canBeEnabled: boolean;
-  /** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. */
-  disabledAt: string | null;
-  enabled: boolean;
-  /** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. */
-  expiresAt: string | null;
-  id: string;
-  /** When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable. */
-  nonBillableSince: string | null;
-}
 export interface ListDealsRequest {
   /** account id */
   accountId: string;
@@ -792,31 +597,6 @@ export interface PPUDeal {
 export type ListDealsResponseDeals = Array<PPUDeal>;
 export interface ListDealsResponse {
   deals: ListDealsResponseDeals;
-}
-export interface ListEnabledDomainsRequest {
-  /** Account identifier for the participant */
-  accountId: string;
-  /** Opaque, account-bound cursor returned by the previous page. Cursors expire after one hour; restart pagination without a cursor after receiving a 400 response for an expired cursor. */
-  cursor?: string | undefined;
-  /** Maximum number of domains to return */
-  perPage?: number | undefined;
-}
-/** Whether the selected accepted price agreement is currently active or retained after expiration */
-export type EnabledDomainLicenseStatus = "active" | "expired";
-export interface EnabledDomain {
-  domain: string;
-  /** Earlier non-null exclusive expiration from the accepted price agreement and publisher zone lifecycles, or null when neither expires */
-  licenseExpiresAt: string | null;
-  /** Whether the selected accepted price agreement is currently active or retained after expiration */
-  licenseStatus: EnabledDomainLicenseStatus;
-  /** Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price. */
-  priceUsdMicrocents: number;
-}
-export type ListEnabledDomainsResponseDomains = Array<EnabledDomain>;
-export interface ListEnabledDomainsResponse {
-  /** Opaque, account-bound cursor for the next page. It expires after one hour and is null on the final page. */
-  cursor: string | null;
-  domains: ListEnabledDomainsResponseDomains;
 }
 export interface ListEnabledPublishersRequest {
   /** Account identifier for the participant */
@@ -873,62 +653,6 @@ export interface ListEnabledPublishersResponse {
   cursor: string | null;
   publishers: ListEnabledPublishersResponsePublishers;
 }
-export interface ListPricingOperatorsRequest {
-  /** zone id */
-  zoneId: string;
-  /** Page number. */
-  page?: number | undefined;
-  /** Results per page. */
-  perPage?: number | undefined;
-}
-export type PPUPriceStatus = "proposed" | "accepted" | "rejected";
-export interface PPUPrice {
-  createdAt: string;
-  /** The first accepted price is effective from the start of the current UTC day. A replacement becomes effective at the start of the next UTC day. */
-  effectiveAt?: string | null | undefined;
-  /** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. */
-  expiresAt?: string | null | undefined;
-  /** Price of one use in microcents. 1 USD = 100,000,000 microcents. */
-  priceUsdMicrocents: number;
-  status: PPUPriceStatus;
-}
-export interface PPUOperatorPrice {
-  /** Accepted price active at the current time. */
-  currentPrice?: PPUPrice | null | undefined;
-  /** The operator's default price of one use in microcents. */
-  defaultPriceUsdMicrocents: number;
-  name: string;
-  /** Stable pay-per-use operator identifier. */
-  operatorId: string;
-  /** Price proposal awaiting operator acceptance. */
-  proposedPrice?: PPUPrice | null | undefined;
-  /** Accepted replacement with a future effective_at. */
-  scheduledPrice?: PPUPrice | null | undefined;
-}
-export type ListPricingOperatorsResponseOperators = Array<PPUOperatorPrice>;
-export interface ListPricingOperatorsResponse {
-  operators: ListPricingOperatorsResponseOperators;
-}
-export interface ListProposalsRequest {
-  /** account id */
-  accountId: string;
-  /** Page number. */
-  page?: number | undefined;
-  /** Results per page. */
-  perPage?: number | undefined;
-}
-export interface PPUProposal {
-  createdAt: string;
-  /** Use this value to accept or reject this specific pending proposal. */
-  priceId: number;
-  /** Proposed price of one use in microcents. */
-  priceUsdMicrocents: number;
-  zoneName?: string | null | undefined;
-}
-export type ListProposalsResponseProposals = Array<PPUProposal>;
-export interface ListProposalsResponse {
-  proposals: ListProposalsResponseProposals;
-}
 export interface ListPublishersRequest {
   /** account id */
   accountId: string;
@@ -958,34 +682,23 @@ export interface PPUCatalogPublisher {
   /** The publisher's ordered, non-binding suggested prices. */
   suggestedPrices: PPUCatalogPublisherSuggestedPrices;
 }
-/** One page of publishers, ordered by name and then publisher_id. */
+/** One page of publishers, ranked publishers first, then unranked publishers by publisher_name and publisher_id. */
 export type ListPublishersResponsePublishers = Array<PPUCatalogPublisher>;
 export interface ListPublishersResponse {
   /** Cursor of the next page, or null on the last page. */
   cursor: string | null;
-  /** One page of publishers, ordered by name and then publisher_id. */
+  /** One page of publishers, ranked publishers first, then unranked publishers by publisher_name and publisher_id. */
   publishers: ListPublishersResponsePublishers;
-}
-export interface OptPricingOutOperatorPriceRequest {
-  /** zone id */
-  zoneId: string;
-  /** Stable pay-per-use operator identifier. */
-  operatorId: string;
 }
 export interface ReplaceBuyerConfigurationRequest {
   /** account id */
   accountId: string;
-  /** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared. */
-  defaultPriceUsdMicrocents?: number | null | undefined;
-  /** Optional: when omitted or null the operator is disabled. */
-  enabled?: boolean | null | undefined;
   name: string;
 }
 export interface ReplaceBuyerConfigurationResponse {
   /** Whether Cloudflare has verified the operator. Set by Cloudflare only. */
   cfVerified: boolean;
-  /** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. */
-  defaultPriceUsdMicrocents: number | null;
+  /** Whether Cloudflare has enabled the operator. Set by Cloudflare only. */
   enabled: boolean;
   name: string;
 }
@@ -1002,31 +715,6 @@ export type ReplacePublisherSuggestedPricingResponsePrices = Array<PPUPublisherS
 export interface ReplacePublisherSuggestedPricingResponse {
   /** Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique. */
   prices: ReplacePublisherSuggestedPricingResponsePrices;
-}
-export type SetPricingOperatorPriceRequestAction =
-  | "propose"
-  | "withdraw"
-  | "accept_default"
-  | "resume";
-export interface SetPricingOperatorPriceRequest {
-  /** zone id */
-  zoneId: string;
-  /** Stable pay-per-use operator identifier. */
-  operatorId: string;
-  action?: SetPricingOperatorPriceRequestAction | (string & {}) | undefined;
-  /** Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. */
-  priceUsdMicrocents?: number | undefined;
-}
-export type SetPricingOperatorPriceResponseStatus = "proposed" | "accepted" | "rejected";
-export interface SetPricingOperatorPriceResponse {
-  createdAt: string;
-  /** The first accepted price is effective from the start of the current UTC day. A replacement becomes effective at the start of the next UTC day. */
-  effectiveAt?: string | null | undefined;
-  /** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. */
-  expiresAt?: string | null | undefined;
-  /** Price of one use in microcents. 1 USD = 100,000,000 microcents. */
-  priceUsdMicrocents: number;
-  status: SetPricingOperatorPriceResponseStatus;
 }
 export interface SubmitUsageReportRequest {
   /** Account identifier for the participant */
@@ -1057,24 +745,6 @@ export const acceptDeal: API.OperationMethod<
   span: "AcceptDeal",
 }));
 
-export type BulkEditZoneEligibilityError = CloudflareOpError;
-/** Set pay-per-use zone eligibility Sets pay-per-use eligibility for a list of account zones. An omitted can_be_enabled value leaves that zone unchanged. Revoking eligibility disables the zone immediately while existing accepted licenses remain active until the start of the next UTC month. */
-export const bulkEditZoneEligibility: API.OperationMethod<
-  BulkEditZoneEligibilityRequest,
-  BulkEditZoneEligibilityResponse,
-  BulkEditZoneEligibilityError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c3, 2) as any as S.Schema<BulkEditZoneEligibilityRequest>,
-  output: __S(37, __c4, 5) as any as S.Schema<BulkEditZoneEligibilityResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "BulkEditZoneEligibility",
-}));
-
 export type CreateDealError = CloudflareOpError;
 /** Propose a pay-per-use deal Proposes the requesting buyer's deal with a publisher: up to 20 price agreements and the labels that describe it. Each price agreement says what it prices with labels, such as its content type and its unit, with a suggested_unit of the buyer's own and the description that says what it is, or with both. A buyer that doesn't know what to offer may propose no price agreements, or leave a price empty, and Cloudflare works the prices out with it: the deal stays awaiting_cf until it has price agreements that each have a price and a label, because Cloudflare cannot approve it before then. Labels must be known to Cloudflare, and the terms labels are refused, because they record an acceptance that only Cloudflare sets. A buyer has one open deal per publisher, even one with no prices; a second returns 409. The account needs a pay-per-use operator configuration, but neither side needs to be enabled or Cloudflare verified. */
 export const createDeal: API.OperationMethod<
@@ -1083,7 +753,7 @@ export const createDeal: API.OperationMethod<
   CreateDealError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(146, __c18, 2) as any as S.Schema<CreateDealRequest>,
+  input: __S(26, __c3, 2) as any as S.Schema<CreateDealRequest>,
   output: __S(18, __c2, 2) as any as S.Schema<CreateDealResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1093,58 +763,22 @@ export const createDeal: API.OperationMethod<
   span: "CreateDeal",
 }));
 
-export type DecideProposalError = CloudflareOpError;
-/** Decide a pay-per-use price proposal Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, and an enabled publisher zone; rejection remains available for cleanup. */
-export const decideProposal: API.OperationMethod<
-  DecideProposalRequest,
-  DecideProposalResponse,
-  DecideProposalError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DecideProposalRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<DecideProposalResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DecideProposal",
-}));
-
 export type EditBuyerConfigurationError = CloudflareOpError;
-/** Update pay-per-use operator configuration Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can. */
+/** Update pay-per-use operator configuration Updates the display name of an existing pay-per-use buyer configuration while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer. */
 export const editBuyerConfiguration: API.OperationMethod<
   EditBuyerConfigurationRequest,
   EditBuyerConfigurationResponse,
   EditBuyerConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<EditBuyerConfigurationRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<EditBuyerConfigurationResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<EditBuyerConfigurationRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<EditBuyerConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditBuyerConfiguration",
-}));
-
-export type EditZoneConfigurationError = CloudflareOpError;
-/** Update pay-per-use zone configuration Enables or disables an existing pay-per-use zone configuration. Omitting enabled leaves the zone unchanged. Enabling a disabled billable zone requires completed publisher Stripe onboarding, while non-billable zones do not; an already-enabled zone is not affected by later Stripe status changes. Disabling starts a disabled period immediately while existing accepted licenses remain active until the start of the next UTC month; re-enabling before expiry clears the schedule and restores those licenses. */
-export const editZoneConfiguration: API.OperationMethod<
-  EditZoneConfigurationRequest,
-  EditZoneConfigurationResponse,
-  EditZoneConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<EditZoneConfigurationRequest>,
-  output: __S(249, __c31, 1) as any as S.Schema<EditZoneConfigurationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "EditZoneConfiguration",
 }));
 
 export type GetBuyerConfigurationError = CloudflareOpError;
@@ -1155,8 +789,8 @@ export const getBuyerConfiguration: API.OperationMethod<
   GetBuyerConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetBuyerConfigurationRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<GetBuyerConfigurationResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetBuyerConfigurationRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<GetBuyerConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1166,15 +800,15 @@ export const getBuyerConfiguration: API.OperationMethod<
 }));
 
 export type GetBuyerUsageStatError = CloudflareOpError;
-/** Get pay-per-use usage statistics for a buyer Returns the usage the requesting buyer reported against its deals with publishers, and its full gross value, over an explicit UTC range of at most 90 days, grouped by publisher and price agreement. Usage of domains returned by the enabled domains endpoint is not included. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. usage_count counts reported events and unit_count the units they report, which is what they are charged for. Publishers and their data points are paginated, while totals cover every publisher in the range. The account needs the pay-per-use operator entitlement; a buyer without usage gets empty lists. */
+/** Get pay-per-use usage statistics for a buyer Returns the usage the requesting buyer reported against its deals with publishers, and its full gross value, over an explicit UTC range of at most 90 days, grouped by publisher and price agreement. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. usage_count counts reported events and unit_count the units they report, which is what they are charged for. Publishers and their data points are paginated, while totals cover every publisher in the range. The account needs the pay-per-use operator entitlement; a buyer without usage gets empty lists. */
 export const getBuyerUsageStat: API.OperationMethod<
   GetBuyerUsageStatRequest,
   GetBuyerUsageStatResponse,
   GetBuyerUsageStatError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetBuyerUsageStatRequest>,
-  output: __S(271, __c33, 7) as any as S.Schema<GetBuyerUsageStatResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetBuyerUsageStatRequest>,
+  output: __S(111, __c13, 7) as any as S.Schema<GetBuyerUsageStatResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1191,7 +825,7 @@ export const getDeal: API.OperationMethod<
   GetDealError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetDealRequest>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetDealRequest>,
   output: __S(18, __c2, 2) as any as S.Schema<GetDealResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1209,8 +843,8 @@ export const getPublisherBalance: API.OperationMethod<
   GetPublisherBalanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetPublisherBalanceRequest>,
-  output: __S(293, __c36, 5) as any as S.Schema<GetPublisherBalanceResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetPublisherBalanceRequest>,
+  output: __S(133, __c16, 5) as any as S.Schema<GetPublisherBalanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1220,15 +854,15 @@ export const getPublisherBalance: API.OperationMethod<
 }));
 
 export type GetPublisherConfigurationError = CloudflareOpError;
-/** Get pay-per-use publisher configuration Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement. */
+/** Get pay-per-use publisher configuration Returns the publisher's own configuration, including its stable publisher ID (the one deals and usage reports name), its display name and enabled state, its ordered suggested prices, and the domains, description and labels Cloudflare manages for its buyer-catalog listing. The account needs the pay-per-use publisher entitlement. */
 export const getPublisherConfiguration: API.OperationMethod<
   GetPublisherConfigurationRequest,
   GetPublisherConfigurationResponse,
   GetPublisherConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetPublisherConfigurationRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<GetPublisherConfigurationResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetPublisherConfigurationRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<GetPublisherConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1245,8 +879,8 @@ export const getPublisherSuggestedPricing: API.OperationMethod<
   GetPublisherSuggestedPricingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetPublisherSuggestedPricingRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetPublisherSuggestedPricingResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetPublisherSuggestedPricingRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<GetPublisherSuggestedPricingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1263,86 +897,14 @@ export const getPublisherUsageStat: API.OperationMethod<
   GetPublisherUsageStatError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetPublisherUsageStatRequest>,
-  output: __S(79, __c9, 7) as any as S.Schema<GetPublisherUsageStatResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetPublisherUsageStatRequest>,
+  output: __S(183, __c22, 7) as any as S.Schema<GetPublisherUsageStatResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPublisherUsageStat",
-}));
-
-export type GetUsageStatsForAccountError = CloudflareOpError;
-/** Get pay-per-use usage statistics Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. */
-export const getUsageStatsForAccount: API.OperationMethod<
-  GetUsageStatsForAccountRequest,
-  GetUsageStatsForAccountResponse,
-  GetUsageStatsForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetUsageStatsForAccountRequest>,
-  output: __S(92, __c11, 4) as any as S.Schema<GetUsageStatsForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUsageStatsForAccount",
-}));
-
-export type GetUsageStatsForZoneError = CloudflareOpError;
-/** Get pay-per-use usage statistics for a zone Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 90 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share. */
-export const getUsageStatsForZone: API.OperationMethod<
-  GetUsageStatsForZoneRequest,
-  GetUsageStatsForZoneResponse,
-  GetUsageStatsForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetUsageStatsForZoneRequest>,
-  output: __S(92, __c11, 4) as any as S.Schema<GetUsageStatsForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUsageStatsForZone",
-}));
-
-export type GetZoneConfigurationError = CloudflareOpError;
-/** Get pay-per-use zone configuration Gets the pay-per-use configuration, zone-level grace period, and read-only non-billable classification timestamp for a zone. */
-export const getZoneConfiguration: API.OperationMethod<
-  GetZoneConfigurationRequest,
-  GetZoneConfigurationResponse,
-  GetZoneConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetZoneConfigurationRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<GetZoneConfigurationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetZoneConfiguration",
-}));
-
-export type GetZoneEligibilityError = CloudflareOpError;
-/** Get pay-per-use zone eligibility Gets whether pay-per-use can be enabled for a zone and the current zone-level grace period. */
-export const getZoneEligibility: API.OperationMethod<
-  GetZoneEligibilityRequest,
-  GetZoneEligibilityResponse,
-  GetZoneEligibilityError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetZoneEligibilityRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<GetZoneEligibilityResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetZoneEligibility",
 }));
 
 export type ListDealsError = CloudflareOpError;
@@ -1353,8 +915,8 @@ export const listDeals: API.OperationMethod<
   ListDealsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListDealsRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<ListDealsResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<ListDealsRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<ListDealsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1363,34 +925,16 @@ export const listDeals: API.OperationMethod<
   span: "ListDeals",
 }));
 
-export type ListEnabledDomainsError = CloudflareOpError;
-/** List enabled Pay Per Use domains Returns publisher domains associated with the requesting Pay Per Use operator through an accepted price agreement. License expiration is the earlier non-null boundary from the price agreement and publisher zone lifecycles. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted; an active agreement for the same domain takes precedence. Report usage for these domains with uri. Publisher offers are listed by the enabled publishers endpoint instead. The requesting account must be an active Pay Per Use operator. */
-export const listEnabledDomains: API.OperationMethod<
-  ListEnabledDomainsRequest,
-  ListEnabledDomainsResponse,
-  ListEnabledDomainsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListEnabledDomainsRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<ListEnabledDomainsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListEnabledDomains",
-}));
-
 export type ListEnabledPublishersError = CloudflareOpError;
-/** List enabled Pay Per Use publishers Returns the publishers the requesting Pay Per Use operator has an accepted deal with, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Each item shows one accepted deal and its accepted price agreements; report usage with the item's publisher_id and, as agreement_id, the id of the price agreement the use is charged against, within the window its effective_at and expires_at report. An active deal takes precedence over an expired one. License expiration is the earlier non-null boundary from the deal and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator. */
+/** List enabled Pay Per Use publishers Returns the publishers the requesting Pay Per Use operator has an accepted deal with, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Each item shows one accepted deal and its accepted price agreements; report usage with the item's publisher_id and, as agreement_id, the id of the price agreement the use is charged against, within the window its effective_at and expires_at report. An active deal takes precedence over an expired one. License expiration is the earlier non-null boundary from the deal and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator. */
 export const listEnabledPublishers: API.OperationMethod<
   ListEnabledPublishersRequest,
   ListEnabledPublishersResponse,
   ListEnabledPublishersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListEnabledPublishersRequest>,
-  output: __S(141, __c17, 5) as any as S.Schema<ListEnabledPublishersResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ListEnabledPublishersRequest>,
+  output: __S(45, __c5, 5) as any as S.Schema<ListEnabledPublishersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1399,52 +943,16 @@ export const listEnabledPublishers: API.OperationMethod<
   span: "ListEnabledPublishers",
 }));
 
-export type ListPricingOperatorsError = CloudflareOpError;
-/** List pay-per-use operators Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone. */
-export const listPricingOperators: API.OperationMethod<
-  ListPricingOperatorsRequest,
-  ListPricingOperatorsResponse,
-  ListPricingOperatorsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListPricingOperatorsRequest>,
-  output: __S(155, __c19, 3) as any as S.Schema<ListPricingOperatorsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListPricingOperators",
-}));
-
-export type ListProposalsError = CloudflareOpError;
-/** List pay-per-use price proposals Lists a paginated set of outstanding pay-per-use publisher price proposals for an operator. Listing remains available while the operator is disabled or its name is unverified so proposals can be rejected. */
-export const listProposals: API.OperationMethod<
-  ListProposalsRequest,
-  ListProposalsResponse,
-  ListProposalsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ListProposalsRequest>,
-  output: __S(163, __c20, 3) as any as S.Schema<ListProposalsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListProposals",
-}));
-
 export type ListPublishersError = CloudflareOpError;
-/** List the pay-per-use publisher catalog Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement. */
+/** List the pay-per-use publisher catalog Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered with ranked publishers first, then unranked publishers alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed or re-ranked while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement. */
 export const listPublishers: API.OperationMethod<
   ListPublishersRequest,
   ListPublishersResponse,
   ListPublishersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ListPublishersRequest>,
-  output: __S(171, __c21, 3) as any as S.Schema<ListPublishersResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<ListPublishersRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<ListPublishersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1453,34 +961,16 @@ export const listPublishers: API.OperationMethod<
   span: "ListPublishers",
 }));
 
-export type OptPricingOutOperatorPriceError = CloudflareOpError;
-/** Opt out of a pay-per-use operator price Opts a zone out by scheduling the current accepted pay-per-use operator price to expire at the start of the next UTC month. Use the withdraw action for a pending proposal. */
-export const optPricingOutOperatorPrice: API.OperationMethod<
-  OptPricingOutOperatorPriceRequest,
-  BulkEditZoneEligibilityResponse,
-  OptPricingOutOperatorPriceError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<OptPricingOutOperatorPriceRequest>,
-  output: __S(37, __c4, 5) as any as S.Schema<BulkEditZoneEligibilityResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "OptPricingOutOperatorPrice",
-}));
-
 export type ReplaceBuyerConfigurationError = CloudflareOpError;
-/** Set pay-per-use operator configuration Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can. */
+/** Set pay-per-use operator configuration Creates or updates the pay-per-use buyer display name for an account while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer, and those read-only states are preserved on an existing buyer. */
 export const replaceBuyerConfiguration: API.OperationMethod<
   ReplaceBuyerConfigurationRequest,
   ReplaceBuyerConfigurationResponse,
   ReplaceBuyerConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ReplaceBuyerConfigurationRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<ReplaceBuyerConfigurationResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ReplaceBuyerConfigurationRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<ReplaceBuyerConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1497,32 +987,14 @@ export const replacePublisherSuggestedPricing: API.OperationMethod<
   ReplacePublisherSuggestedPricingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ReplacePublisherSuggestedPricingRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<ReplacePublisherSuggestedPricingResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ReplacePublisherSuggestedPricingRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<ReplacePublisherSuggestedPricingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePublisherSuggestedPricing",
-}));
-
-export type SetPricingOperatorPriceError = CloudflareOpError;
-/** Set a pay-per-use operator price Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone. */
-export const setPricingOperatorPrice: API.OperationMethod<
-  SetPricingOperatorPriceRequest,
-  SetPricingOperatorPriceResponse,
-  SetPricingOperatorPriceError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<SetPricingOperatorPriceRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<SetPricingOperatorPriceResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SetPricingOperatorPrice",
 }));
 
 export type SubmitUsageReportError = CloudflareOpError;
@@ -1533,8 +1005,8 @@ export const submitUsageReport: API.OperationMethod<
   SubmitUsageReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<SubmitUsageReportRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<SubmitUsageReportResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<SubmitUsageReportRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<SubmitUsageReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1611,335 +1083,28 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          canBeEnabled: S.optional(S.Boolean.pipe(T.Body("can_be_enabled"))),
-          id: S.String,
+          description: S.optional(S.String),
+          labels: S.optional(__S(8, __c1, 0)),
+          priceUsdMicrocents: S.optional(S.NullOr(S.Number).pipe(T.Body("price_usd_microcents"))),
+          suggestedUnit: S.optional(S.String.pipe(T.Body("suggested_unit"))),
         }),
-      ).annotate({ identifier: "PPUZoneCanBeEnabledUpdate" });
+      ).annotate({ identifier: "PPUAgreementRequest" });
     case 1:
       return S.Array(__S(24, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          zones: __S(25, __c3, 1),
+          labels: S.optional(__S(8, __c1, 0)),
+          prices: S.optional(__S(25, __c3, 1)),
+          publisherId: S.String.pipe(T.Body("publisher_id")),
         }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/accounts/{account_id}/pay-per-use/zones_can_be_enabled",
-            code: 200,
-          }),
+          T.Http({ method: "POST", uri: "/accounts/{account_id}/pay-per-use/deals", code: 200 }),
         ),
-      ).annotate({ identifier: "BulkEditZoneEligibilityRequest" });
+      ).annotate({ identifier: "CreateDealRequest" });
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(34, __c4, 2)));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          parameter: S.optional(S.NullOr(S.String)),
-          parameterValueIndex: S.optional(S.NullOr(S.Number).pipe(T.Body("parameter_value_index"))),
-          pointer: S.optional(S.NullOr(__S(8, __c1, 0))),
-        }),
-      ).annotate({ identifier: "PayPerCrawlSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.NullOr(S.Number)),
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          errorChain: S.optional(S.NullOr(__S(32, __c4, 0)).pipe(T.Body("error_chain"))),
-          message: S.optional(S.NullOr(S.String)),
-          meta: S.optional(S.NullOr(S.Unknown)),
-          source: S.optional(S.NullOr(__S(33, __c4, 1))),
-        }),
-      ).annotate({ identifier: "PayPerCrawlMsg" });
-    case 3:
-      return S.Array(__S(34, __c4, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
-          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
-        }),
-      ).annotate({ identifier: "PayPerCrawlResultInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(35, __c4, 3))),
-          messages: S.optional(S.NullOr(__S(35, __c4, 3))),
-          resultInfo: S.optional(S.NullOr(__S(36, __c4, 4)).pipe(T.Body("result_info"))),
-          success: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "BulkEditZoneEligibilityResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-use/publisher/configuration",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPublisherConfigurationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.String.pipe(T.Body("display_name")),
-          enabled: S.Boolean,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "GetPublisherConfigurationResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-use/publisher/suggested-pricing",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPublisherSuggestedPricingRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.String.pipe(T.Body("content_type")),
-          description: S.optional(S.NullOr(S.String)),
-          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
-          unit: S.String,
-        }),
-      ).annotate({ identifier: "PPUPublisherSuggestedPrice" });
-    case 1:
-      return S.Array(__S(56, __c7, 0));
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          prices: __S(57, __c7, 1),
-        }),
-      ).annotate({ identifier: "GetPublisherSuggestedPricingResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          since: S.String.pipe(T.Query()),
-          until: S.String.pipe(T.Query()),
-          buyerId: S.optional(S.String.pipe(T.Query("buyer_id"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-use/publisher/usage-stats",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPublisherUsageStatRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
-          unitCount: S.Number.pipe(T.Body("unit_count")),
-          usageCount: S.Number.pipe(T.Body("usage_count")),
-          agreementId: S.String.pipe(T.Body("agreement_id")),
-          dealId: S.String.pipe(T.Body("deal_id")),
-          labels: __S(8, __c1, 0),
-        }),
-      ).annotate({ identifier: "PPUPublisherUsageStatsPrice" });
-    case 2:
-      return S.Array(__S(73, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
-          unitCount: S.Number.pipe(T.Body("unit_count")),
-          usageCount: S.Number.pipe(T.Body("usage_count")),
-          buyerId: S.String.pipe(T.Body("buyer_id")),
-          buyerName: S.String.pipe(T.Body("buyer_name")),
-          prices: __S(74, __c9, 2),
-        }),
-      ).annotate({ identifier: "PPUPublisherUsageStatsBuyer" });
-    case 4:
-      return S.Array(__S(75, __c9, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
-          unitCount: S.Number.pipe(T.Body("unit_count")),
-          usageCount: S.Number.pipe(T.Body("usage_count")),
-          agreementId: S.String.pipe(T.Body("agreement_id")),
-          buyerId: S.String.pipe(T.Body("buyer_id")),
-          periodStart: S.String.pipe(T.Body("period_start")),
-        }),
-      ).annotate({ identifier: "PPUPublisherUsageStatsDataPoint" });
-    case 6:
-      return S.Array(__S(77, __c9, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          accumulated: __S(296, __c37, 0),
-          buyers: __S(76, __c9, 4),
-          data: __S(78, __c9, 6),
-          incoming: __S(297, __c37, 1),
-          interval: S.String,
-          lastUpdatedAt: S.NullOr(S.String).pipe(T.Body("last_updated_at")),
-          since: S.String,
-          totals: __S(272, __c34, 0),
-          until: S.String,
-        }),
-      ).annotate({ identifier: "GetPublisherUsageStatResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          since: S.String.pipe(T.Query()),
-          until: S.String.pipe(T.Query()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-use/usage-stats",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetUsageStatsForAccountRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operatorId: S.String.pipe(T.Body("operator_id")),
-          operatorName: S.String.pipe(T.Body("operator_name")),
-          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
-          unitCount: S.Number.pipe(T.Body("unit_count")),
-          usageCount: S.Number.pipe(T.Body("usage_count")),
-        }),
-      ).annotate({ identifier: "PPUUsageStatsBuyer" });
-    case 1:
-      return S.Array(__S(88, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          operatorId: S.String.pipe(T.Body("operator_id")),
-          operatorName: S.String.pipe(T.Body("operator_name")),
-          periodStart: S.String.pipe(T.Body("period_start")),
-          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
-          unitCount: S.Number.pipe(T.Body("unit_count")),
-          usageCount: S.Number.pipe(T.Body("usage_count")),
-        }),
-      ).annotate({ identifier: "PPUUsageStatsDataPoint" });
-    case 3:
-      return S.Array(__S(90, __c11, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          buyers: __S(89, __c11, 1),
-          data: __S(91, __c11, 3),
-          interval: S.String,
-          lastUpdatedAt: S.NullOr(S.String).pipe(T.Body("last_updated_at")),
-          since: S.String,
-          totals: __S(272, __c34, 0),
-          until: S.String,
-        }),
-      ).annotate({ identifier: "GetUsageStatsForAccountResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          since: S.String.pipe(T.Query()),
-          until: S.String.pipe(T.Query()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/zones/{zone_id}/pay-per-use/usage-stats", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetUsageStatsForZoneRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/zones/{zone_id}/pay-per-use/configuration", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetZoneConfigurationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          canBeEnabled: S.Boolean.pipe(T.Body("can_be_enabled")),
-          disabledAt: S.NullOr(S.String).pipe(T.Body("disabled_at")),
-          enabled: S.Boolean,
-          expiresAt: S.NullOr(S.String).pipe(T.Body("expires_at")),
-          nonBillableSince: S.NullOr(S.String).pipe(T.Body("non_billable_since")),
-        }),
-      ).annotate({ identifier: "GetZoneConfigurationResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/zones/{zone_id}/pay-per-use/can_be_enabled", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetZoneEligibilityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          canBeEnabled: S.Boolean.pipe(T.Body("can_be_enabled")),
-          disabledAt: S.NullOr(S.String).pipe(T.Body("disabled_at")),
-          enabled: S.Boolean,
-          expiresAt: S.NullOr(S.String).pipe(T.Body("expires_at")),
-          id: S.String,
-          nonBillableSince: S.NullOr(S.String).pipe(T.Body("non_billable_since")),
-        }),
-      ).annotate({ identifier: "GetZoneEligibilityResponse" });
-  }
-}
-function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1956,48 +1121,12 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deals: __S(121, __c15, 1),
+          deals: __S(33, __c4, 1),
         }),
       ).annotate({ identifier: "ListDealsResponse" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-use/enabled-domains",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListEnabledDomainsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String,
-          licenseExpiresAt: S.NullOr(S.String).pipe(T.Body("license_expires_at")),
-          licenseStatus: S.String.pipe(T.Body("license_status")),
-          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
-        }),
-      ).annotate({ identifier: "EnabledDomain" });
-    case 2:
-      return S.Array(__S(129, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.NullOr(S.String),
-          domains: __S(130, __c16, 2),
-        }),
-      ).annotate({ identifier: "ListEnabledDomainsResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2025,7 +1154,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "PPUEnabledAgreement" });
     case 2:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2033,113 +1162,23 @@ function __c17(j: number): any {
           domains: __S(8, __c1, 0),
           licenseExpiresAt: S.NullOr(S.String).pipe(T.Body("license_expires_at")),
           licenseStatus: S.String.pipe(T.Body("license_status")),
-          prices: __S(138, __c17, 2),
+          prices: __S(42, __c5, 2),
           publisherId: S.String.pipe(T.Body("publisher_id")),
           publisherName: S.String.pipe(T.Body("publisher_name")),
         }),
       ).annotate({ identifier: "EnabledPublisher" });
     case 4:
-      return S.Array(__S(139, __c17, 3));
+      return S.Array(__S(43, __c5, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           cursor: S.NullOr(S.String),
-          publishers: __S(140, __c17, 4),
+          publishers: __S(44, __c5, 4),
         }),
       ).annotate({ identifier: "ListEnabledPublishersResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          labels: S.optional(__S(8, __c1, 0)),
-          priceUsdMicrocents: S.optional(S.NullOr(S.Number).pipe(T.Body("price_usd_microcents"))),
-          suggestedUnit: S.optional(S.String.pipe(T.Body("suggested_unit"))),
-        }),
-      ).annotate({ identifier: "PPUAgreementRequest" });
-    case 1:
-      return S.Array(__S(144, __c18, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          labels: S.optional(__S(8, __c1, 0)),
-          prices: S.optional(__S(145, __c18, 1)),
-          publisherId: S.String.pipe(T.Body("publisher_id")),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/accounts/{account_id}/pay-per-use/deals", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateDealRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/zones/{zone_id}/pay-per-use/operators", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListPricingOperatorsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          currentPrice: S.optional(S.NullOr(__S(224, __c28, 0)).pipe(T.Body("current_price"))),
-          defaultPriceUsdMicrocents: S.Number.pipe(T.Body("default_price_usd_microcents")),
-          name: S.String,
-          operatorId: S.String.pipe(T.Body("operator_id")),
-          proposedPrice: S.optional(S.NullOr(__S(224, __c28, 0)).pipe(T.Body("proposed_price"))),
-          scheduledPrice: S.optional(S.NullOr(__S(224, __c28, 0)).pipe(T.Body("scheduled_price"))),
-        }),
-      ).annotate({ identifier: "PPUOperatorPrice" });
-    case 2:
-      return S.Array(__S(153, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          operators: __S(154, __c19, 2),
-        }),
-      ).annotate({ identifier: "ListPricingOperatorsResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/accounts/{account_id}/pay-per-use/proposals", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListProposalsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          priceId: S.Number.pipe(T.Body("price_id")),
-          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
-          zoneName: S.optional(S.NullOr(S.String).pipe(T.Body("zone_name"))),
-        }),
-      ).annotate({ identifier: "PPUProposal" });
-    case 2:
-      return S.Array(__S(161, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          proposals: __S(162, __c20, 2),
-        }),
-      ).annotate({ identifier: "ListProposalsResponse" });
-  }
-}
-function __c21(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2163,47 +1202,26 @@ function __c21(j: number): any {
           labels: __S(8, __c1, 0),
           publisherId: S.String.pipe(T.Body("publisher_id")),
           publisherName: S.String.pipe(T.Body("publisher_name")),
-          suggestedPrices: __S(57, __c7, 1).pipe(T.Body("suggested_prices")),
+          suggestedPrices: __S(153, __c19, 1).pipe(T.Body("suggested_prices")),
         }),
       ).annotate({ identifier: "PPUCatalogPublisher" });
     case 2:
-      return S.Array(__S(169, __c21, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           cursor: S.NullOr(S.String),
-          publishers: __S(170, __c21, 2),
+          publishers: __S(50, __c6, 2),
         }),
       ).annotate({ identifier: "ListPublishersResponse" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          operatorId: S.String.pipe(T.Label("operator_id")),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/zones/{zone_id}/pay-per-use/operators/{operator_id}/price",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "OptPricingOutOperatorPriceRequest" });
-  }
-}
-function __c23(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          defaultPriceUsdMicrocents: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("default_price_usd_microcents")),
-          ),
-          enabled: S.optional(S.NullOr(S.Boolean)),
           name: S.String,
         }).pipe(
           T.Http({
@@ -2215,13 +1233,13 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ReplaceBuyerConfigurationRequest" });
   }
 }
-function __c24(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          prices: __S(57, __c7, 1),
+          prices: __S(153, __c19, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2232,26 +1250,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ReplacePublisherSuggestedPricingRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          operatorId: S.String.pipe(T.Label("operator_id")),
-          action: S.optional(S.String),
-          priceUsdMicrocents: S.optional(S.Number.pipe(T.Body("price_usd_microcents"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/zones/{zone_id}/pay-per-use/operators/{operator_id}/price",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SetPricingOperatorPriceRequest" });
-  }
-}
-function __c26(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2275,49 +1274,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "SubmitUsageReportResponse" });
   }
 }
-function __c27(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          action: S.String,
-          priceId: S.Number.pipe(T.Body("price_id")),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/pay-per-use/proposals",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DecideProposalRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          effectiveAt: S.optional(S.NullOr(S.String).pipe(T.Body("effective_at"))),
-          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
-          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "DecideProposalResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          defaultPriceUsdMicrocents: S.optional(
-            S.Number.pipe(T.Body("default_price_usd_microcents")),
-          ),
-          enabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          name: S.String,
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2328,44 +1291,19 @@ function __c29(j: number): any {
       ).annotate({ identifier: "EditBuyerConfigurationRequest" });
   }
 }
-function __c30(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cfVerified: S.Boolean.pipe(T.Body("cf_verified")),
-          defaultPriceUsdMicrocents: S.NullOr(S.Number).pipe(
-            T.Body("default_price_usd_microcents"),
-          ),
           enabled: S.Boolean,
           name: S.String,
         }),
       ).annotate({ identifier: "EditBuyerConfigurationResponse" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/zones/{zone_id}/pay-per-use/configuration", code: 200 }),
-        ),
-      ).annotate({ identifier: "EditZoneConfigurationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          canBeEnabled: S.Boolean.pipe(T.Body("can_be_enabled")),
-          disabledAt: S.NullOr(S.String).pipe(T.Body("disabled_at")),
-          enabled: S.Boolean,
-          expiresAt: S.NullOr(S.String).pipe(T.Body("expires_at")),
-        }),
-      ).annotate({ identifier: "EditZoneConfigurationResponse" });
-  }
-}
-function __c32(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2384,9 +1322,6 @@ function __c32(j: number): any {
         S.Struct({
           billingMethod: S.String.pipe(T.Body("billing_method")),
           cfVerified: S.Boolean.pipe(T.Body("cf_verified")),
-          defaultPriceUsdMicrocents: S.NullOr(S.Number).pipe(
-            T.Body("default_price_usd_microcents"),
-          ),
           enabled: S.Boolean,
           id: S.String,
           name: S.String,
@@ -2394,7 +1329,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetBuyerConfigurationResponse" });
   }
 }
-function __c33(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2425,7 +1360,7 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "PPUOperatorUsageStatsDataPoint" });
     case 2:
-      return S.Array(__S(265, __c33, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2438,11 +1373,11 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "PPUOperatorUsageStatsPublisherPrice" });
     case 4:
-      return S.Array(__S(267, __c33, 3));
+      return S.Array(__S(107, __c13, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          prices: __S(268, __c33, 4),
+          prices: __S(108, __c13, 4),
           publisherId: S.String.pipe(T.Body("publisher_id")),
           publisherName: S.String.pipe(T.Body("publisher_name")),
           totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
@@ -2451,22 +1386,22 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "PPUOperatorUsageStatsPublisher" });
     case 6:
-      return S.Array(__S(269, __c33, 5));
+      return S.Array(__S(109, __c13, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(266, __c33, 2),
+          data: __S(106, __c13, 2),
           interval: S.String,
           lastUpdatedAt: S.NullOr(S.String).pipe(T.Body("last_updated_at")),
-          publishers: __S(270, __c33, 6),
+          publishers: __S(110, __c13, 6),
           since: S.String,
-          totals: __S(272, __c34, 0),
+          totals: __S(112, __c14, 0),
           until: S.String,
         }),
       ).annotate({ identifier: "GetBuyerUsageStatResponse" });
   }
 }
-function __c34(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2478,7 +1413,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PPUOperatorUsageStatsTotals" });
   }
 }
-function __c35(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2495,7 +1430,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetDealRequest" });
   }
 }
-function __c36(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2523,7 +1458,7 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "PPUPublisherBalancePayout" });
     case 2:
-      return S.Array(__S(289, __c36, 1));
+      return S.Array(__S(129, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2534,21 +1469,21 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "PPUPublisherBalanceStatement" });
     case 4:
-      return S.Array(__S(291, __c36, 3));
+      return S.Array(__S(131, __c16, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          accumulated: __S(296, __c37, 0),
-          incoming: __S(297, __c37, 1),
+          accumulated: __S(136, __c17, 0),
+          incoming: __S(137, __c17, 1),
           minimumPayoutUsdMicrocents: S.Number.pipe(T.Body("minimum_payout_usd_microcents")),
           nextPayoutAt: S.String.pipe(T.Body("next_payout_at")),
-          payouts: __S(290, __c36, 2),
-          statements: __S(292, __c36, 4),
+          payouts: __S(130, __c16, 2),
+          statements: __S(132, __c16, 4),
         }),
       ).annotate({ identifier: "GetPublisherBalanceResponse" });
   }
 }
-function __c37(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2563,6 +1498,149 @@ function __c37(j: number): any {
           amountUsdMicrocents: S.Number.pipe(T.Body("amount_usd_microcents")),
         }),
       ).annotate({ identifier: "PPUPublisherBalanceAmount" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/pay-per-use/publisher/configuration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPublisherConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.NullOr(S.String),
+          displayName: S.String.pipe(T.Body("display_name")),
+          domains: __S(8, __c1, 0),
+          enabled: S.Boolean,
+          id: S.String,
+          labels: __S(8, __c1, 0),
+          suggestedPrices: __S(153, __c19, 1).pipe(T.Body("suggested_prices")),
+        }),
+      ).annotate({ identifier: "GetPublisherConfigurationResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String.pipe(T.Body("content_type")),
+          description: S.optional(S.NullOr(S.String)),
+          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
+          unit: S.String,
+        }),
+      ).annotate({ identifier: "PPUPublisherSuggestedPrice" });
+    case 1:
+      return S.Array(__S(152, __c19, 0));
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/pay-per-use/publisher/suggested-pricing",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPublisherSuggestedPricingRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prices: __S(153, __c19, 1),
+        }),
+      ).annotate({ identifier: "GetPublisherSuggestedPricingResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          since: S.String.pipe(T.Query()),
+          until: S.String.pipe(T.Query()),
+          buyerId: S.optional(S.String.pipe(T.Query("buyer_id"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/pay-per-use/publisher/usage-stats",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPublisherUsageStatRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
+          unitCount: S.Number.pipe(T.Body("unit_count")),
+          usageCount: S.Number.pipe(T.Body("usage_count")),
+          agreementId: S.String.pipe(T.Body("agreement_id")),
+          dealId: S.String.pipe(T.Body("deal_id")),
+          labels: __S(8, __c1, 0),
+        }),
+      ).annotate({ identifier: "PPUPublisherUsageStatsPrice" });
+    case 2:
+      return S.Array(__S(177, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
+          unitCount: S.Number.pipe(T.Body("unit_count")),
+          usageCount: S.Number.pipe(T.Body("usage_count")),
+          buyerId: S.String.pipe(T.Body("buyer_id")),
+          buyerName: S.String.pipe(T.Body("buyer_name")),
+          prices: __S(178, __c22, 2),
+        }),
+      ).annotate({ identifier: "PPUPublisherUsageStatsBuyer" });
+    case 4:
+      return S.Array(__S(179, __c22, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          totalPriceUsdMicrocents: S.Number.pipe(T.Body("total_price_usd_microcents")),
+          unitCount: S.Number.pipe(T.Body("unit_count")),
+          usageCount: S.Number.pipe(T.Body("usage_count")),
+          agreementId: S.String.pipe(T.Body("agreement_id")),
+          buyerId: S.String.pipe(T.Body("buyer_id")),
+          periodStart: S.String.pipe(T.Body("period_start")),
+        }),
+      ).annotate({ identifier: "PPUPublisherUsageStatsDataPoint" });
+    case 6:
+      return S.Array(__S(181, __c22, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          accumulated: __S(136, __c17, 0),
+          buyers: __S(180, __c22, 4),
+          data: __S(182, __c22, 6),
+          incoming: __S(137, __c17, 1),
+          interval: S.String,
+          lastUpdatedAt: S.NullOr(S.String).pipe(T.Body("last_updated_at")),
+          since: S.String,
+          totals: __S(112, __c14, 0),
+          until: S.String,
+        }),
+      ).annotate({ identifier: "GetPublisherUsageStatResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

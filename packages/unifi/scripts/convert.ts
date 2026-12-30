@@ -5,7 +5,7 @@
  * Input:  specs/spec-mirror-unifi/specs/<api>.json  (spec submodule)
  *         patches/<model>/*.json  (RFC-6902 patches to the converted Smithy model)
  * Output: .generated-specs/<model>.json, one per API:
- *         network, protect, innerspace, mobility, site_manager, carrier_fabric
+ *         network, protect, innerspace, mobility, site_manager
  *
  * The OpenAPI→Smithy converter lives in `@distilled.cloud/dev/codegen/openapi`;
  * this script is UniFi's pipeline config. `scripts/generate.ts` compiles the
@@ -73,7 +73,6 @@ await runOpenApiConvert({
     spec("innerspace", "innerspace", "com.ui.innerspace", "UniFiInnerSpace", { binaryTypes: true }),
     spec("mobility", "mobility", "com.ui.mobility", "UniFiMobility"),
     spec("site_manager", "site-manager", "com.ui.sitemanager", "UniFiSiteManager"),
-    spec("carrier_fabric", "carrier-fabric", "com.ui.carrierfabric", "UniFiCarrierFabric"),
   ],
   options: {
     // Required by the converter; every spec above overrides both.

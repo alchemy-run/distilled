@@ -1,0 +1,53 @@
+{
+  "description": "A `token` that is not a secret but matches the secret names, so callers got it `Redacted`: a piece of the model's text in a log probability (\"The token\", https://openrouter.ai/openapi.json), and the price in `PublicPricing.image_token` and `Pricing.image_token` (\"Price in USD per image token\").",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#BatchResultResponseBodyCase0ChoicesItemLogprobsContentItemTopLogprobsItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#BatchResultResponseBodyCase0ChoicesItemLogprobsContentItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#BatchResultResponseBodyCase0ChoicesItemLogprobsRefusalItemTopLogprobsItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#BatchResultResponseBodyCase0ChoicesItemLogprobsRefusalItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#ResponseOutputTextLogprobsItemTopLogprobsItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#ResponseOutputTextLogprobsItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#ChatTokenLogprob/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#ChatTokenLogprobTopLogprobsItem/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#PublicPricing/members/image_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#Pricing/members/image_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#OpenResponsesLogProbs/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openrouter.api#OpenResponsesTopLogprobs/members/token/traits/smithy.api#sensitive"
+    }
+  ]
+}

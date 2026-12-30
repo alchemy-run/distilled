@@ -37,17 +37,17 @@ export interface GetHostTypeResponse {
   /** Unique type identifier. */
   id: string;
   /** Total number of cores available for instances. */
-  cores: string;
+  cores: bigint;
   /** Ammount of memory available for instances. */
-  memory: string;
+  memory: bigint;
   /** Number of local disks available for instances */
-  disks: string;
+  disks: bigint;
   /** Size of each local disk */
-  diskSize: string;
+  diskSize: bigint;
 }
 export interface ListHostTypesRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListHostTypesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListHostTypesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -56,13 +56,13 @@ export interface HostType {
   /** Unique type identifier. */
   id: string;
   /** Total number of cores available for instances. */
-  cores: string;
+  cores: bigint;
   /** Ammount of memory available for instances. */
-  memory: string;
+  memory: bigint;
   /** Number of local disks available for instances */
-  disks: string;
+  disks: bigint;
   /** Size of each local disk */
-  diskSize: string;
+  diskSize: bigint;
 }
 export type HostTypeList = Array<HostType>;
 export interface ListHostTypesResponse {
@@ -140,11 +140,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cores: S.String,
-          memory: S.String,
-          disks: S.String,
-          diskSize: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          disks: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetHostTypeResponse" });
   }
@@ -154,7 +154,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -170,8 +170,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hostTypes: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          hostTypes: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostTypesResponse" });
   }

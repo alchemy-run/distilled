@@ -72,19 +72,54 @@ export interface APIEntitiesCiRunnerRegistrationDetails {
   token?: Redacted.Redacted<string> | undefined;
   token_expires_at?: string | undefined;
 }
+/** Runner's config */
+export interface CreateRunnersResetAuthenticationTokenRequestInfoConfig {
+  /** GPUs enabled */
+  gpus?: string | null | undefined;
+}
+/** Runner's metadata */
+export interface CreateRunnersResetAuthenticationTokenRequestInfo {
+  /** Runner's name */
+  name?: string | null | undefined;
+  /** Runner's version */
+  version?: string | null | undefined;
+  /** Runner's revision */
+  revision?: string | null | undefined;
+  /** Runner's platform */
+  platform?: string | null | undefined;
+  /** Runner's architecture */
+  architecture?: string | null | undefined;
+  /** Runner's executor */
+  executor?: string | null | undefined;
+  /** Runner's features */
+  features?: unknown | null | undefined;
+  /** Runner's config */
+  config?: CreateRunnersResetAuthenticationTokenRequestInfoConfig | null | undefined;
+  /** Runner's labels */
+  labels?: unknown | null | undefined;
+}
 export interface CreateRunnersResetAuthenticationTokenRequest {
   /** Authentication token of the runner. */
   token: Redacted.Redacted<string> | null;
+  /** Runner's metadata */
+  info?: CreateRunnersResetAuthenticationTokenRequestInfo | null | undefined;
 }
 export interface APIEntitiesCiResetTokenResult {
   token?: Redacted.Redacted<string> | undefined;
   token_expires_at?: string | undefined;
 }
+/** Runner's config */
+export type CreateRunnersVerifyRequestInfoConfig =
+  CreateRunnersResetAuthenticationTokenRequestInfoConfig;
+/** Runner's metadata */
+export type CreateRunnersVerifyRequestInfo = CreateRunnersResetAuthenticationTokenRequestInfo;
 export interface CreateRunnersVerifyRequest {
   /** Authentication token of the runner. */
   token: Redacted.Redacted<string> | null;
   /** System identifier of the runner. Must be provided if `token` starts with `glrt-`. */
   system_id?: string | null | undefined;
+  /** Runner's metadata */
+  info?: CreateRunnersResetAuthenticationTokenRequestInfo | null | undefined;
 }
 export interface DeleteRunnersRequest {
   /** Authentication token of the runner. */
@@ -147,7 +182,7 @@ export const createRunnersVerify: API.OperationMethod<
   CreateRunnersVerifyError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateRunnersVerifyRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<CreateRunnersVerifyRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesCiRunnerRegistrationDetails>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -165,8 +200,8 @@ export const deleteRunners: API.OperationMethod<
   DeleteRunnersError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteRunnersRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteRunnersResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteRunnersRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteRunnersResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -183,8 +218,8 @@ export const deleteRunnersManagers: API.OperationMethod<
   DeleteRunnersManagersError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteRunnersManagersRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteRunnersManagersResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteRunnersManagersRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteRunnersManagersResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -201,8 +236,8 @@ export const getRunnersRouterDiscovery: API.OperationMethod<
   GetRunnersRouterDiscoveryError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetRunnersRouterDiscoveryRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<APIEntitiesCiJobRouterDiscoveryInformation>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetRunnersRouterDiscoveryRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<APIEntitiesCiJobRouterDiscoveryInformation>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -263,6 +298,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          info: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v4/runners/reset_authentication_token", code: 200 }),
         ),
@@ -281,13 +317,38 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          gpus: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateRunnersResetAuthenticationTokenRequestInfoConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.NullOr(S.String)),
+          revision: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          architecture: S.optional(S.NullOr(S.String)),
+          executor: S.optional(S.NullOr(S.String)),
+          features: S.optional(S.NullOr(S.Unknown)),
+          config: S.optional(S.NullOr(__S(12, __c3, 0))),
+          labels: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "CreateRunnersResetAuthenticationTokenRequestInfo" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           system_id: S.optional(S.NullOr(S.String)),
+          info: S.optional(S.NullOr(__S(13, __c3, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v4/runners/verify", code: 200 })),
       ).annotate({ identifier: "CreateRunnersVerifyRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -297,13 +358,13 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteRunnersRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteRunnersResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -314,7 +375,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteRunnersManagersRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

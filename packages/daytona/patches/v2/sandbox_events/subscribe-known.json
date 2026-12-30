@@ -1,0 +1,9 @@
+{
+  "description": "`known` is optional on each id of a `subscribe` frame: the protocol file says \"`known` defaults to false\", but both ids of its one example carry it (daytona/clients/contract, sandbox-events-protocol.json, `client_frames.subscribe`).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.sandbox_events#SubscribeRequestIdsItem/members/known/traits/smithy.api#required"
+    }
+  ]
+}

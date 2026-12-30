@@ -377,6 +377,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -421,6 +422,7 @@ export interface ActorProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;

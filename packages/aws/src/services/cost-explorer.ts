@@ -277,7 +277,7 @@ export class ResourceNotFoundException
       ResourceName: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RightsizingRecommendationNotEnabled
   extends /*@__PURE__*/ S.TaggedError<RightsizingRecommendationNotEnabled>()(
     "RightsizingRecommendationNotEnabled",
@@ -307,13 +307,13 @@ export class UnknownMonitorException
     "UnknownMonitorException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnknownSubscriptionException
   extends /*@__PURE__*/ S.TaggedError<UnknownSubscriptionException>()(
     "UnknownSubscriptionException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnresolvableUsageUnitException
   extends /*@__PURE__*/ S.TaggedError<UnresolvableUsageUnitException>()(
     "UnresolvableUsageUnitException",

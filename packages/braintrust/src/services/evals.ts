@@ -325,56 +325,68 @@ export interface PromptBlockDataNullishCase1 {
   type: PromptBlockDataNullishCase1Type;
   content: string;
 }
-export type PromptBlockDataNullishCase2Type = "decisions";
-export type PromptBlockDataNullishCase2InputCase1ItemRole =
+export type PromptBlockDataNullishCase2Type = "model_request";
+/** Provider-native request body for the specified model */
+export type PromptBlockDataNullishCase2RequestMap = { [key: string]: unknown | undefined };
+/** Provider-native request for a model from the model catalog */
+export interface PromptBlockDataNullishCase2 {
+  type: PromptBlockDataNullishCase2Type;
+  /** Model ID from the model catalog in `{provider}/{model}` format, for example `braintrust/jev-latest` */
+  model: string;
+  /** Provider-native request body for the specified model */
+  request: PromptBlockDataNullishCase2RequestMap;
+}
+export type PromptBlockDataNullishCase3Type = "decisions";
+export type PromptBlockDataNullishCase3InputCase1ItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant";
-export type PromptBlockDataNullishCase2InputCase1ItemContentCase1List =
+export type PromptBlockDataNullishCase3InputCase1ItemContentCase1List =
   Array<ChatCompletionContentPartText>;
-export type PromptBlockDataNullishCase2InputCase1ItemContent =
+export type PromptBlockDataNullishCase3InputCase1ItemContent =
   | string
-  | PromptBlockDataNullishCase2InputCase1ItemContentCase1List;
-export interface PromptBlockDataNullishCase2InputCase1Item {
-  role: PromptBlockDataNullishCase2InputCase1ItemRole | (string & {});
-  content: PromptBlockDataNullishCase2InputCase1ItemContent;
+  | PromptBlockDataNullishCase3InputCase1ItemContentCase1List;
+export interface PromptBlockDataNullishCase3InputCase1Item {
+  role: PromptBlockDataNullishCase3InputCase1ItemRole | (string & {});
+  content: PromptBlockDataNullishCase3InputCase1ItemContent;
 }
-export type PromptBlockDataNullishCase2InputCase1List =
-  Array<PromptBlockDataNullishCase2InputCase1Item>;
-export type PromptBlockDataNullishCase2Input = string | PromptBlockDataNullishCase2InputCase1List;
-export type PromptBlockDataNullishCase2QuestionsItemType = "predicate";
-export type PromptBlockDataNullishCase2QuestionsItemChoicesItemValue = string | boolean;
-export interface PromptBlockDataNullishCase2QuestionsItemChoicesItem {
-  value: PromptBlockDataNullishCase2QuestionsItemChoicesItemValue;
+export type PromptBlockDataNullishCase3InputCase1List =
+  Array<PromptBlockDataNullishCase3InputCase1Item>;
+export type PromptBlockDataNullishCase3Input = string | PromptBlockDataNullishCase3InputCase1List;
+export type PromptBlockDataNullishCase3QuestionsItemType = "predicate";
+export type PromptBlockDataNullishCase3QuestionsItemChoicesItemValue = string | boolean;
+export interface PromptBlockDataNullishCase3QuestionsItemChoicesItem {
+  value: PromptBlockDataNullishCase3QuestionsItemChoicesItemValue;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemChoicesList =
-  Array<PromptBlockDataNullishCase2QuestionsItemChoicesItem>;
-export interface PromptBlockDataNullishCase2QuestionsItemLevelsItem {
+export type PromptBlockDataNullishCase3QuestionsItemChoicesList =
+  Array<PromptBlockDataNullishCase3QuestionsItemChoicesItem>;
+export interface PromptBlockDataNullishCase3QuestionsItemLevelsItem {
   label: string;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemLevelsList =
-  Array<PromptBlockDataNullishCase2QuestionsItemLevelsItem>;
-export interface PromptBlockDataNullishCase2QuestionsItem {
+export type PromptBlockDataNullishCase3QuestionsItemLevelsList =
+  Array<PromptBlockDataNullishCase3QuestionsItemLevelsItem>;
+export interface PromptBlockDataNullishCase3QuestionsItem {
   name?: string | undefined;
   instructions: string;
-  type?: PromptBlockDataNullishCase2QuestionsItemType | (string & {}) | undefined;
-  choices?: PromptBlockDataNullishCase2QuestionsItemChoicesList | undefined;
-  levels?: PromptBlockDataNullishCase2QuestionsItemLevelsList | undefined;
+  type?: PromptBlockDataNullishCase3QuestionsItemType | (string & {}) | undefined;
+  choices?: PromptBlockDataNullishCase3QuestionsItemChoicesList | undefined;
+  levels?: PromptBlockDataNullishCase3QuestionsItemLevelsList | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsList =
-  Array<PromptBlockDataNullishCase2QuestionsItem>;
-export interface PromptBlockDataNullishCase2 {
-  type: PromptBlockDataNullishCase2Type;
-  input: PromptBlockDataNullishCase2Input;
-  questions: PromptBlockDataNullishCase2QuestionsList;
+export type PromptBlockDataNullishCase3QuestionsList =
+  Array<PromptBlockDataNullishCase3QuestionsItem>;
+export interface PromptBlockDataNullishCase3 {
+  type: PromptBlockDataNullishCase3Type;
+  input: PromptBlockDataNullishCase3Input;
+  questions: PromptBlockDataNullishCase3QuestionsList;
 }
 export type PromptBlockDataNullish =
   | PromptBlockDataNullishCase0
   | PromptBlockDataNullishCase1
-  | PromptBlockDataNullishCase2;
+  | PromptBlockDataNullishCase2
+  | PromptBlockDataNullishCase3;
 export type ModelParamsCase0ReasoningMode = "between_tools";
 export type ResponseFormatNullishCase0Type = "json_object";
 export interface ResponseFormatNullishCase0 {
@@ -520,6 +532,8 @@ export type PromptParserNullishChoiceList = Array<string>;
 export interface PromptParserNullish {
   type: PromptParserNullishType | (string & {});
   use_cot: boolean;
+  /** Minimum probability for a yes/no answer to count as yes. Only valid when the prompt type is `model_request`. */
+  threshold?: number | undefined;
   /** Map of choices to scores (0-1). Used by scorers. */
   choice_scores?: PromptParserNullishChoiceScoresMap | undefined;
   /** List of valid choices without score mapping. Used by classifiers that deposit output to tags. */
@@ -782,6 +796,17 @@ export interface EvalLaunchRequest {
   /** Name of the AI provider secret to pin this run to. */
   endpoint_name?: string | null | undefined;
 }
+/** Confidence interval for the mean score */
+export interface ConfidenceInterval {
+  /** Lower bound of the confidence interval */
+  low: number;
+  /** Upper bound of the confidence interval */
+  high: number;
+  /** Half-width (margin of error) of the confidence interval */
+  half_width: number;
+  /** Confidence level (e.g. 0.95 for a 95% confidence interval) */
+  level: number;
+}
 /** Summary of a score's performance */
 export interface ScoreSummary {
   /** Name of the score */
@@ -794,9 +819,13 @@ export interface ScoreSummary {
   improvements: number;
   /** Number of regressions in the score */
   regressions: number;
+  /** Standard error of the mean score */
+  standard_error?: number | undefined;
+  confidence_interval?: ConfidenceInterval | undefined;
 }
 /** Summary of the experiment's scores */
 export type SummarizeExperimentResponseScoresMap = { [key: string]: ScoreSummary | undefined };
+export type MetricSummaryConfidenceInterval = ConfidenceInterval;
 /** Summary of a metric's performance */
 export interface MetricSummary {
   /** Name of the metric */
@@ -811,6 +840,9 @@ export interface MetricSummary {
   improvements: number;
   /** Number of regressions in the metric */
   regressions: number;
+  /** Standard error of the mean metric */
+  standard_error?: number | undefined;
+  confidence_interval?: ConfidenceInterval | undefined;
 }
 /** Summary of the experiment's metrics */
 export type SummarizeExperimentResponseMetricsMap = { [key: string]: MetricSummary | undefined };
@@ -844,7 +876,7 @@ export const evalLaunch: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c0, 20) as any as S.Schema<EvalLaunchRequest>,
-  output: __S(25, __c0, 25) as any as S.Schema<SummarizeExperimentResponse>,
+  output: __S(26, __c0, 26) as any as S.Schema<SummarizeExperimentResponse>,
   errors: [],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -876,6 +908,7 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           use_cot: S.Boolean,
+          threshold: S.optional(S.Number),
           choice_scores: S.optional(__S(3, __c0, 3)),
           choice: S.optional(__S(1, __c0, 1)),
           allow_no_match: S.optional(S.Boolean),
@@ -1025,16 +1058,27 @@ function __c0(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
+          low: S.Number,
+          high: S.Number,
+          half_width: S.Number,
+          level: S.Number,
+        }),
+      ).annotate({ identifier: "ConfidenceInterval" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           score: S.Number,
           diff: S.optional(S.Number),
           improvements: S.Number,
           regressions: S.Number,
+          standard_error: S.optional(S.Number),
+          confidence_interval: S.optional(__S(21, __c0, 21)),
         }),
       ).annotate({ identifier: "ScoreSummary" });
-    case 22:
-      return S.Record(S.String, __S(21, __c0, 21));
     case 23:
+      return S.Record(S.String, __S(22, __c0, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -1043,15 +1087,17 @@ function __c0(j: number): any {
           diff: S.optional(S.Number),
           improvements: S.Number,
           regressions: S.Number,
+          standard_error: S.optional(S.Number),
+          confidence_interval: S.optional(__S(21, __c0, 21)),
         }),
       ).annotate({ identifier: "MetricSummary" });
-    case 24:
-      return S.Record(S.String, __S(23, __c0, 23));
     case 25:
+      return S.Record(S.String, __S(24, __c0, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          scores: S.optional(S.NullOr(__S(22, __c0, 22))),
-          metrics: S.optional(S.NullOr(__S(24, __c0, 24))),
+          scores: S.optional(S.NullOr(__S(23, __c0, 23))),
+          metrics: S.optional(S.NullOr(__S(25, __c0, 25))),
           projectName: S.String,
           experimentName: S.String,
           projectUrl: S.String,

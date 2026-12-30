@@ -1,5 +1,6 @@
 import { A } from "@solidjs/router";
 import { ALCHEMY_URL, NPM_ORG_URL, REPO_URL } from "../../lib/site.ts";
+import { Seasonal } from "./Festive.tsx";
 
 const Sep = () => (
   <span class="mx-2" aria-hidden="true">
@@ -29,7 +30,9 @@ export const Footer = () => (
           npm
         </a>
         <Sep />
-        <A href="/shame">Wall of Shame</A>
+        <A href="/shame">
+          <Seasonal xmas="Naughty & Nice List" usual="Wall of Shame" />
+        </A>
         <Sep />
         <a href={ALCHEMY_URL} rel="noopener">
           alchemy.run

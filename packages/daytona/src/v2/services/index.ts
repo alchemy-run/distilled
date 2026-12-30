@@ -21,6 +21,7 @@ export * as regions from "./regions.ts";
 export * as registries from "./registries.ts";
 export * as reservations from "./reservations.ts";
 export * as roles from "./roles.ts";
+export * as sandboxEvents from "./sandbox_events.ts";
 export * as sandboxes from "./sandboxes.ts";
 export * as secrets from "./secrets.ts";
 export * as serviceAccounts from "./service_accounts.ts";

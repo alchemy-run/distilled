@@ -3516,8 +3516,12 @@ export type WeChatPayDetailsType = "wechatpay" | "wechatpay_pos";
 export interface WeChatPayDetails {
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
+  /** This is the `recurringDetailReference` returned in the response when you created the token. */
+  recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
+  /** This is the `recurringDetailReference` returned in the response when you created the token. */
+  storedPaymentMethodId?: string | undefined;
   /** **wechatpay** */
   type?: WeChatPayDetailsType | (string & {}) | undefined;
 }

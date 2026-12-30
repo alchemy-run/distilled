@@ -42,13 +42,13 @@ export interface CPU {
   /** Vendor of the CPU. */
   vendor: string;
   /** @deprecated. Number of cores. */
-  cores: string;
+  cores: bigint;
   /** Number of physical cores per CPU (socket). */
-  physicalCores: string;
+  physicalCores: bigint;
   /** Frequency of the CPU in megahertz (MHz). */
-  frequencyMhz: string;
+  frequencyMhz: bigint;
   /** Number of threads (logical cores) per CPU (socket). */
-  threads: string;
+  threads: bigint;
 }
 /** Disk drive type. */
 export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
@@ -56,11 +56,11 @@ export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
   type: DiskDriveType;
   /** Number of disk drives. */
-  diskCount: string;
+  diskCount: bigint;
   /** Deprecated. Size of a single disk drive in gibibytes (2^30 bytes). Use disk_size_bytes instead. */
-  diskSizeGib: string;
+  diskSizeGib: bigint;
   /** Size of a single disk drive in bytes. */
-  diskSizeBytes: string;
+  diskSizeBytes: bigint;
 }
 export type DiskDriveConfigurationList = Array<DiskDriveConfiguration>;
 /** Mode of the network interface. */
@@ -74,7 +74,7 @@ export type ConfigurationNetworkInterfaceInterfaceModeList =
 /** MC-LAG aggregation options for the network interface. */
 export interface ConfigurationNetworkInterfaceMCLagAggregationOptions {
   /** Number of interfaces in the MC-LAG aggregation. */
-  interfaceCount: string;
+  interfaceCount: bigint;
 }
 export interface ConfigurationNetworkInterface {
   /** Id of the network interface Not used while creating interfaces */
@@ -84,7 +84,7 @@ export interface ConfigurationNetworkInterface {
   /** Id of the configuration */
   configurationId: string;
   /** Link speed in gigabits per second */
-  linkSpeedGbps: string;
+  linkSpeedGbps: bigint;
   /** Available modes for the network interface */
   availableModes: ConfigurationNetworkInterfaceInterfaceModeList;
   /** MC-LAG configuration options for aggregated interfaces */
@@ -108,15 +108,15 @@ export interface GetConfigurationResponse {
   /** Name of the configuration. */
   name: string;
   /** Random-access memory (RAM) size in gibibytes (2^30 bytes). */
-  memoryGib: string;
+  memoryGib: bigint;
   /** CPU configuration. */
   cpu?: CPU | undefined;
   /** Array of disk drive configurations. */
   diskDrives: DiskDriveConfigurationList;
   /** Network capacity or bandwidth in gigabits per second. */
-  networkCapacityGbps: string;
+  networkCapacityGbps: bigint;
   /** Number of cpu. */
-  cpuNum: string;
+  cpuNum: bigint;
   /** Network interfaces of the configuration. */
   networkInterfaces: ConfigurationNetworkInterfaceList;
   /** Indicates whether the mounting option is available or not for this configuration. */
@@ -128,7 +128,7 @@ export interface ListConfigurationNetworkInterfaceRequest {
   /** ID of the folder to list ConfigurationNetworkInterface resources in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListConfigurationNetworkInterfaceResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListConfigurationNetworkInterfaceResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction, format is "createdAt desc". "id asc" if omitted. Supported fields: ["id", "name"]. Both snake_case and camelCase are supported for fields. */
@@ -144,7 +144,7 @@ export interface ListConfigurationNetworkInterfaceResponse {
 }
 export interface ListConfigurationsRequest {
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListConfigurationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListConfigurationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction, format is "createdAt desc". "id asc" if omitted. Supported fields: ["id", "name"]. Both snake_case and camelCase are supported for fields. */
@@ -160,15 +160,15 @@ export interface Configuration {
   /** Name of the configuration. */
   name: string;
   /** Random-access memory (RAM) size in gibibytes (2^30 bytes). */
-  memoryGib: string;
+  memoryGib: bigint;
   /** CPU configuration. */
   cpu?: CPU | undefined;
   /** Array of disk drive configurations. */
   diskDrives: DiskDriveConfigurationList;
   /** Network capacity or bandwidth in gigabits per second. */
-  networkCapacityGbps: string;
+  networkCapacityGbps: bigint;
   /** Number of cpu. */
-  cpuNum: string;
+  cpuNum: bigint;
   /** Network interfaces of the configuration. */
   networkInterfaces: ConfigurationNetworkInterfaceList;
   /** Indicates whether the mounting option is available or not for this configuration. */
@@ -283,17 +283,17 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          interfaceCount: S.String,
+          interfaceCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterfaceMCLagAggregationOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          configurationId: S.String,
-          linkSpeedGbps: S.String,
-          availableModes: __S(4, __c1, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          configurationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          linkSpeedGbps: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          availableModes: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
           mcLagOptions: S.optional(__S(5, __c1, 1)),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterface" });
@@ -306,21 +306,21 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          vendor: S.String,
-          cores: S.String,
-          physicalCores: S.String,
-          frequencyMhz: S.String,
-          threads: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          vendor: S.String.pipe(S.withDecodingDefaultKey("")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          physicalCores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          frequencyMhz: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          threads: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CPU" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          diskCount: S.String,
-          diskSizeGib: S.String,
-          diskSizeBytes: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
+          diskCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeGib: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskDriveConfiguration" });
     case 2:
@@ -328,16 +328,18 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          memoryGib: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          memoryGib: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cpu: S.optional(__S(8, __c2, 0)),
-          diskDrives: __S(10, __c2, 2),
-          networkCapacityGbps: S.String,
-          cpuNum: S.String,
-          networkInterfaces: __S(7, __c1, 3),
-          mountingAvailability: S.String,
-          serverType: S.String,
+          diskDrives: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey([])),
+          networkCapacityGbps: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cpuNum: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          networkInterfaces: __S(7, __c1, 3).pipe(S.withDecodingDefaultKey([])),
+          mountingAvailability: S.String.pipe(
+            S.withDecodingDefaultKey("MOUNTING_AVAILABILITY_UNSPECIFIED"),
+          ),
+          serverType: S.String.pipe(S.withDecodingDefaultKey("SERVER_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetConfigurationResponse" });
   }
@@ -348,7 +350,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -364,8 +366,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configurationNetworkInterfaces: __S(7, __c1, 3),
-          nextPageToken: S.String,
+          configurationNetworkInterfaces: __S(7, __c1, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConfigurationNetworkInterfaceResponse" });
   }
@@ -375,7 +377,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -394,8 +396,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          configurations: __S(17, __c4, 1),
-          nextPageToken: S.String,
+          configurations: __S(17, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConfigurationsResponse" });
   }

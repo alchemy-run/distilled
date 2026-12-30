@@ -1,0 +1,14 @@
+{
+  "description": "Type the errors GetNamespaceRepo returns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.artifacts#GetNamespaceRepo/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.artifacts#RepoNotFound"
+        }
+      ]
+    }
+  ]
+}

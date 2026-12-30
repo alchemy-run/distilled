@@ -206,7 +206,8 @@ export type LogpushDataset =
   | "websocket_analytics"
   | "workers_trace_events"
   | "zaraz_events"
-  | "zero_trust_network_sessions";
+  | "zero_trust_network_sessions"
+  | "zero_trust_risk_events";
 /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
 export type LogpushFrequency = "high" | "low";
 /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
@@ -669,7 +670,8 @@ export type ListDatasetFieldsForAccountRequestDatasetId =
   | "websocket_analytics"
   | "workers_trace_events"
   | "zaraz_events"
-  | "zero_trust_network_sessions";
+  | "zero_trust_network_sessions"
+  | "zero_trust_risk_events";
 export interface ListDatasetFieldsForAccountRequest {
   /** Identifier. */
   accountId: string;
@@ -717,7 +719,8 @@ export type ListDatasetFieldsForZoneRequestDatasetId =
   | "websocket_analytics"
   | "workers_trace_events"
   | "zaraz_events"
-  | "zero_trust_network_sessions";
+  | "zero_trust_network_sessions"
+  | "zero_trust_risk_events";
 export interface ListDatasetFieldsForZoneRequest {
   /** Identifier. */
   zoneId: string;
@@ -765,7 +768,8 @@ export type ListDatasetJobsForAccountRequestDatasetId =
   | "websocket_analytics"
   | "workers_trace_events"
   | "zaraz_events"
-  | "zero_trust_network_sessions";
+  | "zero_trust_network_sessions"
+  | "zero_trust_risk_events";
 export interface ListDatasetJobsForAccountRequest {
   /** Identifier. */
   accountId: string;
@@ -853,7 +857,8 @@ export type ListDatasetJobsForZoneRequestDatasetId =
   | "websocket_analytics"
   | "workers_trace_events"
   | "zaraz_events"
-  | "zero_trust_network_sessions";
+  | "zero_trust_network_sessions"
+  | "zero_trust_risk_events";
 export interface ListDatasetJobsForZoneRequest {
   /** Identifier. */
   zoneId: string;

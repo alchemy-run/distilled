@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -93,7 +93,6 @@ export type CountServersResponse = unknown;
 export type CreateServerRequestServerType = "deploy" | "build";
 export interface CreateServerRequest {
   name: string;
-  description: string | null;
   ipAddress: string;
   port: number;
   username: string;
@@ -109,7 +108,6 @@ export type DeleteServerResponse = unknown;
 export type GenerateServerConnectCommandRequestServerType = "deploy" | "build";
 export interface GenerateServerConnectCommandRequest {
   name: string;
-  description?: string | undefined;
   serverType?: GenerateServerConnectCommandRequestServerType | (string & {}) | undefined;
   enableDockerCleanup?: boolean | undefined;
   onboarding?: boolean | undefined;
@@ -137,6 +135,10 @@ export interface GetServerAgentMetricsRequest {
   range: GetServerAgentMetricsRequestRange | (string & {});
 }
 export type GetServerAgentMetricsResponse = unknown;
+export interface GetServerAgentSendErrorRequest {
+  serverId?: string | undefined;
+}
+export type GetServerAgentSendErrorResponse = unknown;
 export interface GetServerAgentSettingsRequest {
   serverId: string;
 }
@@ -182,10 +184,8 @@ export interface SetupServerMonitoringRequestAgentConfigThresholds {
   memory: number;
 }
 export interface SetupServerMonitoringRequestAgentConfig {
-  url: string;
   token: Redacted.Redacted<string>;
   interval: number;
-  headers: string;
   retentionDays: number;
   thresholds: SetupServerMonitoringRequestAgentConfigThresholds;
 }
@@ -197,7 +197,6 @@ export type SetupServerMonitoringResponse = unknown;
 export type UpdateServerRequestServerType = "deploy" | "build";
 export interface UpdateServerRequest {
   name: string;
-  description: string | null;
   serverId: string;
   ipAddress: string;
   port: number;
@@ -279,7 +278,7 @@ export const checkServerConnection: API.OperationMethod<
   CheckServerConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<CheckServerConnectionRequest>,
+  input: __S(96, __c24, 0) as any as S.Schema<CheckServerConnectionRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CheckServerConnectionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -296,7 +295,7 @@ export const countServers: API.OperationMethod<
   CountServersError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<CountServersRequest>,
+  input: __S(100, __c25, 0) as any as S.Schema<CountServersRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CountServersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -313,7 +312,7 @@ export const createServer: API.OperationMethod<
   CreateServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<CreateServerRequest>,
+  input: __S(104, __c26, 0) as any as S.Schema<CreateServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CreateServerResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -330,7 +329,7 @@ export const deleteServer: API.OperationMethod<
   DeleteServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<DeleteServerRequest>,
+  input: __S(108, __c27, 0) as any as S.Schema<DeleteServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<DeleteServerResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -347,7 +346,7 @@ export const generateServerConnectCommand: API.OperationMethod<
   GenerateServerConnectCommandError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<GenerateServerConnectCommandRequest>,
+  input: __S(112, __c28, 0) as any as S.Schema<GenerateServerConnectCommandRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GenerateServerConnectCommandResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -364,7 +363,7 @@ export const getServer: API.OperationMethod<
   GetServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<GetServerRequest>,
+  input: __S(116, __c29, 0) as any as S.Schema<GetServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -433,6 +432,23 @@ export const getServerAgentMetrics: API.OperationMethod<
   span: "GetServerAgentMetrics",
 }));
 
+export type GetServerAgentSendErrorError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getServerAgentSendError: API.OperationMethod<
+  GetServerAgentSendErrorRequest,
+  GetServerAgentSendErrorResponse,
+  GetServerAgentSendErrorError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetServerAgentSendErrorRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetServerAgentSendErrorResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetServerAgentSendError",
+}));
+
 export type GetServerAgentSettingsError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const getServerAgentSettings: API.OperationMethod<
   GetServerAgentSettingsRequest,
@@ -440,7 +456,7 @@ export const getServerAgentSettings: API.OperationMethod<
   GetServerAgentSettingsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetServerAgentSettingsRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetServerAgentSettingsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerAgentSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -457,7 +473,7 @@ export const getServerConnectFailure: API.OperationMethod<
   GetServerConnectFailureError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetServerConnectFailureRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetServerConnectFailureRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerConnectFailureResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -474,7 +490,7 @@ export const getServerConnectStatus: API.OperationMethod<
   GetServerConnectStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetServerConnectStatusRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetServerConnectStatusRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerConnectStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -491,7 +507,7 @@ export const getServerDefaultCommand: API.OperationMethod<
   GetServerDefaultCommandError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetServerDefaultCommandRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetServerDefaultCommandRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerDefaultCommandResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -508,7 +524,7 @@ export const getServerPublicIp: API.OperationMethod<
   GetServerPublicIpError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetServerPublicIpRequest>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetServerPublicIpRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerPublicIpResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -525,7 +541,7 @@ export const getServerSecurity: API.OperationMethod<
   GetServerSecurityError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetServerSecurityRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetServerSecurityRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerSecurityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -542,7 +558,7 @@ export const getServerServices: API.OperationMethod<
   GetServerServicesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetServerServicesRequest>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetServerServicesRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerServicesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -559,7 +575,7 @@ export const getServerTime: API.OperationMethod<
   GetServerTimeError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetServerTimeRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetServerTimeRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerTimeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -576,7 +592,7 @@ export const getServerWithSSHKey: API.OperationMethod<
   GetServerWithSSHKeyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetServerWithSSHKeyRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetServerWithSSHKeyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetServerWithSSHKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -593,7 +609,7 @@ export const listServers: API.OperationMethod<
   ListServersError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ListServersRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<ListServersRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ListServersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -610,7 +626,7 @@ export const listServersForPermissions: API.OperationMethod<
   ListServersForPermissionsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<ListServersForPermissionsRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<ListServersForPermissionsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ListServersForPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -627,7 +643,7 @@ export const setupServer: API.OperationMethod<
   SetupServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<SetupServerRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<SetupServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<SetupServerResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -644,7 +660,7 @@ export const setupServerLog: API.OperationMethod<
   SetupServerLogError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<SetupServerLogRequest>,
+  input: __S(68, __c17, 0) as any as S.Schema<SetupServerLogRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<SetupServerLogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -661,7 +677,7 @@ export const setupServerMonitoring: API.OperationMethod<
   SetupServerMonitoringError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c17, 2) as any as S.Schema<SetupServerMonitoringRequest>,
+  input: __S(74, __c18, 2) as any as S.Schema<SetupServerMonitoringRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<SetupServerMonitoringResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -678,7 +694,7 @@ export const updateServer: API.OperationMethod<
   UpdateServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<UpdateServerRequest>,
+  input: __S(76, __c19, 0) as any as S.Schema<UpdateServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateServerResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -695,7 +711,7 @@ export const updateServerBuildsConcurrency: API.OperationMethod<
   UpdateServerBuildsConcurrencyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<UpdateServerBuildsConcurrencyRequest>,
+  input: __S(80, __c20, 0) as any as S.Schema<UpdateServerBuildsConcurrencyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateServerBuildsConcurrencyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -712,7 +728,7 @@ export const validateServer: API.OperationMethod<
   ValidateServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<ValidateServerRequest>,
+  input: __S(92, __c23, 0) as any as S.Schema<ValidateServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ValidateServerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -782,12 +798,22 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          serverId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/server.getAgentSendError", code: 200 })),
+      ).annotate({ identifier: "GetServerAgentSendErrorRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           serverId: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/server.getAgentSettings", code: 200 })),
       ).annotate({ identifier: "GetServerAgentSettingsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -795,7 +821,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetServerConnectFailureRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -805,7 +831,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetServerConnectStatusRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -815,7 +841,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetServerDefaultCommandRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -823,7 +849,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetServerPublicIpRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -833,7 +859,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetServerSecurityRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -843,7 +869,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetServerServicesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -851,7 +877,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetServerTimeRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -859,7 +885,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetServerWithSSHKeyRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -867,7 +893,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListServersRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -875,7 +901,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ListServersForPermissionsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -885,7 +911,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "SetupServerRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -895,7 +921,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "SetupServerLogRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -907,30 +933,27 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           interval: S.Number,
-          headers: S.String,
           retentionDays: S.Number,
-          thresholds: __S(68, __c17, 0),
+          thresholds: __S(72, __c18, 0),
         }),
       ).annotate({ identifier: "SetupServerMonitoringRequestAgentConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           serverId: S.String,
-          agentConfig: S.optional(__S(69, __c17, 1)),
+          agentConfig: S.optional(__S(73, __c18, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/server.setupMonitoring", code: 200 })),
       ).annotate({ identifier: "SetupServerMonitoringRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          description: S.NullOr(S.String),
           serverId: S.String,
           ipAddress: S.String,
           port: S.Number,
@@ -943,7 +966,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateServerRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -952,16 +975,6 @@ function __c19(j: number): any {
           buildsConcurrency: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/server.updateBuildsConcurrency", code: 200 })),
       ).annotate({ identifier: "UpdateServerBuildsConcurrencyRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serverId: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/server.validate", code: 200 })),
-      ).annotate({ identifier: "ValidateServerRequest" });
   }
 }
 function __c21(j: number): any {
@@ -986,11 +999,21 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/server.validate", code: 200 })),
+      ).annotate({ identifier: "ValidateServerRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverId: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/server.checkConnection", code: 200 })),
       ).annotate({ identifier: "CheckServerConnectionRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -998,13 +1021,12 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CountServersRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          description: S.NullOr(S.String),
           ipAddress: S.String,
           port: S.Number,
           username: S.String,
@@ -1015,7 +1037,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateServerRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1025,13 +1047,12 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteServerRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          description: S.optional(S.String),
           serverType: S.optional(S.String),
           enableDockerCleanup: S.optional(S.Boolean),
           onboarding: S.optional(S.Boolean),
@@ -1039,7 +1060,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GenerateServerConnectCommandRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

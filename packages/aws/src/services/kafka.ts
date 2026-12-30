@@ -245,7 +245,7 @@ export class NotFoundException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReassignmentInProgressException
   extends /*@__PURE__*/ S.TaggedError<ReassignmentInProgressException>()(
     "ReassignmentInProgressException",
@@ -308,7 +308,7 @@ export class UnknownTopicOrPartitionException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type __listOf__string = string[];
 const __listOf__string = /*@__PURE__*/ __L.at(__c2, 0);
 export interface BatchAssociateScramSecretRequest {

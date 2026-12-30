@@ -291,10 +291,12 @@ export class RateLimited
   declare readonly retryAfter?: Duration.Duration;
 }
 
+/** Buy a 24-hour term (1) or a 30-day term (30). Automatic renewal buys another term of the same length. Omit `periods` when you set `term_days`. */
+export type CreateReservationRequestTermDays = 1 | 30;
 export interface CreateReservationRequest {
-  /** Unique per organization. A replay checks the original region, model, and number of periods. It does not apply changes to auto-renew settings. */
+  /** Unique per organization. A replay checks the original region, model, and number of periods or term. It does not apply changes to auto-renew settings. */
   idempotencyKey?: string | undefined;
-  /** Automatically add one period near the reservation's end. Defaults to the organization's auto-reserve setting. */
+  /** Automatically add one period, or one term when you set `term_days`, near the reservation's end. Defaults to the organization's auto-reserve setting. */
   auto_renew?: boolean | null | undefined;
   /** With `auto_renew` on, renew even when no sandbox is using the Mac. Defaults to false. This setting has no effect when auto-renew is off. */
   auto_renew_when_empty?: boolean | undefined;
@@ -304,6 +306,8 @@ export interface CreateReservationRequest {
   periods?: number | null | undefined;
   /** Region slug whose Macs to reserve. Blank or `local` names no region: when this API serves exactly one region with Macs, the reservation is made there; otherwise the project, organization, then platform default applies. */
   region_id: string;
+  /** Buy a 24-hour term (1) or a 30-day term (30). Automatic renewal buys another term of the same length. Omit `periods` when you set `term_days`. */
+  term_days?: CreateReservationRequestTermDays | (number & {}) | undefined;
 }
 /** CPU cores, memory and disk, in cores and MiB. A Mac core is one CPU of the Mac (Apple Silicon has no SMT). */
 export interface MacResources {
@@ -322,6 +326,29 @@ export type MacReservationEndReason =
   | "reissued"
   | "operator";
 export type MacReservationOrigin = "explicit" | "auto";
+/** A create option that needs support from the Mac. - `network_policy`: limit the sandbox's outbound network access with `network_policy`. - `outbound_proxy`: send the sandbox's outbound traffic through your proxy with `network_policy.outbound_proxy`. - `outbound_proxy_credentials`: sign in to that proxy with the secret named in `outbound_proxy.credentials_secret`. - `outbound_proxy_identity`: send the sandbox's identity token to that proxy with `outbound_proxy.identity`. - `passthrough_domains`: relay TLS connections to the domains in `network_policy.passthrough_domains` without decrypting them. - `identity_tokens`: add identity tokens to the sandbox's requests with `identity_tokens`. - `identity_fetch`: let the sandbox fetch its own identity tokens with `identity.fetch`. - `ca_certificates`: trust your own certificate authorities with `ca_certificates`. */
+export type MacReservationFeature =
+  | "network_policy"
+  | "outbound_proxy"
+  | "outbound_proxy_credentials"
+  | "outbound_proxy_identity"
+  | "passthrough_domains"
+  | "identity_tokens"
+  | "identity_fetch"
+  | "ca_certificates";
+/** The create options this Mac supports. A create that names this reservation and uses one that is not listed is refused. A listed option does not mean that the Mac can take another sandbox now. */
+export type MacReservationSoftwareFeaturesList = Array<MacReservationFeature>;
+/** The software on a reservation's Mac, as the Mac last reported it. */
+export interface MacReservationSoftware {
+  /** The build identifier of the Mac's software. Null when the Mac did not report one. */
+  build_sha?: string | null | undefined;
+  /** When the Mac's software was built. Null when unknown. */
+  built_at?: string | null | undefined;
+  /** The create options this Mac supports. A create that names this reservation and uses one that is not listed is refused. A listed option does not mean that the Mac can take another sandbox now. */
+  features: MacReservationSoftwareFeaturesList;
+  /** The Daytona release the Mac's software belongs to. Builds between two releases report the same version; `build_sha` tells them apart. Null when the Mac did not report one. */
+  version?: string | null | undefined;
+}
 export type MacReservationStatus =
   | "pending_charge"
   | "pending_mac"
@@ -333,7 +360,7 @@ export type MacReservationStatus =
 export interface MacReservation {
   /** When the reservation became active. */
   activated_at?: string | null | undefined;
-  /** The reservation automatically adds one period near `period_end` if a macOS sandbox is using the Mac or `auto_renew_when_empty` is true. */
+  /** The reservation automatically adds one period, or one term for a reservation bought with `term_days`, near `period_end` if a macOS sandbox is using the Mac or `auto_renew_when_empty` is true. If the Mac fails and no replacement is free by `period_end`, the reservation waits for one for up to 7 more days. While it waits, it takes no new sandboxes and no renewal is charged. The wait ends early if the renewal would be refused, for example because the balance is too low. Once a replacement takes it, it renews by the same rule. Turn `auto_renew` off to end the wait. A reservation with `origin` `auto` ends at `period_end` instead. */
   auto_renew: boolean;
   /** Whether automatic renewal also applies when no sandbox is using the Mac. Has no effect if `auto_renew` is false. */
   auto_renew_when_empty?: boolean | undefined;
@@ -355,7 +382,7 @@ export interface MacReservation {
   origin: MacReservationOrigin;
   /** When the reservation last began to wait for a Mac: at its first charge, or when it moved after a Mac failure. Kept after a Mac takes it. */
   pending_mac_started_at?: string | null | undefined;
-  /** When all purchased time ends unless renewed. Absent until a Mac first takes the reservation, when the first paid period starts. */
+  /** When all purchased time ends unless renewed. Absent until a Mac first takes the reservation, when the first paid period starts. Moves later when a replacement Mac takes an auto-renewing reservation shortly before this time or after it, so the renewal has time to complete. */
   period_end?: string | null | undefined;
   /** The charge sequence. Starts at 1 for the purchase and increases by 1 for each confirmed renewal, even when a charge buys several periods. */
   period_n: number;
@@ -363,7 +390,7 @@ export interface MacReservation {
   period_seconds: number;
   /** When the first paid period started. Renewals do not change it. */
   period_started_at?: string | null | undefined;
-  /** The project whose key bought the reservation. The reservation serves every project of the organization; this project's monthly budget gates its renewals, manual and automatic, which answer `PROJECT_BUDGET_EXCEEDED` while the project is held. */
+  /** The project whose key bought the reservation. The reservation serves every project of the organization, unless the organization ties reservations to their project; then it serves only this one. This project's monthly budget gates its renewals, manual and automatic, which answer `PROJECT_BUDGET_EXCEEDED` while the project is held. Only this project can renew the reservation or change its auto-renew settings. If the project was deleted, other projects of the organization can only turn those settings off. */
   project_id: string;
   /** The reservation region. */
   region_id: string;
@@ -375,10 +402,14 @@ export interface MacReservation {
   renewal_pending: boolean;
   /** The cores, memory and disk space in use on this reservation's Mac. Paused sandboxes and sandboxes with status `deleting` count. */
   resources_used: MacResources;
-  /** macOS sandboxes currently occupying this reservation's Mac. */
+  /** macOS sandboxes currently occupying this reservation's Mac, including the preparation of an image at another disk size (`POST /images/{id}/disk-sizes`). */
   slots_used: number;
+  /** The software on this reservation's Mac and the create options it supports. Macs are updated separately, so the Macs of one organization can support different options. Null unless `status` is `active` and the Mac is online. A Mac that has just stopped reporting can still show its last report. */
+  software?: MacReservationSoftware | null | undefined;
   /** The reservation status. */
   status: MacReservationStatus;
+  /** The length of the term the reservation was bought with, in days: 1 or 30. Automatic renewal adds one term of this length. Manual renewals add 24-hour periods. Not set for reservations bought with `periods`. */
+  term_days?: number | null | undefined;
 }
 /** POST /reservations/{id}/renew body. */
 export interface CreateReservationRenewalRequest {
@@ -392,16 +423,18 @@ export interface CreateReservationRenewalRequest2 {
   idempotencyKey?: string | undefined;
   body?: CreateReservationRenewalRequest | null | undefined;
 }
+/** Buy a 24-hour term (1) or a 30-day term (30) for each Mac. Automatic renewal buys another term of the same length. Omit `periods` when you set `term_days`. */
+export type CreateReservationsBulkRequestTermDays = 1 | 30;
 export interface CreateReservationsBulkRequest {
-  /** Unique per organization. A replay checks the original region, model, Mac count, minimum count, and number of periods. It does not apply changes to auto-renew settings. */
+  /** Unique per organization. A replay checks the original region, model, Mac count, minimum count, and number of periods or term. It does not apply changes to auto-renew settings. */
   idempotencyKey?: string | undefined;
-  /** Automatically add one period near each reservation's end. Defaults to the organization's auto-reserve setting. */
+  /** Automatically add one period, or one term when you set `term_days`, near each reservation's end. Defaults to the organization's auto-reserve setting. */
   auto_renew?: boolean | null | undefined;
   /** With `auto_renew` on, renew even when no sandbox is using the Mac. Defaults to false. This setting has no effect when auto-renew is off. */
   auto_renew_when_empty?: boolean | undefined;
   /** How many Macs to reserve, 1 to 100. */
   count: number;
-  /** The fewest Macs to accept, 1 to `count`. Omitted means `count`: all or nothing. With fewer than `count` Macs free, or fewer left under the organization's Mac reservation limit, but at least `min_count`, the request reserves as many as it can. */
+  /** The fewest Macs to accept, 1 to `count`. Omitted means `count`: all or nothing. With fewer than `count` Macs free, or fewer left under the organization's or the project's Mac reservation limit, but at least `min_count`, the request reserves as many as it can. */
   min_count?: number | null | undefined;
   /** Mac model slug from GET /mac-models. Omitted, null, or blank uses the region's default model, initially m4-10c-16g. If that model is unavailable, the purchase fails; it never upgrades to another model. */
   model?: string | null | undefined;
@@ -409,6 +442,8 @@ export interface CreateReservationsBulkRequest {
   periods?: number | null | undefined;
   /** Region slug whose Macs to reserve. Blank or `local` names no region: when this API serves exactly one region with Macs, the reservations are made there; otherwise the project, organization, then platform default applies. */
   region_id: string;
+  /** Buy a 24-hour term (1) or a 30-day term (30) for each Mac. Automatic renewal buys another term of the same length. Omit `periods` when you set `term_days`. */
+  term_days?: CreateReservationsBulkRequestTermDays | (number & {}) | undefined;
 }
 /** The created reservations, one per reserved Mac, each with its own ID and charge. */
 export type MacReservationBatchReservationsList = Array<MacReservation>;
@@ -435,7 +470,7 @@ export interface ListReservationsRequest {
 export interface MacReservationListItem {
   /** When the reservation became active. */
   activated_at?: string | null | undefined;
-  /** The reservation automatically adds one period near `period_end` if a macOS sandbox is using the Mac or `auto_renew_when_empty` is true. */
+  /** The reservation automatically adds one period, or one term for a reservation bought with `term_days`, near `period_end` if a macOS sandbox is using the Mac or `auto_renew_when_empty` is true. If the Mac fails and no replacement is free by `period_end`, the reservation waits for one for up to 7 more days. While it waits, it takes no new sandboxes and no renewal is charged. The wait ends early if the renewal would be refused, for example because the balance is too low. Once a replacement takes it, it renews by the same rule. Turn `auto_renew` off to end the wait. A reservation with `origin` `auto` ends at `period_end` instead. */
   auto_renew: boolean;
   /** Whether automatic renewal also applies when no sandbox is using the Mac. Has no effect if `auto_renew` is false. */
   auto_renew_when_empty?: boolean | undefined;
@@ -457,7 +492,7 @@ export interface MacReservationListItem {
   origin: MacReservationOrigin;
   /** When the reservation last began to wait for a Mac: at its first charge, or when it moved after a Mac failure. Kept after a Mac takes it. */
   pending_mac_started_at?: string | null | undefined;
-  /** When all purchased time ends unless renewed. Absent until a Mac first takes the reservation, when the first paid period starts. */
+  /** When all purchased time ends unless renewed. Absent until a Mac first takes the reservation, when the first paid period starts. Moves later when a replacement Mac takes an auto-renewing reservation shortly before this time or after it, so the renewal has time to complete. */
   period_end?: string | null | undefined;
   /** The charge sequence. Starts at 1 for the purchase and increases by 1 for each confirmed renewal, even when a charge buys several periods. */
   period_n: number;
@@ -465,7 +500,7 @@ export interface MacReservationListItem {
   period_seconds: number;
   /** When the first paid period started. Renewals do not change it. */
   period_started_at?: string | null | undefined;
-  /** The project whose key bought the reservation. The reservation serves every project of the organization; this project's monthly budget gates its renewals, manual and automatic, which answer `PROJECT_BUDGET_EXCEEDED` while the project is held. */
+  /** The project whose key bought the reservation. The reservation serves every project of the organization, unless the organization ties reservations to their project; then it serves only this one. This project's monthly budget gates its renewals, manual and automatic, which answer `PROJECT_BUDGET_EXCEEDED` while the project is held. Only this project can renew the reservation or change its auto-renew settings. If the project was deleted, other projects of the organization can only turn those settings off. */
   project_id: string;
   /** The reservation region. */
   region_id: string;
@@ -477,10 +512,14 @@ export interface MacReservationListItem {
   renewal_pending: boolean;
   /** The cores, memory and disk space in use on this reservation's Mac. Paused sandboxes and sandboxes with status `deleting` count. */
   resources_used: MacResources;
-  /** macOS sandboxes currently occupying this reservation's Mac. */
+  /** macOS sandboxes currently occupying this reservation's Mac, including the preparation of an image at another disk size (`POST /images/{id}/disk-sizes`). */
   slots_used: number;
+  /** The software on this reservation's Mac and the create options it supports. Macs are updated separately, so the Macs of one organization can support different options. Null unless `status` is `active` and the Mac is online. A Mac that has just stopped reporting can still show its last report. */
+  software?: MacReservationSoftware | null | undefined;
   /** The reservation status. */
   status: MacReservationStatus;
+  /** The length of the term the reservation was bought with, in days: 1 or 30. Automatic renewal adds one term of this length. Manual renewals add 24-hour periods. Not set for reservations bought with `periods`. */
+  term_days?: number | null | undefined;
   /** Opaque token that resumes immediately after this reservation. */
   cursor: string;
 }
@@ -496,7 +535,7 @@ export interface ReservationPage {
 export interface UpdateReservationRequest {
   /** The reservation ID */
   id: string;
-  /** Automatically add one period near the reservation's end. Omit to keep the current setting. */
+  /** Automatically add one period, or one term for a reservation bought with `term_days`, near the reservation's end. Omit to keep the current setting. */
   auto_renew?: boolean | null | undefined;
   /** With `auto_renew` on, renew even when no sandbox is using the Mac. Omit to keep the current setting. */
   auto_renew_when_empty?: boolean | null | undefined;
@@ -545,6 +584,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -579,6 +619,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -909,6 +950,7 @@ function __c1(j: number): any {
           model: S.optional(S.NullOr(S.String)),
           periods: S.optional(S.NullOr(S.Number)),
           region_id: S.String,
+          term_days: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/reservations", code: 200 })),
       ).annotate({ identifier: "CreateReservationRequest" });
   }
@@ -923,6 +965,17 @@ function __c2(j: number): any {
           memory_mib: S.Number,
         }),
       ).annotate({ identifier: "MacResources" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          build_sha: S.optional(S.NullOr(S.String)),
+          built_at: S.optional(S.NullOr(S.String)),
+          features: __S(9, __c2, 1),
+          version: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MacReservationSoftware" });
   }
 }
 function __c3(j: number): any {
@@ -953,7 +1006,9 @@ function __c3(j: number): any {
           renewal_pending: S.Boolean,
           resources_used: __S(8, __c2, 0),
           slots_used: S.Number,
+          software: S.optional(S.NullOr(__S(10, __c2, 2))),
           status: S.String,
+          term_days: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "MacReservation" });
   }
@@ -993,6 +1048,7 @@ function __c5(j: number): any {
           model: S.optional(S.NullOr(S.String)),
           periods: S.optional(S.NullOr(S.Number)),
           region_id: S.String,
+          term_days: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/reservations/bulk", code: 200 })),
       ).annotate({ identifier: "CreateReservationsBulkRequest" });
     case 1:
@@ -1052,7 +1108,9 @@ function __c7(j: number): any {
           renewal_pending: S.Boolean,
           resources_used: __S(8, __c2, 0),
           slots_used: S.Number,
+          software: S.optional(S.NullOr(__S(10, __c2, 2))),
           status: S.String,
+          term_days: S.optional(S.NullOr(S.Number)),
           cursor: S.String,
         }),
       ).annotate({ identifier: "MacReservationListItem" });

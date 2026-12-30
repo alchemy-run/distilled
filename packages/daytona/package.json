@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/daytona",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -50,6 +50,12 @@
       "bun": "./src/retry.ts",
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
+    },
+    "./Pty": {
+      "types": "./lib/pty.d.ts",
+      "bun": "./src/pty.ts",
+      "worker": "./src/pty.ts",
+      "default": "./lib/pty.js"
     },
     "./Toolbox": {
       "types": "./lib/toolbox.d.ts",
@@ -105,6 +111,12 @@
       "worker": "./src/v2/retry.ts",
       "default": "./lib/v2/retry.js"
     },
+    "./v2/Pty": {
+      "types": "./lib/v2/pty.d.ts",
+      "bun": "./src/v2/pty.ts",
+      "worker": "./src/v2/pty.ts",
+      "default": "./lib/v2/pty.js"
+    },
     "./v2/Toolbox": {
       "types": "./lib/v2/toolbox.d.ts",
       "bun": "./src/v2/toolbox.ts",
@@ -157,7 +169,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-20",
-    "specUpdatedAt": "2026-12-19"
+    "generatedAt": "2026-12-30",
+    "specUpdatedAt": "2026-12-30"
   }
 }

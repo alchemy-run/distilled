@@ -32,7 +32,7 @@ const TELEMETRY = {
 export interface ListRefreshTokensRequest {
   subjectId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListRefreshTokensResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListRefreshTokensResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters refresh tokens listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [RefreshToken.client_instance_info], [RefreshToken.client_id] or [RefreshToken.protection_level] fields. 2. The operator. An `=` operator can be used for all fields. An 'IN' operator can be used for [RefreshToken.protection_level]. 3. The value. The value must be in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-zA-Z][_-a-zA-Z0-9]{1,61}[a-z0-9]`. Example of a filter: `client_instance_info="clientInstanceInfo" AND protection_level IN ("INSECURE_KEY_DPOP", "SECURE_KEY_DPOP")`. */
@@ -170,7 +170,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subjectId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -185,14 +185,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clientInstanceInfo: S.String,
-          clientId: S.String,
-          subjectId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientInstanceInfo: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           lastUsedAt: S.optional(S.String),
-          protectionLevel: S.String,
+          protectionLevel: S.String.pipe(S.withDecodingDefaultKey("PROTECTION_LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RefreshToken" });
     case 2:
@@ -200,8 +200,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          refreshTokens: __S(2, __c0, 2),
-          nextPageToken: S.String,
+          refreshTokens: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRefreshTokensResponse" });
   }
@@ -236,20 +236,20 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(10, __c1, 2),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(10, __c1, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(11, __c1, 3)),
           response: S.optional(S.Unknown),

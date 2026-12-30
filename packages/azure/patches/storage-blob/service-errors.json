@@ -201,7 +201,7 @@
         "traits": {
           "smithy.api#error": "client",
           "smithy.api#httpError": 403,
-          "smithy.api#documentation": "Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`. /",
+          "smithy.api#documentation": "Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access), or the caller's identity lacks the data role for the operation (RBAC, or a new role assignment has not propagated yet). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`, `AuthorizationPermissionMismatch`.",
           "com.distilled.openapi#errorMatchers": [
             {
               "headers": {
@@ -211,6 +211,11 @@
             {
               "headers": {
                 "x-ms-error-code": "KeyBasedAuthenticationNotPermitted"
+              }
+            },
+            {
+              "headers": {
+                "x-ms-error-code": "AuthorizationPermissionMismatch"
               }
             }
           ]

@@ -1,0 +1,112 @@
+:root:not([data-xmas]) .xmas-on,
+:root[data-xmas] .xmas-off {
+  display: none !important;
+}
+
+:root[data-xmas] {
+  --bg: light-dark(#f5f9fa, #09120f);
+  --bg-2: light-dark(#eaf1f1, #0f1c18);
+  --bg-3: light-dark(#dde8e7, #162822);
+  --line: light-dark(#d2dfdd, #1f372f);
+  --line-2: light-dark(#adc3bf, #35564b);
+  --accent: light-dark(#b04a18, #f2c65c);
+  --accent-2: light-dark(#a8201f, #ff8f7a);
+  --teal: light-dark(#1c7a45, #57cf88);
+  --teal-2: light-dark(#14603a, #8fe8b0);
+  --rose: light-dark(#cc2936, #ff5c5c);
+  --rose-2: light-dark(#a51b28, #ff8c86);
+  --glow: var(--rose);
+}
+
+h1 em.xmas-nice {
+  background-image: linear-gradient(100deg, var(--teal-2), var(--teal));
+}
+
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-snow i {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: light-dark(#a9c4cf, #fff);
+  opacity: 0.6;
+  animation: xmas-fall linear infinite;
+}
+@keyframes xmas-fall {
+  50% {
+    transform: translate(22px, 52vh);
+  }
+  to {
+    transform: translate(-8px, 104vh);
+  }
+}
+
+.xmas-lights {
+  display: flex;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-lights svg {
+  flex: none;
+  width: 72px;
+  height: 44px;
+}
+.xmas-bulb {
+  fill: var(--bulb);
+  filter: drop-shadow(0 0 5px var(--bulb));
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes xmas-twinkle {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.xmas-cap {
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 26px;
+  fill: light-dark(#fff, #f3f8fa);
+  filter: drop-shadow(0 1px 1.5px rgb(20 50 60 / 0.35));
+  pointer-events: none;
+}
+
+.xmas-coal {
+  height: 1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16' stroke='%238a8496'%3E%3Cpath d='M2 11 5 4l6-3 6 4 1 7-5 3H5Z' fill='%233a3742'/%3E%3Cpath d='m5 4 5 3 7-2M10 7l-1 8' fill='none' stroke-width='.9'/%3E%3C/svg%3E")
+    0 0 / 1.25rem 1rem repeat-x;
+}
+
+:root[data-xmas] .xmas-hat-room {
+  margin-bottom: 2.25rem;
+}
+
+:root[data-xmas] .xmas-stats {
+  padding-top: 0.75rem;
+}
+
+.xmas-cap:has(+ .samples) {
+  top: -17px;
+}
+
+:root[data-xmas] .xmas-candy > span {
+  background: repeating-linear-gradient(-55deg, #d42a35 0 7px, #fdfaf5 7px 14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow {
+    display: none;
+  }
+  .xmas-bulb {
+    animation: none;
+  }
+}

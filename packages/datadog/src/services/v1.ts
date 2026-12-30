@@ -119,7 +119,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -5695,6 +5695,8 @@ export interface MonitorFormulaAndFunctionDataQualityModelConfiguration {
     | MonitorFormulaAndFunctionDataQualityModelBoundsOverride
     | (string & {})
     | undefined;
+  /** Monitor-specific context and instructions that tell the anomaly alert judge which patterns or conditions should not trigger alerts. Values longer than 2,000 bytes are truncated on a UTF-8 character boundary. */
+  model_instructions?: string | undefined;
 }
 /** Override for the model type used in anomaly detection. */
 export type MonitorFormulaAndFunctionDataQualityModelTypeOverride =
@@ -10141,7 +10143,7 @@ export interface GetUsageSummaryRequest {
   start_month: string;
   /** Datetime in ISO-8601 format, UTC, precise to month: `[YYYY-MM]` for usage ending this month. */
   end_month?: string | undefined;
-  /** Include usage summaries for each sub-org. */
+  /** Include per-organization usage summaries. Includes the calling organization and its descendants. */
   include_org_details?: boolean | undefined;
   /** Boolean to specify whether to include accounts connected to the current account as partner customers in the Datadog partner network program. Defaults to `false`. */
   include_connected_accounts?: boolean | undefined;
@@ -10395,11 +10397,11 @@ export interface HostMeta {
 /** Host Metrics collected. */
 export interface HostMetrics {
   /** The percent of CPU used (everything but idle). */
-  cpu?: number | undefined;
+  cpu?: number | null | undefined;
   /** The percent of CPU spent waiting on the IO (not reported for all platforms). */
-  iowait?: number | undefined;
+  iowait?: number | null | undefined;
   /** The system load over the last 15 minutes. */
-  load?: number | undefined;
+  load?: number | null | undefined;
 }
 /** Source or cloud provider associated with your host. */
 export type HostSourcesList = Array<string>;
@@ -11265,7 +11267,7 @@ export interface SearchSLOResponse {
   meta?: SearchSLOResponseMeta | undefined;
 }
 export interface SearchTestsRequest {
-  /** Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:<name>`, `<key>:<value>`, or `tag:<key>:<value>`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - Free text, for example `checkout`: test names. `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting. */
+  /** Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:<name>`, `<key>:<value>`, or `tag:<key>:<value>`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - `domain:<hostname>`, for example `domain:example.com`: test domain. - Free text, for example `checkout`: test names. `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting. */
   text?: string | undefined;
   /** If true, include the full configuration, including assertions and multistep API steps. If false or omitted, `config` contains only a reduced request summary. In TypeScript, multistep steps are in `test.config?.additionalProperties?.steps`. */
   include_full_config?: boolean | undefined;
@@ -13655,7 +13657,7 @@ export const getUsageLogsByIndex: API.OperationMethod<
 }));
 
 export type GetUsageSummaryError = BadRequest | Forbidden | DatadogOpError;
-/** Get usage across your account Get all usage across your account. For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and `UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map. Existing typed-field getters are unchanged. New billing dimensions will not have typed-field getters. Use [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/) to enumerate every available key at each response level. This endpoint is only accessible for [parent-level organizations](https://docs.datadoghq.com/account_management/multi_organization/). */
+/** Get usage across your account Get all usage across your account. For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and `UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map. Existing typed-field getters are unchanged. New billing dimensions will not have typed-field getters. Use [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/) to enumerate every available key at each response level. Requires the `usage_read` permission. Returns usage for the calling organization and its descendants, including when the calling organization is a child organization. Calling from a child organization does not grant access to its parent or siblings. */
 export const getUsageSummary: API.OperationMethod<
   GetUsageSummaryRequest,
   GetUsageSummaryResponse,
@@ -14055,7 +14057,7 @@ export const listSLOs: API.OperationMethod<
 }));
 
 export type ListTestsError = Forbidden | NotFound | DatadogOpError;
-/** Get the list of all Synthetic tests Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use the Search Synthetic tests with filters endpoint. */
+/** Get the list of all Synthetic tests Get the list of all Synthetic tests. Set `page_size` and `page_number` to request a bounded page. To filter tests or retrieve monitor status, use the Search Synthetic tests with filters endpoint. `total` counts matches before pagination and per-test access filtering. The length of `tests` is the number of entries returned on the requested page. Access filtering can leave a page short or empty even when later pages contain tests. */
 export const listTests: API.OperationMethod<
   ListTestsRequest,
   SyntheticsListTestsResponse,
@@ -14109,7 +14111,7 @@ export const muteHost: API.OperationMethod<
 }));
 
 export type PatchTestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Patch a Synthetic test Update and return a saved Synthetic test using JSON Patch. Use API field names in patch paths. To pause or resume scheduled runs without changing other fields, use the Pause or start a test endpoint. To change the run interval and resume scheduled runs in one request, replace `/options/tick_every` and set `/status` to `live` in the same `data` array. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
+/** Patch a Synthetic test Update and return a saved Synthetic test using JSON Patch. Send a `data` array of operations. Each operation requires `op` and `path`. Use `add`, `remove`, `replace`, or `test`. In patch paths, use field names exactly as they appear in the API JSON, even when the SDK uses a different name. For example, use `/options/tick_every` for the run interval, even if the SDK exposes it as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's variables. To pause or resume scheduled runs without changing other fields, use the Pause or start a test endpoint. To change the run interval and resume scheduled runs in one request, replace `/options/tick_every` and set `/status` to `live` in the same `data` array. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
 export const patchTest: API.OperationMethod<
   PatchTestRequest,
   SyntheticsTestDetails,
@@ -14235,7 +14237,7 @@ export const searchSLO: API.OperationMethod<
 }));
 
 export type SearchTestsError = Forbidden | NotFound | DatadogOpError;
-/** Search Synthetic tests with filters Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts, and pagination metadata. `total` can report 10,000 even when more tests match. Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none. Increase `start` by `count` for each page. In TypeScript, response-level `total` and `facets`, and test-level `monitor_status` (known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`. */
+/** Search Synthetic tests with filters Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts, and pagination metadata. `total` is calculated before access filtering and is capped at 10,000. To page through results, increase `start` by `count` for each request, even when a page is empty, until `start` reaches `total`. When `total` is 10,000, more tests might match than `total` reports. Results can change between requests. In TypeScript, response-level `total` and `facets`, and test-level `monitor_status` (known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`. */
 export const searchTests: API.OperationMethod<
   SearchTestsRequest,
   SyntheticsListTestsResponse,
@@ -15319,9 +15321,9 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpu: S.optional(S.Number),
-          iowait: S.optional(S.Number),
-          load: S.optional(S.Number),
+          cpu: S.optional(S.NullOr(S.Number)),
+          iowait: S.optional(S.NullOr(S.Number)),
+          load: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "HostMetrics" });
     case 5:

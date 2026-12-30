@@ -83,7 +83,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -337,6 +337,8 @@ export interface MessagingTemplatesSendCreateRequest {
   project_id: string;
   /** A UUID string identifying this message template. */
   id: string;
+  /** A unique key for this email, 1 to 255 visible ASCII characters. Retrying with the same key and the same request within 7 days sends nothing new and returns the first send's `message_id`. Reusing a key for a different request returns a 422. */
+  idempotencyKey?: string | undefined;
   /** Email address of the recipient. */
   to: string;
   /** Data for the template's Liquid placeholders, available as `variables`. For example `{"reset_link": "https://..."}` fills `{{ variables.reset_link }}`. */
@@ -614,6 +616,9 @@ function __c0(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           to: S.String,
           message_data: S.optional(__S(80, __c5, 0)),
           identifiers: S.optional(__S(0, __c0, 0)),

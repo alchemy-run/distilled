@@ -1,0 +1,24 @@
+{
+  "description": "A `snapshot` carries the same state as an `event`, but the protocol file's one snapshot example has `error: null` and leaves the rest out. Its text says \"`error` carries the sandbox's error message when it has one\" and that `start_pending` and `last_error` \"may ride any snapshot or event\" (daytona/clients/contract, sandbox-events-protocol.json, `server_frames`).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.daytona.sandbox_events#SnapshotFrame/members/error/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandbox_events#SnapshotFrame/members/start_pending",
+      "value": {
+        "target": "smithy.api#Boolean"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandbox_events#SnapshotFrame/members/last_error",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

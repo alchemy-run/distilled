@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -118,19 +118,19 @@ export class NotFound
 export interface HidePlayersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The application ID from the Google Play developer console. */
-  applicationId: string;
   /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
   playerId: string;
+  /** The application ID from the Google Play developer console. */
+  applicationId: string;
 }
 export interface HidePlayersResponse {}
 export interface ListHiddenApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The application ID from the Google Play developer console. */
-  applicationId: string;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
+  /** The application ID from the Google Play developer console. */
+  applicationId: string;
   /** The maximum number of player resources to return in the response, used for paging. For any response, the actual number of player resources returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
 }
@@ -142,61 +142,61 @@ export interface ProfileSettings {
 }
 /** 1P/3P metadata about a user's level. */
 export interface GamesPlayerLevelResource {
-  /** The minimum experience points for this level. */
-  minExperiencePoints?: string | undefined;
   /** The maximum experience points for this level. */
-  maxExperiencePoints?: string | undefined;
+  maxExperiencePoints?: bigint | undefined;
+  /** The minimum experience points for this level. */
+  minExperiencePoints?: bigint | undefined;
   /** The level for the user. */
   level?: number | undefined;
 }
 /** 1P/3P metadata about the player's experience. */
 export interface GamesPlayerExperienceInfoResource {
-  /** The next level of the player. If the current level is the maximum level, this should be same as the current level. */
-  nextLevel?: GamesPlayerLevelResource | undefined;
-  /** The current number of experience points for the player. */
-  currentExperiencePoints?: string | undefined;
-  /** The timestamp when the player was leveled up, in millis since Unix epoch UTC. */
-  lastLevelUpTimestampMillis?: string | undefined;
   /** The current level of the player. */
   currentLevel?: GamesPlayerLevelResource | undefined;
+  /** The timestamp when the player was leveled up, in millis since Unix epoch UTC. */
+  lastLevelUpTimestampMillis?: bigint | undefined;
+  /** The current number of experience points for the player. */
+  currentExperiencePoints?: bigint | undefined;
+  /** The next level of the player. If the current level is the maximum level, this should be same as the current level. */
+  nextLevel?: GamesPlayerLevelResource | undefined;
 }
 export interface PlayerName {
-  /** The family name of this player. In some places, this is known as the last name. */
-  familyName?: string | undefined;
   /** The given name of this player. In some places, this is known as the first name. */
   givenName?: string | undefined;
+  /** The family name of this player. In some places, this is known as the last name. */
+  familyName?: string | undefined;
 }
 /** A Player resource. */
 export interface Player {
-  /** The base URL for the image that represents the player. */
-  avatarImageUrl?: string | undefined;
   /** The player's profile settings. Controls whether or not the player's profile is visible to other players. */
   profileSettings?: ProfileSettings | undefined;
-  /** The name to display for the player. */
-  displayName?: string | undefined;
   /** The player's title rewarded for their game activities. */
   title?: string | undefined;
-  /** The url to the portrait mode player banner image. */
-  bannerUrlPortrait?: string | undefined;
-  /** The ID of the player. */
-  playerId?: string | undefined;
-  /** The player ID that was used for this player the first time they signed into the game in question. This is only populated for calls to player.get for the requesting player, only if the player ID has subsequently changed, and only to clients that support remapping player IDs. */
-  originalPlayerId?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#player`. */
-  kind?: string | undefined;
   /** An object to represent Play Game experience information for the player. */
   experienceInfo?: GamesPlayerExperienceInfoResource | undefined;
   /** The url to the landscape mode player banner image. */
   bannerUrlLandscape?: string | undefined;
+  /** The ID of the player. */
+  playerId?: string | undefined;
+  /** The url to the portrait mode player banner image. */
+  bannerUrlPortrait?: string | undefined;
+  /** The base URL for the image that represents the player. */
+  avatarImageUrl?: string | undefined;
+  /** The player ID that was used for this player the first time they signed into the game in question. This is only populated for calls to player.get for the requesting player, only if the player ID has subsequently changed, and only to clients that support remapping player IDs. */
+  originalPlayerId?: string | undefined;
   /** An object representation of the individual components of the player's name. For some players, these fields may not be present. */
   name?: PlayerName | undefined;
+  /** The name to display for the player. */
+  displayName?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#player`. */
+  kind?: string | undefined;
 }
 /** The HiddenPlayer resource. */
 export interface HiddenPlayer {
-  /** Output only. The time this player was hidden. */
-  hiddenTimeMillis?: string | undefined;
   /** Output only. The player information. */
   player?: Player | undefined;
+  /** Output only. The time this player was hidden. */
+  hiddenTimeMillis?: bigint | undefined;
   /** Output only. Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#hiddenPlayer`. */
   kind?: string | undefined;
 }
@@ -205,10 +205,10 @@ export type HiddenPlayerList_ = Array<HiddenPlayer>;
 export interface HiddenPlayerList {
   /** The players. */
   items: HiddenPlayerList_;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#hiddenPlayerList`. */
-  kind?: string | undefined;
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#hiddenPlayerList`. */
+  kind?: string | undefined;
 }
 export interface ResetAchievementsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -218,12 +218,12 @@ export interface ResetAchievementsRequest {
 }
 /** An achievement reset response. */
 export interface AchievementResetResponse {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#achievementResetResponse`. */
-  kind?: string | undefined;
-  /** Flag to indicate if the requested update actually occurred. */
-  updateOccurred?: boolean | undefined;
   /** The ID of an achievement for which player state has been updated. */
   definitionId?: string | undefined;
+  /** Flag to indicate if the requested update actually occurred. */
+  updateOccurred?: boolean | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#achievementResetResponse`. */
+  kind?: string | undefined;
   /** The current state of the achievement. This is the same as the initial state of the achievement. Possible values are: - "`HIDDEN`"- Achievement is hidden. - "`REVEALED`" - Achievement is revealed. - "`UNLOCKED`" - Achievement is unlocked. */
   currentState?: string | undefined;
 }
@@ -266,12 +266,12 @@ export interface ResetAllScoresRequest {
 export type StringList = Array<string>;
 /** A list of reset leaderboard entry resources. */
 export interface PlayerScoreResetResponse {
+  /** The ID of an leaderboard for which player state has been updated. */
+  definitionId?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#playerScoreResetResponse`. */
   kind?: string | undefined;
   /** The time spans of the updated score. Possible values are: - "`ALL_TIME`" - The score is an all-time score. - "`WEEKLY`" - The score is a weekly score. - "`DAILY`" - The score is a daily score. */
   resetScoreTimeSpans?: StringList | undefined;
-  /** The ID of an leaderboard for which player state has been updated. */
-  definitionId?: string | undefined;
 }
 export type PlayerScoreResetResponseList = Array<PlayerScoreResetResponse>;
 /** A list of leaderboard reset resources. */
@@ -322,10 +322,10 @@ export interface ResetMultipleForAllPlayersAchievementsRequest extends Achieveme
 export interface ResetMultipleForAllPlayersAchievementsResponse {}
 /** Multiple events reset all request. */
 export interface EventsResetMultipleForAllRequest {
-  /** The IDs of events to reset. */
-  event_ids?: StringList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#eventsResetMultipleForAllRequest`. */
   kind?: string | undefined;
+  /** The IDs of events to reset. */
+  event_ids?: StringList | undefined;
 }
 export interface ResetMultipleForAllPlayersEventsRequest extends EventsResetMultipleForAllRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -333,10 +333,10 @@ export interface ResetMultipleForAllPlayersEventsRequest extends EventsResetMult
 }
 export interface ResetMultipleForAllPlayersEventsResponse {}
 export interface ScoresResetMultipleForAllRequest {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#scoresResetMultipleForAllRequest`. */
-  kind?: string | undefined;
   /** The IDs of leaderboards to reset. */
   leaderboard_ids?: StringList | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#scoresResetMultipleForAllRequest`. */
+  kind?: string | undefined;
 }
 export interface ResetMultipleForAllPlayersScoresRequest extends ScoresResetMultipleForAllRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -798,9 +798,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          definitionId: S.optional(S.String),
           kind: S.optional(S.String),
           resetScoreTimeSpans: S.optional(__S(48, __c3, 0)),
-          definitionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerScoreResetResponse" });
   }
@@ -904,8 +904,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          event_ids: S.optional(__S(48, __c3, 0)),
           kind: S.optional(S.String),
+          event_ids: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "EventsResetMultipleForAllRequest" });
     case 1:
@@ -930,8 +930,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           leaderboard_ids: S.optional(__S(48, __c3, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScoresResetMultipleForAllRequest" });
     case 1:
@@ -992,8 +992,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          applicationId: S.String.pipe(T.Label()),
           playerId: S.String.pipe(T.Label()),
+          applicationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1016,8 +1016,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          applicationId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          applicationId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1037,48 +1037,48 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          minExperiencePoints: S.optional(S.String),
-          maxExperiencePoints: S.optional(S.String),
+          maxExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           level: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GamesPlayerLevelResource" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextLevel: S.optional(__S(258, __c16, 2)),
-          currentExperiencePoints: S.optional(S.String),
-          lastLevelUpTimestampMillis: S.optional(S.String),
           currentLevel: S.optional(__S(258, __c16, 2)),
+          lastLevelUpTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nextLevel: S.optional(__S(258, __c16, 2)),
         }),
       ).annotate({ identifier: "GamesPlayerExperienceInfoResource" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          familyName: S.optional(S.String),
           givenName: S.optional(S.String),
+          familyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerName" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          avatarImageUrl: S.optional(S.String),
           profileSettings: S.optional(__S(257, __c16, 1)),
-          displayName: S.optional(S.String),
           title: S.optional(S.String),
-          bannerUrlPortrait: S.optional(S.String),
-          playerId: S.optional(S.String),
-          originalPlayerId: S.optional(S.String),
-          kind: S.optional(S.String),
           experienceInfo: S.optional(__S(259, __c16, 3)),
           bannerUrlLandscape: S.optional(S.String),
+          playerId: S.optional(S.String),
+          bannerUrlPortrait: S.optional(S.String),
+          avatarImageUrl: S.optional(S.String),
+          originalPlayerId: S.optional(S.String),
           name: S.optional(__S(260, __c16, 4)),
+          displayName: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Player" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          hiddenTimeMillis: S.optional(S.String),
           player: S.optional(__S(261, __c16, 5)),
+          hiddenTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "HiddenPlayer" });
@@ -1088,8 +1088,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(263, __c16, 7),
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "HiddenPlayerList" });
   }
@@ -1116,9 +1116,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          updateOccurred: S.optional(S.Boolean),
           definitionId: S.optional(S.String),
+          updateOccurred: S.optional(S.Boolean),
+          kind: S.optional(S.String),
           currentState: S.optional(S.String),
         }),
       ).annotate({ identifier: "AchievementResetResponse" });

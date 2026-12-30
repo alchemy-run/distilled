@@ -15,15 +15,18 @@ import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
-import { getAnn, getProps, resolveNode } from "./annotations.ts";
+import { getAnn, getProps, resolveNode, someBelow } from "./annotations.ts";
+import type { BigIntCodec } from "./bigint.ts";
 import * as Category from "./category.ts";
 import { ConfigError } from "./config.ts";
 import { isEffectStream, isOpaqueValue } from "./plain-values.ts";
 import { parseServerRetryHint } from "./retry-after.ts";
+import { decodingDefaultOf, hasDecodingDefault } from "./schema-lite-impl.ts";
 import * as Schema from "./schema-lite-typed.ts";
 import { SdkError } from "./sdk-error.ts";
 import { restoreStack, suppressStack } from "./telemetry.ts";
 import {
+  bigIntSymbol,
   bodySymbol,
   commaDelimitedSymbol,
   deepObjectSymbol,
@@ -239,11 +242,35 @@ export const mapKeysByDictionary = (
 const stringEncode = (value: unknown): unknown =>
   value === null ? null : Array.isArray(value) ? value.map(stringEncode) : String(value);
 
+/** The codec of a member marked `T.BigInt` or `T.BigIntString`, through its wrappers. */
+const bigIntOf = (ast: AST.AST): BigIntCodec | undefined =>
+  (getAnn(ast, bigIntSymbol) ?? getAnn(resolveNode(ast), bigIntSymbol)) as BigIntCodec | undefined;
+
+const bigInts = /*@__PURE__*/ new WeakMap<AST.AST, BigIntCodec | null>();
+
+/**
+ * The codec of a 64-bit integer a value of the type `root` can hold, or
+ * `undefined`. One that parses the body itself wins over one that doesn't.
+ */
+export const bigIntsBelow = (root: AST.AST): BigIntCodec | undefined => {
+  const cached = bigInts.get(root);
+  if (cached !== undefined) return cached ?? undefined;
+  let found: BigIntCodec | undefined;
+  someBelow(root, (ast) => {
+    const codec = bigIntOf(ast);
+    found = codec ?? found;
+    return codec?.parse !== undefined;
+  });
+  bigInts.set(root, found ?? null);
+  return found;
+};
+
 /**
  * Whether {@link mapKeys} returns every value of `root` unchanged (as a deep
  * copy) in `direction` with no fallback dictionary: no member is renamed,
  * string-encoded (encode) or picked by `T.UnionCases` (decode, or encode for
- * a union whose cases carry member dictionaries), and no
+ * a union whose cases carry member dictionaries), no member is a marked
+ * 64-bit integer, and no
  * `T.KeyDictionary` is in scope anywhere below `root`. Protocols use it to
  * skip the walk. Computed once per schema node and direction.
  */
@@ -270,6 +297,10 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
       result = false;
       break;
     }
+    if (bigIntOf(ast) !== undefined) {
+      result = false;
+      break;
+    }
     const node = resolveNode(ast);
     if (node._tag === "Union") {
       for (const t of (node as AST.Union).types) stack.push(resolveNode(t));
@@ -280,7 +311,8 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
       for (const p of (node as any).propertySignatures as readonly AST.PropertySignature[]) {
         if (
           nameOf(p, bodySymbol) !== String(p.name) ||
-          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol))
+          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol)) ||
+          (direction === "decode" && hasDecodingDefault(p.type))
         ) {
           result = false;
           break walk;
@@ -295,6 +327,13 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
   cache.set(root, result);
   return result;
 };
+
+/** A union's arms, resolved, with those of a union nested in it. */
+const unionArms = (node: AST.Union): ReadonlyArray<AST.AST> =>
+  node.types.flatMap((type) => {
+    const arm = resolveNode(type);
+    return arm._tag === "Union" ? unionArms(arm as AST.Union) : [arm];
+  });
 
 /** The value `T.UnionCases` annotates. */
 interface UnionCasesValue {
@@ -357,19 +396,28 @@ export const mapKeys = (
   value: unknown,
   direction: "encode" | "decode",
   fallback?: KeyDictionaryEntries,
+  bigInts?: boolean,
 ): unknown =>
   fallback === undefined && direction === "decode" && mapsVerbatim(ast, "decode")
     ? value
-    : walkKeys(ast, value, direction, fallback);
+    : walkKeys(ast, value, direction, fallback, bigInts);
 
 const walkKeys = (
   ast: AST.AST,
   value: unknown,
   direction: "encode" | "decode",
   fallback?: KeyDictionaryEntries,
+  bigInts?: boolean,
 ): unknown => {
   if (value === null || value === undefined || typeof value !== "object" || isOpaqueValue(value)) {
-    return value;
+    if (bigInts !== true) return value;
+    const codec = bigIntOf(ast);
+    if (codec === undefined) return value;
+    return direction === "decode"
+      ? codec.decode(value)
+      : typeof value === "bigint"
+        ? codec.encode(value)
+        : value;
   }
   const facts = factsOf(ast);
   const dict = facts.dict ?? fallback;
@@ -449,16 +497,17 @@ const walkKeys = (
   // on a member's type -- see the codegen's response-union merge): pick the
   // arm that explains the value best and map with it. Object values score
   // arms by how many of their declared keys are present; array values take
-  // the first array arm. Anything unmatched deep-renames via the dictionary
+  // the first array arm. An arm that is itself a union counts as its arms.
+  // Anything unmatched deep-renames via the dictionary
   // fallback, like other opaque content. (Single-real-member unions --
   // optional/null wrappers -- were already collapsed by resolveNode; the
   // opaque `T.UnionCases` mechanism never produces a Union node and is
   // handled above.)
   if (node._tag === "Union") {
-    const arms = (node as AST.Union).types.map(resolveNode);
+    const arms = unionArms(node as AST.Union);
     if (Array.isArray(value)) {
       const arr = arms.find((t) => t._tag === "Arrays");
-      if (arr) return walkKeys(arr, value, direction, dict);
+      if (arr) return walkKeys(arr, value, direction, dict, bigInts);
     } else {
       let best: AST.AST | undefined;
       let bestScore = 0;
@@ -474,7 +523,7 @@ const walkKeys = (
           bestScore = score;
         }
       }
-      if (best) return walkKeys(best, value, direction, dict);
+      if (best) return walkKeys(best, value, direction, dict, bigInts);
     }
     return dict ? mapKeysByDictionary(dict, value, direction) : value;
   }
@@ -483,7 +532,7 @@ const walkKeys = (
     if (!Array.isArray(value)) return value;
     const elem = (node as any).rest?.[0] as AST.AST | undefined;
     return elem
-      ? value.map((v) => walkKeys(elem, v, direction, dict))
+      ? value.map((v) => walkKeys(elem, v, direction, dict, bigInts))
       : dict
         ? mapKeysByDictionary(dict, value, direction)
         : value;
@@ -502,14 +551,21 @@ const walkKeys = (
       const from = direction === "encode" ? tsName : wire;
       const to = direction === "encode" ? wire : tsName;
       const v = (value as Record<string, unknown>)[from];
-      if (v === undefined) continue;
+      if (v === undefined) {
+        if (direction === "decode" && hasDecodingDefault(type)) {
+          const value = decodingDefaultOf(type.decodingDefault);
+          // The default is in its JSON form: `"0"` for a 64-bit integer.
+          out[to] = bigInts === true ? (bigIntOf(type)?.decode(value) ?? value) : value;
+        }
+        continue;
+      }
       // A `StringEncoded()` member nested in a body struct (e.g. Azure's
       // `hardwareProfile.dynamicMemoryEnabled`) stringifies here -- the
       // top-level pass in `buildRequest` only sees the outermost member.
       out[to] =
         direction === "encode" && stringEncoded
           ? stringEncode(v)
-          : walkKeys(type, v, direction, dict);
+          : walkKeys(type, v, direction, dict, bigInts);
     }
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (consumed.has(k) || v === undefined) continue;
@@ -521,7 +577,7 @@ const walkKeys = (
 
       out[typeof renamed === "string" ? renamed : renamed[0]] =
         isigs && isigs.length
-          ? walkKeys(isigs[0]!.type, v, direction, dict)
+          ? walkKeys(isigs[0]!.type, v, direction, dict, bigInts)
           : dict
             ? mapKeysByDictionary(dict, v, direction)
             : v;
@@ -683,6 +739,8 @@ interface MemberPlan {
   readonly queryParams: boolean;
   /** `mapKeys(type, value, "encode", rootDict)` returns the value unchanged. */
   readonly verbatim: boolean;
+  /** A JSON body member that can hold a marked 64-bit integer. */
+  readonly bigInts: boolean;
   /** A binary raw body (see {@link binaryBodySymbol}). */
   readonly binary: boolean;
 }
@@ -753,6 +811,10 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       deepObject: hasPropAnn(prop, deepObjectSymbol),
       queryParams: hasPropAnn(prop, queryParamsSymbol),
       verbatim: rootDict === undefined && mapsVerbatim(prop.type, "encode"),
+      bigInts:
+        (bind === "body" || bind === "httpBody") &&
+        http.contentType === undefined &&
+        bigIntsBelow(prop.type) !== undefined,
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
   }
@@ -984,8 +1046,8 @@ export const originFromConfig = (
  * is `""` and the schema marks it required, or holds half of a character (a
  * lone UTF-16 surrogate), and when building the request throws
  * ({@link unsendable}): a JSON body or a multipart part holds a value JSON
- * cannot carry (a `BigInt`, an object that contains itself), or `unwrap`
- * throws on the input.
+ * cannot carry (a `bigint` past 64 bits or that no trait marks, an object
+ * that contains itself), or `unwrap` throws on the input.
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
@@ -1117,7 +1179,7 @@ const requestOrThrow = (
         }
         break;
       case "httpBody":
-        rawBody = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
+        rawBody = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict, m.bigInts);
         rawBinary = m.binary;
         break;
       default:
@@ -1129,7 +1191,7 @@ const requestOrThrow = (
           ? stringEncode(value)
           : m.verbatim
             ? value
-            : mapKeys(m.type, value, "encode", rootDict);
+            : mapKeys(m.type, value, "encode", rootDict, m.bigInts);
         bodyKeys++;
     }
   }

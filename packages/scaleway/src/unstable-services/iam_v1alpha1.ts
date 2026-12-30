@@ -294,6 +294,7 @@ export interface ScimToken {
   created_at?: string | null | undefined;
   /** (RFC 3339 format) */
   expires_at?: string | null | undefined;
+  srn?: string | undefined;
 }
 export interface CreateScimTokenResponse {
   /** The SCIM token metadata. */
@@ -508,6 +509,8 @@ export interface EnableOrganizationScimRequest {
   organization_id: string;
 }
 export interface Scim {
+  /** SRN of the SCIM configuration. */
+  srn?: string | undefined;
   /** ID of the SCIM configuration. */
   id?: string | undefined;
   /** Date and time of SCIM configuration creation. (RFC 3339 format) */
@@ -3365,6 +3368,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          srn: S.optional(S.String),
           id: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
         }),
@@ -4910,6 +4914,7 @@ function __c96(j: number): any {
           scim_id: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
+          srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScimToken" });
   }

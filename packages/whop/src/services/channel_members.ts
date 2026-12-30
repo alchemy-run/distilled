@@ -67,7 +67,7 @@ export class Conflict
 export interface CreateChannelMemberRequest {
   /** The channel to add the user to. */
   channel_id: string;
-  /** The user to add. */
+  /** The user to add. A community channel accepts only members of the account that owns the channel. */
   user_id: string;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
@@ -172,8 +172,8 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
-export type CreateChannelMemberError = Conflict | WhopOpError;
-/** Add Channel Member Add a member to a direct or support channel. */
+export type CreateChannelMemberError = BadRequest | Conflict | WhopOpError;
+/** Add Channel Member Add a member to a private, support, or standalone community channel. */
 export const createChannelMember: API.OperationMethod<
   CreateChannelMemberRequest,
   ChannelMember,
@@ -182,7 +182,7 @@ export const createChannelMember: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<CreateChannelMemberRequest>,
   output: __S(20, __c2, 4) as any as S.Schema<ChannelMember>,
-  errors: [Conflict],
+  errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -191,7 +191,7 @@ export const createChannelMember: API.OperationMethod<
 }));
 
 export type DeleteChannelMemberError = WhopOpError;
-/** Remove Channel Member Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members. */
+/** Remove Channel Member Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access. */
 export const deleteChannelMember: API.OperationMethod<
   DeleteChannelMemberRequest,
   DeleteChannelMemberResponse,
@@ -257,7 +257,7 @@ export const listChannelMembers: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateChannelMemberError = WhopOpError;
-/** Update Channel Member Update your notification preference using your stored membership ID in a private or support channel. */
+/** Update Channel Member Update your notification preference using your stored membership ID. */
 export const updateChannelMember: API.OperationMethod<
   UpdateChannelMemberRequest,
   ChannelMember,

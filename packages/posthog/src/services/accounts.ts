@@ -1130,6 +1130,8 @@ export interface ActorsQueryResponse {
 }
 export type AccountPersonsActorsQuerySelectList = Array<string>;
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -1155,6 +1157,8 @@ export interface AccountPersonsActorsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Currently only person filters supported. No filters for querying groups. See `filter_conditions()` in actor_strategies.py. */
   fixedProperties?: AccountPersonsActorsQueryFixedPropertiesList | null | undefined;
+  /** Automatically include event distinct IDs for actors from a trends query. Defaults to true. */
+  includeEventDistinctIds?: boolean | null | undefined;
   kind?: string | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -2924,6 +2928,7 @@ function __c16(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          canvasRef: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           presetId: S.optional(S.NullOr(S.String)),
           productKey: S.optional(S.NullOr(S.String)),
@@ -2946,6 +2951,7 @@ function __c16(j: number): any {
         S.Struct({
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           fixedProperties: S.optional(S.NullOr(__S(491, __c15, 11))),
+          includeEventDistinctIds: S.optional(S.NullOr(S.Boolean)),
           kind: S.optional(S.String),
           limit: S.optional(S.NullOr(S.Number)),
           modifiers: S.optional(S.NullOr(__S(502, __c15, 22))),

@@ -15,10 +15,11 @@ build-event protos, is not read by anything the generator converts.
 Convert writes one Smithy model per proto service and maps each unary RPC to
 `POST /<package>.<Service>/<Method>` with a proto3 JSON body (camelCase
 fields, 64-bit integers as strings, `bytes` as base64). Streaming RPCs are
-skipped; most have a polling or `*Sync` counterpart. Five services in the
+skipped; most have a polling or `*Sync` counterpart. Seven services in the
 module answer 404 on every `namespaceapis.com` host (`ManagementService`,
-the devbox `AgentService` and `DevBoxExtraService`, `private.instance` and
-`experimental.remote.ExecutionService`) and are not generated.
+the devbox `AgentService` and `DevBoxExtraService`, `private.instance`,
+`experimental.remote.ExecutionService`, `workload.InstanceKeys` and
+`workload.WorkloadIdentity`) and are not generated.
 
 The package is `namespacelabs` (Namespace's GitHub org and npm scope) rather
 than `namespace`, so it does not shadow Alchemy's own `Namespace` export when

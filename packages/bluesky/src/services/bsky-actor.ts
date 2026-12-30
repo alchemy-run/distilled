@@ -163,6 +163,8 @@ export type BskyAppStatePrefNuxsList = Array<Nux>;
 export interface BskyAppStatePref {
   $type?: BskyAppStatePrefType | (string & {}) | undefined;
   activeProgressGuide?: BskyAppProgressGuide | undefined;
+  /** Hide post view counts in the app. Defaults to false. */
+  hidePostViewCounts?: boolean | undefined;
   /** Indicates if the user is participating in the beta features program. */
   isBetaUser?: boolean | undefined;
   /** An array of tokens which identify nudges (modals, popups, tours, highlight dots) that should be shown to the user. */
@@ -642,6 +644,7 @@ export interface ProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ProfileAssociated | undefined;
   viewer?: ViewerState | undefined;
   labels?: ProfileViewBasicLabelsList | undefined;
@@ -730,6 +733,7 @@ export interface ProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;
@@ -1239,6 +1243,7 @@ function __c4(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(131, __c4, 3)),
           viewer: S.optional(__S(140, __c4, 12)),
           labels: S.optional(__S(134, __c4, 6)),
@@ -1303,6 +1308,7 @@ function __c7(j: number): any {
           pronouns: S.optional(S.String),
           description: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(131, __c4, 3)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),

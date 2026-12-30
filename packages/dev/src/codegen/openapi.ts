@@ -14,8 +14,10 @@
  *     is `"verbNoun"`
  *   • input `<Op>Request`: path params → `smithy.api#httpLabel` (+required),
  *     query params → `smithy.api#httpQuery`, header params →
- *     `smithy.api#httpHeader` when `headerParams` is on (dropped otherwise,
- *     as cookie params always are),
+ *     `smithy.api#httpHeader` when `headerParams` is on, and always for an
+ *     idempotency-key header (`Idempotency-Key`, `X-Idempotency-Key`, …) so
+ *     core fills it once per call (other headers are dropped, as cookie
+ *     params always are),
  *     body properties flattened alongside
  *     (labels win, then query, then headers, then body);
  *     non-object bodies become a sole `body` member with `smithy.api#httpPayload`
@@ -55,7 +57,13 @@ import {
   QUERY_PARAMS_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "./generator.ts";
-import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import { isIdempotencyKeyHeader } from "./idempotency.ts";
+import {
+  ADDITIONAL_PROPERTIES_TRAIT,
+  OPEN_ENUM_TRAIT,
+  SERVER_STREAMING_TRAIT,
+  STREAM_WHEN_TRAIT,
+} from "./members.ts";
 import {
   isMechanicalOperationId,
   isVerbatimRouteId,
@@ -421,7 +429,10 @@ export interface OpenApiConvertOptions {
    * declare ones the protocol already sends itself (Accept, Authorization,
    * an API-version pin). Providers whose headers are real per-call inputs
    * — Vercel's `x-Artifact-*` remote-cache metadata, `x-Vercel-Digest` —
-   * ask for them.
+   * ask for them. An idempotency-key header (`Idempotency-Key`,
+   * `X-Idempotency-Key`, `X-Neon-Idempotency-Key`) is always emitted even
+   * when this is off: core fills it once per call and reuses it on every
+   * retry, so a retried create stays idempotent.
    */
   readonly headerParams?: boolean;
   /**
@@ -449,6 +460,23 @@ export interface OpenApiConvertOptions {
    * Default false: such a response is left without a body.
    */
   readonly serverStreaming?: boolean;
+  /**
+   * The inputs that ask this API for a stream, for a success response that
+   * documents both a body and a stream of messages: `[{ stream: true }]`
+   * for an API that answers JSON, or Server-Sent Events when the request
+   * sets `stream`. Such an operation takes the first entry whose members
+   * its input has, keeps its body as the output, and carries the
+   * `streamWhen` trait with the schema of one message, so the generator
+   * emits it as `API.makeStreamable`. An operation with none of them keeps
+   * its body alone, with a warning. Default: the stream is ignored.
+   */
+  readonly streamWhen?: ReadonlyArray<Readonly<Record<string, string | boolean>>>;
+  /**
+   * Read a string `const` as an `enum` of one value, so a union told apart
+   * by it (`type: { const: "response.completed" }`) narrows in TypeScript.
+   * Default false: the member is a plain `string`.
+   */
+  readonly constEnums?: boolean;
   /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
@@ -1928,12 +1956,23 @@ const isSseEvent = (ctx: Ctx, schema: any): boolean => {
   return props.includes("data") && props.every((p) => SSE_EVENT_FIELDS.has(p));
 };
 
+/** One message of a streaming response: see {@link streamItemSchema}. */
+interface StreamItem {
+  readonly schema: any;
+  readonly mediaType: string;
+  readonly envelope: boolean;
+}
+
+const mediaTypeOf = (type: string): string => type.split(";")[0]!.trim().toLowerCase();
+
 /**
  * The schema of one message of a streaming response and the media type it is
- * streamed as, or `undefined` when the success response is not one. A response is a stream when its only
- * content is a streaming media type ({@link STREAM_MEDIA_TYPES}); its schema
- * then describes one message, the usual reading of an event stream. A schema
- * that is a bare string says nothing about a message, so it is no stream.
+ * streamed as, or `undefined` when the success response is not one. A
+ * response is a stream when its only content is a streaming media type
+ * ({@link STREAM_MEDIA_TYPES}), or with `mixed` when it documents a body
+ * beside one; its schema then describes one message, the usual reading of an
+ * event stream. A schema that is a bare string says nothing about a message,
+ * so it is no stream.
  *
  * An SSE schema that describes the whole event (`{ event, data, id? }`) sets
  * `envelope`: each message is the event with its `data` parsed, and the SDK
@@ -1943,7 +1982,8 @@ const streamItemSchema = (
   ctx: Ctx,
   responses: any,
   order: readonly string[],
-): { readonly schema: any; readonly mediaType: string; readonly envelope: boolean } | undefined => {
+  mixed = false,
+): StreamItem | undefined => {
   if (ctx.version === "2.0") return undefined;
   for (const code of order) {
     const raw = responses?.[code];
@@ -1952,17 +1992,13 @@ const streamItemSchema = (
     const content = resp?.content;
     if (!content || typeof content !== "object") return undefined;
     const types = Object.keys(content);
-    if (
-      types.length === 0 ||
-      !types.every((t) => STREAM_MEDIA_TYPES.has(t.split(";")[0]!.trim().toLowerCase()))
-    ) {
-      return undefined;
-    }
-    for (const [type, media] of Object.entries<any>(content)) {
-      const schema = media?.schema;
+    const streamed = types.filter((t) => STREAM_MEDIA_TYPES.has(mediaTypeOf(t)));
+    if (streamed.length === 0 || streamed.length < types.length !== mixed) return undefined;
+    for (const type of streamed) {
+      const schema = content[type]?.schema;
       if (schema === undefined || typeof schema !== "object") continue;
       if (deref(ctx, schema)?.type === "string") continue;
-      const mediaType = type.split(";")[0]!.trim().toLowerCase();
+      const mediaType = mediaTypeOf(type);
       if (mediaType !== "text/event-stream" || !isSseEvent(ctx, schema)) {
         return { schema, mediaType, envelope: false };
       }
@@ -2142,6 +2178,7 @@ const DEFAULT_SUCCESS_STATUSES = ["200", "201", "204"];
 interface TaggedError {
   readonly tag: string;
   readonly description: string | undefined;
+  readonly retryable: boolean;
 }
 
 /**
@@ -2174,7 +2211,12 @@ const taggedErrorsOf = (
           ? property.enum[0]
           : undefined;
     if (tag === undefined) untyped = true;
-    else tags.push({ tag, description: trimDescription(object?.description) });
+    else
+      tags.push({
+        tag,
+        description: trimDescription(object?.description),
+        retryable: object?.["x-retryable"] === true,
+      });
   }
   return { tags, untyped };
 };
@@ -2183,11 +2225,25 @@ const jsonPointerToken = (key: string): string => key.replace(/~/g, "~0").replac
 
 export { RENAME_METADATA_KEY };
 
+/** `node` with every string `const` also given as an `enum` of one. */
+const constsToEnums = (node: any): any => {
+  if (Array.isArray(node)) return node.map(constsToEnums);
+  if (node === null || typeof node !== "object") return node;
+  const out = Object.fromEntries(
+    Object.entries(node).map(([key, value]) => [key, constsToEnums(value)]),
+  );
+  return typeof out.const === "string" && out.enum === undefined
+    ? { ...out, type: "string", enum: [out.const] }
+    : out;
+};
+
 export const convertOpenApiToSmithy = (
   input: unknown,
   options: OpenApiConvertOptions,
 ): SmithyModel => {
-  const { spec, stats } = unionizeDiscriminators(input);
+  const { spec, stats } = unionizeDiscriminators(
+    options.constEnums === true ? constsToEnums(input) : input,
+  );
   for (const conflict of stats.conflicts) {
     console.warn(`   ⚠️  ${options.namespace}: discriminator keys disagree for ${conflict}`);
   }
@@ -2296,7 +2352,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   const serviceName = uniqueName(ctx, options.serviceName);
 
   const usedErrors = new Map<string, number>(); // class name → first status
-  const usedTags = new Map<string, { statuses: number[]; description: string | undefined }>();
+  const usedTags = new Map<
+    string,
+    { statuses: number[]; description: string | undefined; retryable: boolean }
+  >();
   // A documented error-body schema → its shape (undefined: untyped), so a
   // schema repeated inline across operations becomes one shape.
   const errorBodyShapes = new Map<string, string | undefined>();
@@ -2450,28 +2509,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         addMember(san, { target: conv.target, traits });
       }
 
-      // ---- Header params (opt-in) ----
-      if (options.headerParams) {
-        for (const p of params) {
-          if (p.in !== "header") continue;
-          const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
-          const traits: Record<string, any> = {
-            // The wire name rides on the trait, so the member is free to be
-            // a normal identifier.
-            "smithy.api#httpHeader": p.name,
-            ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
-            ...(p.required ? { "smithy.api#required": {} } : {}),
-            ...(p.description ? { "smithy.api#documentation": p.description } : {}),
-          };
-          markIfSensitive(ctx, traits, {
-            name: p.name,
-            def: p.schema,
-            target: conv.target,
-            parent: `${opName}Request`,
-            where: "header",
-          });
-          addMember(headerMemberName(p.name), { target: conv.target, traits });
-        }
+      // ---- Header params ----
+      // `headerParams` opts in to every declared header; an idempotency key
+      // is always kept, because core fills it once per call and reuses it on
+      // every retry (`markIdempotencyKeyHeaders` marks it in finalizeConvert).
+      for (const p of params) {
+        if (p.in !== "header") continue;
+        if (!options.headerParams && !isIdempotencyKeyHeader(p.name)) continue;
+        const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
+        const traits: Record<string, any> = {
+          // The wire name rides on the trait, so the member is free to be
+          // a normal identifier.
+          "smithy.api#httpHeader": p.name,
+          ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
+          ...(p.required ? { "smithy.api#required": {} } : {}),
+          ...(p.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: p.name,
+          def: p.schema,
+          target: conv.target,
+          parent: `${opName}Request`,
+          where: "header",
+        });
+        addMember(headerMemberName(p.name), { target: conv.target, traits });
       }
 
       // ---- Request body (json > form-urlencoded > multipart) ----
@@ -2650,6 +2711,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         }
       }
 
+      // ---- Stream the input asks for (opt-in) ----
+      const conditional =
+        options.streamWhen !== undefined && method !== "head"
+          ? streamItemSchema(ctx, op.responses, successStatuses, true)
+          : undefined;
+      let streamWhen: Record<string, unknown> | undefined;
+      if (conditional !== undefined) {
+        const input = options.streamWhen!.find((entry) =>
+          Object.keys(entry).every((name) => name in members),
+        );
+        if (input === undefined) {
+          console.warn(
+            `   ⚠️  ${method.toUpperCase()} ${rawPath}: documents a stream, but its input has no member of \`streamWhen\``,
+          );
+        } else {
+          streamWhen = {
+            input,
+            items: convertSchema(ctx, conditional.schema, `${opName}StreamItem`, 0, "out").target,
+            mediaType: conditional.mediaType,
+            ...(conditional.envelope ? { envelope: true } : {}),
+          };
+        }
+      }
+
       // ---- Response headers (opt-in) ----
       let pendingHeaders: Record<string, any> | undefined;
       if (allowedResponseHeaders.size > 0 && method !== "head") {
@@ -2715,9 +2800,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
           const tagged = taggedOf(op.responses[status]);
-          for (const { tag, description } of tagged.tags) {
+          for (const { tag, description, retryable } of tagged.tags) {
             const id = tagIds.get(tag)!;
-            const used = usedTags.get(tag) ?? { statuses: [], description };
+            const used = usedTags.get(tag) ?? { statuses: [], description, retryable };
             if (!used.statuses.includes(Number(status))) used.statuses.push(Number(status));
             used.description ??= description;
             usedTags.set(tag, used);
@@ -2755,6 +2840,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           ? { mediaType: stream.mediaType, envelope: true }
           : { mediaType: stream.mediaType };
       }
+      if (streamWhen !== undefined) traits[STREAM_WHEN_TRAIT] = streamWhen;
       if (errorBodies.length > 0) traits[ERROR_BODIES_TRAIT] = errorBodies;
       if (contentType) traits[CONTENT_TYPE_TRAIT] = contentType;
       if (options.apiVersion !== undefined) {
@@ -2843,7 +2929,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // ---- Discriminated error shapes (one per used value) ----
   const tagPointer = discriminator === undefined ? "" : `/${jsonPointerToken(discriminator)}`;
-  for (const [tag, { statuses, description }] of usedTags) {
+  for (const [tag, { statuses, description, retryable }] of usedTags) {
     const status = statuses[0]!;
     ctx.shapes[tagIds.get(tag)!] = {
       type: "structure",
@@ -2851,6 +2937,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       traits: {
         "smithy.api#error": status < 500 ? "client" : "server",
         "smithy.api#httpError": status,
+        ...(retryable ? { "smithy.api#retryable": {} } : {}),
         ...(description ? { "smithy.api#documentation": description } : {}),
         [ERROR_MATCHERS_TRAIT]: statuses.map((s) => ({
           status: s,

@@ -30,7 +30,7 @@
  *             the same way, with the HTTP status its code maps to.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "@distilled.cloud/core/grpc-status";
 import type {
   DecodeArgs,
@@ -41,12 +41,14 @@ import type {
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
 import {
+  bigIntsBelow,
   encodeLabel,
   getAnn,
   getProps,
   hasPropAnn,
   checkLabel,
   InvalidInput,
+  mapKeys,
   matchTypedError,
   nameOf,
   responseErrorFields,
@@ -76,6 +78,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import type * as AST from "effect/SchemaAST";
 import { Credentials, type Config } from "./credentials-service.ts";
 import * as Endpoint from "./endpoint.ts";
 import { type GcpServiceError, GCPParseError, UnknownGCPError } from "./errors.ts";
@@ -114,6 +117,10 @@ const appendQuery = (query: URLSearchParams, name: string, value: unknown): void
     query.append(name, String(value));
   }
 };
+
+/** A body member as JSON: its `bigint` values as strings of digits. */
+const toWire = (type: AST.AST, value: unknown): unknown =>
+  bigIntsBelow(type) === undefined ? value : mapKeys(type, value, "encode", undefined, true);
 
 /**
  * Shape of GCP's standard error envelope as documented at
@@ -318,10 +325,10 @@ const buildWith =
           headers[nameOf(prop, headerSymbol).toLowerCase()] = String(value);
         } else if (hasPropAnn(prop, httpBodySymbol)) {
           // The generated `body` member IS the whole JSON request body.
-          rawBody = value;
+          rawBody = toWire(prop.type, value);
         } else {
           // Plain members (patch-introduced) become JSON body fields.
-          bodyBag[nameOf(prop, bodySymbol)] = value;
+          bodyBag[nameOf(prop, bodySymbol)] = toWire(prop.type, value);
           hasBodyBag = true;
         }
       }
@@ -476,9 +483,9 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
         );
       }
 
-      // 3. Any other 5xx -> retryable server error, as in core's REST
+      // 3. Any other retryable 5xx -> retryable server error, as in core's REST
       //    protocol.
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,
@@ -499,8 +506,8 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
       );
     }
 
-    // Success: the JSON body is the payload verbatim (GCP wire names are
-    // already the TS-facing names). Empty bodies (204 / empty 200) decode
+    // Success: the JSON body is the payload (GCP wire names are already the
+    // TS-facing names), with its 64-bit integers read as `bigint`. Empty bodies (204 / empty 200) decode
     // to an empty object so `<Op>Response {}` outputs stay well-typed.
     // Strict mode (core/response-validation) checks it against the output
     // schema, and sensitive members come back Redacted (core
@@ -508,7 +515,13 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
     return yield* validateSuccess(
       outputAst,
       {
-        value: nonJson ? text : json === undefined ? {} : json,
+        value: nonJson
+          ? text
+          : json === undefined
+            ? {}
+            : bigIntsBelow(outputAst) === undefined
+              ? json
+              : mapKeys(outputAst, json, "decode", undefined, true),
         body: nonJson ? text : json,
         nonJson,
       },

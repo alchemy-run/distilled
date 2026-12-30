@@ -1663,9 +1663,9 @@ export interface BatchAccountKeys {
   /** The Batch account name. */
   accountName?: string | undefined;
   /** The primary key associated with the account. */
-  primary?: string | undefined;
+  primary?: Redacted.Redacted<string> | undefined;
   /** The secondary key associated with the account. */
-  secondary?: string | undefined;
+  secondary?: Redacted.Redacted<string> | undefined;
 }
 export interface GetLocationQuotasRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -3863,8 +3863,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountName: S.optional(S.String),
-          primary: S.optional(S.String),
-          secondary: S.optional(S.String),
+          primary: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondary: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "BatchAccountKeys" });
   }

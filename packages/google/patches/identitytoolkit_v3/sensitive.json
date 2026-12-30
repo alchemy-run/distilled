@@ -1,0 +1,10 @@
+{
+  "description": "`IdentitytoolkitRelyingpartyUploadAccountRequest.signerKey` is the password-hash signer key: the Discovery document describes it as \"The key for to hash the password.\" (the same field as `GoogleCloudIdentitytoolkitV1UploadAccountRequest.signerKey`). The shared secret-name rule does not match `signerKey`, so it stays a plain string; mark it sensitive. Source: identitytoolkit-v3.json in the pinned spec mirror. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.identitytoolkit_v3#IdentitytoolkitRelyingpartyUploadAccountRequest/members/signerKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

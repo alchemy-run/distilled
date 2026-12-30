@@ -82,9 +82,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateEnrollmentUrlRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CreateEnrollmentUrlRequest {
   /** The ID of the user profile to create an enrollment URL for (`uprof_...`). */
@@ -105,7 +106,6 @@ export interface BetaEnrollmentUrl {
   /** Object type. Always `enrollment_url`. */
   type: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** How the platform uses the API on behalf of the entity this profile represents. `application`: the platform sells a product that uses the API behind the scenes, and the profile represents an individual end-user of that product. `passthrough`: the platform resells raw inference, and the profile identifies the resold-to company. */
 export type BetaUserProfileAccessType = "application" | "passthrough";
@@ -329,7 +329,6 @@ export interface BetaUserProfile {
   /** When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp. */
   updated_at: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateUserProfileActionUrlRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** The end-user that the profile represents enrolls in a program. */
 export type BetaUserProfileEnrollEndUserAction = BetaUserProfilePolicyAttestationDefinition;
@@ -354,7 +353,6 @@ export interface BetaUserProfileActionUrl {
   /** When the URL stops working, in RFC 3339 format. */
   expires_at: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteUserProfileRequest {
   /** The ID of the user profile to delete (`uprof_...`). */
@@ -368,11 +366,12 @@ export interface DeleteUserProfileRequest {
 }
 export interface BetaDeletedUserProfile {
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
+  user_profile_id: string;
+  /** Identifier of the deleted user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile_deleted`. */
   type: string;
 }
-/** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
 export type DownloadEligibilityListRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DownloadEligibilityListRequest {
   /** The ID of the version whose file to download (`elst_...`). */
@@ -389,7 +388,6 @@ export interface DownloadEligibilityListResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
 export type GetEligibilityListRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetEligibilityListRequest {
   /** The ID of the version to read (`elst_...`). */
@@ -421,7 +419,6 @@ export interface BetaEligibilityList {
   /** When Anthropic published this version, in RFC 3339 format. */
   created_at: string;
 }
-/** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
 export type GetGoogleManagedDataControlsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetGoogleManagedDataControlsRequest {
   /** The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`). */
@@ -673,7 +670,6 @@ export interface BetaGoogleManagedDataControls {
   /** The label value that every bucket set up for this profile must have. It never changes. */
   bucket_label_value: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetUserProfileRequest {
   /** The ID of the user profile to get (`uprof_...`). */
@@ -685,7 +681,6 @@ export interface GetUserProfileRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
 export type ListEligibilityListsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListEligibilityListsRequest {
   /** The policy attestation key that names the list. A value that names no list returns no versions. */
@@ -717,7 +712,6 @@ export type BetaUserProfileListOrderBy = "created_at" | "name";
 export type ListUserProfilesRequestEnforcementStatusList = Array<
   BetaUserProfileEnforcementStatus | (string & {})
 >;
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListUserProfilesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListUserProfilesRequest {
   /** The maximum number of user profiles to return, from 1 to 100. Defaults to 20. */
@@ -746,7 +740,6 @@ export interface BetaListUserProfilesResponse {
   /** Cursor for the next page, or `null` when there are no more results. */
   next_page: string | null;
 }
-/** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
 export type UpdateGoogleManagedDataControlsRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Turns the control off and removes every region's key. */
 export type BetaGoogleManagedCmekDisabledParams = BetaUserProfilePolicyAttestationDefinition;
@@ -793,7 +786,6 @@ export interface UpdateGoogleManagedDataControlsRequest {
   /** The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
   storage?: BetaGoogleManagedStorageControlParams | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type UpdateUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. */
 export type UpdateUserProfileRequestMetadataMap = { [key: string]: string | undefined };
@@ -1293,6 +1285,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          user_profile_id: S.String,
           id: S.String,
           type: S.String,
         }),

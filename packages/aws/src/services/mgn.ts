@@ -135,7 +135,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -1012,6 +1012,13 @@ export interface SecurityGroupRuleConfiguration {
 export type OperationConfigurationUnion =
   | { securityGroup: SecurityGroupConfiguration; securityGroupRule?: undefined }
   | { securityGroup?: undefined; securityGroupRule: SecurityGroupRuleConfiguration };
+export type AvailabilityZoneID = string;
+export interface SubnetConfiguration {
+  availabilityZoneID?: string | undefined;
+}
+export interface ResourceConfiguration {
+  subnet?: SubnetConfiguration | undefined;
+}
 export interface NetworkMigrationMapperSegmentConstruct {
   constructID?: string | undefined;
   constructType?: string | undefined;
@@ -1024,6 +1031,7 @@ export interface NetworkMigrationMapperSegmentConstruct {
   properties?: { [key: string]: string | undefined } | undefined;
   enrichedProperties?: { [key: string]: any | undefined } | undefined;
   configuration?: OperationConfigurationUnion | undefined;
+  resourceConfiguration?: ResourceConfiguration | undefined;
 }
 export interface GetNetworkMigrationMapperSegmentConstructResponse {
   construct?: NetworkMigrationMapperSegmentConstruct | undefined;
@@ -7161,7 +7169,7 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "GetNetworkMigrationMapperSegmentConstructRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ construct: S.optional(__S(2080, __c65, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ construct: S.optional(__S(2082, __c65, 2)) })).annotate({
         identifier: "GetNetworkMigrationMapperSegmentConstructResponse",
       });
   }
@@ -7169,6 +7177,14 @@ function __c64(j: number): any {
 function __c65(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ availabilityZoneID: S.optional(S.String) })).annotate({
+        identifier: "SubnetConfiguration",
+      });
+    case 1:
+      return S.suspend(() => S.Struct({ subnet: S.optional(__S(2080, __c65, 0)) })).annotate({
+        identifier: "ResourceConfiguration",
+      });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           constructID: S.optional(S.String),
@@ -7182,6 +7198,7 @@ function __c65(j: number): any {
           properties: S.optional(__S(3808, __c119, 0)),
           enrichedProperties: S.optional(__S(2112, __c66, 0)),
           configuration: S.optional(__S(2116, __c66, 4)),
+          resourceConfiguration: S.optional(__S(2081, __c65, 1)),
         }),
       ).annotate({ identifier: "NetworkMigrationMapperSegmentConstruct" });
   }
@@ -8096,7 +8113,7 @@ function __c94(j: number): any {
         ),
       ).annotate({ identifier: "ListNetworkMigrationMapperSegmentConstructsRequest" });
     case 2:
-      return S.Array(__S(2080, __c65, 0));
+      return S.Array(__S(2082, __c65, 2));
     case 3:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(3010, __c94, 2)), nextToken: S.optional(S.String) }),

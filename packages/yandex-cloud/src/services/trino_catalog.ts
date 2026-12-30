@@ -361,7 +361,7 @@ export interface ListCatalogsRequest {
   /** ID of the cluster to list Trino Catalogs in. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListCatalogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListCatalogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Catalog.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -386,6 +386,39 @@ export interface ListCatalogsResponse {
   catalogs: CatalogList;
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListCatalogsRequest.page_size], use the [next_page_token] as the value for the [ListCatalogsRequest.page_token] parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
+}
+export interface CatalogEntry {
+  /** ID of an existing catalog. Omit to create a new catalog. */
+  catalogId?: string | undefined;
+  /** Complete desired catalog specification. */
+  catalog?: CatalogSpec | undefined;
+}
+export type CatalogEntryList = Array<CatalogEntry>;
+export interface SetCatalogsRequest {
+  /** ID of the Trino cluster whose catalog list is updated. */
+  clusterId: string;
+  /** Complete desired catalog list. Existing catalogs omitted here are deleted. Secret values, such as passwords, are preserved if set to the empty value. Changing a JDBC connection URL requires an explicit password. */
+  catalogs?: CatalogEntryList | undefined;
+}
+export interface SetCatalogsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
 }
 /** CatalogUpdateSpec defines changes to an existing catalog. Fields are optional and only provided fields will be updated. */
 export interface CatalogUpdateSpec {
@@ -510,6 +543,24 @@ export const listCatalogs: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type SetCatalogsError = YandexCloudOpError;
+/** Sets the complete list of catalogs in a Trino cluster. */
+export const setCatalogs: API.OperationMethod<
+  SetCatalogsRequest,
+  SetCatalogsResponse,
+  SetCatalogsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(258, __c8, 2) as any as S.Schema<SetCatalogsRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<SetCatalogsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetCatalogs",
+}));
+
 export type UpdateCatalogError = YandexCloudOpError;
 /** Updates the specified Trino Catalog. */
 export const updateCatalog: API.OperationMethod<
@@ -518,7 +569,7 @@ export const updateCatalog: API.OperationMethod<
   UpdateCatalogError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateCatalogRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateCatalogRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateCatalogResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -554,20 +605,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -605,7 +656,7 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
+          uri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           authorization: S.optional(__S(67, __c2, 3)),
         }),
       ).annotate({ identifier: "MetastoreRestMetastore" });
@@ -619,10 +670,12 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          awsAccessKey: S.optional(S.String),
-          awsSecretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          awsEndpoint: S.optional(S.String),
-          awsRegion: S.optional(S.String),
+          awsAccessKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          awsSecretKey: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          awsEndpoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          awsRegion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FileSystemExternalS3FileSystem" });
     case 7:
@@ -639,23 +692,27 @@ function __c2(j: number): any {
         S.Struct({
           metastore: S.optional(__S(69, __c2, 5)),
           filesystem: S.optional(__S(71, __c2, 7)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "HiveConnector" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          userName: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          userName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
         }),
       ).annotate({ identifier: "PostgresqlConnectionOnPremise" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          database: S.optional(S.String),
-          connectionProperties: S.optional(__S(72, __c2, 8)),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "PostgresqlConnectionConnectionManager" });
     case 12:
@@ -669,13 +726,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(76, __c2, 12)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "PostgresqlConnector" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "TPCHConnector" });
     case 15:
@@ -688,14 +745,14 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(79, __c2, 15)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "OracleConnector" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          connectionProperties: S.optional(__S(72, __c2, 8)),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "MysqlConnectionConnectionManager" });
     case 18:
@@ -709,7 +766,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(82, __c2, 18)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "MysqlConnector" });
     case 20:
@@ -785,11 +842,11 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           connector: S.optional(__S(84, __c2, 20)),
-          description: S.String,
-          labels: __S(72, __c2, 8),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(72, __c2, 8).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetCatalogResponse" });
   }
@@ -800,7 +857,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -817,13 +874,40 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          catalogs: __S(225, __c7, 1),
-          nextPageToken: S.String,
+          catalogs: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListCatalogsResponse" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          catalogId: S.optional(S.String),
+          catalog: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "CatalogEntry" });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.String.pipe(T.Label()),
+          catalogs: S.optional(__S(257, __c8, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/managed-trino/v1/clusters/{clusterId}/catalogs:set",
+            code: 200,
+            server: "trino.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "SetCatalogsRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

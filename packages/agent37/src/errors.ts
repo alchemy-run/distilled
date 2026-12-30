@@ -364,6 +364,15 @@ export class InstanceSuspended
     [flat("instance_suspended", 402)],
   ) {}
 
+/** The instance is asleep and its `auto_wake` is `false` (409 `auto_wake_disabled`). Start it, then retry. */
+export class AutoWakeDisabled
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<AutoWakeDisabled>()("AutoWakeDisabled", {
+      message: Schema.String,
+    }).pipe(Category.withConflictError),
+    [flat("auto_wake_disabled", 409)],
+  ) {}
+
 /** The instance is not running (502 `container_unavailable`). Start it, then retry. */
 export class ContainerUnavailable
   extends /*@__PURE__*/ applyErrorMatchers(
@@ -610,6 +619,7 @@ export const Agent37AgentServiceErrors = [
   IpNotAllowed,
   InstanceSuspended,
   ResourceNotFound,
+  AutoWakeDisabled,
   ContainerUnavailable,
   ContainerUnreachable,
   UpstreamUnreachable,

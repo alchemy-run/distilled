@@ -126,7 +126,7 @@ export class ResourceNotFoundException
       ),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -404,6 +404,13 @@ export interface Encryption {
   SpekeKeyProvider: SpekeKeyProvider;
 }
 export type OutputTimestampMode = "PASSTHROUGH" | "REBASED_TO_CHANNEL_START" | (string & {});
+export type SampleAesAudioSetupInformationTag =
+  | "SEPARATE"
+  | "COMBINED_WITH_TIMESTAMP"
+  | (string & {});
+export interface TsId3Configuration {
+  SampleAesAudioSetupInformationTag?: SampleAesAudioSetupInformationTag | undefined;
+}
 export interface Segment {
   SegmentDurationSeconds?: number | undefined;
   SegmentName?: string | undefined;
@@ -413,6 +420,7 @@ export interface Segment {
   Scte?: Scte | undefined;
   Encryption?: Encryption | undefined;
   OutputTimestampMode?: OutputTimestampMode | undefined;
+  TsId3Configuration?: TsId3Configuration | undefined;
 }
 export type ManifestName = string;
 export type AdMarkerHls = "DATERANGE" | "SCTE35_ENHANCED" | (string & {});
@@ -1212,6 +1220,8 @@ export type ValidationExceptionType =
   | "MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH"
   | "MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED"
   | "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED"
+  | "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE"
+  | "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE"
   | (string & {});
 export type CancelHarvestJobError =
   | AccessDeniedException
@@ -2338,7 +2348,7 @@ function __c3(j: number): any {
           ChannelName: S.String.pipe(T.HttpLabel("ChannelName")),
           OriginEndpointName: S.String,
           ContainerType: S.String,
-          Segment: S.optional(__S(166, __c5, 6)),
+          Segment: S.optional(__S(167, __c5, 7)),
           ClientToken: S.optional(S.String).pipe(
             T.HttpHeader("x-amzn-client-token"),
             T.IdempotencyToken(),
@@ -2375,15 +2385,15 @@ function __c3(j: number): any {
           ChannelName: S.String,
           OriginEndpointName: S.String,
           ContainerType: S.String,
-          Segment: __S(166, __c5, 6),
+          Segment: __S(167, __c5, 7),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ModifiedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           Description: S.optional(S.String),
           StartoverWindowSeconds: S.optional(S.Number),
-          HlsManifests: S.optional(__S(184, __c5, 24)),
-          LowLatencyHlsManifests: S.optional(__S(184, __c5, 24)),
-          DashManifests: S.optional(__S(186, __c5, 26)),
-          MssManifests: S.optional(__S(188, __c5, 28)),
+          HlsManifests: S.optional(__S(185, __c5, 25)),
+          LowLatencyHlsManifests: S.optional(__S(185, __c5, 25)),
+          DashManifests: S.optional(__S(187, __c5, 27)),
+          MssManifests: S.optional(__S(189, __c5, 29)),
           ForceEndpointErrorConfiguration: S.optional(__S(128, __c4, 0)),
           UriSeparator: S.optional(S.String),
           StreamNameOutputMode: S.optional(S.String),
@@ -2452,6 +2462,10 @@ function __c5(j: number): any {
       ).annotate({ identifier: "Encryption" });
     case 6:
       return S.suspend(() =>
+        S.Struct({ SampleAesAudioSetupInformationTag: S.optional(S.String) }),
+      ).annotate({ identifier: "TsId3Configuration" });
+    case 7:
+      return S.suspend(() =>
         S.Struct({
           SegmentDurationSeconds: S.optional(S.Number),
           SegmentName: S.optional(S.String),
@@ -2461,21 +2475,22 @@ function __c5(j: number): any {
           Scte: S.optional(__S(160, __c5, 0)),
           Encryption: S.optional(__S(165, __c5, 5)),
           OutputTimestampMode: S.optional(S.String),
+          TsId3Configuration: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "Segment" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({ AdMarkerHls: S.optional(S.String), ScteInManifests: S.optional(S.String) }),
       ).annotate({ identifier: "ScteHls" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({ TimeOffset: S.Number, Precise: S.optional(S.Boolean) }),
       ).annotate({ identifier: "StartTag" });
-    case 9:
+    case 10:
       return S.suspend(() => S.Struct({ Layout: S.String, Sources: __S(1184, __c37, 0) })).annotate(
         { identifier: "MultiviewFilterConfiguration" },
       );
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           ManifestFilter: S.optional(S.String),
@@ -2484,18 +2499,18 @@ function __c5(j: number): any {
           End: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TimeDelaySeconds: S.optional(S.Number),
           ClipStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Multiview: S.optional(__S(169, __c5, 9)),
+          Multiview: S.optional(__S(170, __c5, 10)),
         }),
       ).annotate({ identifier: "FilterConfiguration" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({ AdMarkerDash: S.optional(S.String), ScteInManifests: S.optional(S.String) }),
       ).annotate({ identifier: "ScteDash" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({ TimingMode: S.optional(S.String), TimingSource: S.optional(S.String) }),
       ).annotate({ identifier: "DashUtcTiming" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           Url: S.String,
@@ -2504,9 +2519,9 @@ function __c5(j: number): any {
           DvbWeight: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DashBaseUrl" });
-    case 14:
-      return S.Array(__S(173, __c5, 13));
     case 15:
+      return S.Array(__S(174, __c5, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
@@ -2516,7 +2531,7 @@ function __c5(j: number): any {
           MoreInformationUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "DashProgramInformation" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           Url: S.optional(S.String),
@@ -2524,28 +2539,28 @@ function __c5(j: number): any {
           FontFamily: S.optional(S.String),
         }),
       ).annotate({ identifier: "DashDvbFontDownload" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({ ReportingUrl: S.String, Probability: S.optional(S.Number) }),
       ).annotate({ identifier: "DashDvbMetricsReporting" });
-    case 18:
-      return S.Array(__S(177, __c5, 17));
     case 19:
+      return S.Array(__S(178, __c5, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          FontDownload: S.optional(__S(176, __c5, 16)),
-          ErrorMetrics: S.optional(__S(178, __c5, 18)),
+          FontDownload: S.optional(__S(177, __c5, 17)),
+          ErrorMetrics: S.optional(__S(179, __c5, 19)),
         }),
       ).annotate({ identifier: "DashDvbSettings" });
-    case 20:
+    case 21:
       return S.suspend(() => S.Struct({ TtmlProfile: S.String })).annotate({
         identifier: "DashTtmlConfiguration",
       });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({ TtmlConfiguration: S.optional(__S(180, __c5, 20)) }),
-      ).annotate({ identifier: "DashSubtitleConfiguration" });
     case 22:
+      return S.suspend(() =>
+        S.Struct({ TtmlConfiguration: S.optional(__S(181, __c5, 21)) }),
+      ).annotate({ identifier: "DashSubtitleConfiguration" });
+    case 23:
       return S.Union([
         /*@__PURE__*/ S.Struct({
           FixedAvailabilityStartTime: /*@__PURE__*/ S.Date.pipe(
@@ -2553,7 +2568,7 @@ function __c5(j: number): any {
           ),
         }),
       ]);
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           ManifestName: S.String,
@@ -2561,56 +2576,56 @@ function __c5(j: number): any {
           ChildManifestName: S.optional(S.String),
           ManifestWindowSeconds: S.optional(S.Number),
           ProgramDateTimeIntervalSeconds: S.optional(S.Number),
-          ScteHls: S.optional(__S(167, __c5, 7)),
-          FilterConfiguration: S.optional(__S(170, __c5, 10)),
-          StartTag: S.optional(__S(168, __c5, 8)),
+          ScteHls: S.optional(__S(168, __c5, 8)),
+          FilterConfiguration: S.optional(__S(171, __c5, 11)),
+          StartTag: S.optional(__S(169, __c5, 9)),
           UrlEncodeChildManifest: S.optional(S.Boolean),
           UriPathType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetHlsManifestConfiguration" });
-    case 24:
-      return S.Array(__S(183, __c5, 23));
     case 25:
+      return S.Array(__S(184, __c5, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           ManifestName: S.String,
           Url: S.String,
           ManifestWindowSeconds: S.optional(S.Number),
-          FilterConfiguration: S.optional(__S(170, __c5, 10)),
+          FilterConfiguration: S.optional(__S(171, __c5, 11)),
           MinUpdatePeriodSeconds: S.optional(S.Number),
           MinBufferTimeSeconds: S.optional(S.Number),
           SuggestedPresentationDelaySeconds: S.optional(S.Number),
           SegmentTemplateFormat: S.optional(S.String),
           PeriodTriggers: S.optional(__S(1216, __c38, 0)),
-          ScteDash: S.optional(__S(171, __c5, 11)),
+          ScteDash: S.optional(__S(172, __c5, 12)),
           DrmSignaling: S.optional(S.String),
-          UtcTiming: S.optional(__S(172, __c5, 12)),
+          UtcTiming: S.optional(__S(173, __c5, 13)),
           Profiles: S.optional(__S(1216, __c38, 0)),
-          BaseUrls: S.optional(__S(174, __c5, 14)),
-          ProgramInformation: S.optional(__S(175, __c5, 15)),
-          DvbSettings: S.optional(__S(179, __c5, 19)),
+          BaseUrls: S.optional(__S(175, __c5, 15)),
+          ProgramInformation: S.optional(__S(176, __c5, 16)),
+          DvbSettings: S.optional(__S(180, __c5, 20)),
           Compactness: S.optional(S.String),
           BandwidthReportingMode: S.optional(S.String),
           AudioTimelinePattern: S.optional(S.String),
-          SubtitleConfiguration: S.optional(__S(181, __c5, 21)),
+          SubtitleConfiguration: S.optional(__S(182, __c5, 22)),
           UriPathType: S.optional(S.String),
-          AvailabilityStartTimeConfiguration: S.optional(__S(182, __c5, 22)),
+          AvailabilityStartTimeConfiguration: S.optional(__S(183, __c5, 23)),
         }),
       ).annotate({ identifier: "GetDashManifestConfiguration" });
-    case 26:
-      return S.Array(__S(185, __c5, 25));
     case 27:
+      return S.Array(__S(186, __c5, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           ManifestName: S.String,
           Url: S.String,
-          FilterConfiguration: S.optional(__S(170, __c5, 10)),
+          FilterConfiguration: S.optional(__S(171, __c5, 11)),
           ManifestWindowSeconds: S.optional(S.Number),
           ManifestLayout: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetMssManifestConfiguration" });
-    case 28:
-      return S.Array(__S(187, __c5, 27));
+    case 29:
+      return S.Array(__S(188, __c5, 28));
   }
 }
 function __c6(j: number): any {
@@ -2620,11 +2635,11 @@ function __c6(j: number): any {
         S.Struct({
           ManifestName: S.String,
           ChildManifestName: S.optional(S.String),
-          ScteHls: S.optional(__S(167, __c5, 7)),
-          StartTag: S.optional(__S(168, __c5, 8)),
+          ScteHls: S.optional(__S(168, __c5, 8)),
+          StartTag: S.optional(__S(169, __c5, 9)),
           ManifestWindowSeconds: S.optional(S.Number),
           ProgramDateTimeIntervalSeconds: S.optional(S.Number),
-          FilterConfiguration: S.optional(__S(170, __c5, 10)),
+          FilterConfiguration: S.optional(__S(171, __c5, 11)),
           UrlEncodeChildManifest: S.optional(S.Boolean),
           UriPathType: S.optional(S.String),
         }),
@@ -2636,25 +2651,25 @@ function __c6(j: number): any {
         S.Struct({
           ManifestName: S.String,
           ManifestWindowSeconds: S.optional(S.Number),
-          FilterConfiguration: S.optional(__S(170, __c5, 10)),
+          FilterConfiguration: S.optional(__S(171, __c5, 11)),
           MinUpdatePeriodSeconds: S.optional(S.Number),
           MinBufferTimeSeconds: S.optional(S.Number),
           SuggestedPresentationDelaySeconds: S.optional(S.Number),
           SegmentTemplateFormat: S.optional(S.String),
           PeriodTriggers: S.optional(__S(1216, __c38, 0)),
-          ScteDash: S.optional(__S(171, __c5, 11)),
+          ScteDash: S.optional(__S(172, __c5, 12)),
           DrmSignaling: S.optional(S.String),
-          UtcTiming: S.optional(__S(172, __c5, 12)),
+          UtcTiming: S.optional(__S(173, __c5, 13)),
           Profiles: S.optional(__S(1216, __c38, 0)),
-          BaseUrls: S.optional(__S(174, __c5, 14)),
-          ProgramInformation: S.optional(__S(175, __c5, 15)),
-          DvbSettings: S.optional(__S(179, __c5, 19)),
+          BaseUrls: S.optional(__S(175, __c5, 15)),
+          ProgramInformation: S.optional(__S(176, __c5, 16)),
+          DvbSettings: S.optional(__S(180, __c5, 20)),
           Compactness: S.optional(S.String),
           BandwidthReportingMode: S.optional(S.String),
           AudioTimelinePattern: S.optional(S.String),
-          SubtitleConfiguration: S.optional(__S(181, __c5, 21)),
+          SubtitleConfiguration: S.optional(__S(182, __c5, 22)),
           UriPathType: S.optional(S.String),
-          AvailabilityStartTimeConfiguration: S.optional(__S(182, __c5, 22)),
+          AvailabilityStartTimeConfiguration: S.optional(__S(183, __c5, 23)),
         }),
       ).annotate({ identifier: "CreateDashManifestConfiguration" });
     case 3:
@@ -2664,7 +2679,7 @@ function __c6(j: number): any {
         S.Struct({
           ManifestName: S.String,
           ManifestWindowSeconds: S.optional(S.Number),
-          FilterConfiguration: S.optional(__S(170, __c5, 10)),
+          FilterConfiguration: S.optional(__S(171, __c5, 11)),
           ManifestLayout: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateMssManifestConfiguration" });
@@ -2943,16 +2958,16 @@ function __c17(j: number): any {
           ChannelName: S.String,
           OriginEndpointName: S.String,
           ContainerType: S.String,
-          Segment: __S(166, __c5, 6),
+          Segment: __S(167, __c5, 7),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ModifiedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ResetAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Description: S.optional(S.String),
           StartoverWindowSeconds: S.optional(S.Number),
-          HlsManifests: S.optional(__S(184, __c5, 24)),
-          LowLatencyHlsManifests: S.optional(__S(184, __c5, 24)),
-          DashManifests: S.optional(__S(186, __c5, 26)),
-          MssManifests: S.optional(__S(188, __c5, 28)),
+          HlsManifests: S.optional(__S(185, __c5, 25)),
+          LowLatencyHlsManifests: S.optional(__S(185, __c5, 25)),
+          DashManifests: S.optional(__S(187, __c5, 27)),
+          MssManifests: S.optional(__S(189, __c5, 29)),
           ForceEndpointErrorConfiguration: S.optional(__S(128, __c4, 0)),
           UriSeparator: S.optional(S.String),
           StreamNameOutputMode: S.optional(S.String),
@@ -3448,7 +3463,7 @@ function __c33(j: number): any {
           ChannelName: S.String.pipe(T.HttpLabel("ChannelName")),
           OriginEndpointName: S.String.pipe(T.HttpLabel("OriginEndpointName")),
           ContainerType: S.String,
-          Segment: S.optional(__S(166, __c5, 6)),
+          Segment: S.optional(__S(167, __c5, 7)),
           Description: S.optional(S.String),
           StartoverWindowSeconds: S.optional(S.Number),
           HlsManifests: S.optional(__S(193, __c6, 1)),
@@ -3481,20 +3496,20 @@ function __c33(j: number): any {
           ChannelName: S.String,
           OriginEndpointName: S.String,
           ContainerType: S.String,
-          Segment: __S(166, __c5, 6),
+          Segment: __S(167, __c5, 7),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ModifiedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           Description: S.optional(S.String),
           StartoverWindowSeconds: S.optional(S.Number),
-          HlsManifests: S.optional(__S(184, __c5, 24)),
-          LowLatencyHlsManifests: S.optional(__S(184, __c5, 24)),
-          MssManifests: S.optional(__S(188, __c5, 28)),
+          HlsManifests: S.optional(__S(185, __c5, 25)),
+          LowLatencyHlsManifests: S.optional(__S(185, __c5, 25)),
+          MssManifests: S.optional(__S(189, __c5, 29)),
           ForceEndpointErrorConfiguration: S.optional(__S(128, __c4, 0)),
           UriSeparator: S.optional(S.String),
           StreamNameOutputMode: S.optional(S.String),
           ETag: S.optional(S.String),
           Tags: S.optional(__S(1312, __c41, 0)),
-          DashManifests: S.optional(__S(186, __c5, 26)),
+          DashManifests: S.optional(__S(187, __c5, 27)),
         }).pipe(S.encodeKeys({ Tags: "tags" })),
       ).annotate({ identifier: "UpdateOriginEndpointResponse" });
   }

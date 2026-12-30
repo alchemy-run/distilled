@@ -25,6 +25,14 @@ describe("core/config", () => {
     expect(Option.isNone(out.project)).toBe(true);
   });
 
+  test("reads a variable whose name starts another variable's name", async () => {
+    const provider = ConfigProvider.fromEnv({ env: { TOKEN: "a", TOKEN_ID: "b" } });
+    const value = await Effect.runPromise(
+      Config.String("TOKEN").pipe(Effect.provide(ConfigProvider.layer(provider))),
+    );
+    expect(value).toBe("a");
+  });
+
   test("a missing required value fails with tag ConfigError", async () => {
     const exit = await Effect.runPromise(
       Effect.result(Config.String("NOPE_NOT_SET").pipe(withEnv({}))),
@@ -48,9 +56,14 @@ describe("core/config", () => {
     if (result._tag === "Failure") expect(result.failure._tag).toBe("SourceError");
   });
 
-  test("falls back to process.env without a provider", async () => {
-    process.env.DISTILLED_CONFIG_TEST = "yes";
-    expect(await Effect.runPromise(Config.String("DISTILLED_CONFIG_TEST"))).toBe("yes");
+  test("an empty variable is unset, with or without a provided ConfigProvider", async () => {
+    const program = Config.String("EMPTY").pipe(Config.withDefault("default"));
+    expect(await Effect.runPromise(program.pipe(withEnv({ EMPTY: "" })))).toBe("default");
+    process.env.DISTILLED_CONFIG_TEST_EMPTY = "";
+    const viaDefault = Config.String("DISTILLED_CONFIG_TEST_EMPTY").pipe(
+      Config.withDefault("default"),
+    );
+    expect(await Effect.runPromise(viaDefault)).toBe("default");
   });
 
   test("option, withDefault and orElse handle only a missing value", async () => {

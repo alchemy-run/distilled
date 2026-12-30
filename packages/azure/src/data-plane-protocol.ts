@@ -49,6 +49,7 @@ import {
   resolveNode,
 } from "@distilled.cloud/core/protocol-http";
 import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
+import * as Send from "@distilled.cloud/core/send";
 import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -78,6 +79,7 @@ import {
   resolveNextLink,
   withoutMember,
 } from "./protocol-common.ts";
+import { atLeastServerWait, azureRetryAfter } from "./retry-after.ts";
 import {
   binaryBodyMember,
   decodeXmlBodyOrThrow,
@@ -459,13 +461,18 @@ const acrTokenRequest = (
         HttpBody.text(params.toString(), "application/x-www-form-urlencoded"),
       ),
     );
-    // A throttled or failing token server is retried: 0.2 s + 0.4 s + 0.8 s.
-    const { response, text } = yield* client.execute(request).pipe(
+    // A throttled or failing token server is retried: 0.2 s + 0.4 s + 0.8 s,
+    // or longer when the server's `Retry-After` asks for it.
+    const { response, text } = yield* Send.execute(client, request).pipe(
       Effect.flatMap((response) => Effect.map(response.text, (text) => ({ response, text }))),
       Effect.repeat({
         until: (sent) => sent.response.status !== 429 && sent.response.status < 500,
         times: 3,
-        schedule: Schedule.exponential("200 millis"),
+        schedule: atLeastServerWait(
+          Schedule.exponential("200 millis"),
+          (sent: { readonly response: { readonly headers: Record<string, string | undefined> } }) =>
+            azureRetryAfter(sent.response.headers),
+        ),
       }),
     );
     let json: unknown;

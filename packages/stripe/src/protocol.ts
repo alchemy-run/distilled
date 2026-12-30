@@ -21,9 +21,11 @@
  *   response: 2xx JSON is the payload (no envelope) -> wire->TS key mapping ->
  *             Redacted wrapping of sensitive members; failures parse the
  *             `{ error: { type, code, message, ... } }` envelope and dispatch
- *             by per-op matcher classes first (`matchTypedError`, e.g.
- *             ProductHasPrices), then `error.type` (card_error -> CardError,
- *             idempotency_error -> IdempotencyError, invalid_request_error ->
+ *             by matcher classes first (`matchTypedError`, e.g.
+ *             ProductHasPrices, IdempotencyKeyInUse), then HTTP 429 ->
+ *             TooManyRequests whatever its body, then `error.type`
+ *             (card_error -> CardError, idempotency_error ->
+ *             IdempotencyError, invalid_request_error ->
  *             InvalidRequestError, api_error -> ApiError), then the
  *             Stripe-specific status map (402 -> PaymentError, 424 ->
  *             ExternalDependencyFailed), then core's HTTP status map (with
@@ -31,7 +33,11 @@
  */
 
 import * as API from "@distilled.cloud/core/api";
-import { InternalServerError, type InvalidInput } from "@distilled.cloud/core/errors";
+import {
+  InternalServerError,
+  type InvalidInput,
+  isRetryableServerStatus,
+} from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
   DeclaredErrorClass,
@@ -75,6 +81,7 @@ import {
   STRIPE_HTTP_STATUS_MAP,
   StripeParseError,
   type StripeServiceError,
+  TooManyRequests,
   UnknownStripeError,
 } from "./errors.ts";
 
@@ -197,13 +204,14 @@ const stripeErrorMessage = (errorBody: unknown): string | undefined => {
  * Match a Stripe API error response to the appropriate error class.
  *
  * Stripe dispatches errors by:
- * 1. Per-operation matcher classes (`matchTypedError`) -- see decode
- * 2. The `error.type` field (card_error, idempotency_error,
+ * 1. Matcher classes (`matchTypedError`) -- see decode
+ * 2. HTTP 429, whatever its body
+ * 3. The `error.type` field (card_error, idempotency_error,
  *    invalid_request_error, api_error)
- * 3. HTTP status code (402/424 Stripe-specific, then core's class for the
+ * 4. HTTP status code (402/424 Stripe-specific, then core's class for the
  *    status)
  *
- * Steps 2 and 3 build a class of the service's errors, taken from `errors`
+ * Steps 2 to 4 build a class of the service's errors, taken from `errors`
  * (the classes the operation lists).
  */
 const matchStripeError = (
@@ -213,12 +221,22 @@ const matchStripeError = (
   headers: Record<string, string | undefined>,
 ): DeclaredError | InternalServerError | UnknownStripeError => {
   const err = stripeErrorEnvelope(errorBody);
+  if (status === 429) {
+    const throttled = declaredError(errors, TooManyRequests, {
+      message: str(err?.message) ?? `HTTP ${status}`,
+      body: errorBody,
+      headers: headers as Record<string, string>,
+      retryAfter: parseRetryAfterForStatus(status, headers),
+    });
+    if (throttled !== undefined) return throttled;
+  }
+
   // v0 parity: an unparseable envelope (no `error.type` string) is an
   // UnknownStripeError carrying the raw body.
   if (!err || typeof err.type !== "string") {
     // A 5xx without an envelope (a proxy page) is a server fault worth a
     // retry, as below.
-    if (status >= 500) {
+    if (isRetryableServerStatus(status)) {
       return new InternalServerError({
         message: `HTTP ${status}`,
         retryAfter: parseRetryAfterForStatus(status, headers),
@@ -286,9 +304,9 @@ const matchStripeError = (
     });
   }
 
-  // Unmapped 5xx (e.g. proxy statuses) -> retryable server error (v1
+  // Unmapped retryable 5xx (e.g. proxy statuses) -> retryable server error (v1
   // convention; v0 fell through to UnknownStripeError here).
-  if (status >= 500) {
+  if (isRetryableServerStatus(status)) {
     return new InternalServerError({
       message: common.message ?? `HTTP ${status}`,
       retryAfter: parseRetryAfterForStatus(status, headers),

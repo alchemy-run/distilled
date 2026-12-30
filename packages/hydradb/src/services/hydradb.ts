@@ -75,7 +75,7 @@ export class DatabaseNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(35, __c1, 3)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "DATABASE_NOT_FOUND" } }],
   )
 {
@@ -270,8 +270,8 @@ export interface CreateClaimableDatabaseRequest {
   xHydraDBDevice?: string | undefined;
   /** Name for the database. Omit it and the name is `my-first-db`. */
   database?: string | undefined;
-  /** The person who may claim the database. Only they can claim it, and they are emailed the link. Omit it and anyone with the link can. */
-  email?: string | undefined;
+  /** Required. The person the database is for: only they can claim it, and they are emailed the link. Ask them for it. A placeholder, a throwaway mailbox or a domain that receives no mail is refused. */
+  email: string;
 }
 /** What a claimable database includes. */
 export interface HandlerClaimableDatabaseLimits {
@@ -283,7 +283,7 @@ export interface HandlerClaimableDatabaseLimits {
   databases?: number | undefined;
   /** Days until it is deleted if nobody claims it. */
   days?: number | undefined;
-  /** Days until it is deleted if nothing is added to it. */
+  /** Days until it is deleted if nothing is added to it. The same as `days` means no sooner date. */
   empty_days?: number | undefined;
   /** Included usage, in millionths of a US dollar. `25000000` is $25. */
   usage_micros?: number | undefined;
@@ -294,7 +294,7 @@ export interface HandlerClaimableDatabaseCreated {
   api_key?: Redacted.Redacted<string> | undefined;
   /** Id of the API key. */
   api_key_id?: string | undefined;
-  /** The only address that can claim it. Absent when anyone with the link can. */
+  /** The only address that can claim it. Absent on a database made before an email was required, which anyone with the link can claim. */
   claim_email?: string | undefined;
   /** Link a person opens to claim the database. Shown once, and secret. */
   claim_url?: string | undefined;
@@ -319,7 +319,7 @@ export interface CreateClaimLinkRequest {
 }
 /** A new claim link. `claim_url` is shown only here. */
 export interface HandlerClaimLink {
-  /** The only address that can claim it. Absent when anyone with the link can. */
+  /** The only address that can claim it. Absent on a database made before an email was required, which anyone with the link can claim. */
   claim_email?: string | undefined;
   /** Link a person opens to claim the database. Shown once, and secret. */
   claim_url?: string | undefined;
@@ -837,7 +837,7 @@ export interface HandlerDiscoverResponseBody {
 export interface GetClaimableDatabaseRequest {}
 /** The claimable database a key belongs to. */
 export interface HandlerClaimableDatabase {
-  /** The only address that can claim it, masked. Absent when anyone with the link can. */
+  /** The only address that can claim it, masked. Absent on a database made before an email was required, which anyone with the link can claim. */
   claim_email?: string | undefined;
   /** When it was claimed (RFC 3339). Absent until then. */
   claimed_at?: string | undefined;
@@ -1371,10 +1371,10 @@ export interface WebhooksDeliveryItem {
 }
 /** Files to ingest. On split databases use `type=knowledge`; on unified databases, file ingestion is available only where enabled. */
 export type IngestContextRequestDocumentsList = Array<Blob | Uint8Array | ArrayBuffer>;
-/** On unified databases, omit it or use `unified`. On split databases, use `knowledge` (default) or `memory`. `all` is not accepted for ingestion. */
+/** On unified databases, omit it or use `unified`; `knowledge` is accepted only with `app_knowledge`. On split databases, use `knowledge` (default) or `memory`. `all` is not accepted for ingestion. */
 export type IngestContextRequestType = "knowledge" | "memory" | "unified";
 export interface IngestContextRequest {
-  /** App knowledge entries to ingest, encoded as a JSON array (`kind`, `fields`, `metadata`, ... per source). Use `type=knowledge`. */
+  /** App records as a JSON array, on split and unified databases. A record's `acl` lists the principals allowed to retrieve it and is stored atomically with the record. */
   app_knowledge?: string | undefined;
   /** Collection to write to. Omit it to use the database's default collection. */
   collection?: string | undefined;
@@ -1398,7 +1398,7 @@ export interface IngestContextRequest {
   sub_tenant_id?: string | undefined;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
-  /** On unified databases, omit it or use `unified`. On split databases, use `knowledge` (default) or `memory`. `all` is not accepted for ingestion. */
+  /** On unified databases, omit it or use `unified`; `knowledge` is accepted only with `app_knowledge`. On split databases, use `knowledge` (default) or `memory`. `all` is not accepted for ingestion. */
   type?: IngestContextRequestType | (string & {}) | undefined;
   /** Default `upsert` for every context: replace an existing context with the same `context_id`. One of `true`, `false`, `1` or `0`; default `true`. */
   upsert?: string | undefined;
@@ -3046,7 +3046,7 @@ export const createByogDatabase: API.OperationMethod<
 }));
 
 export type CreateClaimableDatabaseError = ContentTooLarge | HydraDBOpError;
-/** Create a claimable database Create a database and its API key without a key or an account. A person claims it with `claim_url` to keep it. The answer is not wrapped in `data`. */
+/** Create a claimable database Create a database and its API key without a key or an account, for the person whose `email` you send. They claim it with `claim_url` to keep it. The answer is not wrapped in `data`. */
 export const createClaimableDatabase: API.OperationMethod<
   CreateClaimableDatabaseRequest,
   HandlerClaimableDatabaseCreated,
@@ -3500,7 +3500,7 @@ export type IngestContextError =
   | UnsupportedMediaType
   | DatabaseNotReady
   | HydraDBOpError;
-/** Ingest content Ingest text or conversations using JSON or multipart `context`. On split databases, these go to memory; existing multipart document and memory inputs still work. Poll `GET /context/status` with the returned IDs. */
+/** Ingest content Ingest text or conversations using JSON or multipart `context`, or app records using multipart `app_knowledge`, each with an optional `acl` set atomically with the record. On split databases, contexts go to memory; existing multipart document and memory inputs still work. Poll `GET /context/status` with the returned IDs. */
 export const ingestContext: API.OperationMethod<
   IngestContextRequest,
   IngestionV2IngestResponse,
@@ -6264,7 +6264,7 @@ function __c69(j: number): any {
         S.Struct({
           xHydraDBDevice: S.optional(S.String.pipe(T.Header("X-HydraDB-Device"))),
           database: S.optional(S.String),
-          email: S.optional(S.String),
+          email: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/databases/claimable", code: 200 })),
       ).annotate({ identifier: "CreateClaimableDatabaseRequest" });
     case 1:

@@ -83,8 +83,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          releaseChannel: S.String,
-          versions: __S(1, __c0, 1),
+          releaseChannel: S.String.pipe(S.withDecodingDefaultKey("RELEASE_CHANNEL_UNSPECIFIED")),
+          versions: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "AvailableVersions" });
     case 3:
@@ -92,7 +92,7 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          availableVersions: __S(3, __c0, 3),
+          availableVersions: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

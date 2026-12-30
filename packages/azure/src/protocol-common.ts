@@ -9,14 +9,20 @@
  */
 
 import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError, InternalServerError } from "@distilled.cloud/core/errors";
+import {
+  ConfigError,
+  InternalServerError,
+  isRetryableServerStatus,
+} from "@distilled.cloud/core/errors";
+import { RETRYABLE_HTTP_STATUSES } from "@distilled.cloud/core/errors";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
 import { matchTypedError } from "@distilled.cloud/core/protocol-http";
 import { declaredStatusClass } from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type { Config } from "./credentials-service.ts";
 import { AZURE_ERROR_CODE_MAP, matchAzureErrorMessage, UnknownAzureError } from "./errors.ts";
+import { azureRetryAfter } from "./retry-after.ts";
 import type { HttpTrait } from "./traits.ts";
 
 /**
@@ -75,30 +81,50 @@ export interface ArmError {
 
 /**
  * Extract `{ code, message, target }` from an ARM error body: the
- * `{ error: { code, message, target } }` envelope first, the flat
- * `{ code, message }` shape as a fallback (v0 parity).
+ * `{ error: { code, message, target } }` envelope first, then OData v3
+ * `{ "odata.error": { code, message: { lang, value } } }`, Docker
+ * `{ errors: [...] }`, and finally the flat `{ code, message }` shape.
  */
 export const parseArmError = (body: unknown): ArmError | undefined => {
   // Some RPs (e.g. Microsoft.GuestConfiguration) return a bare JSON string.
   if (typeof body === "string") return body ? { message: body } : undefined;
   if (body === null || typeof body !== "object") return undefined;
   const b = body as Record<string, unknown>;
+  // Azure Table Storage / Cosmos DB for Table return OData v3 JSON errors:
+  // `{ "odata.error": { code, message: { lang, value } } }`.
+  const odata =
+    b.error === undefined && b["odata.error"] !== null && typeof b["odata.error"] === "object"
+      ? (b["odata.error"] as Record<string, unknown>)
+      : undefined;
   // Container Registry speaks the Docker distribution error shape:
   // `{ errors: [{ code: "MANIFEST_UNKNOWN", message, detail }] }`.
   const first =
-    b.error === undefined && Array.isArray(b.errors) && b.errors[0] !== null
+    b.error === undefined && odata === undefined && Array.isArray(b.errors) && b.errors[0] !== null
       ? b.errors[0]
       : undefined;
   const inner =
     b.error !== null && typeof b.error === "object"
       ? (b.error as Record<string, unknown>)
-      : typeof first === "object"
-        ? (first as Record<string, unknown>)
-        : b;
+      : odata !== undefined
+        ? odata
+        : typeof first === "object"
+          ? (first as Record<string, unknown>)
+          : b;
   // Microsoft.Web (and other legacy RPs) return PascalCase `Code`/`Message`.
+  // OData v3 puts the message text in `{ lang, value }`.
   const field = (name: string) => {
     const value = inner[name] ?? inner[name[0]!.toUpperCase() + name.slice(1)];
-    return typeof value === "string" ? value : undefined;
+    if (typeof value === "string") return value;
+    if (
+      name === "message" &&
+      odata !== undefined &&
+      value !== null &&
+      typeof value === "object" &&
+      typeof (value as { value?: unknown }).value === "string"
+    ) {
+      return (value as { value: string }).value;
+    }
+    return undefined;
   };
   const code = field("code");
   const message = field("message");
@@ -166,6 +192,8 @@ export const failResponse = ({
 }) =>
   Effect.gen(function* () {
     const body = nonJson ? text : json;
+    // Only classes that declare `retryAfter` keep it (the throttling ones).
+    const retryAfter = azureRetryAfter(headers);
 
     // 0. The operation's own typed errors (hand-written data-plane models
     //    such as Service Bus or Cosmos DB declare them with wire matchers
@@ -181,7 +209,15 @@ export const failResponse = ({
       ],
       { body, headers },
     );
-    if (typed !== undefined) return yield* Effect.fail(typed);
+    if (typed !== undefined) {
+      // Core fills a declared `retryAfter` from `Retry-After` only; Cosmos DB
+      // sends `x-ms-retry-after-ms`.
+      const fields = (typed.constructor as { fields?: Record<string, unknown> }).fields;
+      if (retryAfter !== undefined && fields !== undefined && Object.hasOwn(fields, "retryAfter")) {
+        (typed as { retryAfter?: Duration.Duration }).retryAfter = retryAfter;
+      }
+      return yield* Effect.fail(typed);
+    }
 
     // 1. Match by Azure error code first for richer typed errors.
     const AzureErrorClass = declaredClass(
@@ -194,6 +230,7 @@ export const failResponse = ({
           message: arm!.message,
           code: arm!.code,
           target: arm!.target,
+          retryAfter,
         }),
       );
     }
@@ -208,6 +245,7 @@ export const failResponse = ({
           message: detail.message ?? arm!.message,
           code: detail.code,
           target: arm!.target,
+          retryAfter,
         }),
       );
     }
@@ -221,17 +259,17 @@ export const failResponse = ({
           // Without an ARM error body, the response text is the only
           // explanation (a JSON body in another shape included).
           message: arm?.message ?? text.trim().slice(0, 1_000),
-          retryAfter: parseRetryAfterForStatus(status, headers),
+          retryAfter: RETRYABLE_HTTP_STATUSES.has(status) ? retryAfter : undefined,
         }),
       );
     }
 
-    // 3. Any other 5xx -> retryable server error.
-    if (status >= 500) {
+    // 3. Any other retryable 5xx -> retryable server error.
+    if (isRetryableServerStatus(status)) {
       return yield* Effect.fail(
         new InternalServerError({
           message: arm?.message ?? `HTTP ${status}`,
-          retryAfter: parseRetryAfterForStatus(status, headers),
+          retryAfter: RETRYABLE_HTTP_STATUSES.has(status) ? retryAfter : undefined,
         }),
       );
     }

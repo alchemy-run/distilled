@@ -56,7 +56,7 @@ export interface DnsRecordSpec {
   /** Required. ID of the public DNS zone. The maximum string length in characters is 20. The length must be exactly 20. This field is required. */
   dnsZoneId?: string | undefined;
   /** TTL of record. Acceptable values are 0 to 86400, inclusive. The value must be between 0 and 86400. */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** Optional. If the PTR record is required, this parameter must be set to "true". */
   ptr?: boolean | undefined;
 }
@@ -159,7 +159,7 @@ export interface DnsRecord {
   /** ID of the public DNS zone. */
   dnsZoneId: string;
   /** TTL of record. */
-  ttl: string;
+  ttl: bigint;
   /** If the PTR record is required, this parameter must be set to "true". */
   ptr: boolean;
 }
@@ -236,7 +236,7 @@ export interface ListAddressesRequest {
   /** ID of the folder to list addresses in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListAddressesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListAddressesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters Address listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Address.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-address`. */
@@ -284,7 +284,7 @@ export interface ListBySubnetRequest {
   /** ID of the subnet to list addresses in. The length must be less than or equal to 50. This field is required. */
   subnetId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListAddressesBySubnetResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListAddressesBySubnetResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -298,7 +298,7 @@ export interface ListOperationsRequest {
   /** ID of the address to list operations for. To get a address ID make a [AddressService.List] request. The length must be less than or equal to 50. This field is required. */
   addressId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListAddressOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListAddressOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -633,20 +633,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -659,8 +659,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ddosProtectionProvider: S.optional(S.String),
-          outgoingSmtpCapability: S.optional(S.String),
+          ddosProtectionProvider: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          outgoingSmtpCapability: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AddressRequirements" });
   }
@@ -678,7 +678,7 @@ function __c4(j: number): any {
         S.Struct({
           fqdn: S.optional(S.String),
           dnsZoneId: S.optional(S.String),
-          ttl: S.optional(S.String),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())),
           ptr: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
@@ -725,25 +725,25 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
-          zoneId: S.String,
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           requirements: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ExternalIpv4Address" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
           subnetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InternalIpv4Address" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fqdn: S.String,
-          dnsZoneId: S.String,
-          ttl: S.String,
-          ptr: S.Boolean,
+          fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
+          dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
     case 3:
@@ -751,20 +751,20 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(24, __c3, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           externalIpv4Address: S.optional(__S(56, __c7, 0)),
           internalIpv4Address: S.optional(__S(57, __c7, 1)),
-          reserved: S.Boolean,
-          used: S.Boolean,
-          type: S.String,
-          ipVersion: S.String,
-          deletionProtection: S.Boolean,
-          dnsRecords: __S(59, __c7, 3),
+          reserved: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          used: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          ipVersion: S.String.pipe(S.withDecodingDefaultKey("IP_VERSION_UNSPECIFIED")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          dnsRecords: __S(59, __c7, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetAddressResponse" });
   }
@@ -794,7 +794,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -815,8 +815,8 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          addresses: __S(80, __c10, 0),
-          nextPageToken: S.String,
+          addresses: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAddressesResponse" });
   }
@@ -827,7 +827,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subnetId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -846,7 +846,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           addressId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -862,8 +862,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(97, __c12, 1),
-          nextPageToken: S.String,
+          operations: __S(97, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

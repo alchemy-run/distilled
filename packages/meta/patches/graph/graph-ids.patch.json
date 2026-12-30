@@ -1,0 +1,80 @@
+{
+  "description": "Send Graph API object ids as strings. The node specs type `creation_id` (IGUser and IGUserForIGOnlyAPI media publish) and `adset_id` (AdAccount ads) as `unsigned int`, but Graph API ids are numeric strings past 2^53: Instagram media container ids and ad set ids have 17 to 18 digits, and Meta returns them as strings (`{ \"id\": \"17889455560051444\" }`, https://developers.facebook.com/docs/instagram-platform/content-publishing/). As a JS `number`, such an id loses its last digits before the request is sent. The same holds for `ads_account_id` (Page ads_eligibility, `string` until the 2026-12-19 spec), for `ad_draft_id` on an ad campaign group's ad sets (AdCampaignAds types it `string`), and for the ids an ad set, a flight and a destination answer when read through AdCampaignGet, ProductCatalogFlightItemGet and ProductCatalogDestinationItemGet, which the AdSet, Flight and Destination nodes type as `string`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateIGUserMediaPublishRequest/members/creation_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateIGUserForIGOnlyAPIMediapublishRequest/members/creation_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateAdAccountAdsRequest/members/adset_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListPageAdsEligibilityRequest/members/ads_account_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListAdCampaignGroupAdsetsAdsetsRequest/members/ad_draft_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/account_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/asset_feed_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/campaign_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/conversion_pixel_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/instagram_user_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/neko_promoted_object_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#AdCampaignGet/members/value_rule_set_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ProductCatalogDestinationItemGet/members/id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ProductCatalogFlightItemGet/members/id/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

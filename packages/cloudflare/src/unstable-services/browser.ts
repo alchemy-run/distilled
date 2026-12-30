@@ -84,6 +84,36 @@ export interface CreateWatermarkResponse {
   /** ISO 8601 timestamp */
   updatedAt: string;
 }
+/** Watermark fields, sent as a JSON-encoded part */
+export type CreateWatermarkLegacyRequestMetadata = CreateWatermarkRequestMetadata;
+export interface CreateWatermarkLegacyRequest {
+  /** Account identifier tag */
+  accountId: string;
+  /** Optional PNG logo file */
+  logo?: string | File | Blob | undefined;
+  /** Watermark fields, sent as a JSON-encoded part */
+  metadata: CreateWatermarkRequestMetadata;
+}
+/** Logo metadata (null if no logo) */
+export type CreateWatermarkLegacyResponseMetadataLogo = CreateWatermarkResponseMetadataLogo;
+export type CreateWatermarkLegacyResponseMetadata = CreateWatermarkResponseMetadata;
+export interface CreateWatermarkLegacyResponse {
+  /** ISO 8601 timestamp */
+  createdAt: string;
+  /** ETag for optimistic concurrency control */
+  etag: string;
+  /** Watermark UUID */
+  id: string;
+  /** Base64-encoded logo image (only when include_logo=true) */
+  logo?: string | null | undefined;
+  metadata: CreateWatermarkResponseMetadata;
+  /** Display name for the watermark */
+  name: string;
+  /** Text template with placeholders like {{user.id}} */
+  text?: string | null | undefined;
+  /** ISO 8601 timestamp */
+  updatedAt: string;
+}
 export interface DeleteWatermarkRequest {
   /** Account identifier tag */
   accountId: string;
@@ -91,6 +121,16 @@ export interface DeleteWatermarkRequest {
   watermarkId: string;
 }
 export interface DeleteWatermarkResponse {
+  deleted: boolean;
+  id: string;
+}
+export interface DeleteWatermarkLegacyRequest {
+  /** Account identifier tag */
+  accountId: string;
+  /** Watermark UUID */
+  watermarkId: string;
+}
+export interface DeleteWatermarkLegacyResponse {
   deleted: boolean;
   id: string;
 }
@@ -122,16 +162,18 @@ export interface GetWatermarkResponse {
   /** ISO 8601 timestamp */
   updatedAt: string;
 }
-export interface ListWatermarksRequest {
+export interface GetWatermarkLegacyRequest {
   /** Account identifier tag */
   accountId: string;
+  /** Watermark UUID */
+  watermarkId: string;
   /** Include base64-encoded logo in response (default: false) */
   includeLogo?: boolean | undefined;
 }
 /** Logo metadata (null if no logo) */
-export type ListWatermarksResponseResultItemMetadataLogo = CreateWatermarkResponseMetadataLogo;
-export type ListWatermarksResponseResultItemMetadata = CreateWatermarkResponseMetadata;
-export interface ListWatermarksResponseResultItem {
+export type GetWatermarkLegacyResponseMetadataLogo = CreateWatermarkResponseMetadataLogo;
+export type GetWatermarkLegacyResponseMetadata = CreateWatermarkResponseMetadata;
+export interface GetWatermarkLegacyResponse {
   /** ISO 8601 timestamp */
   createdAt: string;
   /** ETag for optimistic concurrency control */
@@ -148,7 +190,45 @@ export interface ListWatermarksResponseResultItem {
   /** ISO 8601 timestamp */
   updatedAt: string;
 }
-export type ListWatermarksResponseResult = Array<ListWatermarksResponseResultItem>;
+export interface ListWatermarkLegacyRequest {
+  /** Account identifier tag */
+  accountId: string;
+  /** Include base64-encoded logo in response (default: false) */
+  includeLogo?: boolean | undefined;
+}
+/** Logo metadata (null if no logo) */
+export type ListWatermarkLegacyResponseResultItemMetadataLogo = CreateWatermarkResponseMetadataLogo;
+export type ListWatermarkLegacyResponseResultItemMetadata = CreateWatermarkResponseMetadata;
+export interface ListWatermarkLegacyResponseResultItem {
+  /** ISO 8601 timestamp */
+  createdAt: string;
+  /** ETag for optimistic concurrency control */
+  etag: string;
+  /** Watermark UUID */
+  id: string;
+  /** Base64-encoded logo image (only when include_logo=true) */
+  logo?: string | null | undefined;
+  metadata: CreateWatermarkResponseMetadata;
+  /** Display name for the watermark */
+  name: string;
+  /** Text template with placeholders like {{user.id}} */
+  text?: string | null | undefined;
+  /** ISO 8601 timestamp */
+  updatedAt: string;
+}
+export type ListWatermarkLegacyResponseResult = Array<ListWatermarkLegacyResponseResultItem>;
+export type ListWatermarkLegacyResponse = ListWatermarkLegacyResponseResult;
+export interface ListWatermarksRequest {
+  /** Account identifier tag */
+  accountId: string;
+  /** Include base64-encoded logo in response (default: false) */
+  includeLogo?: boolean | undefined;
+}
+/** Logo metadata (null if no logo) */
+export type ListWatermarksResponseResultItemMetadataLogo = CreateWatermarkResponseMetadataLogo;
+export type ListWatermarksResponseResultItemMetadata = CreateWatermarkResponseMetadata;
+export type ListWatermarksResponseResultItem = ListWatermarkLegacyResponseResultItem;
+export type ListWatermarksResponseResult = Array<ListWatermarkLegacyResponseResultItem>;
 export type ListWatermarksResponse = ListWatermarksResponseResult;
 /** Watermark fields, sent as a JSON-encoded part */
 export type ReplaceWatermarkRequestMetadata = CreateWatermarkRequestMetadata;
@@ -166,6 +246,38 @@ export interface ReplaceWatermarkRequest {
 export type ReplaceWatermarkResponseMetadataLogo = CreateWatermarkResponseMetadataLogo;
 export type ReplaceWatermarkResponseMetadata = CreateWatermarkResponseMetadata;
 export interface ReplaceWatermarkResponse {
+  /** ISO 8601 timestamp */
+  createdAt: string;
+  /** ETag for optimistic concurrency control */
+  etag: string;
+  /** Watermark UUID */
+  id: string;
+  /** Base64-encoded logo image (only when include_logo=true) */
+  logo?: string | null | undefined;
+  metadata: CreateWatermarkResponseMetadata;
+  /** Display name for the watermark */
+  name: string;
+  /** Text template with placeholders like {{user.id}} */
+  text?: string | null | undefined;
+  /** ISO 8601 timestamp */
+  updatedAt: string;
+}
+/** Watermark fields, sent as a JSON-encoded part */
+export type ReplaceWatermarkLegacyRequestMetadata = CreateWatermarkRequestMetadata;
+export interface ReplaceWatermarkLegacyRequest {
+  /** Account identifier tag */
+  accountId: string;
+  /** Watermark UUID */
+  watermarkId: string;
+  /** Optional PNG logo file. Absent means preserve existing logo; present but empty/null means remove logo; present with a file means replace logo. */
+  logo?: string | File | Blob | undefined;
+  /** Watermark fields, sent as a JSON-encoded part */
+  metadata: CreateWatermarkRequestMetadata;
+}
+/** Logo metadata (null if no logo) */
+export type ReplaceWatermarkLegacyResponseMetadataLogo = CreateWatermarkResponseMetadataLogo;
+export type ReplaceWatermarkLegacyResponseMetadata = CreateWatermarkResponseMetadata;
+export interface ReplaceWatermarkLegacyResponse {
   /** ISO 8601 timestamp */
   createdAt: string;
   /** ETag for optimistic concurrency control */
@@ -200,6 +312,24 @@ export const createWatermark: API.OperationMethod<
   span: "CreateWatermark",
 }));
 
+export type CreateWatermarkLegacyError = CloudflareOpError;
+/** Create a new watermark Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions. */
+export const createWatermarkLegacy: API.OperationMethod<
+  CreateWatermarkLegacyRequest,
+  CreateWatermarkLegacyResponse,
+  CreateWatermarkLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<CreateWatermarkLegacyRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<CreateWatermarkLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateWatermarkLegacy",
+}));
+
 export type DeleteWatermarkError = CloudflareOpError;
 /** Delete a watermark Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it. */
 export const deleteWatermark: API.OperationMethod<
@@ -208,14 +338,32 @@ export const deleteWatermark: API.OperationMethod<
   DeleteWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteWatermarkRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<DeleteWatermarkResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteWatermarkRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteWatermarkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteWatermark",
+}));
+
+export type DeleteWatermarkLegacyError = CloudflareOpError;
+/** Delete a watermark Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it. */
+export const deleteWatermarkLegacy: API.OperationMethod<
+  DeleteWatermarkLegacyRequest,
+  DeleteWatermarkLegacyResponse,
+  DeleteWatermarkLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteWatermarkLegacyRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteWatermarkLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteWatermarkLegacy",
 }));
 
 export type GetWatermarkError = CloudflareOpError;
@@ -226,7 +374,7 @@ export const getWatermark: API.OperationMethod<
   GetWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetWatermarkRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetWatermarkRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<GetWatermarkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -234,6 +382,42 @@ export const getWatermark: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWatermark",
+}));
+
+export type GetWatermarkLegacyError = CloudflareOpError;
+/** Get a specific watermark Returns details for a specific watermark including the base64-encoded logo. */
+export const getWatermarkLegacy: API.OperationMethod<
+  GetWatermarkLegacyRequest,
+  GetWatermarkLegacyResponse,
+  GetWatermarkLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<GetWatermarkLegacyRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<GetWatermarkLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWatermarkLegacy",
+}));
+
+export type ListWatermarkLegacyError = CloudflareOpError;
+/** List all watermarks for an account Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos. */
+export const listWatermarkLegacy: API.OperationMethod<
+  ListWatermarkLegacyRequest,
+  ListWatermarkLegacyResponse,
+  ListWatermarkLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<ListWatermarkLegacyRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<ListWatermarkLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListWatermarkLegacy",
 }));
 
 export type ListWatermarksError = CloudflareOpError;
@@ -244,8 +428,8 @@ export const listWatermarks: API.OperationMethod<
   ListWatermarksError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ListWatermarksRequest>,
-  output: __S(22, __c5, 2) as any as S.Schema<ListWatermarksResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<ListWatermarksRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<ListWatermarksResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -262,7 +446,7 @@ export const replaceWatermark: API.OperationMethod<
   ReplaceWatermarkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ReplaceWatermarkRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<ReplaceWatermarkRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<ReplaceWatermarkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -270,6 +454,24 @@ export const replaceWatermark: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceWatermark",
+}));
+
+export type ReplaceWatermarkLegacyError = CloudflareOpError;
+/** Update a watermark Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text. */
+export const replaceWatermarkLegacy: API.OperationMethod<
+  ReplaceWatermarkLegacyRequest,
+  ReplaceWatermarkLegacyResponse,
+  ReplaceWatermarkLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(52, __c13, 0) as any as S.Schema<ReplaceWatermarkLegacyRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<ReplaceWatermarkLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceWatermarkLegacy",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -284,7 +486,7 @@ function __c0(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/accounts/{account_id}/browser-isolation/watermarks",
+            uri: "/accounts/{account_id}/browser/watermarks",
             code: 200,
             contentType: "multipart",
           }),
@@ -345,16 +547,39 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          logo: S.optional(S.String.pipe(T.FormDataFile())),
+          metadata: __S(8, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/browser-isolation/watermarks",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "CreateWatermarkLegacyRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           watermarkId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+            uri: "/accounts/{account_id}/browser/watermarks/{watermarkId}",
             code: 200,
           }),
         ),
       ).annotate({ identifier: "DeleteWatermarkRequest" });
-    case 1:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           deleted: S.Boolean,
@@ -363,7 +588,42 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteWatermarkResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          watermarkId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteWatermarkLegacyRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          watermarkId: S.String.pipe(T.Label()),
+          includeLogo: S.optional(S.Boolean.pipe(T.Query("include_logo"), T.StringEncoded())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/browser/watermarks/{watermarkId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetWatermarkRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -378,10 +638,10 @@ function __c4(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetWatermarkRequest" });
+      ).annotate({ identifier: "GetWatermarkLegacyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -395,16 +655,53 @@ function __c5(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListWatermarksRequest" });
-    case 1:
+      ).annotate({ identifier: "ListWatermarkLegacyRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(__S(6, __c1, 2));
-    case 2:
-      return S.suspend(() => __S(21, __c5, 1).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "ListWatermarksResponse",
+    case 1:
+      return S.suspend(() => __S(40, __c10, 0).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "ListWatermarkLegacyResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          includeLogo: S.optional(S.Boolean.pipe(T.Query("include_logo"), T.StringEncoded())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/accounts/{account_id}/browser/watermarks", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListWatermarksRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          watermarkId: S.String.pipe(T.Label()),
+          logo: S.optional(S.String.pipe(T.FormDataFile())),
+          metadata: __S(8, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/accounts/{account_id}/browser/watermarks/{watermarkId}",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "ReplaceWatermarkRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -421,7 +718,7 @@ function __c6(j: number): any {
             contentType: "multipart",
           }),
         ),
-      ).annotate({ identifier: "ReplaceWatermarkRequest" });
+      ).annotate({ identifier: "ReplaceWatermarkLegacyRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

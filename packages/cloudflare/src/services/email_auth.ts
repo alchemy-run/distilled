@@ -149,14 +149,10 @@ export type DmarcStatus =
 export interface EditDmarcReportResponse {
   /** List of approved sending sources (omitted when empty) */
   approvedSources?: EditDmarcReportResponseApprovedSources | null | undefined;
-  /** Deprecated, use created_at */
-  created?: string | null | undefined;
   /** Creation timestamp */
   createdAt?: string | null | undefined;
   /** Whether DMARC reports are enabled */
   enabled?: boolean | null | undefined;
-  /** Deprecated, use modified_at */
-  modified?: string | null | undefined;
   /** Last modification timestamp */
   modifiedAt?: string | null | undefined;
   /** Live DNS records for the zone, grouped by type */
@@ -167,8 +163,6 @@ export interface EditDmarcReportResponse {
   skipWizard?: boolean | null | undefined;
   /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
   status?: DmarcStatus | null | undefined;
-  /** Use `zone_id` instead */
-  tag?: string | null | undefined;
   /** Zone identifier */
   zoneId?: string | null | undefined;
 }
@@ -181,14 +175,10 @@ export type GetDmarcReportResponseApprovedSources = Array<ApprovedSourceResponse
 export interface GetDmarcReportResponse {
   /** List of approved sending sources (omitted when empty) */
   approvedSources?: GetDmarcReportResponseApprovedSources | null | undefined;
-  /** Deprecated, use created_at */
-  created?: string | null | undefined;
   /** Creation timestamp */
   createdAt?: string | null | undefined;
   /** Whether DMARC reports are enabled */
   enabled?: boolean | null | undefined;
-  /** Deprecated, use modified_at */
-  modified?: string | null | undefined;
   /** Last modification timestamp */
   modifiedAt?: string | null | undefined;
   /** Live DNS records for the zone, grouped by type */
@@ -199,8 +189,6 @@ export interface GetDmarcReportResponse {
   skipWizard?: boolean | null | undefined;
   /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
   status?: DmarcStatus | null | undefined;
-  /** Use `zone_id` instead */
-  tag?: string | null | undefined;
   /** Zone identifier */
   zoneId?: string | null | undefined;
 }
@@ -427,16 +415,13 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approvedSources: S.optional(S.NullOr(__S(18, __c1, 2)).pipe(T.Body("approved_sources"))),
-          created: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          modified: S.optional(S.NullOr(S.String)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           records: S.optional(S.NullOr(__S(23, __c1, 7))),
           ruaPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("rua_prefix"))),
           skipWizard: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_wizard"))),
           status: S.optional(S.NullOr(S.String)),
-          tag: S.optional(S.NullOr(S.String)),
           zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditDmarcReportResponse" });

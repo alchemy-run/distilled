@@ -61,7 +61,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -81,20 +81,20 @@ export interface GetSitesRequest {
 }
 export type PlatformSummaryRegionItemEnum = "REGION_UNKNOWN" | "REGION_A" | "REGION_B" | "REGION_C";
 export type PlatformSummaryRegionItemEnumList = Array<PlatformSummaryRegionItemEnum>;
-export type PlatformSummaryFilterStatusEnum = "UNKNOWN" | "ON" | "OFF" | "PAUSED" | "PENDING";
 export type PlatformSummaryBetterAdsStatusEnum = "UNKNOWN" | "PASSING" | "WARNING" | "FAILING";
+export type PlatformSummaryFilterStatusEnum = "UNKNOWN" | "ON" | "OFF" | "PAUSED" | "PENDING";
 /** A site's Ad Experience Report summary on a single platform. */
 export interface PlatformSummary {
   /** The site's regions on this platform. No longer populated, because there is no longer any semantic difference between sites in different regions. */
   region?: PlatformSummaryRegionItemEnumList | undefined;
   /** Whether the site is currently under review on this platform. */
   underReview?: boolean | undefined;
+  /** The site's Ad Experience Report status on this platform. */
+  betterAdsStatus?: PlatformSummaryBetterAdsStatusEnum | undefined;
   /** The site's [enforcement status](https://support.google.com/webtools/answer/7308033) on this platform. */
   filterStatus?: PlatformSummaryFilterStatusEnum | undefined;
   /** A link to the full Ad Experience Report for the site on this platform.. Not set in ViolatingSitesResponse. Note that you must complete the [Search Console verification process](https://support.google.com/webmasters/answer/9008080) for the site before you can access the full report. */
   reportUrl?: string | undefined;
-  /** The site's Ad Experience Report status on this platform. */
-  betterAdsStatus?: PlatformSummaryBetterAdsStatusEnum | undefined;
   /** The time at which the site's status last changed on this platform. */
   lastChangeTime?: string | undefined;
   /** The time at which [enforcement](https://support.google.com/webtools/answer/7308033) against the site began or will begin on this platform. Not set when the filter_status is OFF. */
@@ -104,10 +104,10 @@ export interface PlatformSummary {
 export interface SiteSummaryResponse {
   /** The site's Ad Experience Report summary on mobile. */
   mobileSummary?: PlatformSummary | undefined;
-  /** The name of the reviewed site, e.g. `google.com`. */
-  reviewedSite?: string | undefined;
   /** The site's Ad Experience Report summary on desktop. */
   desktopSummary?: PlatformSummary | undefined;
+  /** The name of the reviewed site, e.g. `google.com`. */
+  reviewedSite?: string | undefined;
 }
 export interface ListViolatingSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -182,9 +182,9 @@ function __c1(j: number): any {
         S.Struct({
           region: S.optional(__S(4, __c1, 0)),
           underReview: S.optional(S.Boolean),
+          betterAdsStatus: S.optional(S.String),
           filterStatus: S.optional(S.String),
           reportUrl: S.optional(S.String),
-          betterAdsStatus: S.optional(S.String),
           lastChangeTime: S.optional(S.String),
           enforcementTime: S.optional(S.String),
         }),
@@ -193,8 +193,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mobileSummary: S.optional(__S(5, __c1, 1)),
-          reviewedSite: S.optional(S.String),
           desktopSummary: S.optional(__S(5, __c1, 1)),
+          reviewedSite: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteSummaryResponse" });
   }

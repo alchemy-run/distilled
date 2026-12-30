@@ -32,6 +32,8 @@ export interface CreateProjectRepositoryBranchRequest {
   branch: string;
   /** Branch name or commit SHA to create the branch from. */
   ref: string;
+  /** Skip CI for the new branch, subject to CI/CD policies. */
+  skip_ci?: boolean | null | undefined;
 }
 /** SHAs of the parent commits. */
 export type APIEntitiesCommitParentIdsList = Array<string>;
@@ -280,6 +282,7 @@ function __c0(j: number): any {
           id: S.String.pipe(T.Label()),
           branch: S.String,
           ref: S.String,
+          skip_ci: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v4/projects/{id}/repository/branches", code: 200 }),
         ),

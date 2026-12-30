@@ -115,7 +115,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -2226,9 +2226,9 @@ export interface CreateTokenRequest {
   serviceToken?: boolean | undefined;
   /** The default API version for this token */
   defaultApiVersion?: number | undefined;
-  /** Timestamp of when the access token should expire, as a Unix epoch time in milliseconds. If omitted, the token gets the account's default expiry for its token type, if one is set, and otherwise does not expire. */
+  /** Timestamp of when the access token should expire, as a Unix epoch time in milliseconds. If omitted, the token gets the account's default expiry for its token type. If there is no default but there is a maximum, the token gets the maximum. If neither is set, the token does not expire. */
   expiry?: number | undefined;
-  /** Set to true to create a token that does not expire, instead of one that gets the account's default expiry. Cannot be combined with expiry. Rejected when the account requires tokens of this type to expire. */
+  /** Set to true to create a token that does not expire, instead of one that gets the account's default or maximum expiry. Cannot be combined with expiry. Rejected when a maximum expiry is set for this token type. */
   neverExpires?: boolean | undefined;
 }
 /** A list of custom role IDs to use as access limits for the access token */
@@ -3184,9 +3184,13 @@ export interface GetAdaptiveTriggerRequest {
 }
 export type AdaptiveTriggerResourceKind = "flag" | "ai-config";
 export type ObservabilityAlertSourceType = "observabilityAlert";
+/** Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger. */
+export type ObservabilityAlertSourceGroupByValuesList = Array<string>;
 export interface ObservabilityAlertSource {
   type: ObservabilityAlertSourceType | (string & {});
   alertId: number;
+  /** Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger. */
+  groupByValues?: ObservabilityAlertSourceGroupByValuesList | undefined;
 }
 export type VariationAdaptiveTriggerInstructionKind =
   | "updateFallthroughVariationOrRollout"
@@ -4934,7 +4938,7 @@ export interface CallerIdentityRep {
   clientName?: string | undefined;
   /** The resources (RFC 8707) the OAuth access token was issued for. Only present for OAuth access tokens issued for a specific resource. */
   audience?: CallerIdentityRepAudienceList | undefined;
-  /** When the OAuth access token expires. Only present for OAuth access tokens. */
+  /** When the identified token expires. Present for OAuth access tokens and for API access tokens that have an expiry. Omitted when that token does not expire, and when authenticating with a child access token so the child's short lifetime is not attributed to the parent tokenId. */
   expiresAt?: number | undefined;
   tokenName?: string | undefined;
   tokenId?: string | undefined;
@@ -9586,7 +9590,7 @@ export const createTeamMember: API.OperationMethod<
 }));
 
 export type CreateTokenError = BadRequest | Forbidden | LaunchDarklyOpError;
-/** Create access token Create a new access token. */
+/** Create access token Create a new access token. If you omit both `expiry` and `neverExpires`, the token gets the account's default expiry for its token type. If there is no default but there is a maximum, the token gets the maximum. If neither is set, the token does not expire. If a maximum is set, `neverExpires` and any `expiry` beyond the maximum are rejected. In the LaunchDarkly UI, the Create and Clone forms preselect 30 days when neither a default nor a maximum is set. To get that lifetime from the API, send `expiry` explicitly. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   Token,
@@ -14283,7 +14287,7 @@ export type UpdateTokenError =
   | Conflict
   | UnprocessableEntity
   | LaunchDarklyOpError;
-/** Patch access token Update an access token's settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). */
+/** Patch access token Update an access token's settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). <br /><br />Changing `expiry` requires the `updateAccessTokenExpiry` action. */
 export const updateToken: API.OperationMethod<
   UpdateTokenRequest,
   Token,
@@ -21519,6 +21523,7 @@ function __c314(j: number): any {
         S.Struct({
           type: S.String,
           alertId: S.Number,
+          groupByValues: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "ObservabilityAlertSource" });
     case 1:

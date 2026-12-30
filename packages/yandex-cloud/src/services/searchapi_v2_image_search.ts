@@ -45,7 +45,7 @@ export interface SearchByImageRequest {
   /** CBIR ID of the image to use for the search. */
   id?: string | undefined;
   /** The number of a requested page with search results. */
-  page?: string | undefined;
+  page?: bigint | undefined;
   /** Rule for filtering search results and determines whether any documents should be excluded. */
   familyMode?: SearchQueryFamilyMode | undefined;
 }
@@ -61,9 +61,9 @@ export interface ImageSearchByImageResponseImageInfo {
   /** Image format. */
   format: ImageSpecImageFormat;
   /** Image width. */
-  width: string;
+  width: bigint;
   /** Image height. */
-  height: string;
+  height: bigint;
   /** Text passage. */
   passage: string;
   /** Document host. */
@@ -78,8 +78,8 @@ export interface SearchByImageResponse {
   /** The images found. */
   images: ImageSearchByImageResponseImageInfoList;
   /** The number of the page with search results. */
-  page: string;
-  maxPage: string;
+  page: bigint;
+  maxPage: bigint;
   /** CBIR ID of the image used for the search. */
   id: string;
 }
@@ -105,7 +105,7 @@ export interface SearchQuery {
   /** Rule for filtering search results and determines whether any documents should be excluded. */
   familyMode?: SearchQueryFamilyMode | undefined;
   /** The number of a requested page with search results */
-  page?: string | undefined;
+  page?: bigint | undefined;
   /** Typos autocorrections mode */
   fixTypoMode?: SearchQueryFixTypoMode | undefined;
 }
@@ -156,7 +156,7 @@ export interface SearchImageSearchRequest {
   /** Searching for images on a particular website only. */
   site?: string | undefined;
   /** Number of results per search result page. */
-  docsOnPage?: string | undefined;
+  docsOnPage?: bigint | undefined;
   /** ID of the folder. */
   folderId?: string | undefined;
   /** User-Agent request header value. */
@@ -211,7 +211,7 @@ function __c0(j: number): any {
           url: S.optional(S.String),
           data: S.optional(S.String),
           id: S.optional(S.String),
-          page: S.optional(S.String),
+          page: S.optional(S.BigInt.pipe(T.BigIntString())),
           familyMode: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -225,14 +225,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          format: S.String,
-          width: S.String,
-          height: S.String,
-          passage: S.String,
-          host: S.String,
-          pageTitle: S.String,
-          pageUrl: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          format: S.String.pipe(S.withDecodingDefaultKey("IMAGE_FORMAT_UNSPECIFIED")),
+          width: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          height: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          passage: S.String.pipe(S.withDecodingDefaultKey("")),
+          host: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageTitle: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ImageSearchByImageResponseImageInfo" });
     case 2:
@@ -240,10 +240,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          images: __S(2, __c0, 2),
-          page: S.String,
-          maxPage: S.String,
-          id: S.String,
+          images: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          page: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxPage: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchByImageResponse" });
   }
@@ -256,7 +256,7 @@ function __c1(j: number): any {
           searchType: S.optional(S.String),
           queryText: S.optional(S.String),
           familyMode: S.optional(S.String),
-          page: S.optional(S.String),
+          page: S.optional(S.BigInt.pipe(T.BigIntString())),
           fixTypoMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchQuery" });
@@ -275,7 +275,7 @@ function __c1(j: number): any {
           query: S.optional(__S(4, __c1, 0)),
           imageSpec: S.optional(__S(5, __c1, 1)),
           site: S.optional(S.String),
-          docsOnPage: S.optional(S.String),
+          docsOnPage: S.optional(S.BigInt.pipe(T.BigIntString())),
           folderId: S.optional(S.String),
           userAgent: S.optional(S.String),
         }).pipe(
@@ -290,7 +290,7 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rawData: S.String,
+          rawData: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchImageSearchResponse" });
   }

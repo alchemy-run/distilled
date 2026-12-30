@@ -222,6 +222,7 @@ export interface EndpointGetInfoResponseEndpointInfoSummary {
   modelPath: string;
   /** Model name to send in requests to the endpoint. */
   modelName: string;
+  activeDeploymentId: string;
 }
 export interface EndpointGetInfoResponseEndpointHandleMetadata {
   appId: string;
@@ -291,6 +292,7 @@ export type AppState =
   | "APP_STATE_DISABLED"
   | "APP_STATE_DETACHED_DISCONNECTED"
   | "APP_STATE_DERIVED"
+  | "APP_STATE_UNDEPLOYED"
   | (string & {});
 export type EndpointProvisioningStatus =
   | "ENDPOINT_PROVISIONING_STATUS_UNSPECIFIED"
@@ -609,6 +611,7 @@ function __c4(j: number): any {
           volumeId: S.String,
           modelPath: S.String,
           modelName: S.String,
+          activeDeploymentId: S.String,
         }),
       ).annotate({ identifier: "EndpointGetInfoResponseEndpointInfoSummary" });
     case 2:

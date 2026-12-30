@@ -104,7 +104,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -120,32 +120,32 @@ export type GetItemsProjectionEnum = "DRAFT" | "PUBLISHED";
 export interface GetItemsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Unique identifier representing the Chrome App, Chrome Extension, or the Chrome Theme. */
-  itemId: string;
   /** Determines which subset of the item information to return. */
   projection?: GetItemsProjectionEnum | (string & {}) | undefined;
+  /** Unique identifier representing the Chrome App, Chrome Extension, or the Chrome Theme. */
+  itemId: string;
 }
 /** Error of the item */
 export interface ItemError {
-  /** The human-readable detail message of the error. */
-  error_detail?: string | undefined;
   /** The error code. */
   error_code?: string | undefined;
+  /** The human-readable detail message of the error. */
+  error_detail?: string | undefined;
 }
 export type ItemErrorList = Array<ItemError>;
 export interface Item {
-  /** Detail human-readable status of the operation, in English only. Same error messages are displayed when you upload your app to the Chrome Web Store. */
-  itemError?: ItemErrorList | undefined;
+  /** Unique ID of the item. */
+  id?: string | undefined;
   /** Status of the operation. Possible values are: - \"FAILURE\" - \"IN_PROGRESS\" - \"NOT_FOUND\" - \"SUCCESS\" */
   uploadState?: string | undefined;
-  /** Public key of this item. */
-  publicKey?: string | undefined;
   /** Identifies this resource as an Item. Value: the fixed string "chromewebstore#item". */
   kind?: string | undefined;
   /** The CRX version of the item. If the projection is draft, then it is the draft's CRX version. */
   crxVersion?: string | undefined;
-  /** Unique ID of the item. */
-  id?: string | undefined;
+  /** Public key of this item. */
+  publicKey?: string | undefined;
+  /** Detail human-readable status of the operation, in English only. Same error messages are displayed when you upload your app to the Chrome Web Store. */
+  itemError?: ItemErrorList | undefined;
 }
 export interface InsertItemsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -158,16 +158,16 @@ export interface InsertItemsRequest {
   mediaContentType?: string | undefined;
 }
 export interface PublishRequest {
-  /** Optional. The caller request to exempt the review and directly publish because the update is within the list that we can automatically validate. The API will check if the exemption can be granted using real time data. */
-  reviewExemption?: boolean | undefined;
-  /** The target deploy percentage of the item. It's only useful for items with big user base. */
-  deployPercentage?: number | undefined;
   /** The publish target of this publish operation. This is the same as using publishTarget as a URL query parameter. The string value can either be target="trustedTesters" or target="default". The default value, if none is supplied, is target="default". Recommended usage is to use the URL query parameter to specificy the value. */
   target?: string | undefined;
+  /** The target deploy percentage of the item. It's only useful for items with big user base. */
+  deployPercentage?: number | undefined;
+  /** Optional. The caller request to exempt the review and directly publish because the update is within the list that we can automatically validate. The API will check if the exemption can be granted using real time data. */
+  reviewExemption?: boolean | undefined;
 }
 export interface PublishItemsRequest extends Omit<
   PublishRequest,
-  "reviewExemption" | "deployPercentage"
+  "deployPercentage" | "reviewExemption"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -175,21 +175,21 @@ export interface PublishItemsRequest extends Omit<
   itemId: string;
   /** Optional. The caller request to exempt the review and directly publish because the update is within the list that we can automatically validate. The API will check if the exemption can be granted using real time data. */
   reviewExemption?: boolean | undefined;
-  /** The deploy percentage you want to set for your item. Valid values are [0, 100]. If set to any number less than 100, only that many percentage of users will be allowed to get the update. */
-  deployPercentage?: number | undefined;
   /** Provide defined publishTarget in URL (case sensitive): publishTarget="trustedTesters" or publishTarget="default". Defaults to publishTarget="default". */
   publishTarget?: string | undefined;
+  /** The deploy percentage you want to set for your item. Valid values are [0, 100]. If set to any number less than 100, only that many percentage of users will be allowed to get the update. */
+  deployPercentage?: number | undefined;
 }
 export type StringList = Array<string>;
 export interface Item2 {
-  /** Static string value is always "chromewebstore#item". */
-  kind?: string | undefined;
   /** The ID of this item. */
   item_id?: string | undefined;
   /** Detailed human-comprehensible explanation of the status code above. */
   statusDetail?: StringList | undefined;
   /** The status code of this publish operation. It may contain multiple elements from the following list: NOT_AUTHORIZED, INVALID_DEVELOPER, DEVELOPER_NO_OWNERSHIP, DEVELOPER_SUSPENDED, ITEM_NOT_FOUND, ITEM_PENDING_REVIEW, ITEM_TAKEN_DOWN, PUBLISHER_SUSPENDED. */
   status?: StringList | undefined;
+  /** Static string value is always "chromewebstore#item". */
+  kind?: string | undefined;
 }
 export interface UpdateItemsRequest extends Item {
   /** Selector specifying which fields to include in a partial response. */
@@ -276,8 +276,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          itemId: S.String.pipe(T.Label()),
           projection: S.optional(S.String.pipe(T.Query())),
+          itemId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -293,8 +293,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error_detail: S.optional(S.String),
           error_code: S.optional(S.String),
+          error_detail: S.optional(S.String),
         }),
       ).annotate({ identifier: "ItemError" });
     case 1:
@@ -302,12 +302,12 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          itemError: S.optional(__S(5, __c1, 1)),
+          id: S.optional(S.String),
           uploadState: S.optional(S.String),
-          publicKey: S.optional(S.String),
           kind: S.optional(S.String),
           crxVersion: S.optional(S.String),
-          id: S.optional(S.String),
+          publicKey: S.optional(S.String),
+          itemError: S.optional(__S(5, __c1, 1)),
         }),
       ).annotate({ identifier: "Item" });
   }
@@ -341,9 +341,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reviewExemption: S.optional(S.Boolean),
-          deployPercentage: S.optional(S.Number),
           target: S.optional(S.String),
+          deployPercentage: S.optional(S.Number),
+          reviewExemption: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PublishRequest" });
     case 1:
@@ -354,8 +354,8 @@ function __c3(j: number): any {
             fields: S.optional(S.String.pipe(T.Query())),
             itemId: S.String.pipe(T.Label()),
             reviewExemption: S.optional(S.Boolean.pipe(T.Query())),
-            deployPercentage: S.optional(S.Number.pipe(T.Query())),
             publishTarget: S.optional(S.String.pipe(T.Query())),
+            deployPercentage: S.optional(S.Number.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -370,10 +370,10 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           item_id: S.optional(S.String),
           statusDetail: S.optional(__S(14, __c3, 2)),
           status: S.optional(__S(14, __c3, 2)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Item2" });
   }

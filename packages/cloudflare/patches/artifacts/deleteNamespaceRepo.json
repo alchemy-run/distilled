@@ -1,0 +1,14 @@
+{
+  "description": "Type the errors DeleteNamespaceRepo returns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.artifacts#DeleteNamespaceRepo/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.artifacts#RepoNotFound"
+        }
+      ]
+    }
+  ]
+}

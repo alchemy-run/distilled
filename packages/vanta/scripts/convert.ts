@@ -59,5 +59,7 @@ await runOpenApiConvert({
     namespace: "com.vanta.api",
     serviceName: "Vanta",
     skipDeprecated: true,
+    successStatuses: ["200", "201", "202", "204"],
+    operationNames: { RerunTest: "rerunTest" },
   },
 });

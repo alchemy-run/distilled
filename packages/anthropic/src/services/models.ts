@@ -145,7 +145,6 @@ export interface ModelInfo {
   type: string;
 }
 export type ListModelsRequestLifecycleItem = "active" | "deprecated" | "retired";
-/** Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly. */
 export type ListModelsRequestLifecycleList = Array<ListModelsRequestLifecycleItem | (string & {})>;
 export interface ListModelsRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */

@@ -42,7 +42,7 @@ export class ContainerRegistryBlobNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/errors/0/code": "BLOB_UNKNOWN" } }],
   )
 {
@@ -129,7 +129,7 @@ export class ContainerRegistryManifestNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [
       { body: { "/errors/0/code": "MANIFEST_UNKNOWN" } },
       { body: { "/errors/0/code": "TAG_UNKNOWN" } },
@@ -153,7 +153,7 @@ export class ContainerRegistryRepositoryNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [{ body: { "/errors/0/code": "NAME_UNKNOWN" } }],
   )
 {
@@ -192,7 +192,7 @@ export class ContainerRegistryUploadNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [{ body: { "/errors/0/code": "BLOB_UPLOAD_UNKNOWN" } }],
   )
 {

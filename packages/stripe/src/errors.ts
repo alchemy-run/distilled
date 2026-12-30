@@ -26,8 +26,9 @@ export {
 export type { DefaultErrors } from "@distilled.cloud/core/errors";
 
 import * as Category from "@distilled.cloud/core/category";
-import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, ResponseErrorFields, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import { applyErrorMatchers } from "@distilled.cloud/core/trait";
 
 /**
  * Payment error -- returned when a payment request fails (HTTP 402).
@@ -75,6 +76,22 @@ export class IdempotencyError
     doc_url: /*@__PURE__*/ Schema.optional(Schema.String),
     request_log_url: /*@__PURE__*/ Schema.optional(Schema.String),
   }).pipe(Category.withConflictError) {}
+
+/**
+ * Another request with the same Idempotency-Key is still running (HTTP 409).
+ * Stripe error type: "invalid_request_error", code: "idempotency_key_in_use".
+ * Sending the same request again returns the first one's result once it is
+ * done, so it is retried, with the longer throttling delays: the default ones
+ * end before a typical request does.
+ */
+export class IdempotencyKeyInUse
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<IdempotencyKeyInUse>()("IdempotencyKeyInUse", {
+      message: Schema.String,
+      ...ResponseErrorFields,
+    }).pipe(Category.withConflictError, /*@__PURE__*/ Category.withRetryable({ throttling: true })),
+    [{ status: 409, body: { "/error/code": "idempotency_key_in_use" } }],
+  ) {}
 
 /**
  * Invalid request error -- returned when the request has invalid parameters.
@@ -173,14 +190,16 @@ export class StripeWebhookPayloadParseError
  * The errors declared on the Stripe service: any operation can return them,
  * and every generated operation lists them as its `serviceErrors`. The
  * classes an `error.type` names ({@link CardError}, {@link IdempotencyError},
- * {@link InvalidRequestError}, {@link ApiError}), Stripe's own status
- * classes ({@link PaymentError} for 402, {@link ExternalDependencyFailed}
- * for 424), and each of core's status classes.
+ * {@link InvalidRequestError}, {@link ApiError}), {@link IdempotencyKeyInUse}
+ * for a 409 with that `error.code`, Stripe's own status classes
+ * ({@link PaymentError} for 402, {@link ExternalDependencyFailed} for 424),
+ * and each of core's status classes.
  */
 export const StripeServiceErrors = [
   ...API_ERRORS,
   CardError,
   IdempotencyError,
+  IdempotencyKeyInUse,
   InvalidRequestError,
   ApiError,
   PaymentError,

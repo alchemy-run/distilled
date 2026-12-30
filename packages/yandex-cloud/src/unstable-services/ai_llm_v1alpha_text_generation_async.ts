@@ -34,7 +34,7 @@ export interface GenerationOptions {
   /** Affects creativity and randomness of responses. Should be a double number between 0 (inclusive) and 1 (inclusive). Lower values produce more straightforward responses, while higher values lead to increased creativity and randomness. */
   temperature?: number | undefined;
   /** Sets the maximum limit on the total number of tokens used for both the input prompt and the generated response. Must be greater than zero and not exceed 7400 tokens. */
-  maxTokens?: string | undefined;
+  maxTokens?: bigint | undefined;
 }
 export interface InstructTextGenerationAsyncRequest {
   /** The name or identifier of the model to be used for text generation. Possible value for now: `general`. */
@@ -104,7 +104,7 @@ function __c0(j: number): any {
         S.Struct({
           partialResults: S.optional(S.Boolean),
           temperature: S.optional(S.Number),
-          maxTokens: S.optional(S.String),
+          maxTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GenerationOptions" });
     case 1:
@@ -129,20 +129,20 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(2, __c0, 2),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(3, __c0, 3)),
           response: S.optional(S.Unknown),

@@ -112,7 +112,7 @@ export interface ListAccessKeysRequest {
   /** ID of the service account to list access keys for. To get the service account ID, use a [yandex.cloud.iam.v1.ServiceAccountService.List] request. If not specified, it defaults to the subject that made the request. */
   serviceAccountId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListAccessKeysResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListAccessKeysResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -127,7 +127,7 @@ export interface ListOperationsRequest {
   /** ID of the key to list operations for. */
   accessKeyId: Redacted.Redacted<string>;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListAccessKeyOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListAccessKeyOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -336,7 +336,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessKey: S.optional(__S(4, __c1, 0)),
-          secret: S.String.pipe(T.SensitiveValue({})),
+          secret: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CreateAccessKeyResponse" });
   }
@@ -346,11 +346,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          serviceAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          description: S.String,
-          keyId: S.String,
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
           lastUsedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessKey" });
@@ -380,20 +380,20 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(12, __c3, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(13, __c3, 1)),
           response: S.optional(S.Unknown),
@@ -424,7 +424,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceAccountId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -440,8 +440,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessKeys: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          accessKeys: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessKeysResponse" });
   }
@@ -452,7 +452,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessKeyId: S.String.pipe(T.Label(), T.SensitiveValue({})),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -468,8 +468,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

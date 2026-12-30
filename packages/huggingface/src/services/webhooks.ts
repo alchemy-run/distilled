@@ -80,12 +80,7 @@ export type CreateWebhookRequestJobCase0Flavor =
 export type CreateWebhookRequestJobCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type CreateWebhookRequestJobCase0LabelsMap = { [key: string]: string | undefined };
-export type CreateWebhookRequestJobCase0VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type CreateWebhookRequestJobCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface CreateWebhookRequestJobCase0VolumesItem {
   type: CreateWebhookRequestJobCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -94,12 +89,12 @@ export interface CreateWebhookRequestJobCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type CreateWebhookRequestJobCase0VolumesList =
   Array<CreateWebhookRequestJobCase0VolumesItem>;
 export type CreateWebhookRequestJobCase0ExposePortsList = Array<number>;
@@ -140,7 +135,7 @@ export interface CreateWebhookRequestJobCase0 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookRequestJobCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: CreateWebhookRequestJobCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateWebhookRequestJobCase0Expose | undefined;
@@ -150,6 +145,7 @@ export interface CreateWebhookRequestJobCase0 {
   network?: CreateWebhookRequestJobCase0Network | undefined;
   resourceGroupId?: string | undefined;
 }
+export type CreateWebhookRequestJobCase1SpaceId = "" | (string & {});
 export type CreateWebhookRequestJobCase1ArgumentsList = Array<string>;
 export type CreateWebhookRequestJobCase1CommandList = Array<string>;
 export type CreateWebhookRequestJobCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -187,12 +183,7 @@ export type CreateWebhookRequestJobCase1Flavor =
 export type CreateWebhookRequestJobCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type CreateWebhookRequestJobCase1LabelsMap = { [key: string]: string | undefined };
-export type CreateWebhookRequestJobCase1VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type CreateWebhookRequestJobCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface CreateWebhookRequestJobCase1VolumesItem {
   type: CreateWebhookRequestJobCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -201,12 +192,12 @@ export interface CreateWebhookRequestJobCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type CreateWebhookRequestJobCase1VolumesList =
   Array<CreateWebhookRequestJobCase1VolumesItem>;
 export type CreateWebhookRequestJobCase1ExposePortsList = Array<number>;
@@ -230,7 +221,7 @@ export interface CreateWebhookRequestJobCase1Network {
   aliases?: CreateWebhookRequestJobCase1NetworkAliasesList | undefined;
 }
 export interface CreateWebhookRequestJobCase1 {
-  spaceId?: string | undefined;
+  spaceId?: CreateWebhookRequestJobCase1SpaceId | undefined;
   dockerImage: unknown;
   arguments?: CreateWebhookRequestJobCase1ArgumentsList | undefined;
   command?: CreateWebhookRequestJobCase1CommandList | undefined;
@@ -245,7 +236,7 @@ export interface CreateWebhookRequestJobCase1 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookRequestJobCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: CreateWebhookRequestJobCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateWebhookRequestJobCase1Expose | undefined;
@@ -312,7 +303,6 @@ export type CreateWebhookResponseWebhookJobCase0LabelsMap = { [key: string]: str
 export type CreateWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface CreateWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: CreateWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: CreateWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: CreateWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -322,6 +312,7 @@ export interface CreateWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: CreateWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type CreateWebhookResponseWebhookJobCase1EnvironmentMap = {
@@ -364,7 +355,6 @@ export type CreateWebhookResponseWebhookJobCase1LabelsMap = { [key: string]: str
 export type CreateWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface CreateWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: CreateWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: CreateWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: CreateWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -374,6 +364,7 @@ export interface CreateWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: CreateWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type CreateWebhookResponseWebhookJob =
@@ -466,7 +457,6 @@ export type EnableDisableWebhookResponseWebhookJobCase0LabelsMap = {
 export type EnableDisableWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface EnableDisableWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: EnableDisableWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: EnableDisableWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: EnableDisableWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -476,6 +466,7 @@ export interface EnableDisableWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: EnableDisableWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type EnableDisableWebhookResponseWebhookJobCase1EnvironmentMap = {
@@ -520,7 +511,6 @@ export type EnableDisableWebhookResponseWebhookJobCase1LabelsMap = {
 export type EnableDisableWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface EnableDisableWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: EnableDisableWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: EnableDisableWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: EnableDisableWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -530,6 +520,7 @@ export interface EnableDisableWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: EnableDisableWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type EnableDisableWebhookResponseWebhookJob =
@@ -614,7 +605,6 @@ export type GetWebhookResponseWebhookJobCase0LabelsMap = { [key: string]: string
 export type GetWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface GetWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: GetWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: GetWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: GetWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -624,6 +614,7 @@ export interface GetWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: GetWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type GetWebhookResponseWebhookJobCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -664,7 +655,6 @@ export type GetWebhookResponseWebhookJobCase1LabelsMap = { [key: string]: string
 export type GetWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface GetWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: GetWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: GetWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: GetWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -674,6 +664,7 @@ export interface GetWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: GetWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type GetWebhookResponseWebhookJob =
@@ -756,7 +747,6 @@ export type ListWebhooksResponseBodyItemJobCase0LabelsMap = { [key: string]: str
 export type ListWebhooksResponseBodyItemJobCase0SecretsList = Array<string>;
 export interface ListWebhooksResponseBodyItemJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: ListWebhooksResponseBodyItemJobCase0EnvironmentMap;
   arguments?: ListWebhooksResponseBodyItemJobCase0ArgumentsList | undefined;
   command?: ListWebhooksResponseBodyItemJobCase0CommandList | undefined;
@@ -766,6 +756,7 @@ export interface ListWebhooksResponseBodyItemJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: ListWebhooksResponseBodyItemJobCase0SecretsList | undefined;
 }
 export type ListWebhooksResponseBodyItemJobCase1EnvironmentMap = {
@@ -808,7 +799,6 @@ export type ListWebhooksResponseBodyItemJobCase1LabelsMap = { [key: string]: str
 export type ListWebhooksResponseBodyItemJobCase1SecretsList = Array<string>;
 export interface ListWebhooksResponseBodyItemJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: ListWebhooksResponseBodyItemJobCase1EnvironmentMap;
   arguments?: ListWebhooksResponseBodyItemJobCase1ArgumentsList | undefined;
   command?: ListWebhooksResponseBodyItemJobCase1CommandList | undefined;
@@ -818,6 +808,7 @@ export interface ListWebhooksResponseBodyItemJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: ListWebhooksResponseBodyItemJobCase1SecretsList | undefined;
 }
 export type ListWebhooksResponseBodyItemJob =
@@ -917,12 +908,7 @@ export type UpdateWebhookRequestJobCase0Flavor =
 export type UpdateWebhookRequestJobCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type UpdateWebhookRequestJobCase0LabelsMap = { [key: string]: string | undefined };
-export type UpdateWebhookRequestJobCase0VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type UpdateWebhookRequestJobCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface UpdateWebhookRequestJobCase0VolumesItem {
   type: UpdateWebhookRequestJobCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -931,12 +917,12 @@ export interface UpdateWebhookRequestJobCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type UpdateWebhookRequestJobCase0VolumesList =
   Array<UpdateWebhookRequestJobCase0VolumesItem>;
 export type UpdateWebhookRequestJobCase0ExposePortsList = Array<number>;
@@ -975,7 +961,7 @@ export interface UpdateWebhookRequestJobCase0 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookRequestJobCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: UpdateWebhookRequestJobCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: UpdateWebhookRequestJobCase0Expose | undefined;
@@ -985,6 +971,7 @@ export interface UpdateWebhookRequestJobCase0 {
   network?: UpdateWebhookRequestJobCase0Network | undefined;
   resourceGroupId?: string | undefined;
 }
+export type UpdateWebhookRequestJobCase1SpaceId = "" | (string & {});
 export type UpdateWebhookRequestJobCase1ArgumentsList = Array<string>;
 export type UpdateWebhookRequestJobCase1CommandList = Array<string>;
 export type UpdateWebhookRequestJobCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -1022,12 +1009,7 @@ export type UpdateWebhookRequestJobCase1Flavor =
 export type UpdateWebhookRequestJobCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type UpdateWebhookRequestJobCase1LabelsMap = { [key: string]: string | undefined };
-export type UpdateWebhookRequestJobCase1VolumesItemType =
-  | "bucket"
-  | "model"
-  | "dataset"
-  | "space"
-  | "container-creds";
+export type UpdateWebhookRequestJobCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
 export interface UpdateWebhookRequestJobCase1VolumesItem {
   type: UpdateWebhookRequestJobCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -1036,12 +1018,12 @@ export interface UpdateWebhookRequestJobCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+/** HuggingFace Buckets or Repos to mount in the job container. */
 export type UpdateWebhookRequestJobCase1VolumesList =
   Array<UpdateWebhookRequestJobCase1VolumesItem>;
 export type UpdateWebhookRequestJobCase1ExposePortsList = Array<number>;
@@ -1065,7 +1047,7 @@ export interface UpdateWebhookRequestJobCase1Network {
   aliases?: UpdateWebhookRequestJobCase1NetworkAliasesList | undefined;
 }
 export interface UpdateWebhookRequestJobCase1 {
-  spaceId?: string | undefined;
+  spaceId?: UpdateWebhookRequestJobCase1SpaceId | undefined;
   dockerImage: unknown;
   arguments?: UpdateWebhookRequestJobCase1ArgumentsList | undefined;
   command?: UpdateWebhookRequestJobCase1CommandList | undefined;
@@ -1080,7 +1062,7 @@ export interface UpdateWebhookRequestJobCase1 {
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookRequestJobCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
+  /** HuggingFace Buckets or Repos to mount in the job container. */
   volumes?: UpdateWebhookRequestJobCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: UpdateWebhookRequestJobCase1Expose | undefined;
@@ -1148,7 +1130,6 @@ export type UpdateWebhookResponseWebhookJobCase0LabelsMap = { [key: string]: str
 export type UpdateWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface UpdateWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: UpdateWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: UpdateWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: UpdateWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -1158,6 +1139,7 @@ export interface UpdateWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: UpdateWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type UpdateWebhookResponseWebhookJobCase1EnvironmentMap = {
@@ -1200,7 +1182,6 @@ export type UpdateWebhookResponseWebhookJobCase1LabelsMap = { [key: string]: str
 export type UpdateWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface UpdateWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: UpdateWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: UpdateWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: UpdateWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -1210,6 +1191,7 @@ export interface UpdateWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: UpdateWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type UpdateWebhookResponseWebhookJob =

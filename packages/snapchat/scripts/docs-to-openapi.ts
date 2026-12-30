@@ -17,8 +17,9 @@
  *              in a code block. Example curl commands are not endpoints.
  *   name       the nearest heading above the endpoint that is not a label
  *              such as "HTTP Request" or "Parameters" ("Create a Campaign")
- *   section    that heading up to the next heading of the same or a higher
- *              level; an endpoint's examples are in its section
+ *   section    that heading up to the next heading of a higher level, or of
+ *              the same level that is not a label; an endpoint's examples
+ *              are in its section
  *   parameters the `Parameter` table: rows named in the path are labels,
  *              the others are query parameters of a GET or DELETE
  *   request    the JSON after `-d` (or `-F` fields) in the section's curl
@@ -572,7 +573,10 @@ const operationsOfPage = (page: string, markdown: string): Operation[] => {
     let end = blocks.length;
     for (let i = headingIndex + 1; i < blocks.length; i++) {
       const b = blocks[i]!;
-      if (b.kind === "heading" && b.level <= heading.level) {
+      if (
+        b.kind === "heading" &&
+        (b.level < heading.level || (b.level === heading.level && !LABEL.test(b.text)))
+      ) {
         end = i;
         break;
       }

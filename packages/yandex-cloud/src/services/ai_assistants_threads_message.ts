@@ -76,14 +76,14 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy: ExpirationConfigExpirationPolicy;
-  ttlDays: string;
+  ttlDays: bigint;
 }
 /** Defines a chunking strategy where chunks are created with a fixed maximum chunk size and an overlap between consecutive chunks. */
 export interface StaticChunkingStrategy {
   /** The maximum number of tokens allowed in a single chunk. Constraints: must be within the range [100, 2048]. Default value: 800 */
-  maxChunkSizeTokens: string;
+  maxChunkSizeTokens: bigint;
   /** The number of tokens that should overlap between consecutive chunks. This allows for some context from the previous chunk to be included in the next chunk. Constraints: must be less than or equal to half of `max_chunk_size_tokens`. Default value: 400 */
-  chunkOverlapTokens: string;
+  chunkOverlapTokens: bigint;
 }
 /** Defines a general strategy for chunking text into smaller segments. Currently, only StaticChunkingStrategy is supported. */
 export interface ChunkingStrategy {
@@ -92,9 +92,9 @@ export interface ChunkingStrategy {
 /** Configuration for the NgramTokenizer, which splits text into overlapping character sequences (n-grams) of specified lengths. Example: Input text: `hello` min_gram = 2, max_gram = 3 Generated tokens: * For n = 2 (2-character n-grams): `he`, `el`, `ll`, `lo` * For n = 3 (3-character n-grams): `hel`, `ell`, `llo` Final tokens: `[he, el, ll, lo, hel, ell, llo]` */
 export interface NgramTokenizer {
   /** Minimum length of characters in a gram. Defaults to 3 */
-  minGram?: string | undefined;
+  minGram?: bigint | undefined;
   /** Maximum length of characters in a gram. Defaults to 4 */
-  maxGram?: string | undefined;
+  maxGram?: bigint | undefined;
 }
 /** A standard tokenizer that splits text on word boundaries and removes punctuation. It follows the Unicode Text Segmentation rules as specified in Unicode Standard Annex #29. Example: Input text: `Hello, world! How are you?` Output tokens: `[Hello, world, How, are, you]` */
 export interface StandardTokenizer {}
@@ -146,7 +146,7 @@ export interface MeanCombinationStrategy {
 /** https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf */
 export interface ReciprocalRankFusionCombinationStrategy {
   /** The parameter k for RRFscore. Default is 60 */
-  k?: string | undefined;
+  k?: bigint | undefined;
 }
 /** Combination strategy for merging rankings from different indices */
 export interface CombinationStrategy {
@@ -357,8 +357,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          role: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          role: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Author" });
     case 1:
@@ -366,7 +366,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
+          content: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Text" });
     case 3:
@@ -380,21 +380,23 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(36, __c1, 4)),
+          content: S.optional(__S(36, __c1, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MessageContent" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          expirationPolicy: S.String,
-          ttlDays: S.String,
+          expirationPolicy: S.String.pipe(
+            S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
+          ),
+          ttlDays: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          maxChunkSizeTokens: S.String,
-          chunkOverlapTokens: S.String,
+          maxChunkSizeTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          chunkOverlapTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StaticChunkingStrategy" });
     case 8:
@@ -406,8 +408,8 @@ function __c1(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          minGram: S.optional(S.String),
-          maxGram: S.optional(S.String),
+          minGram: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxGram: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NgramTokenizer" });
     case 10:
@@ -425,8 +427,8 @@ function __c1(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          docEmbedderUri: S.String,
-          queryEmbedderUri: S.String,
+          docEmbedderUri: S.String.pipe(S.withDecodingDefaultKey("")),
+          queryEmbedderUri: S.String.pipe(S.withDecodingDefaultKey("")),
           chunkingStrategy: S.optional(__S(40, __c1, 8)),
         }),
       ).annotate({ identifier: "VectorSearchIndex" });
@@ -435,14 +437,16 @@ function __c1(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          meanEvaluationTechnique: S.String,
-          weights: __S(45, __c1, 13),
+          meanEvaluationTechnique: S.String.pipe(
+            S.withDecodingDefaultKey("MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"),
+          ),
+          weights: __S(45, __c1, 13).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MeanCombinationStrategy" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          k: S.optional(S.String),
+          k: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReciprocalRankFusionCombinationStrategy" });
     case 16:
@@ -458,24 +462,26 @@ function __c1(j: number): any {
           textSearchIndex: S.optional(__S(43, __c1, 11)),
           vectorSearchIndex: S.optional(__S(44, __c1, 12)),
           chunkingStrategy: S.optional(__S(40, __c1, 8)),
-          normalizationStrategy: S.String,
+          normalizationStrategy: S.String.pipe(
+            S.withDecodingDefaultKey("NORMALIZATION_STRATEGY_UNSPECIFIED"),
+          ),
           combinationStrategy: S.optional(__S(48, __c1, 16)),
         }),
       ).annotate({ identifier: "HybridSearchIndex" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(38, __c1, 6)),
           expiresAt: S.optional(S.String),
-          labels: __S(33, __c1, 1),
+          labels: __S(33, __c1, 1).pipe(S.withDecodingDefaultKey({})),
           textSearchIndex: S.optional(__S(43, __c1, 11)),
           vectorSearchIndex: S.optional(__S(44, __c1, 12)),
           hybridSearchIndex: S.optional(__S(49, __c1, 17)),
@@ -484,24 +490,24 @@ function __c1(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          mimeType: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          mimeType: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(38, __c1, 6)),
           expiresAt: S.optional(S.String),
-          labels: __S(33, __c1, 1),
+          labels: __S(33, __c1, 1).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "File" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          content: __S(36, __c1, 4),
+          content: __S(36, __c1, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChunkContent" });
     case 21:
@@ -523,7 +529,7 @@ function __c1(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          sources: __S(55, __c1, 23),
+          sources: __S(55, __c1, 23).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Citation" });
     case 25:
@@ -531,15 +537,15 @@ function __c1(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          threadId: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          threadId: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           author: S.optional(__S(32, __c1, 0)),
-          labels: __S(33, __c1, 1),
+          labels: __S(33, __c1, 1).pipe(S.withDecodingDefaultKey({})),
           content: S.optional(__S(37, __c1, 5)),
-          status: S.String,
-          citations: __S(57, __c1, 25),
+          status: S.String.pipe(S.withDecodingDefaultKey("MESSAGE_STATUS_UNSPECIFIED")),
+          citations: __S(57, __c1, 25).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CreateMessageResponse" });
   }

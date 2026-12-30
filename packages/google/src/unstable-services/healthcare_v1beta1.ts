@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -117,12 +117,12 @@ export class NotFound
 
 /** Activates the latest revision of the specified Consent by committing a new revision with `state` updated to `ACTIVE`. If the latest revision of the given Consent is in the `ACTIVE` state, no new revision is committed. A FAILED_PRECONDITION error occurs if the latest revision of the given consent is in the `REJECTED` or `REVOKED` state. */
 export interface ActivateConsentRequest {
+  /** Required. The resource name of the Consent artifact that contains documentation of the user's consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`. If the draft Consent had a Consent artifact, this Consent artifact overwrites it. */
+  consentArtifact?: string | undefined;
   /** The time to live for this Consent from when it is marked as active. */
   ttl?: string | undefined;
   /** Timestamp in UTC of when this Consent is considered expired. */
   expireTime?: string | undefined;
-  /** Required. The resource name of the Consent artifact that contains documentation of the user's consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`. If the draft Consent had a Consent artifact, this Consent artifact overwrites it. */
-  consentArtifact?: string | undefined;
 }
 export interface ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest extends ActivateConsentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -130,23 +130,16 @@ export interface ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest e
   /** Required. The resource name of the Consent to activate, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. An INVALID_ARGUMENT error occurs if `revision_id` is specified in the name. */
   name: string;
 }
-export type ConsentStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "ARCHIVED"
-  | "REVOKED"
-  | "DRAFT"
-  | "REJECTED";
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
 }
 export type StringList = Array<string>;
 /** An attribute value for a Consent or User data mapping. Each Attribute must have a corresponding AttributeDefinition in the consent store that defines the default and allowed values. */
@@ -167,28 +160,35 @@ export interface GoogleCloudHealthcareV1beta1ConsentPolicy {
 export type GoogleCloudHealthcareV1beta1ConsentPolicyList =
   Array<GoogleCloudHealthcareV1beta1ConsentPolicy>;
 export type StringMap = { [key: string]: string | undefined };
+export type ConsentStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "ARCHIVED"
+  | "REVOKED"
+  | "DRAFT"
+  | "REJECTED";
 /** Represents a user's consent. */
 export interface Consent {
-  /** Identifier. Resource name of the Consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. Cannot be changed after creation. */
-  name?: string | undefined;
   /** Output only. The revision ID of the Consent. The format is an 8-character hexadecimal string. Refer to a specific revision of a Consent by appending `@{revision_id}` to the Consent's resource name. */
   revisionId?: string | undefined;
+  /** Input only. The time to live for this Consent from when it is created. */
+  ttl?: string | undefined;
+  /** Timestamp in UTC of when this Consent is considered expired. */
+  expireTime?: string | undefined;
+  /** Identifier. Resource name of the Consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. Cannot be changed after creation. */
+  name?: string | undefined;
+  /** Optional. Represents a user's consent in terms of the resources that can be accessed and under what conditions. */
+  policies?: GoogleCloudHealthcareV1beta1ConsentPolicyList | undefined;
+  /** Output only. The timestamp that the revision was created. */
+  revisionCreateTime?: string | undefined;
   /** Required. The resource name of the Consent artifact that contains proof of the end user's consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`. */
   consentArtifact?: string | undefined;
   /** Required. User's UUID provided by the client. */
   userId?: string | undefined;
-  /** Required. Indicates the current state of this Consent. */
-  state?: ConsentStateEnum | (string & {}) | undefined;
-  /** Timestamp in UTC of when this Consent is considered expired. */
-  expireTime?: string | undefined;
-  /** Input only. The time to live for this Consent from when it is created. */
-  ttl?: string | undefined;
-  /** Optional. Represents a user's consent in terms of the resources that can be accessed and under what conditions. */
-  policies?: GoogleCloudHealthcareV1beta1ConsentPolicyList | undefined;
   /** Optional. User-supplied key-value pairs used to organize Consent resources. Metadata keys must: - be between 1 and 63 characters long - have a UTF-8 encoding of maximum 128 bytes - begin with a letter - consist of up to 63 characters including lowercase letters, numeric characters, underscores, and dashes Metadata values must be: - be between 1 and 63 characters long - have a UTF-8 encoding of maximum 128 bytes - consist of up to 63 characters including lowercase letters, numeric characters, underscores, and dashes No more than 64 metadata entries can be associated with a given consent. */
   metadata?: StringMap | undefined;
-  /** Output only. The timestamp that the revision was created. */
-  revisionCreateTime?: string | undefined;
+  /** Required. Indicates the current state of this Consent. */
+  state?: ConsentStateEnum | (string & {}) | undefined;
 }
 export type AnalyzeEntitiesRequestAlternativeOutputFormatEnum =
   | "ALTERNATIVE_OUTPUT_FORMAT_UNSPECIFIED"
@@ -207,10 +207,10 @@ export interface AnalyzeEntitiesRequest {
     | AnalyzeEntitiesRequestAlternativeOutputFormatEnum
     | (string & {})
     | undefined;
-  /** A list of licensed vocabularies to use in the request, in addition to the default unlicensed vocabularies. */
-  licensedVocabularies?: AnalyzeEntitiesRequestLicensedVocabulariesItemEnumList | undefined;
   /** document_content is a document to be annotated. */
   documentContent?: string | undefined;
+  /** A list of licensed vocabularies to use in the request, in addition to the default unlicensed vocabularies. */
+  licensedVocabularies?: AnalyzeEntitiesRequestLicensedVocabulariesItemEnumList | undefined;
 }
 export interface AnalyzeEntitiesProjectsLocationsServicesNlpRequest extends AnalyzeEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -218,79 +218,79 @@ export interface AnalyzeEntitiesProjectsLocationsServicesNlpRequest extends Anal
   /** The resource name of the service of the form: "projects/{project_id}/locations/{location_id}/services/nlp". */
   nlpService: string;
 }
+/** Defines directed relationship from one entity mention to another. */
+export interface EntityMentionRelationship {
+  /** The model's confidence in this annotation. A number between 0 and 1. */
+  confidence?: number | undefined;
+  /** object_id is the id of the object entity mention. */
+  objectId?: string | undefined;
+  /** subject_id is the id of the subject entity mention. */
+  subjectId?: string | undefined;
+}
+export type EntityMentionRelationshipList = Array<EntityMentionRelationship>;
+/** A span of text in the provided document. */
+export interface TextSpan {
+  /** The unicode codepoint index of the beginning of this span. */
+  beginOffset?: number | undefined;
+  /** The original text contained in this span. */
+  content?: string | undefined;
+}
 /** A feature of an entity mention. */
 export interface Feature {
-  /** The model's confidence in this feature annotation. A number between 0 and 1. */
-  confidence?: number | undefined;
   /** The value of this feature annotation. Its range depends on the type of the feature. */
   value?: string | undefined;
+  /** The model's confidence in this feature annotation. A number between 0 and 1. */
+  confidence?: number | undefined;
 }
-export type FeatureList = Array<Feature>;
 /** EntityMentions can be linked to multiple entities using a LinkedEntity message lets us add other fields, e.g. confidence. */
 export interface LinkedEntity {
   /** entity_id is a concept unique identifier. These are prefixed by a string that identifies the entity coding system, followed by the unique identifier within that system. For example, "UMLS/C0000970". This also supports ad hoc entities, which are formed by normalizing entity mention content. */
   entityId?: string | undefined;
 }
 export type LinkedEntityList = Array<LinkedEntity>;
-/** A span of text in the provided document. */
-export interface TextSpan {
-  /** The original text contained in this span. */
-  content?: string | undefined;
-  /** The unicode codepoint index of the beginning of this span. */
-  beginOffset?: number | undefined;
-}
+export type FeatureList = Array<Feature>;
 /** An entity mention in the document. */
 export interface EntityMention {
-  /** The certainty assessment of the entity mention. Its value is one of: LIKELY, SOMEWHAT_LIKELY, UNCERTAIN, SOMEWHAT_UNLIKELY, UNLIKELY, CONDITIONAL */
-  certaintyAssessment?: Feature | undefined;
-  /** Additional information about the entity mention. For example, for an entity mention of type `DATE` this can be its more specific date types from the following list: `ADMISSION_DATE`, `CONSULTATION_DATE`, `DISCHARGE_DATE`, `SERVICE_DATE`, `VISIT_DATE`, `DIAGNOSIS_DATE`, `MED_STARTED_DATE`, `MED_ENDED_DATE`, `NOTE_DATE`, `PROCEDURE_DATE`, `RADIATION_STARTED_DATE`, `RADIATION_ENDED_DATE`, `STAGE_DATE` */
-  additionalInfo?: FeatureList | undefined;
-  /** The subject this entity mention relates to. Its value is one of: PATIENT, FAMILY_MEMBER, OTHER */
-  subject?: Feature | undefined;
-  /** mention_id uniquely identifies each entity mention in a single response. */
-  mentionId?: string | undefined;
-  /** linked_entities are candidate ontological concepts that this entity mention may refer to. They are sorted by decreasing confidence. */
-  linkedEntities?: LinkedEntityList | undefined;
-  /** How this entity mention relates to the subject temporally. Its value is one of: CURRENT, CLINICAL_HISTORY, FAMILY_HISTORY, UPCOMING, ALLERGY */
-  temporalAssessment?: Feature | undefined;
-  /** The semantic type of the entity: UNKNOWN_ENTITY_TYPE, ALONE, ANATOMICAL_STRUCTURE, ASSISTED_LIVING, BF_RESULT, BM_RESULT, BM_UNIT, BM_VALUE, BODY_FUNCTION, BODY_MEASUREMENT, COMPLIANT, DOESNOT_FOLLOWUP, FAMILY, FOLLOWSUP, LABORATORY_DATA, LAB_RESULT, LAB_UNIT, LAB_VALUE, MEDICAL_DEVICE, MEDICINE, MED_DOSE, MED_DURATION, MED_FORM, MED_FREQUENCY, MED_ROUTE, MED_STATUS, MED_STRENGTH, MED_TOTALDOSE, MED_UNIT, NON_COMPLIANT, OTHER_LIVINGSTATUS, PROBLEM, PROCEDURE, PROCEDURE_RESULT, PROC_METHOD, REASON_FOR_NONCOMPLIANCE, SEVERITY, SUBSTANCE_ABUSE, UNCLEAR_FOLLOWUP. */
-  type?: string | undefined;
-  /** The model's confidence in this entity mention annotation. A number between 0 and 1. */
-  confidence?: number | undefined;
   /** text is the location of the entity mention in the document. */
   text?: TextSpan | undefined;
-}
-export type EntityMentionList = Array<EntityMention>;
-/** Defines directed relationship from one entity mention to another. */
-export interface EntityMentionRelationship {
-  /** object_id is the id of the object entity mention. */
-  objectId?: string | undefined;
-  /** subject_id is the id of the subject entity mention. */
-  subjectId?: string | undefined;
-  /** The model's confidence in this annotation. A number between 0 and 1. */
+  /** How this entity mention relates to the subject temporally. Its value is one of: CURRENT, CLINICAL_HISTORY, FAMILY_HISTORY, UPCOMING, ALLERGY */
+  temporalAssessment?: Feature | undefined;
+  /** The certainty assessment of the entity mention. Its value is one of: LIKELY, SOMEWHAT_LIKELY, UNCERTAIN, SOMEWHAT_UNLIKELY, UNLIKELY, CONDITIONAL */
+  certaintyAssessment?: Feature | undefined;
+  /** linked_entities are candidate ontological concepts that this entity mention may refer to. They are sorted by decreasing confidence. */
+  linkedEntities?: LinkedEntityList | undefined;
+  /** Additional information about the entity mention. For example, for an entity mention of type `DATE` this can be its more specific date types from the following list: `ADMISSION_DATE`, `CONSULTATION_DATE`, `DISCHARGE_DATE`, `SERVICE_DATE`, `VISIT_DATE`, `DIAGNOSIS_DATE`, `MED_STARTED_DATE`, `MED_ENDED_DATE`, `NOTE_DATE`, `PROCEDURE_DATE`, `RADIATION_STARTED_DATE`, `RADIATION_ENDED_DATE`, `STAGE_DATE` */
+  additionalInfo?: FeatureList | undefined;
+  /** mention_id uniquely identifies each entity mention in a single response. */
+  mentionId?: string | undefined;
+  /** The semantic type of the entity: UNKNOWN_ENTITY_TYPE, ALONE, ANATOMICAL_STRUCTURE, ASSISTED_LIVING, BF_RESULT, BM_RESULT, BM_UNIT, BM_VALUE, BODY_FUNCTION, BODY_MEASUREMENT, COMPLIANT, DOESNOT_FOLLOWUP, FAMILY, FOLLOWSUP, LABORATORY_DATA, LAB_RESULT, LAB_UNIT, LAB_VALUE, MEDICAL_DEVICE, MEDICINE, MED_DOSE, MED_DURATION, MED_FORM, MED_FREQUENCY, MED_ROUTE, MED_STATUS, MED_STRENGTH, MED_TOTALDOSE, MED_UNIT, NON_COMPLIANT, OTHER_LIVINGSTATUS, PROBLEM, PROCEDURE, PROCEDURE_RESULT, PROC_METHOD, REASON_FOR_NONCOMPLIANCE, SEVERITY, SUBSTANCE_ABUSE, UNCLEAR_FOLLOWUP. */
+  type?: string | undefined;
+  /** The subject this entity mention relates to. Its value is one of: PATIENT, FAMILY_MEMBER, OTHER */
+  subject?: Feature | undefined;
+  /** The model's confidence in this entity mention annotation. A number between 0 and 1. */
   confidence?: number | undefined;
 }
-export type EntityMentionRelationshipList = Array<EntityMentionRelationship>;
+export type EntityMentionList = Array<EntityMention>;
 /** The candidate entities that an entity mention could link to. */
 export interface Entity {
   /** entity_id is a first class field entity_id uniquely identifies this concept and its meta-vocabulary. For example, "UMLS/C0000970". */
   entityId?: string | undefined;
-  /** Vocabulary codes are first-class fields and differentiated from the concept unique identifier (entity_id). vocabulary_codes contains the representation of this concept in particular vocabularies, such as ICD-10, SNOMED-CT and RxNORM. These are prefixed by the name of the vocabulary, followed by the unique code within that vocabulary. For example, "RXNORM/A10334543". */
-  vocabularyCodes?: StringList | undefined;
   /** preferred_term is the preferred term for this concept. For example, "Acetaminophen". For ad hoc entities formed by normalization, this is the most popular unnormalized string. */
   preferredTerm?: string | undefined;
+  /** Vocabulary codes are first-class fields and differentiated from the concept unique identifier (entity_id). vocabulary_codes contains the representation of this concept in particular vocabularies, such as ICD-10, SNOMED-CT and RxNORM. These are prefixed by the name of the vocabulary, followed by the unique code within that vocabulary. For example, "RXNORM/A10334543". */
+  vocabularyCodes?: StringList | undefined;
 }
 export type EntityList = Array<Entity>;
 /** Includes recognized entity mentions and relationships between them. */
 export interface AnalyzeEntitiesResponse {
-  /** The `entity_mentions` field contains all the annotated medical entities that were mentioned in the provided document. */
-  entityMentions?: EntityMentionList | undefined;
   /** relationships contains all the binary relationships that were identified between entity mentions within the provided document. */
   relationships?: EntityMentionRelationshipList | undefined;
-  /** The FHIR bundle ([`R4`](http://hl7.org/fhir/R4/bundle.html)) that includes all the entities, the entity mentions, and the relationships in JSON format. */
-  fhirBundle?: string | undefined;
+  /** The `entity_mentions` field contains all the annotated medical entities that were mentioned in the provided document. */
+  entityMentions?: EntityMentionList | undefined;
   /** The union of all the candidate entities that the entity_mentions in this response could link to. These are UMLS concepts or normalized mention content. */
   entities?: EntityList | undefined;
+  /** The FHIR bundle ([`R4`](http://hl7.org/fhir/R4/bundle.html)) that includes all the entities, the entity mentions, and the relationships in JSON format. */
+  fhirBundle?: string | undefined;
 }
 /** List of admin Consent resources to be applied. */
 export interface AdminConsents {
@@ -314,25 +314,30 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
+}
+/** Apply consents given by a list of patients. */
+export interface PatientScope {
+  /** Optional. The list of patient IDs whose Consent resources will be enforced. At most 10,000 patients can be specified. An empty list is equivalent to all patients (meaning the entire FHIR store). */
+  patientIds?: StringList | undefined;
 }
 /** Apply consents given by patients whose most recent consent changes are in the time range. Note that after identifying these patients, the server applies all Consent resources given by those patients, not just the Consent resources within the timestamp in the range. */
 export interface TimeRange {
@@ -341,19 +346,14 @@ export interface TimeRange {
   /** Optional. The latest consent change time, in format YYYY-MM-DDThh:mm:ss.sss+zz:zz If not specified, the system uses the time when ApplyConsents was called. */
   end?: string | undefined;
 }
-/** Apply consents given by a list of patients. */
-export interface PatientScope {
-  /** Optional. The list of patient IDs whose Consent resources will be enforced. At most 10,000 patients can be specified. An empty list is equivalent to all patients (meaning the entire FHIR store). */
-  patientIds?: StringList | undefined;
-}
 /** Request to apply the Consent resources for the specified FHIR store. */
 export interface ApplyConsentsRequest {
-  /** Optional. If true, the method only validates Consent resources to make sure they are supported. When the operation completes, ApplyConsentsResponse is returned where `consent_apply_success` and `consent_apply_failure` indicate supported and unsupported (or invalid) Consent resources, respectively. Otherwise, the method propagates the aggregate consensual information to the patient's resources. Upon success, `affected_resources` in the ApplyConsentsResponse indicates the number of resources that may have consensual access changed. */
-  validateOnly?: boolean | undefined;
-  /** Optional. Scope down to patients whose most recent consent changes are in the time range. Can only be used with a versioning store (i.e. when disable_resource_versioning is set to false). */
-  timeRange?: TimeRange | undefined;
   /** Optional. Scope down to a list of patients. */
   patientScope?: PatientScope | undefined;
+  /** Optional. Scope down to patients whose most recent consent changes are in the time range. Can only be used with a versioning store (i.e. when disable_resource_versioning is set to false). */
+  timeRange?: TimeRange | undefined;
+  /** Optional. If true, the method only validates Consent resources to make sure they are supported. When the operation completes, ApplyConsentsResponse is returned where `consent_apply_success` and `consent_apply_failure` indicate supported and unsupported (or invalid) Consent resources, respectively. Otherwise, the method propagates the aggregate consensual information to the patient's resources. Upon success, `affected_resources` in the ApplyConsentsResponse indicates the number of resources that may have consensual access changed. */
+  validateOnly?: boolean | undefined;
 }
 export interface ApplyConsentsProjectsLocationsDatasetsFhirStoresRequest extends ApplyConsentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -390,6 +390,13 @@ export interface BatchGetProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
   /** Required. Name of the HL7v2 store to retrieve messages from, in the format: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7v2Stores/{hl7v2_store_id}`. */
   parent: string;
 }
+/** The content of an HL7v2 message in a structured format as specified by a schema. */
+export interface SchematizedData {
+  /** JSON output of the parser. */
+  data?: string | undefined;
+  /** The error output of the parser. */
+  error?: string | undefined;
+}
 /** A patient identifier and associated type. */
 export interface PatientId {
   /** ID type. For example, MRN or NHS. */
@@ -398,21 +405,14 @@ export interface PatientId {
   value?: string | undefined;
 }
 export type PatientIdList = Array<PatientId>;
-/** The content of an HL7v2 message in a structured format as specified by a schema. */
-export interface SchematizedData {
-  /** The error output of the parser. */
-  error?: string | undefined;
-  /** JSON output of the parser. */
-  data?: string | undefined;
-}
 /** A segment in a structured format. */
 export interface Segment {
+  /** Set ID for segments that can be in a set. This can be empty if it's missing or isn't applicable. */
+  setId?: string | undefined;
   /** A mapping from the positional location to the value. The key string uses zero-based indexes separated by dots to identify Fields, components and sub-components. A bracket notation is also used to identify different instances of a repeated field. Regex for key: (\d+)(\[\d+\])?(.\d+)?(.\d+)? Examples of (key, value) pairs: * (0.1, "hemoglobin") denotes that the first component of Field 0 has the value "hemoglobin". * (1.1.2, "CBC") denotes that the second sub-component of the first component of Field 1 has the value "CBC". * (1[0].1, "HbA1c") denotes that the first component of the first Instance of Field 1, which is repeated, has the value "HbA1c". */
   fields?: StringMap | undefined;
   /** A string that indicates the type of segment. For example, EVN or PID. */
   segmentId?: string | undefined;
-  /** Set ID for segments that can be in a set. This can be empty if it's missing or isn't applicable. */
-  setId?: string | undefined;
 }
 export type SegmentList = Array<Segment>;
 /** The content of an HL7v2 message in a structured format. */
@@ -421,26 +421,26 @@ export interface ParsedData {
 }
 /** A complete HL7v2 message. See [Introduction to HL7 Standards] (https://www.hl7.org/implement/standards/index.cfm?ref=common) for details on the standard. */
 export interface Message {
-  /** The hospital that this message came from. MSH-4. */
-  sendFacility?: string | undefined;
+  /** Output only. The datetime when the message was created. Set by the server. */
+  createTime?: string | undefined;
+  /** The parsed version of the raw message data schematized according to this store's schemas and type definitions. */
+  schematizedData?: SchematizedData | undefined;
+  /** User-supplied key-value pairs used to organize HL7v2 stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
+  labels?: StringMap | undefined;
+  /** All patient IDs listed in the PID-2, PID-3, and PID-4 segments of this message. */
+  patientIds?: PatientIdList | undefined;
+  /** Output only. The parsed version of the raw message data. */
+  parsedData?: ParsedData | undefined;
   /** Output only. Resource name of the Message, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7V2Stores/{hl7_v2_store_id}/messages/{message_id}`. Assigned by the server. */
   name?: string | undefined;
   /** Required. Raw message bytes. */
   data?: string | undefined;
-  /** All patient IDs listed in the PID-2, PID-3, and PID-4 segments of this message. */
-  patientIds?: PatientIdList | undefined;
-  /** The message type for this message. MSH-9.1. */
-  messageType?: string | undefined;
-  /** Output only. The datetime when the message was created. Set by the server. */
-  createTime?: string | undefined;
+  /** The hospital that this message came from. MSH-4. */
+  sendFacility?: string | undefined;
   /** The datetime the sending application sent this message. MSH-7. */
   sendTime?: string | undefined;
-  /** The parsed version of the raw message data schematized according to this store's schemas and type definitions. */
-  schematizedData?: SchematizedData | undefined;
-  /** Output only. The parsed version of the raw message data. */
-  parsedData?: ParsedData | undefined;
-  /** User-supplied key-value pairs used to organize HL7v2 stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
-  labels?: StringMap | undefined;
+  /** The message type for this message. MSH-9.1. */
+  messageType?: string | undefined;
 }
 export type MessageList = Array<Message>;
 /** Gets multiple messages in a specified HL7v2 store. */
@@ -456,17 +456,12 @@ export interface Binary_vreadProjectsLocationsDatasetsFhirStoresFhirRequest {
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
+  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
+  extensions?: DocumentMapList | undefined;
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
   /** The HTTP request/response body as raw binary. */
   data?: string | undefined;
-  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
-  extensions?: DocumentMapList | undefined;
-}
-/** Specifies the configuration for importing data from Cloud Storage. */
-export interface GoogleCloudHealthcareV1beta1FhirGcsSource {
-  /** Required. Points to a Cloud Storage URI containing file(s) to import. The URI must be in the following format: `gs://{bucket_id}/{object_id}`. The URI can include wildcards in `object_id` and thus identify multiple files. Supported wildcards: * `*` to match 0 or more non-separator characters * `**` to match 0 or more characters (including separators). Must be used at the end of a path and with no other wildcards in the path. Can also be used with a file extension (such as .ndjson), which imports all files with the extension in the specified directory and its sub-directories. For example, `gs://my-bucket/my-directory/**.ndjson` imports all files with `.ndjson` extensions in `my-directory/` and its sub-directories. * `?` to match 1 character Files matching the wildcard are expected to contain content only, no metadata. */
-  uri?: string | undefined;
 }
 /** The configuration for exporting to Cloud Storage. */
 export interface GoogleCloudHealthcareV1beta1FhirGcsDestination {
@@ -478,20 +473,25 @@ export type BulkDeleteResourcesRequestVersionConfigEnum =
   | "ALL"
   | "CURRENT_ONLY"
   | "HISTORY_ONLY";
+/** Specifies the configuration for importing data from Cloud Storage. */
+export interface GoogleCloudHealthcareV1beta1FhirGcsSource {
+  /** Required. Points to a Cloud Storage URI containing file(s) to import. The URI must be in the following format: `gs://{bucket_id}/{object_id}`. The URI can include wildcards in `object_id` and thus identify multiple files. Supported wildcards: * `*` to match 0 or more non-separator characters * `**` to match 0 or more characters (including separators). Must be used at the end of a path and with no other wildcards in the path. Can also be used with a file extension (such as .ndjson), which imports all files with the extension in the specified directory and its sub-directories. For example, `gs://my-bucket/my-directory/**.ndjson` imports all files with `.ndjson` extensions in `my-directory/` and its sub-directories. * `?` to match 1 character Files matching the wildcard are expected to contain content only, no metadata. */
+  uri?: string | undefined;
+}
 /** Request to bulk delete FHIR resources. */
 export interface BulkDeleteResourcesRequest {
-  /** Optional. Specifies the Cloud Storage source data location containing the list of resource IDs to delete. Each file inside `gcs_source` must contain newline-delimited strings in the format `{resourceType}/{resourceId}`. This field is mutually exclusive with filter parameters such as `type` and `until`. */
-  gcsSource?: GoogleCloudHealthcareV1beta1FhirGcsSource | undefined;
-  /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) will be deleted. */
-  type?: string | undefined;
   /** Optional. The Cloud Storage output destination. The Healthcare Service Agent account requires the `roles/storage.objectAdmin` role on the Cloud Storage location. The deleted resources outputs are organized by FHIR resource types. The server creates one or more objects per resource type. Each object contains newline delimited strings in the format {resourceType}/{resourceId}. */
   gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
   /** Optional. Specifies which version of the resources to delete. */
   versionConfig?: BulkDeleteResourcesRequestVersionConfigEnum | (string & {}) | undefined;
-  /** Optional. If provided, only resources updated before or atthis time are deleted. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
-  until?: string | undefined;
+  /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) will be deleted. */
+  type?: string | undefined;
+  /** Optional. Specifies the Cloud Storage source data location containing the list of resource IDs to delete. Each file inside `gcs_source` must contain newline-delimited strings in the format `{resourceType}/{resourceId}`. This field is mutually exclusive with filter parameters such as `type` and `until`. */
+  gcsSource?: GoogleCloudHealthcareV1beta1FhirGcsSource | undefined;
   /** Optional. If set to `true`, the request will only perform a dry run. By default this will default to `false`. */
   validateOnly?: boolean | undefined;
+  /** Optional. If provided, only resources updated before or atthis time are deleted. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
+  until?: string | undefined;
 }
 export interface BulkDeleteProjectsLocationsDatasetsFhirStoresRequest extends BulkDeleteResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -502,42 +502,42 @@ export interface BulkDeleteProjectsLocationsDatasetsFhirStoresRequest extends Bu
 export interface BulkExportGroupPostProjectsLocationsDatasetsFhirStoresRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
-  _type?: string | undefined;
   /** Optional. Output format of the export. This field is optional and only `application/fhir+ndjson` is supported. */
   outputFormat?: string | undefined;
-  /** Required. Name of the `Group` resource that is exported, in format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Group/{group_id}`. */
-  name: string;
-  /** Required. The FHIR resource type used to organize exported resources. Only supports "Patient". When organized by Patient resource, output files are grouped as follows: * Patient file(s) containing the Patient resources. Each Patient is sequentially followed by all resources the Patient references, and all resources that reference the Patient (equivalent to a GetPatientEverything request). * Individual files grouped by resource type for resources in the Group's member field and the Group resource itself. Resources may be duplicated across multiple Patients. For example, if two Patient resources reference the same Organization resource, it will appear twice, once after each Patient. The Group resource from the request does not appear in the Patient files. */
-  organizeOutputBy?: string | undefined;
   /** Optional. If provided, only resources updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
   _since?: string | undefined;
+  /** Required. The FHIR resource type used to organize exported resources. Only supports "Patient". When organized by Patient resource, output files are grouped as follows: * Patient file(s) containing the Patient resources. Each Patient is sequentially followed by all resources the Patient references, and all resources that reference the Patient (equivalent to a GetPatientEverything request). * Individual files grouped by resource type for resources in the Group's member field and the Group resource itself. Resources may be duplicated across multiple Patients. For example, if two Patient resources reference the same Organization resource, it will appear twice, once after each Patient. The Group resource from the request does not appear in the Patient files. */
+  organizeOutputBy?: string | undefined;
+  /** Required. Name of the `Group` resource that is exported, in format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Group/{group_id}`. */
+  name: string;
+  /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
+  _type?: string | undefined;
 }
 export interface BulkExportGroupProjectsLocationsDatasetsFhirStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
-  _type?: string | undefined;
+  /** Optional. If provided, only resources updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
+  _since?: string | undefined;
   /** Required. The FHIR resource type used to organize exported resources. Only supports "Patient". When organized by Patient resource, output files are grouped as follows: * Patient file(s) containing the Patient resources. Each Patient is sequentially followed by all resources the Patient references, and all resources that reference the Patient (equivalent to a GetPatientEverything request). * Individual files grouped by resource type for resources in the Group's member field and the Group resource itself. Resources may be duplicated across multiple Patients. For example, if two Patient resources reference the same Organization resource, it will appear twice, once after each Patient. The Group resource from the request does not appear in the Patient files. */
   organizeOutputBy?: string | undefined;
   /** Required. Name of the `Group` resource that is exported, in format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Group/{group_id}`. */
   name: string;
-  /** Optional. If provided, only resources updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
-  _since?: string | undefined;
+  /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
+  _type?: string | undefined;
   /** Optional. Output format of the export. This field is optional and only `application/fhir+ndjson` is supported. */
   outputFormat?: string | undefined;
 }
 export interface BulkExportProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the FHIR store to export resources from, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
-  name: string;
+  /** Optional. If provided, only resources updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
+  _since?: string | undefined;
   /** Optional. Output format of the export. This field is optional and only `application/fhir+ndjson` is supported. */
   outputFormat?: string | undefined;
   /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
   _type?: string | undefined;
-  /** Optional. If provided, only resources updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
-  _since?: string | undefined;
+  /** Required. The name of the FHIR store to export resources from, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
+  name: string;
 }
 /** The request message for Operations.CancelOperation. */
 export type CancelOperationRequest = ArchiveUserDataMappingRequest;
@@ -565,14 +565,14 @@ export interface ConsentList {
 }
 /** Checks if a particular data_id of a User data mapping in the given consent store is consented for a given use. */
 export interface CheckDataAccessRequest {
-  /** Required. The unique identifier of the resource to check access for. This identifier must correspond to a User data mapping in the given consent store. */
-  dataId?: string | undefined;
   /** Optional. The view for CheckDataAccessResponse. If unspecified, defaults to `BASIC` and returns `consented` as `TRUE` or `FALSE`. */
   responseView?: CheckDataAccessRequestResponseViewEnum | (string & {}) | undefined;
   /** The values of request attributes associated with this access request. */
   requestAttributes?: StringMap | undefined;
   /** Optional. Specific Consents to evaluate the access request against. These Consents must have the same `user_id` as the evaluated User data mapping, must exist in the current `consent_store`, and have a `state` of either `ACTIVE` or `DRAFT`. A maximum of 100 Consents can be provided here. If no selection is specified, the access request is evaluated against all `ACTIVE` unexpired Consents with the same `user_id` as the evaluated User data mapping. */
   consentList?: ConsentList | undefined;
+  /** Required. The unique identifier of the resource to check access for. This identifier must correspond to a User data mapping in the given consent store. */
+  dataId?: string | undefined;
 }
 export interface CheckDataAccessProjectsLocationsDatasetsConsentStoresRequest extends CheckDataAccessRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -602,12 +602,12 @@ export interface CheckDataAccessResponse {
 export interface ConceptMap_translateProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The code to translate. */
-  code?: string | undefined;
   /** Required. The system for the code to be translated. */
   system?: string | undefined;
   /** Required. The URL for the concept map to use for the translation. */
   name: string;
+  /** Required. The code to translate. */
+  code?: string | undefined;
   /** The version of the concept map to use. If unset, the most current version is used. */
   conceptMapVersion?: string | undefined;
 }
@@ -622,18 +622,18 @@ export interface ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhirRequest
 export interface ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the FHIR store this resource belongs to. */
-  parent: string;
   /** Required. The FHIR resource type to update, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
   type: string;
+  /** Required. The name of the FHIR store this resource belongs to. */
+  parent: string;
 }
 export interface ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The FHIR resource type to update, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
-  type: string;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
+  /** Required. The FHIR resource type to update, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
+  type: string;
 }
 /** Request to configure the search parameters for the specified FHIR store. */
 export interface ConfigureSearchRequest {
@@ -667,101 +667,101 @@ export interface EncryptionSpec {
 }
 /** A message representing a health dataset. A health dataset represents a collection of healthcare data pertaining to one or more patients. This may include multiple modalities of healthcare data, such as electronic medical records or medical imaging data. */
 export interface Dataset {
-  /** Identifier. Resource name of the dataset, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. */
-  name?: string | undefined;
-  /** Customer-managed encryption key spec for a Dataset. If set, this Dataset and all of its sub-resources will be secured by this key. If empty, the Dataset is secured by the default Google encryption key. */
-  encryptionSpec?: EncryptionSpec | undefined;
   /** Output only. Whether the dataset satisfies zone isolation. */
   satisfiesPzi?: boolean | undefined;
-  /** Output only. Whether the dataset satisfies zone separation. */
-  satisfiesPzs?: boolean | undefined;
+  /** Identifier. Resource name of the dataset, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. */
+  name?: string | undefined;
   /** The default timezone used by this dataset. Must be a either a valid IANA time zone name such as "America/New_York" or empty, which defaults to UTC. This is used for parsing times in resources, such as HL7 messages, where no explicit timezone is specified. */
   timeZone?: string | undefined;
+  /** Customer-managed encryption key spec for a Dataset. If set, this Dataset and all of its sub-resources will be secured by this key. If empty, the Dataset is secured by the default Google encryption key. */
+  encryptionSpec?: EncryptionSpec | undefined;
+  /** Output only. Whether the dataset satisfies zone separation. */
+  satisfiesPzs?: boolean | undefined;
 }
 export interface CreateProjectsLocationsDatasetsRequest extends Dataset {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the project where the server creates the dataset. For example, `projects/{project_id}/locations/{location_id}`. */
-  parent: string;
   /** Required. The ID of the dataset that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. */
   datasetId?: string | undefined;
+  /** Required. The name of the project where the server creates the dataset. For example, `projects/{project_id}/locations/{location_id}`. */
+  parent: string;
 }
 /** Represents a consent store. */
 export interface ConsentStore {
-  /** Optional. Default time to live for Consents created in this store. Must be at least 24 hours. Updating this field will not affect the expiration time of existing consents. */
-  defaultConsentTtl?: string | undefined;
-  /** Optional. If `true`, UpdateConsent creates the Consent if it does not already exist. If unspecified, defaults to `false`. */
-  enableConsentCreateOnUpdate?: boolean | undefined;
-  /** Optional. User-supplied key-value pairs used to organize consent stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62}. Label values must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63}. No more than 64 labels can be associated with a given store. For more information: https://cloud.google.com/healthcare/docs/how-tos/labeling-resources */
-  labels?: StringMap | undefined;
   /** Resource name of the consent store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}`. Cannot be changed after creation. */
   name?: string | undefined;
+  /** Optional. Default time to live for Consents created in this store. Must be at least 24 hours. Updating this field will not affect the expiration time of existing consents. */
+  defaultConsentTtl?: string | undefined;
+  /** Optional. User-supplied key-value pairs used to organize consent stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62}. Label values must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63}. No more than 64 labels can be associated with a given store. For more information: https://cloud.google.com/healthcare/docs/how-tos/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Optional. If `true`, UpdateConsent creates the Consent if it does not already exist. If unspecified, defaults to `false`. */
+  enableConsentCreateOnUpdate?: boolean | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresRequest extends ConsentStore {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the dataset this consent store belongs to. */
-  parent: string;
   /** Required. The ID of the consent store to create. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. Cannot be changed after creation. */
   consentStoreId?: string | undefined;
+  /** Required. The name of the dataset this consent store belongs to. */
+  parent: string;
 }
 export type AttributeDefinitionCategoryEnum = "CATEGORY_UNSPECIFIED" | "RESOURCE" | "REQUEST";
 /** A client-defined consent attribute. */
 export interface AttributeDefinition {
-  /** Optional. Default values of the attribute in Consents. If no default values are specified, it defaults to an empty value. */
-  consentDefaultValues?: StringList | undefined;
+  /** Optional. Default value of the attribute in User data mappings. If no default value is specified, it defaults to an empty value. This field is only applicable to attributes of the category `RESOURCE`. */
+  dataMappingDefaultValue?: string | undefined;
   /** Optional. A description of the attribute. */
   description?: string | undefined;
   /** Identifier. Resource name of the Attribute definition, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/attributeDefinitions/{attribute_definition_id}`. Cannot be changed after creation. */
   name?: string | undefined;
   /** Required. Possible values for the attribute. The number of allowed values must not exceed 500. An empty list is invalid. The list can only be expanded after creation. */
   allowedValues?: StringList | undefined;
-  /** Optional. Default value of the attribute in User data mappings. If no default value is specified, it defaults to an empty value. This field is only applicable to attributes of the category `RESOURCE`. */
-  dataMappingDefaultValue?: string | undefined;
+  /** Optional. Default values of the attribute in Consents. If no default values are specified, it defaults to an empty value. */
+  consentDefaultValues?: StringList | undefined;
   /** Required. The category of the attribute. The value of this field cannot be changed after creation. */
   category?: AttributeDefinitionCategoryEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest extends AttributeDefinition {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the consent store that this Attribute definition belongs to. */
-  parent: string;
   /** Required. The ID of the Attribute definition to create. The string must match the following regex: `_a-zA-Z{0,255}` and must not be a reserved keyword within the Common Expression Language as listed on https://github.com/google/cel-spec/blob/master/doc/langdef.md. */
   attributeDefinitionId?: string | undefined;
+  /** Required. The name of the consent store that this Attribute definition belongs to. */
+  parent: string;
 }
 /** Raw bytes representing consent artifact content. */
 export interface Image {
-  /** Consent artifact content represented as a stream of bytes. This field is populated when returned in GetConsentArtifact response, but not included in CreateConsentArtifact and ListConsentArtifact response. */
-  rawBytes?: string | undefined;
   /** Input only. Points to a Cloud Storage URI containing the consent artifact content. The URI must be in the following format: `gs://{bucket_id}/{object_id}`. The Cloud Healthcare API service account must have the `roles/storage.objectViewer` Cloud IAM role for this Cloud Storage location. The consent artifact content at this URI is copied to a Cloud Storage location managed by the Cloud Healthcare API. Responses to fetching requests return the consent artifact content in raw_bytes. */
   gcsUri?: string | undefined;
+  /** Consent artifact content represented as a stream of bytes. This field is populated when returned in GetConsentArtifact response, but not included in CreateConsentArtifact and ListConsentArtifact response. */
+  rawBytes?: string | undefined;
 }
 /** User signature. */
 export interface Signature {
+  /** Required. User's UUID provided by the client. */
+  userId?: string | undefined;
+  /** Optional. Metadata associated with the user's signature. For example, the user's name or the user's title. */
+  metadata?: StringMap | undefined;
   /** Optional. Timestamp of the signature. */
   signatureTime?: string | undefined;
   /** Optional. An image of the user's signature. */
   image?: Image | undefined;
-  /** Optional. Metadata associated with the user's signature. For example, the user's name or the user's title. */
-  metadata?: StringMap | undefined;
-  /** Required. User's UUID provided by the client. */
-  userId?: string | undefined;
 }
 export type ImageList = Array<Image>;
 /** Documentation of a user's consent. */
 export interface ConsentArtifact {
+  /** Identifier. Resource name of the Consent artifact, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`. Cannot be changed after creation. */
+  name?: string | undefined;
   /** Optional. A signature from a witness. */
   witnessSignature?: Signature | undefined;
+  /** Optional. An string indicating the version of the consent information shown to the user. */
+  consentContentVersion?: string | undefined;
+  /** Optional. User's signature. */
+  userSignature?: Signature | undefined;
   /** Required. User's UUID provided by the client. */
   userId?: string | undefined;
   /** Optional. A signature from a guardian. */
   guardianSignature?: Signature | undefined;
-  /** Optional. User's signature. */
-  userSignature?: Signature | undefined;
-  /** Optional. An string indicating the version of the consent information shown to the user. */
-  consentContentVersion?: string | undefined;
-  /** Identifier. Resource name of the Consent artifact, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`. Cannot be changed after creation. */
-  name?: string | undefined;
   /** Optional. Screenshots, PDFs, or other binary information documenting the user's consent. */
   consentContentScreenshots?: ImageList | undefined;
   /** Optional. Metadata associated with the Consent artifact. For example, the consent locale or user agent version. */
@@ -781,18 +781,18 @@ export interface CreateProjectsLocationsDatasetsConsentStoresConsentsRequest ext
 }
 /** Maps a resource to the associated user and Attributes. */
 export interface UserDataMapping {
-  /** Output only. Indicates whether this mapping is archived. */
-  archived?: boolean | undefined;
-  /** Required. User's UUID provided by the client. */
-  userId?: string | undefined;
-  /** Attributes of the resource. Only explicitly set attributes are displayed here. Attribute definitions with defaults set implicitly apply to these User data mappings. Attributes listed here must be single valued, that is, exactly one value is specified for the field "values" in each Attribute. */
-  resourceAttributes?: AttributeList | undefined;
   /** Required. A unique identifier for the mapped resource. */
   dataId?: string | undefined;
-  /** Resource name of the User data mapping, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/userDataMappings/{user_data_mapping_id}`. */
-  name?: string | undefined;
+  /** Attributes of the resource. Only explicitly set attributes are displayed here. Attribute definitions with defaults set implicitly apply to these User data mappings. Attributes listed here must be single valued, that is, exactly one value is specified for the field "values" in each Attribute. */
+  resourceAttributes?: AttributeList | undefined;
   /** Output only. Indicates the time when this mapping was archived. */
   archiveTime?: string | undefined;
+  /** Resource name of the User data mapping, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/userDataMappings/{user_data_mapping_id}`. */
+  name?: string | undefined;
+  /** Required. User's UUID provided by the client. */
+  userId?: string | undefined;
+  /** Output only. Indicates whether this mapping is archived. */
+  archived?: boolean | undefined;
 }
 export interface CreateProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest extends UserDataMapping {
   /** Selector specifying which fields to include in a partial response. */
@@ -800,22 +800,21 @@ export interface CreateProjectsLocationsDatasetsConsentStoresUserDataMappingsReq
   /** Required. Name of the consent store. */
   parent: string;
 }
-/** Specifies where to send notifications upon changes to a data store. */
-export interface NotificationConfig {
-  /** Indicates whether or not to send Pub/Sub notifications on bulk import. Only supported for DICOM imports. */
-  sendForBulkImport?: boolean | undefined;
-  /** The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that notifications of changes are published on. Supplied by the client. PubsubMessage.Data contains the resource name. PubsubMessage.MessageId is the ID of this message. It is guaranteed to be unique within the topic. PubsubMessage.PublishTime is the time at which the message was published. Notifications are only sent if the topic is non-empty. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. Cloud Healthcare API service account must have publisher permissions on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail. If a notification can't be published to Pub/Sub, errors are logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). If the number of errors exceeds a certain rate, some aren't submitted. Note that not all operations trigger notifications, see [Configuring Pub/Sub notifications](https://cloud.google.com/healthcare/docs/how-tos/pubsub) for specific details. */
-  pubsubTopic?: string | undefined;
-}
 /** Contains the configuration for DICOM notifications. */
 export interface DicomNotificationConfig {
   /** Required. The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that notifications of changes are published on. Supplied by the client. The notification is a `PubsubMessage` with the following fields: * `PubsubMessage.Data` contains the resource name. * `PubsubMessage.MessageId` is the ID of this notification. It is guaranteed to be unique within the topic. * `PubsubMessage.PublishTime` is the time when the message was published. * `PubsubMessage.Attributes` contains the following attributes: * `action`: The name of the endpoint that generated the notification. Possible values are `StoreInstances`, `SetBlobSettings`, `ImportDicomData`, etc. * `lastUpdatedTime`: The latest timestamp when the DICOM instance was updated. * `storeName`: The resource name of the DICOM store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. * `studyInstanceUID`: The study UID of the DICOM instance that was changed. * `seriesInstanceUID`: The series UID of the DICOM instance that was changed. * `sopInstanceUID`: The instance UID of the DICOM instance that was changed. * `versionId`: The version ID of the DICOM instance that was changed. * `modality`: The modality tag of the DICOM instance that was changed. * `previousStorageClass`: The storage class where the DICOM instance was previously stored if the storage class was changed. * `storageClass`: The storage class where the DICOM instance is currently stored. Note that notifications are only sent if the topic is non-empty. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. The Cloud Healthcare API service account, service-@gcp-sa-healthcare.iam.gserviceaccount.com, must have the `pubsub.topics.publish` permission (which is typically included in `roles/pubsub.publisher` role) on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail (https://cloud.google.com/healthcare-api/docs/permissions-healthcare-api-gcp-products#dicom_fhir_and_hl7v2_store_cloud_pubsub_permissions). If a notification can't be published to Pub/Sub, errors are logged to Cloud Logging. For more information, see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare-api/docs/how-tos/logging). */
   pubsubTopic?: string | undefined;
 }
 export type DicomNotificationConfigList = Array<DicomNotificationConfig>;
-/** BigQuery Change Data Capture configuration. */
-export type GoogleCloudHealthcareV1beta1DicomChangeDataCaptureConfig =
-  ArchiveUserDataMappingRequest;
+/** Specifies where to send notifications upon changes to a data store. */
+export interface NotificationConfig {
+  /** The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that notifications of changes are published on. Supplied by the client. PubsubMessage.Data contains the resource name. PubsubMessage.MessageId is the ID of this message. It is guaranteed to be unique within the topic. PubsubMessage.PublishTime is the time at which the message was published. Notifications are only sent if the topic is non-empty. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. Cloud Healthcare API service account must have publisher permissions on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail. If a notification can't be published to Pub/Sub, errors are logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). If the number of errors exceeds a certain rate, some aren't submitted. Note that not all operations trigger notifications, see [Configuring Pub/Sub notifications](https://cloud.google.com/healthcare/docs/how-tos/pubsub) for specific details. */
+  pubsubTopic?: string | undefined;
+  /** Indicates whether or not to send Pub/Sub notifications on bulk import. Only supported for DICOM imports. */
+  sendForBulkImport?: boolean | undefined;
+}
+/** Using this field will flatten the DICOM instances into a BigQuery table. The table will have one column for each DICOM tag. The column name will be the DICOM tag's textual representation. */
+export type SchemaFlattened = ArchiveUserDataMappingRequest;
 export type GoogleCloudHealthcareV1beta1DicomBigQueryDestinationWriteDispositionEnum =
   | "WRITE_DISPOSITION_UNSPECIFIED"
   | "WRITE_EMPTY"
@@ -823,14 +822,13 @@ export type GoogleCloudHealthcareV1beta1DicomBigQueryDestinationWriteDisposition
   | "WRITE_APPEND";
 /** Using this field will set the schema such that all DICOM tags will be included in the BigQuery table as a single JSON type column. The BigQuery table schema will include the following columns: * `StudyInstanceUID` (Type: STRING): DICOM Tag 0020000D. * `SeriesInstanceUID` (Type: STRING): DICOM Tag 0020000E. * `SOPInstanceUID` (Type: STRING): DICOM Tag 00080018. * `SourceDicomStore` (Type: STRING): The name of the source DICOM store. This field is only included if the `include_source_store` option is set to true. * `Metadata` (Type: JSON): All DICOM tags for the instance, stored in a single JSON object. * `StructuredStorageSize` (Type: INTEGER): Size of the structured storage in bytes. * `DroppedTags` (Type: STRING, Repeated: Yes): List of tags that were dropped during the conversion. * `StorageClass` (Type: STRING): The storage class of the instance. * `LastUpdated` (Type: TIMESTAMP): Timestamp of the last update to the instance. * `BlobStorageSize` (Type: INTEGER): Size of the blob storage in bytes. * `Type` (Type: STRING): Indicates the type of operation (e.g., INSERT, DELETE). This field is *omitted* if `ChangeDataCaptureConfig` is enabled. */
 export type SchemaJSON = ArchiveUserDataMappingRequest;
-/** Using this field will flatten the DICOM instances into a BigQuery table. The table will have one column for each DICOM tag. The column name will be the DICOM tag's textual representation. */
-export type SchemaFlattened = ArchiveUserDataMappingRequest;
+/** BigQuery Change Data Capture configuration. */
+export type GoogleCloudHealthcareV1beta1DicomChangeDataCaptureConfig =
+  ArchiveUserDataMappingRequest;
 /** The BigQuery table where the server writes output. */
 export interface GoogleCloudHealthcareV1beta1DicomBigQueryDestination {
-  /** Optional. Setting this field will enable BigQuery's Change Data Capture (CDC) on the destination tables with JSON schema. Set this field if you want to only keep the latest version of each instance. Updates and deletes to an existing' instance will overwrite the corresponding row. See https://cloud.google.com/bigquery/docs/change-data-capture for details. Note that this field is only supported with the SchemaJSON option. The SchemaFlattened option is not compatible with CDC. */
-  changeDataCaptureConfig?: ArchiveUserDataMappingRequest | undefined;
-  /** BigQuery URI to a table, up to 2000 characters long, in the format `bq://projectId.bqDatasetId.tableId` */
-  tableUri?: string | undefined;
+  /** Optional. Setting this field will use flattened DICOM instances schema for the BigQuery table. The flattened schema will have one column for each DICOM tag. */
+  schemaFlattened?: ArchiveUserDataMappingRequest | undefined;
   /** Determines whether the existing table in the destination is to be overwritten or appended to. If a write_disposition is specified, the `force` parameter is ignored. */
   writeDisposition?:
     | GoogleCloudHealthcareV1beta1DicomBigQueryDestinationWriteDispositionEnum
@@ -840,8 +838,10 @@ export interface GoogleCloudHealthcareV1beta1DicomBigQueryDestination {
   includeSourceStore?: boolean | undefined;
   /** Optional. Setting this field will store all the DICOM tags as a JSON type in a single column. */
   schemaJson?: ArchiveUserDataMappingRequest | undefined;
-  /** Optional. Setting this field will use flattened DICOM instances schema for the BigQuery table. The flattened schema will have one column for each DICOM tag. */
-  schemaFlattened?: ArchiveUserDataMappingRequest | undefined;
+  /** Optional. Setting this field will enable BigQuery's Change Data Capture (CDC) on the destination tables with JSON schema. Set this field if you want to only keep the latest version of each instance. Updates and deletes to an existing' instance will overwrite the corresponding row. See https://cloud.google.com/bigquery/docs/change-data-capture for details. Note that this field is only supported with the SchemaJSON option. The SchemaFlattened option is not compatible with CDC. */
+  changeDataCaptureConfig?: ArchiveUserDataMappingRequest | undefined;
+  /** BigQuery URI to a table, up to 2000 characters long, in the format `bq://projectId.bqDatasetId.tableId` */
+  tableUri?: string | undefined;
   /** Use `write_disposition` instead. If `write_disposition` is specified, this parameter is ignored. force=false is equivalent to write_disposition=WRITE_EMPTY and force=true is equivalent to write_disposition=WRITE_TRUNCATE. */
   force?: boolean | undefined;
 }
@@ -856,14 +856,14 @@ export type GoogleCloudHealthcareV1beta1DicomStreamConfigList =
 export interface DicomStore {
   /** Identifier. Resource name of the DICOM store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name?: string | undefined;
-  /** User-supplied key-value pairs used to organize DICOM stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
-  labels?: StringMap | undefined;
-  /** Notification destination for new DICOM instances. Supplied by the client. */
-  notificationConfig?: NotificationConfig | undefined;
   /** Optional. Specifies where and whether to send notifications upon changes to a DICOM store. */
   notificationConfigs?: DicomNotificationConfigList | undefined;
+  /** Notification destination for new DICOM instances. Supplied by the client. */
+  notificationConfig?: NotificationConfig | undefined;
   /** Optional. A list of streaming configs used to configure the destination of streaming exports for every DICOM instance insertion in this DICOM store. After a new config is added to `stream_configs`, DICOM instance insertions are streamed to the new destination. When a config is removed from `stream_configs`, the server stops streaming to that destination. Each config must contain a unique destination. */
   streamConfigs?: GoogleCloudHealthcareV1beta1DicomStreamConfigList | undefined;
+  /** User-supplied key-value pairs used to organize DICOM stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsDatasetsDicomStoresRequest extends DicomStore {
   /** Selector specifying which fields to include in a partial response. */
@@ -873,7 +873,22 @@ export interface CreateProjectsLocationsDatasetsDicomStoresRequest extends Dicom
   /** Required. The ID of the DICOM store that is being created. Any string value up to 256 characters in length. */
   dicomStoreId?: string | undefined;
 }
-export type FhirStoreVersionEnum = "VERSION_UNSPECIFIED" | "DSTU2" | "STU3" | "R4" | "R5";
+/** Contains the configuration for FHIR profiles and validation. */
+export interface ValidationConfig {
+  /** Whether to disable profile validation for this FHIR store. The default value is false. Set this to true to disable checking incoming resources for conformance against StructureDefinitions in this FHIR store. */
+  disableProfileValidation?: boolean | undefined;
+  /** Whether to disable required fields validation for incoming resources. The default value is false. Set this to true to disable checking incoming resources for conformance against required fields requirement defined in the FHIR specification. This property only affects resource types that do not have profiles configured for them, any rules in enabled implementation guides will still be enforced. */
+  disableRequiredFieldValidation?: boolean | undefined;
+  /** Optional. Whether to enable FHIRPath validation for incoming resource types that have profiles configured for them in the `enabled_implementation_guides` list. Set this to true to enable checking incoming resources for conformance against FHIRPath requirements defined in the configured profiles. */
+  enableFhirpathProfileValidation?: boolean | undefined;
+  /** A list of ImplementationGuide URLs in this FHIR store that are used to configure the profiles to use for validation. For example, to use the US Core profiles for validation, set `enabled_implementation_guides` to `["http://hl7.org/fhir/us/core/ImplementationGuide/ig"]`. If `enabled_implementation_guides` is empty or omitted, then incoming resources are only required to conform to the base FHIR profiles. Otherwise, a resource must conform to at least one profile listed in the `global` property of one of the enabled ImplementationGuides. The Cloud Healthcare API does not currently enforce all of the rules in a StructureDefinition. The following rules are supported: - min/max - minValue/maxValue - maxLength - type - fixed[x] - pattern[x] on simple types - slicing, when using "value" as the discriminator type - FHIRPath constraints (only when `enable_fhirpath_profile_validation` is true) When a URL cannot be resolved (for example, in a type assertion), the server does not return an error. */
+  enabledImplementationGuides?: StringList | undefined;
+  /** Whether to disable reference type validation for incoming resources. The default value is false. Set this to true to disable checking incoming resources for conformance against reference type requirement defined in the FHIR specification. This property only affects resource types that do not have profiles configured for them, any rules in enabled implementation guides will still be enforced. */
+  disableReferenceTypeValidation?: boolean | undefined;
+  /** Whether to disable FHIRPath validation for incoming resources. The default value is false. Set this to true to disable checking incoming resources for conformance against FHIRPath requirement defined in the FHIR specification. This property only affects resource types that do not have profiles configured for them, any rules in enabled implementation guides will still be enforced. */
+  disableFhirpathValidation?: boolean | undefined;
+}
+export type ConsentConfigVersionEnum = "CONSENT_ENFORCEMENT_VERSION_UNSPECIFIED" | "V1";
 export type ConsentHeaderHandlingProfileEnum =
   | "SCOPE_PROFILE_UNSPECIFIED"
   | "PERMIT_EMPTY_SCOPE"
@@ -893,56 +908,238 @@ export interface AccessDeterminationLogConfig {
   /** Optional. Controls the amount of detail to include as part of the audit logs. */
   logLevel?: AccessDeterminationLogConfigLogLevelEnum | (string & {}) | undefined;
 }
-export type ConsentConfigVersionEnum = "CONSENT_ENFORCEMENT_VERSION_UNSPECIFIED" | "V1";
 /** Configures whether to enforce consent for the FHIR store and which consent enforcement version is being used. */
 export interface ConsentConfig {
+  /** Required. Specifies which consent enforcement version is being used for this FHIR store. This field can only be set once by either CreateFhirStore or UpdateFhirStore. After that, you must call ApplyConsents to change the version. */
+  version?: ConsentConfigVersionEnum | (string & {}) | undefined;
   /** Optional. Different options to configure the behaviour of the server when handling the `X-Consent-Scope` header. */
   consentHeaderHandling?: ConsentHeaderHandling | undefined;
   /** Optional. Specifies how the server logs the consent-aware requests. If not specified, the `AccessDeterminationLogConfig.LogLevel.MINIMUM` option is used. */
   accessDeterminationLogConfig?: AccessDeterminationLogConfig | undefined;
   /** Output only. The versioned names of the enforced admin Consent resource(s), in the format `projects/{project_id}/locations/{location}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Consent/{resource_id}/_history/{version_id}`. For FHIR stores with `disable_resource_versioning=true`, the format is `projects/{project_id}/locations/{location}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Consent/{resource_id}`. This field can only be updated using ApplyAdminConsents. */
   enforcedAdminConsents?: StringList | undefined;
-  /** Required. Specifies which consent enforcement version is being used for this FHIR store. This field can only be set once by either CreateFhirStore or UpdateFhirStore. After that, you must call ApplyConsents to change the version. */
-  version?: ConsentConfigVersionEnum | (string & {}) | undefined;
   /** Optional. The default value is false. If set to true, when accessing FHIR resources, the consent headers will be verified against consents given by patients. See the ConsentEnforcementVersion for the supported consent headers. */
   accessEnforced?: boolean | undefined;
 }
-/** Contains the versioned name and the URL for one SearchParameter. */
-export interface SearchParameter {
-  /** The versioned name of the search parameter resource. The format is projects/{project-id}/locations/{location}/datasets/{dataset-id}/fhirStores/{fhirStore-id}/fhir/SearchParameter/{resource-id}/_history/{version-id} For fhir stores with disable_resource_versioning=true, the format is projects/{project-id}/locations/{location}/datasets/{dataset-id}/fhirStores/{fhirStore-id}/fhir/SearchParameter/{resource-id}/ */
-  parameter?: string | undefined;
-  /** The canonical url of the search parameter resource. */
-  canonicalUrl?: string | undefined;
+export type FhirStoreVersionEnum = "VERSION_UNSPECIFIED" | "DSTU2" | "STU3" | "R4" | "R5";
+/** Details about the FHIR store to write the output to. */
+export interface FhirOutput {
+  /** Name of the output FHIR store, which must already exist. You must grant the healthcare.fhirResources.update permission on the destination store to your project's **Cloud Healthcare Service Agent** [service account](https://cloud.google.com/healthcare/docs/how-tos/permissions-healthcare-api-gcp-products#the_cloud_healthcare_service_agent). The destination store must set enableUpdateCreate to true. The destination store must use FHIR version R4. Writing these resources will consume FHIR operations quota from the project containing the source data. De-identify operation metadata is only generated for DICOM de-identification operations. */
+  fhirStore?: string | undefined;
 }
-export type SearchParameterList = Array<SearchParameter>;
-/** Contains the configuration for FHIR search. */
-export interface SearchConfig {
-  /** A list of search parameters in this FHIR store that are used to configure this FHIR store. */
-  searchParameters?: SearchParameterList | undefined;
+/** Details about the work the de-identify operation performed. */
+export interface DeidentifyOperationMetadata {
+  /** Details about the FHIR store to write the output to. */
+  fhirOutput?: FhirOutput | undefined;
 }
-export type FhirStoreComplexDataTypeReferenceParsingEnum =
-  | "COMPLEX_DATA_TYPE_REFERENCE_PARSING_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** Contains the configuration for FHIR profiles and validation. */
-export interface ValidationConfig {
-  /** Whether to disable profile validation for this FHIR store. The default value is false. Set this to true to disable checking incoming resources for conformance against StructureDefinitions in this FHIR store. */
-  disableProfileValidation?: boolean | undefined;
-  /** Whether to disable reference type validation for incoming resources. The default value is false. Set this to true to disable checking incoming resources for conformance against reference type requirement defined in the FHIR specification. This property only affects resource types that do not have profiles configured for them, any rules in enabled implementation guides will still be enforced. */
-  disableReferenceTypeValidation?: boolean | undefined;
-  /** Whether to disable FHIRPath validation for incoming resources. The default value is false. Set this to true to disable checking incoming resources for conformance against FHIRPath requirement defined in the FHIR specification. This property only affects resource types that do not have profiles configured for them, any rules in enabled implementation guides will still be enforced. */
-  disableFhirpathValidation?: boolean | undefined;
-  /** A list of ImplementationGuide URLs in this FHIR store that are used to configure the profiles to use for validation. For example, to use the US Core profiles for validation, set `enabled_implementation_guides` to `["http://hl7.org/fhir/us/core/ImplementationGuide/ig"]`. If `enabled_implementation_guides` is empty or omitted, then incoming resources are only required to conform to the base FHIR profiles. Otherwise, a resource must conform to at least one profile listed in the `global` property of one of the enabled ImplementationGuides. The Cloud Healthcare API does not currently enforce all of the rules in a StructureDefinition. The following rules are supported: - min/max - minValue/maxValue - maxLength - type - fixed[x] - pattern[x] on simple types - slicing, when using "value" as the discriminator type - FHIRPath constraints (only when `enable_fhirpath_profile_validation` is true) When a URL cannot be resolved (for example, in a type assertion), the server does not return an error. */
-  enabledImplementationGuides?: StringList | undefined;
-  /** Whether to disable required fields validation for incoming resources. The default value is false. Set this to true to disable checking incoming resources for conformance against required fields requirement defined in the FHIR specification. This property only affects resource types that do not have profiles configured for them, any rules in enabled implementation guides will still be enforced. */
-  disableRequiredFieldValidation?: boolean | undefined;
-  /** Optional. Whether to enable FHIRPath validation for incoming resource types that have profiles configured for them in the `enabled_implementation_guides` list. Set this to true to enable checking incoming resources for conformance against FHIRPath requirements defined in the configured profiles. */
-  enableFhirpathProfileValidation?: boolean | undefined;
+/** Include to use an existing data crypto key wrapped by KMS. The wrapped key must be a 128-, 192-, or 256-bit key. The key must grant the Cloud IAM permission `cloudkms.cryptoKeyVersions.useToDecrypt` to the project's Cloud Healthcare Service Agent service account. For more information, see [Creating a wrapped key] (https://cloud.google.com/dlp/docs/create-wrapped-key). */
+export interface KmsWrappedCryptoKey {
+  /** Required. The wrapped data crypto key. */
+  wrappedKey?: string | undefined;
+  /** Required. The resource name of the KMS CryptoKey to use for unwrapping. For example, `projects/{project_id}/locations/{location_id}/keyRings/{keyring}/cryptoKeys/{key}`. */
+  cryptoKey?: string | undefined;
 }
-/** The configuration for exporting to Cloud Storage using the bulk export API. */
-export interface BulkExportGcsDestination {
-  /** Optional. URI for a Cloud Storage directory where the server writes result files, in the format `gs://{bucket-id}/{path/to/destination/dir}`. If there is no trailing slash, the service appends one when composing the object path. The user is responsible for creating the Cloud Storage bucket referenced in `uri_prefix`. */
-  uriPrefix?: string | undefined;
+/** Pseudonymization method that generates surrogates via cryptographic hashing. Uses SHA-256. Outputs a base64-encoded representation of the hashed output. For example, `L7k0BHmF1ha5U3NfGykjro4xWi1MPVQPjhMAZbSV9mM=`. */
+export interface CryptoHashConfig {
+  /** An AES 128/192/256 bit key. Causes the hash to be computed based on this key. A default key is generated for each Deidentify operation and is used when neither crypto_key nor kms_wrapped is specified. Must not be set if kms_wrapped is set. */
+  cryptoKey?: string | undefined;
+  /** KMS wrapped key. Must not be set if crypto_key is set. */
+  kmsWrapped?: KmsWrappedCryptoKey | undefined;
+}
+/** Mask a string by replacing its characters with a fixed character. */
+export interface CharacterMaskConfig {
+  /** Character to mask the sensitive values. If not supplied, defaults to "*". */
+  maskingCharacter?: string | undefined;
+}
+/** Define how to redact sensitive values. Default behaviour is erase. For example, "My name is Jane." becomes "My name is ." */
+export type RedactConfig = ArchiveUserDataMappingRequest;
+/** When using the INSPECT_AND_TRANSFORM action, each match is replaced with the name of the info_type. For example, "My name is Jane" becomes "My name is [PERSON_NAME]." The TRANSFORM action is equivalent to redacting. */
+export type ReplaceWithInfoTypeConfig = ArchiveUserDataMappingRequest;
+/** Shift a date forward or backward in time by a random amount which is consistent for a given patient and crypto key combination. */
+export interface DateShiftConfig {
+  /** An AES 128/192/256 bit key. The date shift is computed based on this key and the patient ID. If the patient ID is empty for a DICOM resource, the date shift is computed based on this key and the study instance UID. If crypto_key is not set, then kms_wrapped is used to calculate the date shift. If neither is set, a default key is generated for each de-identify operation. Must not be set if kms_wrapped is set. */
+  cryptoKey?: string | undefined;
+  /** KMS wrapped key. If kms_wrapped is not set, then crypto_key is used to calculate the date shift. If neither is set, a default key is generated for each de-identify operation. Must not be set if crypto_key is set. */
+  kmsWrapped?: KmsWrappedCryptoKey | undefined;
+}
+/** A transformation to apply to text that is identified as a specific info_type. */
+export interface InfoTypeTransformation {
+  /** Config for crypto hash. */
+  cryptoHashConfig?: CryptoHashConfig | undefined;
+  /** Config for character mask. */
+  characterMaskConfig?: CharacterMaskConfig | undefined;
+  /** Config for text redaction. */
+  redactConfig?: ArchiveUserDataMappingRequest | undefined;
+  /** `InfoTypes` to apply this transformation to. If this is not specified, this transformation becomes the default transformation, and is used for any `info_type` that is not specified in another transformation. */
+  infoTypes?: StringList | undefined;
+  /** Config for replace with InfoType. */
+  replaceWithInfoTypeConfig?: ArchiveUserDataMappingRequest | undefined;
+  /** Config for date shift. */
+  dateShiftConfig?: DateShiftConfig | undefined;
+}
+export type InfoTypeTransformationList = Array<InfoTypeTransformation>;
+export type TextConfigProfileTypeEnum = "PROFILE_TYPE_UNSPECIFIED" | "EMPTY" | "BASIC";
+/** Configures how to transform sensitive text `InfoTypes`. */
+export interface TextConfig {
+  /** InfoTypes to skip transforming, overriding `profile`. */
+  excludeInfoTypes?: StringList | undefined;
+  /** The transformations to apply to the detected data. Deprecated. Use `additional_transformations` instead. */
+  transformations?: InfoTypeTransformationList | undefined;
+  /** Base profile type for text transformation. */
+  profileType?: TextConfigProfileTypeEnum | (string & {}) | undefined;
+  /** Additional transformations to apply to the detected data, overriding `profile`. */
+  additionalTransformations?: InfoTypeTransformationList | undefined;
+}
+/** Keep tag unchanged. */
+export type KeepTag = ArchiveUserDataMappingRequest;
+/** Delete tag. */
+export type DeleteTag = ArchiveUserDataMappingRequest;
+/** Reset tag to a placeholder value. */
+export type ResetTag = ArchiveUserDataMappingRequest;
+/** Inspect text and transform sensitive text. Configurable using TextConfig. Supported [Value Representations] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): AE, LO, LT, PN, SH, ST, UC, UT, DA, DT, AS */
+export type CleanTextTag = ArchiveUserDataMappingRequest;
+/** Recursively apply DICOM de-id to tags nested in a sequence. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): SQ */
+export type RecurseTag = ArchiveUserDataMappingRequest;
+/** Replace UID with a new generated UID. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): UI */
+export type RegenUidTag = ArchiveUserDataMappingRequest;
+/** Replace with empty tag. */
+export type RemoveTag = ArchiveUserDataMappingRequest;
+export type ImageConfigTextRedactionModeEnum =
+  | "TEXT_REDACTION_MODE_UNSPECIFIED"
+  | "REDACT_ALL_TEXT"
+  | "REDACT_SENSITIVE_TEXT"
+  | "REDACT_NO_TEXT"
+  | "REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS";
+export type IntegerList = Array<number>;
+/** Defines a custom regular expression pattern to detect and redact in the image. */
+export interface CustomRegex {
+  /** Optional. The regular expression pattern to match. */
+  pattern?: string | undefined;
+  /** Optional. The capturing group indexes to redact. skip_request_analyics: true */
+  groupIndexes?: IntegerList | undefined;
+}
+export type CustomRegexList = Array<CustomRegex>;
+/** Specifies how to handle de-identification of image pixels. */
+export interface ImageConfig {
+  /** InfoTypes to skip redacting, overriding those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT` or `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS`. */
+  excludeInfoTypes?: StringList | undefined;
+  /** Determines how to redact text from image. */
+  textRedactionMode?: ImageConfigTextRedactionModeEnum | (string & {}) | undefined;
+  /** Optional. Custom regex patterns to redact from the image. */
+  customRegexes?: CustomRegexList | undefined;
+  /** Additional InfoTypes to redact in the images in addition to those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT`, `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS` or `TEXT_REDACTION_MODE_UNSPECIFIED`. */
+  additionalInfoTypes?: StringList | undefined;
+}
+/** Specifies a selection of tags and an `Action` to apply to each one. */
+export interface Action {
+  /** Keep tag unchanged. */
+  keepTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Delete tag. */
+  deleteTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Reset tag to a placeholder value. */
+  resetTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Inspect text and transform sensitive text. Configurable via TextConfig. Supported Value Representations: AE, LO, LT, PN, SH, ST, UC, UT, DA, DT, AS */
+  cleanTextTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Recursively apply DICOM de-id to tags nested in a sequence. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): SQ */
+  recurseTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Select all tags with the listed tag IDs, names, or Value Representations (VRs). Examples: ID: "00100010" Keyword: "PatientName" VR: "PN" */
+  queries?: StringList | undefined;
+  /** Replace UID with a new generated UID. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): UI */
+  regenUidTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Replace with empty tag. */
+  removeTag?: ArchiveUserDataMappingRequest | undefined;
+  /** Inspect image and transform sensitive burnt-in text. Doesn't apply to elements nested in a sequence, which revert to `Keep`. Supported [tags](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part06/chapter_6.html): PixelData */
+  cleanImageTag?: ImageConfig | undefined;
+}
+export type ActionList = Array<Action>;
+export type DicomTagConfigProfileTypeEnum =
+  | "PROFILE_TYPE_UNSPECIFIED"
+  | "MINIMAL_KEEP_LIST_PROFILE"
+  | "ATTRIBUTE_CONFIDENTIALITY_BASIC_PROFILE"
+  | "KEEP_ALL_PROFILE"
+  | "DEIDENTIFY_TAG_CONTENTS";
+export type OptionsPrimaryIdsEnum = "PRIMARY_IDS_OPTION_UNSPECIFIED" | "KEEP" | "REGEN";
+/** This option is based on the DICOM Standard's [Clean Descriptors Option](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part15/sect_E.3.5.html), and the `CleanText` `Action` is applied to all the specified fields. When cleaning text, the process attempts to transform phrases matching any of the tags marked for removal (action codes D, Z, X, and U) in the [Basic Profile](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part15/chapter_E.html). These contextual phrases are replaced with the token "[CTX]". This option uses an additional infoType during inspection. */
+export type CleanDescriptorsOption = ArchiveUserDataMappingRequest;
+/** Specifies additional options to apply to the base profile. */
+export interface Options {
+  /** Apply `Action.clean_image` to [`PixelData`](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part06/chapter_6.html) as configured. */
+  cleanImage?: ImageConfig | undefined;
+  /** Set `Action` for [`StudyInstanceUID`, `SeriesInstanceUID`, `SOPInstanceUID`, and `MediaStorageSOPInstanceUID`](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part06/chapter_6.html). */
+  primaryIds?: OptionsPrimaryIdsEnum | (string & {}) | undefined;
+  /** Set Clean Descriptors Option. */
+  cleanDescriptors?: ArchiveUserDataMappingRequest | undefined;
+}
+/** Specifies the parameters needed for the de-identification of DICOM stores. */
+export interface DicomTagConfig {
+  /** Specifies custom tag selections and `Actions` to apply to them. Overrides `options` and `profile`. Conflicting `Actions` are applied in the order given. */
+  actions?: ActionList | undefined;
+  /** Base profile type for handling DICOM tags. */
+  profileType?: DicomTagConfigProfileTypeEnum | (string & {}) | undefined;
+  /** Specifies additional options to apply, overriding the base `profile`. */
+  options?: Options | undefined;
+}
+/** Fields that don't match a KeepField or CleanTextField `action` in the BASIC profile are collected into a contextual phrase list. For fields that match a CleanTextField `action` in FieldMetadata or ProfileType, the process attempts to transform phrases matching these contextual entries. These contextual phrases are replaced with the token "[CTX]". This feature uses an additional InfoType during inspection. */
+export type ContextualDeidConfig = ArchiveUserDataMappingRequest;
+/** The behavior for handling FHIR extensions that aren't otherwise specified for de-identification. If provided, all extensions are preserved during de-identification by default. If unspecified, all extensions are removed during de-identification by default. */
+export type KeepExtensionsConfig = ArchiveUserDataMappingRequest;
+/** Specifies additional options to apply to the base ProfileType. */
+export interface GoogleCloudHealthcareV1beta1DeidentifyOptions {
+  /** Character mask config for CharacterMaskField. */
+  characterMaskConfig?: CharacterMaskConfig | undefined;
+  /** Date shifting config for CharacterMaskField. */
+  dateShiftConfig?: DateShiftConfig | undefined;
+  /** Crypto hash config for CharacterMaskField. */
+  cryptoHashConfig?: CryptoHashConfig | undefined;
+  /** Configure contextual de-id. */
+  contextualDeid?: ArchiveUserDataMappingRequest | undefined;
+  /** Configure keeping extensions by default. */
+  keepExtensions?: ArchiveUserDataMappingRequest | undefined;
+}
+export type FhirFieldConfigProfileTypeEnum =
+  | "PROFILE_TYPE_UNSPECIFIED"
+  | "KEEP_ALL"
+  | "BASIC"
+  | "CLEAN_ALL";
+/** Inspect text and transform sensitive text. Configure using TextConfig. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Date, DateTime, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
+export type CleanTextField = ArchiveUserDataMappingRequest;
+/** Replace field value with masking character. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
+export type CharacterMaskField = ArchiveUserDataMappingRequest;
+/** Keep field unchanged. */
+export type KeepField = ArchiveUserDataMappingRequest;
+/** Remove field. */
+export type RemoveField = ArchiveUserDataMappingRequest;
+/** Replace field value with a hash of that value. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
+export type CryptoHashField = ArchiveUserDataMappingRequest;
+/** Shift the date by a randomized number of days. See [date shifting](https://cloud.google.com/dlp/docs/concepts-date-shifting) for more information. Supported [types](https://www.hl7.org/fhir/datatypes.html): Date, DateTime. */
+export type DateShiftField = ArchiveUserDataMappingRequest;
+/** Specifies the FHIR paths to match and how to handle the de-identification of matching fields. */
+export interface GoogleCloudHealthcareV1beta1DeidentifyFieldMetadata {
+  /** Inspect the field's text and transform sensitive text. Configure using TextConfig. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Date, DateTime, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
+  cleanTextField?: ArchiveUserDataMappingRequest | undefined;
+  /** List of paths to FHIR fields to redact. Each path is a period-separated list where each component is either a field name or FHIR [type](https://www.hl7.org/fhir/datatypes.html) name. All types begin with an upper case letter. For example, the resource field `Patient.Address.city`, which uses a [string](https://www.hl7.org/fhir/datatypes-definitions.html#Address.city) type, can be matched by `Patient.Address.String`. Partial matching is supported. For example, `Patient.Address.city` can be matched by `Address.city` (with `Patient` omitted). Partial matching and type matching can be combined, for example `Patient.Address.city` can be matched by `Address.String`. For "choice" types (those defined in the FHIR spec with the format `field[x]`), use two separate components. For example, `deceasedAge.unit` is matched by `Deceased.Age.unit`. The following types are supported: AdministrativeGenderCode, Base64Binary, Boolean, Code, Date, DateTime, Decimal, HumanName, Id, Instant, Integer, LanguageCode, Markdown, Oid, PositiveInt, String, UnsignedInt, Uri, Uuid, Xhtml. The sub-type for HumanName (for example `HumanName.given`, `HumanName.family`) can be omitted. */
+  paths?: StringList | undefined;
+  /** Replace the field's value with a masking character. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
+  characterMaskField?: ArchiveUserDataMappingRequest | undefined;
+  /** Keep the field unchanged. */
+  keepField?: ArchiveUserDataMappingRequest | undefined;
+  /** Remove the field. */
+  removeField?: ArchiveUserDataMappingRequest | undefined;
+  /** Replace field value with a hash of that value. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
+  cryptoHashField?: ArchiveUserDataMappingRequest | undefined;
+  /** Shift the date by a randomized number of days. See [date shifting](https://cloud.google.com/dlp/docs/concepts-date-shifting) for more information. Supported [types](https://www.hl7.org/fhir/datatypes.html): Date, DateTime. */
+  dateShiftField?: ArchiveUserDataMappingRequest | undefined;
+}
+export type GoogleCloudHealthcareV1beta1DeidentifyFieldMetadataList =
+  Array<GoogleCloudHealthcareV1beta1DeidentifyFieldMetadata>;
+/** Specifies how to handle the de-identification of a FHIR store. */
+export interface FhirFieldConfig {
+  /** Specifies additional options, overriding the base ProfileType. */
+  options?: GoogleCloudHealthcareV1beta1DeidentifyOptions | undefined;
+  /** Base profile type for handling FHIR fields. */
+  profileType?: FhirFieldConfigProfileTypeEnum | (string & {}) | undefined;
+  /** Specifies FHIR paths to match and how to transform them. Any field that is not matched by a FieldMetadata `action` is passed through to the output dataset unmodified. All extensions will be processed according to keep_extensions. If a field can be matched by more than one FieldMetadata `action`, the first `action` option is applied. Overrides options and the union field `profile` in FhirFieldConfig. */
+  fieldMetadataList?: GoogleCloudHealthcareV1beta1DeidentifyFieldMetadataList | undefined;
 }
 export type FieldMetadataActionEnum =
   | "ACTION_UNSPECIFIED"
@@ -964,290 +1161,59 @@ export interface FhirConfig {
   /** The behaviour for handling FHIR extensions that aren't otherwise specified for de-identification. If true, all extensions are preserved during de-identification by default. If false or unspecified, all extensions are removed during de-identification by default. */
   defaultKeepExtensions?: boolean | undefined;
 }
-export type FhirFieldConfigProfileTypeEnum =
-  | "PROFILE_TYPE_UNSPECIFIED"
-  | "KEEP_ALL"
-  | "BASIC"
-  | "CLEAN_ALL";
-/** Mask a string by replacing its characters with a fixed character. */
-export interface CharacterMaskConfig {
-  /** Character to mask the sensitive values. If not supplied, defaults to "*". */
-  maskingCharacter?: string | undefined;
-}
-/** Fields that don't match a KeepField or CleanTextField `action` in the BASIC profile are collected into a contextual phrase list. For fields that match a CleanTextField `action` in FieldMetadata or ProfileType, the process attempts to transform phrases matching these contextual entries. These contextual phrases are replaced with the token "[CTX]". This feature uses an additional InfoType during inspection. */
-export type ContextualDeidConfig = ArchiveUserDataMappingRequest;
-/** The behavior for handling FHIR extensions that aren't otherwise specified for de-identification. If provided, all extensions are preserved during de-identification by default. If unspecified, all extensions are removed during de-identification by default. */
-export type KeepExtensionsConfig = ArchiveUserDataMappingRequest;
-/** Include to use an existing data crypto key wrapped by KMS. The wrapped key must be a 128-, 192-, or 256-bit key. The key must grant the Cloud IAM permission `cloudkms.cryptoKeyVersions.useToDecrypt` to the project's Cloud Healthcare Service Agent service account. For more information, see [Creating a wrapped key] (https://cloud.google.com/dlp/docs/create-wrapped-key). */
-export interface KmsWrappedCryptoKey {
-  /** Required. The resource name of the KMS CryptoKey to use for unwrapping. For example, `projects/{project_id}/locations/{location_id}/keyRings/{keyring}/cryptoKeys/{key}`. */
-  cryptoKey?: string | undefined;
-  /** Required. The wrapped data crypto key. */
-  wrappedKey?: string | undefined;
-}
-/** Shift a date forward or backward in time by a random amount which is consistent for a given patient and crypto key combination. */
-export interface DateShiftConfig {
-  /** KMS wrapped key. If kms_wrapped is not set, then crypto_key is used to calculate the date shift. If neither is set, a default key is generated for each de-identify operation. Must not be set if crypto_key is set. */
-  kmsWrapped?: KmsWrappedCryptoKey | undefined;
-  /** An AES 128/192/256 bit key. The date shift is computed based on this key and the patient ID. If the patient ID is empty for a DICOM resource, the date shift is computed based on this key and the study instance UID. If crypto_key is not set, then kms_wrapped is used to calculate the date shift. If neither is set, a default key is generated for each de-identify operation. Must not be set if kms_wrapped is set. */
-  cryptoKey?: string | undefined;
-}
-/** Pseudonymization method that generates surrogates via cryptographic hashing. Uses SHA-256. Outputs a base64-encoded representation of the hashed output. For example, `L7k0BHmF1ha5U3NfGykjro4xWi1MPVQPjhMAZbSV9mM=`. */
-export interface CryptoHashConfig {
-  /** An AES 128/192/256 bit key. Causes the hash to be computed based on this key. A default key is generated for each Deidentify operation and is used when neither crypto_key nor kms_wrapped is specified. Must not be set if kms_wrapped is set. */
-  cryptoKey?: string | undefined;
-  /** KMS wrapped key. Must not be set if crypto_key is set. */
-  kmsWrapped?: KmsWrappedCryptoKey | undefined;
-}
-/** Specifies additional options to apply to the base ProfileType. */
-export interface GoogleCloudHealthcareV1beta1DeidentifyOptions {
-  /** Character mask config for CharacterMaskField. */
-  characterMaskConfig?: CharacterMaskConfig | undefined;
-  /** Configure contextual de-id. */
-  contextualDeid?: ArchiveUserDataMappingRequest | undefined;
-  /** Configure keeping extensions by default. */
-  keepExtensions?: ArchiveUserDataMappingRequest | undefined;
-  /** Date shifting config for CharacterMaskField. */
-  dateShiftConfig?: DateShiftConfig | undefined;
-  /** Crypto hash config for CharacterMaskField. */
-  cryptoHashConfig?: CryptoHashConfig | undefined;
-}
-/** Replace field value with masking character. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
-export type CharacterMaskField = ArchiveUserDataMappingRequest;
-/** Inspect text and transform sensitive text. Configure using TextConfig. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Date, DateTime, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
-export type CleanTextField = ArchiveUserDataMappingRequest;
-/** Keep field unchanged. */
-export type KeepField = ArchiveUserDataMappingRequest;
-/** Remove field. */
-export type RemoveField = ArchiveUserDataMappingRequest;
-/** Shift the date by a randomized number of days. See [date shifting](https://cloud.google.com/dlp/docs/concepts-date-shifting) for more information. Supported [types](https://www.hl7.org/fhir/datatypes.html): Date, DateTime. */
-export type DateShiftField = ArchiveUserDataMappingRequest;
-/** Replace field value with a hash of that value. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
-export type CryptoHashField = ArchiveUserDataMappingRequest;
-/** Specifies the FHIR paths to match and how to handle the de-identification of matching fields. */
-export interface GoogleCloudHealthcareV1beta1DeidentifyFieldMetadata {
-  /** Replace the field's value with a masking character. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
-  characterMaskField?: ArchiveUserDataMappingRequest | undefined;
-  /** Inspect the field's text and transform sensitive text. Configure using TextConfig. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Date, DateTime, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
-  cleanTextField?: ArchiveUserDataMappingRequest | undefined;
-  /** Keep the field unchanged. */
-  keepField?: ArchiveUserDataMappingRequest | undefined;
-  /** Remove the field. */
-  removeField?: ArchiveUserDataMappingRequest | undefined;
-  /** Shift the date by a randomized number of days. See [date shifting](https://cloud.google.com/dlp/docs/concepts-date-shifting) for more information. Supported [types](https://www.hl7.org/fhir/datatypes.html): Date, DateTime. */
-  dateShiftField?: ArchiveUserDataMappingRequest | undefined;
-  /** List of paths to FHIR fields to redact. Each path is a period-separated list where each component is either a field name or FHIR [type](https://www.hl7.org/fhir/datatypes.html) name. All types begin with an upper case letter. For example, the resource field `Patient.Address.city`, which uses a [string](https://www.hl7.org/fhir/datatypes-definitions.html#Address.city) type, can be matched by `Patient.Address.String`. Partial matching is supported. For example, `Patient.Address.city` can be matched by `Address.city` (with `Patient` omitted). Partial matching and type matching can be combined, for example `Patient.Address.city` can be matched by `Address.String`. For "choice" types (those defined in the FHIR spec with the format `field[x]`), use two separate components. For example, `deceasedAge.unit` is matched by `Deceased.Age.unit`. The following types are supported: AdministrativeGenderCode, Base64Binary, Boolean, Code, Date, DateTime, Decimal, HumanName, Id, Instant, Integer, LanguageCode, Markdown, Oid, PositiveInt, String, UnsignedInt, Uri, Uuid, Xhtml. The sub-type for HumanName (for example `HumanName.given`, `HumanName.family`) can be omitted. */
-  paths?: StringList | undefined;
-  /** Replace field value with a hash of that value. Supported [types](https://www.hl7.org/fhir/datatypes.html): Code, Decimal, HumanName, Id, LanguageCode, Markdown, Oid, String, Uri, Uuid, Xhtml. */
-  cryptoHashField?: ArchiveUserDataMappingRequest | undefined;
-}
-export type GoogleCloudHealthcareV1beta1DeidentifyFieldMetadataList =
-  Array<GoogleCloudHealthcareV1beta1DeidentifyFieldMetadata>;
-/** Specifies how to handle the de-identification of a FHIR store. */
-export interface FhirFieldConfig {
-  /** Base profile type for handling FHIR fields. */
-  profileType?: FhirFieldConfigProfileTypeEnum | (string & {}) | undefined;
-  /** Specifies additional options, overriding the base ProfileType. */
-  options?: GoogleCloudHealthcareV1beta1DeidentifyOptions | undefined;
-  /** Specifies FHIR paths to match and how to transform them. Any field that is not matched by a FieldMetadata `action` is passed through to the output dataset unmodified. All extensions will be processed according to keep_extensions. If a field can be matched by more than one FieldMetadata `action`, the first `action` option is applied. Overrides options and the union field `profile` in FhirFieldConfig. */
-  fieldMetadataList?: GoogleCloudHealthcareV1beta1DeidentifyFieldMetadataList | undefined;
-}
-/** When using the INSPECT_AND_TRANSFORM action, each match is replaced with the name of the info_type. For example, "My name is Jane" becomes "My name is [PERSON_NAME]." The TRANSFORM action is equivalent to redacting. */
-export type ReplaceWithInfoTypeConfig = ArchiveUserDataMappingRequest;
-/** Define how to redact sensitive values. Default behaviour is erase. For example, "My name is Jane." becomes "My name is ." */
-export type RedactConfig = ArchiveUserDataMappingRequest;
-/** A transformation to apply to text that is identified as a specific info_type. */
-export interface InfoTypeTransformation {
-  /** Config for replace with InfoType. */
-  replaceWithInfoTypeConfig?: ArchiveUserDataMappingRequest | undefined;
-  /** Config for character mask. */
-  characterMaskConfig?: CharacterMaskConfig | undefined;
-  /** `InfoTypes` to apply this transformation to. If this is not specified, this transformation becomes the default transformation, and is used for any `info_type` that is not specified in another transformation. */
-  infoTypes?: StringList | undefined;
-  /** Config for crypto hash. */
-  cryptoHashConfig?: CryptoHashConfig | undefined;
-  /** Config for text redaction. */
-  redactConfig?: ArchiveUserDataMappingRequest | undefined;
-  /** Config for date shift. */
-  dateShiftConfig?: DateShiftConfig | undefined;
-}
-export type InfoTypeTransformationList = Array<InfoTypeTransformation>;
-export type TextConfigProfileTypeEnum = "PROFILE_TYPE_UNSPECIFIED" | "EMPTY" | "BASIC";
-/** Configures how to transform sensitive text `InfoTypes`. */
-export interface TextConfig {
-  /** Additional transformations to apply to the detected data, overriding `profile`. */
-  additionalTransformations?: InfoTypeTransformationList | undefined;
-  /** The transformations to apply to the detected data. Deprecated. Use `additional_transformations` instead. */
-  transformations?: InfoTypeTransformationList | undefined;
-  /** InfoTypes to skip transforming, overriding `profile`. */
-  excludeInfoTypes?: StringList | undefined;
-  /** Base profile type for text transformation. */
-  profileType?: TextConfigProfileTypeEnum | (string & {}) | undefined;
-}
-/** List of tags to be filtered. */
-export interface TagFilterList {
-  /** Tags to be filtered. Tags must be DICOM Data Elements, File Meta Elements, or Directory Structuring Elements, as defined at: https://dicom.nema.org/medical/dicom/current/output/html/part06.html#table_6-1,. They may be provided by "Keyword" or "Tag". For example, "PatientID", "00100010". */
-  tags?: StringList | undefined;
-}
 export type DicomConfigFilterProfileEnum =
   | "TAG_FILTER_PROFILE_UNSPECIFIED"
   | "MINIMAL_KEEP_LIST_PROFILE"
   | "ATTRIBUTE_CONFIDENTIALITY_BASIC_PROFILE"
   | "KEEP_ALL_PROFILE"
   | "DEIDENTIFY_TAG_CONTENTS";
+/** List of tags to be filtered. */
+export interface TagFilterList {
+  /** Tags to be filtered. Tags must be DICOM Data Elements, File Meta Elements, or Directory Structuring Elements, as defined at: https://dicom.nema.org/medical/dicom/current/output/html/part06.html#table_6-1,. They may be provided by "Keyword" or "Tag". For example, "PatientID", "00100010". */
+  tags?: StringList | undefined;
+}
 /** Specifies the parameters needed for de-identification of DICOM stores. */
 export interface DicomConfig {
-  /** List of tags to remove. Keep all other tags. */
-  removeList?: TagFilterList | undefined;
   /** Tag filtering profile that determines which tags to keep/remove. */
   filterProfile?: DicomConfigFilterProfileEnum | (string & {}) | undefined;
+  /** List of tags to remove. Keep all other tags. */
+  removeList?: TagFilterList | undefined;
   /** List of tags to keep. Remove all other tags. */
   keepList?: TagFilterList | undefined;
   /** If true, skip replacing StudyInstanceUID, SeriesInstanceUID, SOPInstanceUID, and MediaStorageSOPInstanceUID and leave them untouched. The Cloud Healthcare API regenerates these UIDs by default based on the DICOM Standard's reasoning: "Whilst these UIDs cannot be mapped directly to an individual out of context, given access to the original images, or to a database of the original images containing the UIDs, it would be possible to recover the individual's identity." https://dicom.nema.org/medical/dicom/current/output/chtml/part15/sect_E.3.9.html */
   skipIdRedaction?: boolean | undefined;
 }
-export type IntegerList = Array<number>;
-/** Defines a custom regular expression pattern to detect and redact in the image. */
-export interface CustomRegex {
-  /** Optional. The capturing group indexes to redact. skip_request_analyics: true */
-  groupIndexes?: IntegerList | undefined;
-  /** Optional. The regular expression pattern to match. */
-  pattern?: string | undefined;
-}
-export type CustomRegexList = Array<CustomRegex>;
-export type ImageConfigTextRedactionModeEnum =
-  | "TEXT_REDACTION_MODE_UNSPECIFIED"
-  | "REDACT_ALL_TEXT"
-  | "REDACT_SENSITIVE_TEXT"
-  | "REDACT_NO_TEXT"
-  | "REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS";
-/** Specifies how to handle de-identification of image pixels. */
-export interface ImageConfig {
-  /** Optional. Custom regex patterns to redact from the image. */
-  customRegexes?: CustomRegexList | undefined;
-  /** Additional InfoTypes to redact in the images in addition to those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT`, `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS` or `TEXT_REDACTION_MODE_UNSPECIFIED`. */
-  additionalInfoTypes?: StringList | undefined;
-  /** InfoTypes to skip redacting, overriding those used by `text_redaction_mode`. Can only be used when `text_redaction_mode` is set to `REDACT_SENSITIVE_TEXT` or `REDACT_SENSITIVE_TEXT_CLEAN_DESCRIPTORS`. */
-  excludeInfoTypes?: StringList | undefined;
-  /** Determines how to redact text from image. */
-  textRedactionMode?: ImageConfigTextRedactionModeEnum | (string & {}) | undefined;
-}
-/** Details about the FHIR store to write the output to. */
-export interface FhirOutput {
-  /** Name of the output FHIR store, which must already exist. You must grant the healthcare.fhirResources.update permission on the destination store to your project's **Cloud Healthcare Service Agent** [service account](https://cloud.google.com/healthcare/docs/how-tos/permissions-healthcare-api-gcp-products#the_cloud_healthcare_service_agent). The destination store must set enableUpdateCreate to true. The destination store must use FHIR version R4. Writing these resources will consume FHIR operations quota from the project containing the source data. De-identify operation metadata is only generated for DICOM de-identification operations. */
-  fhirStore?: string | undefined;
-}
-/** Details about the work the de-identify operation performed. */
-export interface DeidentifyOperationMetadata {
-  /** Details about the FHIR store to write the output to. */
-  fhirOutput?: FhirOutput | undefined;
-}
-export type DicomTagConfigProfileTypeEnum =
-  | "PROFILE_TYPE_UNSPECIFIED"
-  | "MINIMAL_KEEP_LIST_PROFILE"
-  | "ATTRIBUTE_CONFIDENTIALITY_BASIC_PROFILE"
-  | "KEEP_ALL_PROFILE"
-  | "DEIDENTIFY_TAG_CONTENTS";
-/** Replace with empty tag. */
-export type RemoveTag = ArchiveUserDataMappingRequest;
-/** Keep tag unchanged. */
-export type KeepTag = ArchiveUserDataMappingRequest;
-/** Recursively apply DICOM de-id to tags nested in a sequence. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): SQ */
-export type RecurseTag = ArchiveUserDataMappingRequest;
-/** Inspect text and transform sensitive text. Configurable using TextConfig. Supported [Value Representations] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): AE, LO, LT, PN, SH, ST, UC, UT, DA, DT, AS */
-export type CleanTextTag = ArchiveUserDataMappingRequest;
-/** Replace UID with a new generated UID. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): UI */
-export type RegenUidTag = ArchiveUserDataMappingRequest;
-/** Delete tag. */
-export type DeleteTag = ArchiveUserDataMappingRequest;
-/** Reset tag to a placeholder value. */
-export type ResetTag = ArchiveUserDataMappingRequest;
-/** Specifies a selection of tags and an `Action` to apply to each one. */
-export interface Action {
-  /** Replace with empty tag. */
-  removeTag?: ArchiveUserDataMappingRequest | undefined;
-  /** Inspect image and transform sensitive burnt-in text. Doesn't apply to elements nested in a sequence, which revert to `Keep`. Supported [tags](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part06/chapter_6.html): PixelData */
-  cleanImageTag?: ImageConfig | undefined;
-  /** Keep tag unchanged. */
-  keepTag?: ArchiveUserDataMappingRequest | undefined;
-  /** Select all tags with the listed tag IDs, names, or Value Representations (VRs). Examples: ID: "00100010" Keyword: "PatientName" VR: "PN" */
-  queries?: StringList | undefined;
-  /** Recursively apply DICOM de-id to tags nested in a sequence. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): SQ */
-  recurseTag?: ArchiveUserDataMappingRequest | undefined;
-  /** Inspect text and transform sensitive text. Configurable via TextConfig. Supported Value Representations: AE, LO, LT, PN, SH, ST, UC, UT, DA, DT, AS */
-  cleanTextTag?: ArchiveUserDataMappingRequest | undefined;
-  /** Replace UID with a new generated UID. Supported [Value Representation] (https://dicom.nema.org/medical/dicom/2018e/output/chtml/part05/sect_6.2.html#table_6.2-1): UI */
-  regenUidTag?: ArchiveUserDataMappingRequest | undefined;
-  /** Delete tag. */
-  deleteTag?: ArchiveUserDataMappingRequest | undefined;
-  /** Reset tag to a placeholder value. */
-  resetTag?: ArchiveUserDataMappingRequest | undefined;
-}
-export type ActionList = Array<Action>;
-export type OptionsPrimaryIdsEnum = "PRIMARY_IDS_OPTION_UNSPECIFIED" | "KEEP" | "REGEN";
-/** This option is based on the DICOM Standard's [Clean Descriptors Option](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part15/sect_E.3.5.html), and the `CleanText` `Action` is applied to all the specified fields. When cleaning text, the process attempts to transform phrases matching any of the tags marked for removal (action codes D, Z, X, and U) in the [Basic Profile](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part15/chapter_E.html). These contextual phrases are replaced with the token "[CTX]". This option uses an additional infoType during inspection. */
-export type CleanDescriptorsOption = ArchiveUserDataMappingRequest;
-/** Specifies additional options to apply to the base profile. */
-export interface Options {
-  /** Apply `Action.clean_image` to [`PixelData`](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part06/chapter_6.html) as configured. */
-  cleanImage?: ImageConfig | undefined;
-  /** Set `Action` for [`StudyInstanceUID`, `SeriesInstanceUID`, `SOPInstanceUID`, and `MediaStorageSOPInstanceUID`](https://dicom.nema.org/medical/dicom/2018e/output/chtml/part06/chapter_6.html). */
-  primaryIds?: OptionsPrimaryIdsEnum | (string & {}) | undefined;
-  /** Set Clean Descriptors Option. */
-  cleanDescriptors?: ArchiveUserDataMappingRequest | undefined;
-}
-/** Specifies the parameters needed for the de-identification of DICOM stores. */
-export interface DicomTagConfig {
-  /** Base profile type for handling DICOM tags. */
-  profileType?: DicomTagConfigProfileTypeEnum | (string & {}) | undefined;
-  /** Specifies custom tag selections and `Actions` to apply to them. Overrides `options` and `profile`. Conflicting `Actions` are applied in the order given. */
-  actions?: ActionList | undefined;
-  /** Specifies additional options to apply, overriding the base `profile`. */
-  options?: Options | undefined;
-}
 /** Configures de-id options specific to different types of content. Each submessage customizes the handling of an https://tools.ietf.org/html/rfc6838 media type or subtype. Configs are applied in a nested manner at runtime. */
 export interface DeidentifyConfig {
-  /** Configures de-id of application/FHIR content. Deprecated. Use `fhir_field_config` instead. */
-  fhir?: FhirConfig | undefined;
-  /** Configures de-id of application/FHIR content. */
-  fhirFieldConfig?: FhirFieldConfig | undefined;
+  /** Details about the work the de-identify operation performed. */
+  operationMetadata?: DeidentifyOperationMetadata | undefined;
   /** Configures de-identification of text wherever it is found in the source_dataset. */
   text?: TextConfig | undefined;
   /** Ensures in-flight data remains in the region of origin during de-identification. The default value is false. Using this option results in a significant reduction of throughput, and is not compatible with `LOCATION` or `ORGANIZATION_NAME` infoTypes. If the deprecated DicomConfig or FhirConfig are used, then `LOCATION` must be excluded within TextConfig, and must also be excluded within ImageConfig if image redaction is required. */
   useRegionalDataProcessing?: boolean | undefined;
-  /** Configures de-id of application/DICOM content. Deprecated. Use `dicom_tag_config` instead. */
-  dicom?: DicomConfig | undefined;
-  /** Configures the de-identification of image pixels in the source_dataset. Deprecated. Use `dicom_tag_config.options.clean_image` instead. */
-  image?: ImageConfig | undefined;
-  /** Details about the work the de-identify operation performed. */
-  operationMetadata?: DeidentifyOperationMetadata | undefined;
   /** Configures de-id of application/DICOM content. */
   dicomTagConfig?: DicomTagConfig | undefined;
+  /** Configures de-id of application/FHIR content. */
+  fhirFieldConfig?: FhirFieldConfig | undefined;
+  /** Configures the de-identification of image pixels in the source_dataset. Deprecated. Use `dicom_tag_config.options.clean_image` instead. */
+  image?: ImageConfig | undefined;
+  /** Configures de-id of application/FHIR content. Deprecated. Use `fhir_field_config` instead. */
+  fhir?: FhirConfig | undefined;
+  /** Configures de-id of application/DICOM content. Deprecated. Use `dicom_tag_config` instead. */
+  dicom?: DicomConfig | undefined;
 }
 /** Contains configuration for streaming de-identified FHIR export. */
 export interface DeidentifiedStoreDestination {
-  /** The configuration to use when de-identifying resources that are added to this store. */
-  config?: DeidentifyConfig | undefined;
   /** The full resource name of a Cloud Healthcare FHIR store, for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   store?: string | undefined;
+  /** The configuration to use when de-identifying resources that are added to this store. */
+  config?: DeidentifyConfig | undefined;
 }
 export type GoogleCloudHealthcareV1beta1FhirBigQueryDestinationWriteDispositionEnum =
   | "WRITE_DISPOSITION_UNSPECIFIED"
   | "WRITE_EMPTY"
   | "WRITE_TRUNCATE"
   | "WRITE_APPEND";
-export type GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfigHistoryModeEnum =
-  | "HISTORY_MODE_UNSPECIFIED"
-  | "KEEP_LATEST_VERSION"
-  | "KEEP_ALL_VERSIONS";
-/** BigQuery Change Data Capture configuration. */
-export interface GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfig {
-  /** Optional. Configures how historical versions of FHIR resources will be reflected in the destination table through updates and deletes. Defaults to `HistoryMode.KEEP_LATEST_VERSION` if unspecified. */
-  historyMode?:
-    | GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfigHistoryModeEnum
-    | (string & {})
-    | undefined;
-}
 export type SchemaConfigSchemaTypeEnum =
   | "SCHEMA_TYPE_UNSPECIFIED"
   | "LOSSLESS"
@@ -1264,41 +1230,53 @@ export interface TimePartitioning {
   /** Type of partitioning. */
   type?: TimePartitioningTypeEnum | (string & {}) | undefined;
   /** Number of milliseconds for which to keep the storage for a partition. */
-  expirationMs?: string | undefined;
+  expirationMs?: bigint | undefined;
 }
 /** Configuration for the FHIR BigQuery schema. Determines how the server generates the schema. */
 export interface SchemaConfig {
   /** The depth for all recursive structures in the output analytics schema. For example, `concept` in the CodeSystem resource is a recursive structure; when the depth is 2, the CodeSystem table will have a column called `concept.concept` but not `concept.concept.concept`. If not specified or set to 0, the server will use the default value 2. The maximum depth allowed is 5. */
-  recursiveStructureDepth?: string | undefined;
+  recursiveStructureDepth?: bigint | undefined;
   /** Specifies the output schema type. Schema type is required. */
   schemaType?: SchemaConfigSchemaTypeEnum | (string & {}) | undefined;
   /** The configuration for exported BigQuery tables to be partitioned by FHIR resource's last updated time column. */
   lastUpdatedPartitionConfig?: TimePartitioning | undefined;
 }
+export type GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfigHistoryModeEnum =
+  | "HISTORY_MODE_UNSPECIFIED"
+  | "KEEP_LATEST_VERSION"
+  | "KEEP_ALL_VERSIONS";
+/** BigQuery Change Data Capture configuration. */
+export interface GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfig {
+  /** Optional. Configures how historical versions of FHIR resources will be reflected in the destination table through updates and deletes. Defaults to `HistoryMode.KEEP_LATEST_VERSION` if unspecified. */
+  historyMode?:
+    | GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfigHistoryModeEnum
+    | (string & {})
+    | undefined;
+}
 /** The configuration for exporting to BigQuery. */
 export interface GoogleCloudHealthcareV1beta1FhirBigQueryDestination {
+  /** BigQuery URI to an existing dataset, up to 2000 characters long, in the format `bq://projectId.bqDatasetId`. */
+  datasetUri?: string | undefined;
   /** Determines if existing data in the destination dataset is overwritten, appended to, or not written if the tables contain data. If a write_disposition is specified, the `force` parameter is ignored. */
   writeDisposition?:
     | GoogleCloudHealthcareV1beta1FhirBigQueryDestinationWriteDispositionEnum
     | (string & {})
     | undefined;
+  /** The configuration for the exported BigQuery schema. */
+  schemaConfig?: SchemaConfig | undefined;
   /** Optional. Setting this field will enable BigQuery's Change Data Capture (CDC) on the destination tables. Use this field if you: - Want to only keep the latest version of each resource. Updates and deletes to an existing resource will overwrite the corresponding row. - Have a store with enabled history modifications and want to keep the entire history of resource versions but want the history to be mutable. Updates and deletes to a specific resource version will overwrite the corresponding row. See https://cloud.google.com/bigquery/docs/change-data-capture for details. */
   changeDataCaptureConfig?: GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfig | undefined;
   /** Use `write_disposition` instead. If `write_disposition` is specified, this parameter is ignored. force=false is equivalent to write_disposition=WRITE_EMPTY and force=true is equivalent to write_disposition=WRITE_TRUNCATE. */
   force?: boolean | undefined;
-  /** The configuration for the exported BigQuery schema. */
-  schemaConfig?: SchemaConfig | undefined;
-  /** BigQuery URI to an existing dataset, up to 2000 characters long, in the format `bq://projectId.bqDatasetId`. */
-  datasetUri?: string | undefined;
 }
 /** Contains configuration for streaming FHIR export. */
 export interface StreamConfig {
-  /** Supply a FHIR resource type (such as "Patient" or "Observation"). See https://www.hl7.org/fhir/valueset-resource-types.html for a list of all FHIR resource types. The server treats an empty list as an intent to stream all the supported resource types in this FHIR store. */
-  resourceTypes?: StringList | undefined;
   /** The destination FHIR store for de-identified resources. After this field is added, all subsequent creates/updates/patches to the source store will be de-identified using the provided configuration and applied to the destination store. Resources deleted from the source store will be deleted from the destination store. Importing resources to the source store will not trigger the streaming. If the source store already contains resources when this option is enabled, those resources will not be copied to the destination store unless they are subsequently updated. This may result in invalid references in the destination store. Before adding this config, you must grant the `healthcare.fhirResources.update` and `healthcare.fhirResources.delete` permissions on the destination store to your project's **Cloud Healthcare Service Agent** [service account](https://cloud.google.com/healthcare/docs/how-tos/permissions-healthcare-api-gcp-products#the_cloud_healthcare_service_agent). The destination store must set enable_update_create to true. The destination store must have disable_referential_integrity set to true. If a resource cannot be de-identified, errors will be logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). Not supported for R5 stores. */
   deidentifiedStoreDestination?: DeidentifiedStoreDestination | undefined;
   /** The destination BigQuery structure that contains both the dataset location and corresponding schema config. The output is organized in one table per resource type. The server reuses the existing tables (if any) that are named after the resource types, e.g. "Patient", "Observation". When there is no existing table for a given resource type, the server attempts to create one. When a table schema doesn't align with the schema config, either because of existing incompatible schema or out of band incompatible modification, the server does not stream in new data. One resolution in this case is to delete the incompatible table and let the server recreate one, though the newly created table only contains data after the table recreation. BigQuery imposes a 1 MB limit on streaming insert row size, therefore any resource mutation that generates more than 1 MB of BigQuery data will not be streamed. Results are written to BigQuery tables according to the parameters in BigQueryDestination.WriteDisposition. Different versions of the same resource are distinguishable by the meta.versionId and meta.lastUpdated columns. The operation (CREATE/UPDATE/DELETE) that results in the new version is recorded in the meta.tag. The tables contain all historical resource versions since streaming was enabled. For query convenience, the server also creates one view per table of the same name containing only the current resource version. The streamed data in the BigQuery dataset is not guaranteed to be completely unique. The combination of the id and meta.versionId columns should ideally identify a single unique row. But in rare cases, duplicates may exist. At query time, users may use the SQL select statement to keep only one of the duplicate rows given an id and meta.versionId pair. Alternatively, the server created view mentioned above also filters out duplicates. If a resource mutation cannot be streamed to BigQuery, errors will be logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). */
   bigqueryDestination?: GoogleCloudHealthcareV1beta1FhirBigQueryDestination | undefined;
+  /** Supply a FHIR resource type (such as "Patient" or "Observation"). See https://www.hl7.org/fhir/valueset-resource-types.html for a list of all FHIR resource types. The server treats an empty list as an intent to stream all the supported resource types in this FHIR store. */
+  resourceTypes?: StringList | undefined;
 }
 export type StreamConfigList = Array<StreamConfig>;
 /** Contains the configuration for FHIR notifications. */
@@ -1311,66 +1289,89 @@ export interface FhirNotificationConfig {
   pubsubTopic?: string | undefined;
 }
 export type FhirNotificationConfigList = Array<FhirNotificationConfig>;
+/** The configuration for exporting to Cloud Storage using the bulk export API. */
+export interface BulkExportGcsDestination {
+  /** Optional. URI for a Cloud Storage directory where the server writes result files, in the format `gs://{bucket-id}/{path/to/destination/dir}`. If there is no trailing slash, the service appends one when composing the object path. The user is responsible for creating the Cloud Storage bucket referenced in `uri_prefix`. */
+  uriPrefix?: string | undefined;
+}
+/** Contains the versioned name and the URL for one SearchParameter. */
+export interface SearchParameter {
+  /** The canonical url of the search parameter resource. */
+  canonicalUrl?: string | undefined;
+  /** The versioned name of the search parameter resource. The format is projects/{project-id}/locations/{location}/datasets/{dataset-id}/fhirStores/{fhirStore-id}/fhir/SearchParameter/{resource-id}/_history/{version-id} For fhir stores with disable_resource_versioning=true, the format is projects/{project-id}/locations/{location}/datasets/{dataset-id}/fhirStores/{fhirStore-id}/fhir/SearchParameter/{resource-id}/ */
+  parameter?: string | undefined;
+}
+export type SearchParameterList = Array<SearchParameter>;
+/** Contains the configuration for FHIR search. */
+export interface SearchConfig {
+  /** A list of search parameters in this FHIR store that are used to configure this FHIR store. */
+  searchParameters?: SearchParameterList | undefined;
+}
+export type FhirStoreComplexDataTypeReferenceParsingEnum =
+  | "COMPLEX_DATA_TYPE_REFERENCE_PARSING_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
 /** Represents a FHIR store. */
 export interface FhirStore {
-  /** Required. Immutable. The FHIR specification version that this FHIR store supports natively. This field is immutable after store creation. Requests are rejected if they contain FHIR resources of a different version. Version is required for every FHIR store. */
-  version?: FhirStoreVersionEnum | (string & {}) | undefined;
   /** User-supplied key-value pairs used to organize FHIR stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
   labels?: StringMap | undefined;
-  /** Optional. Specifies whether this store has consent enforcement. Not available for DSTU2 FHIR version due to absence of Consent resources. Not supported for R5 FHIR version. */
-  consentConfig?: ConsentConfig | undefined;
-  /** Configuration for how FHIR resources can be searched. */
-  searchConfig?: SearchConfig | undefined;
   /** Immutable. Whether to disable resource versioning for this FHIR store. This field can not be changed after the creation of FHIR store. If set to false, all write operations cause historical versions to be recorded automatically. The historical versions can be fetched through the history APIs, but cannot be updated. If set to true, no historical versions are kept. The server sends errors for attempts to read the historical versions. Defaults to false. */
   disableResourceVersioning?: boolean | undefined;
+  /** Configuration for how to validate incoming FHIR resources against configured profiles. */
+  validationConfig?: ValidationConfig | undefined;
+  /** Optional. Whether to allow the [ImportResourcesHistory] and [ExecuteBundle] APIs to accept history bundles, and directly insert and overwrite historical resource versions into the FHIR store. Changing resource histories creates resource interactions that have occurred in the past which clients might not allow. If set to false, [ImportResourcesHistory] and [ExecuteBundle] requests will return errors. */
+  enableHistoryModifications?: boolean | undefined;
+  /** Optional. Specifies whether this store has consent enforcement. Not available for DSTU2 FHIR version due to absence of Consent resources. Not supported for R5 FHIR version. */
+  consentConfig?: ConsentConfig | undefined;
+  /** Required. Immutable. The FHIR specification version that this FHIR store supports natively. This field is immutable after store creation. Requests are rejected if they contain FHIR resources of a different version. Version is required for every FHIR store. */
+  version?: FhirStoreVersionEnum | (string & {}) | undefined;
+  /** Deprecated. Use `notification_configs` instead. If non-empty, publish all resource modifications of this FHIR store to this destination. The Pub/Sub message attributes contain a map with a string describing the action that has triggered the notification. For example, "action":"CreateResource". Not supported in R5. Use `notification_configs` instead. */
+  notificationConfig?: NotificationConfig | undefined;
+  /** Immutable. Whether to disable referential integrity in this FHIR store. This field is immutable after FHIR store creation. The default value is false, meaning that the API enforces referential integrity and fails the requests that result in inconsistent state in the FHIR store. When this field is set to true, the API skips referential integrity checks. Consequently, operations that rely on references, such as GetPatientEverything, do not return all the results if broken references exist. */
+  disableReferentialIntegrity?: boolean | undefined;
+  /** A list of streaming configs that configure the destinations of streaming export for every resource mutation in this FHIR store. Each store is allowed to have up to 10 streaming configs. After a new config is added, the next resource mutation is streamed to the new location in addition to the existing ones. When a location is removed from the list, the server stops streaming to that location. Before adding a new config, you must add the required [`bigquery.dataEditor`](https://cloud.google.com/bigquery/docs/access-control#bigquery.dataEditor) role to your project's **Cloud Healthcare Service Agent** [service account](https://cloud.google.com/iam/docs/service-accounts). Some lag (typically on the order of dozens of seconds) is expected before the results show up in the streaming destination. */
+  streamConfigs?: StreamConfigList | undefined;
+  /** Specifies where and whether to send notifications upon changes to a Fhir store. */
+  notificationConfigs?: FhirNotificationConfigList | undefined;
+  /** Whether this FHIR store has the [updateCreate capability](https://www.hl7.org/fhir/capabilitystatement-definitions.html#CapabilityStatement.rest.resource.updateCreate). This determines if the client can use an Update operation to create a new resource with a client-specified ID. If false, all IDs are server-assigned through the Create operation and attempts to update a non-existent resource return errors. It is strongly advised not to include or encode any sensitive data such as patient identifiers in client-specified resource IDs. Those IDs are part of the FHIR resource path recorded in Cloud audit logs and Pub/Sub notifications. Those IDs can also be contained in reference fields within other resources. Defaults to false. */
+  enableUpdateCreate?: boolean | undefined;
+  /** If true, overrides the default search behavior for this FHIR store to `handling=strict` which returns an error for unrecognized search parameters. If false, uses the FHIR specification default `handling=lenient` which ignores unrecognized search parameters. The handling can always be changed from the default on an individual API call by setting the HTTP header `Prefer: handling=strict` or `Prefer: handling=lenient`. Defaults to false. */
+  defaultSearchHandlingStrict?: boolean | undefined;
+  /** Optional. FHIR bulk export exports resources to the specified Cloud Storage destination. A Cloud Storage destination is a URI for a Cloud Storage directory where result files will be written. Only used in the spec-defined bulk $export methods. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM role on the destination. */
+  bulkExportGcsDestination?: BulkExportGcsDestination | undefined;
+  /** Configuration for how FHIR resources can be searched. */
+  searchConfig?: SearchConfig | undefined;
   /** Enable parsing of references within complex FHIR data types such as Extensions. If this value is set to ENABLED, then features like referential integrity and Bundle reference rewriting apply to all references. If this flag has not been specified the behavior of the FHIR store will not change, references in complex data types will not be parsed. New stores will have this value set to ENABLED after a notification period. Warning: turning on this flag causes processing existing resources to fail if they contain references to non-existent resources. Cannot be disabled in R5. */
   complexDataTypeReferenceParsing?:
     | FhirStoreComplexDataTypeReferenceParsingEnum
     | (string & {})
     | undefined;
-  /** Immutable. Whether to disable referential integrity in this FHIR store. This field is immutable after FHIR store creation. The default value is false, meaning that the API enforces referential integrity and fails the requests that result in inconsistent state in the FHIR store. When this field is set to true, the API skips referential integrity checks. Consequently, operations that rely on references, such as GetPatientEverything, do not return all the results if broken references exist. */
-  disableReferentialIntegrity?: boolean | undefined;
-  /** Optional. Whether to allow the [ImportResourcesHistory] and [ExecuteBundle] APIs to accept history bundles, and directly insert and overwrite historical resource versions into the FHIR store. Changing resource histories creates resource interactions that have occurred in the past which clients might not allow. If set to false, [ImportResourcesHistory] and [ExecuteBundle] requests will return errors. */
-  enableHistoryModifications?: boolean | undefined;
-  /** Configuration for how to validate incoming FHIR resources against configured profiles. */
-  validationConfig?: ValidationConfig | undefined;
-  /** Whether this FHIR store has the [updateCreate capability](https://www.hl7.org/fhir/capabilitystatement-definitions.html#CapabilityStatement.rest.resource.updateCreate). This determines if the client can use an Update operation to create a new resource with a client-specified ID. If false, all IDs are server-assigned through the Create operation and attempts to update a non-existent resource return errors. It is strongly advised not to include or encode any sensitive data such as patient identifiers in client-specified resource IDs. Those IDs are part of the FHIR resource path recorded in Cloud audit logs and Pub/Sub notifications. Those IDs can also be contained in reference fields within other resources. Defaults to false. */
-  enableUpdateCreate?: boolean | undefined;
-  /** Optional. FHIR bulk export exports resources to the specified Cloud Storage destination. A Cloud Storage destination is a URI for a Cloud Storage directory where result files will be written. Only used in the spec-defined bulk $export methods. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM role on the destination. */
-  bulkExportGcsDestination?: BulkExportGcsDestination | undefined;
   /** Output only. Identifier. Resource name of the FHIR store, of the form `projects/{project_id}/locations/{location}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name?: string | undefined;
-  /** If true, overrides the default search behavior for this FHIR store to `handling=strict` which returns an error for unrecognized search parameters. If false, uses the FHIR specification default `handling=lenient` which ignores unrecognized search parameters. The handling can always be changed from the default on an individual API call by setting the HTTP header `Prefer: handling=strict` or `Prefer: handling=lenient`. Defaults to false. */
-  defaultSearchHandlingStrict?: boolean | undefined;
-  /** A list of streaming configs that configure the destinations of streaming export for every resource mutation in this FHIR store. Each store is allowed to have up to 10 streaming configs. After a new config is added, the next resource mutation is streamed to the new location in addition to the existing ones. When a location is removed from the list, the server stops streaming to that location. Before adding a new config, you must add the required [`bigquery.dataEditor`](https://cloud.google.com/bigquery/docs/access-control#bigquery.dataEditor) role to your project's **Cloud Healthcare Service Agent** [service account](https://cloud.google.com/iam/docs/service-accounts). Some lag (typically on the order of dozens of seconds) is expected before the results show up in the streaming destination. */
-  streamConfigs?: StreamConfigList | undefined;
-  /** Specifies where and whether to send notifications upon changes to a Fhir store. */
-  notificationConfigs?: FhirNotificationConfigList | undefined;
-  /** Deprecated. Use `notification_configs` instead. If non-empty, publish all resource modifications of this FHIR store to this destination. The Pub/Sub message attributes contain a map with a string describing the action that has triggered the notification. For example, "action":"CreateResource". Not supported in R5. Use `notification_configs` instead. */
-  notificationConfig?: NotificationConfig | undefined;
 }
 export interface CreateProjectsLocationsDatasetsFhirStoresRequest extends FhirStore {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID of the FHIR store that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. */
-  fhirStoreId?: string | undefined;
   /** Required. The name of the dataset this FHIR store belongs to. */
   parent: string;
+  /** Required. The ID of the FHIR store that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`. */
+  fhirStoreId?: string | undefined;
 }
 export interface CreateProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The FHIR resource type to create, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
-  type: string;
   /** Required. The name of the FHIR store this resource belongs to. */
   parent: string;
+  /** Required. The FHIR resource type to create, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
+  type: string;
 }
+export type ParserConfigVersionEnum = "PARSER_VERSION_UNSPECIFIED" | "V1" | "V2" | "V3";
 /** An HL7v2 Segment. */
 export interface SchemaSegment {
-  /** The minimum number of times this segment can be present in this group. */
-  minOccurs?: number | undefined;
   /** The Segment type. For example, "PID". */
   type?: string | undefined;
+  /** The minimum number of times this segment can be present in this group. */
+  minOccurs?: number | undefined;
   /** The maximum number of times this segment can be present in this group. 0 or -1 means unbounded. */
   maxOccurs?: number | undefined;
 }
@@ -1382,16 +1383,16 @@ export interface GroupOrSegment {
 export type GroupOrSegmentList = Array<GroupOrSegment>;
 /** An HL7v2 logical group construct. */
 export interface SchemaGroup {
+  /** The maximum number of times this group can be repeated. 0 or -1 means unbounded. */
+  maxOccurs?: number | undefined;
   /** The minimum number of times this group must be present/repeated. */
   minOccurs?: number | undefined;
   /** True indicates that this is a choice group, meaning that only one of its segments can exist in a given message. */
   choice?: boolean | undefined;
-  /** Nested groups and/or segments. */
-  members?: GroupOrSegmentList | undefined;
   /** The name of this group. For example, "ORDER_DETAIL". */
   name?: string | undefined;
-  /** The maximum number of times this group can be repeated. 0 or -1 means unbounded. */
-  maxOccurs?: number | undefined;
+  /** Nested groups and/or segments. */
+  members?: GroupOrSegmentList | undefined;
 }
 export type SchemaGroupMap = { [key: string]: SchemaGroup | undefined };
 /** Describes a selector for extracting and matching an MSH field to a value. */
@@ -1410,11 +1411,6 @@ export interface Hl7SchemaConfig {
   version?: VersionSourceList | undefined;
 }
 export type Hl7SchemaConfigList = Array<Hl7SchemaConfig>;
-export type SchemaPackageUnexpectedSegmentHandlingEnum =
-  | "UNEXPECTED_SEGMENT_HANDLING_MODE_UNSPECIFIED"
-  | "FAIL"
-  | "SKIP"
-  | "PARSE";
 export type SchemaPackageSchematizedParsingTypeEnum =
   | "SCHEMATIZED_PARSING_TYPE_UNSPECIFIED"
   | "SOFT_FAIL"
@@ -1422,26 +1418,26 @@ export type SchemaPackageSchematizedParsingTypeEnum =
 export type TypePrimitiveEnum = "PRIMITIVE_UNSPECIFIED" | "STRING" | "VARIES" | "UNESCAPED_STRING";
 /** A (sub) field of a type. */
 export interface Field {
-  /** The name of the field. For example, "PID-1" or just "1". */
-  name?: string | undefined;
-  /** The type of this field. A Type with this name must be defined in an Hl7TypesConfig. */
-  type?: string | undefined;
-  /** The minimum number of times this field must be present/repeated. */
-  minOccurs?: number | undefined;
   /** The maximum number of times this field can be repeated. 0 or -1 means unbounded. */
   maxOccurs?: number | undefined;
   /** The HL7v2 table this field refers to. For example, PID-15 (Patient's Primary Language) usually refers to table "0296". */
   table?: string | undefined;
+  /** The name of the field. For example, "PID-1" or just "1". */
+  name?: string | undefined;
+  /** The minimum number of times this field must be present/repeated. */
+  minOccurs?: number | undefined;
+  /** The type of this field. A Type with this name must be defined in an Hl7TypesConfig. */
+  type?: string | undefined;
 }
 export type FieldList = Array<Field>;
 /** A type definition for some HL7v2 type (incl. Segments and Datatypes). */
 export interface Type {
-  /** The name of this type. This would be the segment or datatype name. For example, "PID" or "XPN". */
-  name?: string | undefined;
   /** If this is a primitive type then this field is the type of the primitive For example, STRING. Leave unspecified for composite types. */
   primitive?: TypePrimitiveEnum | (string & {}) | undefined;
   /** The (sub) fields this type has (if not primitive). */
   fields?: FieldList | undefined;
+  /** The name of this type. This would be the segment or datatype name. For example, "PID" or "XPN". */
+  name?: string | undefined;
 }
 export type TypeList = Array<Type>;
 /** Root config for HL7v2 datatype definitions for a specific HL7v2 version. */
@@ -1452,33 +1448,37 @@ export interface Hl7TypesConfig {
   type?: TypeList | undefined;
 }
 export type Hl7TypesConfigList = Array<Hl7TypesConfig>;
+export type SchemaPackageUnexpectedSegmentHandlingEnum =
+  | "UNEXPECTED_SEGMENT_HANDLING_MODE_UNSPECIFIED"
+  | "FAIL"
+  | "SKIP"
+  | "PARSE";
 /** A schema package contains a set of schemas and type definitions. */
 export interface SchemaPackage {
+  /** Flag to ignore all min_occurs restrictions in the schema. This means that incoming messages can omit any group, segment, field, component, or subcomponent. */
+  ignoreMinOccurs?: boolean | undefined;
   /** Schema configs that are layered based on their VersionSources that match the incoming message. Schema configs present in higher indices override those in lower indices with the same message type and trigger event if their VersionSources all match an incoming message. */
   schemas?: Hl7SchemaConfigList | undefined;
+  /** Determines how messages that fail to parse are handled. */
+  schematizedParsingType?: SchemaPackageSchematizedParsingTypeEnum | (string & {}) | undefined;
+  /** Schema type definitions that are layered based on their VersionSources that match the incoming message. Type definitions present in higher indices override those in lower indices with the same type name if their VersionSources all match an incoming message. */
+  types?: Hl7TypesConfigList | undefined;
   /** Determines how unexpected segments (segments not matched to the schema) are handled. */
   unexpectedSegmentHandling?:
     | SchemaPackageUnexpectedSegmentHandlingEnum
     | (string & {})
     | undefined;
-  /** Determines how messages that fail to parse are handled. */
-  schematizedParsingType?: SchemaPackageSchematizedParsingTypeEnum | (string & {}) | undefined;
-  /** Flag to ignore all min_occurs restrictions in the schema. This means that incoming messages can omit any group, segment, field, component, or subcomponent. */
-  ignoreMinOccurs?: boolean | undefined;
-  /** Schema type definitions that are layered based on their VersionSources that match the incoming message. Type definitions present in higher indices override those in lower indices with the same type name if their VersionSources all match an incoming message. */
-  types?: Hl7TypesConfigList | undefined;
 }
-export type ParserConfigVersionEnum = "PARSER_VERSION_UNSPECIFIED" | "V1" | "V2" | "V3";
 /** The configuration for the parser. It determines how the server parses the messages. */
 export interface ParserConfig {
-  /** Schemas used to parse messages in this store, if schematized parsing is desired. */
-  schema?: SchemaPackage | undefined;
   /** Byte(s) to use as the segment terminator. If this is unset, '\r' is used as segment terminator, matching the HL7 version 2 specification. */
   segmentTerminator?: string | undefined;
   /** Immutable. Determines the version of both the default parser to be used when `schema` is not given, as well as the schematized parser used when `schema` is specified. This field is immutable after HL7v2 store creation. */
   version?: ParserConfigVersionEnum | (string & {}) | undefined;
   /** Determines whether messages with no header are allowed. */
   allowNullHeader?: boolean | undefined;
+  /** Schemas used to parse messages in this store, if schematized parsing is desired. */
+  schema?: SchemaPackage | undefined;
 }
 /** Specifies where and whether to send notifications upon changes to a data store. */
 export interface Hl7V2NotificationConfig {
@@ -1490,18 +1490,18 @@ export interface Hl7V2NotificationConfig {
 export type Hl7V2NotificationConfigList = Array<Hl7V2NotificationConfig>;
 /** Represents an HL7v2 store. */
 export interface Hl7V2Store {
-  /** The configuration for the parser. It determines how the server parses the messages. */
-  parserConfig?: ParserConfig | undefined;
-  /** User-supplied key-value pairs used to organize HL7v2 stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
-  labels?: StringMap | undefined;
   /** Identifier. Resource name of the HL7v2 store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/hl7V2Stores/{hl7v2_store_id}`. */
   name?: string | undefined;
+  /** The configuration for the parser. It determines how the server parses the messages. */
+  parserConfig?: ParserConfig | undefined;
   /** Determines whether to reject duplicate messages. A duplicate message is a message with the same raw bytes as a message that has already been ingested/created in this HL7v2 store. The default value is false, meaning that the store accepts the duplicate messages and it also returns the same ACK message in the IngestMessageResponse as has been returned previously. Note that only one resource is created in the store. When this field is set to true, CreateMessage/IngestMessage requests with a duplicate message will be rejected by the store, and IngestMessageErrorDetail returns a NACK message upon rejection. */
   rejectDuplicateMessage?: boolean | undefined;
-  /** A list of notification configs. Each configuration uses a filter to determine whether to publish a message (both Ingest & Create) on the corresponding notification destination. Only the message name is sent as part of the notification. Supplied by the client. */
-  notificationConfigs?: Hl7V2NotificationConfigList | undefined;
   /** The notification destination all messages (both Ingest & Create) are published on. Only the message name is sent as part of the notification. If this is unset, no notifications are sent. Supplied by the client. */
   notificationConfig?: NotificationConfig | undefined;
+  /** A list of notification configs. Each configuration uses a filter to determine whether to publish a message (both Ingest & Create) on the corresponding notification destination. Only the message name is sent as part of the notification. Supplied by the client. */
+  notificationConfigs?: Hl7V2NotificationConfigList | undefined;
+  /** User-supplied key-value pairs used to organize HL7v2 stores. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values are optional, must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsDatasetsHl7V2StoresRequest extends Hl7V2Store {
   /** Selector specifying which fields to include in a partial response. */
@@ -1524,12 +1524,12 @@ export interface CreateProjectsLocationsDatasetsHl7V2StoresMessagesRequest exten
 }
 /** Redacts identifying information from the specified dataset. */
 export interface DeidentifyDatasetRequest {
+  /** Required. The name of the dataset resource to create and write the redacted data to. * The destination dataset must not exist. * The destination dataset must be in the same location as the source dataset. De-identifying data across multiple locations is not supported. */
+  destinationDataset?: string | undefined;
   /** Deidentify configuration. Only one of `config` and `gcs_config_uri` can be specified. */
   config?: DeidentifyConfig | undefined;
   /** Cloud Storage location to read the JSON cloud.healthcare.deidentify.DeidentifyConfig from, overriding the default config. Must be of the form `gs://{bucket_id}/path/to/object`. The Cloud Storage location must grant the Cloud IAM role `roles/storage.objectViewer` to the project's Cloud Healthcare Service Agent service account. Only one of `config` and `gcs_config_uri` can be specified. */
   gcsConfigUri?: string | undefined;
-  /** Required. The name of the dataset resource to create and write the redacted data to. * The destination dataset must not exist. * The destination dataset must be in the same location as the source dataset. De-identifying data across multiple locations is not supported. */
-  destinationDataset?: string | undefined;
 }
 export interface DeidentifyProjectsLocationsDatasetsRequest extends DeidentifyDatasetRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1571,14 +1571,14 @@ export interface FhirFilter {
 }
 /** Creates a new FHIR store with sensitive information de-identified. */
 export interface DeidentifyFhirStoreRequest {
-  /** Cloud Storage location to read the JSON cloud.healthcare.deidentify.DeidentifyConfig from, overriding the default config. Must be of the form `gs://{bucket_id}/path/to/object`. The Cloud Storage location must grant the Cloud IAM role `roles/storage.objectViewer` to the project's Cloud Healthcare Service Agent service account. Only one of `config` and `gcs_config_uri` can be specified. */
-  gcsConfigUri?: string | undefined;
-  /** A filter specifying the resources to include in the output. If not specified, all resources are included in the output. */
-  resourceFilter?: FhirFilter | undefined;
   /** If true, skips resources that are created or modified after the de-identify operation is created. */
   skipModifiedResources?: boolean | undefined;
   /** Required. The name of the FHIR store to write the redacted data to. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. * The destination dataset and FHIR store must exist. * The source dataset and destination dataset must both reside in the same location. De-identifying data across multiple locations is not supported. * The caller must have the healthcare.fhirResources.update permission to write to the destination FHIR store. */
   destinationStore?: string | undefined;
+  /** Cloud Storage location to read the JSON cloud.healthcare.deidentify.DeidentifyConfig from, overriding the default config. Must be of the form `gs://{bucket_id}/path/to/object`. The Cloud Storage location must grant the Cloud IAM role `roles/storage.objectViewer` to the project's Cloud Healthcare Service Agent service account. Only one of `config` and `gcs_config_uri` can be specified. */
+  gcsConfigUri?: string | undefined;
+  /** A filter specifying the resources to include in the output. If not specified, all resources are included in the output. */
+  resourceFilter?: FhirFilter | undefined;
   /** Deidentify configuration. Only one of `config` and `gcs_config_uri` can be specified. */
   config?: DeidentifyConfig | undefined;
 }
@@ -1639,25 +1639,25 @@ export interface DeleteProjectsLocationsDatasetsDicomStoresRequest {
 export interface DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   /** Required. The path of the DeleteStudy request. For example, `studies/{study_uid}`. */
   dicomWebPath: string;
+  parent: string;
 }
 export interface DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The path of the DeleteSeries request. For example, `studies/{study_uid}/series/{series_uid}`. */
-  dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
+  /** Required. The path of the DeleteSeries request. For example, `studies/{study_uid}/series/{series_uid}`. */
+  dicomWebPath: string;
 }
 export interface DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The path of the DeleteInstance request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`. */
-  dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
+  /** Required. The path of the DeleteInstance request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`. */
+  dicomWebPath: string;
 }
 export interface DeleteProjectsLocationsDatasetsFhirStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1692,16 +1692,16 @@ export interface DeleteRevisionProjectsLocationsDatasetsConsentStoresConsentsReq
 export interface Encounter_everythingProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the Encounter resource for which the information is required. */
-  name: string;
-  /** Optional. Maximum number of resources in a page. If not specified, 100 is used. May not be larger than 1000. */
-  _count?: number | undefined;
-  /** Optional. If provided, only resources updated after this time are returned. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
-  _since?: string | undefined;
   /** Optional. String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are returned. Specifying multiple `_type` parameters isn't supported. For example, the result of `_type=Observation&_type=Encounter` is undefined. Use `_type=Observation,Encounter` instead. */
   _type?: string | undefined;
+  /** Required. Name of the Encounter resource for which the information is required. */
+  name: string;
   /** Optional. Used to retrieve the next or previous page of results when using pagination. Set `_page_token` to the value of _page_token set in next or previous page links' url. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
   _page_token?: string | undefined;
+  /** Optional. If provided, only resources updated after this time are returned. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
+  _since?: string | undefined;
+  /** Optional. Maximum number of resources in a page. If not specified, 100 is used. May not be larger than 1000. */
+  _count?: number | undefined;
 }
 export type EvaluateUserConsentsRequestResponseViewEnum =
   | "RESPONSE_VIEW_UNSPECIFIED"
@@ -1709,20 +1709,20 @@ export type EvaluateUserConsentsRequestResponseViewEnum =
   | "FULL";
 /** Evaluate a user's Consents for all matching User data mappings. Note: User data mappings are indexed asynchronously, causing slight delays between the time mappings are created or updated and when they are included in EvaluateUserConsents results. */
 export interface EvaluateUserConsentsRequest {
+  /** Optional. The view for EvaluateUserConsentsResponse. If unspecified, defaults to `BASIC` and returns `consented` as `TRUE` or `FALSE`. */
+  responseView?: EvaluateUserConsentsRequestResponseViewEnum | (string & {}) | undefined;
+  /** Optional. Specific Consents to evaluate the access request against. These Consents must have the same `user_id` as the User data mappings being evalauted, must exist in the current `consent_store`, and must have a `state` of either `ACTIVE` or `DRAFT`. A maximum of 100 Consents can be provided here. If unspecified, all `ACTIVE` unexpired Consents in the current `consent_store` will be evaluated. */
+  consentList?: ConsentList | undefined;
   /** Required. The values of request attributes associated with this access request. */
   requestAttributes?: StringMap | undefined;
   /** Optional. The values of resource attributes associated with the resources being requested. If no values are specified, then all resources are queried. */
   resourceAttributes?: StringMap | undefined;
-  /** Optional. Specific Consents to evaluate the access request against. These Consents must have the same `user_id` as the User data mappings being evalauted, must exist in the current `consent_store`, and must have a `state` of either `ACTIVE` or `DRAFT`. A maximum of 100 Consents can be provided here. If unspecified, all `ACTIVE` unexpired Consents in the current `consent_store` will be evaluated. */
-  consentList?: ConsentList | undefined;
+  /** Optional. Limit on the number of User data mappings to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
   /** Optional. Token to retrieve the next page of results, or empty to get the first page. */
   pageToken?: string | undefined;
   /** Required. User ID to evaluate consents for. */
   userId?: string | undefined;
-  /** Optional. The view for EvaluateUserConsentsResponse. If unspecified, defaults to `BASIC` and returns `consented` as `TRUE` or `FALSE`. */
-  responseView?: EvaluateUserConsentsRequestResponseViewEnum | (string & {}) | undefined;
-  /** Optional. Limit on the number of User data mappings to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
 }
 export interface EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresRequest extends EvaluateUserConsentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1732,10 +1732,10 @@ export interface EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresReque
 }
 /** The consent evaluation result for a single `data_id`. */
 export interface Result {
-  /** Whether the resource is consented for the given use. */
-  consented?: boolean | undefined;
   /** The resource names of all evaluated Consents mapped to their evaluation. */
   consentDetails?: ConsentEvaluationMap | undefined;
+  /** Whether the resource is consented for the given use. */
+  consented?: boolean | undefined;
   /** The unique identifier of the evaluated resource. */
   dataId?: string | undefined;
 }
@@ -1762,10 +1762,10 @@ export interface Expression {
 export type ExpressionList = Array<Expression>;
 /** A set of FHIRPath expressions that are used to filter the FHIR resources. These expressions do not maintain referential integrity on the resulting resources. Users are responsible for making sure the expressions are written in a way to ensure that if desired. */
 export interface FHIRPathQuery {
-  /** Required. List of FHIRPath expressions used for filtering the data. */
-  expressions?: ExpressionList | undefined;
   /** Optional. FHIRPath engine version number, for example "1.0". Will use the latest version if not specified. For more details about the supported versions, see https://cloud.google.com/healthcare-api/private/docs/how-tos/fhir-execute-cohort#fhirpath-engine-versions. */
   engineVersion?: string | undefined;
+  /** Required. List of FHIRPath expressions used for filtering the data. */
+  expressions?: ExpressionList | undefined;
 }
 /** Request to execute a cohort definition from a FHIR store based on provided queries and sending the resulting subset of data to a specified sink. */
 export interface ExecuteCohortRequest {
@@ -1773,10 +1773,10 @@ export interface ExecuteCohortRequest {
   _at?: string | undefined;
   /** Return resources that match the specified FHIRPath expressions. */
   fhirpathQuery?: FHIRPathQuery | undefined;
-  /** The Cloud Storage output destination. The Healthcare Service Agent account requires the `roles/storage.objectAdmin` role on the Cloud Storage location. The exported outputs are organized by FHIR resource types. The server creates one or more objects per resource type depending on the volume of the resources exported. When there is only one object per resource type, the object name is in the form of `{operation_id}_{resource_type}`. When there are multiple objects for a given resource type, the object names are in the form of `{operation_id}_{resource_type}-{index}-of-{total}`. Each object contains newline delimited JSON, and each line is a FHIR resource. */
-  gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
   /** Optional. If true, the request will be validated but no cohort execution will be run. */
   validateOnly?: boolean | undefined;
+  /** The Cloud Storage output destination. The Healthcare Service Agent account requires the `roles/storage.objectAdmin` role on the Cloud Storage location. The exported outputs are organized by FHIR resource types. The server creates one or more objects per resource type depending on the volume of the resources exported. When there is only one object per resource type, the object name is in the form of `{operation_id}_{resource_type}`. When there are multiple objects for a given resource type, the object names are in the form of `{operation_id}_{resource_type}-{index}-of-{total}`. Each object contains newline delimited JSON, and each line is a FHIR resource. */
+  gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
 }
 export interface ExecuteCohortProjectsLocationsDatasetsFhirStoresRequest extends ExecuteCohortRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1792,42 +1792,42 @@ export interface ExplainDataAccessProjectsLocationsDatasetsFhirStoresRequest {
   /** Required. The name of the FHIR store to enforce, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
-/** The accessor scope that describes who can access, for what purpose, in which environment. */
-export interface ConsentAccessorScope {
-  /** An individual, group, or access role that identifies the accessor or a characteristic of the accessor. This can be a resource ID (such as `{resourceType}/{id}`) or an external URI. This value must be present. */
-  actor?: string | undefined;
-  /** The intent of data use. If it's not specified, it applies to all purposes. */
-  purpose?: string | undefined;
-  /** An abstract identifier that describes the environment or conditions under which the accessor is acting. If it's not specified, it applies to all environments. */
-  environment?: string | undefined;
-}
-export type ConsentAccessorScopeList = Array<ConsentAccessorScope>;
-export type ExplainDataAccessConsentInfoTypeEnum =
-  | "CONSENT_POLICY_TYPE_UNSPECIFIED"
-  | "CONSENT_POLICY_TYPE_PATIENT"
-  | "CONSENT_POLICY_TYPE_ADMIN";
 export type ExplainDataAccessConsentInfoVariantsItemEnum =
   | "CONSENT_VARIANT_UNSPECIFIED"
   | "CONSENT_VARIANT_STANDARD"
   | "CONSENT_VARIANT_CASCADE";
 export type ExplainDataAccessConsentInfoVariantsItemEnumList =
   Array<ExplainDataAccessConsentInfoVariantsItemEnum>;
+export type ExplainDataAccessConsentInfoTypeEnum =
+  | "CONSENT_POLICY_TYPE_UNSPECIFIED"
+  | "CONSENT_POLICY_TYPE_PATIENT"
+  | "CONSENT_POLICY_TYPE_ADMIN";
+/** The accessor scope that describes who can access, for what purpose, in which environment. */
+export interface ConsentAccessorScope {
+  /** An abstract identifier that describes the environment or conditions under which the accessor is acting. If it's not specified, it applies to all environments. */
+  environment?: string | undefined;
+  /** An individual, group, or access role that identifies the accessor or a characteristic of the accessor. This can be a resource ID (such as `{resourceType}/{id}`) or an external URI. This value must be present. */
+  actor?: string | undefined;
+  /** The intent of data use. If it's not specified, it applies to all purposes. */
+  purpose?: string | undefined;
+}
+export type ConsentAccessorScopeList = Array<ConsentAccessorScope>;
 /** The enforcing consent's metadata. */
 export interface ExplainDataAccessConsentInfo {
-  /** A list of all the matching accessor scopes of this consent policy that enforced ExplainDataAccessConsentScope.accessor_scope. */
-  matchingAccessorScopes?: ConsentAccessorScopeList | undefined;
-  /** The resource name of this consent resource, in the format: `projects/{project_id}/locations/{location}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Consent/{resource_id}`. */
-  consentResource?: string | undefined;
-  /** Last enforcement timestamp of this consent resource. */
-  enforcementTime?: string | undefined;
-  /** The policy type of consent resource (e.g. PATIENT, ADMIN). */
-  type?: ExplainDataAccessConsentInfoTypeEnum | undefined;
-  /** The compartment base resources that matched a cascading policy. Each resource has the following format: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/{resource_type}/{resource_id}` */
-  cascadeOrigins?: StringList | undefined;
-  /** The patient owning the consent (only applicable for patient consents), in the format: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Patient/{patient_id}` */
-  patientConsentOwner?: string | undefined;
   /** The consent's variant combinations. A single consent may have multiple variants. */
   variants?: ExplainDataAccessConsentInfoVariantsItemEnumList | undefined;
+  /** The resource name of this consent resource, in the format: `projects/{project_id}/locations/{location}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Consent/{resource_id}`. */
+  consentResource?: string | undefined;
+  /** The policy type of consent resource (e.g. PATIENT, ADMIN). */
+  type?: ExplainDataAccessConsentInfoTypeEnum | undefined;
+  /** A list of all the matching accessor scopes of this consent policy that enforced ExplainDataAccessConsentScope.accessor_scope. */
+  matchingAccessorScopes?: ConsentAccessorScopeList | undefined;
+  /** The patient owning the consent (only applicable for patient consents), in the format: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Patient/{patient_id}` */
+  patientConsentOwner?: string | undefined;
+  /** The compartment base resources that matched a cascading policy. Each resource has the following format: `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/{resource_type}/{resource_id}` */
+  cascadeOrigins?: StringList | undefined;
+  /** Last enforcement timestamp of this consent resource. */
+  enforcementTime?: string | undefined;
 }
 export type ExplainDataAccessConsentInfoList = Array<ExplainDataAccessConsentInfo>;
 export type ExplainDataAccessConsentScopeDecisionEnum =
@@ -1855,14 +1855,14 @@ export interface ExplainDataAccessResponse {
 }
 /** Request to export the history of resources. */
 export interface ExportResourcesHistoryRequest {
-  /** String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
-  _type?: string | undefined;
+  /** If provided, only resources versions updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
+  _since?: string | undefined;
   /** The Cloud Storage output destination. The Healthcare Service Agent account requires the `roles/storage.objectAdmin` role on the Cloud Storage location. The exported outputs are organized by FHIR resource types. The server creates one or more objects per resource type depending on the volume of the resources exported. When there is only one object per resource type, the object name is in the form of `{operation_id})_history_{resource_type}`. When there are multiple objects for a given resource type, the object names are in the form of `{operation_id}_history_{resource_type}-{index}-of-{total}`. Each object contains newline delimited JSON, and each line is a FHIR history bundle containing the history for a single resource. */
   gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
   /** If provided and non-zero, places a limit on the number of resource versions that are returned for a given resource. For example, if the limit is `100` and a resource has over 100 versions, only the 100 most recent versions will be returned. Must be positive. */
-  maxResourceVersions?: string | undefined;
-  /** If provided, only resources versions updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
-  _since?: string | undefined;
+  maxResourceVersions?: bigint | undefined;
+  /** String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are exported. */
+  _type?: string | undefined;
 }
 export interface ExportHistoryProjectsLocationsDatasetsFhirStoresRequest extends ExportResourcesHistoryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1872,17 +1872,17 @@ export interface ExportHistoryProjectsLocationsDatasetsFhirStoresRequest extends
 }
 /** The Cloud Storage location where the server writes the output and the export configuration. */
 export interface GoogleCloudHealthcareV1beta1DicomGcsDestination {
-  /** MIME types supported by DICOM spec. Each file is written in the following format: `.../{study_id}/{series_id}/{instance_id}[/{frame_number}].{extension}` The frame_number component exists only for multi-frame instances. Supported MIME types are consistent with supported formats in DICOMweb: https://cloud.google.com/healthcare/docs/dicom#retrieve_transaction. Specifically, the following are supported: - application/dicom; transfer-syntax=1.2.840.10008.1.2 (DICOM Implicit VR Little Endian) - application/dicom; transfer-syntax=1.2.840.10008.1.2.1 (DICOM Explicit VR Little Endian) - application/dicom; transfer-syntax=1.2.840.10008.1.2.1.99 (DICOM Deflated Explicit VR Little Endian) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.50 (DICOM with embedded JPEG Baseline) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.51 (DICOM with embedded JPEG Extended) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.57 (DICOM with embedded JPEG Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.70 (DICOM with embedded JPEG Lossless First-Order Prediction) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.80 (DICOM with embedded JPEG-LS Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.81 (DICOM with embedded JPEG-LS Lossy (Near-Lossless)) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.90 (DICOM with embedded JPEG 2000 Lossless Only) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.91 (DICOM with embedded JPEG 2000) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.110 (DICOM with embedded JPEG XL Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.111 (DICOM with embedded JPEG XL JPEG Recompression) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.112 (DICOM with embedded JPEG XL) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.201 (DICOM with embedded High-Throughput JPEG 2000 Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.202 (DICOM with embedded High-Throughput JPEG 2000 with RPCL Options Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.203 (DICOM with embedded High-Throughput JPEG 2000) - application/dicom; transfer-syntax=1.2.840.10008.1.2.5 (DICOM with embedded RLE Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.8.1 (DICOM with embedded Deflated Image Frame Compression) - application/dicom; transfer-syntax=* (DICOM with no transcoding) - application/octet-stream; transfer-syntax=1.2.840.10008.1.2.1 (raw uncompressed PixelData) - application/octet-stream; transfer-syntax=* (raw PixelData in whatever format it was uploaded in) - image/jpeg; transfer-syntax=1.2.840.10008.1.2.4.50 (Consumer JPEG) - image/png The following extensions are used for output files: - application/dicom -> .dcm - image/jpeg -> .jpg - image/png -> .png - application/octet-stream -> no extension If unspecified, the instances are exported in the original DICOM format they were uploaded in. */
-  mimeType?: string | undefined;
   /** The Cloud Storage destination to export to. URI for a Cloud Storage directory where the server writes the result files, in the format `gs://{bucket-id}/{path/to/destination/dir}`). If there is no trailing slash, the service appends one when composing the object path. The user is responsible for creating the Cloud Storage bucket referenced in `uri_prefix`. */
   uriPrefix?: string | undefined;
+  /** MIME types supported by DICOM spec. Each file is written in the following format: `.../{study_id}/{series_id}/{instance_id}[/{frame_number}].{extension}` The frame_number component exists only for multi-frame instances. Supported MIME types are consistent with supported formats in DICOMweb: https://cloud.google.com/healthcare/docs/dicom#retrieve_transaction. Specifically, the following are supported: - application/dicom; transfer-syntax=1.2.840.10008.1.2 (DICOM Implicit VR Little Endian) - application/dicom; transfer-syntax=1.2.840.10008.1.2.1 (DICOM Explicit VR Little Endian) - application/dicom; transfer-syntax=1.2.840.10008.1.2.1.99 (DICOM Deflated Explicit VR Little Endian) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.50 (DICOM with embedded JPEG Baseline) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.51 (DICOM with embedded JPEG Extended) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.57 (DICOM with embedded JPEG Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.70 (DICOM with embedded JPEG Lossless First-Order Prediction) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.80 (DICOM with embedded JPEG-LS Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.81 (DICOM with embedded JPEG-LS Lossy (Near-Lossless)) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.90 (DICOM with embedded JPEG 2000 Lossless Only) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.91 (DICOM with embedded JPEG 2000) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.110 (DICOM with embedded JPEG XL Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.111 (DICOM with embedded JPEG XL JPEG Recompression) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.112 (DICOM with embedded JPEG XL) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.201 (DICOM with embedded High-Throughput JPEG 2000 Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.202 (DICOM with embedded High-Throughput JPEG 2000 with RPCL Options Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.4.203 (DICOM with embedded High-Throughput JPEG 2000) - application/dicom; transfer-syntax=1.2.840.10008.1.2.5 (DICOM with embedded RLE Lossless) - application/dicom; transfer-syntax=1.2.840.10008.1.2.8.1 (DICOM with embedded Deflated Image Frame Compression) - application/dicom; transfer-syntax=* (DICOM with no transcoding) - application/octet-stream; transfer-syntax=1.2.840.10008.1.2.1 (raw uncompressed PixelData) - application/octet-stream; transfer-syntax=* (raw PixelData in whatever format it was uploaded in) - image/jpeg; transfer-syntax=1.2.840.10008.1.2.4.50 (Consumer JPEG) - image/png The following extensions are used for output files: - application/dicom -> .dcm - image/jpeg -> .jpg - image/png -> .png - application/octet-stream -> no extension If unspecified, the instances are exported in the original DICOM format they were uploaded in. */
+  mimeType?: string | undefined;
 }
 /** Exports data from the specified DICOM store. If a given resource, such as a DICOM object with the same SOPInstance UID, already exists in the output, it is overwritten with the version in the source dataset. Exported DICOM data persists when the DICOM store from which it was exported is deleted. */
 export interface ExportDicomDataRequest {
-  /** The BigQuery output destination. You can only export to a BigQuery dataset that's in the same project as the DICOM store you're exporting from. The Cloud Healthcare Service Agent requires two IAM roles on the BigQuery location: `roles/bigquery.dataEditor` and `roles/bigquery.jobUser`. */
-  bigqueryDestination?: GoogleCloudHealthcareV1beta1DicomBigQueryDestination | undefined;
   /** Specifies the filter configuration. */
   filterConfig?: DicomFilterConfig | undefined;
+  /** The BigQuery output destination. You can only export to a BigQuery dataset that's in the same project as the DICOM store you're exporting from. The Cloud Healthcare Service Agent requires two IAM roles on the BigQuery location: `roles/bigquery.dataEditor` and `roles/bigquery.jobUser`. */
+  bigqueryDestination?: GoogleCloudHealthcareV1beta1DicomBigQueryDestination | undefined;
   /** The Cloud Storage output destination. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM roles on the Cloud Storage location. */
   gcsDestination?: GoogleCloudHealthcareV1beta1DicomGcsDestination | undefined;
 }
@@ -1898,10 +1898,10 @@ export interface ExportResourcesRequest {
   _type?: string | undefined;
   /** The BigQuery output destination. The Cloud Healthcare Service Agent requires two IAM roles on the BigQuery location: `roles/bigquery.dataEditor` and `roles/bigquery.jobUser`. The output is one BigQuery table per resource type. Unlike when setting `BigQueryDestination` for `StreamConfig`, `ExportResources` does not create BigQuery views. */
   bigqueryDestination?: GoogleCloudHealthcareV1beta1FhirBigQueryDestination | undefined;
-  /** The Cloud Storage output destination. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM roles on the Cloud Storage location. The exported outputs are organized by FHIR resource types. The server creates one object per resource type. Each object contains newline delimited JSON, and each line is a FHIR resource. */
-  gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
   /** If provided, only resources updated after this time are exported. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
   _since?: string | undefined;
+  /** The Cloud Storage output destination. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM roles on the Cloud Storage location. The exported outputs are organized by FHIR resource types. The server creates one object per resource type. Each object contains newline delimited JSON, and each line is a FHIR resource. */
+  gcsDestination?: GoogleCloudHealthcareV1beta1FhirGcsDestination | undefined;
 }
 export interface ExportProjectsLocationsDatasetsFhirStoresRequest extends ExportResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1909,12 +1909,6 @@ export interface ExportProjectsLocationsDatasetsFhirStoresRequest extends Export
   /** Required. The name of the FHIR store to export resource from, in the format of `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}`. */
   name: string;
 }
-/** The Pub/Sub output destination. The Cloud Healthcare Service Agent requires the `roles/pubsub.publisher` Cloud IAM role on the Pub/Sub topic. */
-export interface PubsubDestination {
-  /** The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that Pub/Sub messages are published on. Supplied by the client. The `PubsubMessage` contains the following fields: * `PubsubMessage.Data` contains the resource name. * `PubsubMessage.MessageId` is the ID of this notification. It is guaranteed to be unique within the topic. * `PubsubMessage.PublishTime` is the time when the message was published. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. The Cloud Healthcare API service account, service-PROJECT_NUMBER@gcp-sa-healthcare.iam.gserviceaccount.com, must have publisher permissions on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail. */
-  pubsubTopic?: string | undefined;
-}
-export type GcsDestinationContentStructureEnum = "CONTENT_STRUCTURE_UNSPECIFIED" | "MESSAGE_JSON";
 export type GcsDestinationMessageViewEnum =
   | "MESSAGE_VIEW_UNSPECIFIED"
   | "RAW_ONLY"
@@ -1922,27 +1916,33 @@ export type GcsDestinationMessageViewEnum =
   | "FULL"
   | "SCHEMATIZED_ONLY"
   | "BASIC";
+export type GcsDestinationContentStructureEnum = "CONTENT_STRUCTURE_UNSPECIFIED" | "MESSAGE_JSON";
 /** The Cloud Storage output destination. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM roles on the Cloud Storage location. */
 export interface GcsDestination {
-  /** URI of an existing Cloud Storage directory where the server writes result files, in the format `gs://{bucket-id}/{path/to/destination/dir}`. If there is no trailing slash, the service appends one when composing the object path. */
-  uriPrefix?: string | undefined;
-  /** The format of the exported HL7v2 message files. */
-  contentStructure?: GcsDestinationContentStructureEnum | (string & {}) | undefined;
   /** Specifies the parts of the Message resource to include in the export. If not specified, FULL is used. */
   messageView?: GcsDestinationMessageViewEnum | (string & {}) | undefined;
+  /** The format of the exported HL7v2 message files. */
+  contentStructure?: GcsDestinationContentStructureEnum | (string & {}) | undefined;
+  /** URI of an existing Cloud Storage directory where the server writes result files, in the format `gs://{bucket-id}/{path/to/destination/dir}`. If there is no trailing slash, the service appends one when composing the object path. */
+  uriPrefix?: string | undefined;
+}
+/** The Pub/Sub output destination. The Cloud Healthcare Service Agent requires the `roles/pubsub.publisher` Cloud IAM role on the Pub/Sub topic. */
+export interface PubsubDestination {
+  /** The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that Pub/Sub messages are published on. Supplied by the client. The `PubsubMessage` contains the following fields: * `PubsubMessage.Data` contains the resource name. * `PubsubMessage.MessageId` is the ID of this notification. It is guaranteed to be unique within the topic. * `PubsubMessage.PublishTime` is the time when the message was published. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. The Cloud Healthcare API service account, service-PROJECT_NUMBER@gcp-sa-healthcare.iam.gserviceaccount.com, must have publisher permissions on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail. */
+  pubsubTopic?: string | undefined;
 }
 /** Request to schedule an export. */
 export interface ExportMessagesRequest {
-  /** Export messages to a Pub/Sub topic. */
-  pubsubDestination?: PubsubDestination | undefined;
   /** Export to a Cloud Storage destination. */
   gcsDestination?: GcsDestination | undefined;
   /** The start of the range in `send_time` (MSH.7, https://www.hl7.org/documentcenter/public_temp_2E58C1F9-1C23-BA17-0C6126475344DA9D/wg/conf/HL7MSH.htm) to process. If not specified, the UNIX epoch (1970-01-01T00:00:00Z) is used. This value has to come before the `end_time` defined below. Only messages whose `send_time` lies in the range `start_time` (inclusive) to `end_time` (exclusive) are exported. */
   startTime?: string | undefined;
-  /** The end of the range in `send_time` (MSH.7, https://www.hl7.org/documentcenter/public_temp_2E58C1F9-1C23-BA17-0C6126475344DA9D/wg/conf/HL7MSH.htm) to process. If not specified, the time when the export is scheduled is used. This value has to come after the `start_time` defined below. Only messages whose `send_time` lies in the range `start_time` (inclusive) to `end_time` (exclusive) are exported. */
-  endTime?: string | undefined;
   /** Restricts messages exported to those matching a filter, only applicable to PubsubDestination and GcsDestination. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in the `yyyy-mm-dd` format. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, and is just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The following fields and functions are available for filtering: * `message_type`, from the MSH-9.1 field. For example, `NOT message_type = "ADT"`. * `send_date` or `sendDate`, the YYYY-MM-DD date the message was sent in the dataset's time_zone, from the MSH-7 segment. For example, `send_date < "2017-01-02"`. * `send_time`, the timestamp when the message was sent, using the RFC3339 time format for comparisons, from the MSH-7 segment. For example, `send_time < "2017-01-02T00:00:00-05:00"`. * `create_time`, the timestamp when the message was created in the HL7v2 store. Use the RFC3339 time format for comparisons. For example, `create_time < "2017-01-02T00:00:00-05:00"`. * `send_facility`, the care center that the message came from, from the MSH-4 segment. For example, `send_facility = "ABC"`. Note: The filter will be applied to every message in the HL7v2 store whose `send_time` lies in the range defined by the `start_time` and the `end_time`. Even if the filter only matches a small set of messages, the export operation can still take a long time to finish when a lot of messages are between the specified `start_time` and `end_time` range. */
   filter?: string | undefined;
+  /** The end of the range in `send_time` (MSH.7, https://www.hl7.org/documentcenter/public_temp_2E58C1F9-1C23-BA17-0C6126475344DA9D/wg/conf/HL7MSH.htm) to process. If not specified, the time when the export is scheduled is used. This value has to come after the `start_time` defined below. Only messages whose `send_time` lies in the range `start_time` (inclusive) to `end_time` (exclusive) are exported. */
+  endTime?: string | undefined;
+  /** Export messages to a Pub/Sub topic. */
+  pubsubDestination?: PubsubDestination | undefined;
 }
 export interface ExportProjectsLocationsDatasetsHl7V2StoresRequest extends ExportMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1966,18 +1966,18 @@ export interface GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStoresRequest
 }
 /** DicomStoreMetrics contains metrics describing a DICOM store. */
 export interface DicomStoreMetrics {
-  /** Number of studies in the store. */
-  studyCount?: string | undefined;
-  /** Total blob storage bytes for all instances in the store. */
-  blobStorageSizeBytes?: string | undefined;
   /** Number of series in the store. */
-  seriesCount?: string | undefined;
-  /** Total structured storage bytes for all instances in the store. */
-  structuredStorageSizeBytes?: string | undefined;
+  seriesCount?: bigint | undefined;
+  /** Number of studies in the store. */
+  studyCount?: bigint | undefined;
+  /** Total blob storage bytes for all instances in the store. */
+  blobStorageSizeBytes?: bigint | undefined;
+  /** Number of instances in the store. */
+  instanceCount?: bigint | undefined;
   /** Resource name of the DICOM store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name?: string | undefined;
-  /** Number of instances in the store. */
-  instanceCount?: string | undefined;
+  /** Total structured storage bytes for all instances in the store. */
+  structuredStorageSizeBytes?: bigint | undefined;
 }
 export interface GetFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1993,14 +1993,14 @@ export interface GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStoresRequest {
 }
 /** Count of resources and total storage size by type for a given FHIR store. */
 export interface FhirStoreMetric {
-  /** The total amount of versioned storage used by versioned FHIR resources of this resource type in the store. */
-  versionedStorageSizeBytes?: string | undefined;
-  /** The total amount of structured storage used by FHIR resources of this resource type in the store. */
-  structuredStorageSizeBytes?: string | undefined;
   /** The FHIR resource type this metric applies to. */
   resourceType?: string | undefined;
+  /** The total amount of structured storage used by FHIR resources of this resource type in the store. */
+  structuredStorageSizeBytes?: bigint | undefined;
   /** The total count of FHIR resources in the store of this resource type. */
-  count?: string | undefined;
+  count?: bigint | undefined;
+  /** The total amount of versioned storage used by versioned FHIR resources of this resource type in the store. */
+  versionedStorageSizeBytes?: bigint | undefined;
 }
 export type FhirStoreMetricList = Array<FhirStoreMetric>;
 /** List of metrics for a given FHIR store. */
@@ -2013,10 +2013,10 @@ export interface FhirStoreMetrics {
 export interface GetFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the RetrieveFrames DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/frames/{frame_list}`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2StoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2026,12 +2026,12 @@ export interface GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2StoresRequest
 }
 /** Count of messages and total storage size by type for a given HL7 store. */
 export interface Hl7V2StoreMetric {
-  /** The total count of HL7v2 messages in the store for the given message type. */
-  count?: string | undefined;
   /** The Hl7v2 message type this metric applies to, such as `ADT` or `ORU`. */
   messageType?: string | undefined;
+  /** The total count of HL7v2 messages in the store for the given message type. */
+  count?: bigint | undefined;
   /** The total amount of structured storage used by HL7v2 messages of this message type in the store. */
-  structuredStorageSizeBytes?: string | undefined;
+  structuredStorageSizeBytes?: bigint | undefined;
 }
 export type Hl7V2StoreMetricList = Array<Hl7V2StoreMetric>;
 /** List of metrics for a given HL7v2 store. */
@@ -2051,12 +2051,12 @@ export interface GetIamPolicyProjectsLocationsDatasetsRequest {
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
@@ -2074,22 +2074,22 @@ export interface AuditLogConfig {
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsConsentStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2110,18 +2110,18 @@ export interface GetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesReques
 export interface GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2134,10 +2134,10 @@ export interface GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest {
 export interface GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the RetrieveInstance DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2150,10 +2150,10 @@ export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest {
 export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the RetrieveSeriesMetadata DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/metadata`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2171,16 +2171,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
 }
 export interface GetProjectsLocationsDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2246,10 +2246,10 @@ export type GetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum =
 export interface GetProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Specifies which parts of the Message resource to return in the response. When unspecified, equivalent to FULL. */
-  view?: GetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum | (string & {}) | undefined;
   /** Required. The resource name of the HL7v2 message to retrieve. */
   name: string;
+  /** Specifies which parts of the Message resource to return in the response. When unspecified, equivalent to FULL. */
+  view?: GetProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsDatasetsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2260,22 +2260,22 @@ export interface GetProjectsLocationsDatasetsOperationsRequest {
 export interface GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
   /** Required. The path of the RetrieveRenderedInstance DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/rendered`. */
   dicomWebPath: string;
   /** Optional. The viewport setting to use as specified in https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_8.3.5.html#sect_8.3.5.1.3 */
   viewport?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
 }
 export interface GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The viewport setting to use as specified in https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_8.3.5.html#sect_8.3.5.1.3 */
+  viewport?: string | undefined;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
   /** Required. The path of the RetrieveRenderedFrames DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}/frames/{frame_list}/rendered`. */
   dicomWebPath: string;
-  /** Optional. The viewport setting to use as specified in https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_8.3.5.html#sect_8.3.5.1.3 */
-  viewport?: string | undefined;
 }
 export interface GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2285,22 +2285,22 @@ export interface GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStu
 }
 /** SeriesMetrics contains metrics describing a DICOM series. */
 export interface SeriesMetrics {
+  /** Total blob storage bytes for all instances in the series. */
+  blobStorageSizeBytes?: bigint | undefined;
   /** Number of instances in the series. */
-  instanceCount?: string | undefined;
-  /** Total structured storage bytes for all instances in the series. */
-  structuredStorageSizeBytes?: string | undefined;
+  instanceCount?: bigint | undefined;
   /** The series resource path. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}/dicomWeb/studies/{study_uid}/series/{series_uid}`. */
   series?: string | undefined;
-  /** Total blob storage bytes for all instances in the series. */
-  blobStorageSizeBytes?: string | undefined;
+  /** Total structured storage bytes for all instances in the series. */
+  structuredStorageSizeBytes?: bigint | undefined;
 }
 export interface GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the RetrieveSeries DICOMweb request. For example, `studies/{study_uid}/series/{series_uid}`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2311,7 +2311,7 @@ export interface GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudi
 /** StructuredStorageInfo contains details about the data stored in Structured Storage for the referenced resource. */
 export interface StructuredStorageInfo {
   /** Size in bytes of data stored in structured storage. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type BlobStorageInfoStorageClassEnum =
   | "BLOB_STORAGE_CLASS_UNSPECIFIED"
@@ -2321,19 +2321,19 @@ export type BlobStorageInfoStorageClassEnum =
   | "ARCHIVE";
 /** BlobStorageInfo contains details about the data stored in Blob Storage for the referenced resource. Note: Storage class is only valid for DICOM and hence will only be populated for DICOM resources. */
 export interface BlobStorageInfo {
-  /** Size in bytes of data stored in Blob Storage. */
-  sizeBytes?: string | undefined;
   /** The storage class in which the Blob data is stored. */
   storageClass?: BlobStorageInfoStorageClassEnum | undefined;
+  /** Size in bytes of data stored in Blob Storage. */
+  sizeBytes?: bigint | undefined;
   /** The time at which the storage class was updated. This is used to compute early deletion fees of the resource. */
   storageClassUpdateTime?: string | undefined;
 }
 /** StorageInfo encapsulates all the storage info of a resource. */
 export interface StorageInfo {
-  /** The resource whose storage info is returned. For example: `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/instances/{instanceUID}` */
-  referencedResource?: string | undefined;
   /** Info about the data stored in structured storage for the resource. */
   structuredStorageInfo?: StructuredStorageInfo | undefined;
+  /** The resource whose storage info is returned. For example: `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}/dicomWeb/studies/{studyUID}/series/{seriesUID}/instances/{instanceUID}` */
+  referencedResource?: string | undefined;
   /** Info about the data stored in blob storage for the resource. */
   blobStorageInfo?: BlobStorageInfo | undefined;
 }
@@ -2345,16 +2345,16 @@ export interface GetStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStud
 }
 /** StudyMetrics contains metrics describing a DICOM study. */
 export interface StudyMetrics {
+  /** Total structured storage bytes for all instances in the study. */
+  structuredStorageSizeBytes?: bigint | undefined;
+  /** Number of instances in the study. */
+  instanceCount?: bigint | undefined;
+  /** Number of series in the study. */
+  seriesCount?: bigint | undefined;
+  /** Total blob storage bytes for all instances in the study. */
+  blobStorageSizeBytes?: bigint | undefined;
   /** The study resource path. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}/dicomWeb/studies/{study_uid}`. */
   study?: string | undefined;
-  /** Number of instances in the study. */
-  instanceCount?: string | undefined;
-  /** Number of series in the study. */
-  seriesCount?: string | undefined;
-  /** Total structured storage bytes for all instances in the study. */
-  structuredStorageSizeBytes?: string | undefined;
-  /** Total blob storage bytes for all instances in the study. */
-  blobStorageSizeBytes?: string | undefined;
 }
 export interface GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2367,16 +2367,16 @@ export interface GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest {
 export interface HistoryProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Only include resource versions that were created at or after the given instant in time. The instant in time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz (for example 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time must be specified to the second and include a time zone. */
-  _since?: string | undefined;
-  /** Required. The name of the resource to retrieve. */
-  name: string;
   /** The maximum number of search results on a page. If not specified, 100 is used. May not be larger than 1000. */
   _count?: number | undefined;
   /** Only include resource versions that were current at some point during the time period specified in the date time value. The date parameter format is yyyy-mm-ddThh:mm:ss[Z|(+|-)hh:mm] Clients may specify any of the following: * An entire year: `_at=2019` * An entire month: `_at=2019-01` * A specific day: `_at=2019-01-20` * A specific second: `_at=2018-12-31T23:59:58Z` */
   _at?: string | undefined;
   /** Used to retrieve the first, previous, next, or last page of resource versions when using pagination. Value should be set to the value of `_page_token` set in next or previous page links' URLs. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
   _page_token?: string | undefined;
+  /** Required. The name of the resource to retrieve. */
+  name: string;
+  /** Only include resource versions that were created at or after the given instant in time. The instant in time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz (for example 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time must be specified to the second and include a time zone. */
+  _since?: string | undefined;
 }
 export type ImportResourcesHistoryRequestContentStructureEnum =
   | "CONTENT_STRUCTURE_UNSPECIFIED"
@@ -2389,7 +2389,7 @@ export interface ImportResourcesHistoryRequest {
   /** The content structure in the source location. If not specified, the server treats the input source files as BUNDLE. */
   contentStructure?: ImportResourcesHistoryRequestContentStructureEnum | (string & {}) | undefined;
   /** The maximum number of errors before the server cancels the operation. If not specified or set to 0, defaults to 100. -1 means no maximum, the server tries to process all input. Since the server executes the operation in parallel, it might not stop the operation after exactly this number of errors occur. */
-  maxErrorCount?: string | undefined;
+  maxErrorCount?: bigint | undefined;
   /** Cloud Storage source data location and import configuration. The Cloud Healthcare Service Agent requires the `roles/storage.objectAdmin` Cloud IAM roles on the Cloud Storage location. The Healthcare Service Agent Each Cloud Storage object should be a text file that contains the format specified in ContentStructure. */
   gcsSource?: GoogleCloudHealthcareV1beta1FhirGcsSource | undefined;
 }
@@ -2436,10 +2436,10 @@ export type ImportResourcesRequestContentStructureEnum =
   | "RESOURCE_PRETTY";
 /** Request to import resources. */
 export interface ImportResourcesRequest {
-  /** Cloud Storage source data location and import configuration. The Cloud Healthcare Service Agent requires the `roles/storage.objectViewer` Cloud IAM roles on the Cloud Storage location. The Healthcare Service Agent Each Cloud Storage object should be a text file that contains the format specified in ContentStructure. */
-  gcsSource?: GoogleCloudHealthcareV1beta1FhirGcsSource | undefined;
   /** The content structure in the source location. If not specified, the server treats the input source files as BUNDLE. */
   contentStructure?: ImportResourcesRequestContentStructureEnum | (string & {}) | undefined;
+  /** Cloud Storage source data location and import configuration. The Cloud Healthcare Service Agent requires the `roles/storage.objectViewer` Cloud IAM roles on the Cloud Storage location. The Healthcare Service Agent Each Cloud Storage object should be a text file that contains the format specified in ContentStructure. */
+  gcsSource?: GoogleCloudHealthcareV1beta1FhirGcsSource | undefined;
 }
 export interface ImportProjectsLocationsDatasetsFhirStoresRequest extends ImportResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2484,34 +2484,34 @@ export interface IngestMessageResponse {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** Required. The name of the project whose datasets should be listed. For example, `projects/{project_id}/locations/{location_id}`. */
   parent: string;
   /** The maximum number of items to return. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
 }
 export type DatasetList = Array<Dataset>;
 /** Lists the available datasets. */
@@ -2524,52 +2524,52 @@ export interface ListDatasetsResponse {
 export interface ListProjectsLocationsDatasetsConsentStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Limit on the number of consent stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
   /** Optional. Token to retrieve the next page of results, or empty to get the first page. */
   pageToken?: string | undefined;
   /** Required. Name of the dataset. */
   parent: string;
+  /** Optional. Limit on the number of consent stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
   /** Optional. Restricts the stores returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Only filtering on labels is supported. For example, `filter=labels.key=value`. */
   filter?: string | undefined;
 }
 export type ConsentStoreList = Array<ConsentStore>;
 export interface ListConsentStoresResponse {
-  /** The returned consent stores. The maximum number of stores returned is determined by the value of page_size in the ListConsentStoresRequest. */
-  consentStores?: ConsentStoreList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The returned consent stores. The maximum number of stores returned is determined by the value of page_size in the ListConsentStoresRequest. */
+  consentStores?: ConsentStoreList | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Token to retrieve the next page of results or empty to get the first page. */
-  pageToken?: string | undefined;
-  /** Required. Name of the consent store to retrieve Attribute definitions from. */
-  parent: string;
-  /** Optional. Restricts the attributes returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The only field available for filtering is `category`. For example, `filter=category=\"REQUEST\"`. */
-  filter?: string | undefined;
   /** Optional. Limit on the number of Attribute definitions to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
+  /** Required. Name of the consent store to retrieve Attribute definitions from. */
+  parent: string;
+  /** Optional. Token to retrieve the next page of results or empty to get the first page. */
+  pageToken?: string | undefined;
+  /** Optional. Restricts the attributes returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The only field available for filtering is `category`. For example, `filter=category=\"REQUEST\"`. */
+  filter?: string | undefined;
 }
 export type AttributeDefinitionList = Array<AttributeDefinition>;
 export interface ListAttributeDefinitionsResponse {
-  /** The returned Attribute definitions. The maximum number of attributes returned is determined by the value of page_size in the ListAttributeDefinitionsRequest. */
-  attributeDefinitions?: AttributeDefinitionList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The returned Attribute definitions. The maximum number of attributes returned is determined by the value of page_size in the ListAttributeDefinitionsRequest. */
+  attributeDefinitions?: AttributeDefinitionList | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the consent store to retrieve consent artifacts from. */
-  parent: string;
-  /** Optional. Restricts the artifacts returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The fields available for filtering are: - user_id. For example, `filter=user_id=\"user123\"`. - consent_content_version - metadata. For example, `filter=Metadata(\"testkey\")=\"value\"` or `filter=HasMetadata(\"testkey\")`. */
-  filter?: string | undefined;
   /** Optional. The next_page_token value returned from the previous List request, if any. */
   pageToken?: string | undefined;
+  /** Optional. Restricts the artifacts returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The fields available for filtering are: - user_id. For example, `filter=user_id=\"user123\"`. - consent_content_version - metadata. For example, `filter=Metadata(\"testkey\")=\"value\"` or `filter=HasMetadata(\"testkey\")`. */
+  filter?: string | undefined;
   /** Optional. Limit on the number of consent artifacts to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
+  /** Required. Name of the consent store to retrieve consent artifacts from. */
+  parent: string;
 }
 export type ConsentArtifactList = Array<ConsentArtifact>;
 export interface ListConsentArtifactsResponse {
@@ -2585,68 +2585,68 @@ export interface ListProjectsLocationsDatasetsConsentStoresConsentsRequest {
   pageToken?: string | undefined;
   /** Required. Name of the consent store to retrieve Consents from. */
   parent: string;
-  /** Optional. Limit on the number of Consents to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
   /** Optional. Restricts the consents returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The fields available for filtering are: - user_id. For example, `filter='user_id="user123"'`. - consent_artifact - state - revision_create_time - metadata. For example, `filter=Metadata(\"testkey\")=\"value\"` or `filter=HasMetadata(\"testkey\")`. */
   filter?: string | undefined;
+  /** Optional. Limit on the number of Consents to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
 }
 export type ConsentList_ = Array<Consent>;
 export interface ListConsentsResponse {
-  /** The returned Consents. The maximum number of Consents returned is determined by the value of page_size in the ListConsentsRequest. */
-  consents?: ConsentList_ | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The returned Consents. The maximum number of Consents returned is determined by the value of page_size in the ListConsentsRequest. */
+  consents?: ConsentList_ | undefined;
 }
 export interface ListProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Limit on the number of User data mappings to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
-  /** Required. Name of the consent store to retrieve User data mappings from. */
-  parent: string;
   /** Optional. Restricts the user data mappings returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. The fields available for filtering are: - data_id - user_id. For example, `filter=user_id=\"user123\"`. - archived - archive_time */
   filter?: string | undefined;
+  /** Required. Name of the consent store to retrieve User data mappings from. */
+  parent: string;
   /** Optional. Token to retrieve the next page of results, or empty to get the first page. */
   pageToken?: string | undefined;
+  /** Optional. Limit on the number of User data mappings to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
 }
 export type UserDataMappingList = Array<UserDataMapping>;
 export interface ListUserDataMappingsResponse {
-  /** The returned User data mappings. The maximum number of User data mappings returned is determined by the value of page_size in the ListUserDataMappingsRequest. */
-  userDataMappings?: UserDataMappingList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The returned User data mappings. The maximum number of User data mappings returned is determined by the value of page_size in the ListUserDataMappingsRequest. */
+  userDataMappings?: UserDataMappingList | undefined;
 }
 export interface ListProjectsLocationsDatasetsDicomStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Limit on the number of DICOM stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
-  /** Required. Name of the dataset. */
-  parent: string;
   /** Restricts stores returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Only filtering on labels is supported. For example, `labels.key=value`. */
   filter?: string | undefined;
+  /** Required. Name of the dataset. */
+  parent: string;
   /** The next_page_token value returned from the previous List request, if any. */
   pageToken?: string | undefined;
 }
 export type DicomStoreList = Array<DicomStore>;
 /** Lists the DICOM stores in the given dataset. */
 export interface ListDicomStoresResponse {
-  /** Token to retrieve the next page of results or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The returned DICOM stores. Won't be more DICOM stores than the value of page_size in the request. */
   dicomStores?: DicomStoreList | undefined;
+  /** Token to retrieve the next page of results or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsFhirStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The next_page_token value returned from the previous List request, if any. */
   pageToken?: string | undefined;
+  /** Limit on the number of FHIR stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
   /** Required. Name of the dataset. */
   parent: string;
   /** Restricts stores returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Only filtering on labels is supported, for example `labels.key=value`. */
   filter?: string | undefined;
-  /** Limit on the number of FHIR stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
 }
 export type FhirStoreList = Array<FhirStore>;
 /** Lists the FHIR stores in the given dataset. */
@@ -2659,14 +2659,14 @@ export interface ListFhirStoresResponse {
 export interface ListProjectsLocationsDatasetsHl7V2StoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The next_page_token value returned from the previous List request, if any. */
+  pageToken?: string | undefined;
+  /** Limit on the number of HL7v2 stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
   /** Required. Name of the dataset. */
   parent: string;
   /** Restricts stores returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Only filtering on labels is supported. For example, `labels.key=value`. */
   filter?: string | undefined;
-  /** Limit on the number of HL7v2 stores to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
-  /** The next_page_token value returned from the previous List request, if any. */
-  pageToken?: string | undefined;
 }
 export type Hl7V2StoreList = Array<Hl7V2Store>;
 /** Lists the HL7v2 stores in the given dataset. */
@@ -2686,61 +2686,61 @@ export type ListProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum =
 export interface ListProjectsLocationsDatasetsHl7V2StoresMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the HL7v2 store to retrieve messages from. */
-  parent: string;
-  /** The next_page_token value returned from the previous List request, if any. */
-  pageToken?: string | undefined;
-  /** Specifies the parts of the Message to return in the response. When unspecified, equivalent to BASIC. Setting this to anything other than BASIC with a `page_size` larger than the default can generate a large response, which impacts the performance of this method. */
-  view?: ListProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum | (string & {}) | undefined;
-  /** Restricts messages returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Fields/functions available for filtering are: * `message_type`, from the MSH-9.1 field. For example, `NOT message_type = "ADT"`. * `send_date` or `sendDate`, the YYYY-MM-DD date the message was sent in the dataset's time_zone, from the MSH-7 segment. For example, `send_date < "2017-01-02"`. * `send_time`, the timestamp when the message was sent, using the RFC3339 time format for comparisons, from the MSH-7 segment. For example, `send_time < "2017-01-02T00:00:00-05:00"`. * `create_time`, the timestamp when the message was created in the HL7v2 store. Use the RFC3339 time format for comparisons. For example, `create_time < "2017-01-02T00:00:00-05:00"`. * `send_facility`, the care center that the message came from, from the MSH-4 segment. For example, `send_facility = "ABC"`. * `PatientId(value, type)`, which matches if the message lists a patient having an ID of the given value and type in the PID-2, PID-3, or PID-4 segments. For example, `PatientId("123456", "MRN")`. * `labels.x`, a string value of the label with key `x` as set using the Message.labels map. For example, `labels."priority"="high"`. The operator `:*` can be used to assert the existence of a label. For example, `labels."priority":*`. */
-  filter?: string | undefined;
   /** Limit on the number of messages to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
   pageSize?: number | undefined;
+  /** Required. Name of the HL7v2 store to retrieve messages from. */
+  parent: string;
   /** Orders messages returned by the specified order_by clause. Syntax: https://cloud.google.com/apis/design/design_patterns#sorting_order Fields available for ordering are: * `send_time` */
   orderBy?: string | undefined;
+  /** The next_page_token value returned from the previous List request, if any. */
+  pageToken?: string | undefined;
+  /** Restricts messages returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Fields/functions available for filtering are: * `message_type`, from the MSH-9.1 field. For example, `NOT message_type = "ADT"`. * `send_date` or `sendDate`, the YYYY-MM-DD date the message was sent in the dataset's time_zone, from the MSH-7 segment. For example, `send_date < "2017-01-02"`. * `send_time`, the timestamp when the message was sent, using the RFC3339 time format for comparisons, from the MSH-7 segment. For example, `send_time < "2017-01-02T00:00:00-05:00"`. * `create_time`, the timestamp when the message was created in the HL7v2 store. Use the RFC3339 time format for comparisons. For example, `create_time < "2017-01-02T00:00:00-05:00"`. * `send_facility`, the care center that the message came from, from the MSH-4 segment. For example, `send_facility = "ABC"`. * `PatientId(value, type)`, which matches if the message lists a patient having an ID of the given value and type in the PID-2, PID-3, or PID-4 segments. For example, `PatientId("123456", "MRN")`. * `labels.x`, a string value of the label with key `x` as set using the Message.labels map. For example, `labels."priority"="high"`. The operator `:*` can be used to assert the existence of a label. For example, `labels."priority":*`. */
+  filter?: string | undefined;
+  /** Specifies the parts of the Message to return in the response. When unspecified, equivalent to BASIC. Setting this to anything other than BASIC with a `page_size` larger than the default can generate a large response, which impacts the performance of this method. */
+  view?: ListProjectsLocationsDatasetsHl7V2StoresMessagesViewEnum | (string & {}) | undefined;
 }
 /** Lists the messages in the specified HL7v2 store. */
 export interface ListMessagesResponse {
-  /** Token to retrieve the next page of results or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The returned Messages. Won't be more Messages than the value of page_size in the request. See view for populated fields. */
   hl7V2Messages?: MessageList | undefined;
+  /** Token to retrieve the next page of results or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
 }
 export interface ListRevisionsProjectsLocationsDatasetsConsentStoresConsentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Limit on the number of revisions to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the Consent to retrieve revisions for. */
   name: string;
-  /** Optional. Token to retrieve the next page of results or empty if there are no more results in the list. */
-  pageToken?: string | undefined;
   /** Optional. Restricts the revisions returned to those matching a filter. The following syntax is available: * A string field value can be written as text inside quotation marks, for example `"query text"`. The only valid relational operation for text fields is equality (`=`), where text is searched within the field, rather than having the field be equal to the text. For example, `"Comment = great"` returns messages with `great` in the comment field. * A number field value can be written as an integer, a decimal, or an exponential. The valid relational operators for number fields are the equality operator (`=`), along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * A date field value must be written in `yyyy-mm-dd` form. Fields with date and time use the RFC3339 time format. Leading zeros are required for one-digit months and days. The valid relational operators for date fields are the equality operator (`=`) , along with the less than/greater than operators (`<`, `<=`, `>`, `>=`). Note that there is no inequality (`!=`) operator. You can prepend the `NOT` operator to an expression to negate it. * Multiple field query expressions can be combined in one query by adding `AND` or `OR` operators between the expressions. If a boolean operator appears within a quoted string, it is not treated as special, it's just another part of the character string to be matched. You can prepend the `NOT` operator to an expression to negate it. Fields/functions available for filtering are: - user_id. For example, `filter='user_id="user123"'`. - consent_artifact - state - revision_create_time - metadata. For example, `filter=Metadata(\"testkey\")=\"value\"` or `filter=HasMetadata(\"testkey\")`. */
   filter?: string | undefined;
+  /** Optional. Limit on the number of revisions to return in a single response. If not specified, 100 is used. May not be larger than 1000. */
+  pageSize?: number | undefined;
+  /** Optional. Token to retrieve the next page of results or empty if there are no more results in the list. */
+  pageToken?: string | undefined;
 }
 export interface ListConsentRevisionsResponse {
   /** The returned Consent revisions. The maximum number of revisions returned is determined by the value of `page_size` in the ListConsentRevisionsRequest. */
@@ -2757,10 +2757,10 @@ export interface Observation_lastnProjectsLocationsDatasetsFhirStoresFhirRequest
 export interface PatchProjectsLocationsDatasetsRequest extends Omit<Dataset, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
-  updateMask?: string | undefined;
   /** Identifier. Resource name of the dataset, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`. */
   name: string;
+  /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsDatasetsConsentStoresRequest extends Omit<
   ConsentStore,
@@ -2768,10 +2768,10 @@ export interface PatchProjectsLocationsDatasetsConsentStoresRequest extends Omit
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Resource name of the consent store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}`. Cannot be changed after creation. */
-  name: string;
   /** Required. The update mask that applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. Only the `labels`, `default_consent_ttl`, and `enable_consent_create_on_update` fields are allowed to be updated. */
   updateMask?: string | undefined;
+  /** Resource name of the consent store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}`. Cannot be changed after creation. */
+  name: string;
 }
 export interface PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest extends Omit<
   AttributeDefinition,
@@ -2779,10 +2779,10 @@ export interface PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitions
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the Attribute definition, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/attributeDefinitions/{attribute_definition_id}`. Cannot be changed after creation. */
-  name: string;
   /** Required. The update mask that applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. Only the `description`, `allowed_values`, `consent_default_values` and `data_mapping_default_value` fields can be updated. The updated `allowed_values` must contain all values from the previous `allowed_values`. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the Attribute definition, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/attributeDefinitions/{attribute_definition_id}`. Cannot be changed after creation. */
+  name: string;
 }
 export interface PatchProjectsLocationsDatasetsConsentStoresConsentsRequest extends Omit<
   Consent,
@@ -2809,10 +2809,10 @@ export interface PatchProjectsLocationsDatasetsConsentStoresUserDataMappingsRequ
 export interface PatchProjectsLocationsDatasetsDicomStoresRequest extends Omit<DicomStore, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
-  updateMask?: string | undefined;
   /** Identifier. Resource name of the DICOM store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name: string;
+  /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsDatasetsFhirStoresRequest extends Omit<FhirStore, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -2850,30 +2850,30 @@ export interface PatchProjectsLocationsDatasetsHl7V2StoresMessagesRequest extend
 export interface Patient_consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Used to retrieve the first, previous, next, or last page of consent enforcement statuses when using pagination. Value should be set to the value of `_page_token` set in next or previous page links' URLs. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
-  _page_token?: string | undefined;
-  /** Required. The name of the patient to find enforcement statuses, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Patient/{patient_id}` */
-  name: string;
   /** Optional. The maximum number of results on a page. If not specified, 100 is used. May not be larger than 1000. */
   _count?: number | undefined;
+  /** Required. The name of the patient to find enforcement statuses, in the format `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/fhirStores/{fhir_store_id}/fhir/Patient/{patient_id}` */
+  name: string;
+  /** Optional. Used to retrieve the first, previous, next, or last page of consent enforcement statuses when using pagination. Value should be set to the value of `_page_token` set in next or previous page links' URLs. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
+  _page_token?: string | undefined;
 }
 export interface Patient_everythingProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Maximum number of resources in a page. If not specified, 100 is used. May not be larger than 1000. */
   _count?: number | undefined;
-  /** Used to retrieve the next or previous page of results when using pagination. Set `_page_token` to the value of _page_token set in next or previous page links' url. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
-  _page_token?: string | undefined;
-  /** String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are returned. Specifying multiple `_type` parameters isn't supported. For example, the result of `_type=Observation&_type=Encounter` is undefined. Use `_type=Observation,Encounter` instead. */
-  _type?: string | undefined;
+  /** The response includes records prior to the end date. The date uses the format YYYY-MM-DD. If no end date is provided, all records subsequent to the start date are in scope. */
+  end?: string | undefined;
   /** Required. Name of the `Patient` resource for which the information is required. */
   name: string;
   /** The response includes records subsequent to the start date. The date uses the format YYYY-MM-DD. If no start date is provided, all records prior to the end date are in scope. */
   start?: string | undefined;
-  /** The response includes records prior to the end date. The date uses the format YYYY-MM-DD. If no end date is provided, all records subsequent to the start date are in scope. */
-  end?: string | undefined;
   /** If provided, only resources updated after this time are returned. The time uses the format YYYY-MM-DDThh:mm:ss.sss+zz:zz. For example, `2015-02-07T13:28:17.239+02:00` or `2017-01-01T00:00:00Z`. The time must be specified to the second and include a time zone. */
   _since?: string | undefined;
+  /** String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are returned. Specifying multiple `_type` parameters isn't supported. For example, the result of `_type=Observation&_type=Encounter` is undefined. Use `_type=Observation,Encounter` instead. */
+  _type?: string | undefined;
+  /** Used to retrieve the next or previous page of results when using pagination. Set `_page_token` to the value of _page_token set in next or previous page links' url. Next and previous page are returned in the response bundle's links field, where `link.relation` is "previous" or "next". Omit `_page_token` if no previous request has been made. */
+  _page_token?: string | undefined;
 }
 export interface PurgeResourceProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2927,18 +2927,18 @@ export interface RejectProjectsLocationsDatasetsConsentStoresConsentsRequest ext
 export interface Resource_incoming_referencesProjectsLocationsDatasetsFhirStoresFhirRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are returned. If not provided or an empty value is provided, no filter on the returned resource type(s) is applied. */
-  _type?: string | undefined;
-  /** Required. The target whose incoming references are requested. This param is required and must not be empty. It uses the format "ResourceType/ResourceID", for example, target=ResourceType/ResourceID. */
-  target?: string | undefined;
-  /** Used to simplify the representation of the returned resources. `_summary=text` returns only the `text`, `id`, and `meta` top-level fields. `_summary=data` removes the `text` field and returns all other fields. `_summary=false` returns all parts of the resource(s). Either not providing this parameter or providing an empty value to this parameter also returns all parts of the resource(s). */
-  _summary?: string | undefined;
   /** Required. The name of the FHIR store that holds the target resource. */
   parent: string;
   /** Used to retrieve the next page of results when using pagination. Set `_page_token` to the value of _page_token set in next page links' url. Next page are returned in the response bundle's links field, where `link.relation` is "next". Omit `_page_token` if no previous request has been made. */
   _page_token?: string | undefined;
   /** Maximum number of resources in a page. If not specified, 100 is used. May not be larger than 1000. */
   _count?: number | undefined;
+  /** String of comma-delimited FHIR resource types. If provided, only resources of the specified resource type(s) are returned. If not provided or an empty value is provided, no filter on the returned resource type(s) is applied. */
+  _type?: string | undefined;
+  /** Required. The target whose incoming references are requested. This param is required and must not be empty. It uses the format "ResourceType/ResourceID", for example, target=ResourceType/ResourceID. */
+  target?: string | undefined;
+  /** Used to simplify the representation of the returned resources. `_summary=text` returns only the `text`, `id`, and `meta` top-level fields. `_summary=data` removes the `text` field and returns all other fields. `_summary=false` returns all parts of the resource(s). Either not providing this parameter or providing an empty value to this parameter also returns all parts of the resource(s). */
+  _summary?: string | undefined;
 }
 /** Revokes the latest revision of the specified Consent by committing a new revision with `state` updated to `REVOKED`. If the latest revision of the given Consent is in the `REVOKED` state, no new revision is committed. */
 export interface RevokeConsentRequest {
@@ -2957,31 +2957,32 @@ export type RollbackFhirResourcesRequestChangeTypeEnum =
   | "CREATE"
   | "UPDATE"
   | "DELETE";
+export type LongList = Array<bigint>;
 /** Filters to select resources that need to be rolled back. */
 export interface RollbackFhirResourceFilteringFields {
   /** Optional. A list of operation IDs to roll back. Only changes made by these operations will be rolled back. */
-  operationIds?: StringList | undefined;
+  operationIds?: LongList | undefined;
   /** Optional. A filter expression that matches data in the `Resource.meta` element. Supports all filters in [AIP-160](https://google.aip.dev/160) except the "has" (`:`) operator. Supports the following custom functions: * `tag("") = ""` for tag filtering. * `extension_value_ts("") = ` for filtering extensions with a timestamp, where `` is a Unix timestamp. Supports the `>`, `<`, `<=`, `>=`, and `!=` comparison operators. */
   metadataFilter?: string | undefined;
 }
 /** Request to roll back resources. */
 export interface RollbackFhirResourcesRequest {
-  /** Optional. If specified, revert only resources of these types */
-  type?: StringList | undefined;
-  /** Optional. Specifies whether to exclude earlier rollbacks. */
-  excludeRollbacks?: boolean | undefined;
   /** Optional. CREATE/UPDATE/DELETE/ALL for reverting all txns of a certain type. */
   changeType?: RollbackFhirResourcesRequestChangeTypeEnum | (string & {}) | undefined;
-  /** Required. Bucket to deposit result */
-  resultGcsBucket?: string | undefined;
-  /** Optional. Cloud Storage object containing list of {resourceType}/{resourceId} lines, identifying resources to be reverted */
-  inputGcsObject?: string | undefined;
   /** Required. Time point to rollback to. */
   rollbackTime?: string | undefined;
-  /** Optional. When enabled, changes will be reverted without explicit confirmation */
-  force?: boolean | undefined;
+  /** Optional. Cloud Storage object containing list of {resourceType}/{resourceId} lines, identifying resources to be reverted */
+  inputGcsObject?: string | undefined;
+  /** Required. Bucket to deposit result */
+  resultGcsBucket?: string | undefined;
   /** Optional. Tag represents fields that HDE needs to identify resources that will be reverted. Parameters for filtering resources */
   filteringFields?: RollbackFhirResourceFilteringFields | undefined;
+  /** Optional. If specified, revert only resources of these types */
+  type?: StringList | undefined;
+  /** Optional. When enabled, changes will be reverted without explicit confirmation */
+  force?: boolean | undefined;
+  /** Optional. Specifies whether to exclude earlier rollbacks. */
+  excludeRollbacks?: boolean | undefined;
 }
 export interface RollbackProjectsLocationsDatasetsFhirStoresRequest extends RollbackFhirResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2992,7 +2993,7 @@ export interface RollbackProjectsLocationsDatasetsFhirStoresRequest extends Roll
 /** Filtering fields for an HL7v2 rollback. Currently only supports a list of operation ids to roll back. */
 export interface RollbackHL7MessagesFilteringFields {
   /** Optional. A list of operation IDs to roll back. */
-  operationIds?: StringList | undefined;
+  operationIds?: LongList | undefined;
 }
 export type RollbackHl7V2MessagesRequestChangeTypeEnum =
   | "CHANGE_TYPE_UNSPECIFIED"
@@ -3002,20 +3003,20 @@ export type RollbackHl7V2MessagesRequestChangeTypeEnum =
   | "DELETE";
 /** Point in time recovery rollback request. */
 export interface RollbackHl7V2MessagesRequest {
-  /** Optional. Specifies whether to exclude earlier rollbacks. */
-  excludeRollbacks?: boolean | undefined;
   /** Optional. When enabled, changes will be reverted without explicit confirmation. */
   force?: boolean | undefined;
   /** Optional. Cloud storage object containing list of {resourceId} lines, identifying resources to be reverted */
   inputGcsObject?: string | undefined;
-  /** Required. Times point to rollback to. */
-  rollbackTime?: string | undefined;
   /** Optional. Parameters for filtering. */
   filteringFields?: RollbackHL7MessagesFilteringFields | undefined;
-  /** Required. Bucket to deposit result */
-  resultGcsBucket?: string | undefined;
+  /** Optional. Specifies whether to exclude earlier rollbacks. */
+  excludeRollbacks?: boolean | undefined;
+  /** Required. Times point to rollback to. */
+  rollbackTime?: string | undefined;
   /** Optional. CREATE/UPDATE/DELETE/ALL for reverting all txns of a certain type. */
   changeType?: RollbackHl7V2MessagesRequestChangeTypeEnum | (string & {}) | undefined;
+  /** Required. Bucket to deposit result */
+  resultGcsBucket?: string | undefined;
 }
 export interface RollbackProjectsLocationsDatasetsHl7V2StoresRequest extends RollbackHl7V2MessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3030,40 +3031,40 @@ export interface SearchConceptMapTranslateProjectsLocationsDatasetsFhirStoresFhi
   parent: string;
   /** Required. The system for the code to be translated. */
   system?: string | undefined;
-  /** Required. The code to translate. */
-  code?: string | undefined;
-  /** The source value set of the concept map to be used. If unset, target is used to search for concept maps. */
-  source?: string | undefined;
   /** The target value set of the concept map to be used. If unset, source is used to search for concept maps. */
   target?: string | undefined;
+  /** Required. The code to translate. */
+  code?: string | undefined;
   /** The version of the concept map to use. If unset, the most current version is used. */
   conceptMapVersion?: string | undefined;
+  /** The source value set of the concept map to be used. If unset, target is used to search for concept maps. */
+  source?: string | undefined;
   /** The canonical url of the concept map to use. If unset, the source and target is used to search for concept maps. */
   url?: string | undefined;
 }
 export interface SearchForInstancesProjectsLocationsDatasetsDicomStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
-  dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
+  /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
+  dicomWebPath: string;
 }
 export interface SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
-  dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   parent: string;
+  /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
+  dicomWebPath: string;
 }
 export interface SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the SearchForInstancesRequest DICOMweb request. For example, `instances`, `studies/{study_uid}/series/{series_uid}/instances`, or `studies/{study_uid}/instances`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3076,41 +3077,41 @@ export interface SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest {
 export interface SearchForSeriesProjectsLocationsDatasetsDicomStoresStudiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the SearchForSeries DICOMweb request. For example, `series` or `studies/{study_uid}/series`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface SearchForStudiesProjectsLocationsDatasetsDicomStoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the SearchForStudies DICOMweb request. For example, `studies`. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 export interface SearchProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The FHIR resource type to search, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
-  resourceType?: string | undefined;
   /** Required. Name of the FHIR store to retrieve resources from. */
   parent: string;
+  /** Optional. The FHIR resource type to search, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
+  resourceType?: string | undefined;
 }
 export interface SearchTypeProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name of the FHIR store to retrieve resources from. */
-  parent: string;
   /** Optional. The FHIR resource type to search, such as Patient or Observation. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), [R5](https://hl7.org/fhir/R5/resourcelist.html)). */
   resourceType: string;
+  /** Required. Name of the FHIR store to retrieve resources from. */
+  parent: string;
 }
 /** Request message for `SetBlobStorageSettings` method. */
 export interface SetBlobStorageSettingsRequest {
-  /** The blob storage settings to update for the specified resources. Only fields listed in `update_mask` are applied. */
-  blobStorageSettings?: BlobStorageSettings | undefined;
   /** Optional. A filter configuration. If `filter_config` is specified, set the value of `resource` to the resource name of a DICOM store in the format `projects/{projectID}/locations/{locationID}/datasets/{datasetID}/dicomStores/{dicomStoreID}`. */
   filterConfig?: DicomFilterConfig | undefined;
+  /** The blob storage settings to update for the specified resources. Only fields listed in `update_mask` are applied. */
+  blobStorageSettings?: BlobStorageSettings | undefined;
 }
 export interface SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresRequest extends SetBlobStorageSettingsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3126,10 +3127,10 @@ export interface SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicom
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsDatasetsRequest extends SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3178,10 +3179,10 @@ export interface StoreInstancesProjectsLocationsDatasetsDicomStoresRequest exten
 export interface StoreInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
-  parent: string;
   /** Required. The path of the StoreInstances DICOMweb request. For example, `studies/[{study_uid}]`. Note that the `study_uid` is optional. */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
+  parent: string;
 }
 /** Request message for `TestIamPermissions` method. */
 export interface TestIamPermissionsRequest {
@@ -3254,26 +3255,26 @@ export interface UpdateInstancesProjectsLocationsDatasetsDicomStoresStudiesReque
 export interface UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
-  parent: string;
   /** Required. The path of the UpdateStudyMetadata request (for example, `studies/{study_uid}`). */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
+  parent: string;
 }
 export interface UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
-  parent: string;
   /** Required. The path of the UpdateSeriesMetadata request (for example, `studies/{study_uid}/series/{series_uid}`). */
   dicomWebPath: string;
+  /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
+  parent: string;
 }
 export interface UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The path of the UpdateInstanceMetadata request (for example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`). */
-  dicomWebPath: string;
   /** Required. The name of the DICOM store that is being accessed (for example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`). */
   parent: string;
+  /** Required. The path of the UpdateInstanceMetadata request (for example, `studies/{study_uid}/series/{series_uid}/instances/{instance_uid}`). */
+  dicomWebPath: string;
 }
 export interface UpdateProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
@@ -3284,10 +3285,10 @@ export interface UpdateProjectsLocationsDatasetsFhirStoresFhirRequest extends Ht
 export interface ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest extends HttpBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the FHIR store that holds the profiles being used for validation. */
-  parent: string;
   /** Optional. The canonical URL of a profile that this resource should be validated against. For example, to validate a Patient resource against the US Core Patient profile this parameter would be `http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient`. A StructureDefinition with this canonical URL must exist in the FHIR store. */
   profile?: string | undefined;
+  /** Required. The name of the FHIR store that holds the profiles being used for validation. */
+  parent: string;
   /** Required. The FHIR resource type of the resource being validated. For a complete list, see the FHIR Resource Index ([DSTU2](https://hl7.org/fhir/DSTU2/resourcelist.html), [STU3](https://hl7.org/fhir/STU3/resourcelist.html), [R4](https://hl7.org/fhir/R4/resourcelist.html), or [R5](https://hl7.org/fhir/R5/resourcelist.html)). Must match the resource type in the provided content. */
   type: string;
 }
@@ -3311,11 +3312,11 @@ export const activateProjectsLocationsDatasetsConsentStoresConsents: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4129,
-    __c129,
+    4161,
+    __c130,
     1,
   ) as any as S.Schema<ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<Consent>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3338,11 +3339,11 @@ export const analyzeEntitiesProjectsLocationsServicesNlp: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4641,
-    __c145,
+    4673,
+    __c146,
     1,
   ) as any as S.Schema<AnalyzeEntitiesProjectsLocationsServicesNlpRequest>,
-  output: __S(4653, __c145, 13) as any as S.Schema<AnalyzeEntitiesResponse>,
+  output: __S(4685, __c146, 13) as any as S.Schema<AnalyzeEntitiesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3365,11 +3366,11 @@ export const applyAdminConsentsProjectsLocationsDatasetsFhirStores: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5026,
-    __c157,
+    5058,
+    __c158,
     2,
   ) as any as S.Schema<ApplyAdminConsentsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3392,11 +3393,11 @@ export const applyConsentsProjectsLocationsDatasetsFhirStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5475,
-    __c171,
+    5507,
+    __c172,
     3,
   ) as any as S.Schema<ApplyConsentsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3419,11 +3420,11 @@ export const archiveProjectsLocationsDatasetsConsentStoresUserDataMappings: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5856,
-    __c183,
+    5888,
+    __c184,
     0,
   ) as any as S.Schema<ArchiveProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<ArchiveUserDataMappingResponse>,
+  output: __S(5920, __c185, 0) as any as S.Schema<ArchiveUserDataMappingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3444,11 +3445,11 @@ export const batchGetProjectsLocationsDatasetsHl7V2StoresMessages: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6272,
-    __c196,
+    6304,
+    __c197,
     0,
   ) as any as S.Schema<BatchGetProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(6273, __c196, 1) as any as S.Schema<BatchGetMessagesResponse>,
+  output: __S(6305, __c197, 1) as any as S.Schema<BatchGetMessagesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3500,7 +3501,7 @@ export const bulkDeleteProjectsLocationsDatasetsFhirStores: API.OperationMethod<
     __c13,
     1,
   ) as any as S.Schema<BulkDeleteProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3573,8 +3574,8 @@ export const bulkExportProjectsLocationsDatasetsFhirStoresFhir: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1600,
-    __c50,
+    1632,
+    __c51,
     0,
   ) as any as S.Schema<BulkExportProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3599,8 +3600,8 @@ export const cancelProjectsLocationsDatasetsOperations: API.OperationMethod<
   CancelProjectsLocationsDatasetsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<CancelProjectsLocationsDatasetsOperationsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  input: __S(2016, __c63, 0) as any as S.Schema<CancelProjectsLocationsDatasetsOperationsRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3621,8 +3622,8 @@ export const capabilitiesProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2400,
-    __c75,
+    2432,
+    __c76,
     0,
   ) as any as S.Schema<CapabilitiesProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3648,11 +3649,11 @@ export const checkDataAccessProjectsLocationsDatasetsConsentStores: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2753,
-    __c86,
+    2785,
+    __c87,
     1,
   ) as any as S.Schema<CheckDataAccessProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(2754, __c86, 2) as any as S.Schema<CheckDataAccessResponse>,
+  output: __S(2786, __c87, 2) as any as S.Schema<CheckDataAccessResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3673,8 +3674,8 @@ export const conceptMap_translateProjectsLocationsDatasetsFhirStoresFhir: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2944,
-    __c92,
+    2976,
+    __c93,
     0,
   ) as any as S.Schema<ConceptMap_translateProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3700,11 +3701,11 @@ export const conditionalDeleteProjectsLocationsDatasetsFhirStoresFhir: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2976,
-    __c93,
+    3008,
+    __c94,
     0,
   ) as any as S.Schema<ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3727,8 +3728,8 @@ export const conditionalPatchProjectsLocationsDatasetsFhirStoresFhir: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3008,
-    __c94,
+    3040,
+    __c95,
     0,
   ) as any as S.Schema<ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3754,8 +3755,8 @@ export const conditionalUpdateProjectsLocationsDatasetsFhirStoresFhir: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3040,
-    __c95,
+    3072,
+    __c96,
     0,
   ) as any as S.Schema<ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3781,11 +3782,11 @@ export const configureSearchProjectsLocationsDatasetsFhirStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3073,
-    __c96,
+    3105,
+    __c97,
     1,
   ) as any as S.Schema<ConfigureSearchProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3806,8 +3807,8 @@ export const consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhir: 
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3104,
-    __c97,
+    3136,
+    __c98,
     0,
   ) as any as S.Schema<Consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3833,8 +3834,8 @@ export const createBinaryProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3136,
-    __c98,
+    3168,
+    __c99,
     0,
   ) as any as S.Schema<CreateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -3859,8 +3860,8 @@ export const createProjectsLocationsDatasets: API.OperationMethod<
   CreateProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<CreateProjectsLocationsDatasetsRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  input: __S(3200, __c100, 0) as any as S.Schema<CreateProjectsLocationsDatasetsRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3883,11 +3884,11 @@ export const createProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3232,
-    __c101,
+    3264,
+    __c102,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<ConsentStore>,
+  output: __S(3296, __c103, 0) as any as S.Schema<ConsentStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3910,11 +3911,11 @@ export const createProjectsLocationsDatasetsConsentStoresAttributeDefinitions: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3296,
-    __c103,
+    3328,
+    __c104,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<AttributeDefinition>,
+  output: __S(3360, __c105, 0) as any as S.Schema<AttributeDefinition>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3937,11 +3938,11 @@ export const createProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3360,
-    __c105,
+    3392,
+    __c106,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest>,
-  output: __S(3395, __c106, 3) as any as S.Schema<ConsentArtifact>,
+  output: __S(3427, __c107, 3) as any as S.Schema<ConsentArtifact>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3964,11 +3965,11 @@ export const createProjectsLocationsDatasetsConsentStoresConsents: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3424,
-    __c107,
+    3456,
+    __c108,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<Consent>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3991,11 +3992,11 @@ export const createProjectsLocationsDatasetsConsentStoresUserDataMappings: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3456,
-    __c108,
+    3488,
+    __c109,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<UserDataMapping>,
+  output: __S(3520, __c110, 0) as any as S.Schema<UserDataMapping>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4017,8 +4018,8 @@ export const createProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   CreateProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<CreateProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<DicomStore>,
+  input: __S(3552, __c111, 0) as any as S.Schema<CreateProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<DicomStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4040,8 +4041,8 @@ export const createProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   CreateProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<CreateProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<FhirStore>,
+  input: __S(3712, __c116, 0) as any as S.Schema<CreateProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(3820, __c119, 12) as any as S.Schema<FhirStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4064,8 +4065,8 @@ export const createProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3808,
-    __c119,
+    3840,
+    __c120,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4090,8 +4091,8 @@ export const createProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   CreateProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<CreateProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(3891, __c121, 19) as any as S.Schema<Hl7V2Store>,
+  input: __S(3872, __c121, 0) as any as S.Schema<CreateProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(3923, __c122, 19) as any as S.Schema<Hl7V2Store>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4114,11 +4115,11 @@ export const createProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3904,
-    __c122,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(6342, __c198, 6) as any as S.Schema<Message>,
+  output: __S(6374, __c199, 6) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4140,8 +4141,8 @@ export const deidentifyProjectsLocationsDatasets: API.OperationMethod<
   DeidentifyProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3969, __c124, 1) as any as S.Schema<DeidentifyProjectsLocationsDatasetsRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  input: __S(4001, __c125, 1) as any as S.Schema<DeidentifyProjectsLocationsDatasetsRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4164,11 +4165,11 @@ export const deidentifyProjectsLocationsDatasetsDicomStores: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4001,
-    __c125,
+    4033,
+    __c126,
     1,
   ) as any as S.Schema<DeidentifyProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4191,11 +4192,11 @@ export const deidentifyProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4067,
-    __c127,
+    4099,
+    __c128,
     3,
   ) as any as S.Schema<DeidentifyProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4218,8 +4219,8 @@ export const deleteFhirOperationProjectsLocationsDatasetsFhirStoresOperations: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4096,
-    __c128,
+    4128,
+    __c129,
     0,
   ) as any as S.Schema<DeleteFhirOperationProjectsLocationsDatasetsFhirStoresOperationsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4244,8 +4245,8 @@ export const deleteProjectsLocationsDatasets: API.OperationMethod<
   DeleteProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  input: __S(4352, __c136, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4268,11 +4269,11 @@ export const deleteProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4352,
-    __c136,
+    4384,
+    __c137,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4295,11 +4296,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresAttributeDefinitions: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4384,
-    __c137,
+    4416,
+    __c138,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4322,11 +4323,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4416,
-    __c138,
+    4448,
+    __c139,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4349,11 +4350,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresConsents: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4448,
-    __c139,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4376,11 +4377,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresUserDataMappings: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4480,
-    __c140,
+    4512,
+    __c141,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4402,8 +4403,8 @@ export const deleteProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   DeleteProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  input: __S(4544, __c142, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4426,11 +4427,11 @@ export const deleteProjectsLocationsDatasetsDicomStoresStudies: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4544,
-    __c142,
+    4576,
+    __c143,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4453,11 +4454,11 @@ export const deleteProjectsLocationsDatasetsDicomStoresStudiesSeries: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4576,
-    __c143,
+    4608,
+    __c144,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4480,11 +4481,11 @@ export const deleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4506,8 +4507,8 @@ export const deleteProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   DeleteProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  input: __S(4736, __c148, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4530,8 +4531,8 @@ export const deleteProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4736,
-    __c148,
+    4768,
+    __c149,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4556,8 +4557,8 @@ export const deleteProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   DeleteProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  input: __S(4800, __c150, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4580,11 +4581,11 @@ export const deleteProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4800,
-    __c150,
+    4832,
+    __c151,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4607,11 +4608,11 @@ export const deleteRevisionProjectsLocationsDatasetsConsentStoresConsents: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4832,
-    __c151,
+    4864,
+    __c152,
     0,
   ) as any as S.Schema<DeleteRevisionProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4632,8 +4633,8 @@ export const encounter_everythingProjectsLocationsDatasetsFhirStoresFhir: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4864,
-    __c152,
+    4896,
+    __c153,
     0,
   ) as any as S.Schema<Encounter_everythingProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4659,11 +4660,11 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4897,
-    __c153,
+    4929,
+    __c154,
     1,
   ) as any as S.Schema<EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(4900, __c153, 4) as any as S.Schema<EvaluateUserConsentsResponse>,
+  output: __S(4932, __c154, 4) as any as S.Schema<EvaluateUserConsentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4686,8 +4687,8 @@ export const executeBundleProjectsLocationsDatasetsFhirStoresFhir: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4928,
-    __c154,
+    4960,
+    __c155,
     0,
   ) as any as S.Schema<ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4713,11 +4714,11 @@ export const executeCohortProjectsLocationsDatasetsFhirStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4964,
-    __c155,
+    4996,
+    __c156,
     4,
   ) as any as S.Schema<ExecuteCohortProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4738,11 +4739,11 @@ export const explainDataAccessProjectsLocationsDatasetsFhirStores: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4992,
-    __c156,
+    5024,
+    __c157,
     0,
   ) as any as S.Schema<ExplainDataAccessProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4999, __c156, 7) as any as S.Schema<ExplainDataAccessResponse>,
+  output: __S(5031, __c157, 7) as any as S.Schema<ExplainDataAccessResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4765,11 +4766,11 @@ export const exportHistoryProjectsLocationsDatasetsFhirStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5153,
-    __c161,
+    5185,
+    __c162,
     1,
   ) as any as S.Schema<ExportHistoryProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4791,8 +4792,8 @@ export const exportProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   ExportProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5186, __c162, 2) as any as S.Schema<ExportProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  input: __S(5218, __c163, 2) as any as S.Schema<ExportProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4814,8 +4815,8 @@ export const exportProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   ExportProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5217, __c163, 1) as any as S.Schema<ExportProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  input: __S(5249, __c164, 1) as any as S.Schema<ExportProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4837,8 +4838,8 @@ export const exportProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   ExportProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5250, __c164, 2) as any as S.Schema<ExportProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  input: __S(5282, __c165, 2) as any as S.Schema<ExportProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4859,8 +4860,8 @@ export const getBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5280,
-    __c165,
+    5312,
+    __c166,
     0,
   ) as any as S.Schema<GetBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesBulkdataRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4884,11 +4885,11 @@ export const getDICOMStoreMetricsProjectsLocationsDatasetsDicomStores: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5312,
-    __c166,
+    5344,
+    __c167,
     0,
   ) as any as S.Schema<GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5313, __c166, 1) as any as S.Schema<DicomStoreMetrics>,
+  output: __S(5345, __c167, 1) as any as S.Schema<DicomStoreMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4909,8 +4910,8 @@ export const getFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperations
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5344,
-    __c167,
+    5376,
+    __c168,
     0,
   ) as any as S.Schema<GetFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperationsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4934,11 +4935,11 @@ export const getFHIRStoreMetricsProjectsLocationsDatasetsFhirStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5376,
-    __c168,
+    5408,
+    __c169,
     0,
   ) as any as S.Schema<GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5379, __c168, 3) as any as S.Schema<FhirStoreMetrics>,
+  output: __S(5411, __c169, 3) as any as S.Schema<FhirStoreMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4959,8 +4960,8 @@ export const getFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5408,
-    __c169,
+    5440,
+    __c170,
     0,
   ) as any as S.Schema<GetFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -4984,11 +4985,11 @@ export const getHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2Stores: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5440,
-    __c170,
+    5472,
+    __c171,
     0,
   ) as any as S.Schema<GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5443, __c170, 3) as any as S.Schema<Hl7V2StoreMetrics>,
+  output: __S(5475, __c171, 3) as any as S.Schema<Hl7V2StoreMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5005,8 +5006,8 @@ export const getIamPolicyProjectsLocationsDatasets: API.OperationMethod<
   GetIamPolicyProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  input: __S(5536, __c173, 0) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsRequest>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5027,11 +5028,11 @@ export const getIamPolicyProjectsLocationsDatasetsConsentStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5568,
-    __c174,
+    5600,
+    __c175,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5052,11 +5053,11 @@ export const getIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5600,
-    __c175,
+    5632,
+    __c176,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5077,11 +5078,11 @@ export const getIamPolicyProjectsLocationsDatasetsDicomStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5632,
-    __c176,
+    5664,
+    __c177,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5102,11 +5103,11 @@ export const getIamPolicyProjectsLocationsDatasetsFhirStores: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5664,
-    __c177,
+    5696,
+    __c178,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5127,11 +5128,11 @@ export const getIamPolicyProjectsLocationsDatasetsHl7V2Stores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5696,
-    __c178,
+    5728,
+    __c179,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5152,8 +5153,8 @@ export const getInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5728,
-    __c179,
+    5760,
+    __c180,
     0,
   ) as any as S.Schema<GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5177,8 +5178,8 @@ export const getMetadataProjectsLocationsDatasetsDicomStoresStudies: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5760,
-    __c180,
+    5792,
+    __c181,
     0,
   ) as any as S.Schema<GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5202,8 +5203,8 @@ export const getMetadataProjectsLocationsDatasetsDicomStoresStudiesSeries: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5227,8 +5228,8 @@ export const getMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5824,
-    __c182,
+    5856,
+    __c183,
     0,
   ) as any as S.Schema<GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5248,8 +5249,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<Location>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5266,8 +5267,8 @@ export const getProjectsLocationsDatasets: API.OperationMethod<
   GetProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetProjectsLocationsDatasetsRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<Dataset>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetProjectsLocationsDatasetsRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<Dataset>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5284,8 +5285,8 @@ export const getProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GetProjectsLocationsDatasetsConsentStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<ConsentStore>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<ConsentStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5306,11 +5307,11 @@ export const getProjectsLocationsDatasetsConsentStoresAttributeDefinitions: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6048,
-    __c189,
+    6080,
+    __c190,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<AttributeDefinition>,
+  output: __S(3360, __c105, 0) as any as S.Schema<AttributeDefinition>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5331,11 +5332,11 @@ export const getProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6080,
-    __c190,
+    6112,
+    __c191,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest>,
-  output: __S(3395, __c106, 3) as any as S.Schema<ConsentArtifact>,
+  output: __S(3427, __c107, 3) as any as S.Schema<ConsentArtifact>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5356,11 +5357,11 @@ export const getProjectsLocationsDatasetsConsentStoresConsents: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6112,
-    __c191,
+    6144,
+    __c192,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<Consent>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5381,11 +5382,11 @@ export const getProjectsLocationsDatasetsConsentStoresUserDataMappings: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6144,
-    __c192,
+    6176,
+    __c193,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<UserDataMapping>,
+  output: __S(3520, __c110, 0) as any as S.Schema<UserDataMapping>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5402,8 +5403,8 @@ export const getProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   GetProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<DicomStore>,
+  input: __S(6208, __c194, 0) as any as S.Schema<GetProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<DicomStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5420,8 +5421,8 @@ export const getProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GetProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<FhirStore>,
+  input: __S(6240, __c195, 0) as any as S.Schema<GetProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(3820, __c119, 12) as any as S.Schema<FhirStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5438,8 +5439,8 @@ export const getProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GetProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(3891, __c121, 19) as any as S.Schema<Hl7V2Store>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GetProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(3923, __c122, 19) as any as S.Schema<Hl7V2Store>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5460,11 +5461,11 @@ export const getProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6368,
-    __c199,
+    6400,
+    __c200,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(6342, __c198, 6) as any as S.Schema<Message>,
+  output: __S(6374, __c199, 6) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5481,8 +5482,8 @@ export const getProjectsLocationsDatasetsOperations: API.OperationMethod<
   GetProjectsLocationsDatasetsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetProjectsLocationsDatasetsOperationsRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetProjectsLocationsDatasetsOperationsRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5503,8 +5504,8 @@ export const getRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6432,
-    __c201,
+    6464,
+    __c202,
     0,
   ) as any as S.Schema<GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5528,8 +5529,8 @@ export const getRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6464,
-    __c202,
+    6496,
+    __c203,
     0,
   ) as any as S.Schema<GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5553,11 +5554,11 @@ export const getSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudies
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6496,
-    __c203,
+    6528,
+    __c204,
     0,
   ) as any as S.Schema<GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesRequest>,
-  output: __S(6497, __c203, 1) as any as S.Schema<SeriesMetrics>,
+  output: __S(6529, __c204, 1) as any as S.Schema<SeriesMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5578,8 +5579,8 @@ export const getSeriesProjectsLocationsDatasetsDicomStoresStudiesSeries: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6528,
-    __c204,
+    6560,
+    __c205,
     0,
   ) as any as S.Schema<GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5603,11 +5604,11 @@ export const getStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6560,
-    __c205,
+    6592,
+    __c206,
     0,
   ) as any as S.Schema<GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesInstancesRequest>,
-  output: __S(6563, __c205, 3) as any as S.Schema<StorageInfo>,
+  output: __S(6595, __c206, 3) as any as S.Schema<StorageInfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5628,11 +5629,11 @@ export const getStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudies:
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6592,
-    __c206,
+    6624,
+    __c207,
     0,
   ) as any as S.Schema<GetStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesRequest>,
-  output: __S(6593, __c206, 1) as any as S.Schema<StudyMetrics>,
+  output: __S(6625, __c207, 1) as any as S.Schema<StudyMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5653,8 +5654,8 @@ export const getStudyProjectsLocationsDatasetsDicomStoresStudies: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6624,
-    __c207,
+    6656,
+    __c208,
     0,
   ) as any as S.Schema<GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5675,8 +5676,8 @@ export const historyProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6656,
-    __c208,
+    6688,
+    __c209,
     0,
   ) as any as S.Schema<HistoryProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -5706,7 +5707,7 @@ export const importHistoryProjectsLocationsDatasetsFhirStores: API.OperationMeth
     __c2,
     1,
   ) as any as S.Schema<ImportHistoryProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5729,7 +5730,7 @@ export const importProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(97, __c3, 1) as any as S.Schema<ImportProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5752,7 +5753,7 @@ export const importProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(161, __c5, 1) as any as S.Schema<ImportProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5775,7 +5776,7 @@ export const importProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(193, __c6, 1) as any as S.Schema<ImportProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5942,7 +5943,7 @@ export const listProjectsLocationsDatasetsConsentStoresConsents: API.PaginatedOp
     __c16,
     0,
   ) as any as S.Schema<ListProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<ListConsentsResponse>,
+  output: __S(513, __c16, 1) as any as S.Schema<ListConsentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6103,7 +6104,7 @@ export const listRevisionsProjectsLocationsDatasetsConsentStoresConsents: API.Pa
     __c24,
     0,
   ) as any as S.Schema<ListRevisionsProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<ListConsentRevisionsResponse>,
+  output: __S(769, __c24, 1) as any as S.Schema<ListConsentRevisionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6152,7 +6153,7 @@ export const patchProjectsLocationsDatasets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<PatchProjectsLocationsDatasetsRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<Dataset>,
+  output: __S(3233, __c101, 1) as any as S.Schema<Dataset>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6175,7 +6176,7 @@ export const patchProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<ConsentStore>,
+  output: __S(3296, __c103, 0) as any as S.Schema<ConsentStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6202,7 +6203,7 @@ export const patchProjectsLocationsDatasetsConsentStoresAttributeDefinitions: AP
     __c29,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<AttributeDefinition>,
+  output: __S(3360, __c105, 0) as any as S.Schema<AttributeDefinition>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6229,7 +6230,7 @@ export const patchProjectsLocationsDatasetsConsentStoresConsents: API.OperationM
     __c30,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<Consent>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6256,7 +6257,7 @@ export const patchProjectsLocationsDatasetsConsentStoresUserDataMappings: API.Op
     __c31,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<UserDataMapping>,
+  output: __S(3520, __c110, 0) as any as S.Schema<UserDataMapping>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6279,7 +6280,7 @@ export const patchProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<PatchProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<DicomStore>,
+  output: __S(3683, __c115, 3) as any as S.Schema<DicomStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6302,7 +6303,7 @@ export const patchProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<PatchProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<FhirStore>,
+  output: __S(3820, __c119, 12) as any as S.Schema<FhirStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6352,7 +6353,7 @@ export const patchProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<PatchProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(3891, __c121, 19) as any as S.Schema<Hl7V2Store>,
+  output: __S(3923, __c122, 19) as any as S.Schema<Hl7V2Store>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6379,7 +6380,7 @@ export const patchProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMet
     __c36,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(6342, __c198, 6) as any as S.Schema<Message>,
+  output: __S(6374, __c199, 6) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6456,7 +6457,7 @@ export const purgeResourceProjectsLocationsDatasetsFhirStoresFhir: API.Operation
     __c40,
     0,
   ) as any as S.Schema<PurgeResourceProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<Empty>,
+  output: __S(5920, __c185, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6483,7 +6484,7 @@ export const queryAccessibleDataProjectsLocationsDatasetsConsentStores: API.Oper
     __c41,
     1,
   ) as any as S.Schema<QueryAccessibleDataProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6553,7 +6554,7 @@ export const rejectProjectsLocationsDatasetsConsentStoresConsents: API.Operation
     __c44,
     0,
   ) as any as S.Schema<RejectProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<Consent>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6605,7 +6606,7 @@ export const revokeProjectsLocationsDatasetsConsentStoresConsents: API.Operation
     __c47,
     0,
   ) as any as S.Schema<RevokeProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(4226, __c132, 2) as any as S.Schema<Consent>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6628,7 +6629,7 @@ export const rollbackProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1538, __c48, 2) as any as S.Schema<RollbackProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6651,11 +6652,11 @@ export const rollbackProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1570,
-    __c49,
+    1602,
+    __c50,
     2,
   ) as any as S.Schema<RollbackProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6676,8 +6677,8 @@ export const searchConceptMapTranslateProjectsLocationsDatasetsFhirStoresFhir: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1632,
-    __c51,
+    1664,
+    __c52,
     0,
   ) as any as S.Schema<SearchConceptMapTranslateProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6701,8 +6702,8 @@ export const searchForInstancesProjectsLocationsDatasetsDicomStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<SearchForInstancesProjectsLocationsDatasetsDicomStoresRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6726,8 +6727,8 @@ export const searchForInstancesProjectsLocationsDatasetsDicomStoresStudies: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1696,
-    __c53,
+    1728,
+    __c54,
     0,
   ) as any as S.Schema<SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6751,8 +6752,8 @@ export const searchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeries
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6776,8 +6777,8 @@ export const searchForSeriesProjectsLocationsDatasetsDicomStores: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1760,
-    __c55,
+    1792,
+    __c56,
     0,
   ) as any as S.Schema<SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6801,8 +6802,8 @@ export const searchForSeriesProjectsLocationsDatasetsDicomStoresStudies: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1792,
-    __c56,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<SearchForSeriesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6826,8 +6827,8 @@ export const searchForStudiesProjectsLocationsDatasetsDicomStores: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1824,
-    __c57,
+    1856,
+    __c58,
     0,
   ) as any as S.Schema<SearchForStudiesProjectsLocationsDatasetsDicomStoresRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6853,8 +6854,8 @@ export const searchProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1856,
-    __c58,
+    1888,
+    __c59,
     0,
   ) as any as S.Schema<SearchProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6880,8 +6881,8 @@ export const searchTypeProjectsLocationsDatasetsFhirStoresFhir: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1888,
-    __c59,
+    1920,
+    __c60,
     0,
   ) as any as S.Schema<SearchTypeProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -6907,11 +6908,11 @@ export const setBlobStorageSettingsProjectsLocationsDatasetsDicomStores: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1920,
-    __c60,
+    1952,
+    __c61,
     0,
   ) as any as S.Schema<SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6934,11 +6935,11 @@ export const setBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebS
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2016,
-    __c63,
+    2048,
+    __c64,
     0,
   ) as any as S.Schema<SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebStudiesRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6960,8 +6961,8 @@ export const setIamPolicyProjectsLocationsDatasets: API.OperationMethod<
   SetIamPolicyProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  input: __S(2080, __c65, 0) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsRequest>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6984,11 +6985,11 @@ export const setIamPolicyProjectsLocationsDatasetsConsentStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2112,
-    __c66,
+    2144,
+    __c67,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7011,11 +7012,11 @@ export const setIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2144,
-    __c67,
+    2176,
+    __c68,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7038,11 +7039,11 @@ export const setIamPolicyProjectsLocationsDatasetsDicomStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2176,
-    __c68,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7065,11 +7066,11 @@ export const setIamPolicyProjectsLocationsDatasetsFhirStores: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7092,11 +7093,11 @@ export const setIamPolicyProjectsLocationsDatasetsHl7V2Stores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2240,
-    __c70,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5542, __c173, 6) as any as S.Schema<Policy>,
+  output: __S(5574, __c174, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7119,8 +7120,8 @@ export const storeInstancesProjectsLocationsDatasetsDicomStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2272,
-    __c71,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<StoreInstancesProjectsLocationsDatasetsDicomStoresRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7146,8 +7147,8 @@ export const storeInstancesProjectsLocationsDatasetsDicomStoresStudies: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2304,
-    __c72,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<StoreInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7172,8 +7173,8 @@ export const testIamPermissionsProjectsLocationsDatasets: API.OperationMethod<
   TestIamPermissionsProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7196,11 +7197,11 @@ export const testIamPermissionsProjectsLocationsDatasetsConsentStores: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c76,
+    2464,
+    __c77,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(2400, __c75, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7223,11 +7224,11 @@ export const testIamPermissionsProjectsLocationsDatasetsDataMapperWorkspaces: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2464,
-    __c77,
+    2496,
+    __c78,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsDataMapperWorkspacesRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(2400, __c75, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7250,11 +7251,11 @@ export const testIamPermissionsProjectsLocationsDatasetsDicomStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2496,
-    __c78,
+    2528,
+    __c79,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(2400, __c75, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7277,11 +7278,11 @@ export const testIamPermissionsProjectsLocationsDatasetsFhirStores: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2528,
-    __c79,
+    2560,
+    __c80,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(2400, __c75, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7304,11 +7305,11 @@ export const testIamPermissionsProjectsLocationsDatasetsHl7V2Stores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2560,
-    __c80,
+    2592,
+    __c81,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(2400, __c75, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7331,8 +7332,8 @@ export const updateBinaryProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2592,
-    __c81,
+    2624,
+    __c82,
     0,
   ) as any as S.Schema<UpdateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7358,8 +7359,8 @@ export const updateInstancesProjectsLocationsDatasetsDicomStores: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2624,
-    __c82,
+    2656,
+    __c83,
     0,
   ) as any as S.Schema<UpdateInstancesProjectsLocationsDatasetsDicomStoresRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7385,8 +7386,8 @@ export const updateInstancesProjectsLocationsDatasetsDicomStoresStudies: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2656,
-    __c83,
+    2688,
+    __c84,
     0,
   ) as any as S.Schema<UpdateInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7412,11 +7413,11 @@ export const updateMetadataProjectsLocationsDatasetsDicomStoresStudies: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2688,
-    __c84,
+    2720,
+    __c85,
     0,
   ) as any as S.Schema<UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7439,11 +7440,11 @@ export const updateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeries: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
-  output: __S(5121, __c160, 1) as any as S.Schema<Operation>,
+  output: __S(5153, __c161, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7466,8 +7467,8 @@ export const updateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInst
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2816,
-    __c88,
+    2848,
+    __c89,
     0,
   ) as any as S.Schema<UpdateMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7493,8 +7494,8 @@ export const updateProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2848,
-    __c89,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<UpdateProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7520,8 +7521,8 @@ export const validateResourceProjectsLocationsDatasetsFhirStoresFhir: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2880,
-    __c90,
+    2912,
+    __c91,
     0,
   ) as any as S.Schema<ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7542,8 +7543,8 @@ export const vreadProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2912,
-    __c91,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<VreadProjectsLocationsDatasetsFhirStoresFhirRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<HttpBody>,
@@ -7578,9 +7579,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          extensions: S.optional(__S(5120, __c160, 0)),
           contentType: S.optional(S.String),
           data: S.optional(S.String),
-          extensions: S.optional(__S(5088, __c159, 0)),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
@@ -7591,7 +7592,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contentStructure: S.optional(S.String),
-          maxErrorCount: S.optional(S.String),
+          maxErrorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           gcsSource: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "ImportResourcesHistoryRequest" });
@@ -7655,8 +7656,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gcsSource: S.optional(__S(448, __c14, 0)),
           contentStructure: S.optional(S.String),
+          gcsSource: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "ImportResourcesRequest" });
     case 1:
@@ -7708,7 +7709,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3936, __c123, 0),
+          __S(3968, __c124, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -7724,7 +7725,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(6342, __c198, 6)),
+          message: S.optional(__S(6374, __c199, 6)),
           hl7Ack: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestMessageResponse" });
@@ -7736,11 +7737,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(4288, __c134, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(4256, __c133, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7750,12 +7751,12 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(5952, __c186, 0));
+      return S.Array(__S(5984, __c187, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(257, __c8, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -7766,9 +7767,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7778,7 +7779,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsRequest" });
     case 1:
-      return S.Array(__S(3201, __c100, 1));
+      return S.Array(__S(3233, __c101, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7794,9 +7795,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7807,12 +7808,12 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsConsentStoresRequest" });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          consentStores: S.optional(__S(321, __c10, 1)),
           nextPageToken: S.optional(S.String),
+          consentStores: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "ListConsentStoresResponse" });
   }
@@ -7823,10 +7824,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7838,12 +7839,12 @@ function __c11(j: number): any {
         identifier: "ListProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest",
       });
     case 1:
-      return S.Array(__S(3328, __c104, 0));
+      return S.Array(__S(3360, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributeDefinitions: S.optional(__S(353, __c11, 1)),
           nextPageToken: S.optional(S.String),
+          attributeDefinitions: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "ListAttributeDefinitionsResponse" });
   }
@@ -7854,10 +7855,10 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7869,7 +7870,7 @@ function __c12(j: number): any {
         identifier: "ListProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest",
       });
     case 1:
-      return S.Array(__S(3395, __c106, 3));
+      return S.Array(__S(3427, __c107, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7884,12 +7885,12 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gcsSource: S.optional(__S(448, __c14, 0)),
-          type: S.optional(S.String),
           gcsDestination: S.optional(__S(480, __c15, 0)),
           versionConfig: S.optional(S.String),
-          until: S.optional(S.String),
+          type: S.optional(S.String),
+          gcsSource: S.optional(__S(448, __c14, 0)),
           validateOnly: S.optional(S.Boolean),
+          until: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkDeleteResourcesRequest" });
     case 1:
@@ -7938,8 +7939,8 @@ function __c16(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7948,19 +7949,19 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsConsentStoresConsentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          consents: S.optional(__S(544, __c17, 0)),
+        }),
+      ).annotate({ identifier: "ListConsentsResponse" });
   }
 }
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4226, __c132, 2));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          consents: S.optional(__S(544, __c17, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListConsentsResponse" });
+      return S.Array(__S(4258, __c133, 2));
   }
 }
 function __c18(j: number): any {
@@ -7969,10 +7970,10 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7984,12 +7985,12 @@ function __c18(j: number): any {
         identifier: "ListProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest",
       });
     case 1:
-      return S.Array(__S(3488, __c109, 0));
+      return S.Array(__S(3520, __c110, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userDataMappings: S.optional(__S(577, __c18, 1)),
           nextPageToken: S.optional(S.String),
+          userDataMappings: S.optional(__S(577, __c18, 1)),
         }),
       ).annotate({ identifier: "ListUserDataMappingsResponse" });
   }
@@ -8001,8 +8002,8 @@ function __c19(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8013,12 +8014,12 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsDicomStoresRequest" });
     case 1:
-      return S.Array(__S(3651, __c114, 3));
+      return S.Array(__S(3683, __c115, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           dicomStores: S.optional(__S(609, __c19, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDicomStoresResponse" });
   }
@@ -8030,9 +8031,9 @@ function __c20(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8042,7 +8043,7 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsFhirStoresRequest" });
     case 1:
-      return S.Array(__S(3788, __c118, 12));
+      return S.Array(__S(3820, __c119, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8058,10 +8059,10 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8071,7 +8072,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsHl7V2StoresRequest" });
     case 1:
-      return S.Array(__S(3891, __c121, 19));
+      return S.Array(__S(3923, __c122, 19));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8087,12 +8088,12 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8104,8 +8105,8 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          hl7V2Messages: S.optional(__S(6336, __c198, 0)),
           nextPageToken: S.optional(S.String),
-          hl7V2Messages: S.optional(__S(6304, __c197, 0)),
         }),
       ).annotate({ identifier: "ListMessagesResponse" });
   }
@@ -8116,11 +8117,11 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8130,12 +8131,12 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsOperationsRequest" });
     case 1:
-      return S.Array(__S(5121, __c160, 1));
+      return S.Array(__S(5153, __c161, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(4288, __c134, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(4256, __c133, 0)),
           operations: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -8147,10 +8148,10 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8161,6 +8162,13 @@ function __c24(j: number): any {
       ).annotate({
         identifier: "ListRevisionsProjectsLocationsDatasetsConsentStoresConsentsRequest",
       });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          consents: S.optional(__S(544, __c17, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListConsentRevisionsResponse" });
   }
 }
 function __c25(j: number): any {
@@ -8185,11 +8193,11 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3201, __c100, 1),
+          __S(3233, __c101, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8209,11 +8217,11 @@ function __c27(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            _type: S.optional(S.String.pipe(T.Query())),
             outputFormat: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            organizeOutputBy: S.optional(S.String.pipe(T.Query())),
             _since: S.optional(S.String.pipe(T.Query())),
+            organizeOutputBy: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            _type: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8230,11 +8238,11 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3296, __c103, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8251,11 +8259,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3328, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8274,7 +8282,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4226, __c132, 2),
+          __S(4258, __c133, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8295,7 +8303,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3488, __c109, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8318,11 +8326,11 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3651, __c114, 3),
+          __S(3683, __c115, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8339,7 +8347,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3788, __c118, 12),
+          __S(3820, __c119, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8380,7 +8388,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3891, __c121, 19),
+          __S(3923, __c122, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8401,7 +8409,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6342, __c198, 6),
+          __S(6374, __c199, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8423,9 +8431,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          _page_token: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           _count: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          _page_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8445,10 +8453,10 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          _type: S.optional(S.String.pipe(T.Query())),
+          _since: S.optional(S.String.pipe(T.Query())),
           organizeOutputBy: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          _since: S.optional(S.String.pipe(T.Query())),
+          _type: S.optional(S.String.pipe(T.Query())),
           outputFormat: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8467,12 +8475,12 @@ function __c39(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           _count: S.optional(S.Number.pipe(T.Query())),
-          _page_token: S.optional(S.String.pipe(T.Query())),
-          _type: S.optional(S.String.pipe(T.Query())),
+          end: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           start: S.optional(S.String.pipe(T.Query())),
-          end: S.optional(S.String.pipe(T.Query())),
           _since: S.optional(S.String.pipe(T.Query())),
+          _type: S.optional(S.String.pipe(T.Query())),
+          _page_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8507,8 +8515,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestAttributes: S.optional(__S(4288, __c134, 0)),
-          resourceAttributes: S.optional(__S(4288, __c134, 0)),
+          requestAttributes: S.optional(__S(4320, __c135, 0)),
+          resourceAttributes: S.optional(__S(4320, __c135, 0)),
           gcsDestination: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "QueryAccessibleDataRequest" });
@@ -8602,12 +8610,12 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          _type: S.optional(S.String.pipe(T.Query())),
-          target: S.optional(S.String.pipe(T.Query())),
-          _summary: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           _page_token: S.optional(S.String.pipe(T.Query())),
           _count: S.optional(S.Number.pipe(T.Query())),
+          _type: S.optional(S.String.pipe(T.Query())),
+          target: S.optional(S.String.pipe(T.Query())),
+          _summary: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8645,21 +8653,21 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: S.optional(__S(4256, __c133, 0)),
+          operationIds: S.optional(__S(1568, __c49, 0)),
           metadataFilter: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackFhirResourceFilteringFields" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(__S(4256, __c133, 0)),
-          excludeRollbacks: S.optional(S.Boolean),
           changeType: S.optional(S.String),
-          resultGcsBucket: S.optional(S.String),
-          inputGcsObject: S.optional(S.String),
           rollbackTime: S.optional(S.String),
-          force: S.optional(S.Boolean),
+          inputGcsObject: S.optional(S.String),
+          resultGcsBucket: S.optional(S.String),
           filteringFields: S.optional(__S(1536, __c48, 0)),
+          type: S.optional(__S(4288, __c134, 0)),
+          force: S.optional(S.Boolean),
+          excludeRollbacks: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RollbackFhirResourcesRequest" });
     case 2:
@@ -8683,27 +8691,33 @@ function __c48(j: number): any {
 function __c49(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: S.optional(__S(4256, __c133, 0)),
+          operationIds: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "RollbackHL7MessagesFilteringFields" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          excludeRollbacks: S.optional(S.Boolean),
           force: S.optional(S.Boolean),
           inputGcsObject: S.optional(S.String),
+          filteringFields: S.optional(__S(1600, __c50, 0)),
+          excludeRollbacks: S.optional(S.Boolean),
           rollbackTime: S.optional(S.String),
-          filteringFields: S.optional(__S(1568, __c49, 0)),
-          resultGcsBucket: S.optional(S.String),
           changeType: S.optional(S.String),
+          resultGcsBucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackHl7V2MessagesRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(1569, __c49, 1),
+          __S(1601, __c50, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8718,16 +8732,16 @@ function __c49(j: number): any {
       ).annotate({ identifier: "RollbackProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          _since: S.optional(S.String.pipe(T.Query())),
           outputFormat: S.optional(S.String.pipe(T.Query())),
           _type: S.optional(S.String.pipe(T.Query())),
-          _since: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8738,7 +8752,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "BulkExportProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8746,10 +8760,10 @@ function __c51(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           system: S.optional(S.String.pipe(T.Query())),
-          code: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
           target: S.optional(S.String.pipe(T.Query())),
+          code: S.optional(S.String.pipe(T.Query())),
           conceptMapVersion: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8763,14 +8777,14 @@ function __c51(j: number): any {
       });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
+          dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8779,26 +8793,6 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchForInstancesProjectsLocationsDatasetsDicomStoresRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          dicomWebPath: S.String.pipe(T.Label()),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({
-        identifier: "SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest",
-      });
   }
 }
 function __c54(j: number): any {
@@ -8817,7 +8811,7 @@ function __c54(j: number): any {
           }),
         ),
       ).annotate({
-        identifier: "SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest",
+        identifier: "SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest",
       });
   }
 }
@@ -8836,7 +8830,9 @@ function __c55(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest" });
+      ).annotate({
+        identifier: "SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest",
+      });
   }
 }
 function __c56(j: number): any {
@@ -8845,8 +8841,26 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8859,14 +8873,14 @@ function __c56(j: number): any {
       });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8875,27 +8889,6 @@ function __c57(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchForStudiesProjectsLocationsDatasetsDicomStoresRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(32, __c1, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            resourceType: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1beta1/{+parent}/fhir/_search",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SearchProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
 function __c59(j: number): any {
@@ -8907,7 +8900,28 @@ function __c59(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            resourceType: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1beta1/{+parent}/fhir/_search",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "SearchProjectsLocationsDatasetsFhirStoresFhirRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(32, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resourceType: S.String.pipe(T.Label()),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8919,12 +8933,12 @@ function __c59(j: number): any {
       ).annotate({ identifier: "SearchTypeProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1952, __c61, 0),
+          __S(1984, __c62, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8941,25 +8955,25 @@ function __c60(j: number): any {
       });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filterConfig: S.optional(__S(4064, __c127, 0)),
           blobStorageSettings: S.optional(__S(128, __c4, 0)),
-          filterConfig: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "SetBlobStorageSettingsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(5888, __c184, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(5920, __c185, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8970,12 +8984,12 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsDatasetsOperationsRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1952, __c61, 0),
+          __S(1984, __c62, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8993,12 +9007,12 @@ function __c63(j: number): any {
       });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2080, __c65, 0),
+          __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9013,23 +9027,23 @@ function __c64(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsRequest" });
   }
 }
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          updateMask: S.optional(S.String),
-          policy: S.optional(__S(5542, __c173, 6)),
-        }),
-      ).annotate({ identifier: "SetIamPolicyRequest" });
-  }
-}
 function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(__S(5574, __c174, 6)),
+          updateMask: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SetIamPolicyRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(2080, __c65, 0),
+          __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9044,12 +9058,12 @@ function __c66(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2080, __c65, 0),
+          __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9066,12 +9080,12 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2080, __c65, 0),
+          __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9086,12 +9100,12 @@ function __c68(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2080, __c65, 0),
+          __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9106,12 +9120,12 @@ function __c69(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2080, __c65, 0),
+          __S(2112, __c66, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9126,7 +9140,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9147,7 +9161,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "StoreInstancesProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9155,8 +9169,8 @@ function __c72(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9170,12 +9184,12 @@ function __c72(j: number): any {
       });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9190,17 +9204,17 @@ function __c73(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(4256, __c133, 0)),
+          permissions: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "TestIamPermissionsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9217,12 +9231,12 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CapabilitiesProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9237,12 +9251,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9259,12 +9273,12 @@ function __c77(j: number): any {
       });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9279,12 +9293,12 @@ function __c78(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9299,12 +9313,12 @@ function __c79(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2400, __c75, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -9319,7 +9333,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9339,7 +9353,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "UpdateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9360,7 +9374,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "UpdateInstancesProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9383,7 +9397,7 @@ function __c83(j: number): any {
       });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9391,8 +9405,8 @@ function __c84(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9406,7 +9420,7 @@ function __c84(j: number): any {
       });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9414,8 +9428,8 @@ function __c85(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             dicomWebPath: S.String.pipe(T.Label()),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9429,21 +9443,21 @@ function __c85(j: number): any {
       });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataId: S.optional(S.String),
           responseView: S.optional(S.String),
-          requestAttributes: S.optional(__S(4288, __c134, 0)),
-          consentList: S.optional(__S(2784, __c87, 0)),
+          requestAttributes: S.optional(__S(4320, __c135, 0)),
+          consentList: S.optional(__S(2816, __c88, 0)),
+          dataId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckDataAccessRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2752, __c86, 0),
+          __S(2784, __c87, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
@@ -9460,17 +9474,17 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           consented: S.optional(S.Boolean),
-          consentDetails: S.optional(__S(2786, __c87, 2)),
+          consentDetails: S.optional(__S(2818, __c88, 2)),
         }),
       ).annotate({ identifier: "CheckDataAccessResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(4256, __c133, 0)),
+          consents: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "ConsentList" });
     case 1:
@@ -9480,10 +9494,10 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "ConsentEvaluation" });
     case 2:
-      return S.Record(S.String, __S(2785, __c87, 1));
+      return S.Record(S.String, __S(2817, __c88, 1));
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9491,8 +9505,8 @@ function __c88(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            dicomWebPath: S.String.pipe(T.Label()),
             parent: S.String.pipe(T.Label()),
+            dicomWebPath: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9507,7 +9521,7 @@ function __c88(j: number): any {
       });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9527,7 +9541,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9535,8 +9549,8 @@ function __c90(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             profile: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             type: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9549,7 +9563,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9566,15 +9580,15 @@ function __c91(j: number): any {
       ).annotate({ identifier: "VreadProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          code: S.optional(S.String.pipe(T.Query())),
           system: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          code: S.optional(S.String.pipe(T.Query())),
           conceptMapVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9588,7 +9602,7 @@ function __c92(j: number): any {
       });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9606,27 +9620,6 @@ function __c93(j: number): any {
       ).annotate({ identifier: "ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(32, __c1, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            type: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1beta1/{+parent}/fhir/{+type}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest" });
-  }
-}
 function __c95(j: number): any {
   switch (j) {
     case 0:
@@ -9640,6 +9633,27 @@ function __c95(j: number): any {
           }),
         ).pipe(
           T.Http({
+            method: "PATCH",
+            uri: "v1beta1/{+parent}/fhir/{+type}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(32, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            type: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
             method: "PUT",
             uri: "v1beta1/{+parent}/fhir/{+type}",
             baseUrl: "https://healthcare.googleapis.com/",
@@ -9648,19 +9662,19 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          canonicalUrls: S.optional(__S(4256, __c133, 0)),
+          canonicalUrls: S.optional(__S(4288, __c134, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConfigureSearchRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3072, __c96, 0),
+          __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9675,7 +9689,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ConfigureSearchProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9694,7 +9708,7 @@ function __c97(j: number): any {
       });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9714,16 +9728,16 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3201, __c100, 1),
+          __S(3233, __c101, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             datasetId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9735,7 +9749,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9746,25 +9760,25 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          encryptionSpec: S.optional(__S(3200, __c100, 0)),
           satisfiesPzi: S.optional(S.Boolean),
-          satisfiesPzs: S.optional(S.Boolean),
+          name: S.optional(S.String),
           timeZone: S.optional(S.String),
+          encryptionSpec: S.optional(__S(3232, __c101, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Dataset" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3296, __c103, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             consentStoreId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9776,29 +9790,29 @@ function __c101(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          defaultConsentTtl: S.optional(S.String),
-          enableConsentCreateOnUpdate: S.optional(S.Boolean),
-          labels: S.optional(__S(4288, __c134, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConsentStore" });
-  }
-}
 function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          defaultConsentTtl: S.optional(S.String),
+          labels: S.optional(__S(4320, __c135, 0)),
+          enableConsentCreateOnUpdate: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConsentStore" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(3328, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             attributeDefinitionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9812,27 +9826,27 @@ function __c103(j: number): any {
       });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consentDefaultValues: S.optional(__S(4256, __c133, 0)),
+          dataMappingDefaultValue: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          allowedValues: S.optional(__S(4256, __c133, 0)),
-          dataMappingDefaultValue: S.optional(S.String),
+          allowedValues: S.optional(__S(4288, __c134, 0)),
+          consentDefaultValues: S.optional(__S(4288, __c134, 0)),
           category: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttributeDefinition" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3395, __c106, 3),
+          __S(3427, __c107, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9849,47 +9863,47 @@ function __c105(j: number): any {
       });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rawBytes: S.optional(S.String),
           gcsUri: S.optional(S.String),
+          rawBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "Image" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          signatureTime: S.optional(S.String),
-          image: S.optional(__S(3392, __c106, 0)),
-          metadata: S.optional(__S(4288, __c134, 0)),
           userId: S.optional(S.String),
+          metadata: S.optional(__S(4320, __c135, 0)),
+          signatureTime: S.optional(S.String),
+          image: S.optional(__S(3424, __c107, 0)),
         }),
       ).annotate({ identifier: "Signature" });
     case 2:
-      return S.Array(__S(3392, __c106, 0));
+      return S.Array(__S(3424, __c107, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          witnessSignature: S.optional(__S(3393, __c106, 1)),
-          userId: S.optional(S.String),
-          guardianSignature: S.optional(__S(3393, __c106, 1)),
-          userSignature: S.optional(__S(3393, __c106, 1)),
-          consentContentVersion: S.optional(S.String),
           name: S.optional(S.String),
-          consentContentScreenshots: S.optional(__S(3394, __c106, 2)),
-          metadata: S.optional(__S(4288, __c134, 0)),
+          witnessSignature: S.optional(__S(3425, __c107, 1)),
+          consentContentVersion: S.optional(S.String),
+          userSignature: S.optional(__S(3425, __c107, 1)),
+          userId: S.optional(S.String),
+          guardianSignature: S.optional(__S(3425, __c107, 1)),
+          consentContentScreenshots: S.optional(__S(3426, __c107, 2)),
+          metadata: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "ConsentArtifact" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4226, __c132, 2),
+          __S(4258, __c133, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9904,12 +9918,12 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3488, __c109, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9926,27 +9940,27 @@ function __c108(j: number): any {
       });
   }
 }
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          archived: S.optional(S.Boolean),
-          userId: S.optional(S.String),
-          resourceAttributes: S.optional(__S(4161, __c130, 1)),
-          dataId: S.optional(S.String),
-          name: S.optional(S.String),
-          archiveTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserDataMapping" });
-  }
-}
 function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          dataId: S.optional(S.String),
+          resourceAttributes: S.optional(__S(4193, __c131, 1)),
+          archiveTime: S.optional(S.String),
+          name: S.optional(S.String),
+          userId: S.optional(S.String),
+          archived: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserDataMapping" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(3651, __c114, 3),
+          __S(3683, __c115, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9962,34 +9976,34 @@ function __c110(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sendForBulkImport: S.optional(S.Boolean),
-          pubsubTopic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NotificationConfig" });
-  }
-}
 function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changeDataCaptureConfig: S.optional(__S(5888, __c184, 0)),
-          tableUri: S.optional(S.String),
+          pubsubTopic: S.optional(S.String),
+          sendForBulkImport: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "NotificationConfig" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          schemaFlattened: S.optional(__S(5920, __c185, 0)),
           writeDisposition: S.optional(S.String),
           includeSourceStore: S.optional(S.Boolean),
-          schemaJson: S.optional(__S(5888, __c184, 0)),
-          schemaFlattened: S.optional(__S(5888, __c184, 0)),
+          schemaJson: S.optional(__S(5920, __c185, 0)),
+          changeDataCaptureConfig: S.optional(__S(5920, __c185, 0)),
+          tableUri: S.optional(S.String),
           force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DicomBigQueryDestination" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9999,40 +10013,40 @@ function __c113(j: number): any {
       ).annotate({ identifier: "DicomNotificationConfig" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3616, __c113, 0));
+      return S.Array(__S(3648, __c114, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bigqueryDestination: S.optional(__S(3584, __c112, 0)),
+          bigqueryDestination: S.optional(__S(3616, __c113, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DicomStreamConfig" });
     case 2:
-      return S.Array(__S(3649, __c114, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          labels: S.optional(__S(4288, __c134, 0)),
-          notificationConfig: S.optional(__S(3552, __c111, 0)),
-          notificationConfigs: S.optional(__S(3648, __c114, 0)),
-          streamConfigs: S.optional(__S(3650, __c114, 2)),
+          notificationConfigs: S.optional(__S(3680, __c115, 0)),
+          notificationConfig: S.optional(__S(3584, __c112, 0)),
+          streamConfigs: S.optional(__S(3682, __c115, 2)),
+          labels: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "DicomStore" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3788, __c118, 12),
+          __S(3820, __c119, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            fhirStoreId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            fhirStoreId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10044,232 +10058,190 @@ function __c115(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paths: S.optional(__S(4256, __c133, 0)),
-          action: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FieldMetadata" });
-    case 1:
-      return S.Array(__S(3712, __c116, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          fieldMetadataList: S.optional(__S(3713, __c116, 1)),
-          defaultKeepExtensions: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "FhirConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          maskingCharacter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CharacterMaskConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cryptoKey: S.optional(S.String),
-          wrappedKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "KmsWrappedCryptoKey" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          kmsWrapped: S.optional(__S(3716, __c116, 4)),
-          cryptoKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateShiftConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          cryptoKey: S.optional(S.String),
-          kmsWrapped: S.optional(__S(3716, __c116, 4)),
-        }),
-      ).annotate({ identifier: "CryptoHashConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          characterMaskConfig: S.optional(__S(3715, __c116, 3)),
-          contextualDeid: S.optional(__S(5888, __c184, 0)),
-          keepExtensions: S.optional(__S(5888, __c184, 0)),
-          dateShiftConfig: S.optional(__S(3717, __c116, 5)),
-          cryptoHashConfig: S.optional(__S(3718, __c116, 6)),
-        }),
-      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DeidentifyOptions" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          characterMaskField: S.optional(__S(5888, __c184, 0)),
-          cleanTextField: S.optional(__S(5888, __c184, 0)),
-          keepField: S.optional(__S(5888, __c184, 0)),
-          removeField: S.optional(__S(5888, __c184, 0)),
-          dateShiftField: S.optional(__S(5888, __c184, 0)),
-          paths: S.optional(__S(4256, __c133, 0)),
-          cryptoHashField: S.optional(__S(5888, __c184, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DeidentifyFieldMetadata" });
-    case 9:
-      return S.Array(__S(3720, __c116, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          profileType: S.optional(S.String),
-          options: S.optional(__S(3719, __c116, 7)),
-          fieldMetadataList: S.optional(__S(3721, __c116, 9)),
-        }),
-      ).annotate({ identifier: "FhirFieldConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          replaceWithInfoTypeConfig: S.optional(__S(5888, __c184, 0)),
-          characterMaskConfig: S.optional(__S(3715, __c116, 3)),
-          infoTypes: S.optional(__S(4256, __c133, 0)),
-          cryptoHashConfig: S.optional(__S(3718, __c116, 6)),
-          redactConfig: S.optional(__S(5888, __c184, 0)),
-          dateShiftConfig: S.optional(__S(3717, __c116, 5)),
-        }),
-      ).annotate({ identifier: "InfoTypeTransformation" });
-    case 12:
-      return S.Array(__S(3723, __c116, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          additionalTransformations: S.optional(__S(3724, __c116, 12)),
-          transformations: S.optional(__S(3724, __c116, 12)),
-          excludeInfoTypes: S.optional(__S(4256, __c133, 0)),
-          profileType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TextConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          tags: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "TagFilterList" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          removeList: S.optional(__S(3726, __c116, 14)),
-          filterProfile: S.optional(S.String),
-          keepList: S.optional(__S(3726, __c116, 14)),
-          skipIdRedaction: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DicomConfig" });
-    case 16:
-      return S.Array(S.Number);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          groupIndexes: S.optional(__S(3728, __c116, 16)),
-          pattern: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomRegex" });
-    case 18:
-      return S.Array(__S(3729, __c116, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          customRegexes: S.optional(__S(3730, __c116, 18)),
-          additionalInfoTypes: S.optional(__S(4256, __c133, 0)),
-          excludeInfoTypes: S.optional(__S(4256, __c133, 0)),
-          textRedactionMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ImageConfig" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          fhirStore: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FhirOutput" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          fhirOutput: S.optional(__S(3732, __c116, 20)),
-        }),
-      ).annotate({ identifier: "DeidentifyOperationMetadata" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          removeTag: S.optional(__S(5888, __c184, 0)),
-          cleanImageTag: S.optional(__S(3731, __c116, 19)),
-          keepTag: S.optional(__S(5888, __c184, 0)),
-          queries: S.optional(__S(4256, __c133, 0)),
-          recurseTag: S.optional(__S(5888, __c184, 0)),
-          cleanTextTag: S.optional(__S(5888, __c184, 0)),
-          regenUidTag: S.optional(__S(5888, __c184, 0)),
-          deleteTag: S.optional(__S(5888, __c184, 0)),
-          resetTag: S.optional(__S(5888, __c184, 0)),
-        }),
-      ).annotate({ identifier: "Action" });
-    case 23:
-      return S.Array(__S(3734, __c116, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          cleanImage: S.optional(__S(3731, __c116, 19)),
-          primaryIds: S.optional(S.String),
-          cleanDescriptors: S.optional(__S(5888, __c184, 0)),
-        }),
-      ).annotate({ identifier: "Options" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          profileType: S.optional(S.String),
-          actions: S.optional(__S(3735, __c116, 23)),
-          options: S.optional(__S(3736, __c116, 24)),
-        }),
-      ).annotate({ identifier: "DicomTagConfig" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          fhir: S.optional(__S(3714, __c116, 2)),
-          fhirFieldConfig: S.optional(__S(3722, __c116, 10)),
-          text: S.optional(__S(3725, __c116, 13)),
-          useRegionalDataProcessing: S.optional(S.Boolean),
-          dicom: S.optional(__S(3727, __c116, 15)),
-          image: S.optional(__S(3731, __c116, 19)),
-          operationMetadata: S.optional(__S(3733, __c116, 21)),
-          dicomTagConfig: S.optional(__S(3737, __c116, 25)),
-        }),
-      ).annotate({ identifier: "DeidentifyConfig" });
-  }
-}
 function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          historyMode: S.optional(S.String),
+          fhirStore: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfig" });
+      ).annotate({ identifier: "FhirOutput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          expirationMs: S.optional(S.String),
+          fhirOutput: S.optional(__S(3744, __c117, 0)),
         }),
-      ).annotate({ identifier: "TimePartitioning" });
+      ).annotate({ identifier: "DeidentifyOperationMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          recursiveStructureDepth: S.optional(S.String),
-          schemaType: S.optional(S.String),
-          lastUpdatedPartitionConfig: S.optional(__S(3745, __c117, 1)),
+          wrappedKey: S.optional(S.String),
+          cryptoKey: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SchemaConfig" });
+      ).annotate({ identifier: "KmsWrappedCryptoKey" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          writeDisposition: S.optional(S.String),
-          changeDataCaptureConfig: S.optional(__S(3744, __c117, 0)),
-          force: S.optional(S.Boolean),
-          schemaConfig: S.optional(__S(3746, __c117, 2)),
-          datasetUri: S.optional(S.String),
+          cryptoKey: S.optional(S.String),
+          kmsWrapped: S.optional(__S(3746, __c117, 2)),
         }),
-      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1FhirBigQueryDestination" });
+      ).annotate({ identifier: "CryptoHashConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          maskingCharacter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CharacterMaskConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          cryptoHashConfig: S.optional(__S(3747, __c117, 3)),
+          characterMaskConfig: S.optional(__S(3748, __c117, 4)),
+          redactConfig: S.optional(__S(5920, __c185, 0)),
+          infoTypes: S.optional(__S(4288, __c134, 0)),
+          replaceWithInfoTypeConfig: S.optional(__S(5920, __c185, 0)),
+          dateShiftConfig: S.optional(__S(3747, __c117, 3)),
+        }),
+      ).annotate({ identifier: "InfoTypeTransformation" });
+    case 6:
+      return S.Array(__S(3749, __c117, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          excludeInfoTypes: S.optional(__S(4288, __c134, 0)),
+          transformations: S.optional(__S(3750, __c117, 6)),
+          profileType: S.optional(S.String),
+          additionalTransformations: S.optional(__S(3750, __c117, 6)),
+        }),
+      ).annotate({ identifier: "TextConfig" });
+    case 8:
+      return S.Array(S.Number);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.optional(S.String),
+          groupIndexes: S.optional(__S(3752, __c117, 8)),
+        }),
+      ).annotate({ identifier: "CustomRegex" });
+    case 10:
+      return S.Array(__S(3753, __c117, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          excludeInfoTypes: S.optional(__S(4288, __c134, 0)),
+          textRedactionMode: S.optional(S.String),
+          customRegexes: S.optional(__S(3754, __c117, 10)),
+          additionalInfoTypes: S.optional(__S(4288, __c134, 0)),
+        }),
+      ).annotate({ identifier: "ImageConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          keepTag: S.optional(__S(5920, __c185, 0)),
+          deleteTag: S.optional(__S(5920, __c185, 0)),
+          resetTag: S.optional(__S(5920, __c185, 0)),
+          cleanTextTag: S.optional(__S(5920, __c185, 0)),
+          recurseTag: S.optional(__S(5920, __c185, 0)),
+          queries: S.optional(__S(4288, __c134, 0)),
+          regenUidTag: S.optional(__S(5920, __c185, 0)),
+          removeTag: S.optional(__S(5920, __c185, 0)),
+          cleanImageTag: S.optional(__S(3755, __c117, 11)),
+        }),
+      ).annotate({ identifier: "Action" });
+    case 13:
+      return S.Array(__S(3756, __c117, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          cleanImage: S.optional(__S(3755, __c117, 11)),
+          primaryIds: S.optional(S.String),
+          cleanDescriptors: S.optional(__S(5920, __c185, 0)),
+        }),
+      ).annotate({ identifier: "Options" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(__S(3757, __c117, 13)),
+          profileType: S.optional(S.String),
+          options: S.optional(__S(3758, __c117, 14)),
+        }),
+      ).annotate({ identifier: "DicomTagConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          characterMaskConfig: S.optional(__S(3748, __c117, 4)),
+          dateShiftConfig: S.optional(__S(3747, __c117, 3)),
+          cryptoHashConfig: S.optional(__S(3747, __c117, 3)),
+          contextualDeid: S.optional(__S(5920, __c185, 0)),
+          keepExtensions: S.optional(__S(5920, __c185, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DeidentifyOptions" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cleanTextField: S.optional(__S(5920, __c185, 0)),
+          paths: S.optional(__S(4288, __c134, 0)),
+          characterMaskField: S.optional(__S(5920, __c185, 0)),
+          keepField: S.optional(__S(5920, __c185, 0)),
+          removeField: S.optional(__S(5920, __c185, 0)),
+          cryptoHashField: S.optional(__S(5920, __c185, 0)),
+          dateShiftField: S.optional(__S(5920, __c185, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DeidentifyFieldMetadata" });
+    case 18:
+      return S.Array(__S(3761, __c117, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          options: S.optional(__S(3760, __c117, 16)),
+          profileType: S.optional(S.String),
+          fieldMetadataList: S.optional(__S(3762, __c117, 18)),
+        }),
+      ).annotate({ identifier: "FhirFieldConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          paths: S.optional(__S(4288, __c134, 0)),
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldMetadata" });
+    case 21:
+      return S.Array(__S(3764, __c117, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          fieldMetadataList: S.optional(__S(3765, __c117, 21)),
+          defaultKeepExtensions: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FhirConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          tags: S.optional(__S(4288, __c134, 0)),
+        }),
+      ).annotate({ identifier: "TagFilterList" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          filterProfile: S.optional(S.String),
+          removeList: S.optional(__S(3767, __c117, 23)),
+          keepList: S.optional(__S(3767, __c117, 23)),
+          skipIdRedaction: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DicomConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          operationMetadata: S.optional(__S(3745, __c117, 1)),
+          text: S.optional(__S(3751, __c117, 7)),
+          useRegionalDataProcessing: S.optional(S.Boolean),
+          dicomTagConfig: S.optional(__S(3759, __c117, 15)),
+          fhirFieldConfig: S.optional(__S(3763, __c117, 19)),
+          image: S.optional(__S(3755, __c117, 11)),
+          fhir: S.optional(__S(3766, __c117, 22)),
+          dicom: S.optional(__S(3768, __c117, 24)),
+        }),
+      ).annotate({ identifier: "DeidentifyConfig" });
   }
 }
 function __c118(j: number): any {
@@ -10277,69 +10249,89 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
+          expirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "TimePartitioning" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          recursiveStructureDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          schemaType: S.optional(S.String),
+          lastUpdatedPartitionConfig: S.optional(__S(3776, __c118, 0)),
+        }),
+      ).annotate({ identifier: "SchemaConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          historyMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1FhirChangeDataCaptureConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          datasetUri: S.optional(S.String),
+          writeDisposition: S.optional(S.String),
+          schemaConfig: S.optional(__S(3777, __c118, 1)),
+          changeDataCaptureConfig: S.optional(__S(3778, __c118, 2)),
+          force: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1FhirBigQueryDestination" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          disableProfileValidation: S.optional(S.Boolean),
+          disableRequiredFieldValidation: S.optional(S.Boolean),
+          enableFhirpathProfileValidation: S.optional(S.Boolean),
+          enabledImplementationGuides: S.optional(__S(4288, __c134, 0)),
+          disableReferenceTypeValidation: S.optional(S.Boolean),
+          disableFhirpathValidation: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ValidationConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           profile: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsentHeaderHandling" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           logLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessDeterminationLogConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          consentHeaderHandling: S.optional(__S(3776, __c118, 0)),
-          accessDeterminationLogConfig: S.optional(__S(3777, __c118, 1)),
-          enforcedAdminConsents: S.optional(__S(4256, __c133, 0)),
-          version: S.optional(S.String),
-          accessEnforced: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ConsentConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          parameter: S.optional(S.String),
-          canonicalUrl: S.optional(S.String),
+          version: S.optional(S.String),
+          consentHeaderHandling: S.optional(__S(3809, __c119, 1)),
+          accessDeterminationLogConfig: S.optional(__S(3810, __c119, 2)),
+          enforcedAdminConsents: S.optional(__S(4288, __c134, 0)),
+          accessEnforced: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SearchParameter" });
+      ).annotate({ identifier: "ConsentConfig" });
     case 4:
-      return S.Array(__S(3779, __c118, 3));
+      return S.suspend(() =>
+        S.Struct({
+          store: S.optional(S.String),
+          config: S.optional(__S(3769, __c117, 25)),
+        }),
+      ).annotate({ identifier: "DeidentifiedStoreDestination" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          searchParameters: S.optional(__S(3780, __c118, 4)),
-        }),
-      ).annotate({ identifier: "SearchConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          disableProfileValidation: S.optional(S.Boolean),
-          disableReferenceTypeValidation: S.optional(S.Boolean),
-          disableFhirpathValidation: S.optional(S.Boolean),
-          enabledImplementationGuides: S.optional(__S(4256, __c133, 0)),
-          disableRequiredFieldValidation: S.optional(S.Boolean),
-          enableFhirpathProfileValidation: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ValidationConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(__S(3738, __c116, 26)),
-          store: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeidentifiedStoreDestination" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          resourceTypes: S.optional(__S(4256, __c133, 0)),
-          deidentifiedStoreDestination: S.optional(__S(3783, __c118, 7)),
-          bigqueryDestination: S.optional(__S(3747, __c117, 3)),
+          deidentifiedStoreDestination: S.optional(__S(3812, __c119, 4)),
+          bigqueryDestination: S.optional(__S(3779, __c118, 3)),
+          resourceTypes: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "StreamConfig" });
-    case 9:
-      return S.Array(__S(3784, __c118, 8));
-    case 10:
+    case 6:
+      return S.Array(__S(3813, __c119, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           sendFullResource: S.optional(S.Boolean),
@@ -10347,32 +10339,47 @@ function __c118(j: number): any {
           pubsubTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "FhirNotificationConfig" });
+    case 8:
+      return S.Array(__S(3815, __c119, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          canonicalUrl: S.optional(S.String),
+          parameter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchParameter" });
+    case 10:
+      return S.Array(__S(3817, __c119, 9));
     case 11:
-      return S.Array(__S(3786, __c118, 10));
+      return S.suspend(() =>
+        S.Struct({
+          searchParameters: S.optional(__S(3818, __c119, 10)),
+        }),
+      ).annotate({ identifier: "SearchConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          labels: S.optional(__S(4288, __c134, 0)),
-          consentConfig: S.optional(__S(3778, __c118, 2)),
-          searchConfig: S.optional(__S(3781, __c118, 5)),
+          labels: S.optional(__S(4320, __c135, 0)),
           disableResourceVersioning: S.optional(S.Boolean),
-          complexDataTypeReferenceParsing: S.optional(S.String),
-          disableReferentialIntegrity: S.optional(S.Boolean),
+          validationConfig: S.optional(__S(3808, __c119, 0)),
           enableHistoryModifications: S.optional(S.Boolean),
-          validationConfig: S.optional(__S(3782, __c118, 6)),
+          consentConfig: S.optional(__S(3811, __c119, 3)),
+          version: S.optional(S.String),
+          notificationConfig: S.optional(__S(3584, __c112, 0)),
+          disableReferentialIntegrity: S.optional(S.Boolean),
+          streamConfigs: S.optional(__S(3814, __c119, 6)),
+          notificationConfigs: S.optional(__S(3816, __c119, 8)),
           enableUpdateCreate: S.optional(S.Boolean),
-          bulkExportGcsDestination: S.optional(__S(480, __c15, 0)),
-          name: S.optional(S.String),
           defaultSearchHandlingStrict: S.optional(S.Boolean),
-          streamConfigs: S.optional(__S(3785, __c118, 9)),
-          notificationConfigs: S.optional(__S(3787, __c118, 11)),
-          notificationConfig: S.optional(__S(3552, __c111, 0)),
+          bulkExportGcsDestination: S.optional(__S(480, __c15, 0)),
+          searchConfig: S.optional(__S(3819, __c119, 11)),
+          complexDataTypeReferenceParsing: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "FhirStore" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10380,8 +10387,8 @@ function __c119(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            type: S.String.pipe(T.Label()),
             parent: S.String.pipe(T.Label()),
+            type: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10393,12 +10400,12 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3891, __c121, 19),
+          __S(3923, __c122, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10414,37 +10421,37 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minOccurs: S.optional(S.Number),
           type: S.optional(S.String),
+          minOccurs: S.optional(S.Number),
           maxOccurs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SchemaSegment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(S.suspend(() => __S(3875, __c121, 3))),
-          segment: S.optional(__S(3872, __c121, 0)),
+          group: S.optional(S.suspend(() => __S(3907, __c122, 3))),
+          segment: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "GroupOrSegment" });
     case 2:
-      return S.Array(__S(3873, __c121, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          maxOccurs: S.optional(S.Number),
           minOccurs: S.optional(S.Number),
           choice: S.optional(S.Boolean),
-          members: S.optional(__S(3874, __c121, 2)),
           name: S.optional(S.String),
-          maxOccurs: S.optional(S.Number),
+          members: S.optional(__S(3906, __c122, 2)),
         }),
       ).annotate({ identifier: "SchemaGroup" });
     case 4:
-      return S.Record(S.String, __S(3875, __c121, 3));
+      return S.Record(S.String, __S(3907, __c122, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -10453,64 +10460,64 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "VersionSource" });
     case 6:
-      return S.Array(__S(3877, __c121, 5));
+      return S.Array(__S(3909, __c122, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          messageSchemaConfigs: S.optional(__S(3876, __c121, 4)),
-          version: S.optional(__S(3878, __c121, 6)),
+          messageSchemaConfigs: S.optional(__S(3908, __c122, 4)),
+          version: S.optional(__S(3910, __c122, 6)),
         }),
       ).annotate({ identifier: "Hl7SchemaConfig" });
     case 8:
-      return S.Array(__S(3879, __c121, 7));
+      return S.Array(__S(3911, __c122, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          minOccurs: S.optional(S.Number),
           maxOccurs: S.optional(S.Number),
           table: S.optional(S.String),
+          name: S.optional(S.String),
+          minOccurs: S.optional(S.Number),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Field" });
     case 10:
-      return S.Array(__S(3881, __c121, 9));
+      return S.Array(__S(3913, __c122, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           primitive: S.optional(S.String),
-          fields: S.optional(__S(3882, __c121, 10)),
+          fields: S.optional(__S(3914, __c122, 10)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Type" });
     case 12:
-      return S.Array(__S(3883, __c121, 11));
+      return S.Array(__S(3915, __c122, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(3878, __c121, 6)),
-          type: S.optional(__S(3884, __c121, 12)),
+          version: S.optional(__S(3910, __c122, 6)),
+          type: S.optional(__S(3916, __c122, 12)),
         }),
       ).annotate({ identifier: "Hl7TypesConfig" });
     case 14:
-      return S.Array(__S(3885, __c121, 13));
+      return S.Array(__S(3917, __c122, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          schemas: S.optional(__S(3880, __c121, 8)),
-          unexpectedSegmentHandling: S.optional(S.String),
-          schematizedParsingType: S.optional(S.String),
           ignoreMinOccurs: S.optional(S.Boolean),
-          types: S.optional(__S(3886, __c121, 14)),
+          schemas: S.optional(__S(3912, __c122, 8)),
+          schematizedParsingType: S.optional(S.String),
+          types: S.optional(__S(3918, __c122, 14)),
+          unexpectedSegmentHandling: S.optional(S.String),
         }),
       ).annotate({ identifier: "SchemaPackage" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(__S(3887, __c121, 15)),
           segmentTerminator: S.optional(S.String),
           version: S.optional(S.String),
           allowNullHeader: S.optional(S.Boolean),
+          schema: S.optional(__S(3919, __c122, 15)),
         }),
       ).annotate({ identifier: "ParserConfig" });
     case 17:
@@ -10521,26 +10528,26 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "Hl7V2NotificationConfig" });
     case 18:
-      return S.Array(__S(3889, __c121, 17));
+      return S.Array(__S(3921, __c122, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          parserConfig: S.optional(__S(3888, __c121, 16)),
-          labels: S.optional(__S(4288, __c134, 0)),
           name: S.optional(S.String),
+          parserConfig: S.optional(__S(3920, __c122, 16)),
           rejectDuplicateMessage: S.optional(S.Boolean),
-          notificationConfigs: S.optional(__S(3890, __c121, 18)),
-          notificationConfig: S.optional(__S(3552, __c111, 0)),
+          notificationConfig: S.optional(__S(3584, __c112, 0)),
+          notificationConfigs: S.optional(__S(3922, __c122, 18)),
+          labels: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "Hl7V2Store" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3936, __c123, 0),
+          __S(3968, __c124, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10555,30 +10562,30 @@ function __c122(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
   }
 }
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(__S(6342, __c198, 6)),
-        }),
-      ).annotate({ identifier: "CreateMessageRequest" });
-  }
-}
 function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(3738, __c116, 26)),
-          gcsConfigUri: S.optional(S.String),
+          message: S.optional(__S(6374, __c199, 6)),
+        }),
+      ).annotate({ identifier: "CreateMessageRequest" });
+  }
+}
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           destinationDataset: S.optional(S.String),
+          config: S.optional(__S(3769, __c117, 25)),
+          gcsConfigUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeidentifyDatasetRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3968, __c124, 0),
+          __S(4000, __c125, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sourceDataset: S.String.pipe(T.Label()),
@@ -10593,21 +10600,21 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeidentifyProjectsLocationsDatasetsRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filterConfig: S.optional(__S(4032, __c126, 0)),
+          filterConfig: S.optional(__S(4064, __c127, 0)),
           destinationStore: S.optional(S.String),
           gcsConfigUri: S.optional(S.String),
-          config: S.optional(__S(3738, __c116, 26)),
+          config: S.optional(__S(3769, __c117, 25)),
         }),
       ).annotate({ identifier: "DeidentifyDicomStoreRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4000, __c125, 0),
+          __S(4032, __c126, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sourceStore: S.String.pipe(T.Label()),
@@ -10622,7 +10629,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "DeidentifyProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10632,34 +10639,34 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DicomFilterConfig" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(4256, __c133, 0)),
+          resources: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(4064, __c127, 0)),
+          resources: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "FhirFilter" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gcsConfigUri: S.optional(S.String),
-          resourceFilter: S.optional(__S(4065, __c127, 1)),
           skipModifiedResources: S.optional(S.Boolean),
           destinationStore: S.optional(S.String),
-          config: S.optional(__S(3738, __c116, 26)),
+          gcsConfigUri: S.optional(S.String),
+          resourceFilter: S.optional(__S(4097, __c128, 1)),
+          config: S.optional(__S(3769, __c117, 25)),
         }),
       ).annotate({ identifier: "DeidentifyFhirStoreRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(4066, __c127, 2),
+          __S(4098, __c128, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sourceStore: S.String.pipe(T.Label()),
@@ -10674,7 +10681,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeidentifyProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10693,20 +10700,20 @@ function __c128(j: number): any {
       });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          consentArtifact: S.optional(S.String),
           ttl: S.optional(S.String),
           expireTime: S.optional(S.String),
-          consentArtifact: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivateConsentRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4128, __c129, 0),
+          __S(4160, __c130, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10721,30 +10728,17 @@ function __c129(j: number): any {
       ).annotate({ identifier: "ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(4256, __c133, 0)),
-          attributeDefinitionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Attribute" });
-    case 1:
-      return S.Array(__S(4160, __c130, 0));
-  }
-}
 function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          location: S.optional(S.String),
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
+          values: S.optional(__S(4288, __c134, 0)),
+          attributeDefinitionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Expr" });
+      ).annotate({ identifier: "Attribute" });
+    case 1:
+      return S.Array(__S(4192, __c131, 0));
   }
 }
 function __c132(j: number): any {
@@ -10752,56 +10746,52 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authorizationRule: S.optional(__S(4192, __c131, 0)),
-          resourceAttributes: S.optional(__S(4161, __c130, 1)),
+          location: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          expression: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1ConsentPolicy" });
-    case 1:
-      return S.Array(__S(4224, __c132, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          consentArtifact: S.optional(S.String),
-          userId: S.optional(S.String),
-          state: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          ttl: S.optional(S.String),
-          policies: S.optional(__S(4225, __c132, 1)),
-          metadata: S.optional(__S(4288, __c134, 0)),
-          revisionCreateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Consent" });
+      ).annotate({ identifier: "Expr" });
   }
 }
 function __c133(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          authorizationRule: S.optional(__S(4224, __c132, 0)),
+          resourceAttributes: S.optional(__S(4193, __c131, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudHealthcareV1beta1ConsentPolicy" });
+    case 1:
+      return S.Array(__S(4256, __c133, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          revisionId: S.optional(S.String),
+          ttl: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          name: S.optional(S.String),
+          policies: S.optional(__S(4257, __c133, 1)),
+          revisionCreateTime: S.optional(S.String),
+          consentArtifact: S.optional(S.String),
+          userId: S.optional(S.String),
+          metadata: S.optional(__S(4320, __c135, 0)),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Consent" });
   }
 }
 function __c134(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
   }
 }
 function __c135(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1beta1/{+name}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsRequest" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c136(j: number): any {
@@ -10818,10 +10808,27 @@ function __c136(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsConsentStoresRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsRequest" });
   }
 }
 function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1beta1/{+name}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsConsentStoresRequest" });
+  }
+}
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10840,7 +10847,7 @@ function __c137(j: number): any {
       });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10859,7 +10866,7 @@ function __c138(j: number): any {
       });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10876,7 +10883,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10895,7 +10902,7 @@ function __c140(j: number): any {
       });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10910,24 +10917,6 @@ function __c141(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresRequest" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          dicomWebPath: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
 function __c143(j: number): any {
@@ -10945,7 +10934,7 @@ function __c143(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
 function __c144(j: number): any {
@@ -10954,8 +10943,26 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dicomWebPath: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
+          dicomWebPath: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          dicomWebPath: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -10968,20 +10975,20 @@ function __c144(j: number): any {
       });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           alternativeOutputFormat: S.optional(S.String),
-          licensedVocabularies: S.optional(__S(4672, __c146, 0)),
           documentContent: S.optional(S.String),
+          licensedVocabularies: S.optional(__S(4704, __c147, 0)),
         }),
       ).annotate({ identifier: "AnalyzeEntitiesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4640, __c145, 0),
+          __S(4672, __c146, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             nlpService: S.String.pipe(T.Label()),
@@ -10998,94 +11005,77 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           confidence: S.optional(S.Number),
+          objectId: S.optional(S.String),
+          subjectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EntityMentionRelationship" });
+    case 3:
+      return S.Array(__S(4674, __c146, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          beginOffset: S.optional(S.Number),
+          content: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TextSpan" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           value: S.optional(S.String),
+          confidence: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Feature" });
-    case 3:
-      return S.Array(__S(4642, __c145, 2));
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           entityId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LinkedEntity" });
-    case 5:
-      return S.Array(__S(4644, __c145, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.String),
-          beginOffset: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TextSpan" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          certaintyAssessment: S.optional(__S(4642, __c145, 2)),
-          additionalInfo: S.optional(__S(4643, __c145, 3)),
-          subject: S.optional(__S(4642, __c145, 2)),
-          mentionId: S.optional(S.String),
-          linkedEntities: S.optional(__S(4645, __c145, 5)),
-          temporalAssessment: S.optional(__S(4642, __c145, 2)),
-          type: S.optional(S.String),
-          confidence: S.optional(S.Number),
-          text: S.optional(__S(4646, __c145, 6)),
-        }),
-      ).annotate({ identifier: "EntityMention" });
+      return S.Array(__S(4678, __c146, 6));
     case 8:
-      return S.Array(__S(4647, __c145, 7));
+      return S.Array(__S(4677, __c146, 5));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          objectId: S.optional(S.String),
-          subjectId: S.optional(S.String),
+          text: S.optional(__S(4676, __c146, 4)),
+          temporalAssessment: S.optional(__S(4677, __c146, 5)),
+          certaintyAssessment: S.optional(__S(4677, __c146, 5)),
+          linkedEntities: S.optional(__S(4679, __c146, 7)),
+          additionalInfo: S.optional(__S(4680, __c146, 8)),
+          mentionId: S.optional(S.String),
+          type: S.optional(S.String),
+          subject: S.optional(__S(4677, __c146, 5)),
           confidence: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "EntityMentionRelationship" });
+      ).annotate({ identifier: "EntityMention" });
     case 10:
-      return S.Array(__S(4649, __c145, 9));
+      return S.Array(__S(4681, __c146, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           entityId: S.optional(S.String),
-          vocabularyCodes: S.optional(__S(4256, __c133, 0)),
           preferredTerm: S.optional(S.String),
+          vocabularyCodes: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "Entity" });
     case 12:
-      return S.Array(__S(4651, __c145, 11));
+      return S.Array(__S(4683, __c146, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          entityMentions: S.optional(__S(4648, __c145, 8)),
-          relationships: S.optional(__S(4650, __c145, 10)),
+          relationships: S.optional(__S(4675, __c146, 3)),
+          entityMentions: S.optional(__S(4682, __c146, 10)),
+          entities: S.optional(__S(4684, __c146, 12)),
           fhirBundle: S.optional(S.String),
-          entities: S.optional(__S(4652, __c145, 12)),
         }),
       ).annotate({ identifier: "AnalyzeEntitiesResponse" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c147(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1beta1/{+name}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsFhirStoresRequest" });
+      return S.Array(S.String);
   }
 }
 function __c148(j: number): any {
@@ -11102,7 +11092,7 @@ function __c148(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsFhirStoresFhirRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
 function __c149(j: number): any {
@@ -11119,7 +11109,7 @@ function __c149(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsHl7V2StoresRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
 function __c150(j: number): any {
@@ -11136,10 +11126,27 @@ function __c150(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
 function __c151(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1beta1/{+name}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
+  }
+}
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11158,17 +11165,17 @@ function __c151(j: number): any {
       });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          _count: S.optional(S.Number.pipe(T.Query())),
-          _since: S.optional(S.String.pipe(T.Query())),
           _type: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           _page_token: S.optional(S.String.pipe(T.Query())),
+          _since: S.optional(S.String.pipe(T.Query())),
+          _count: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11181,24 +11188,24 @@ function __c152(j: number): any {
       });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestAttributes: S.optional(__S(4288, __c134, 0)),
-          resourceAttributes: S.optional(__S(4288, __c134, 0)),
-          consentList: S.optional(__S(2784, __c87, 0)),
+          responseView: S.optional(S.String),
+          consentList: S.optional(__S(2816, __c88, 0)),
+          requestAttributes: S.optional(__S(4320, __c135, 0)),
+          resourceAttributes: S.optional(__S(4320, __c135, 0)),
+          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
           userId: S.optional(S.String),
-          responseView: S.optional(S.String),
-          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EvaluateUserConsentsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4896, __c153, 0),
+          __S(4928, __c154, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
@@ -11216,23 +11223,23 @@ function __c153(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          consentDetails: S.optional(__S(2818, __c88, 2)),
           consented: S.optional(S.Boolean),
-          consentDetails: S.optional(__S(2786, __c87, 2)),
           dataId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Result" });
     case 3:
-      return S.Array(__S(4898, __c153, 2));
+      return S.Array(__S(4930, __c154, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(4899, __c153, 3)),
+          results: S.optional(__S(4931, __c154, 3)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluateUserConsentsResponse" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11252,7 +11259,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11262,27 +11269,27 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "Expression" });
     case 1:
-      return S.Array(__S(4960, __c155, 0));
+      return S.Array(__S(4992, __c156, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          expressions: S.optional(__S(4961, __c155, 1)),
           engineVersion: S.optional(S.String),
+          expressions: S.optional(__S(4993, __c156, 1)),
         }),
       ).annotate({ identifier: "FHIRPathQuery" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           _at: S.optional(S.String),
-          fhirpathQuery: S.optional(__S(4962, __c155, 2)),
-          gcsDestination: S.optional(__S(480, __c15, 0)),
+          fhirpathQuery: S.optional(__S(4994, __c156, 2)),
           validateOnly: S.optional(S.Boolean),
+          gcsDestination: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "ExecuteCohortRequest" });
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(4963, __c155, 3),
+          __S(4995, __c156, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11297,7 +11304,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ExecuteCohortProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11316,66 +11323,66 @@ function __c156(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          environment: S.optional(S.String),
           actor: S.optional(S.String),
           purpose: S.optional(S.String),
-          environment: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsentAccessorScope" });
     case 2:
-      return S.Array(__S(4993, __c156, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          matchingAccessorScopes: S.optional(__S(4994, __c156, 2)),
+          variants: S.optional(__S(4704, __c147, 0)),
           consentResource: S.optional(S.String),
-          enforcementTime: S.optional(S.String),
           type: S.optional(S.String),
-          cascadeOrigins: S.optional(__S(4256, __c133, 0)),
+          matchingAccessorScopes: S.optional(__S(5026, __c157, 2)),
           patientConsentOwner: S.optional(S.String),
-          variants: S.optional(__S(4672, __c146, 0)),
+          cascadeOrigins: S.optional(__S(4288, __c134, 0)),
+          enforcementTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExplainDataAccessConsentInfo" });
     case 4:
-      return S.Array(__S(4995, __c156, 3));
+      return S.Array(__S(5027, __c157, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          enforcingConsents: S.optional(__S(4996, __c156, 4)),
-          exceptions: S.optional(S.suspend(() => __S(4998, __c156, 6))),
-          accessorScope: S.optional(__S(4993, __c156, 1)),
+          enforcingConsents: S.optional(__S(5028, __c157, 4)),
+          exceptions: S.optional(S.suspend(() => __S(5030, __c157, 6))),
+          accessorScope: S.optional(__S(5025, __c157, 1)),
           decision: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExplainDataAccessConsentScope" });
     case 6:
-      return S.Array(__S(4997, __c156, 5));
+      return S.Array(__S(5029, __c157, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(S.String),
-          consentScopes: S.optional(__S(4998, __c156, 6)),
+          consentScopes: S.optional(__S(5030, __c157, 6)),
         }),
       ).annotate({ identifier: "ExplainDataAccessResponse" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(4256, __c133, 0)),
+          names: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "AdminConsents" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          newConsentsList: S.optional(__S(5024, __c157, 0)),
+          newConsentsList: S.optional(__S(5056, __c158, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ApplyAdminConsentsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(5025, __c157, 1),
+          __S(5057, __c158, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11390,38 +11397,16 @@ function __c157(j: number): any {
       ).annotate({ identifier: "ApplyAdminConsentsProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(5056, __c158, 0));
-  }
-}
 function __c160(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(__S(5088, __c159, 0)),
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(5120, __c160, 0)),
-          name: S.optional(S.String),
-          response: S.optional(__S(5056, __c158, 0)),
-          metadata: S.optional(__S(5056, __c158, 0)),
-        }),
-      ).annotate({ identifier: "Operation" });
+      return S.Array(__S(5088, __c159, 0));
   }
 }
 function __c161(j: number): any {
@@ -11429,16 +11414,38 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _type: S.optional(S.String),
-          gcsDestination: S.optional(__S(480, __c15, 0)),
-          maxResourceVersions: S.optional(S.String),
+          message: S.optional(S.String),
+          code: S.optional(S.Number),
+          details: S.optional(__S(5120, __c160, 0)),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(5088, __c159, 0)),
+          error: S.optional(__S(5152, __c161, 0)),
+          name: S.optional(S.String),
+          response: S.optional(__S(5088, __c159, 0)),
+        }),
+      ).annotate({ identifier: "Operation" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           _since: S.optional(S.String),
+          gcsDestination: S.optional(__S(480, __c15, 0)),
+          maxResourceVersions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          _type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportResourcesHistoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5152, __c161, 0),
+          __S(5184, __c162, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11453,27 +11460,27 @@ function __c161(j: number): any {
       ).annotate({ identifier: "ExportHistoryProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mimeType: S.optional(S.String),
           uriPrefix: S.optional(S.String),
+          mimeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudHealthcareV1beta1DicomGcsDestination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bigqueryDestination: S.optional(__S(3584, __c112, 0)),
-          filterConfig: S.optional(__S(4032, __c126, 0)),
-          gcsDestination: S.optional(__S(5184, __c162, 0)),
+          filterConfig: S.optional(__S(4064, __c127, 0)),
+          bigqueryDestination: S.optional(__S(3616, __c113, 0)),
+          gcsDestination: S.optional(__S(5216, __c163, 0)),
         }),
       ).annotate({ identifier: "ExportDicomDataRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(5185, __c162, 1),
+          __S(5217, __c163, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11488,21 +11495,21 @@ function __c162(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _type: S.optional(S.String),
-          bigqueryDestination: S.optional(__S(3747, __c117, 3)),
-          gcsDestination: S.optional(__S(480, __c15, 0)),
+          bigqueryDestination: S.optional(__S(3779, __c118, 3)),
           _since: S.optional(S.String),
+          gcsDestination: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "ExportResourcesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5216, __c163, 0),
+          __S(5248, __c164, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11517,30 +11524,30 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uriPrefix: S.optional(S.String),
-          contentStructure: S.optional(S.String),
           messageView: S.optional(S.String),
+          contentStructure: S.optional(S.String),
+          uriPrefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsDestination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pubsubDestination: S.optional(__S(3616, __c113, 0)),
-          gcsDestination: S.optional(__S(5248, __c164, 0)),
+          gcsDestination: S.optional(__S(5280, __c165, 0)),
           startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
           filter: S.optional(S.String),
+          endTime: S.optional(S.String),
+          pubsubDestination: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "ExportMessagesRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(5249, __c164, 1),
+          __S(5281, __c165, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11555,7 +11562,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11576,7 +11583,7 @@ function __c165(j: number): any {
       });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11594,17 +11601,17 @@ function __c166(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          studyCount: S.optional(S.String),
-          blobStorageSizeBytes: S.optional(S.String),
-          seriesCount: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
+          seriesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blobStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          instanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          instanceCount: S.optional(S.String),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DicomStoreMetrics" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11623,7 +11630,7 @@ function __c167(j: number): any {
       });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11641,31 +11648,31 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          versionedStorageSizeBytes: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
           resourceType: S.optional(S.String),
-          count: S.optional(S.String),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          versionedStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FhirStoreMetric" });
     case 2:
-      return S.Array(__S(5377, __c168, 1));
+      return S.Array(__S(5409, __c169, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(5378, __c168, 2)),
+          metrics: S.optional(__S(5410, __c169, 2)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "FhirStoreMetrics" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11679,7 +11686,7 @@ function __c169(j: number): any {
       });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11697,49 +11704,49 @@ function __c170(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
           messageType: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Hl7V2StoreMetric" });
     case 2:
-      return S.Array(__S(5441, __c170, 1));
+      return S.Array(__S(5473, __c171, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          metrics: S.optional(__S(5442, __c170, 2)),
+          metrics: S.optional(__S(5474, __c171, 2)),
         }),
       ).annotate({ identifier: "Hl7V2StoreMetrics" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          patientIds: S.optional(__S(4288, __c134, 0)),
+        }),
+      ).annotate({ identifier: "PatientScope" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.String),
           end: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeRange" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          patientIds: S.optional(__S(4256, __c133, 0)),
-        }),
-      ).annotate({ identifier: "PatientScope" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          patientScope: S.optional(__S(5504, __c172, 0)),
+          timeRange: S.optional(__S(5505, __c172, 1)),
           validateOnly: S.optional(S.Boolean),
-          timeRange: S.optional(__S(5472, __c171, 0)),
-          patientScope: S.optional(__S(5473, __c171, 1)),
         }),
       ).annotate({ identifier: "ApplyConsentsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(5474, __c171, 2),
+          __S(5506, __c172, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -11754,7 +11761,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "ApplyConsentsProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11772,48 +11779,48 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          members: S.optional(__S(4288, __c134, 0)),
+          condition: S.optional(__S(4224, __c132, 0)),
           role: S.optional(S.String),
-          members: S.optional(__S(4256, __c133, 0)),
-          condition: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 1:
-      return S.Array(__S(5536, __c173, 0));
+      return S.Array(__S(5568, __c174, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(4256, __c133, 0)),
+          exemptedMembers: S.optional(__S(4288, __c134, 0)),
           logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 3:
-      return S.Array(__S(5538, __c173, 2));
+      return S.Array(__S(5570, __c174, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(5539, __c173, 3)),
           service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(5571, __c174, 3)),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 5:
-      return S.Array(__S(5540, __c173, 4));
+      return S.Array(__S(5572, __c174, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(5537, __c173, 1)),
-          version: S.optional(S.Number),
+          bindings: S.optional(__S(5569, __c174, 1)),
           etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(5541, __c173, 5)),
+          auditConfigs: S.optional(__S(5573, __c174, 5)),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11831,7 +11838,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11851,24 +11858,6 @@ function __c175(j: number): any {
       });
   }
 }
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta1/{+resource}:getIamPolicy",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest" });
-  }
-}
 function __c177(j: number): any {
   switch (j) {
     case 0:
@@ -11884,10 +11873,28 @@ function __c177(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest" });
+      ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
 function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta1/{+resource}:getIamPolicy",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest" });
+  }
+}
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11905,14 +11912,14 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11923,24 +11930,6 @@ function __c179(j: number): any {
       ).annotate({
         identifier: "GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest",
       });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          dicomWebPath: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
 function __c181(j: number): any {
@@ -11958,12 +11947,30 @@ function __c181(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
+      ).annotate({ identifier: "GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
       ).annotate({
         identifier: "GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest",
       });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11983,14 +11990,14 @@ function __c182(j: number): any {
       });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(5888, __c184, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(5920, __c185, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12003,7 +12010,7 @@ function __c183(j: number): any {
       });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -12011,7 +12018,7 @@ function __c184(j: number): any {
       });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12028,35 +12035,18 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(5056, __c158, 0)),
-          labels: S.optional(__S(4288, __c134, 0)),
-          locationId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Location" });
-  }
-}
 function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta1/{+name}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsRequest" });
+          labels: S.optional(__S(4320, __c135, 0)),
+          metadata: S.optional(__S(5088, __c159, 0)),
+          locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Location" });
   }
 }
 function __c188(j: number): any {
@@ -12073,10 +12063,27 @@ function __c188(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsConsentStoresRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsRequest" });
   }
 }
 function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta1/{+name}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsConsentStoresRequest" });
+  }
+}
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12095,7 +12102,7 @@ function __c189(j: number): any {
       });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12114,7 +12121,7 @@ function __c190(j: number): any {
       });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12131,7 +12138,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12150,7 +12157,7 @@ function __c192(j: number): any {
       });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12167,7 +12174,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12184,7 +12191,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12201,13 +12208,13 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          ids: S.optional(__S(4288, __c134, 0).pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -12221,66 +12228,15 @@ function __c196(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(6304, __c197, 0)),
+          messages: S.optional(__S(6336, __c198, 0)),
         }),
       ).annotate({ identifier: "BatchGetMessagesResponse" });
-  }
-}
-function __c197(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6342, __c198, 6));
   }
 }
 function __c198(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PatientId" });
-    case 1:
-      return S.Array(__S(6336, __c198, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(S.String),
-          data: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SchematizedData" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(4288, __c134, 0)),
-          segmentId: S.optional(S.String),
-          setId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Segment" });
-    case 4:
-      return S.Array(__S(6339, __c198, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          segments: S.optional(__S(6340, __c198, 4)),
-        }),
-      ).annotate({ identifier: "ParsedData" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          sendFacility: S.optional(S.String),
-          name: S.optional(S.String),
-          data: S.optional(S.String),
-          patientIds: S.optional(__S(6337, __c198, 1)),
-          messageType: S.optional(S.String),
-          createTime: S.optional(S.String),
-          sendTime: S.optional(S.String),
-          schematizedData: S.optional(__S(6338, __c198, 2)),
-          parsedData: S.optional(__S(6341, __c198, 5)),
-          labels: S.optional(__S(4288, __c134, 0)),
-        }),
-      ).annotate({ identifier: "Message" });
+      return S.Array(__S(6374, __c199, 6));
   }
 }
 function __c199(j: number): any {
@@ -12288,9 +12244,60 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          data: S.optional(S.String),
+          error: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SchematizedData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PatientId" });
+    case 2:
+      return S.Array(__S(6369, __c199, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          setId: S.optional(S.String),
+          fields: S.optional(__S(4320, __c135, 0)),
+          segmentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Segment" });
+    case 4:
+      return S.Array(__S(6371, __c199, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          segments: S.optional(__S(6372, __c199, 4)),
+        }),
+      ).annotate({ identifier: "ParsedData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          createTime: S.optional(S.String),
+          schematizedData: S.optional(__S(6368, __c199, 0)),
+          labels: S.optional(__S(4320, __c135, 0)),
+          patientIds: S.optional(__S(6370, __c199, 2)),
+          parsedData: S.optional(__S(6373, __c199, 5)),
+          name: S.optional(S.String),
+          data: S.optional(S.String),
+          sendFacility: S.optional(S.String),
+          sendTime: S.optional(S.String),
+          messageType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Message" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12301,7 +12308,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12316,27 +12323,6 @@ function __c200(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetProjectsLocationsDatasetsOperationsRequest" });
-  }
-}
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          dicomWebPath: S.String.pipe(T.Label()),
-          viewport: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({
-        identifier: "GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest",
-      });
   }
 }
 function __c202(j: number): any {
@@ -12356,12 +12342,33 @@ function __c202(j: number): any {
           }),
         ),
       ).annotate({
+        identifier: "GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest",
+      });
+  }
+}
+function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          viewport: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          dicomWebPath: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta1/{+parent}/dicomWeb/{+dicomWebPath}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({
         identifier:
           "GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest",
       });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12382,22 +12389,22 @@ function __c203(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          instanceCount: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
+          blobStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          instanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           series: S.optional(S.String),
-          blobStorageSizeBytes: S.optional(S.String),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SeriesMetrics" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           dicomWebPath: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12410,7 +12417,7 @@ function __c204(j: number): any {
       });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12431,28 +12438,28 @@ function __c205(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StructuredStorageInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
           storageClass: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           storageClassUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BlobStorageInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          structuredStorageInfo: S.optional(__S(6593, __c206, 1)),
           referencedResource: S.optional(S.String),
-          structuredStorageInfo: S.optional(__S(6561, __c205, 1)),
-          blobStorageInfo: S.optional(__S(6562, __c205, 2)),
+          blobStorageInfo: S.optional(__S(6594, __c206, 2)),
         }),
       ).annotate({ identifier: "StorageInfo" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12472,16 +12479,16 @@ function __c206(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          instanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          seriesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blobStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           study: S.optional(S.String),
-          instanceCount: S.optional(S.String),
-          seriesCount: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
-          blobStorageSizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "StudyMetrics" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12499,17 +12506,17 @@ function __c207(j: number): any {
       ).annotate({ identifier: "GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          _since: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           _count: S.optional(S.Number.pipe(T.Query())),
           _at: S.optional(S.String.pipe(T.Query())),
           _page_token: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          _since: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

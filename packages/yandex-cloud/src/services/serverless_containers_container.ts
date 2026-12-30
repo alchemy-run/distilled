@@ -97,11 +97,11 @@ export interface DeleteContainerResponse {
 /** Resources allocated to a revision. */
 export interface Resources {
   /** Amount of memory available to the revision, specified in bytes, multiple of 128MB. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** Number of cores available to the revision. */
-  cores?: string | undefined;
+  cores?: bigint | undefined;
   /** Specifies baseline performance for a core in percent, multiple of 5%. Should be 100% for cores > 1. */
-  coreFraction?: string | undefined;
+  coreFraction?: bigint | undefined;
 }
 export type StringList = Array<string>;
 export interface Command {
@@ -134,7 +134,7 @@ export interface Connectivity {
 }
 export interface ProvisionPolicy {
   /** Minimum number of guaranteed provisioned container instances for all zones in total. */
-  minInstances?: string | undefined;
+  minInstances?: bigint | undefined;
 }
 /** Secret that is available to the container at run time. */
 export interface Secret {
@@ -170,9 +170,9 @@ export interface LogOptions {
 }
 export interface ScalingPolicy {
   /** Upper limit for instance count in each zone. 0 means no limit. */
-  zoneInstancesLimit?: string | undefined;
+  zoneInstancesLimit?: bigint | undefined;
   /** Upper limit of requests count in each zone. 0 means no limit. */
-  zoneRequestsLimit?: string | undefined;
+  zoneRequestsLimit?: bigint | undefined;
 }
 export interface StorageMount {
   /** S3 bucket name for mounting. */
@@ -196,9 +196,9 @@ export interface MountObjectStorage {
 /** Disk as a mount */
 export interface MountDiskSpec {
   /** The size of disk for mount in bytes */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Optional block size of disk for mount in bytes */
-  blockSize?: string | undefined;
+  blockSize?: bigint | undefined;
 }
 /** Mount contains an information about version's external storage mount */
 export interface Mount {
@@ -248,7 +248,7 @@ export interface DeployRevisionRequest {
   /** Image configuration for the revision. */
   imageSpec?: ImageSpec | undefined;
   /** The number of concurrent requests allowed per container instance. The default value is 1. */
-  concurrency?: string | undefined;
+  concurrency?: bigint | undefined;
   /** Network access. If specified the revision will be attached to specified network/subnet(s). */
   connectivity?: Connectivity | undefined;
   /** Policy for provisioning instances of the revision. The policy is only applied when the revision is ACTIVE. */
@@ -360,7 +360,7 @@ export interface GetRevisionResponse {
   /** Timeout for the execution of the revision. If the timeout is exceeded, Serverless Containers responds with a 504 HTTP code. */
   executionTimeout?: string | undefined;
   /** The number of concurrent requests allowed per container instance. */
-  concurrency: string;
+  concurrency: bigint;
   /** ID of the service account associated with the revision. */
   serviceAccountId: string;
   /** Status of the revision. */
@@ -390,7 +390,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -420,7 +420,7 @@ export interface ListContainersRequest {
   /** ID of the folder to list containers in. To get a folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListContainersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListContainersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters containers listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Container.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name="my-container"`. */
@@ -455,7 +455,7 @@ export interface ListOperationsRequest {
   /** ID of the container to list operations for. */
   containerId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListContainerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListContainerOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can be applied to the [operation.Operation.done], [operation.Operation.created_by] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Examples of a filter: `done=false`, `created_by='John.Doe'`. */
@@ -495,7 +495,7 @@ export interface ListRevisionsRequest {
   /** ID of the container to list revisions for. To get a container ID use a [ContainerService.List] request. */
   containerId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListContainersRevisionsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListContainersRevisionsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Revision.status] and [Revision.runtime] fields. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `status="ACTIVE"`. */
@@ -517,7 +517,7 @@ export interface Revision {
   /** Timeout for the execution of the revision. If the timeout is exceeded, Serverless Containers responds with a 504 HTTP code. */
   executionTimeout?: string | undefined;
   /** The number of concurrent requests allowed per container instance. */
-  concurrency: string;
+  concurrency: bigint;
   /** ID of the service account associated with the revision. */
   serviceAccountId: string;
   /** Status of the revision. */
@@ -974,20 +974,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1105,7 +1105,7 @@ function __c7(j: number): any {
           executionTimeout: S.optional(S.String),
           serviceAccountId: S.optional(S.String),
           imageSpec: S.optional(__S(224, __c7, 0)),
-          concurrency: S.optional(S.String),
+          concurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
           connectivity: S.optional(__S(260, __c8, 4)),
           provisionPolicy: S.optional(__S(261, __c8, 5)),
           secrets: S.optional(__S(263, __c8, 7)),
@@ -1132,9 +1132,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          cores: S.optional(S.String),
-          coreFraction: S.optional(S.String),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
@@ -1142,34 +1144,36 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          command: S.optional(__S(257, __c8, 1)),
+          command: S.optional(__S(257, __c8, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Command" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(257, __c8, 1)),
+          args: S.optional(__S(257, __c8, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Args" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          networkId: S.optional(S.String),
-          subnetIds: S.optional(__S(257, __c8, 1)),
+          networkId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetIds: S.optional(__S(257, __c8, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Connectivity" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          minInstances: S.optional(S.String),
+          minInstances: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ProvisionPolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          versionId: S.optional(S.String),
-          key: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           environmentVariable: S.optional(S.String),
         }),
       ).annotate({ identifier: "Secret" });
@@ -1178,26 +1182,30 @@ function __c8(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
+          disabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          minLevel: S.optional(S.String),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LogOptions" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          zoneInstancesLimit: S.optional(S.String),
-          zoneRequestsLimit: S.optional(S.String),
+          zoneInstancesLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          zoneRequestsLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ScalingPolicy" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
-          mountPointPath: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          readOnly: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          mountPointPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StorageMount" });
     case 11:
@@ -1205,22 +1213,24 @@ function __c8(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MountObjectStorage" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
-          blockSize: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          blockSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "MountDiskSpec" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          mountPointPath: S.optional(S.String),
-          mode: S.optional(S.String),
+          mountPointPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
           objectStorage: S.optional(__S(268, __c8, 12)),
           ephemeralDiskSpec: S.optional(__S(269, __c8, 13)),
         }),
@@ -1239,15 +1249,21 @@ function __c8(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          gceHttpEndpoint: S.optional(S.String),
-          awsV1HttpEndpoint: S.optional(S.String),
-          awsV2HttpEndpoint: S.optional(S.String),
+          gceHttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV1HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV2HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "MetadataOptions" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AsyncInvocationConfig" });
   }
@@ -1274,14 +1290,14 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(64, __c2, 0),
-          url: S.String,
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetContainerResponse" });
   }
@@ -1308,34 +1324,34 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageUrl: S.String,
-          imageDigest: S.String,
+          imageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageDigest: S.String.pipe(S.withDecodingDefaultKey("")),
           command: S.optional(__S(258, __c8, 2)),
           args: S.optional(__S(259, __c8, 3)),
-          environment: __S(64, __c2, 0),
-          workingDir: S.String,
+          environment: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          workingDir: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Image" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          containerId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          containerId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           image: S.optional(__S(384, __c12, 0)),
           resources: S.optional(__S(256, __c8, 0)),
           executionTimeout: S.optional(S.String),
-          concurrency: S.String,
-          serviceAccountId: S.String,
-          status: S.String,
+          concurrency: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           connectivity: S.optional(__S(260, __c8, 4)),
           provisionPolicy: S.optional(__S(261, __c8, 5)),
-          secrets: __S(263, __c8, 7),
+          secrets: __S(263, __c8, 7).pipe(S.withDecodingDefaultKey([])),
           logOptions: S.optional(__S(264, __c8, 8)),
           scalingPolicy: S.optional(__S(265, __c8, 9)),
-          storageMounts: __S(267, __c8, 11),
-          mounts: __S(271, __c8, 15),
+          storageMounts: __S(267, __c8, 11).pipe(S.withDecodingDefaultKey([])),
+          mounts: __S(271, __c8, 15).pipe(S.withDecodingDefaultKey([])),
           runtime: S.optional(__S(273, __c8, 17)),
           metadataOptions: S.optional(__S(274, __c8, 18)),
           asyncInvocationConfig: S.optional(__S(275, __c8, 19)),
@@ -1349,7 +1365,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1363,8 +1379,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1380,16 +1396,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(480, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1400,7 +1416,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1417,8 +1433,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          containers: __S(513, __c16, 1),
-          nextPageToken: S.String,
+          containers: __S(513, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListContainersResponse" });
   }
@@ -1429,7 +1445,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           containerId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1446,8 +1462,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(545, __c17, 1),
-          nextPageToken: S.String,
+          operations: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1459,7 +1475,7 @@ function __c18(j: number): any {
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
           containerId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1476,8 +1492,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          revisions: __S(577, __c18, 1),
-          nextPageToken: S.String,
+          revisions: __S(577, __c18, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRevisionsResponse" });
   }

@@ -632,9 +632,13 @@ export interface SkillSetsInfoResponse {
   /** The skills in the set, in display order. */
   items: SkillSetsInfoResponseItemsList;
 }
+/** Why the caller is reading the skill: `run` to follow its instructions now, `reference` to read it without running it. Omitted means unknown. */
+export type SkillsInfoRequestPurpose = "run" | "reference";
 export interface SkillsInfoRequest {
   /** Skill to fetch: a canvas file ID or a `builtin:` reference. */
   skill_id: string;
+  /** Why the caller is reading the skill: `run` to follow its instructions now, `reference` to read it without running it. Omitted means unknown. */
+  purpose?: SkillsInfoRequestPurpose | (string & {}) | undefined;
 }
 /** Where the skill is defined. */
 export type SkillsInfoResponseSkillType = "canvas" | "builtin";
@@ -1160,7 +1164,7 @@ export const skillSetsInfo: API.OperationMethod<
 }));
 
 export type SkillsInfoError = SlackOpError;
-/** Returns one Slackbot skill, including its instructions. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- The skill's instructions couldn't be read. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.info */
+/** Returns one Slackbot skill, including its instructions. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- The skill's instructions couldn't be read. Retry the request. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. See https://docs.slack.dev/reference/methods/slackbot.skills.info */
 export const skillsInfo: API.OperationMethod<
   SkillsInfoRequest,
   SkillsInfoResponse,
@@ -1352,6 +1356,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skill_id: S.String,
+          purpose: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.info", code: 200 })),
       ).annotate({ identifier: "SkillsInfoRequest" });
   }

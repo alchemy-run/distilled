@@ -31,9 +31,9 @@ export interface CreateGroupBoardRequest {
   /** Name of the board. Maximum 255 characters. */
   name: string | null;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -89,9 +89,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -333,6 +333,7 @@ export interface DeleteGroupBoardRequest {
   /** ID of the board. */
   board_id: number;
 }
+export interface DeleteGroupBoardResponse {}
 export interface DeleteGroupBoardListRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -341,12 +342,14 @@ export interface DeleteGroupBoardListRequest {
   /** ID of the board's list. */
   list_id: number;
 }
+export interface DeleteGroupBoardListResponse {}
 export interface DeleteProjectBoardRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** ID of the board. */
   board_id: number;
 }
+export interface DeleteProjectBoardResponse {}
 export interface DeleteProjectBoardListRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -355,6 +358,7 @@ export interface DeleteProjectBoardListRequest {
   /** ID of the board's list. */
   list_id: number;
 }
+export interface DeleteProjectBoardListResponse {}
 export interface GetGroupBoardRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -563,12 +567,12 @@ export type DeleteGroupBoardError = GitLabOpError;
 /** Delete a group issue board Deletes a specified group issue board. */
 export const deleteGroupBoard: API.OperationMethod<
   DeleteGroupBoardRequest,
-  APIEntitiesBoard,
+  DeleteGroupBoardResponse,
   DeleteGroupBoardError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<DeleteGroupBoardRequest>,
-  output: __S(57, __c3, 9) as any as S.Schema<APIEntitiesBoard>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteGroupBoardResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -581,12 +585,12 @@ export type DeleteGroupBoardListError = GitLabOpError;
 /** Delete a group issue board list Deletes a specified group issue board list. Only for administrators and users with the Owner role for the group. */
 export const deleteGroupBoardList: API.OperationMethod<
   DeleteGroupBoardListRequest,
-  APIEntitiesList,
+  DeleteGroupBoardListResponse,
   DeleteGroupBoardListError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteGroupBoardListRequest>,
-  output: __S(21, __c1, 5) as any as S.Schema<APIEntitiesList>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteGroupBoardListRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteGroupBoardListResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -599,12 +603,12 @@ export type DeleteProjectBoardError = GitLabOpError;
 /** Delete an issue board Deletes a specified issue board in a project. */
 export const deleteProjectBoard: API.OperationMethod<
   DeleteProjectBoardRequest,
-  APIEntitiesBoard,
+  DeleteProjectBoardResponse,
   DeleteProjectBoardError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DeleteProjectBoardRequest>,
-  output: __S(57, __c3, 9) as any as S.Schema<APIEntitiesBoard>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectBoardRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteProjectBoardResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -617,12 +621,12 @@ export type DeleteProjectBoardListError = GitLabOpError;
 /** Delete a list from an issue board Deletes a specified list from an issue board. Only for administrators and users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the project. */
 export const deleteProjectBoardList: API.OperationMethod<
   DeleteProjectBoardListRequest,
-  APIEntitiesList,
+  DeleteProjectBoardListResponse,
   DeleteProjectBoardListError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectBoardListRequest>,
-  output: __S(21, __c1, 5) as any as S.Schema<APIEntitiesList>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteProjectBoardListRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteProjectBoardListResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -639,7 +643,7 @@ export const getGroupBoard: API.OperationMethod<
   GetGroupBoardError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetGroupBoardRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetGroupBoardRequest>,
   output: __S(57, __c3, 9) as any as S.Schema<APIEntitiesBoard>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -657,7 +661,7 @@ export const getGroupBoardList: API.OperationMethod<
   GetGroupBoardListError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetGroupBoardListRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetGroupBoardListRequest>,
   output: __S(21, __c1, 5) as any as S.Schema<APIEntitiesList>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1330,6 +1334,12 @@ function __c19(j: number): any {
 function __c20(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteGroupBoardResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1345,7 +1355,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteGroupBoardListRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1358,7 +1368,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteProjectBoardRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1376,7 +1386,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteProjectBoardListRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1387,7 +1397,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetGroupBoardRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

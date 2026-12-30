@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -204,8 +204,19 @@ export interface CreateInstanceResponse {
   id: string;
 }
 export type CreateUserRequestRegion = "eu01" | "eu02";
+/** An authentication type available for the user to connect to the instance. */
+export type UserAuthType = "PASSWORD" | "WORKLOAD_IDENTITY";
+/** The authentication types to enable for the new user. - Defaults to password-only (`PASSWORD`) if omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). U+26A0 **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. */
+export type CreateUserRequestAuthTypesList = Array<UserAuthType | (string & {})>;
 /** A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles. */
 export type CreateUserRequestRolesList = Array<string>;
+/** The STACKIT service accounts (referenced by email) that are allowed to authenticate as this user. A service account that is listed more than once is stored once. */
+export type UserWorkloadIdentityParamsServiceAccountsList = Array<string>;
+/** Parameters for the `WORKLOAD_IDENTITY` authentication type. Present when `authTypes` contains `WORKLOAD_IDENTITY`. */
+export interface UserWorkloadIdentityParams {
+  /** The STACKIT service accounts (referenced by email) that are allowed to authenticate as this user. A service account that is listed more than once is stored once. */
+  serviceAccounts: UserWorkloadIdentityParamsServiceAccountsList;
+}
 export interface CreateUserRequest {
   /** The STACKIT project ID. */
   projectId: string;
@@ -213,15 +224,24 @@ export interface CreateUserRequest {
   region: CreateUserRequestRegion | (string & {});
   /** The ID of the instance. */
   instanceId: string;
+  /** The authentication types to enable for the new user. - Defaults to password-only (`PASSWORD`) if omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). U+26A0 **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. */
+  authTypes?: CreateUserRequestAuthTypesList | undefined;
   name: string;
   /** A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles. */
   roles?: CreateUserRequestRolesList | undefined;
+  /** Parameters for the `WORKLOAD_IDENTITY` authentication type. Required if `authTypes` contains `WORKLOAD_IDENTITY`. U+26A0 **Note:** This feature is only enabled for allowlisted projects/organizations and instances running **PostgreSQL 18 or newer**. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. */
+  workloadIdentityParams?: UserWorkloadIdentityParams | null | undefined;
 }
+/** The authentication types currently enabled for the user. Currently always contains exactly one value. */
+export type CreateUserResponseAuthTypesList = Array<UserAuthType>;
 export interface CreateUserResponse {
+  /** The authentication types currently enabled for the user. Currently always contains exactly one value. */
+  authTypes?: CreateUserResponseAuthTypesList | undefined;
   id: number;
   name: string;
   password: Redacted.Redacted<string>;
   state: string;
+  workloadIdentityParams?: UserWorkloadIdentityParams | null | undefined;
 }
 export type DeleteDatabaseRequestRegion = "eu01" | "eu02";
 export interface DeleteDatabaseRequest {
@@ -352,14 +372,19 @@ export interface GetUserRequest {
   /** The ID of the user. */
   userId: number;
 }
+/** The authentication types currently enabled for the user. Currently always contains exactly one value. */
+export type GetUserResponseAuthTypesList = Array<UserAuthType>;
 /** A list of user roles. */
 export type GetUserResponseRolesList = Array<string>;
 export interface GetUserResponse {
+  /** The authentication types currently enabled for the user. Currently always contains exactly one value. */
+  authTypes?: GetUserResponseAuthTypesList | undefined;
   id: number;
   name: string;
   /** A list of user roles. */
   roles: GetUserResponseRolesList;
   state: string;
+  workloadIdentityParams?: UserWorkloadIdentityParams | null | undefined;
 }
 export type ListBackupsRequestRegion = "eu01" | "eu02";
 export type BackupSort =
@@ -659,6 +684,8 @@ export interface PartialUpdateInstanceRequest {
 }
 export interface PartialUpdateInstanceResponse {}
 export type PartialUpdateUserRequestRegion = "eu01" | "eu02";
+/** Replaces the user's authentication types without merging. - Omitting this field leaves the existing authentication types unchanged. - An explicit empty array (`[]`) is rejected -- `authTypes` must always resolve to at least one value. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - Dropping `WORKLOAD_IDENTITY` requires explicitly clearing `workloadIdentityParams` (`null`) if a service account mapping currently exists. U+26A0 **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. */
+export type PartialUpdateUserRequestAuthTypesList = Array<UserAuthType | (string & {})>;
 /** A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles. */
 export type PartialUpdateUserRequestRolesList = Array<string>;
 export interface PartialUpdateUserRequest {
@@ -670,9 +697,13 @@ export interface PartialUpdateUserRequest {
   instanceId: string;
   /** The ID of the user. */
   userId: number;
+  /** Replaces the user's authentication types without merging. - Omitting this field leaves the existing authentication types unchanged. - An explicit empty array (`[]`) is rejected -- `authTypes` must always resolve to at least one value. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - Dropping `WORKLOAD_IDENTITY` requires explicitly clearing `workloadIdentityParams` (`null`) if a service account mapping currently exists. U+26A0 **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. */
+  authTypes?: PartialUpdateUserRequestAuthTypesList | undefined;
   name?: string | undefined;
   /** A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles. */
   roles?: PartialUpdateUserRequestRolesList | undefined;
+  /** Parameters for the `WORKLOAD_IDENTITY` authentication type. - Required if `authTypes` contains `WORKLOAD_IDENTITY`, unless the user already has a service account mapping. - Set to `null` when removing `WORKLOAD_IDENTITY` from `authTypes` to clear the existing service account mapping. U+26A0 **Note:** This feature is only enabled for allowlisted projects/organizations and instances running **PostgreSQL 18 or newer**. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. */
+  workloadIdentityParams?: UserWorkloadIdentityParams | null | undefined;
 }
 export interface PartialUpdateUserResponse {}
 export type ResetUserPasswordRequestRegion = "eu01" | "eu02";
@@ -741,6 +772,8 @@ export interface UpdateInstanceProtectionResponse {
   isDeletable: boolean;
 }
 export type UpdateUserRequestRegion = "eu01" | "eu02";
+/** The authentication types to enable for the user. - Defaults to password-only (`PASSWORD`) if omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). U+26A0 **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. */
+export type UpdateUserRequestAuthTypesList = Array<UserAuthType | (string & {})>;
 /** A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles. */
 export type UpdateUserRequestRolesList = Array<string>;
 export interface UpdateUserRequest {
@@ -752,9 +785,13 @@ export interface UpdateUserRequest {
   instanceId: string;
   /** The ID of the user. */
   userId: number;
+  /** The authentication types to enable for the user. - Defaults to password-only (`PASSWORD`) if omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). U+26A0 **Note:** `WORKLOAD_IDENTITY` is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. */
+  authTypes?: UpdateUserRequestAuthTypesList | undefined;
   name?: string | undefined;
   /** A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles. */
   roles: UpdateUserRequestRolesList;
+  /** Parameters for the `WORKLOAD_IDENTITY` authentication type. Required if `authTypes` contains `WORKLOAD_IDENTITY`. U+26A0 **Note:** This feature is only enabled for allowlisted projects/organizations and instances running **PostgreSQL 18 or newer**. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected. */
+  workloadIdentityParams?: UserWorkloadIdentityParams | null | undefined;
 }
 export interface UpdateUserResponse {}
 export interface Error {
@@ -882,8 +919,8 @@ export const deleteDatabase: API.OperationMethod<
   DeleteDatabaseError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeleteDatabaseRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<DeleteDatabaseResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteDatabaseRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -901,7 +938,7 @@ export const deleteInstance: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<DeleteInstanceResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -919,7 +956,7 @@ export const deleteUser: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<DeleteUserResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1158,7 +1195,7 @@ export const partialUpdateDatabase: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<PartialUpdateDatabaseRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<PartialUpdateDatabaseResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<PartialUpdateDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1181,7 +1218,7 @@ export const partialUpdateInstance: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(161, __c20, 1) as any as S.Schema<PartialUpdateInstanceRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<PartialUpdateInstanceResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<PartialUpdateInstanceResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1204,7 +1241,7 @@ export const partialUpdateUser: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<PartialUpdateUserRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<PartialUpdateUserResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<PartialUpdateUserResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1250,7 +1287,7 @@ export const updateDatabase: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<UpdateDatabaseRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<UpdateDatabaseResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1273,7 +1310,7 @@ export const updateInstance: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(201, __c25, 1) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<UpdateInstanceResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateInstanceResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1319,7 +1356,7 @@ export const updateUser: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<UpdateUserResponse>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateUserResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1539,10 +1576,12 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          authTypes: S.optional(__S(296, __c37, 0)),
           id: S.Number,
           name: S.String,
           roles: __S(280, __c35, 0),
           state: S.String,
+          workloadIdentityParams: S.optional(S.NullOr(__S(297, __c37, 1))),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
@@ -1917,8 +1956,10 @@ function __c22(j: number): any {
           region: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           userId: S.Number.pipe(T.Label()),
+          authTypes: S.optional(__S(296, __c37, 0)),
           name: S.optional(S.String),
           roles: S.optional(__S(280, __c35, 0)),
+          workloadIdentityParams: S.optional(S.NullOr(__S(297, __c37, 1))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2048,8 +2089,10 @@ function __c27(j: number): any {
           region: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           userId: S.Number.pipe(T.Label()),
+          authTypes: S.optional(__S(296, __c37, 0)),
           name: S.optional(S.String),
           roles: __S(280, __c35, 0),
+          workloadIdentityParams: S.optional(S.NullOr(__S(297, __c37, 1))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2221,8 +2264,10 @@ function __c36(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
+          authTypes: S.optional(__S(296, __c37, 0)),
           name: S.String,
           roles: S.optional(__S(280, __c35, 0)),
+          workloadIdentityParams: S.optional(S.NullOr(__S(297, __c37, 1))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2235,15 +2280,29 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          authTypes: S.optional(__S(296, __c37, 0)),
           id: S.Number,
           name: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           state: S.String,
+          workloadIdentityParams: S.optional(S.NullOr(__S(297, __c37, 1))),
         }),
       ).annotate({ identifier: "CreateUserResponse" });
   }
 }
 function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccounts: __S(280, __c35, 0),
+        }),
+      ).annotate({ identifier: "UserWorkloadIdentityParams" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2263,7 +2322,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteDatabaseResponse" });

@@ -534,6 +534,7 @@ export interface InstanceNode {
   ZoneDesc?: string | undefined;
   RealResourceId?: string | undefined;
   SubnetId?: string | undefined;
+  DirectIP?: string | undefined;
 }
 export type InstanceNodeList = Array<InstanceNode>;
 export interface DescribeInstanceNodesResponse {
@@ -1827,6 +1828,7 @@ function __c12(j: number): any {
           ZoneDesc: S.optional(S.String),
           RealResourceId: S.optional(S.String),
           SubnetId: S.optional(S.String),
+          DirectIP: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceNode" });
     case 4:

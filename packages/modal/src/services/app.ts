@@ -82,9 +82,9 @@ export interface AppCountLogsRequest {
 }
 export interface AppCountLogsResponseLogBucket {
   bucketStartAt?: string | undefined;
-  stdoutLogs: string;
-  stderrLogs: string;
-  systemLogs: string;
+  stdoutLogs: bigint;
+  stderrLogs: bigint;
+  systemLogs: bigint;
 }
 export type AppCountLogsResponseLogBucketList = Array<AppCountLogsResponseLogBucket>;
 export interface AppCountLogsResponse {
@@ -99,7 +99,7 @@ export interface CommitInfo {
   vcs?: string | undefined;
   branch?: string | undefined;
   commitHash?: string | undefined;
-  commitTimestamp?: string | undefined;
+  commitTimestamp?: bigint | undefined;
   dirty?: boolean | undefined;
   authorName?: string | undefined;
   authorEmail?: string | undefined;
@@ -161,8 +161,8 @@ export type TaskState =
   | (string & {});
 export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
-  len: string;
-  pos: string;
+  len: bigint;
+  pos: bigint;
   progressType: ProgressType;
   description: string;
 }
@@ -174,7 +174,7 @@ export interface TaskLogs {
   taskProgress?: TaskProgress | undefined;
   functionCallId: string;
   inputId: string;
-  timestampNs: string;
+  timestampNs: bigint;
   containerId: string;
   containerName: string;
 }
@@ -217,6 +217,7 @@ export type AppState =
   | "APP_STATE_DISABLED"
   | "APP_STATE_DETACHED_DISCONNECTED"
   | "APP_STATE_DERIVED"
+  | "APP_STATE_UNDEPLOYED"
   | (string & {});
 export interface AppLifecycle {
   appState: AppState;
@@ -349,7 +350,7 @@ export interface ClassParameterSpec {
   hasDefault: boolean;
   /** Default *values* are only registered for class parameters */
   stringDefault?: string | undefined;
-  intDefault?: string | undefined;
+  intDefault?: bigint | undefined;
   pickleDefault?: string | undefined;
   bytesDefault?: string | undefined;
   boolDefault?: boolean | undefined;
@@ -399,8 +400,8 @@ export interface FunctionHandleMetadata {
   inputPlaneUrl?: string | undefined;
   inputPlaneRegion?: string | undefined;
   /** Use optional to ensure unset values default to None instead of 0 */
-  maxObjectSizeBytes?: string | undefined;
-  maxAsyncObjectSizeBytes?: string | undefined;
+  maxObjectSizeBytes?: bigint | undefined;
+  maxAsyncObjectSizeBytes?: bigint | undefined;
   /** (Optional) urls for flash services */
   ExperimentalFlashUrls: StringList;
   supportedInputFormats: DataFormatList;
@@ -566,16 +567,16 @@ export interface AppGetTimeRangeStatsRequest {
   until?: string | undefined;
 }
 export interface AppCallCounts {
-  total: string;
-  succeeded: string;
+  total: bigint;
+  succeeded: bigint;
   /** All non-success outcomes, including timeouts. */
-  failed: string;
+  failed: bigint;
 }
 export interface AppContainerCounts {
   /** Containers that finished with an error in [since, until). */
-  containerErrors: string;
+  containerErrors: bigint;
   /** Distinct containers that published heartbeats in [since, until). */
-  containerActiveCount: string;
+  containerActiveCount: bigint;
 }
 export interface AppFunctionCounts {
   calls?: AppCallCounts | undefined;
@@ -594,10 +595,10 @@ export interface AppFunctionStatsGroup {
   byName: AppFunctionStatsMap;
 }
 export interface AppRequestCounts {
-  total: string;
-  ok: string;
+  total: bigint;
+  ok: bigint;
   /** All non-1xx, non-2xx, and non-3xx responses, including status zero. */
-  failed: string;
+  failed: bigint;
 }
 export interface AppServerCounts {
   requests?: AppRequestCounts | undefined;
@@ -616,11 +617,11 @@ export interface AppServerStatsGroup {
 }
 export interface AppSandboxCounts {
   /** finished + live; not the number created during the window. */
-  total: string;
+  total: bigint;
   /** Finished in [since, until), regardless of terminal outcome. */
-  finished: string;
+  finished: bigint;
   /** Pending, starting, or running at the exclusive until cutoff. */
-  live: string;
+  live: bigint;
 }
 export interface AppGetTimeRangeStatsResponse {
   /** Inclusive. */
@@ -633,7 +634,7 @@ export interface AppGetTimeRangeStatsResponse {
   /** Current App metadata at query time. */
   lifecycle?: AppLifecycle | undefined;
   /** Live publishes in [since, until); absent for ephemeral and detached run Apps. */
-  deploymentCount?: string | undefined;
+  deploymentCount?: bigint | undefined;
 }
 export interface AppHeartbeatRequest {
   appId?: string | undefined;
@@ -1312,16 +1313,16 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.String,
-          succeeded: S.String,
-          failed: S.String,
+          total: S.BigInt.pipe(T.BigIntString()),
+          succeeded: S.BigInt.pipe(T.BigIntString()),
+          failed: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AppCallCounts" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          containerErrors: S.String,
-          containerActiveCount: S.String,
+          containerErrors: S.BigInt.pipe(T.BigIntString()),
+          containerActiveCount: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AppContainerCounts" });
     case 3:
@@ -1350,9 +1351,9 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          total: S.String,
-          ok: S.String,
-          failed: S.String,
+          total: S.BigInt.pipe(T.BigIntString()),
+          ok: S.BigInt.pipe(T.BigIntString()),
+          failed: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AppRequestCounts" });
     case 8:
@@ -1381,9 +1382,9 @@ function __c3(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          total: S.String,
-          finished: S.String,
-          live: S.String,
+          total: S.BigInt.pipe(T.BigIntString()),
+          finished: S.BigInt.pipe(T.BigIntString()),
+          live: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AppSandboxCounts" });
     case 13:
@@ -1395,7 +1396,7 @@ function __c3(j: number): any {
           servers: S.optional(__S(107, __c3, 11)),
           sandboxes: S.optional(__S(108, __c3, 12)),
           lifecycle: S.optional(__S(800, __c25, 0)),
-          deploymentCount: S.optional(S.String),
+          deploymentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AppGetTimeRangeStatsResponse" });
   }
@@ -1537,9 +1538,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bucketStartAt: S.optional(S.String),
-          stdoutLogs: S.String,
-          stderrLogs: S.String,
-          systemLogs: S.String,
+          stdoutLogs: S.BigInt.pipe(T.BigIntString()),
+          stderrLogs: S.BigInt.pipe(T.BigIntString()),
+          systemLogs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AppCountLogsResponseLogBucket" });
     case 2:
@@ -1732,7 +1733,7 @@ function __c21(j: number): any {
           vcs: S.optional(S.String),
           branch: S.optional(S.String),
           commitHash: S.optional(S.String),
-          commitTimestamp: S.optional(S.String),
+          commitTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           dirty: S.optional(S.Boolean),
           authorName: S.optional(S.String),
           authorEmail: S.optional(S.String),
@@ -1774,8 +1775,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          len: S.String,
-          pos: S.String,
+          len: S.BigInt.pipe(T.BigIntString()),
+          pos: S.BigInt.pipe(T.BigIntString()),
           progressType: S.String,
           description: S.String,
         }),
@@ -1790,7 +1791,7 @@ function __c23(j: number): any {
           taskProgress: S.optional(__S(736, __c23, 0)),
           functionCallId: S.String,
           inputId: S.String,
-          timestampNs: S.String,
+          timestampNs: S.BigInt.pipe(T.BigIntString()),
           containerId: S.String,
           containerName: S.String,
         }),
@@ -1994,7 +1995,7 @@ function __c30(j: number): any {
           type: S.String,
           hasDefault: S.Boolean,
           stringDefault: S.optional(S.String),
-          intDefault: S.optional(S.String),
+          intDefault: S.optional(S.BigInt.pipe(T.BigIntString())),
           pickleDefault: S.optional(S.String),
           bytesDefault: S.optional(S.String),
           boolDefault: S.optional(S.Boolean),
@@ -2039,8 +2040,8 @@ function __c30(j: number): any {
           functionSchema: S.optional(__S(966, __c30, 6)),
           inputPlaneUrl: S.optional(S.String),
           inputPlaneRegion: S.optional(S.String),
-          maxObjectSizeBytes: S.optional(S.String),
-          maxAsyncObjectSizeBytes: S.optional(S.String),
+          maxObjectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAsyncObjectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           ExperimentalFlashUrls: __S(992, __c31, 0),
           supportedInputFormats: __S(967, __c30, 7),
           supportedOutputFormats: __S(967, __c30, 7),

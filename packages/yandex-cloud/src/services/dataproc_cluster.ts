@@ -54,14 +54,14 @@ export interface InitializationAction {
   /** Arguments to the initialization action */
   args?: StringList | undefined;
   /** Execution timeout */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
 }
 export type InitializationActionList = Array<InitializationAction>;
 /** Hadoop configuration that describes services installed in a cluster, their properties and settings. */
 export interface HadoopConfig {
   /** Set of services used in the cluster (if empty, the default set is used). */
   services?: HadoopConfigServiceList | undefined;
-  /** Properties set for all hosts in `*-site.xml` configurations. The key should indicate the service and the property. For example, use the key 'hdfs:dfs.replication' to set the `dfs.replication` property in the file `/etc/hadoop/conf/hdfs-site.xml`. */
+  /** Properties set for all hosts in `*-site.xml` configurations. The key should indicate the service and the property. For example, use the key 'hdfs:dfs.replication' to set the `dfs.replication` property in the file `/etc/hadoop/conf/hdfs-site.xml`. Logs are delivered to Monium in the cluster folder. Set `dataproc:disable_logging` to `true` to disable delivery. Set `dataproc:logging_min_level` to `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, or `FATAL` to choose the minimum severity to deliver. The default is `TRACE`. */
   properties?: StringMap | undefined;
   /** List of public SSH keys to access to cluster hosts. */
   sshPublicKeys?: StringList | undefined;
@@ -77,11 +77,11 @@ export interface Resources {
   /** Type of the storage environment for the host. Possible values: * network-hdd - network HDD drive, * network-ssd - network SSD drive. */
   diskTypeId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
 }
 export interface AutoscalingConfig {
   /** Upper limit for total instance subcluster count. */
-  maxHostsCount?: string | undefined;
+  maxHostsCount?: bigint | undefined;
   /** Preemptible instances are stopped at least once every 24 hours, and can be stopped at any time if their resources are needed by Compute. For more information, see [Preemptible Virtual Machines](/docs/compute/concepts/preemptible-vm). */
   preemptible?: boolean | undefined;
   /** Time in seconds allotted for averaging metrics. */
@@ -93,7 +93,7 @@ export interface AutoscalingConfig {
   /** Defines an autoscaling rule based on the average CPU utilization of the instance group. */
   cpuUtilizationTarget?: number | undefined;
   /** Timeout to gracefully decommission nodes during downscaling. In seconds. Default value: 120 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
 }
 export interface CreateSubclusterConfigSpec {
   /** Name of the subcluster. */
@@ -105,7 +105,7 @@ export interface CreateSubclusterConfigSpec {
   /** ID of the VPC subnet used for hosts in the subcluster. */
   subnetId?: string | undefined;
   /** Number of hosts in the subcluster. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** Assign public ip addresses for all hosts in subcluter. */
   assignPublicIp?: boolean | undefined;
   /** Configuration for instance group based subclusters */
@@ -150,7 +150,7 @@ export interface CreateClusterRequest {
   securityGroupIds?: StringList | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
-  /** ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service */
+  /** Deprecated. Accepted for compatibility with existing clients and ignored. */
   logGroupId?: string | undefined;
   /** Environment of the cluster */
   environment?: ClusterEnvironment | undefined;
@@ -191,7 +191,7 @@ export interface DeleteClusterRequest {
   /** ID of the cluster to delete. To get a cluster ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** Timeout to gracefully decommission nodes. In seconds. Default value: 0 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
 }
 export interface DeleteClusterResponse {
   /** ID of the operation. */
@@ -278,7 +278,7 @@ export interface GetClusterResponse {
   hostGroupIds: StringList;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection: boolean;
-  /** ID of the cloud logging log group to write logs. If not set, default log group for the folder will be used. To prevent logs from being sent to the cloud set cluster property dataproc:disable_cloud_logging = true */
+  /** Deprecated. Always empty. */
   logGroupId: string;
   /** Environment of the cluster */
   environment: ClusterEnvironment;
@@ -289,7 +289,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -319,7 +319,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list clusters in. To get the folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters clusters listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-cluster`. */
@@ -361,7 +361,7 @@ export interface Cluster {
   hostGroupIds: StringList;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection: boolean;
-  /** ID of the cloud logging log group to write logs. If not set, default log group for the folder will be used. To prevent logs from being sent to the cloud set cluster property dataproc:disable_cloud_logging = true */
+  /** Deprecated. Always empty. */
   logGroupId: string;
   /** Environment of the cluster */
   environment: ClusterEnvironment;
@@ -379,7 +379,7 @@ export interface ListHostsRequest {
   /** ID of the cluster to list hosts for. To get a cluster ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters hosts listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-host` */
@@ -409,7 +409,7 @@ export interface ListOperationsRequest {
   /** ID of the cluster to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -446,7 +446,9 @@ export interface ListUILinksRequest {
   clusterId: string;
 }
 export interface UILink {
+  /** Name of the web interface. */
   name: string;
+  /** URL of the web interface. */
   url: string;
 }
 export type UILinkList = Array<UILink>;
@@ -508,7 +510,7 @@ export interface StopClusterRequest {
   /** ID of the cluster to stop. To get a cluster ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** Timeout to gracefully decommission nodes. In seconds. Default value: 0 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
 }
 export interface StopClusterResponse {
   /** ID of the operation. */
@@ -568,6 +570,7 @@ export interface UpdateAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+/** Configuration changes for an existing subcluster. (-- api-linter: yc::1704::file-separation=disabled --) */
 export interface UpdateSubclusterConfigSpec {
   /** ID of the subcluster to update. To get the subcluster ID make a [SubclusterService.List] request. */
   id?: string | undefined;
@@ -576,7 +579,7 @@ export interface UpdateSubclusterConfigSpec {
   /** Resource configuration for each host in the subcluster. */
   resources?: Resources | undefined;
   /** Number of hosts in the subcluster. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** Configuration for instance group based subclusters */
   autoscalingConfig?: AutoscalingConfig | undefined;
 }
@@ -605,14 +608,14 @@ export interface UpdateClusterRequest {
   /** Name of the new Object Storage bucket to use for Yandex Data Processing jobs. */
   bucket?: string | undefined;
   /** Timeout to gracefully decommission nodes. In seconds. Default value: 0 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
   /** Enable UI Proxy feature. */
   uiProxy?: boolean | undefined;
   /** User security groups. */
   securityGroupIds?: StringList | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
-  /** ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service */
+  /** Deprecated. Accepted for compatibility with existing clients and ignored. */
   logGroupId?: string | undefined;
   /** ID of the new service account to be used by the Instance Groups service. */
   autoscalingServiceAccountId?: string | undefined;
@@ -921,7 +924,7 @@ function __c0(j: number): any {
           role: S.optional(S.String),
           resources: S.optional(__S(16, __c2, 0)),
           subnetId: S.optional(S.String),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           assignPublicIp: S.optional(S.Boolean),
           autoscalingConfig: S.optional(__S(17, __c2, 1)),
         }),
@@ -972,20 +975,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1000,19 +1003,19 @@ function __c2(j: number): any {
         S.Struct({
           resourcePresetId: S.optional(S.String),
           diskTypeId: S.optional(S.String),
-          diskSize: S.optional(S.String),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxHostsCount: S.optional(S.String),
+          maxHostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           preemptible: S.optional(S.Boolean),
           measurementDuration: S.optional(S.String),
           warmupDuration: S.optional(S.String),
           stabilizationDuration: S.optional(S.String),
           cpuUtilizationTarget: S.optional(S.Number),
-          decommissionTimeout: S.optional(S.String),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AutoscalingConfig" });
   }
@@ -1028,9 +1031,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          args: S.optional(__S(26, __c3, 2)),
-          timeout: S.optional(S.String),
+          uri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          args: S.optional(__S(26, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "InitializationAction" });
     case 4:
@@ -1038,11 +1041,11 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(25, __c3, 1)),
-          properties: S.optional(__S(24, __c3, 0)),
-          sshPublicKeys: S.optional(__S(26, __c3, 2)),
-          initializationActions: S.optional(__S(28, __c3, 4)),
-          osloginEnabled: S.optional(S.Boolean),
+          services: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey({})),
+          sshPublicKeys: S.optional(__S(26, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          initializationActions: S.optional(__S(28, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
+          osloginEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "HadoopConfig" });
   }
@@ -1053,7 +1056,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          decommissionTimeout: S.optional(S.String.pipe(T.Query())),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1071,7 +1074,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          decommissionTimeout: S.optional(S.String),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1118,7 +1121,7 @@ function __c7(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           resources: S.optional(__S(16, __c2, 0)),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoscalingConfig: S.optional(__S(17, __c2, 1)),
         }),
       ).annotate({ identifier: "UpdateSubclusterConfigSpec" });
@@ -1142,7 +1145,7 @@ function __c7(j: number): any {
           name: S.optional(S.String),
           serviceAccountId: S.optional(S.String),
           bucket: S.optional(S.String),
-          decommissionTimeout: S.optional(S.String),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           uiProxy: S.optional(S.Boolean),
           securityGroupIds: S.optional(__S(26, __c3, 2)),
           deletionProtection: S.optional(S.Boolean),
@@ -1181,9 +1184,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -1191,33 +1194,33 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versionId: S.String,
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
           hadoop: S.optional(__S(29, __c3, 5)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(24, __c3, 0),
-          monitoring: __S(73, __c9, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          monitoring: __S(73, __c9, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(74, __c9, 2)),
-          health: S.String,
-          status: S.String,
-          zoneId: S.String,
-          serviceAccountId: S.String,
-          bucket: S.String,
-          uiProxy: S.Boolean,
-          securityGroupIds: __S(26, __c3, 2),
-          hostGroupIds: __S(26, __c3, 2),
-          deletionProtection: S.Boolean,
-          logGroupId: S.String,
-          environment: S.String,
-          autoscalingServiceAccountId: S.String,
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          bucket: S.String.pipe(S.withDecodingDefaultKey("")),
+          uiProxy: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          securityGroupIds: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          hostGroupIds: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          autoscalingServiceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -1228,7 +1231,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1242,8 +1245,8 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(88, __c11, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(88, __c11, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1259,16 +1262,16 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(96, __c12, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1279,7 +1282,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1296,8 +1299,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(105, __c13, 1),
-          nextPageToken: S.String,
+          clusters: __S(105, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -1308,7 +1311,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1323,11 +1326,11 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          subclusterId: S.String,
-          health: S.String,
-          computeInstanceId: S.String,
-          role: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          subclusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Host" });
     case 2:
@@ -1335,8 +1338,8 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(114, __c14, 2),
-          nextPageToken: S.String,
+          hosts: __S(114, __c14, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -1347,7 +1350,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1363,8 +1366,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(121, __c15, 1),
-          nextPageToken: S.String,
+          operations: __S(121, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1387,8 +1390,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          url: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UILink" });
     case 2:
@@ -1396,7 +1399,7 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: __S(130, __c16, 2),
+          links: __S(130, __c16, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListUILinksResponse" });
   }

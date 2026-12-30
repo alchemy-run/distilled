@@ -71,7 +71,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -81,10 +81,22 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface CreatePreviewDeploymentRequest {
+  applicationId: string;
+  /** Branch to deploy, for applications connected to a repository */
+  branch?: string | undefined;
+  /** Image tag to deploy, for applications that use a Docker image */
+  tag?: string | undefined;
+}
+export type CreatePreviewDeploymentResponse = unknown;
 export interface DeletePreviewDeploymentRequest {
   previewDeploymentId: string;
 }
 export type DeletePreviewDeploymentResponse = unknown;
+export interface DeployPreviewDeploymentRequest {
+  previewDeploymentId: string;
+}
+export type DeployPreviewDeploymentResponse = unknown;
 export interface GetPreviewDeploymentRequest {
   previewDeploymentId: string;
 }
@@ -137,6 +149,23 @@ export interface ErrorNOTFOUND {
   /** An array of issues that were responsible for the error */
   issues?: ErrorNOTFOUNDIssuesList | undefined;
 }
+export type CreatePreviewDeploymentError = BadRequest | Forbidden | DokployOpError;
+export const createPreviewDeployment: API.OperationMethod<
+  CreatePreviewDeploymentRequest,
+  CreatePreviewDeploymentResponse,
+  CreatePreviewDeploymentError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<CreatePreviewDeploymentRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<CreatePreviewDeploymentResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePreviewDeployment",
+}));
+
 export type DeletePreviewDeploymentError = BadRequest | Forbidden | DokployOpError;
 export const deletePreviewDeployment: API.OperationMethod<
   DeletePreviewDeploymentRequest,
@@ -144,7 +173,7 @@ export const deletePreviewDeployment: API.OperationMethod<
   DeletePreviewDeploymentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeletePreviewDeploymentRequest>,
+  input: __S(12, __c3, 0) as any as S.Schema<DeletePreviewDeploymentRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<DeletePreviewDeploymentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -154,6 +183,23 @@ export const deletePreviewDeployment: API.OperationMethod<
   span: "DeletePreviewDeployment",
 }));
 
+export type DeployPreviewDeploymentError = BadRequest | Forbidden | DokployOpError;
+export const deployPreviewDeployment: API.OperationMethod<
+  DeployPreviewDeploymentRequest,
+  DeployPreviewDeploymentResponse,
+  DeployPreviewDeploymentError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<DeployPreviewDeploymentRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<DeployPreviewDeploymentResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeployPreviewDeployment",
+}));
+
 export type GetPreviewDeploymentError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const getPreviewDeployment: API.OperationMethod<
   GetPreviewDeploymentRequest,
@@ -161,7 +207,7 @@ export const getPreviewDeployment: API.OperationMethod<
   GetPreviewDeploymentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetPreviewDeploymentRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetPreviewDeploymentRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<GetPreviewDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -178,7 +224,7 @@ export const listPreviewDeployments: API.OperationMethod<
   ListPreviewDeploymentsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListPreviewDeploymentsRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<ListPreviewDeploymentsRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<ListPreviewDeploymentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -195,7 +241,7 @@ export const redeployPreviewDeployment: API.OperationMethod<
   RedeployPreviewDeploymentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<RedeployPreviewDeploymentRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<RedeployPreviewDeploymentRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<RedeployPreviewDeploymentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -231,20 +277,42 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          previewDeploymentId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/previewDeployment.delete", code: 200 })),
-      ).annotate({ identifier: "DeletePreviewDeploymentRequest" });
+          applicationId: S.String,
+          branch: S.optional(S.String),
+          tag: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/previewDeployment.create", code: 200 })),
+      ).annotate({ identifier: "CreatePreviewDeploymentRequest" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "DeletePreviewDeploymentResponse",
+        identifier: "CreatePreviewDeploymentResponse",
       });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          previewDeploymentId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/previewDeployment.delete", code: 200 })),
+      ).annotate({ identifier: "DeletePreviewDeploymentRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          previewDeploymentId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/previewDeployment.deploy", code: 200 })),
+      ).annotate({ identifier: "DeployPreviewDeploymentRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -254,7 +322,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetPreviewDeploymentRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -264,7 +332,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ListPreviewDeploymentsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

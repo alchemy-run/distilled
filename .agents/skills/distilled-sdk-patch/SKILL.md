@@ -150,6 +150,19 @@ operation's `errors`:
   `zz-shape-order.patch.json` files use that to keep shape order. The
   audit reports such a file as needed with "(key order only)".
 
+**Message on a two-way connection.** Its operation carries
+`com.distilled.duplex#message` (`{ kind, type, timeout? }`) in place of
+`smithy.api#http`, and everything above works on it. `kind` is `request` (we
+ask), `notification` (we send), `event` (the peer sends) or `ask` (the peer
+asks, so callers pass a handler). To add a message, add its operation and
+shapes. A refusal has no status, so match it by `code`, `message` or `body`:
+
+```json
+{ "op": "add",
+  "path": "/shapes/com.limrun.signaling#LaunchApp/errors",
+  "value": [{ "target": "com.limrun.signaling#AppNotFound" }] }
+```
+
 **Error that any operation of the SDK can return.** This one is not a
 patch. It is declared on the service: add a class with a matcher to the
 `<Pkg>ServiceErrors` list in `packages/<pkg>/src/errors.ts`, with the
@@ -165,6 +178,13 @@ one that is present but sometimes `null` gets the package's nullable trait
 (`com.distilled.openapi#nullable` for OpenAPI packages:
 `add …/members/<name>/traits/com.distilled.openapi#nullable` with `{}`).
 Say which fields changed in the description.
+
+**Integer past 2^53.** A JSON number that large is rounded when it is read
+as a `number`. `add …/members/<name>/traits/com.distilled.openapi#bigInt`
+with `"signed"` or `"unsigned"`, on the response member and on every request
+member that sends the value back. The type becomes `bigint`, and the SDK's
+`src/traits.ts` must re-export `BigInt` from core's `trait`. Example:
+`packages/axiom/patches/v2/002-dashboard-version-bigint.patch.json`.
 
 **Secret without a sensitive mark.** `add
 …/members/<name>/traits/smithy.api#sensitive` with `{}`. Convert already

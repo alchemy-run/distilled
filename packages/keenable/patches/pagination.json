@@ -1,0 +1,36 @@
+{
+  "description": "The v2 monitor lists page in two ways (https://api.keenable.ai/openapi.json 0.1.94). By cursor: `GET /v2/monitors` (`cursor` is \"the `next_cursor` of the previous page\") and `GET /v2/monitors/{id}/deliveries/{delivery_id}` (\"follow each page's `next_cursor` until it is null\"). By the last id read: `GET /v2/monitors/{id}/deliveries` lists \"oldest first after the delivery `after` names\". That one names no page size here, because \"a response stops at `limit` deliveries or before its snippets pass 30,000 characters\": a short page is not the last one, so the traversal ends on an empty page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#MonitorsV2List/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#MonitorsV2DeliveryResults/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#MonitorsV2Deliveries/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "after",
+        "outputToken": "id",
+        "items": "data"
+      }
+    }
+  ]
+}

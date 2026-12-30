@@ -90,7 +90,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -250,31 +250,6 @@ export interface Instance {
   /** The current version of STACKIT Git deployed to the instance. */
   version: string;
 }
-export type CreateOrganizationRunnerRequestLabelsList = Array<string>;
-export interface CreateOrganizationRunnerRequest {
-  /** Project identifier. */
-  projectId: string;
-  /** Instance identifier. */
-  instanceId: string;
-  /** Organization name. */
-  org: string;
-  /** The runner's job family name. */
-  familyName?: string | undefined;
-  labels: CreateOrganizationRunnerRequestLabelsList;
-}
-export type RunnerLabelsList = Array<string>;
-/** Describes a runner associated to a STACKIT Git instance. */
-export interface Runner {
-  created_at: string;
-  /** The runner's job family name. */
-  familyName?: string | undefined;
-  id: string;
-  labels: RunnerLabelsList;
-  /** Forgejo organization name (slug, matching `Organization.name`) the runner is scoped to; omitted for global runners. Must not contain `..` or spaces. */
-  organization?: string | undefined;
-  /** The current status of the runner. */
-  status: string;
-}
 export type CreateRunnerRequestLabelsList = Array<string>;
 export interface CreateRunnerRequest {
   /** Project identifier. */
@@ -284,6 +259,19 @@ export interface CreateRunnerRequest {
   /** The runner's job family name. */
   familyName?: string | undefined;
   labels: CreateRunnerRequestLabelsList;
+}
+export type RunnerLabelsList = Array<string>;
+/** The current status of the runner. */
+export type RunnerStatus = "Reconciling" | "Active" | "Error";
+/** Describes a runner associated to a STACKIT Git instance. */
+export interface Runner {
+  created_at: string;
+  /** The runner's job family name. */
+  familyName?: string | undefined;
+  id: string;
+  labels: RunnerLabelsList;
+  /** The current status of the runner. */
+  status: RunnerStatus;
 }
 export interface CreateUserRequest {
   /** Project identifier. */
@@ -328,24 +316,11 @@ export interface DeleteInstanceRequest {
   instanceId: string;
 }
 export interface DeleteInstanceResponse {}
-export interface DeleteOrganizationRunnerRequest {
-  /** Project identifier. */
-  projectId: string;
-  /** Instance identifier. */
-  instanceId: string;
-  /** Organization name. */
-  org: string;
-  /** The UUID of the STACKIT Git Runner. */
-  runnerId: string;
-}
-export interface DeleteOrganizationRunnerResponse {}
 export interface DeleteRunnerRequest {
   /** Project identifier. */
   projectId: string;
   /** Instance identifier. */
   instanceId: string;
-  /** The UUID of the STACKIT Git Runner. */
-  runnerId: string;
 }
 export interface DeleteRunnerResponse {}
 export interface DeleteUserRequest {
@@ -357,6 +332,13 @@ export interface DeleteUserRequest {
   username: string;
 }
 export interface DeleteUserResponse {}
+export interface GetAclsRequest {
+  /** Project identifier. */
+  projectId: string;
+  /** Instance identifier. */
+  instanceId: string;
+}
+export type GetAclsResponse = Acl;
 export interface GetAuthenticationRequest {
   /** Project identifier. */
   projectId: string;
@@ -426,8 +408,6 @@ export interface GetRunnerRequest {
   projectId: string;
   /** Instance identifier. */
   instanceId: string;
-  /** The UUID of the STACKIT Git Runner. */
-  runnerId: string;
 }
 export interface GetUserRequest {
   /** Project identifier. */
@@ -551,17 +531,16 @@ export type RunnerRuntimeListItemsList = Array<RunnerRuntime>;
 export interface RunnerRuntimeList {
   items: RunnerRuntimeListItemsList;
 }
-export interface ListRunnersRequest {
+/** A list of CIDR network addresses that are allowed to access the instance. */
+export type PatchAclsPayload = Array<string>;
+export interface PatchAclsRequest {
   /** Project identifier. */
   projectId: string;
   /** Instance identifier. */
   instanceId: string;
+  body: PatchAclsPayload;
 }
-export type RunnerListItemsList = Array<Runner>;
-/** A list of STACKIT Git Runners. */
-export interface RunnerList {
-  items: RunnerListItemsList;
-}
+export type PatchAclsResponse = Acl;
 /** Group definitions mapping IdP groups to STACKIT Git teams. */
 export type PatchAuthenticationRequestGroupsList = Array<GroupDefinition>;
 export interface PatchAuthenticationRequest {
@@ -607,8 +586,6 @@ export interface PatchRunnerRequest {
   projectId: string;
   /** Instance identifier. */
   instanceId: string;
-  /** The UUID of the STACKIT Git Runner. */
-  runnerId: string;
   /** The runner's job family name. */
   familyName?: string | undefined;
   labels: PatchRunnerRequestLabelsList;
@@ -682,35 +659,17 @@ export const createInstance: API.OperationMethod<
   span: "CreateInstance",
 }));
 
-export type CreateOrganizationRunnerError = BadRequest | NotFound | Conflict | StackitOpError;
-/** Create an organization-scoped runner associated to this instance. Creates a runner scoped to a Forgejo organization within this STACKIT Git instance. */
-export const createOrganizationRunner: API.OperationMethod<
-  CreateOrganizationRunnerRequest,
-  Runner,
-  CreateOrganizationRunnerError,
-  StackitOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<CreateOrganizationRunnerRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Runner>,
-  errors: [BadRequest, NotFound, Conflict],
-  serviceErrors: StackitServiceErrors,
-  protocol: StackitProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateOrganizationRunner",
-}));
-
-export type CreateRunnerError = BadRequest | NotFound | Conflict | StackitOpError;
-/** Create the runner associated to this instance. Creates a runner associated to this STACKIT Git instance. */
+export type CreateRunnerError = BadRequest | Conflict | StackitOpError;
+/** Create the runner associated to this instance. Creates the runner associated to this STACKIT Git instance. */
 export const createRunner: API.OperationMethod<
   CreateRunnerRequest,
   Runner,
   CreateRunnerError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<CreateRunnerRequest>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateRunnerRequest>,
   output: __S(224, __c28, 0) as any as S.Schema<Runner>,
-  errors: [BadRequest, NotFound, Conflict],
+  errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
@@ -726,8 +685,8 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<User>,
+  input: __S(232, __c29, 0) as any as S.Schema<CreateUserRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<User>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -744,8 +703,8 @@ export const deleteAuthentication: API.OperationMethod<
   DeleteAuthenticationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DeleteAuthenticationRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<DeleteAuthenticationResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteAuthenticationRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteAuthenticationResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -762,32 +721,14 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<DeleteInstanceResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteInstance",
-}));
-
-export type DeleteOrganizationRunnerError = BadRequest | NotFound | StackitOpError;
-/** Delete Organization Runner. Deletes the organization-scoped runner associated to this STACKIT Git instance and destroys all associated data. */
-export const deleteOrganizationRunner: API.OperationMethod<
-  DeleteOrganizationRunnerRequest,
-  DeleteOrganizationRunnerResponse,
-  DeleteOrganizationRunnerError,
-  StackitOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteOrganizationRunnerRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<DeleteOrganizationRunnerResponse>,
-  errors: [BadRequest, NotFound],
-  serviceErrors: StackitServiceErrors,
-  protocol: StackitProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteOrganizationRunner",
 }));
 
 export type DeleteRunnerError = BadRequest | NotFound | StackitOpError;
@@ -798,8 +739,8 @@ export const deleteRunner: API.OperationMethod<
   DeleteRunnerError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteRunnerRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<DeleteRunnerResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DeleteRunnerRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteRunnerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -816,14 +757,32 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<DeleteUserResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteUser",
+}));
+
+export type GetAclsError = BadRequest | NotFound | StackitOpError;
+/** Get Instance ACLs. Retrieves the access control list rules of a STACKIT Git instance. */
+export const getAcls: API.OperationMethod<
+  GetAclsRequest,
+  GetAclsResponse,
+  GetAclsError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetAclsRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetAclsResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAcls",
 }));
 
 export type GetAuthenticationError = BadRequest | StackitOpError;
@@ -925,7 +884,7 @@ export const getUser: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<GetUserResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<GetUserResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1042,22 +1001,22 @@ export const listRunnerRuntimes: API.OperationMethod<
   span: "ListRunnerRuntimes",
 }));
 
-export type ListRunnersError = BadRequest | NotFound | StackitOpError;
-/** List Runners. Lists all STACKIT Git runners belonging to an instance. */
-export const listRunners: API.OperationMethod<
-  ListRunnersRequest,
-  RunnerList,
-  ListRunnersError,
+export type PatchAclsError = BadRequest | NotFound | StackitOpError;
+/** Patch Instance ACLs. Patches the ACL rules of a STACKIT Git instance. */
+export const patchAcls: API.OperationMethod<
+  PatchAclsRequest,
+  PatchAclsResponse,
+  PatchAclsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListRunnersRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<RunnerList>,
+  input: __S(144, __c18, 0) as any as S.Schema<PatchAclsRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<PatchAclsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListRunners",
+  span: "PatchAcls",
 }));
 
 export type PatchAuthenticationError = BadRequest | NotFound | StackitOpError;
@@ -1123,7 +1082,7 @@ export const updateUser: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<User>,
+  output: __S(240, __c30, 0) as any as S.Schema<User>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1170,45 +1129,6 @@ function __c2(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          org: S.String.pipe(T.Label()),
-          runnerId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/runners/{runnerId}",
-            code: 200,
-            baseUrl: "https://git.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOrganizationRunnerRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          instanceId: S.String.pipe(T.Label()),
-          runnerId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}",
-            code: 200,
-            baseUrl: "https://git.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRunnerRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          instanceId: S.String.pipe(T.Label()),
           username: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1219,6 +1139,32 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteUserRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          instanceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/acls",
+            code: 200,
+            baseUrl: "https://git.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetAclsRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(0, __c0, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetAclsResponse",
+      });
   }
 }
 function __c5(j: number): any {
@@ -1334,11 +1280,10 @@ function __c10(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          runnerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runner",
             code: 200,
             baseUrl: "https://git.api.stackit.cloud",
           }),
@@ -1383,7 +1328,7 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "GetUsersRequest" });
     case 1:
-      return S.Array(__S(248, __c31, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1561,23 +1506,16 @@ function __c18(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
+          body: __S(0, __c0, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners",
+            method: "PATCH",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/acls",
             code: 200,
             baseUrl: "https://git.api.stackit.cloud",
           }),
         ),
-      ).annotate({ identifier: "ListRunnersRequest" });
-    case 1:
-      return S.Array(__S(224, __c28, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(145, __c18, 1),
-        }),
-      ).annotate({ identifier: "RunnerList" });
+      ).annotate({ identifier: "PatchAclsRequest" });
   }
 }
 function __c19(j: number): any {
@@ -1637,13 +1575,12 @@ function __c21(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          runnerId: S.String.pipe(T.Label()),
           familyName: S.optional(S.String),
           labels: __S(0, __c0, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runner",
             code: 200,
             baseUrl: "https://git.api.stackit.cloud",
           }),
@@ -1807,18 +1744,17 @@ function __c27(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          org: S.String.pipe(T.Label()),
           familyName: S.optional(S.String),
           labels: __S(0, __c0, 0),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/runners",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runner",
             code: 200,
             baseUrl: "https://git.api.stackit.cloud",
           }),
         ),
-      ).annotate({ identifier: "CreateOrganizationRunnerRequest" });
+      ).annotate({ identifier: "CreateRunnerRequest" });
   }
 }
 function __c28(j: number): any {
@@ -1830,33 +1766,12 @@ function __c28(j: number): any {
           familyName: S.optional(S.String),
           id: S.String,
           labels: __S(0, __c0, 0),
-          organization: S.optional(S.String),
           status: S.String,
         }),
       ).annotate({ identifier: "Runner" });
   }
 }
 function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          instanceId: S.String.pipe(T.Label()),
-          familyName: S.optional(S.String),
-          labels: __S(0, __c0, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners",
-            code: 200,
-            baseUrl: "https://git.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "CreateRunnerRequest" });
-  }
-}
-function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1879,7 +1794,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "CreateUserRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1892,7 +1807,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1911,13 +1826,13 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAuthenticationResponse" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1933,6 +1848,24 @@ function __c34(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteInstanceRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          instanceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runner",
+            code: 200,
+            baseUrl: "https://git.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRunnerRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

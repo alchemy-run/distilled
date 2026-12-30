@@ -305,11 +305,24 @@ export interface GetUserResponse {
   /** Timestamp when the user's current password was created. For synchronized passwords, this is the time when the password was last set in the source directory. */
   passwordCreatedAt?: string | undefined;
 }
+export interface GetUserBlockRequest {
+  /** ID of the user to check. */
+  userId: string;
+}
+/** A temporary sign-in block caused by failed password attempts. */
+export interface UserBlock {
+  /** Time when the block expires. */
+  expiresAt?: string | undefined;
+}
+export interface GetUserBlockResponse {
+  /** Active sign-in block with the latest expiration time. Omitted if the user has no active blocks. */
+  userBlock?: UserBlock | undefined;
+}
 export interface ListUsersRequest {
   /** ID of the userpool to list users in. */
   userpoolId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -366,6 +379,30 @@ export interface ReactivateUserRequest {
   userId: string;
 }
 export interface ReactivateUserResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface RemoveUserBlockRequest {
+  /** ID of the user to unblock. */
+  userId: string;
+}
+export interface RemoveUserBlockResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -608,7 +645,7 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateUserRequest>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateUserRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<CreateUserResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -626,7 +663,7 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteUserRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<DeleteUserRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<DeleteUserResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -644,8 +681,8 @@ export const generatePassword: API.OperationMethod<
   GeneratePasswordError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GeneratePasswordRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<GeneratePasswordResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GeneratePasswordRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<GeneratePasswordResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -662,8 +699,8 @@ export const getSelfPasswordMetadata: API.OperationMethod<
   GetSelfPasswordMetadataError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetSelfPasswordMetadataRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<GetSelfPasswordMetadataResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetSelfPasswordMetadataRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<GetSelfPasswordMetadataResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -680,14 +717,32 @@ export const getUser: API.OperationMethod<
   GetUserError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<GetUserResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<GetUserResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetUser",
+}));
+
+export type GetUserBlockError = YandexCloudOpError;
+/** Returns the current sign-in block caused by failed password attempts for the specified user. */
+export const getUserBlock: API.OperationMethod<
+  GetUserBlockRequest,
+  GetUserBlockResponse,
+  GetUserBlockError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c18, 0) as any as S.Schema<GetUserBlockRequest>,
+  output: __S(146, __c18, 2) as any as S.Schema<GetUserBlockResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetUserBlock",
 }));
 
 export type ListUsersError = YandexCloudOpError;
@@ -700,8 +755,8 @@ export const listUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c16, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(130, __c16, 2) as any as S.Schema<ListUsersResponse>,
+    input: __S(152, __c19, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(154, __c19, 2) as any as S.Schema<ListUsersResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -726,7 +781,7 @@ export const reactivateUser: API.OperationMethod<
   ReactivateUserError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ReactivateUserRequest>,
+  input: __S(160, __c20, 0) as any as S.Schema<ReactivateUserRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<ReactivateUserResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -734,6 +789,24 @@ export const reactivateUser: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReactivateUser",
+}));
+
+export type RemoveUserBlockError = YandexCloudOpError;
+/** Removes all sign-in blocks caused by failed password attempts for the specified user and clears the user's failed attempt count. */
+export const removeUserBlock: API.OperationMethod<
+  RemoveUserBlockRequest,
+  RemoveUserBlockResponse,
+  RemoveUserBlockError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<RemoveUserBlockRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<RemoveUserBlockResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveUserBlock",
 }));
 
 export type ResolveExternalIdsError = YandexCloudOpError;
@@ -744,8 +817,8 @@ export const resolveExternalIds: API.OperationMethod<
   ResolveExternalIdsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c18, 1) as any as S.Schema<ResolveExternalIdsRequest>,
-  output: __S(148, __c18, 4) as any as S.Schema<ResolveExternalIdsResponse>,
+  input: __S(33, __c4, 1) as any as S.Schema<ResolveExternalIdsRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<ResolveExternalIdsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -762,7 +835,7 @@ export const setOthersPassword: API.OperationMethod<
   SetOthersPasswordError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<SetOthersPasswordRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<SetOthersPasswordRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<SetOthersPasswordResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -780,7 +853,7 @@ export const setOwnPassword: API.OperationMethod<
   SetOwnPasswordError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<SetOwnPasswordRequest>,
+  input: __S(48, __c6, 0) as any as S.Schema<SetOwnPasswordRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<SetOwnPasswordResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -798,7 +871,7 @@ export const setPasswordHash: API.OperationMethod<
   SetPasswordHashError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<SetPasswordHashRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<SetPasswordHashRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<SetPasswordHashResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -816,7 +889,7 @@ export const suspendUser: API.OperationMethod<
   SuspendUserError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<SuspendUserRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<SuspendUserRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<SuspendUserResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -834,7 +907,7 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<UpdateUserRequest>,
+  input: __S(72, __c9, 0) as any as S.Schema<UpdateUserRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<UpdateUserResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -883,20 +956,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -928,7 +1001,61 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
-          passwordSpec: S.optional(__S(80, __c10, 0).pipe(T.SensitiveValue({}))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organization-manager/v1/idp/users/{userId}:removeUserBlock",
+            code: 200,
+            server: "organization-manager.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "RemoveUserBlockRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          userpoolId: S.optional(S.String),
+          externalIds: S.optional(__S(32, __c4, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organization-manager/v1/idp/users:resolveExternalIds",
+            code: 200,
+            server: "organization-manager.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ResolveExternalIdsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalId: S.String.pipe(S.withDecodingDefaultKey("")),
+          userpoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          passwordCreatedAt: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ResolvedUser" });
+    case 3:
+      return S.Array(__S(34, __c4, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resolvedUsers: __S(35, __c4, 3).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "ResolveExternalIdsResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          passwordSpec: S.optional(__S(96, __c12, 0).pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -940,12 +1067,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SetOthersPasswordRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          passwordSpec: S.optional(__S(80, __c10, 0).pipe(T.SensitiveValue({}))),
+          passwordSpec: S.optional(__S(96, __c12, 0).pipe(T.SensitiveValue({}))),
           oldPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
@@ -958,13 +1085,13 @@ function __c4(j: number): any {
       ).annotate({ identifier: "SetOwnPasswordRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
-          hash: S.optional(__S(72, __c9, 0)),
+          hash: S.optional(__S(88, __c11, 0)),
           needChange: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -977,7 +1104,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "SetPasswordHashRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -996,7 +1123,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "SuspendUserRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1025,7 +1152,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1037,8 +1164,8 @@ function __c8(j: number): any {
           familyName: S.optional(S.String),
           email: S.optional(S.String),
           phoneNumber: S.optional(S.String),
-          passwordSpec: S.optional(__S(80, __c10, 0).pipe(T.SensitiveValue({}))),
-          passwordHash: S.optional(__S(72, __c9, 0).pipe(T.SensitiveValue({}))),
+          passwordSpec: S.optional(__S(96, __c12, 0).pipe(T.SensitiveValue({}))),
+          passwordHash: S.optional(__S(88, __c11, 0).pipe(T.SensitiveValue({}))),
           isActive: S.optional(S.Boolean),
           externalId: S.optional(S.String),
           companyName: S.optional(S.String),
@@ -1058,7 +1185,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateUserRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1070,18 +1197,20 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PasswordHash" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          generationProof: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          generationProof: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PasswordSpec" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1098,7 +1227,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1114,12 +1243,12 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          passwordSpec: S.optional(__S(80, __c10, 0).pipe(T.SensitiveValue({}))),
+          passwordSpec: S.optional(__S(96, __c12, 0).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GeneratePasswordResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1136,22 +1265,22 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           usedAt: S.optional(S.String),
-          ipAddress: S.String,
+          ipAddress: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PasswordMetadataPasswordUsage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("PASSWORD_TYPE_UNSPECIFIED")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
-          lastUsage: S.optional(__S(105, __c13, 1)),
+          lastUsage: S.optional(__S(121, __c15, 1)),
         }),
       ).annotate({ identifier: "GetSelfPasswordMetadataResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1168,40 +1297,69 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          userpoolId: S.String,
-          status: S.String,
-          username: S.String,
-          fullName: S.String,
-          givenName: S.String,
-          familyName: S.String,
-          email: S.String,
-          phoneNumber: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          userpoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          username: S.String.pipe(S.withDecodingDefaultKey("")),
+          fullName: S.String.pipe(S.withDecodingDefaultKey("")),
+          givenName: S.String.pipe(S.withDecodingDefaultKey("")),
+          familyName: S.String.pipe(S.withDecodingDefaultKey("")),
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          phoneNumber: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          externalId: S.String,
-          companyName: S.String,
-          department: S.String,
-          jobTitle: S.String,
-          employeeId: S.String,
+          externalId: S.String.pipe(S.withDecodingDefaultKey("")),
+          companyName: S.String.pipe(S.withDecodingDefaultKey("")),
+          department: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobTitle: S.String.pipe(S.withDecodingDefaultKey("")),
+          employeeId: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
           passwordCreatedAt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organization-manager/v1/idp/users/{userId}:getUserBlock",
+            code: 200,
+            server: "organization-manager.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetUserBlockRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserBlock" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          userBlock: S.optional(__S(145, __c18, 1)),
+        }),
+      ).annotate({ identifier: "GetUserBlockResponse" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           userpoolId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1214,17 +1372,17 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(129, __c16, 1),
-          nextPageToken: S.String,
+          users: __S(153, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1239,43 +1397,6 @@ function __c17(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ReactivateUserRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          userpoolId: S.optional(S.String),
-          externalIds: S.optional(__S(144, __c18, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organization-manager/v1/idp/users:resolveExternalIds",
-            code: 200,
-            server: "organization-manager.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ResolveExternalIdsRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String,
-          externalId: S.String,
-          userpoolId: S.String,
-          passwordCreatedAt: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ResolvedUser" });
-    case 3:
-      return S.Array(__S(146, __c18, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          resolvedUsers: __S(147, __c18, 3),
-        }),
-      ).annotate({ identifier: "ResolveExternalIdsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

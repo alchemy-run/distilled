@@ -106,9 +106,9 @@ export interface ProjectSettings {
 }
 export interface ProjectLimits {
   /** The number of units that can be spent per hour. */
-  maxUnitsPerHour?: string | undefined;
+  maxUnitsPerHour?: bigint | undefined;
   /** The number of units that can be spent on the one execution. */
-  maxUnitsPerExecution?: string | undefined;
+  maxUnitsPerExecution?: bigint | undefined;
 }
 export interface CreateProjectRequest {
   /** ID of the community to create a project in. */
@@ -230,13 +230,14 @@ export interface GetRestrictionsRequest {
   projectId: string;
 }
 export type BooleanList = Array<boolean>;
+export type LongList = Array<bigint>;
 export interface Restriction {
   /** Name of restriction. */
   name?: string | undefined;
   /** List of boolean restriction values. Empty if value type is not boolean. */
   boolValue?: BooleanList | undefined;
   /** List of long restriction values. Empty if value type is not long. */
-  longValue?: StringList | undefined;
+  longValue?: LongList | undefined;
   /** List of string restriction values. Empty if value type is not string. */
   stringValue?: StringList | undefined;
 }
@@ -269,13 +270,13 @@ export interface GetUnitBalanceRequest {
 }
 export interface GetUnitBalanceResponse {
   /** The number of units available to the project. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
 }
 export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -305,7 +306,7 @@ export interface ListProjectsRequest {
   /** ID of the community to list projects in. */
   communityId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListProjectsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListProjectsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Name pattern to filter projects that are returned. Only projects with names matching the pattern will be returned. */
@@ -443,7 +444,7 @@ export interface SetUnitBalanceRequest {
   /** ID of the project to set the unit balance for. */
   projectId: string;
   /** The number of units available to the project. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
 }
 export interface SetUnitBalanceResponse {
   /** ID of the operation. */
@@ -892,20 +893,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -948,23 +949,25 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
-          subnetId: S.optional(S.String),
-          dataProcClusterId: S.optional(S.String),
-          securityGroupIds: S.optional(__S(12, __c3, 0)),
-          earlyAccess: S.optional(S.Boolean),
-          ide: S.optional(S.String),
-          defaultFolderId: S.optional(S.String),
-          staleExecTimeoutMode: S.optional(S.String),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dataProcClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          securityGroupIds: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          earlyAccess: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          ide: S.optional(S.String).pipe(S.withDecodingDefaultKey("IDE_UNSPECIFIED")),
+          defaultFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          staleExecTimeoutMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("STALE_EXECUTION_TIMEOUT_MODE_UNSPECIFIED"),
+          ),
           vmInactivityTimeout: S.optional(S.String),
-          defaultDedicatedSpec: S.optional(S.String),
+          defaultDedicatedSpec: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProjectSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxUnitsPerHour: S.optional(S.String),
-          maxUnitsPerExecution: S.optional(S.String),
+          maxUnitsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerExecution: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ProjectLimits" });
   }
@@ -1029,7 +1032,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          restrictions: S.optional(__S(70, __c17, 2)),
+          restrictions: S.optional(__S(71, __c17, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1047,7 +1050,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          unitBalance: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1171,15 +1174,15 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c4, 0),
-          createdById: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c4, 0).pipe(S.withDecodingDefaultKey({})),
+          createdById: S.String.pipe(S.withDecodingDefaultKey("")),
           settings: S.optional(__S(17, __c4, 1)),
           limits: S.optional(__S(18, __c4, 2)),
-          communityId: S.String,
+          communityId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetProjectResponse" });
   }
@@ -1202,7 +1205,7 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restrictions: __S(70, __c17, 2),
+          restrictions: __S(71, __c17, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRestrictionsResponse" });
   }
@@ -1212,16 +1215,18 @@ function __c17(j: number): any {
     case 0:
       return S.Array(S.Boolean);
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          boolValue: S.optional(__S(68, __c17, 0)),
-          longValue: S.optional(__S(12, __c3, 0)),
-          stringValue: S.optional(__S(12, __c3, 0)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          boolValue: S.optional(__S(68, __c17, 0)).pipe(S.withDecodingDefaultKey([])),
+          longValue: S.optional(__S(69, __c17, 1)).pipe(S.withDecodingDefaultKey([])),
+          stringValue: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Restriction" });
-    case 2:
-      return S.Array(__S(69, __c17, 1));
+    case 3:
+      return S.Array(__S(70, __c17, 2));
   }
 }
 function __c18(j: number): any {
@@ -1240,8 +1245,8 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          valueType: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          valueType: S.String.pipe(S.withDecodingDefaultKey("RESTRICTION_VALUE_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RestrictionMeta" });
     case 2:
@@ -1249,7 +1254,7 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          restrictionsMeta: __S(74, __c18, 2),
+          restrictionsMeta: __S(74, __c18, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRestrictionsMetaResponse" });
   }
@@ -1272,7 +1277,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unitBalance: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetUnitBalanceResponse" });
   }
@@ -1283,7 +1288,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1297,8 +1302,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(84, __c21, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(84, __c21, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1314,16 +1319,16 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(88, __c22, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1334,7 +1339,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           communityId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectNamePattern: S.optional(S.String.pipe(T.Query())),
           ownedById: S.optional(S.String.pipe(T.Query())),
@@ -1352,8 +1357,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(93, __c23, 1),
-          nextPageToken: S.String,
+          projects: __S(93, __c23, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListProjectsResponse" });
   }

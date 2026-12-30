@@ -3,7 +3,7 @@
 A git mirror of the [Clowder](https://github.com/clowder-run/clowder) API's OpenAPI spec, reduced to exactly the file the
 [`@distilled.cloud/clowder`](https://github.com/alchemy-run/distilled) generator reads:
 
-- `specs/openapi.json` — `apps/docs/openapi-v1.json`
+- `specs/openapi.json` — `apps/site/openapi-v1.json`
 
 Nothing else from `clowder-run/clowder` is mirrored, so this repository stays small
 enough to use as a git submodule — the upstream repository is never cloned.

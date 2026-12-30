@@ -1,0 +1,17 @@
+{
+  "description": "The spec marks `adjust_mark_price` and `halts_trading` as required on corporate action terms, but the live API omits them. On 2026-12-29 `GET /margin/corporate_actions` answered 200 with `\"cash\":{\"cash_per_contract\":\"0.0320\",\"cash_per_share\":\"1.6000\",\"ex_date\":\"2026-12-24\"}`, and no cash notice in the response had either field. The response held no stock split; `halts_trading` on the split terms arrived in the same spec update, so it is optional too.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.kalshi.perps#MarginCorporateActionCashTerms/members/adjust_mark_price/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.kalshi.perps#MarginCorporateActionCashTerms/members/halts_trading/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.kalshi.perps#MarginCorporateActionSplitTerms/members/halts_trading/traits/smithy.api#required"
+    }
+  ]
+}

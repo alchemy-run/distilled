@@ -94,7 +94,7 @@ export class Gone
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 410 }],
   )
 {
@@ -113,7 +113,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -127,6 +127,7 @@ export interface AddFactoryPlanCollaboratorRequest {
   /** The id. */
   id: string;
   github_login?: string | null | undefined;
+  should_include_sub_plans?: boolean | null | undefined;
   user_id?: string | null | undefined;
 }
 export interface AddFactoryPlanCollaboratorResponseDataAttributesVcsItem {
@@ -965,7 +966,10 @@ export type CreateFactoryEnvironmentResponseDataReferencesUser =
 export interface CreateFactoryEnvironmentResponseDataReferences {
   factory_factory: AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory;
   org: AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory;
-  sidecar_snapshot: AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory;
+  sidecar_snapshot?:
+    | AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory
+    | null
+    | undefined;
   user: AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory;
 }
 export interface CreateFactoryEnvironmentResponseData {
@@ -1116,6 +1120,7 @@ export interface CreateFactoryPlanRequestDataAttributes {
   base?: string | null | undefined;
   engine_version?: number | null | undefined;
   is_using_engine?: boolean | null | undefined;
+  surface?: string | null | undefined;
   text: string;
   title: string;
   vcs?: CreateFactoryPlanRequestDataAttributesVcsList | null | undefined;
@@ -5453,6 +5458,7 @@ export interface ReleaseFactoryFlowResponse {
 export interface RemoveFactoryPlanCollaboratorRequest {
   /** The id. */
   id: string;
+  should_include_sub_plans?: boolean | null | undefined;
   user_id: string;
 }
 export type RemoveFactoryPlanCollaboratorResponseDataAttributesVcsItem =
@@ -6887,7 +6893,7 @@ export interface Error400Body {
   error: Error;
 }
 export type AddFactoryPlanCollaboratorError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Makes a user a collaborator of a plan. The plan's creator stays its owner. It answers 200 with the plan, as getting a plan does, and changes nothing in its flow. Only the plan's creator or a collaborator may; 403 otherwise. The body names the user by user_id or by github_login, exactly one; a body with any other member is a bad request. A login is the GitHub account's, in any case, and resolves to the CircleCI user linked to that account. Adding a user who is a collaborator already succeeds and leaves the collaborators as they are. Adding the plan's creator is a bad request. A user_id that is no UUID is a bad request, and so is one whose user cannot view the plan's org (view-org), or a plan that has no org. A github_login of the wrong shape is a bad request. A login that names no GitHub user, no linked CircleCI user, or a user who cannot view the plan's org is one bad request, whichever it is. A failure to look up the user or their permissions is a 500. A plan that does not exist, or is deleted, is not found. */
+/** Makes a user a collaborator of a plan. The plan's creator stays its owner. It answers 200 with the plan, as getting a plan does, and changes nothing in its flow. Only the plan's creator or a collaborator may; 403 otherwise. The body names the user by user_id or by github_login, exactly one, and optionally should_include_sub_plans, a boolean that is accepted and does not change the request yet; a body with any other member is a bad request. A login is the GitHub account's, in any case, and resolves to the CircleCI user linked to that account. Adding a user who is a collaborator already succeeds and leaves the collaborators as they are. Adding the plan's creator is a bad request. A user_id that is no UUID is a bad request, and so is one whose user cannot view the plan's org (view-org), or a plan that has no org. A github_login of the wrong shape is a bad request. A login that names no GitHub user, no linked CircleCI user, or a user who cannot view the plan's org is one bad request, whichever it is. A failure to look up the user or their permissions is a 500. A plan that does not exist, or is deleted, is not found. */
 export const addFactoryPlanCollaborator: API.OperationMethod<
   AddFactoryPlanCollaboratorRequest,
   AddFactoryPlanCollaboratorResponse,
@@ -7127,7 +7133,7 @@ export const claimFactoryFlow: API.OperationMethod<
 }));
 
 export type ClaimFactoryFlowOnSidecarError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Asks for the flow to be claimed by its plan's sidecar. The sidecar is created for the caller, once, and its daemon claims the flow on its next poll. id is the plan ID of the flow. The body may be empty; its optional environment_id names an environment of the plan's factory to create the sidecar from, its snapshot; with none it is created from the default sidecar image. An unknown member is a bad request. An environment that does not exist or that is of another factory is not found, of type environment_not_found. Once the plan has a sidecar, or while one is being created, naming an environment other than the one it is made from is a conflict, of type sidecar_environment_mismatch; naming none claims it whatever it is made from. A failed permissions check is a 500, and no sidecar is asked for. It answers 200 with the flow, as getting a flow serves it, its is_sidecar_claim_requested true, a repeat press included; a later claim by any worker clears it. A press on a flow held by its sidecar, one its own sidecar's worker claims, live or not, changes nothing and answers 204 with no body, as such a flow is already on its sidecar; a client reads the flow with getting a flow. A flow whose plan the caller neither created nor collaborates on (as a collaborator who can view its org), or that does not exist, whose plan has no factory, or whose factory's org is not allowed or the caller cannot view, is not found, of type flow_not_found, with or without environment_id. A flow that has ended is a conflict, of type flow_ended; a flow a worker claims, of type flow_claimed; any other refusal is a conflict. A claim held by a worker that stopped recording heartbeats, so it counts as gone, is released first, unless the flow is held by its sidecar. A plan whose sidecar no longer exists gets a new one. */
+/** Asks for the flow to be claimed by its plan's sidecar. The sidecar is created for the caller, once, and its daemon claims the flow on its next poll. id is the plan ID of the flow. The body may be empty; its optional environment_id names an environment of the plan's factory to create the sidecar from, its snapshot, or the default sidecar image when the environment has no snapshot; with no environment it is created from the default sidecar image. An unknown member is a bad request. An environment that does not exist or that is of another factory is not found, of type environment_not_found. Once the plan has a sidecar, or while one is being created, naming an environment other than the one it is made from is a conflict, of type sidecar_environment_mismatch; naming none claims it whatever it is made from. A failed permissions check is a 500, and no sidecar is asked for. It answers 200 with the flow, as getting a flow serves it, its is_sidecar_claim_requested true, a repeat press included; a later claim by any worker clears it. A press on a flow held by its sidecar, one its own sidecar's worker claims, live or not, changes nothing and answers 204 with no body, as such a flow is already on its sidecar; a client reads the flow with getting a flow. A flow whose plan the caller neither created nor collaborates on (as a collaborator who can view its org), or that does not exist, whose plan has no factory, or whose factory's org is not allowed or the caller cannot view, is not found, of type flow_not_found, with or without environment_id. A flow that has ended is a conflict, of type flow_ended; a flow a worker claims, of type flow_claimed; any other refusal is a conflict. A claim held by a worker that stopped recording heartbeats, so it counts as gone, is released first, unless the flow is held by its sidecar. A plan whose sidecar no longer exists gets a new one. */
 export const claimFactoryFlowOnSidecar: API.OperationMethod<
   ClaimFactoryFlowOnSidecarRequest,
   ClaimFactoryFlowOnSidecarResponse,
@@ -7271,7 +7277,7 @@ export const createFactoryBlueprint: API.OperationMethod<
 }));
 
 export type CreateFactoryCheckRunError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Stores a finished check run in an org. The run is created in references.org, of the repo vcs names, and anyone who can view the org can read it until it expires. A rerun of a key and name is a new run. An optional references.factory_flow names the flow the run ran as part of; it is stored as given, with no check that the flow exists, and absent or null is none. An optional commit_sha names the commit the run checked, a full lowercase SHA of 40 or 64 hex characters; absent or null is none. A missing or zero org, a zero or malformed flow, an empty or malformed commit_sha, a missing or bad vcs, any other reference and any unknown member are a 400, as is any other invalid run, such as one with no outcome. An org that is not allowed, or that the caller cannot view, is a 404. A failed permissions check is a 500. Nothing is stored on a refusal. */
+/** Stores a finished check run in an org. The run is created in references.org, of the repo vcs names, and anyone who can view the org can read it until it expires. A rerun of a key and name is a new run. An optional references.factory_flow names the flow the run ran as: it must be a plan in references.org, and a flow that does not exist, that the caller cannot view, that is in another org, or whose plan has no org is a 404, as an unknown object is. Absent or null is no flow. An optional commit_sha names the commit the run checked, a full lowercase SHA of 40 or 64 hex characters; absent or null is none. A missing or zero org, a zero or malformed flow, an empty or malformed commit_sha, a missing or bad vcs, any other reference and any unknown member are a 400, as is any other invalid run, such as one with no outcome. An org that is not allowed, or that the caller cannot view, is a 404. A failed permissions check is a 500. Nothing is stored on a refusal. */
 export const createFactoryCheckRun: API.OperationMethod<
   CreateFactoryCheckRunRequest,
   CreateFactoryCheckRunResponse,
@@ -7371,7 +7377,7 @@ export const createFactoryFactory: API.OperationMethod<
 }));
 
 export type CreateFactoryPlanError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Creates a plan, optionally under a parent plan. The plan starts in init, with its flow, on a branch named for its title, and is created by the caller. Its text is text, or, when text is empty or only whitespace, the plan skeleton headed by its title. A parent that is not a plan is not found. Its target is vcs, the GitHub repositories it is built in, each among its parent's, and base, the branch its work starts from and its PR merges into; both are optional, and an empty base is the repository's default branch. A bad vcs entry, or a repo its parent lacks, is a bad request. engine_version and is_using_engine are accepted only as 2 and true, and ignored: every plan runs on the one engine. engine_version 1, or is_using_engine false, asks for the old engine and is a bad request telling the user to upgrade factory; engine_version is checked first. Any other engine_version, a non-number or a non-boolean is a bad request. factory_blueprint, a reference to a stored blueprint by ID, is the blueprint the plan's flow follows: the flow keeps the blueprint's current revision. Absent, a top-level plan follows default and a sub-plan its parent's. An ID that is no blueprint, or is another kind of entity, is not found; a malformed ID, or a sub-plan's that differs from its parent's, is a bad request. A refusal leaves no plan. factory_factory, a reference to a factory by ID, is the factory the plan is attributed to: the plan's org_id is the factory's org, never a value the client sends. The reference is one object, {"id": \<uuid>}; null is the same as absent. An ID that is not a UUID or is the zero UUID, a reference that is an array or a bare value, and an unknown member of the object are a bad request. A factory that does not exist, or whose org is not allowed or that the caller cannot view, is not found, one answer for all three. A sub-plan takes its parent's factory; one that names another, or that names one under a parent with none, is a bad request. A failed permissions check is a 500. A refusal leaves no plan. The plan served, created or read, has factory_factory and org references, absent for a plan with no factory. A top-level plan that names no factory takes a default, so every new plan has an org. When the caller can view exactly one allowed org, the default is that org's configured default factory; an org with none configured takes its only factory. It is a bad request, naming factory_factory as the way out, when the caller views none or several of the allowed orgs, when the org has no factory or several and no configured default, or when the configured default no longer exists. A sub-plan never takes the default, so a sub-plan of a plan made before factories stays unattributed. An unknown member of the envelope, data, attributes, vcs, or a factory_plans entity's id/rel level is a bad request. Members inside a factory_plans entity's attributes are not checked. */
+/** Creates a plan, optionally under a parent plan. The plan starts in init, with its flow, on a branch named for its title, and is created by the caller. Its text is text, or, when text is empty or only whitespace, the plan skeleton headed by its title. A parent that is not a plan is not found. A sub-plan starts with its parent's collaborators and its parent's creator, without its own creator. Its target is vcs, the GitHub repositories it is built in, each among its parent's, and base, the branch its work starts from and its PR merges into; both are optional, and an empty base is the repository's default branch. A bad vcs entry, or a repo its parent lacks, is a bad request. engine_version and is_using_engine are accepted only as 2 and true, and ignored: every plan runs on the one engine. engine_version 1, or is_using_engine false, asks for the old engine and is a bad request telling the user to upgrade factory; engine_version is checked first. Any other engine_version, a non-number or a non-boolean is a bad request. factory_blueprint, a reference to a stored blueprint by ID, is the blueprint the plan's flow follows: the flow keeps the blueprint's current revision. Absent, a top-level plan follows default and a sub-plan its parent's. An ID that is no blueprint, or is another kind of entity, is not found; a malformed ID, or a sub-plan's that differs from its parent's, is a bad request. A refusal leaves no plan. factory_factory, a reference to a factory by ID, is the factory the plan is attributed to: the plan's org_id is the factory's org, never a value the client sends. The reference is one object, {"id": \<uuid>}; null is the same as absent. An ID that is not a UUID or is the zero UUID, a reference that is an array or a bare value, and an unknown member of the object are a bad request. A factory that does not exist, or whose org is not allowed or that the caller cannot view, is not found, one answer for all three. A sub-plan takes its parent's factory; one that names another, or that names one under a parent with none, is a bad request. A failed permissions check is a 500. A refusal leaves no plan. The plan served, created or read, has factory_factory and org references, absent for a plan with no factory. A top-level plan that names no factory takes a default, so every new plan has an org. When the caller can view exactly one allowed org, the default is that org's configured default factory; an org with none configured takes its only factory. It is a bad request, naming factory_factory as the way out, when the caller views none or several of the allowed orgs, when the org has no factory or several and no configured default, or when the configured default no longer exists. A sub-plan never takes the default, so a sub-plan of a plan made before factories stays unattributed. surface, optional, is where the plan is created from: chunk_cli, factory_bot, circleci_web or claude_code_plugin. Any other value is a bad request. It is recorded for usage telemetry and is not served back. An unknown member of the envelope, data, attributes, vcs, or a factory_plans entity's id/rel level is a bad request. Members inside a factory_plans entity's attributes are not checked. */
 export const createFactoryPlan: API.OperationMethod<
   CreateFactoryPlanRequest,
   CreateFactoryPlanResponse,
@@ -8322,7 +8328,7 @@ export const getFactoryCheckRun: API.OperationMethod<
 }));
 
 export type GetFactoryCommentError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns a comment from the plan that holds it. */
+/** Returns a comment from the plan that holds it. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryComment: API.OperationMethod<
   GetFactoryCommentRequest,
   GetFactoryCommentResponse,
@@ -8340,7 +8346,7 @@ export const getFactoryComment: API.OperationMethod<
 }));
 
 export type GetFactoryCommentBodyError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns a comment's body. */
+/** Returns a comment's body. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryCommentBody: API.OperationMethod<
   GetFactoryCommentBodyRequest,
   GetFactoryCommentBodyResponse,
@@ -8358,7 +8364,7 @@ export const getFactoryCommentBody: API.OperationMethod<
 }));
 
 export type GetFactoryEnvironmentError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Serves one environment. An environment that does not exist, or whose org is not allowed or that the caller cannot view, is a 404, one answer for all, and so is the id of an entity that is not an environment; an id that is not a UUID is a 400. A failed permissions check is a 500. */
+/** Serves one environment. An environment that does not exist, or whose org is not allowed or that the caller cannot view, is a 404, one answer for all, and so is the id of an entity that is not an environment; an id that is not a UUID is a 400. A failed permissions check is a 500. references.sidecar_snapshot is omitted when the environment has no snapshot. */
 export const getFactoryEnvironment: API.OperationMethod<
   GetFactoryEnvironmentRequest,
   GetFactoryEnvironmentResponse,
@@ -8412,7 +8418,7 @@ export const getFactoryFactory: API.OperationMethod<
 }));
 
 export type GetFactoryFlowError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns a flow. run references the pipeline run in which the flow's merge failed to deploy, with rel failed_deploy; it is absent unless the flow is in deploy and a deploy failed. factory_worker references the worker that claims it, with its headless reports of this flow and the kind of its sessions that list it, as listing flows does. factory_factory references the flow's plan's factory and org its plan's org, each only when the plan has one: a plan made before factories has neither, and a sub-plan has its parent's. user references who created the flow. factory_plans references its plan's parent, as listing flows does. is_sidecar_claim_requested is true while a press of claim-on-sidecar waits for the plan's sidecar to claim the flow; any worker's claim clears it. sidecar_instance references the plan's sidecar, once it is created, as listing flows does. id is the plan ID of the flow, whoever holds it. A plan with no flow, an id that is no plan, or a plan deleted while its flow is read, is not found. title is the flow's plan's title, priority its plan's priority, and updated_at when the flow last changed, RFC 3339 in UTC: when it was created, or a task, state or event last changed it. next is every possible action or hold available once the flow's pending events have applied, in order, and who takes it: actor is human, session, daemon, blockers or sub-plans; at most one of event, task_category and action (what the human does outside factory, merge-pr) is set, none for blockers and sub-plans; input is the input a human event sets (the event's own name, end included), absent for any other entry; is_dispatched is true when that task is the flow's outstanding one; is_required is true for the entries one of which must happen for the flow to move on; due_at is when the daemon's next check of the base is due; reason says what the entry does and why it is listed. It is empty once the flow ended. waiting_on is who the flow waits on: the actor of its task entry, else blockers or sub-plans, else human for a required human entry, else daemon for a required timed read; waiting_on_why joins the reasons of the entries it came from. Both are absent once the flow ended. progress is how far the flow is along, computed as next is, once its pending events have applied: summary is one line of the work under way right now, absent when none is; the counts behind it are each absent where they do not apply. It is absent once the flow ended. phase is received until the plan is prioritized, started while its flow runs, ended once it ends; outcome, once ended, is merged, completed, canceled, rejected or duplicated. active_blocker_count is how many of its blockers have not reached their until; listing its blockers lists each hold, with its is_active. active_blocking_count is how many plans it blocks whose flow has not ended and whose block it has not released: it has not reached that block's until. */
+/** Returns a flow. run references the pipeline run in which the flow's merge failed to deploy, with rel failed_deploy; it is absent unless the flow is in deploy and a deploy failed. factory_worker references the worker that claims it, with its headless reports of this flow and the kind of its sessions that list it, as listing flows does. factory_factory references the flow's plan's factory and org its plan's org, each only when the plan has one: a plan made before factories has neither, and a sub-plan has its parent's. user references who created the flow. factory_plans references its plan's parent, as listing flows does. is_sidecar_claim_requested is true while a press of claim-on-sidecar waits for the plan's sidecar to claim the flow; any worker's claim clears it. sidecar_instance references the plan's sidecar, once it is created, as listing flows does. id is the plan ID of the flow, whoever holds it. A plan with no flow, an id that is no plan, or a plan deleted while its flow is read, is not found. title is the flow's plan's title, priority its plan's priority, and updated_at when the flow last changed, RFC 3339 in UTC: when it was created, or a task, state or event last changed it. next is every possible action or hold available once the flow's pending events have applied, in order, and who takes it: actor is human, session, daemon, blockers or sub-plans; at most one of event, task_category and action (what the human does outside factory, merge-pr) is set, none for blockers and sub-plans; input is the input a human event sets (the event's own name, end included), absent for any other entry; is_dispatched is true when that task is the flow's outstanding one; is_required is true for the entries one of which must happen for the flow to move on; due_at is when the daemon's next check of the base is due; reason says what the entry does and why it is listed. It is empty once the flow ended. waiting_on is who the flow waits on: the actor of its task entry, else blockers or sub-plans, else human for a required human entry, else daemon for a required timed read; waiting_on_why joins the reasons of the entries it came from. Both are absent once the flow ended. progress is how far the flow is along, computed as next is, once its pending events have applied: summary is one line of the work under way right now, absent when none is; the counts behind it are each absent where they do not apply. It is absent once the flow ended. phase is received until the plan is prioritized, started while its flow runs, ended once it ends; outcome, once ended, is merged, completed, canceled, rejected or duplicated. active_blocker_count is how many of its blockers have not reached their until; listing its blockers lists each hold, with its is_active. active_blocking_count is how many plans it blocks whose flow has not ended and whose block it has not released: it has not reached that block's until. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryFlow: API.OperationMethod<
   GetFactoryFlowRequest,
   GetFactoryFlowResponse,
@@ -8430,7 +8436,7 @@ export const getFactoryFlow: API.OperationMethod<
 }));
 
 export type GetFactoryFlowDiffError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns the unified diff of a flow's PR, as GitHub serves it. id is the plan ID of the flow, whoever holds it. A plan with no flow, an id that is no plan, or a flow with no PR yet, is not found. A PR GitHub will not diff because it is too large is a bad request, of type diff_too_large. GitHub failing to serve the diff for any other reason is a bad gateway. */
+/** Returns the unified diff of a flow's PR, as GitHub serves it. id is the plan ID of the flow, whoever holds it. A plan with no flow, an id that is no plan, or a flow with no PR yet, is not found. A PR GitHub will not diff because it is too large is a bad request, of type diff_too_large. GitHub failing to serve the diff for any other reason is a bad gateway. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryFlowDiff: API.OperationMethod<
   GetFactoryFlowDiffRequest,
   GetFactoryFlowDiffResponse,
@@ -8448,7 +8454,7 @@ export const getFactoryFlowDiff: API.OperationMethod<
 }));
 
 export type GetFactoryPlanError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns a plan. */
+/** Returns a plan. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryPlan: API.OperationMethod<
   GetFactoryPlanRequest,
   GetFactoryPlanResponse,
@@ -8466,7 +8472,7 @@ export const getFactoryPlan: API.OperationMethod<
 }));
 
 export type GetFactoryPlanRevisionError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns one revision of a plan, with its text. An ID that is no plan revision's, such as a plan's, is not found. */
+/** Returns one revision of a plan, with its text. An ID that is no plan revision's, such as a plan's, is not found. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryPlanRevision: API.OperationMethod<
   GetFactoryPlanRevisionRequest,
   GetFactoryPlanRevisionResponse,
@@ -8488,7 +8494,7 @@ export type GetFactoryPlanStructuredContentError =
   | Forbidden
   | NotFound
   | CircleCIOpError;
-/** Returns a plan's sections, the units of 5. Units and the questions of 3. Open Questions. */
+/** Returns a plan's sections, the units of 5. Units and the questions of 3. Open Questions. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryPlanStructuredContent: API.OperationMethod<
   GetFactoryPlanStructuredContentRequest,
   GetFactoryPlanStructuredContentResponse,
@@ -8506,7 +8512,7 @@ export const getFactoryPlanStructuredContent: API.OperationMethod<
 }));
 
 export type GetFactoryPlanTextError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Returns a plan's text. The ETag is the ID of the revision holding that text, the plan's plan-revisions entry; none when no revision holds it yet. */
+/** Returns a plan's text. The ETag is the ID of the revision holding that text, the plan's plan-revisions entry; none when no revision holds it yet. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const getFactoryPlanText: API.OperationMethod<
   GetFactoryPlanTextRequest,
   GetFactoryPlanTextResponse,
@@ -9535,7 +9541,7 @@ export const listFactoryComments: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListFactoryEnvironmentsError = BadRequest | Forbidden | CircleCIOpError;
-/** Lists a factory's environments, newest first. filter[factory_id] is the factory's UUID, and required. A factory that does not exist, whose org is not allowed or that the caller cannot view, or that has no environments lists none, with a 200 and no next cursor, never a 404. page[cursor] is the next cursor of the page before. A missing filter, a filter that is not a UUID, a limit out of range and a cursor that is not one are a 400. A failed permissions check is a 500. */
+/** Lists a factory's environments, newest first. filter[factory_id] is the factory's UUID, and required. A factory that does not exist, whose org is not allowed or that the caller cannot view, or that has no environments lists none, with a 200 and no next cursor, never a 404. page[cursor] is the next cursor of the page before. A missing filter, a filter that is not a UUID, a limit out of range and a cursor that is not one are a 400. A failed permissions check is a 500. references.sidecar_snapshot is omitted from an environment that has no snapshot. */
 export const listFactoryEnvironments: API.PaginatedOperationMethod<
   ListFactoryEnvironmentsRequest,
   ListFactoryEnvironmentsResponse,
@@ -9593,7 +9599,7 @@ export const listFactoryFactories: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListFactoryFlowBlockersError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Lists the plans blocking a flow's plan, oldest first. Each has its own flow's flow state, whoever holds that flow. id is the plan ID of the flow, whoever holds it. A plan with no flow, or an id that is no plan, is not found. A blocker with no flow has no state. blocks is one item per hold, in flow order of at, as the plan's blockers resource serves it. A hold's is_active is true until the blocker's flow reaches that hold's until; a blocker with no flow, or no state, is active. phase and outcome are as a flow serves them; see getting a flow. references.run is the pipeline run in which the blocker's merge failed to deploy, with rel failed_deploy; it is absent unless the blocker is in deploy and a deploy failed. */
+/** Lists the plans blocking a flow's plan, oldest first. Each has its own flow's flow state, whoever holds that flow. id is the plan ID of the flow, whoever holds it. A plan with no flow, or an id that is no plan, is not found. A blocker with no flow has no state. blocks is one item per hold, in flow order of at, as the plan's blockers resource serves it. A hold's is_active is true until the blocker's flow reaches that hold's until; a blocker with no flow, or no state, is active. phase and outcome are as a flow serves them; see getting a flow. references.run is the pipeline run in which the blocker's merge failed to deploy, with rel failed_deploy; it is absent unless the blocker is in deploy and a deploy failed. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const listFactoryFlowBlockers: API.OperationMethod<
   ListFactoryFlowBlockersRequest,
   ListFactoryFlowBlockersResponse,
@@ -9640,7 +9646,7 @@ export const listFactoryFlows: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListFactoryPlanBlockersError = BadRequest | Forbidden | NotFound | CircleCIOpError;
-/** Lists the plans blocking a plan, whatever their flow state, oldest first. blocks is one item per hold, in flow order of at. at is planning, build or integrate; until is building, integrating, merged or deployed. is_active is true until the blocker's flow reaches until; a blocker with no flow is active. */
+/** Lists the plans blocking a plan, whatever their flow state, oldest first. blocks is one item per hold, in flow order of at. at is planning, build or integrate; until is building, integrating, merged or deployed. is_active is true until the blocker's flow reaches until; a blocker with no flow is active. A caller who cannot view the plan's org gets the 404 a missing resource gets. */
 export const listFactoryPlanBlockers: API.OperationMethod<
   ListFactoryPlanBlockersRequest,
   ListFactoryPlanBlockersResponse,
@@ -10719,7 +10725,7 @@ export type RemoveFactoryPlanCollaboratorError =
   | Forbidden
   | NotFound
   | CircleCIOpError;
-/** Removes a user from a plan's collaborators. It answers 200 with the plan, as getting a plan does, and changes nothing in its flow. Only the plan's creator or a collaborator may, a collaborator themselves included; 403 otherwise. Removing a user who is not a collaborator succeeds and leaves the collaborators as they are, and so does removing the plan's creator, who is not in the list. A user_id that is no UUID, or none, is a bad request, and so is a body with any member but user_id. A plan that does not exist, or is deleted, is not found. A removed collaborator's comments stay as they are. */
+/** Removes a user from a plan's collaborators. It answers 200 with the plan, as getting a plan does, and changes nothing in its flow. Only the plan's creator or a collaborator may, a collaborator themselves included; 403 otherwise. Removing a user who is not a collaborator succeeds and leaves the collaborators as they are, and so does removing the plan's creator, who is not in the list. A user_id that is no UUID, or none, is a bad request, and so is a body with any member other than user_id and should_include_sub_plans. should_include_sub_plans, an optional boolean, is accepted and does not change the request yet. A plan that does not exist, or is deleted, is not found. A removed collaborator's comments stay as they are. */
 export const removeFactoryPlanCollaborator: API.OperationMethod<
   RemoveFactoryPlanCollaboratorRequest,
   RemoveFactoryPlanCollaboratorResponse,
@@ -14601,6 +14607,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          should_include_sub_plans: S.optional(S.NullOr(S.Boolean)),
           user_id: S.String,
         }).pipe(
           T.Http({
@@ -15948,7 +15955,7 @@ function __c202(j: number): any {
         S.Struct({
           factory_factory: __S(4096, __c256, 0),
           org: __S(4096, __c256, 0),
-          sidecar_snapshot: __S(4096, __c256, 0),
+          sidecar_snapshot: S.optional(S.NullOr(__S(4096, __c256, 0))),
           user: __S(4096, __c256, 0),
         }),
       ).annotate({ identifier: "CreateFactoryEnvironmentResponseDataReferences" });
@@ -16162,6 +16169,7 @@ function __c210(j: number): any {
           base: S.optional(S.NullOr(S.String)),
           engine_version: S.optional(S.NullOr(S.Number)),
           is_using_engine: S.optional(S.NullOr(S.Boolean)),
+          surface: S.optional(S.NullOr(S.String)),
           text: S.String,
           title: S.String,
           vcs: S.optional(S.NullOr(__S(4144, __c259, 0))),
@@ -17197,6 +17205,7 @@ function __c255(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           github_login: S.optional(S.NullOr(S.String)),
+          should_include_sub_plans: S.optional(S.NullOr(S.Boolean)),
           user_id: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v3/factory/plans/{id}/add-collaborator", code: 200 }),
