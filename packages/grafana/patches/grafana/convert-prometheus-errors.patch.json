@@ -1,0 +1,47 @@
+{
+  "description": "Prometheus rule import errors the spec leaves out, observed on Grafana 13.4.0 (OSS) on 2026-12-18 and rechecked on 2026-12-20, the same on `/api/convert/prometheus/config/v1/rules/...` and on its Cortex alias `/api/convert/api/prom/rules/...`. `POST .../rules/{NamespaceTitle}` lists no 400 or 404, but answers 400 `{\"statusCode\":400,\"messageId\":\"alerting.prometheusRuleGroupInvalid\",\"message\":\"rule group name must not be empty\"}` for a group without a name, 400 `alerting.datasourceUIDHeaderMissing` without `X-Grafana-Alerting-Datasource-UID`, 404 `{\"message\":\"failed to get datasource: data source not found\"}` for an unknown data source, and 404 for an unknown `X-Grafana-Alerting-Folder-UID`. `DELETE .../rules/{NamespaceTitle}/{Group}` answers 404 with no body for a missing group or namespace. Both get the model's classes for these statuses.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroup/errors/-",
+      "value": {
+        "target": "com.grafana.api#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusPostRuleGroup/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusDeleteRuleGroup/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroup/errors/-",
+      "value": {
+        "target": "com.grafana.api#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexPostRuleGroup/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#RouteConvertPrometheusCortexDeleteRuleGroup/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    }
+  ]
+}
