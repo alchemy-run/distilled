@@ -643,6 +643,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -672,6 +673,7 @@ export interface ActorProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;
@@ -948,7 +950,7 @@ export interface FeedPostView {
   repostCount?: number | undefined;
   likeCount?: number | undefined;
   quoteCount?: number | undefined;
-  /** Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. Counts less than 100 are omitted. */
+  /** Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. */
   viewCount?: number | undefined;
   indexedAt: string;
   /** Present if the post has been edited. Timestamp when the version of the post in this view was indexed. indexedAt is unchanged by edits. */
@@ -1736,6 +1738,7 @@ function __c6(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(195, __c6, 3)),
           viewer: S.optional(__S(203, __c6, 11)),
           labels: S.optional(__S(198, __c6, 6)),
@@ -1754,6 +1757,7 @@ function __c6(j: number): any {
           pronouns: S.optional(S.String),
           description: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(195, __c6, 3)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
