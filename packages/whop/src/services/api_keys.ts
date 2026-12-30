@@ -257,7 +257,8 @@ export type CreateApiKeyRequestApiVersionDate =
   | "2026-12-19"
   | "2026-12-22"
   | "2026-12-22-1"
-  | "2026-12-23";
+  | "2026-12-23"
+  | "2026-12-25";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type CreateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -275,7 +276,7 @@ export interface CreateApiKeyRequestPermissionsStatementsItem {
 /** Explicit permission statements. Required unless `system_role` is set. */
 export type CreateApiKeyRequestPermissionsStatementsList =
   Array<CreateApiKeyRequestPermissionsStatementsItem>;
-/** A system role to inherit permissions from. Only Account API keys can use a system role. */
+/** A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`. */
 export type CreateApiKeyRequestPermissionsSystemRole =
   | "owner"
   | "admin"
@@ -286,7 +287,7 @@ export type CreateApiKeyRequestPermissionsSystemRole =
 export interface CreateApiKeyRequestPermissions {
   /** Explicit permission statements. Required unless `system_role` is set. */
   statements?: CreateApiKeyRequestPermissionsStatementsList | undefined;
-  /** A system role to inherit permissions from. Only Account API keys can use a system role. */
+  /** A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`. */
   system_role?: CreateApiKeyRequestPermissionsSystemRole | (string & {}) | null | undefined;
 }
 /** The type of resource that will own this API key. */
@@ -463,7 +464,8 @@ export type ApiKeyApiVersionDate =
   | "2026-12-19"
   | "2026-12-22"
   | "2026-12-22-1"
-  | "2026-12-23";
+  | "2026-12-23"
+  | "2026-12-25";
 export interface ApiKeyGrantAction {
   /** The permission action's identifier, for example `company:basic:read`. */
   action: string;
@@ -751,7 +753,8 @@ export type UpdateApiKeyRequestApiVersionDate =
   | "2026-12-19"
   | "2026-12-22"
   | "2026-12-22-1"
-  | "2026-12-23";
+  | "2026-12-23"
+  | "2026-12-25";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type UpdateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -769,7 +772,7 @@ export interface UpdateApiKeyRequestPermissionsStatementsItem {
 /** Explicit permission statements. Required unless `system_role` is set. */
 export type UpdateApiKeyRequestPermissionsStatementsList =
   Array<UpdateApiKeyRequestPermissionsStatementsItem>;
-/** A system role to inherit permissions from. Only Account API keys can use a system role. */
+/** A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`. */
 export type UpdateApiKeyRequestPermissionsSystemRole =
   | "owner"
   | "admin"
@@ -780,7 +783,7 @@ export type UpdateApiKeyRequestPermissionsSystemRole =
 export interface UpdateApiKeyRequestPermissions {
   /** Explicit permission statements. Required unless `system_role` is set. */
   statements?: UpdateApiKeyRequestPermissionsStatementsList | undefined;
-  /** A system role to inherit permissions from. Only Account API keys can use a system role. */
+  /** A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`. */
   system_role?: UpdateApiKeyRequestPermissionsSystemRole | (string & {}) | null | undefined;
 }
 export interface UpdateApiKeyRequest {

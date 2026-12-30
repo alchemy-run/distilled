@@ -289,6 +289,24 @@ export interface ExternalMessageEmail {
   /** The address of the recipient this message is for. */
   to_address: string | null;
 }
+/** Always `handwritten_card`. */
+export type ExternalMessageHandwrittenCardObject = "handwritten_card";
+/** Status of the card. A `canceled` card is refunded and never mailed. */
+export type ExternalMessageHandwrittenCardStatus = "processing" | "mailed" | "canceled";
+export interface ExternalMessageHandwrittenCard {
+  /** ID of the payment for the card, prefixed `pay_`. */
+  id: string;
+  /** When the card was mailed, as an ISO 8601 timestamp. `null` until then. */
+  mailed_at: string | null;
+  /** ID of the address the card is mailed to, prefixed `ma_`. */
+  mailing_address_id: string;
+  /** Always `handwritten_card`. */
+  object: ExternalMessageHandwrittenCardObject;
+  /** Status of the card. A `canceled` card is refunded and never mailed. */
+  status: ExternalMessageHandwrittenCardStatus;
+}
+/** The message outside chat that this message was sent or received as. `object` says which kind it is. */
+export type ExternalMessage = ExternalMessageEmail | ExternalMessageHandwrittenCard;
 export interface Gif {
   /** Height of `original_url`, in pixels. */
   height: number;
@@ -372,7 +390,7 @@ export interface ChatMessage {
   edited: boolean;
   embeds: ChatMessageEmbedsList;
   /** The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message. */
-  external_message: ExternalMessageEmail | null;
+  external_message: ExternalMessage | null;
   gifs: ChatMessageGifsList;
   /** Message ID, prefixed `post_`. Matches the `id` sent on create, when one was sent. */
   id: string;
@@ -697,7 +715,7 @@ export const acceptPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<AcceptPartnerReferralRequestRequest>,
-  output: __S(134, __c4, 6) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -715,7 +733,7 @@ export const cancelPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CancelPartnerReferralRequestRequest>,
-  output: __S(134, __c4, 6) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -738,7 +756,7 @@ export const createPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreatePartnerReferralRequestRequest>,
-  output: __S(134, __c4, 6) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<PartnerReferralRequest>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -756,7 +774,7 @@ export const declinePartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeclinePartnerReferralRequestRequest>,
-  output: __S(134, __c4, 6) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -774,7 +792,7 @@ export const getPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<GetPartnerReferralRequestRequest>,
-  output: __S(134, __c4, 6) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -822,7 +840,7 @@ export const updatePartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<UpdatePartnerReferralRequestRequest>,
-  output: __S(134, __c4, 6) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<PartnerReferralRequest>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1016,19 +1034,6 @@ function __c3(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          clicked_at: S.NullOr(S.String),
-          from_address: S.NullOr(S.String),
-          id: S.String,
-          object: S.String,
-          opened_at: S.NullOr(S.String),
-          status: S.String,
-          subject: S.NullOr(S.String),
-          to_address: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ExternalMessageEmail" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
           height: S.Number,
           original_url: S.String,
           preview_url: S.String,
@@ -1038,9 +1043,9 @@ function __c3(j: number): any {
           width: S.Number,
         }),
       ).annotate({ identifier: "Gif" });
+    case 19:
+      return S.Array(__S(114, __c3, 18));
     case 20:
-      return S.Array(__S(115, __c3, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
@@ -1048,23 +1053,23 @@ function __c3(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "MessageLinkFooter" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
           favicon_url: S.NullOr(S.String),
-          footer: S.NullOr(__S(117, __c3, 21)),
+          footer: S.NullOr(__S(116, __c3, 20)),
           image_url: S.NullOr(S.String),
           processing: S.Boolean,
           title: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "MessageLinkPreview" });
+    case 22:
+      return S.Array(__S(117, __c3, 21));
     case 23:
-      return S.Array(__S(118, __c3, 22));
-    case 24:
       return S.Array(S.String);
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1073,15 +1078,15 @@ function __c3(j: number): any {
           voted: S.Boolean,
         }),
       ).annotate({ identifier: "ChatMessagePollOption" });
+    case 25:
+      return S.Array(__S(120, __c3, 24));
     case 26:
-      return S.Array(__S(121, __c3, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
-          options: __S(122, __c3, 26),
+          options: __S(121, __c3, 25),
         }),
       ).annotate({ identifier: "ChatMessagePoll" });
-    case 28:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
@@ -1091,9 +1096,9 @@ function __c3(j: number): any {
           value: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MessageReactionCount" });
+    case 28:
+      return S.Array(__S(123, __c3, 27));
     case 29:
-      return S.Array(__S(124, __c3, 28));
-    case 30:
       return S.suspend(() =>
         S.Struct({
           attachments: __S(102, __c3, 6),
@@ -1108,62 +1113,62 @@ function __c3(j: number): any {
           deleted_at: S.NullOr(S.String),
           edited: S.Boolean,
           embeds: __S(113, __c3, 17),
-          external_message: S.NullOr(__S(114, __c3, 18)),
-          gifs: __S(116, __c3, 20),
+          external_message: S.NullOr(S.Unknown),
+          gifs: __S(115, __c3, 19),
           id: S.String,
-          link_previews: __S(119, __c3, 23),
-          mentioned_user_ids: __S(120, __c3, 24),
+          link_previews: __S(118, __c3, 22),
+          mentioned_user_ids: __S(119, __c3, 23),
           message_type: S.String,
           pinned: S.Boolean,
           plain_content: S.NullOr(S.String),
-          poll: S.NullOr(__S(123, __c3, 27)),
-          reaction_counts: __S(125, __c3, 29),
+          poll: S.NullOr(__S(122, __c3, 26)),
+          reaction_counts: __S(124, __c3, 28),
           reply_count: S.Number,
-          replying_to_message: S.optional(S.NullOr(__S(126, __c3, 30))),
+          replying_to_message: S.optional(S.NullOr(__S(125, __c3, 29))),
           replying_to_message_id: S.NullOr(S.String),
           replying_to_user_id: S.NullOr(S.String),
           updated_at: S.String,
           view_count: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ChatMessage" });
-    case 31:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "PartnerReferralRequestLeadSetupStep" });
+    case 31:
+      return S.Array(__S(126, __c3, 30));
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(127, __c3, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           business_type: S.NullOr(S.String),
           country: S.NullOr(S.String),
           industry_type: S.NullOr(__S(98, __c3, 2)),
-          last_message: S.optional(S.NullOr(__S(126, __c3, 30))),
+          last_message: S.optional(S.NullOr(__S(125, __c3, 29))),
           migrating_from: S.NullOr(S.String),
           owner: __S(106, __c3, 10),
           owner_email: S.NullOr(S.String),
           owner_phone: S.NullOr(S.String),
           revenue_band: S.NullOr(S.String),
-          setup_steps: __S(128, __c4, 0),
+          setup_steps: __S(127, __c3, 31),
           signed_up_at: S.String,
           website: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PartnerReferralRequestLead" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "AccountSummary" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -1172,20 +1177,20 @@ function __c4(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           bot_qualification_type: S.NullOr(S.String),
           id: S.String,
-          qualification_amount: __S(131, __c4, 3),
+          qualification_amount: __S(130, __c4, 2),
           recipient: S.NullOr(S.String),
           recipient_id: S.NullOr(S.String),
-          reward_amount: __S(131, __c4, 3),
+          reward_amount: __S(130, __c4, 2),
         }),
       ).annotate({ identifier: "PartnerReferralReward" });
+    case 4:
+      return S.Array(__S(131, __c4, 3));
     case 5:
-      return S.Array(__S(132, __c4, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(__S(96, __c3, 0)),
@@ -1194,15 +1199,15 @@ function __c4(j: number): any {
           created_at: S.String,
           expires_at: S.NullOr(S.String),
           id: S.String,
-          lead: S.NullOr(__S(129, __c4, 1)),
+          lead: S.NullOr(__S(128, __c4, 0)),
           max_redemptions: S.NullOr(S.Number),
           member_id: S.NullOr(S.String),
           message: S.NullOr(S.String),
           name: S.NullOr(S.String),
           partner: __S(106, __c3, 10),
-          referring_account: S.NullOr(__S(130, __c4, 2)),
+          referring_account: S.NullOr(__S(129, __c4, 1)),
           request_type: S.String,
-          rewards: __S(133, __c4, 5),
+          rewards: __S(132, __c4, 4),
           status: S.NullOr(S.String),
           status_reason: S.NullOr(S.String),
           updated_at: S.String,
@@ -1288,7 +1293,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/partner_referral_requests", code: 200 })),
       ).annotate({ identifier: "ListPartnerReferralRequestsRequest" });
     case 1:
-      return S.Array(__S(134, __c4, 6));
+      return S.Array(__S(133, __c4, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({

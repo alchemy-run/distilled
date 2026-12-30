@@ -172,7 +172,7 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
-export type CreateChannelMemberError = Conflict | WhopOpError;
+export type CreateChannelMemberError = BadRequest | Conflict | WhopOpError;
 /** Add Channel Member Add a member to a private, support, or standalone community channel. */
 export const createChannelMember: API.OperationMethod<
   CreateChannelMemberRequest,
@@ -182,7 +182,7 @@ export const createChannelMember: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<CreateChannelMemberRequest>,
   output: __S(20, __c2, 4) as any as S.Schema<ChannelMember>,
-  errors: [Conflict],
+  errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
