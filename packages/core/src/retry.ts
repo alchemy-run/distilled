@@ -281,7 +281,7 @@ export const resolveServerRetryHintCapMs = (): Effect.Effect<number, never, neve
     const node = yield* provider
       .load([ENV_SERVER_RETRY_HINT_CAP_MS])
       .pipe(Effect.orElseSucceed(() => undefined));
-    return parseCapMs(node?._tag === "Value" ? node.value : undefined);
+    return parseCapMs(node?.value);
   });
 
 /**
