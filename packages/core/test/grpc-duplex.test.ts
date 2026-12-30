@@ -773,13 +773,9 @@ test("the callable and yieldable bidi forms retain the producer error and enviro
   >();
   expectTypeOf<Ordinary[0]>().toEqualTypeOf<M>();
   expectTypeOf<Effect.Services<typeof yielded>>().toEqualTypeOf<HttpClient.HttpClient>();
-  const invalidInputs = () => {
-    // @ts-expect-error A bidi call takes a Stream, not a unary input.
-    operation({ text: "fixture" });
-    // @ts-expect-error The required string field remains typed through the builder.
-    operation(Stream.make({ text: 1 }));
-  };
-  void invalidInputs;
+  type Input = Parameters<typeof operation>[0];
+  expectTypeOf<{ text: string }>().not.toExtend<Input>();
+  expectTypeOf<Stream.Stream<{ text: number }>>().not.toExtend<Input>();
 });
 
 test("synthetic non-gRPC failures close only the real unread response; REST status decoding reads it once", async () => {
@@ -1113,6 +1109,25 @@ describe("bidirectional gRPC over node:http2: full duplex", () => {
 });
 
 describe("bidirectional gRPC over node:http2: failure and cancellation", () => {
+  test("an invalid protobuf message after a reply fails with InvalidInput and resets the call", async () => {
+    const before = calls.length;
+    const received = await Effect.runPromise(Deferred.make<void>());
+    const input = Stream.concat(
+      Stream.make({ text: "first" }),
+      Stream.fromEffect(Effect.as(Deferred.await(received), { data: "!!!" })),
+    );
+    const exit = await run(
+      bidi("Echo")(input).pipe(
+        Stream.tap(() => Deferred.succeed(received, undefined)),
+        Stream.runDrain,
+      ),
+    );
+    expect(failureOf(exit)).toMatchObject({ _tag: "InvalidInput", member: "t.Msg" });
+    const call = await nextCall("Echo", before);
+    await until(() => call.reset === 8, "reset after encoding failure");
+    noEndStream(call);
+  });
+
   test("a non-gRPC reply releases the blocked writer without reading the response", async () => {
     const before = calls.length;
     const { counts, track } = producers();

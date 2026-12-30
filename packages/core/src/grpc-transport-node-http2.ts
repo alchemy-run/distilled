@@ -38,6 +38,7 @@ import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
+import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import {
   isResponseStatus,
@@ -72,10 +73,9 @@ type Target = { readonly origin: string } | { readonly socketPath: string };
 const keyOf = (target: Target) =>
   "socketPath" in target ? `unix:${target.socketPath}` : target.origin;
 
-const connect = (http2: Http2, target: Target): Session => {
+const connectOrThrow = (http2: Http2, target: Target): Session => {
   if (!("socketPath" in target)) return http2.connect(target.origin);
   const net = builtin<Net>("node:net");
-  // oxlint-disable-next-line distilled/or-throw -- connect is private to this file and runs only under the try in `make`, which resumes with the transport error
   if (net === undefined) throw new Error("node:net is not available in this runtime");
   // The authority is only the `:authority` pseudo-header; the socket is the transport.
   return http2.connect("http://localhost", {
@@ -83,11 +83,11 @@ const connect = (http2: Http2, target: Target): Session => {
   });
 };
 
-const sessionFor = (http2: Http2, target: Target) => {
+const sessionForOrThrow = (http2: Http2, target: Target) => {
   const key = keyOf(target);
   const existing = sessions.get(key);
   if (existing && !existing.session.closed && !existing.session.destroyed) return existing;
-  const entry = { session: connect(http2, target), active: 0 };
+  const entry = { session: connectOrThrow(http2, target), active: 0 };
   entry.session.unref();
   const drop = () => {
     if (sessions.get(key) === entry) sessions.delete(key);
@@ -165,6 +165,33 @@ const LOW_WATER = HIGH_WATER / 4;
 const make = (socketPath: string | undefined): HttpClient.HttpClient =>
   HttpClient.make((request, url, signal) =>
     Effect.gen(function* () {
+      const http2 = http2Module();
+      if (http2 === undefined) {
+        return yield* Effect.fail(
+          transportError(request, new Error("node:http2 is not available in this runtime")),
+        );
+      }
+      const { headers, entry } = yield* Effect.try({
+        try: () => {
+          const headers: Record<string, string | Array<string>> = Object.create(null);
+          for (const [key, value] of Object.entries(request.headers)) {
+            if (!CONNECTION_HEADERS.has(key)) headers[key] = value;
+          }
+          // Metadata the request carries apart: an array value goes out as one
+          // header field per entry.
+          for (const [key, value] of metadataOf(request.body) ?? []) {
+            const before = headers[key];
+            if (before === undefined) headers[key] = [value];
+            else headers[key] = typeof before === "string" ? [before, value] : [...before, value];
+          }
+          const entry = sessionForOrThrow(
+            http2,
+            socketPath === undefined ? { origin: url.origin } : { socketPath },
+          );
+          return { headers, entry };
+        },
+        catch: (cause) => transportError(request, cause),
+      });
       // A streaming body is written by a fiber of its own, forked here (so it
       // keeps the caller's context) and started once the HTTP/2 stream opens.
       // The stream's `close` interrupts it; so does a call that fails before.
@@ -186,36 +213,6 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
         HttpClientResponse.HttpClientResponse,
         HttpClientError.HttpClientError
       >((resume) => {
-        const http2 = http2Module();
-        if (http2 === undefined) {
-          resume(
-            Effect.fail(
-              transportError(request, new Error("node:http2 is not available in this runtime")),
-            ),
-          );
-          return;
-        }
-        const headers: Record<string, string | Array<string>> = Object.create(null);
-        let entry: { session: Session; active: number };
-        try {
-          for (const [key, value] of Object.entries(request.headers)) {
-            if (!CONNECTION_HEADERS.has(key)) headers[key] = value;
-          }
-          // Metadata the request carries apart: an array value goes out as one
-          // header field per entry.
-          for (const [key, value] of metadataOf(request.body) ?? []) {
-            const before = headers[key];
-            if (before === undefined) headers[key] = [value];
-            else headers[key] = typeof before === "string" ? [before, value] : [...before, value];
-          }
-          entry = sessionFor(
-            http2,
-            socketPath === undefined ? { origin: url.origin } : { socketPath },
-          );
-        } catch (error) {
-          resume(Effect.fail(transportError(request, error)));
-          return;
-        }
         if (entry.active++ === 0) entry.session.ref();
         let settled = false;
         const settle = () => {
@@ -228,21 +225,24 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
         // body. A streaming body is reset through the request's own signal
         // instead, which sends RST_STREAM(CANCEL) alone.
         const reset = request.body._tag === "Stream" ? new AbortController() : undefined;
-        let stream: ClientStream;
-        try {
-          stream = entry.session.request(
-            {
-              ":method": request.method,
-              ":path": `${url.pathname}${url.search}`,
-              ...headers,
-            },
-            reset && { signal: reset.signal },
-          );
-        } catch (cause) {
+        const pending = Result.try({
+          try: () =>
+            entry.session.request(
+              {
+                ":method": request.method,
+                ":path": `${url.pathname}${url.search}`,
+                ...headers,
+              },
+              reset && { signal: reset.signal },
+            ),
+          catch: (cause) => transportError(request, cause),
+        });
+        if (Result.isFailure(pending)) {
           settle();
-          resume(Effect.fail(transportError(request, cause)));
+          resume(Effect.fail(pending.failure));
           return;
         }
+        const stream = pending.success;
         const cancel = () => {
           stoppingWriter = true;
           if (reset !== undefined && !stream.writableEnded) reset.abort();

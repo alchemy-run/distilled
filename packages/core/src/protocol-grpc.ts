@@ -354,28 +354,29 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
   const encodeFrame = (
     request: HttpClientRequest.HttpClientRequest,
     requestType: string,
-  ): Uint8Array | InvalidInput | SdkError => {
+  ): Effect.Effect<Uint8Array, InvalidInput | SdkError> => {
     const body = request.body;
     if (body._tag !== "Empty" && body._tag !== "Uint8Array" && body._tag !== "Raw") {
-      return new SdkError({ message: `gRPC requests need a JSON body, got ${body._tag}` });
+      return sdkFailure(`gRPC requests need a JSON body, got ${body._tag}`);
     }
-    try {
-      // The JSON the REST request carries; an empty body is `{}`.
-      let json: unknown;
-      if (body._tag === "Uint8Array") {
-        const text = textDecoder.decode(body.body);
-        json = text ? JSON.parse(text) : undefined;
-      } else if (body._tag === "Raw") {
-        json = typeof body.body === "string" && body.body ? JSON.parse(body.body) : body.body;
-      }
-      // oxlint-disable-next-line distilled/or-throw -- per-message path, so no Effect.try step: the catch returns InvalidInput
-      return frame(encodeMessageOrThrow(d, requestType, json ?? {}));
-    } catch (cause) {
-      return new InvalidInput({
-        member: requestType,
-        message: cause instanceof Error ? cause.message : String(cause),
-      });
-    }
+    return Effect.try({
+      try: () => {
+        // The JSON the REST request carries; an empty body is `{}`.
+        let json: unknown;
+        if (body._tag === "Uint8Array") {
+          const text = textDecoder.decode(body.body);
+          json = text ? JSON.parse(text) : undefined;
+        } else if (body._tag === "Raw") {
+          json = typeof body.body === "string" && body.body ? JSON.parse(body.body) : body.body;
+        }
+        return frame(encodeMessageOrThrow(d, requestType, json ?? {}));
+      },
+      catch: (cause) =>
+        new InvalidInput({
+          member: requestType,
+          message: cause instanceof Error ? cause.message : String(cause),
+        }),
+    });
   };
 
   /** The REST request as one gRPC frame of protobuf. */
@@ -387,9 +388,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
       (request): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> => {
         const method = methodOf(request.url);
         if (!method) return sdkFailure(`no gRPC descriptor for ${request.url}`);
-        const encoded = encodeFrame(request, method[0]);
-        if (!(encoded instanceof Uint8Array)) return Effect.fail(encoded);
-        return Effect.succeed(
+        return Effect.map(encodeFrame(request, method[0]), (encoded) =>
           options.web
             ? request.pipe(
                 HttpClientRequest.bodyUint8Array(encoded, "application/grpc-web+proto"),
@@ -741,12 +740,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
             const failed = Deferred.makeUnsafe<never, unknown>();
             const frames = input.pipe(
               Stream.mapEffect((message) =>
-                Effect.flatMap(prepare(message), (request) => {
-                  const encoded = encodeFrame(request, method[0]);
-                  return encoded instanceof Uint8Array
-                    ? Effect.succeed(encoded)
-                    : Effect.fail(encoded);
-                }),
+                Effect.flatMap(prepare(message), (request) => encodeFrame(request, method[0])),
               ),
               // The input's own failure, which the reply then fails with.
               // The full-duplex transport distinguishes the producer's own
