@@ -454,11 +454,11 @@ export type QueryParameterList = Array<QueryParameter>;
 /** A wrapper around the SQL query statement. This is needed so that the JSON representation of ExecuteSqlQueryRequest has the following format: `{"query":"select *"}`. */
 export interface Query {
   /** Sets the number of seconds the driver will wait for a query to execute. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Required. Sql query to execute. */
   query?: string | undefined;
   /** Sets the limit for the maximum number of rows returned after the query execution. */
-  maxRows?: string | undefined;
+  maxRows?: bigint | undefined;
   /** In the struct, the value corresponds to the value of query parameter and date type corresponds to the date type of the query parameter. */
   queryParameters?: QueryParameterList | undefined;
 }
@@ -1149,7 +1149,7 @@ export interface Resource {
   /** A description of what this resource represents. */
   description?: string | undefined;
   /** The size of the raw resource content, in bytes, if known. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Metadata for the resource. */
   _meta?: DocumentMap | undefined;
 }
@@ -2154,9 +2154,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.String),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           query: S.optional(S.String),
-          maxRows: S.optional(S.String),
+          maxRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryParameters: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "Query" });
@@ -2654,7 +2654,7 @@ function __c24(j: number): any {
           uri: S.optional(S.String),
           mimeType: S.optional(S.String),
           description: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           _meta: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "Resource" });

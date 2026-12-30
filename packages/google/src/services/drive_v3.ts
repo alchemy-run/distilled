@@ -311,7 +311,7 @@ export interface FileVideoMediaMetadata {
   /** Output only. The width of the video in pixels. */
   width?: number | undefined;
   /** Output only. The duration of the video in milliseconds. */
-  durationMillis?: string | undefined;
+  durationMillis?: bigint | undefined;
 }
 /** Representation of the CSE DecryptionMetadata. */
 export interface DecryptionMetadata {
@@ -328,7 +328,7 @@ export interface DecryptionMetadata {
   /** The URL-safe Base64 encoded wrapped key used to encrypt the contents of the file. */
   wrappedKey?: string | undefined;
   /** The ID of the KACLS (Key ACL Service) used to encrypt the file. */
-  kaclsId?: string | undefined;
+  kaclsId?: bigint | undefined;
 }
 /** Details about the client-side encryption applied to the file. */
 export interface ClientEncryptionDetails {
@@ -389,6 +389,7 @@ export interface FileImageMediaMetadata {
   /** Output only. Geographic location information stored in the image. */
   location?: FileImageMediaMetadataLocation | undefined;
 }
+export type LongList = Array<bigint>;
 /** Representation of field, which is a typed key-value pair. */
 export interface LabelField {
   /** Only present if `valueType` is `text`. */
@@ -400,7 +401,7 @@ export interface LabelField {
   /** Only present if `valueType` is `selection` */
   selection?: StringList | undefined;
   /** Only present if `valueType` is `integer`. */
-  integer?: StringList | undefined;
+  integer?: LongList | undefined;
   /** Only present if valueType is dateString. RFC 3339 formatted date: YYYY-MM-DD. */
   dateString?: StringList | undefined;
   /** The identifier of this label field. */
@@ -592,7 +593,7 @@ export interface File {
   /** A collection of arbitrary key-value pairs which are visible to all apps. Entries with null values are cleared in update and copy requests. */
   properties?: StringMap | undefined;
   /** Output only. The thumbnail version for use in thumbnail cache invalidation. */
-  thumbnailVersion?: string | undefined;
+  thumbnailVersion?: bigint | undefined;
   /** Output only. Whether the file has been explicitly trashed, as opposed to recursively trashed from a parent folder. */
   explicitlyTrashed?: boolean | undefined;
   /** Output only. A link for downloading the content of the file in a browser. This is only available for files with binary content in Google Drive. */
@@ -604,7 +605,7 @@ export interface File {
   /** Output only. The last user to modify the file. This field is only populated when the last modification was performed by a signed-in user. */
   lastModifyingUser?: User | undefined;
   /** Output only. The number of storage quota bytes used by the file. This includes the head revision as well as previous revisions with `keepForever` enabled. */
-  quotaBytesUsed?: string | undefined;
+  quotaBytesUsed?: bigint | undefined;
   /** A collection of arbitrary key-value pairs which are private to the requesting app. Entries with null values are cleared in update and copy requests. These properties can only be retrieved using an authenticated request. An authenticated request uses an access token obtained with a OAuth 2 client ID. You cannot use an API key to retrieve private properties. */
   appProperties?: StringMap | undefined;
   /** Output only. List of permission IDs for users with access to this file. */
@@ -636,7 +637,7 @@ export interface File {
   /** Output only. The list of spaces which contain the file. The currently supported values are `drive`, `appDataFolder`, and `photos`. */
   spaces?: StringList | undefined;
   /** Output only. A monotonically increasing version number for the file. This reflects every change made to the file on the server, even those not visible to the user. */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Output only. The final component of `fullFileExtension`. This is only available for files with binary content in Google Drive. */
   fileExtension?: string | undefined;
   /** A short description of the file. */
@@ -648,7 +649,7 @@ export interface File {
   /** Output only. The user who shared the file with the requesting user, if applicable. */
   sharingUser?: User | undefined;
   /** Output only. Size in bytes of blobs and Google Workspace editor files. Won't be populated for files that have no size, like shortcuts and folders. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** The ID of the parent folder containing the file. A file can only have one parent folder; specifying multiple parents isn't supported. If not specified as part of a create request, the file is placed directly in the user's My Drive folder. If not specified as part of a copy request, the file inherits any discoverable parent of the source file. Update requests must use the `addParents` and `removeParents` parameters to modify the parents list. */
   parents?: StringList | undefined;
   /** Label information on the file. */
@@ -1199,7 +1200,7 @@ export interface GenerateCseTokenResponse {
   /** Name of the KACLs that the returned KACLs ID points to. */
   currentKaclsName?: string | undefined;
   /** The current Key ACL Service (KACLS) ID associated with the JWT. */
-  currentKaclsId?: string | undefined;
+  currentKaclsId?: bigint | undefined;
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#generateCseTokenResponse"`. */
   kind?: string | undefined;
   /** The signed JSON Web Token (JWT) for the file. */
@@ -1231,13 +1232,13 @@ export interface GetAboutRequest {
 export type StringListMap = { [key: string]: StringList | undefined };
 export interface AboutStorageQuota {
   /** The usage by all files in Google Drive. */
-  usageInDrive?: string | undefined;
+  usageInDrive?: bigint | undefined;
   /** The total usage across all services. For users that are part of an organization with pooled storage, this is the usage across all services for the organization, rather than the individual user. */
-  usage?: string | undefined;
+  usage?: bigint | undefined;
   /** The usage limit, if applicable. This will not be present if the user has unlimited storage. For users that are part of an organization with pooled storage, this is the limit for the organization, rather than the individual user. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** The usage by trashed files in Google Drive. */
-  usageInDriveTrash?: string | undefined;
+  usageInDriveTrash?: bigint | undefined;
 }
 export interface AboutTeamDriveThemesItem {
   /** Deprecated: Use `driveThemes/colorRgb` instead. */
@@ -1248,6 +1249,7 @@ export interface AboutTeamDriveThemesItem {
   id?: string | undefined;
 }
 export type AboutTeamDriveThemesItemList = Array<AboutTeamDriveThemesItem>;
+export type LongMap = { [key: string]: bigint | undefined };
 export interface AboutDriveThemesItem {
   /** The color of this theme as an RGB hex string. */
   colorRgb?: string | undefined;
@@ -1276,9 +1278,9 @@ export interface About {
   /** A map of source MIME type to possible targets for all supported imports. */
   importFormats?: StringListMap | undefined;
   /** The maximum upload size in bytes. */
-  maxUploadSize?: string | undefined;
+  maxUploadSize?: bigint | undefined;
   /** A map of maximum import sizes by MIME type, in bytes. */
-  maxImportSizes?: StringMap | undefined;
+  maxImportSizes?: LongMap | undefined;
   /** The authenticated user. */
   user?: User | undefined;
   /** A list of themes that are supported for shared drives. */
@@ -1494,7 +1496,7 @@ export interface Revision {
   /** Whether subsequent revisions will be automatically republished. This is only applicable to Docs Editors files. */
   publishAuto?: boolean | undefined;
   /** Output only. The size of the revision's content in bytes. This is only applicable to files with binary content in Drive. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Whether this revision is published outside the domain. This is only applicable to Docs Editors files. */
   publishedOutsideDomain?: boolean | undefined;
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#revision"`. */
@@ -1878,7 +1880,7 @@ export interface LabelFieldModification {
   /** This is always `"drive#labelFieldModification"`. */
   kind?: string | undefined;
   /** Replaces the value of an `integer` field with these new values. */
-  setIntegerValues?: StringList | undefined;
+  setIntegerValues?: LongList | undefined;
   /** Unsets the values for this field. */
   unsetValues?: boolean | undefined;
   /** Replaces a `selection` field with these new values. */
@@ -2012,7 +2014,7 @@ export interface Channel {
   /** An arbitrary string delivered to the target address with each notification delivered over this channel. Optional. */
   token?: Redacted.Redacted<string> | undefined;
   /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
-  expiration?: string | undefined;
+  expiration?: bigint | undefined;
   /** The address where notifications are delivered for this channel. */
   address?: string | undefined;
   /** Identifies this as a notification channel used to watch for changes to a resource, which is `api#channel`. */
@@ -2584,7 +2586,7 @@ export type GetAboutError = NotFound | Forbidden | GcpOpError;
 export const getAbout: API.OperationMethod<GetAboutRequest, About, GetAboutError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(320, __c20, 0) as any as S.Schema<GetAboutRequest>,
-    output: __S(327, __c20, 7) as any as S.Schema<About>,
+    output: __S(328, __c20, 8) as any as S.Schema<About>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3754,7 +3756,7 @@ function __c18(j: number): any {
         S.Struct({
           fileId: S.optional(S.String),
           currentKaclsName: S.optional(S.String),
-          currentKaclsId: S.optional(S.String),
+          currentKaclsId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -3803,10 +3805,10 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          usageInDrive: S.optional(S.String),
-          usage: S.optional(S.String),
-          limit: S.optional(S.String),
-          usageInDriveTrash: S.optional(S.String),
+          usageInDrive: S.optional(S.BigInt.pipe(T.BigIntString())),
+          usage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          usageInDriveTrash: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AboutStorageQuota" });
     case 3:
@@ -3820,6 +3822,8 @@ function __c20(j: number): any {
     case 4:
       return S.Array(__S(323, __c20, 3));
     case 5:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           colorRgb: S.optional(S.String),
@@ -3827,9 +3831,9 @@ function __c20(j: number): any {
           backgroundImageLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "AboutDriveThemesItem" });
-    case 6:
-      return S.Array(__S(325, __c20, 5));
     case 7:
+      return S.Array(__S(326, __c20, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           exportFormats: S.optional(__S(321, __c20, 1)),
@@ -3840,10 +3844,10 @@ function __c20(j: number): any {
           canCreateTeamDrives: S.optional(S.Boolean),
           teamDriveThemes: S.optional(__S(324, __c20, 4)),
           importFormats: S.optional(__S(321, __c20, 1)),
-          maxUploadSize: S.optional(S.String),
-          maxImportSizes: S.optional(__S(1168, __c73, 0)),
+          maxUploadSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxImportSizes: S.optional(__S(325, __c20, 5)),
           user: S.optional(__S(624, __c39, 0)),
-          driveThemes: S.optional(__S(326, __c20, 6)),
+          driveThemes: S.optional(__S(327, __c20, 7)),
           appInstalled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "About" });
@@ -4122,7 +4126,7 @@ function __c33(j: number): any {
           lastModifyingUser: S.optional(__S(624, __c39, 0)),
           modifiedTime: S.optional(S.String),
           publishAuto: S.optional(S.Boolean),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           publishedOutsideDomain: S.optional(S.Boolean),
           kind: S.optional(S.String),
         }),
@@ -4523,7 +4527,7 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1188, __c74, 4)),
+          labels: S.optional(__S(1189, __c74, 5)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -4680,7 +4684,7 @@ function __c54(j: number): any {
           fieldId: S.optional(S.String),
           setTextValues: S.optional(__S(1232, __c77, 0)),
           kind: S.optional(S.String),
-          setIntegerValues: S.optional(__S(1232, __c77, 0)),
+          setIntegerValues: S.optional(__S(1185, __c74, 1)),
           unsetValues: S.optional(S.Boolean),
           setSelectionValues: S.optional(__S(1232, __c77, 0)),
         }),
@@ -4724,7 +4728,7 @@ function __c54(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          modifiedLabels: S.optional(__S(1188, __c74, 4)),
+          modifiedLabels: S.optional(__S(1189, __c74, 5)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyLabelsResponse" });
@@ -4867,7 +4871,7 @@ function __c59(j: number): any {
           type: S.optional(S.String),
           params: S.optional(__S(1168, __c73, 0)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          expiration: S.optional(S.String),
+          expiration: S.optional(S.BigInt.pipe(T.BigIntString())),
           address: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -5227,31 +5231,33 @@ function __c74(j: number): any {
     case 0:
       return S.Array(__S(624, __c39, 0));
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(__S(1232, __c77, 0)),
           user: S.optional(__S(1184, __c74, 0)),
           kind: S.optional(S.String),
           selection: S.optional(__S(1232, __c77, 0)),
-          integer: S.optional(__S(1232, __c77, 0)),
+          integer: S.optional(__S(1185, __c74, 1)),
           dateString: S.optional(__S(1232, __c77, 0)),
           id: S.optional(S.String),
           valueType: S.optional(S.String),
         }),
       ).annotate({ identifier: "LabelField" });
-    case 2:
-      return S.Record(S.String, __S(1185, __c74, 1));
     case 3:
+      return S.Record(S.String, __S(1186, __c74, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           revisionId: S.optional(S.String),
           id: S.optional(S.String),
-          fields: S.optional(__S(1186, __c74, 2)),
+          fields: S.optional(__S(1187, __c74, 3)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Label" });
-    case 4:
-      return S.Array(__S(1187, __c74, 3));
+    case 5:
+      return S.Array(__S(1188, __c74, 4));
   }
 }
 function __c75(j: number): any {
@@ -5281,7 +5287,7 @@ function __c76(j: number): any {
         S.Struct({
           height: S.optional(S.Number),
           width: S.optional(S.Number),
-          durationMillis: S.optional(S.String),
+          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FileVideoMediaMetadata" });
     case 3:
@@ -5293,7 +5299,7 @@ function __c76(j: number): any {
           kaclsName: S.optional(S.String),
           encryptionResourceKeyHash: S.optional(S.String),
           wrappedKey: S.optional(S.String),
-          kaclsId: S.optional(S.String),
+          kaclsId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DecryptionMetadata" });
     case 4:
@@ -5340,7 +5346,7 @@ function __c76(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1188, __c74, 4)),
+          labels: S.optional(__S(1189, __c74, 5)),
         }),
       ).annotate({ identifier: "FileLabelInfo" });
     case 8:
@@ -5449,13 +5455,13 @@ function __c76(j: number): any {
           createdTime: S.optional(S.String),
           starred: S.optional(S.Boolean),
           properties: S.optional(__S(1168, __c73, 0)),
-          thumbnailVersion: S.optional(S.String),
+          thumbnailVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           explicitlyTrashed: S.optional(S.Boolean),
           webContentLink: S.optional(S.String),
           sharedWithMeTime: S.optional(S.String),
           viewersCanCopyContent: S.optional(S.Boolean),
           lastModifyingUser: S.optional(__S(624, __c39, 0)),
-          quotaBytesUsed: S.optional(S.String),
+          quotaBytesUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
           appProperties: S.optional(__S(1168, __c73, 0)),
           permissionIds: S.optional(__S(1232, __c77, 0)),
           kind: S.optional(S.String),
@@ -5471,13 +5477,13 @@ function __c76(j: number): any {
           teamDriveId: S.optional(S.String),
           imageMediaMetadata: S.optional(__S(1222, __c76, 6)),
           spaces: S.optional(__S(1232, __c77, 0)),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileExtension: S.optional(S.String),
           description: S.optional(S.String),
           headRevisionId: S.optional(S.String),
           writersCanShare: S.optional(S.Boolean),
           sharingUser: S.optional(__S(624, __c39, 0)),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           parents: S.optional(__S(1232, __c77, 0)),
           labelInfo: S.optional(__S(1223, __c76, 7)),
           exportLinks: S.optional(__S(1168, __c73, 0)),

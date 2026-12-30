@@ -412,7 +412,7 @@ export interface Count {
   /** The unit in which these products are counted. */
   unit?: string | undefined;
   /** The numeric value of the number of products in a package. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** A question and answer about the product. */
 export interface QuestionAndAnswer {
@@ -443,7 +443,7 @@ export type ProductDetailList = Array<ProductDetail>;
 /** The capacity of a product. For more information, see https://support.google.com/manufacturers/answer/6124116#capacity. */
 export interface Capacity {
   /** The numeric value of the capacity. */
-  value?: string | undefined;
+  value?: bigint | undefined;
   /** The unit of the capacity, i.e., MB, GB, or TB. */
   unit?: string | undefined;
 }
@@ -1147,7 +1147,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Count" });
     case 11:
@@ -1181,7 +1181,7 @@ function __c11(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
           unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "Capacity" });

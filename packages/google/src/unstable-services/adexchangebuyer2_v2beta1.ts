@@ -140,7 +140,7 @@ export class NotFound
 /** Request to accept a proposal. */
 export interface AcceptProposalRequest {
   /** The last known client revision number of the proposal. */
-  proposalRevision?: string | undefined;
+  proposalRevision?: bigint | undefined;
 }
 export interface AcceptAccountsProposalsRequest extends AcceptProposalRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -257,7 +257,7 @@ export interface TargetingValue {
   /** The creative size value to include/exclude. Filled in when key = GOOG_CREATIVE_SIZE */
   creativeSizeValue?: CreativeSize | undefined;
   /** The long value to include/exclude. */
-  longValue?: string | undefined;
+  longValue?: bigint | undefined;
   /** The string value to include/exclude. */
   stringValue?: string | undefined;
 }
@@ -281,7 +281,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
@@ -332,19 +332,19 @@ export type GuaranteedFixedPriceTermsReservationTypeEnum =
 /** Terms for Programmatic Guaranteed Deals. */
 export interface GuaranteedFixedPriceTerms {
   /** For sponsorship deals, this is the percentage of the seller's eligible impressions that the deal will serve until the cap is reached. */
-  percentShareOfVoice?: string | undefined;
+  percentShareOfVoice?: bigint | undefined;
   /** The lifetime impression cap for CPM sponsorship deals. The deal will stop serving when the cap is reached. */
-  impressionCap?: string | undefined;
+  impressionCap?: bigint | undefined;
   /** Guaranteed impressions as a percentage. This is the percentage of guaranteed looks that the buyer is guaranteeing to buy. */
-  guaranteedImpressions?: string | undefined;
+  guaranteedImpressions?: bigint | undefined;
   /** Daily minimum looks for CPD deal types. For CPD deals, buyer should negotiate on this field instead of guaranteed_looks. */
-  minimumDailyLooks?: string | undefined;
+  minimumDailyLooks?: bigint | undefined;
   /** The reservation type for a Programmatic Guaranteed deal. This indicates whether the number of impressions is fixed, or a percent of available impressions. If not specified, the default reservation type is STANDARD. */
   reservationType?: GuaranteedFixedPriceTermsReservationTypeEnum | (string & {}) | undefined;
   /** Fixed price for the specified buyer. */
   fixedPrices?: PricePerBuyerList | undefined;
   /** Count of guaranteed looks. Required for deal, optional for product. For CPD deals, buyer changes to guaranteed_looks will be ignored. */
-  guaranteedLooks?: string | undefined;
+  guaranteedLooks?: bigint | undefined;
 }
 /** The deal terms specify the details of a Product/deal. They specify things like price per buyer, the type of pricing model (for example, fixed price, auction) and expected impressions from the publisher. */
 export interface DealTerms {
@@ -361,7 +361,7 @@ export interface DealTerms {
   /** Non-binding estimate of the estimated gross spend for this deal. Can be set by buyer or seller. */
   estimatedGrossSpend?: Price | undefined;
   /** Non-binding estimate of the impressions served per day. Can be set by buyer or seller. */
-  estimatedImpressionsPerDay?: string | undefined;
+  estimatedImpressionsPerDay?: bigint | undefined;
   /** The time zone name. For deals with Cost Per Day billing, defines the time zone used to mark the boundaries of a day. It should be an IANA TZ name, such as "America/Los_Angeles". For more information, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. */
   sellerTimeZone?: string | undefined;
 }
@@ -380,11 +380,11 @@ export type AdSizeSizeTypeEnum =
 /** Represents size of a single ad slot, or a creative. */
 export interface AdSize {
   /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  width?: string | undefined;
+  width?: bigint | undefined;
   /** The size type of the ad slot. */
   sizeType?: AdSizeSizeTypeEnum | (string & {}) | undefined;
   /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  height?: string | undefined;
+  height?: bigint | undefined;
 }
 export type AdSizeList = Array<AdSize>;
 /** Represents the size of an ad unit that can be targeted on an ad request. It only applies to Private Auction, AdX Preferred Deals and Auction Packages. This targeting does not apply to Programmatic Guaranteed and Preferred Deals in Ad Manager. */
@@ -420,12 +420,13 @@ export interface PlacementTargeting {
   /** Mobile application targeting information in a deal. This doesn't apply to Auction Packages. */
   mobileApplicationTargeting?: MobileApplicationTargeting | undefined;
 }
+export type LongList = Array<bigint>;
 /** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. */
 export interface CriteriaTargeting {
   /** A list of numeric IDs to be excluded. */
-  excludedCriteriaIds?: StringList | undefined;
+  excludedCriteriaIds?: LongList | undefined;
   /** A list of numeric IDs to be included. */
-  targetedCriteriaIds?: StringList | undefined;
+  targetedCriteriaIds?: LongList | undefined;
 }
 /** Represents targeting information for operating systems. */
 export interface OperatingSystemTargeting {
@@ -620,7 +621,7 @@ export interface Deal {
     | (string & {})
     | undefined;
   /** Optional. Revision number of the product that the deal was created from. If present on create, and the server `product_revision` has advanced since the passed-in `create_product_revision`, an `ABORTED` error will be returned. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
-  createProductRevision?: string | undefined;
+  createProductRevision?: bigint | undefined;
   /** The set of fields around delivery control that are interesting for a buyer to see but are non-negotiable. These are set by the publisher. */
   deliveryControl?: DeliveryControl | undefined;
   /** Output only. The time when the deal was last updated. */
@@ -639,7 +640,7 @@ export interface Note {
   /** Output only. The role of the person (buyer/seller) creating the note. */
   creatorRole?: NoteCreatorRoleEnum | (string & {}) | undefined;
   /** Output only. The revision number of the proposal when the note is created. */
-  proposalRevision?: string | undefined;
+  proposalRevision?: bigint | undefined;
   /** The actual note to attach. (max-length: 1024 unicode code units) Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
   note?: string | undefined;
   /** Output only. The unique ID for the note. */
@@ -695,7 +696,7 @@ export interface Proposal {
   /** Output only. The role of the last user that either updated the proposal or left a comment. */
   lastUpdaterOrCommentorRole?: ProposalLastUpdaterOrCommentorRoleEnum | (string & {}) | undefined;
   /** Output only. The revision number for the proposal. Each update to the proposal or the deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
-  proposalRevision?: string | undefined;
+  proposalRevision?: bigint | undefined;
   /** Contact information for the buyer. */
   buyerContacts?: ContactInformationList | undefined;
 }
@@ -776,7 +777,7 @@ export type ClientStatusEnum = "CLIENT_STATUS_UNSPECIFIED" | "DISABLED" | "ACTIV
 /** A client resource represents a client buyer--an agency, a brand, or an advertiser customer of the sponsor buyer. Users associated with the client buyer have restricted access to the Marketplace and certain other sections of the Authorized Buyers UI based on the role granted to the client buyer. All fields are required unless otherwise specified. */
 export interface Client {
   /** The globally-unique numerical ID of the client. The value of this field is ignored in create and update operations. */
-  clientAccountId?: string | undefined;
+  clientAccountId?: bigint | undefined;
   /** An optional field for specifying the type of the client entity: `ADVERTISER`, `BRAND`, or `AGENCY`. */
   entityType?: ClientEntityTypeEnum | (string & {}) | undefined;
   /** Whether the client buyer will be visible to sellers. */
@@ -788,7 +789,7 @@ export interface Client {
   /** The name of the entity. This field is automatically fetched based on the type and ID. The value of this field is ignored in create and update operations. */
   entityName?: string | undefined;
   /** Numerical identifier of the client entity. The entity can be an advertiser, a brand, or an agency. This identifier is unique among all the entities with the same type. The value of this field is ignored if the entity type is not provided. A list of all known advertisers with their identifiers is available in the [advertisers.txt](https://storage.googleapis.com/adx-rtb-dictionaries/advertisers.txt) file. A list of all known brands with their identifiers is available in the [brands.txt](https://storage.googleapis.com/adx-rtb-dictionaries/brands.txt) file. A list of all known agencies with their identifiers is available in the [agencies.txt](https://storage.googleapis.com/adx-rtb-dictionaries/agencies.txt) file. */
-  entityId?: string | undefined;
+  entityId?: bigint | undefined;
   /** The status of the client buyer. */
   status?: ClientStatusEnum | (string & {}) | undefined;
   /** Name used to represent this client to publishers. You may have multiple clients that map to the same entity, but for each client the combination of `clientName` and entity must be unique. You can specify this field as empty. Maximum length of 255 characters is allowed. */
@@ -798,16 +799,16 @@ export interface CreateAccountsClientsRequest extends Client {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Unique numerical account ID for the buyer of which the client buyer is a customer; the sponsor buyer to create a client for. (required) */
-  accountId: string;
+  accountId: bigint;
 }
 /** An invitation for a new client user to get access to the Authorized Buyers UI. All fields are required unless otherwise specified. */
 export interface ClientUserInvitation {
   /** The email address to which the invitation is sent. Email addresses should be unique among all client users under each sponsor buyer. */
   email?: string | undefined;
   /** Numerical account ID of the client buyer that the invited user is associated with. The value of this field is ignored in create operations. */
-  clientAccountId?: string | undefined;
+  clientAccountId?: bigint | undefined;
   /** The unique numerical ID of the invitation that is sent to the user. The value of this field is ignored in create operations. */
-  invitationId?: string | undefined;
+  invitationId?: bigint | undefined;
 }
 export interface CreateAccountsClientsInvitationsRequest extends Omit<
   ClientUserInvitation,
@@ -816,9 +817,9 @@ export interface CreateAccountsClientsInvitationsRequest extends Omit<
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical account ID of the client buyer that the user should be associated with. (required) */
-  clientAccountId: string;
+  clientAccountId: bigint;
   /** Numerical account ID of the client's sponsor buyer. (required) */
-  accountId: string;
+  accountId: bigint;
 }
 export type CreateAccountsCreativesDuplicateIdModeEnum =
   | "NO_DUPLICATES"
@@ -896,7 +897,7 @@ export interface AdTechnologyProviders {
   /** Whether the creative contains an unidentified ad technology provider. If true for a given creative, any bid submitted with that creative for an impression that will serve to an EEA user will be filtered before the auction. */
   hasUnidentifiedProvider?: boolean | undefined;
   /** The detected ad technology provider IDs for this creative. See https://storage.googleapis.com/adx-rtb-dictionaries/providers.csv for mapping of provider ID to provided name, a privacy policy URL, and a list of domains which can be attributed to the provider. If the creative contains provider IDs that are outside of those listed in the `BidRequest.adslot.consented_providers_settings.consented_providers` field on the (Google bid protocol)[https://developers.google.com/authorized-buyers/rtb/downloads/realtime-bidding-proto] and the `BidRequest.user.ext.consented_providers_settings.consented_providers` field on the (OpenRTB protocol)[https://developers.google.com/authorized-buyers/rtb/downloads/openrtb-adx-proto], and a bid is submitted with that creative for an impression that will serve to an EEA user, the bid will be filtered before the auction. */
-  detectedProviderIds?: StringList | undefined;
+  detectedProviderIds?: LongList | undefined;
 }
 export type CreativeAttributesItemEnum =
   | "ATTRIBUTE_UNSPECIFIED"
@@ -1192,13 +1193,13 @@ export interface Creative {
   /** Output only. The detected ad technology providers. */
   adTechnologyProviders?: AdTechnologyProviders | undefined;
   /** The agency ID for this creative. */
-  agencyId?: string | undefined;
+  agencyId?: bigint | undefined;
   /** All attributes for the ads that may be shown from this creative. Can be used to filter the response of the creatives.list method. */
   attributes?: CreativeAttributesItemEnumList | undefined;
   /** Output only. The granular status of this ad in specific contexts. A context here relates to where something ultimately serves (for example, a physical location, a platform, an HTTPS versus HTTP request, or the type of auction). */
   servingRestrictions?: ServingRestrictionList | undefined;
   /** Output only. Detected advertiser IDs, if any. */
-  detectedAdvertiserIds?: StringList | undefined;
+  detectedAdvertiserIds?: LongList | undefined;
   /** A video creative. */
   video?: VideoContent | undefined;
   /** Output only. Shows any corrections that were applied to this creative. */
@@ -1277,7 +1278,7 @@ export interface FilterSet {
   /** An open-ended realtime time range, defined by the aggregation start timestamp. */
   realtimeTimeRange?: RealtimeTimeRange | undefined;
   /** The ID of the deal on which to filter; optional. This field may be set only for a filter set that accesses account-level troubleshooting data, for example, one whose name matches the `bidders/*\/accounts/*\/filterSets/*` pattern. */
-  dealId?: string | undefined;
+  dealId?: bigint | undefined;
   /** The granularity of time intervals if a time series breakdown is preferred; optional. */
   timeSeriesGranularity?: FilterSetTimeSeriesGranularityEnum | (string & {}) | undefined;
   /** Creative format bidded on or allowed to bid on, can be empty. */
@@ -1349,41 +1350,41 @@ export interface GetAccountsClientsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical account ID of the client buyer to retrieve. (required) */
-  clientAccountId: string;
+  clientAccountId: bigint;
   /** Numerical account ID of the client's sponsor buyer. (required) */
-  accountId: string;
+  accountId: bigint;
 }
 export interface GetAccountsClientsInvitationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
-  accountId: string;
+  accountId: bigint;
   /** Numerical identifier of the user invitation to retrieve. (required) */
-  invitationId: string;
+  invitationId: bigint;
   /** Numerical account ID of the client buyer that the user invitation to be retrieved is associated with. (required) */
-  clientAccountId: string;
+  clientAccountId: bigint;
 }
 export interface GetAccountsClientsUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical identifier of the user to retrieve. (required) */
-  userId: string;
+  userId: bigint;
   /** Numerical account ID of the client buyer that the user to be retrieved is associated with. (required) */
-  clientAccountId: string;
+  clientAccountId: bigint;
   /** Numerical account ID of the client's sponsor buyer. (required) */
-  accountId: string;
+  accountId: bigint;
 }
 export type ClientUserStatusEnum = "USER_STATUS_UNSPECIFIED" | "PENDING" | "ACTIVE" | "DISABLED";
 /** A client user is created under a client buyer and has restricted access to the Marketplace and certain other sections of the Authorized Buyers UI based on the role granted to the associated client buyer. The only way a new client user can be created is through accepting an email invitation (see the accounts.clients.invitations.create method). All fields are required unless otherwise specified. */
 export interface ClientUser {
   /** Numerical account ID of the client buyer with which the user is associated; the buyer must be a client of the current sponsor buyer. The value of this field is ignored in an update operation. */
-  clientAccountId?: string | undefined;
+  clientAccountId?: bigint | undefined;
   /** The status of the client user. */
   status?: ClientUserStatusEnum | (string & {}) | undefined;
   /** User's email address. The value of this field is ignored in an update operation. */
   email?: string | undefined;
   /** The unique numerical ID of the client user that has accepted an invitation. The value of this field is ignored in an update operation. */
-  userId?: string | undefined;
+  userId?: bigint | undefined;
 }
 export interface GetAccountsCreativesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1434,7 +1435,7 @@ export interface Product {
   /** An ID which can be used by the Publisher Profile API to get more information about the seller that created this product. */
   publisherProfileId?: string | undefined;
   /** The revision number of the product (auto-assigned by Marketplace). */
-  productRevision?: string | undefined;
+  productRevision?: bigint | undefined;
   /** Inventory availability dates. The start time will be truncated to seconds during serving. Thus, a field specified as 3:23:34.456 (HH:mm:ss.SSS) will be truncated to 3:23:34 when serving. */
   availableStartTime?: string | undefined;
   /** The syndication product associated with the deal. */
@@ -1544,7 +1545,7 @@ export interface ListAccountsClientsRequest {
   /** Requested page size. The server may return fewer clients than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Unique numerical account ID of the sponsor buyer to list the clients for. */
-  accountId: string;
+  accountId: bigint;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientsResponse.nextPageToken returned from the previous call to the accounts.clients.list method. */
   pageToken?: string | undefined;
 }
@@ -1559,7 +1560,7 @@ export interface ListAccountsClientsInvitationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
-  accountId: string;
+  accountId: bigint;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUserInvitationsResponse.nextPageToken returned from the previous call to the clients.invitations.list method. */
   pageToken?: string | undefined;
   /** Numerical account ID of the client buyer to list invitations for. (required) You must either specify a string representation of a numerical account identifier or the `-` character to list all the invitations for all the clients of a given sponsor buyer. */
@@ -1578,7 +1579,7 @@ export interface ListAccountsClientsUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical account ID of the sponsor buyer of the client to list users for. (required) */
-  accountId: string;
+  accountId: bigint;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUsersResponse.nextPageToken returned from the previous call to the accounts.clients.users.list method. */
   pageToken?: string | undefined;
   /** The account ID of the client buyer to list users for. (required) You must specify either a string representation of a numerical account identifier or the `-` character to list all the client users for all the clients of a given sponsor buyer. */
@@ -1748,9 +1749,9 @@ export interface ListBiddersAccountsFilterSetsBidMetricsRequest {
 /** A metric value, with an expected value and a variance; represents a count that may be either exact or estimated (for example, when sampled). */
 export interface MetricValue {
   /** The variance (for example, square of the standard deviation) of the metric value. If value is exact, variance is 0. Can be used to calculate margin of error as a percentage of value, using the following formula, where Z is the standard constant that depends on the preferred size of the confidence interval (for example, for 90% confidence interval, use Z = 1.645): marginOfError = 100 * Z * sqrt(variance) / value */
-  variance?: string | undefined;
+  variance?: bigint | undefined;
   /** The expected value of the metric. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** An interval of time, with an absolute start and end. */
 export interface TimeInterval {
@@ -2363,9 +2364,9 @@ export interface UpdateAccountsClientsRequest extends Omit<Client, "clientAccoun
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Unique numerical account ID for the buyer of which the client buyer is a customer; the sponsor buyer to update a client for. (required) */
-  accountId: string;
+  accountId: bigint;
   /** Unique numerical account ID of the client to update. (required) */
-  clientAccountId: string;
+  clientAccountId: bigint;
 }
 export interface UpdateAccountsClientsUsersRequest extends Omit<
   ClientUser,
@@ -2374,11 +2375,11 @@ export interface UpdateAccountsClientsUsersRequest extends Omit<
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numerical identifier of the user to retrieve. (required) */
-  userId: string;
+  userId: bigint;
   /** Numerical account ID of the client's sponsor buyer. (required) */
-  accountId: string;
+  accountId: bigint;
   /** Numerical account ID of the client buyer that the user to be retrieved is associated with. (required) */
-  clientAccountId: string;
+  clientAccountId: bigint;
 }
 export interface UpdateAccountsCreativesRequest extends Omit<Creative, "accountId" | "creativeId"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -2424,7 +2425,7 @@ export const acceptAccountsProposals: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2017, __c63, 1) as any as S.Schema<AcceptAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2447,8 +2448,8 @@ export const addAccountsCreativesDealAssociations: API.OperationMethod<
   AddAccountsCreativesDealAssociationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<AddAccountsCreativesDealAssociationsRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(2592, __c81, 0) as any as S.Schema<AddAccountsCreativesDealAssociationsRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2471,7 +2472,7 @@ export const addNoteAccountsProposals: API.OperationMethod<
   AddNoteAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3009, __c94, 1) as any as S.Schema<AddNoteAccountsProposalsRequest>,
+  input: __S(3041, __c95, 1) as any as S.Schema<AddNoteAccountsProposalsRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Note>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -2495,8 +2496,8 @@ export const cancelNegotiationAccountsProposals: API.OperationMethod<
   CancelNegotiationAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CancelNegotiationAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3392, __c106, 0) as any as S.Schema<CancelNegotiationAccountsProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2519,8 +2520,8 @@ export const completeSetupAccountsProposals: API.OperationMethod<
   CompleteSetupAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<CompleteSetupAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3520, __c110, 0) as any as S.Schema<CompleteSetupAccountsProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2616,7 +2617,7 @@ export const createAccountsProposals: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2712,7 +2713,7 @@ export const deleteBiddersAccountsFilterSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteBiddersAccountsFilterSetsRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2736,7 +2737,7 @@ export const deleteBiddersFilterSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteBiddersFilterSetsRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2760,7 +2761,7 @@ export const deleteBuyersFilterSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteBuyersFilterSetsRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2872,7 +2873,7 @@ export const getAccountsProposals: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3458,7 +3459,7 @@ export const listBiddersFilterSets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilterSetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListBiddersFilterSetsRequest>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListBiddersFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3482,7 +3483,7 @@ export const listBiddersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBidMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListBiddersFilterSetsBidMetricsRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListBiddersFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3506,7 +3507,7 @@ export const listBiddersFilterSetsBidResponseErrors: API.PaginatedOperationMetho
   GcpOpContext,
   ListBidResponseErrorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ListBiddersFilterSetsBidResponseErrorsRequest>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListBiddersFilterSetsBidResponseErrorsRequest>,
   output: __S(1440, __c45, 0) as any as S.Schema<ListBidResponseErrorsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3531,8 +3532,8 @@ export const listBiddersFilterSetsBidResponsesWithoutBids: API.PaginatedOperatio
   ListBidResponsesWithoutBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2336,
-    __c73,
+    2368,
+    __c74,
     0,
   ) as any as S.Schema<ListBiddersFilterSetsBidResponsesWithoutBidsRequest>,
   output: __S(1506, __c47, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
@@ -3558,7 +3559,7 @@ export const listBiddersFilterSetsFilteredBidRequests: API.PaginatedOperationMet
   GcpOpContext,
   ListFilteredBidRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidRequestsRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidRequestsRequest>,
   output: __S(1568, __c49, 0) as any as S.Schema<ListFilteredBidRequestsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3582,7 +3583,7 @@ export const listBiddersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilteredBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsRequest>,
   output: __S(1664, __c52, 0) as any as S.Schema<ListFilteredBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3606,7 +3607,7 @@ export const listBiddersFilterSetsFilteredBidsCreatives: API.PaginatedOperationM
   GcpOpContext,
   ListCreativeStatusBreakdownByCreativeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsCreativesRequest>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsCreativesRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3630,7 +3631,7 @@ export const listBiddersFilterSetsFilteredBidsDetails: API.PaginatedOperationMet
   GcpOpContext,
   ListCreativeStatusBreakdownByDetailResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsDetailsRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsDetailsRequest>,
   output: __S(1794, __c56, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3654,7 +3655,7 @@ export const listBiddersFilterSetsImpressionMetrics: API.PaginatedOperationMetho
   GcpOpContext,
   ListImpressionMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ListBiddersFilterSetsImpressionMetricsRequest>,
+  input: __S(2528, __c79, 0) as any as S.Schema<ListBiddersFilterSetsImpressionMetricsRequest>,
   output: __S(1858, __c58, 2) as any as S.Schema<ListImpressionMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3678,7 +3679,7 @@ export const listBiddersFilterSetsLosingBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLosingBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ListBiddersFilterSetsLosingBidsRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ListBiddersFilterSetsLosingBidsRequest>,
   output: __S(1920, __c60, 0) as any as S.Schema<ListLosingBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3702,7 +3703,7 @@ export const listBiddersFilterSetsNonBillableWinningBids: API.PaginatedOperation
   GcpOpContext,
   ListNonBillableWinningBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ListBiddersFilterSetsNonBillableWinningBidsRequest>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListBiddersFilterSetsNonBillableWinningBidsRequest>,
   output: __S(1986, __c62, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3722,7 +3723,7 @@ export const listBuyersFilterSets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilterSetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ListBuyersFilterSetsRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ListBuyersFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3746,7 +3747,7 @@ export const listBuyersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBidMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ListBuyersFilterSetsBidMetricsRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ListBuyersFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3770,7 +3771,7 @@ export const listBuyersFilterSetsBidResponseErrors: API.PaginatedOperationMethod
   GcpOpContext,
   ListBidResponseErrorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ListBuyersFilterSetsBidResponseErrorsRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ListBuyersFilterSetsBidResponseErrorsRequest>,
   output: __S(1440, __c45, 0) as any as S.Schema<ListBidResponseErrorsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3794,7 +3795,7 @@ export const listBuyersFilterSetsBidResponsesWithoutBids: API.PaginatedOperation
   GcpOpContext,
   ListBidResponsesWithoutBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListBuyersFilterSetsBidResponsesWithoutBidsRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ListBuyersFilterSetsBidResponsesWithoutBidsRequest>,
   output: __S(1506, __c47, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3818,7 +3819,7 @@ export const listBuyersFilterSetsFilteredBidRequests: API.PaginatedOperationMeth
   GcpOpContext,
   ListFilteredBidRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidRequestsRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidRequestsRequest>,
   output: __S(1568, __c49, 0) as any as S.Schema<ListFilteredBidRequestsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3842,7 +3843,7 @@ export const listBuyersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilteredBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsRequest>,
   output: __S(1664, __c52, 0) as any as S.Schema<ListFilteredBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3866,7 +3867,7 @@ export const listBuyersFilterSetsFilteredBidsCreatives: API.PaginatedOperationMe
   GcpOpContext,
   ListCreativeStatusBreakdownByCreativeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsCreativesRequest>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsCreativesRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3890,7 +3891,7 @@ export const listBuyersFilterSetsFilteredBidsDetails: API.PaginatedOperationMeth
   GcpOpContext,
   ListCreativeStatusBreakdownByDetailResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsDetailsRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsDetailsRequest>,
   output: __S(1794, __c56, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3914,7 +3915,7 @@ export const listBuyersFilterSetsImpressionMetrics: API.PaginatedOperationMethod
   GcpOpContext,
   ListImpressionMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ListBuyersFilterSetsImpressionMetricsRequest>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ListBuyersFilterSetsImpressionMetricsRequest>,
   output: __S(1858, __c58, 2) as any as S.Schema<ListImpressionMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3938,7 +3939,7 @@ export const listBuyersFilterSetsLosingBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLosingBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ListBuyersFilterSetsLosingBidsRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ListBuyersFilterSetsLosingBidsRequest>,
   output: __S(1920, __c60, 0) as any as S.Schema<ListLosingBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3962,7 +3963,7 @@ export const listBuyersFilterSetsNonBillableWinningBids: API.PaginatedOperationM
   GcpOpContext,
   ListNonBillableWinningBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListBuyersFilterSetsNonBillableWinningBidsRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListBuyersFilterSetsNonBillableWinningBidsRequest>,
   output: __S(1986, __c62, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3987,8 +3988,8 @@ export const pauseAccountsFinalizedProposals: API.OperationMethod<
   PauseAccountsFinalizedProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3105, __c97, 1) as any as S.Schema<PauseAccountsFinalizedProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3137, __c98, 1) as any as S.Schema<PauseAccountsFinalizedProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4011,8 +4012,8 @@ export const pauseAccountsProposals: API.OperationMethod<
   PauseAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3137, __c98, 1) as any as S.Schema<PauseAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3169, __c99, 1) as any as S.Schema<PauseAccountsProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4035,8 +4036,8 @@ export const removeAccountsCreativesDealAssociations: API.OperationMethod<
   RemoveAccountsCreativesDealAssociationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<RemoveAccountsCreativesDealAssociationsRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(3200, __c100, 0) as any as S.Schema<RemoveAccountsCreativesDealAssociationsRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4059,8 +4060,8 @@ export const resumeAccountsFinalizedProposals: API.OperationMethod<
   ResumeAccountsFinalizedProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<ResumeAccountsFinalizedProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ResumeAccountsFinalizedProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4083,8 +4084,8 @@ export const resumeAccountsProposals: API.OperationMethod<
   ResumeAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ResumeAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ResumeAccountsProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4107,8 +4108,8 @@ export const stopWatchingAccountsCreatives: API.OperationMethod<
   StopWatchingAccountsCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<StopWatchingAccountsCreativesRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(3296, __c103, 0) as any as S.Schema<StopWatchingAccountsCreativesRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4131,7 +4132,7 @@ export const updateAccountsClients: API.OperationMethod<
   UpdateAccountsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<UpdateAccountsClientsRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateAccountsClientsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<Client>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -4155,7 +4156,7 @@ export const updateAccountsClientsUsers: API.OperationMethod<
   UpdateAccountsClientsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UpdateAccountsClientsUsersRequest>,
+  input: __S(3360, __c105, 0) as any as S.Schema<UpdateAccountsClientsUsersRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<ClientUser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -4179,7 +4180,7 @@ export const updateAccountsCreatives: API.OperationMethod<
   UpdateAccountsCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdateAccountsCreativesRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateAccountsCreativesRequest>,
   output: __S(210, __c6, 18) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -4203,8 +4204,8 @@ export const updateAccountsProposals: API.OperationMethod<
   UpdateAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdateAccountsProposalsRequest>,
-  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateAccountsProposalsRequest>,
+  output: __S(2264, __c70, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4227,8 +4228,8 @@ export const watchAccountsCreatives: API.OperationMethod<
   WatchAccountsCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3457, __c108, 1) as any as S.Schema<WatchAccountsCreativesRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(3489, __c109, 1) as any as S.Schema<WatchAccountsCreativesRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4246,7 +4247,7 @@ function __c0(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            accountId: S.String.pipe(T.Label()),
+            accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4263,13 +4264,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientAccountId: S.optional(S.String),
+          clientAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           entityType: S.optional(S.String),
           visibleToSeller: S.optional(S.Boolean),
           role: S.optional(S.String),
           partnerClientId: S.optional(S.String),
           entityName: S.optional(S.String),
-          entityId: S.optional(S.String),
+          entityId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           clientName: S.optional(S.String),
         }),
@@ -4284,8 +4285,8 @@ function __c2(j: number): any {
           __S(96, __c3, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clientAccountId: S.String.pipe(T.Label()),
-            accountId: S.String.pipe(T.Label()),
+            clientAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4303,8 +4304,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
-          clientAccountId: S.optional(S.String),
-          invitationId: S.optional(S.String),
+          clientAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          invitationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClientUserInvitation" });
   }
@@ -4376,7 +4377,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hasUnidentifiedProvider: S.optional(S.Boolean),
-          detectedProviderIds: S.optional(__S(2080, __c65, 0)),
+          detectedProviderIds: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "AdTechnologyProviders" });
     case 4:
@@ -4482,10 +4483,10 @@ function __c6(j: number): any {
           vendorIds: S.optional(__S(160, __c5, 0)),
           detectedLanguages: S.optional(__S(2080, __c65, 0)),
           adTechnologyProviders: S.optional(__S(195, __c6, 3)),
-          agencyId: S.optional(S.String),
+          agencyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           attributes: S.optional(__S(2112, __c66, 0)),
           servingRestrictions: S.optional(__S(206, __c6, 14)),
-          detectedAdvertiserIds: S.optional(__S(2080, __c65, 0)),
+          detectedAdvertiserIds: S.optional(__S(2144, __c67, 0)),
           video: S.optional(__S(207, __c6, 15)),
           corrections: S.optional(__S(209, __c6, 17)),
         }),
@@ -4497,7 +4498,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2232, __c69, 24),
+          __S(2264, __c70, 24),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
@@ -4567,7 +4568,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           realtimeTimeRange: S.optional(__S(288, __c9, 0)),
-          dealId: S.optional(S.String),
+          dealId: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeSeriesGranularity: S.optional(S.String),
           format: S.optional(S.String),
           formats: S.optional(__S(2112, __c66, 0)),
@@ -4683,8 +4684,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          clientAccountId: S.String.pipe(T.Label()),
-          accountId: S.String.pipe(T.Label()),
+          clientAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4701,9 +4702,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
-          invitationId: S.String.pipe(T.Label()),
-          clientAccountId: S.String.pipe(T.Label()),
+          accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          invitationId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          clientAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4720,9 +4721,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
-          clientAccountId: S.String.pipe(T.Label()),
-          accountId: S.String.pipe(T.Label()),
+          userId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          clientAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4738,10 +4739,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientAccountId: S.optional(S.String),
+          clientAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           email: S.optional(S.String),
-          userId: S.optional(S.String),
+          userId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClientUser" });
   }
@@ -4790,16 +4791,16 @@ function __c21(j: number): any {
           hasCreatorSignedOff: S.optional(S.Boolean),
           webPropertyCode: S.optional(S.String),
           productId: S.optional(S.String),
-          creatorContacts: S.optional(__S(2177, __c68, 1)),
+          creatorContacts: S.optional(__S(2209, __c69, 1)),
           createTime: S.optional(S.String),
-          targetingCriterion: S.optional(__S(2188, __c68, 12)),
+          targetingCriterion: S.optional(__S(2220, __c69, 12)),
           displayName: S.optional(S.String),
-          terms: S.optional(__S(2197, __c68, 21)),
+          terms: S.optional(__S(2229, __c69, 21)),
           updateTime: S.optional(S.String),
           availableEndTime: S.optional(S.String),
-          seller: S.optional(__S(2144, __c67, 0)),
+          seller: S.optional(__S(2176, __c68, 0)),
           publisherProfileId: S.optional(S.String),
-          productRevision: S.optional(S.String),
+          productRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           availableStartTime: S.optional(S.String),
           syndicationProduct: S.optional(S.String),
         }),
@@ -4859,7 +4860,7 @@ function __c24(j: number): any {
         S.Struct({
           logoUrl: S.optional(S.String),
           programmaticDealsContact: S.optional(S.String),
-          seller: S.optional(__S(2144, __c67, 0)),
+          seller: S.optional(__S(2176, __c68, 0)),
           isParent: S.optional(S.Boolean),
           rateCardInfoUrl: S.optional(S.String),
           domains: S.optional(__S(2080, __c65, 0)),
@@ -4937,7 +4938,7 @@ function __c28(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           partnerClientId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
+          accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4964,7 +4965,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
+          accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           clientAccountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4993,7 +4994,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
+          accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           clientAccountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5065,7 +5066,7 @@ function __c32(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsCreativesDealAssociationsRequest" });
     case 1:
-      return S.Array(__S(2592, __c81, 0));
+      return S.Array(__S(2624, __c82, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5099,7 +5100,7 @@ function __c33(j: number): any {
 function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2232, __c69, 24));
+      return S.Array(__S(2264, __c70, 24));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -5243,8 +5244,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variance: S.optional(S.String),
-          value: S.optional(S.String),
+          variance: S.optional(S.BigInt.pipe(T.BigIntString())),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MetricValue" });
     case 1:
@@ -5649,7 +5650,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposalRevision: S.optional(S.String),
+          proposalRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AcceptProposalRequest" });
     case 1:
@@ -5678,7 +5679,7 @@ function __c64(j: number): any {
         S.Struct({
           createTime: S.optional(S.String),
           creatorRole: S.optional(S.String),
-          proposalRevision: S.optional(S.String),
+          proposalRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           note: S.optional(S.String),
           noteId: S.optional(S.String),
         }),
@@ -5700,6 +5701,12 @@ function __c66(j: number): any {
 function __c67(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           subAccountId: S.optional(S.String),
@@ -5708,7 +5715,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "Seller" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5718,7 +5725,7 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "ContactInformation" });
     case 1:
-      return S.Array(__S(2176, __c68, 0));
+      return S.Array(__S(2208, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5731,18 +5738,18 @@ function __c68(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(__S(2178, __c68, 2)),
+          endTime: S.optional(__S(2210, __c69, 2)),
           dayOfWeek: S.optional(S.String),
-          startTime: S.optional(__S(2178, __c68, 2)),
+          startTime: S.optional(__S(2210, __c69, 2)),
         }),
       ).annotate({ identifier: "DayPart" });
     case 4:
-      return S.Array(__S(2179, __c68, 3));
+      return S.Array(__S(2211, __c69, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           timeZoneType: S.optional(S.String),
-          dayParts: S.optional(__S(2180, __c68, 4)),
+          dayParts: S.optional(__S(2212, __c69, 4)),
         }),
       ).annotate({ identifier: "DayPartTargeting" });
     case 6:
@@ -5753,7 +5760,7 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "Size" });
     case 7:
-      return S.Array(__S(2182, __c68, 6));
+      return S.Array(__S(2214, __c69, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -5761,43 +5768,43 @@ function __c68(j: number): any {
           creativeSizeType: S.optional(S.String),
           skippableAdType: S.optional(S.String),
           nativeTemplate: S.optional(S.String),
-          size: S.optional(__S(2182, __c68, 6)),
-          companionSizes: S.optional(__S(2183, __c68, 7)),
+          size: S.optional(__S(2214, __c69, 6)),
+          companionSizes: S.optional(__S(2215, __c69, 7)),
         }),
       ).annotate({ identifier: "CreativeSize" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dayPartTargetingValue: S.optional(__S(2181, __c68, 5)),
-          creativeSizeValue: S.optional(__S(2184, __c68, 8)),
-          longValue: S.optional(S.String),
+          dayPartTargetingValue: S.optional(__S(2213, __c69, 5)),
+          creativeSizeValue: S.optional(__S(2216, __c69, 8)),
+          longValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           stringValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingValue" });
     case 10:
-      return S.Array(__S(2185, __c68, 9));
+      return S.Array(__S(2217, __c69, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          inclusions: S.optional(__S(2186, __c68, 10)),
-          exclusions: S.optional(__S(2186, __c68, 10)),
+          inclusions: S.optional(__S(2218, __c69, 10)),
+          exclusions: S.optional(__S(2218, __c69, 10)),
           key: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingCriteria" });
     case 12:
-      return S.Array(__S(2187, __c68, 11));
+      return S.Array(__S(2219, __c69, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(2189, __c68, 13)),
+          amount: S.optional(__S(2221, __c69, 13)),
           pricingType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
@@ -5810,70 +5817,70 @@ function __c68(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          price: S.optional(__S(2190, __c68, 14)),
+          price: S.optional(__S(2222, __c69, 14)),
           advertiserIds: S.optional(__S(2080, __c65, 0)),
-          buyer: S.optional(__S(2191, __c68, 15)),
+          buyer: S.optional(__S(2223, __c69, 15)),
         }),
       ).annotate({ identifier: "PricePerBuyer" });
     case 17:
-      return S.Array(__S(2192, __c68, 16));
+      return S.Array(__S(2224, __c69, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           autoOptimizePrivateAuction: S.optional(S.Boolean),
-          reservePricesPerBuyer: S.optional(__S(2193, __c68, 17)),
+          reservePricesPerBuyer: S.optional(__S(2225, __c69, 17)),
         }),
       ).annotate({ identifier: "NonGuaranteedAuctionTerms" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          fixedPrices: S.optional(__S(2193, __c68, 17)),
+          fixedPrices: S.optional(__S(2225, __c69, 17)),
         }),
       ).annotate({ identifier: "NonGuaranteedFixedPriceTerms" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          percentShareOfVoice: S.optional(S.String),
-          impressionCap: S.optional(S.String),
-          guaranteedImpressions: S.optional(S.String),
-          minimumDailyLooks: S.optional(S.String),
+          percentShareOfVoice: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressionCap: S.optional(S.BigInt.pipe(T.BigIntString())),
+          guaranteedImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minimumDailyLooks: S.optional(S.BigInt.pipe(T.BigIntString())),
           reservationType: S.optional(S.String),
-          fixedPrices: S.optional(__S(2193, __c68, 17)),
-          guaranteedLooks: S.optional(S.String),
+          fixedPrices: S.optional(__S(2225, __c69, 17)),
+          guaranteedLooks: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GuaranteedFixedPriceTerms" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          nonGuaranteedAuctionTerms: S.optional(__S(2194, __c68, 18)),
+          nonGuaranteedAuctionTerms: S.optional(__S(2226, __c69, 18)),
           brandingType: S.optional(S.String),
-          nonGuaranteedFixedPriceTerms: S.optional(__S(2195, __c68, 19)),
+          nonGuaranteedFixedPriceTerms: S.optional(__S(2227, __c69, 19)),
           description: S.optional(S.String),
-          guaranteedFixedPriceTerms: S.optional(__S(2196, __c68, 20)),
-          estimatedGrossSpend: S.optional(__S(2190, __c68, 14)),
-          estimatedImpressionsPerDay: S.optional(S.String),
+          guaranteedFixedPriceTerms: S.optional(__S(2228, __c69, 20)),
+          estimatedGrossSpend: S.optional(__S(2222, __c69, 14)),
+          estimatedImpressionsPerDay: S.optional(S.BigInt.pipe(T.BigIntString())),
           sellerTimeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "DealTerms" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          width: S.optional(S.String),
+          width: S.optional(S.BigInt.pipe(T.BigIntString())),
           sizeType: S.optional(S.String),
-          height: S.optional(S.String),
+          height: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AdSize" });
     case 1:
-      return S.Array(__S(2208, __c69, 0));
+      return S.Array(__S(2240, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetedInventorySizes: S.optional(__S(2209, __c69, 1)),
-          excludedInventorySizes: S.optional(__S(2209, __c69, 1)),
+          targetedInventorySizes: S.optional(__S(2241, __c70, 1)),
+          excludedInventorySizes: S.optional(__S(2241, __c70, 1)),
         }),
       ).annotate({ identifier: "InventorySizeTargeting" });
     case 3:
@@ -5893,36 +5900,36 @@ function __c69(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          firstPartyTargeting: S.optional(__S(2212, __c69, 4)),
+          firstPartyTargeting: S.optional(__S(2244, __c70, 4)),
         }),
       ).annotate({ identifier: "MobileApplicationTargeting" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          urlTargeting: S.optional(__S(2211, __c69, 3)),
-          mobileApplicationTargeting: S.optional(__S(2213, __c69, 5)),
+          urlTargeting: S.optional(__S(2243, __c70, 3)),
+          mobileApplicationTargeting: S.optional(__S(2245, __c70, 5)),
         }),
       ).annotate({ identifier: "PlacementTargeting" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          excludedCriteriaIds: S.optional(__S(2080, __c65, 0)),
-          targetedCriteriaIds: S.optional(__S(2080, __c65, 0)),
+          excludedCriteriaIds: S.optional(__S(2144, __c67, 0)),
+          targetedCriteriaIds: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "CriteriaTargeting" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          operatingSystemCriteria: S.optional(__S(2215, __c69, 7)),
-          operatingSystemVersionCriteria: S.optional(__S(2215, __c69, 7)),
+          operatingSystemCriteria: S.optional(__S(2247, __c70, 7)),
+          operatingSystemVersionCriteria: S.optional(__S(2247, __c70, 7)),
         }),
       ).annotate({ identifier: "OperatingSystemTargeting" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          deviceCapabilityTargeting: S.optional(__S(2215, __c69, 7)),
-          deviceCategoryTargeting: S.optional(__S(2215, __c69, 7)),
-          operatingSystemTargeting: S.optional(__S(2216, __c69, 8)),
+          deviceCapabilityTargeting: S.optional(__S(2247, __c70, 7)),
+          deviceCategoryTargeting: S.optional(__S(2247, __c70, 7)),
+          operatingSystemTargeting: S.optional(__S(2248, __c70, 8)),
         }),
       ).annotate({ identifier: "TechnologyTargeting" });
     case 10:
@@ -5935,11 +5942,11 @@ function __c69(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          inventorySizeTargeting: S.optional(__S(2210, __c69, 2)),
-          placementTargeting: S.optional(__S(2214, __c69, 6)),
-          technologyTargeting: S.optional(__S(2217, __c69, 9)),
-          geoTargeting: S.optional(__S(2215, __c69, 7)),
-          videoTargeting: S.optional(__S(2218, __c69, 10)),
+          inventorySizeTargeting: S.optional(__S(2242, __c70, 2)),
+          placementTargeting: S.optional(__S(2246, __c70, 6)),
+          technologyTargeting: S.optional(__S(2249, __c70, 9)),
+          geoTargeting: S.optional(__S(2247, __c70, 7)),
+          videoTargeting: S.optional(__S(2250, __c70, 10)),
         }),
       ).annotate({ identifier: "MarketplaceTargeting" });
     case 12:
@@ -5955,7 +5962,7 @@ function __c69(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          dealPauseStatus: S.optional(__S(2220, __c69, 12)),
+          dealPauseStatus: S.optional(__S(2252, __c70, 12)),
         }),
       ).annotate({ identifier: "DealServingMetadata" });
     case 14:
@@ -5973,11 +5980,11 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "FrequencyCap" });
     case 16:
-      return S.Array(__S(2223, __c69, 15));
+      return S.Array(__S(2255, __c70, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          frequencyCaps: S.optional(__S(2224, __c69, 16)),
+          frequencyCaps: S.optional(__S(2256, __c70, 16)),
           deliveryRateType: S.optional(S.String),
           creativeBlockingLevel: S.optional(S.String),
         }),
@@ -5985,16 +5992,16 @@ function __c69(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          creativeCompanionSizes: S.optional(__S(2209, __c69, 1)),
-          creativeSize: S.optional(__S(2208, __c69, 0)),
+          creativeCompanionSizes: S.optional(__S(2241, __c70, 1)),
+          creativeSize: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "CreativeSpecification" });
     case 19:
-      return S.Array(__S(2226, __c69, 18));
+      return S.Array(__S(2258, __c70, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          creativeSpecifications: S.optional(__S(2227, __c69, 19)),
+          creativeSpecifications: S.optional(__S(2259, __c70, 19)),
           creativeFormat: S.optional(S.String),
           skippableAdType: S.optional(S.String),
         }),
@@ -6003,34 +6010,34 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          targetingCriterion: S.optional(__S(2188, __c68, 12)),
+          targetingCriterion: S.optional(__S(2220, __c69, 12)),
           proposalId: S.optional(S.String),
           isSetupComplete: S.optional(S.Boolean),
           programmaticCreativeSource: S.optional(S.String),
-          dealTerms: S.optional(__S(2197, __c68, 21)),
+          dealTerms: S.optional(__S(2229, __c69, 21)),
           syndicationProduct: S.optional(S.String),
           availableStartTime: S.optional(S.String),
-          sellerContacts: S.optional(__S(2177, __c68, 1)),
+          sellerContacts: S.optional(__S(2209, __c69, 1)),
           dealId: S.optional(S.String),
           description: S.optional(S.String),
-          targeting: S.optional(__S(2219, __c69, 11)),
-          dealServingMetadata: S.optional(__S(2221, __c69, 13)),
+          targeting: S.optional(__S(2251, __c70, 11)),
+          dealServingMetadata: S.optional(__S(2253, __c70, 13)),
           externalDealId: S.optional(S.String),
           createProductId: S.optional(S.String),
           displayName: S.optional(S.String),
-          buyerPrivateData: S.optional(__S(2222, __c69, 14)),
+          buyerPrivateData: S.optional(__S(2254, __c70, 14)),
           availableEndTime: S.optional(S.String),
           creativePreApprovalPolicy: S.optional(S.String),
           creativeSafeFrameCompatibility: S.optional(S.String),
-          createProductRevision: S.optional(S.String),
-          deliveryControl: S.optional(__S(2225, __c69, 17)),
+          createProductRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deliveryControl: S.optional(__S(2257, __c70, 17)),
           updateTime: S.optional(S.String),
           webPropertyCode: S.optional(S.String),
-          creativeRestrictions: S.optional(__S(2228, __c69, 20)),
+          creativeRestrictions: S.optional(__S(2260, __c70, 20)),
         }),
       ).annotate({ identifier: "Deal" });
     case 22:
-      return S.Array(__S(2229, __c69, 21));
+      return S.Array(__S(2261, __c70, 21));
     case 23:
       return S.Array(__S(2048, __c64, 0));
     case 24:
@@ -6039,27 +6046,27 @@ function __c69(j: number): any {
           proposalState: S.optional(S.String),
           isSetupComplete: S.optional(S.Boolean),
           privateAuctionId: S.optional(S.String),
-          sellerContacts: S.optional(__S(2177, __c68, 1)),
+          sellerContacts: S.optional(__S(2209, __c69, 1)),
           proposalId: S.optional(S.String),
-          deals: S.optional(__S(2230, __c69, 22)),
-          billedBuyer: S.optional(__S(2191, __c68, 15)),
-          buyerPrivateData: S.optional(__S(2222, __c69, 14)),
+          deals: S.optional(__S(2262, __c70, 22)),
+          billedBuyer: S.optional(__S(2223, __c69, 15)),
+          buyerPrivateData: S.optional(__S(2254, __c70, 14)),
           updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
           termsAndConditions: S.optional(S.String),
-          notes: S.optional(__S(2231, __c69, 23)),
+          notes: S.optional(__S(2263, __c70, 23)),
           isRenegotiating: S.optional(S.Boolean),
-          buyer: S.optional(__S(2191, __c68, 15)),
-          seller: S.optional(__S(2144, __c67, 0)),
+          buyer: S.optional(__S(2223, __c69, 15)),
+          seller: S.optional(__S(2176, __c68, 0)),
           originatorRole: S.optional(S.String),
           lastUpdaterOrCommentorRole: S.optional(S.String),
-          proposalRevision: S.optional(S.String),
-          buyerContacts: S.optional(__S(2177, __c68, 1)),
+          proposalRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
+          buyerContacts: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "Proposal" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6078,7 +6085,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6097,7 +6104,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsBidMetricsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6116,7 +6123,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsBidResponseErrorsRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6135,7 +6142,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsBidResponsesWithoutBidsRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6154,7 +6161,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidRequestsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6173,7 +6180,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6193,7 +6200,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidsCreativesRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6213,7 +6220,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidsDetailsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6232,7 +6239,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsImpressionMetricsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6251,12 +6258,12 @@ function __c79(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsLosingBidsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             creativeId: S.String.pipe(T.Label()),
@@ -6272,7 +6279,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "AddAccountsCreativesDealAssociationsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6284,23 +6291,23 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreativeDealAssociation" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          association: S.optional(__S(2592, __c81, 0)),
+          association: S.optional(__S(2624, __c82, 0)),
         }),
       ).annotate({ identifier: "AddDealAssociationRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6319,7 +6326,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsNonBillableWinningBidsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6338,7 +6345,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6357,7 +6364,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsBidMetricsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6376,7 +6383,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsBidResponseErrorsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6395,7 +6402,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsBidResponsesWithoutBidsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6414,7 +6421,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidRequestsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6433,7 +6440,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6453,7 +6460,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidsCreativesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6473,7 +6480,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidsDetailsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6492,7 +6499,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsImpressionMetricsRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6503,7 +6510,7 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3008, __c94, 0),
+          __S(3040, __c95, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
@@ -6519,7 +6526,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "AddNoteAccountsProposalsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6538,7 +6545,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsLosingBidsRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6557,7 +6564,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsNonBillableWinningBidsRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6569,7 +6576,7 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3104, __c97, 0),
+          __S(3136, __c98, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
@@ -6585,7 +6592,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "PauseAccountsFinalizedProposalsRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6596,7 +6603,7 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3136, __c98, 0),
+          __S(3168, __c99, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
@@ -6612,12 +6619,12 @@ function __c98(j: number): any {
       ).annotate({ identifier: "PauseAccountsProposalsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             accountId: S.String.pipe(T.Label()),
@@ -6633,12 +6640,12 @@ function __c99(j: number): any {
       ).annotate({ identifier: "RemoveAccountsCreativesDealAssociationsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3520, __c110, 0),
+          __S(3552, __c111, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
@@ -6654,7 +6661,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "ResumeAccountsFinalizedProposalsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6662,7 +6669,7 @@ function __c101(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           proposalId: S.String.pipe(T.Label()),
-          body: S.optional(__S(2656, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2688, __c84, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6673,7 +6680,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "ResumeAccountsProposalsRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6681,7 +6688,7 @@ function __c102(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           creativeId: S.String.pipe(T.Label()),
-          body: S.optional(__S(2656, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2688, __c84, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6692,7 +6699,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "StopWatchingAccountsCreativesRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6700,8 +6707,8 @@ function __c103(j: number): any {
           __S(32, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            accountId: S.String.pipe(T.Label()),
-            clientAccountId: S.String.pipe(T.Label()),
+            accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            clientAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6713,7 +6720,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateAccountsClientsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6721,9 +6728,9 @@ function __c104(j: number): any {
           __S(576, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            userId: S.String.pipe(T.Label()),
-            accountId: S.String.pipe(T.Label()),
-            clientAccountId: S.String.pipe(T.Label()),
+            userId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            accountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            clientAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6735,7 +6742,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateAccountsClientsUsersRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6743,7 +6750,7 @@ function __c105(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           proposalId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
-          body: S.optional(__S(2656, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2688, __c84, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6754,7 +6761,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CancelNegotiationAccountsProposalsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6775,12 +6782,12 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateAccountsCreativesRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2232, __c69, 24),
+          __S(2264, __c70, 24),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
@@ -6796,7 +6803,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdateAccountsProposalsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6807,7 +6814,7 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3456, __c108, 0),
+          __S(3488, __c109, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             creativeId: S.String.pipe(T.Label()),
@@ -6823,12 +6830,12 @@ function __c108(j: number): any {
       ).annotate({ identifier: "WatchAccountsCreativesRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3520, __c110, 0),
+          __S(3552, __c111, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             proposalId: S.String.pipe(T.Label()),
@@ -6844,7 +6851,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CompleteSetupAccountsProposalsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

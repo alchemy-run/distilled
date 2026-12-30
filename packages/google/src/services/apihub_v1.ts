@@ -1352,7 +1352,7 @@ export interface GoogleCloudApihubV1ConfigVariable {
   /** Output only. Key will be the id to uniquely identify the config variable. */
   key?: string | undefined;
   /** Optional. The config variable value in case of config variable of type integer. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
 }
 export type GoogleCloudApihubV1ConfigVariableMap = {
   [key: string]: GoogleCloudApihubV1ConfigVariable | undefined;
@@ -2044,7 +2044,7 @@ export interface GoogleCloudApihubV1DiscoveredApiObservation {
   /** Optional. The type of the source from which the observation was collected. */
   sourceTypes?: GoogleCloudApihubV1DiscoveredApiObservationSourceTypesItemEnumList | undefined;
   /** Optional. The number of observed API Operations. */
-  apiOperationCount?: string | undefined;
+  apiOperationCount?: bigint | undefined;
   /** Optional. Style of ApiObservation */
   style?: GoogleCloudApihubV1DiscoveredApiObservationStyleEnum | undefined;
   /** Optional. Last event detected time stamp */
@@ -2062,11 +2062,11 @@ export interface GoogleCloudApihubV1DiscoveredApiObservation {
   /** Optional. For an observation pushed from a Google Cloud resource, this would be the Google Cloud project id. */
   origin?: string | undefined;
   /** Output only. The number of known API Operations. */
-  knownOperationsCount?: string | undefined;
+  knownOperationsCount?: bigint | undefined;
   /** Identifier. The name of the discovered API Observation. Format: `projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}` */
   name?: string | undefined;
   /** Output only. The number of unknown API Operations. */
-  unknownOperationsCount?: string | undefined;
+  unknownOperationsCount?: bigint | undefined;
   /** Output only. Create time stamp of the observation in API Hub. */
   createTime?: string | undefined;
 }
@@ -2090,7 +2090,7 @@ export interface GoogleCloudApihubV1Header {
   /** Header name. */
   name?: string | undefined;
   /** The number of occurrences of this Header across transactions. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type GoogleCloudApihubV1HeaderMap = { [key: string]: GoogleCloudApihubV1Header | undefined };
 /** An aggregation of HTTP requests. */
@@ -2098,12 +2098,13 @@ export interface GoogleCloudApihubV1HttpRequest {
   /** Optional. Unordered map from header name to header metadata */
   headers?: GoogleCloudApihubV1HeaderMap | undefined;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 /** An aggregation of HTTP responses. */
 export interface GoogleCloudApihubV1HttpResponse {
   /** Optional. Unordered map from header name to header metadata */
   headers?: GoogleCloudApihubV1HeaderMap | undefined;
   /** Optional. Map of status code to observed count */
-  responseCodes?: StringMap | undefined;
+  responseCodes?: LongMap | undefined;
 }
 export type GoogleCloudApihubV1PathParamDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
@@ -2132,7 +2133,7 @@ export interface GoogleCloudApihubV1QueryParam {
   /** Optional. Data type of path param */
   dataType?: GoogleCloudApihubV1QueryParamDataTypeEnum | undefined;
   /** Optional. The number of occurrences of this query parameter across transactions. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Required. Name of query param */
   name?: string | undefined;
 }
@@ -2171,7 +2172,7 @@ export interface GoogleCloudApihubV1DiscoveredApiOperation {
   /** Output only. The metadata of the source from which the api operation was collected. */
   sourceMetadata?: GoogleCloudApihubV1SourceMetadata | undefined;
   /** Optional. The number of occurrences of this API Operation. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Identifier. The name of the discovered API Operation. Format: `projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}/discoveredApiOperations/{discovered_api_operation}` */
   name?: string | undefined;
   /** Optional. An HTTP Operation. */
@@ -4299,7 +4300,7 @@ export const getProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperation
     __c95,
     0,
   ) as any as S.Schema<GetProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperationsRequest>,
-  output: __S(3083, __c96, 11) as any as S.Schema<GoogleCloudApihubV1DiscoveredApiOperation>,
+  output: __S(3084, __c96, 12) as any as S.Schema<GoogleCloudApihubV1DiscoveredApiOperation>,
   errors: [NotFound, Forbidden, ApiHubNotProvisioned],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6166,7 +6167,7 @@ function __c27(j: number): any {
           multiSelectValues: S.optional(__S(866, __c27, 2)),
           secretValue: S.optional(__S(867, __c27, 3)),
           key: S.optional(S.String),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ConfigVariable" });
     case 5:
@@ -7142,7 +7143,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceTypes: S.optional(__S(768, __c24, 0)),
-          apiOperationCount: S.optional(S.String),
+          apiOperationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           style: S.optional(S.String),
           lastEventDetectedTime: S.optional(S.String),
           sourceLocations: S.optional(__S(2752, __c86, 0)),
@@ -7151,9 +7152,9 @@ function __c75(j: number): any {
           serverIps: S.optional(__S(2752, __c86, 0)),
           hostname: S.optional(S.String),
           origin: S.optional(S.String),
-          knownOperationsCount: S.optional(S.String),
+          knownOperationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          unknownOperationsCount: S.optional(S.String),
+          unknownOperationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1DiscoveredApiObservation" });
@@ -7608,7 +7609,7 @@ function __c96(j: number): any {
         S.Struct({
           dataType: S.optional(S.String),
           name: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Header" });
     case 1:
@@ -7620,59 +7621,61 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1HttpRequest" });
     case 3:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           headers: S.optional(__S(3073, __c96, 1)),
-          responseCodes: S.optional(__S(2688, __c84, 0)),
+          responseCodes: S.optional(__S(3075, __c96, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1HttpResponse" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           dataType: S.optional(S.String),
           position: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1PathParam" });
-    case 5:
-      return S.Array(__S(3076, __c96, 4));
     case 6:
+      return S.Array(__S(3077, __c96, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           dataType: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1QueryParam" });
-    case 7:
-      return S.Record(S.String, __S(3078, __c96, 6));
     case 8:
+      return S.Record(S.String, __S(3079, __c96, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           request: S.optional(__S(3074, __c96, 2)),
-          response: S.optional(__S(3075, __c96, 3)),
+          response: S.optional(__S(3076, __c96, 4)),
           httpOperation: S.optional(__S(257, __c8, 1)),
-          pathParams: S.optional(__S(3077, __c96, 5)),
-          queryParams: S.optional(__S(3079, __c96, 7)),
+          pathParams: S.optional(__S(3078, __c96, 6)),
+          queryParams: S.optional(__S(3080, __c96, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1HttpOperationDetails" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1MatchResult" });
-    case 10:
-      return S.Array(__S(3081, __c96, 9));
     case 11:
+      return S.Array(__S(3082, __c96, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
           lastSeenTime: S.optional(S.String),
           sourceMetadata: S.optional(__S(2913, __c91, 1)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          httpOperation: S.optional(__S(3080, __c96, 8)),
-          matchResults: S.optional(__S(3082, __c96, 10)),
+          httpOperation: S.optional(__S(3081, __c96, 9)),
+          matchResults: S.optional(__S(3083, __c96, 11)),
           updateTime: S.optional(S.String),
           classification: S.optional(S.String),
           firstSeenTime: S.optional(S.String),
@@ -8312,7 +8315,7 @@ function __c122(j: number): any {
         identifier: "ListProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperationsRequest",
       });
     case 1:
-      return S.Array(__S(3083, __c96, 11));
+      return S.Array(__S(3084, __c96, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({

@@ -1779,7 +1779,7 @@ export interface QueryResult {
   /** Each row hold a query result in the format of `Struct`. */
   rows?: DocumentMapList | undefined;
   /** Total rows of the whole query results. */
-  totalRows?: string | undefined;
+  totalRows?: bigint | undefined;
   /** Describes the format of the [rows]. */
   schema?: TableSchema | undefined;
   /** Token to retrieve the next page of the results. */
@@ -3433,7 +3433,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rows: S.optional(__S(960, __c30, 0)),
-          totalRows: S.optional(S.String),
+          totalRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           schema: S.optional(__S(710, __c22, 6)),
           nextPageToken: S.optional(S.String),
         }),

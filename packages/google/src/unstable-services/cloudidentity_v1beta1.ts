@@ -591,7 +591,7 @@ export interface PosixGroup {
   /** System identifier for which group name and gid apply to. If not specified it will default to empty value. */
   systemId?: string | undefined;
   /** GID of the POSIX group. */
-  gid?: string | undefined;
+  gid?: bigint | undefined;
   /** Name of the POSIX group. */
   name?: string | undefined;
 }
@@ -972,7 +972,7 @@ export interface UserInvitation {
   /** Time when the `UserInvitation` was last updated. */
   updateTime?: string | undefined;
   /** Number of invitation emails sent to the user. */
-  mailsSentCount?: string | undefined;
+  mailsSentCount?: bigint | undefined;
 }
 export interface GetDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3573,7 +3573,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           systemId: S.optional(S.String),
-          gid: S.optional(S.String),
+          gid: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PosixGroup" });
@@ -4115,7 +4115,7 @@ function __c35(j: number): any {
           state: S.optional(S.String),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
-          mailsSentCount: S.optional(S.String),
+          mailsSentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserInvitation" });
   }

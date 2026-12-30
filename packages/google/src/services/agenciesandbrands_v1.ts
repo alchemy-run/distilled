@@ -229,8 +229,12 @@ export interface DoubleList {
   /** The values */
   values?: DoubleList_ | undefined;
 }
+export type LongList = Array<bigint>;
 /** A list of integer values. */
-export type IntList = StringList;
+export interface IntList {
+  /** The values */
+  values?: LongList | undefined;
+}
 /** Represents a single value in a report. */
 export interface ReportValue {
   /** For bytes values. */
@@ -238,7 +242,7 @@ export interface ReportValue {
   /** For double values. */
   doubleValue?: number | undefined;
   /** For integer values. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** For boolean values. */
   boolValue?: boolean | undefined;
   /** For string values. */
@@ -248,7 +252,7 @@ export interface ReportValue {
   /** For lists of double values. */
   doubleListValue?: DoubleList | undefined;
   /** For lists of integer values. */
-  intListValue?: StringList | undefined;
+  intListValue?: IntList | undefined;
 }
 export type ReportValueList = Array<ReportValue>;
 /** A filter on a specific field. */
@@ -442,7 +446,7 @@ export interface ReportDefinition {
 /** The `Report` resource. */
 export interface Report {
   /** Output only. Report ID. */
-  reportId?: string | undefined;
+  reportId?: bigint | undefined;
   /** Identifier. The resource name of the report. Report resource name have the form: `agencies/{account_id}/reports/{report_id}` */
   name?: string | undefined;
   /** Output only. The locale of this report. Locale is set from the user's locale at the time of the request. Locale can't be modified. */
@@ -815,21 +819,29 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "DoubleList" });
     case 4:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(52, __c3, 4)),
+        }),
+      ).annotate({ identifier: "IntList" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           bytesValue: S.optional(S.String),
           doubleValue: S.optional(S.Number),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
           stringListValue: S.optional(__S(49, __c3, 1)),
           doubleListValue: S.optional(__S(51, __c3, 3)),
-          intListValue: S.optional(__S(49, __c3, 1)),
+          intListValue: S.optional(__S(53, __c3, 5)),
         }),
       ).annotate({ identifier: "ReportValue" });
-    case 5:
-      return S.Array(__S(52, __c3, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(54, __c3, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           month: S.optional(S.Number),
@@ -837,11 +849,11 @@ function __c3(j: number): any {
           year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Agenciesandbrands_Date" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(54, __c3, 6)),
-          endDate: S.optional(__S(54, __c3, 6)),
+          startDate: S.optional(__S(56, __c3, 8)),
+          endDate: S.optional(__S(56, __c3, 8)),
         }),
       ).annotate({ identifier: "FixedDateRange" });
   }
@@ -860,7 +872,7 @@ function __c4(j: number): any {
         S.Struct({
           field: S.optional(__S(64, __c4, 0)),
           operation: S.optional(S.String),
-          values: S.optional(__S(53, __c3, 5)),
+          values: S.optional(__S(55, __c3, 7)),
         }),
       ).annotate({ identifier: "FieldFilter" });
     case 2:
@@ -884,7 +896,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           relative: S.optional(S.String),
-          fixed: S.optional(__S(55, __c3, 7)),
+          fixed: S.optional(__S(57, __c3, 9)),
         }),
       ).annotate({ identifier: "DateRange" });
     case 6:
@@ -914,7 +926,7 @@ function __c4(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          reportId: S.optional(S.String),
+          reportId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           locale: S.optional(S.String),
           updateTime: S.optional(S.String),
@@ -966,11 +978,11 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "FetchRowsAgenciesReportsResultsRequest" });
     case 1:
-      return S.Array(__S(55, __c3, 7));
+      return S.Array(__S(57, __c3, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primaryValues: S.optional(__S(53, __c3, 5)),
+          primaryValues: S.optional(__S(55, __c3, 7)),
         }),
       ).annotate({ identifier: "MetricValueGroup" });
     case 3:
@@ -979,7 +991,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metricValueGroups: S.optional(__S(115, __c7, 3)),
-          dimensionValues: S.optional(__S(53, __c3, 5)),
+          dimensionValues: S.optional(__S(55, __c3, 7)),
         }),
       ).annotate({ identifier: "Row" });
     case 5:

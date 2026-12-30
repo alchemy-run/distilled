@@ -40,9 +40,9 @@ export interface HostSpec {
   /** [Host.name] of the host to be used as the replication source (for cascading replication). */
   replicationSource?: string | undefined;
   /** Host backup priority */
-  backupPriority?: string | undefined;
+  backupPriority?: bigint | undefined;
   /** Host master promotion priority */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
 }
 export type HostSpecList = Array<HostSpec>;
 export interface AddHostsRequest {
@@ -211,9 +211,9 @@ export type MysqlConfig5_7InnodbChangeBuffering =
 /** Options and structure of `MysqlConfig5_7` reflects MySQL 5.7 configuration file. */
 export interface MysqlConfig5_7 {
   /** Size of the InnoDB buffer pool used for caching table and index data. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size) for details. */
-  innodbBufferPoolSize?: string | undefined;
+  innodbBufferPoolSize?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_connections) for details. */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Time that it takes to process a query before it is considered slow. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_long_query_time) for details. */
   longQueryTime?: number | undefined;
   /** Enable writing of general query log of MySQL. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_general_log) for details. */
@@ -223,27 +223,27 @@ export interface MysqlConfig5_7 {
   /** Server SQL mode of MySQL. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html#sql-mode-setting) for details. */
   sqlMode?: MysqlConfig5_7SQLModeList | undefined;
   /** The maximum size in bytes of one packet. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_allowed_packet) for details. */
-  maxAllowedPacket?: string | undefined;
+  maxAllowedPacket?: bigint | undefined;
   /** Authentication plugin used in the managed MySQL cluster. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_default_authentication_plugin) for details. */
   defaultAuthenticationPlugin?: MysqlConfig5_7AuthPlugin | undefined;
   /** Transaction log flush behaviour. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit) for details. */
-  innodbFlushLogAtTrxCommit?: string | undefined;
+  innodbFlushLogAtTrxCommit?: bigint | undefined;
   /** Max time in seconds for a transaction to wait for a row lock. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) for details. */
-  innodbLockWaitTimeout?: string | undefined;
+  innodbLockWaitTimeout?: bigint | undefined;
   /** Default transaction isolation level. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_transaction_isolation) for details. */
   transactionIsolation?: MysqlConfig5_7TransactionIsolation | undefined;
   /** Print information about deadlocks in error log. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) for details. */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_net_read_timeout) for details. */
-  netReadTimeout?: string | undefined;
+  netReadTimeout?: bigint | undefined;
   /** The number of seconds to wait for a block to be written to a connection before aborting the write. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_net_write_timeout) for details. */
-  netWriteTimeout?: string | undefined;
+  netWriteTimeout?: bigint | undefined;
   /** The maximum permitted result length in bytes for the GROUP_CONCAT() function. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_group_concat_max_len) for details. */
-  groupConcatMaxLen?: string | undefined;
+  groupConcatMaxLen?: bigint | undefined;
   /** The maximum size of internal in-memory temporary tables. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_tmp_table_size) for details. */
-  tmpTableSize?: string | undefined;
+  tmpTableSize?: bigint | undefined;
   /** This variable sets the maximum size to which user-created MEMORY tables are permitted to grow. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_heap_table_size) for details. */
-  maxHeapTableSize?: string | undefined;
+  maxHeapTableSize?: bigint | undefined;
   /** The servers default time zone. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-options.html#option_mysqld_default-time-zone) for details. */
   defaultTimeZone?: string | undefined;
   /** The servers default character set. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_character_set_server) for details. */
@@ -255,79 +255,79 @@ export interface MysqlConfig5_7 {
   /** Enables the NUMA interleave memory policy for allocation of the InnoDB buffer pool. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_numa_interleave) for details. */
   innodbNumaInterleave?: boolean | undefined;
   /** The size in bytes of the buffer that InnoDB uses to write to the log files on disk. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_log_buffer_size) for details. */
-  innodbLogBufferSize?: string | undefined;
+  innodbLogBufferSize?: bigint | undefined;
   /** The size in bytes of the single InnoDB Redo log file. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_log_file_size) for details. */
-  innodbLogFileSize?: string | undefined;
+  innodbLogFileSize?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_io_capacity) for details. */
-  innodbIoCapacity?: string | undefined;
+  innodbIoCapacity?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_io_capacity_max) for details. */
-  innodbIoCapacityMax?: string | undefined;
+  innodbIoCapacityMax?: bigint | undefined;
   /** The number of I/O threads for read operations in InnoDB. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_read_io_threads) for details. */
-  innodbReadIoThreads?: string | undefined;
+  innodbReadIoThreads?: bigint | undefined;
   /** The number of I/O threads for write operations in InnoDB. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_write_io_threads) for details. */
-  innodbWriteIoThreads?: string | undefined;
+  innodbWriteIoThreads?: bigint | undefined;
   /** The number of background threads devoted to the InnoDB purge operation. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_purge_threads) for details. */
-  innodbPurgeThreads?: string | undefined;
+  innodbPurgeThreads?: bigint | undefined;
   /** Defines the maximum number of threads permitted inside of InnoDB. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_thread_concurrency) for details. */
-  innodbThreadConcurrency?: string | undefined;
+  innodbThreadConcurrency?: bigint | undefined;
   /** Limits the max size of InnoDB temp tablespace. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_temp_data_file_path) for details. */
-  innodbTempDataFileMaxSize?: string | undefined;
+  innodbTempDataFileMaxSize?: bigint | undefined;
   /** A number of threads the server should cache for reuse. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_thread_cache_size) for details. */
-  threadCacheSize?: string | undefined;
+  threadCacheSize?: bigint | undefined;
   /** The stack size for each thread. The default is large enough for normal operation. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_thread_stack) for details. */
-  threadStack?: string | undefined;
+  threadStack?: bigint | undefined;
   /** The minimum size of the buffer that is used for plain index scans, range index scans, and joins that don't use indexes and thus perform full table scans. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_join_buffer_size) for details. */
-  joinBufferSize?: string | undefined;
+  joinBufferSize?: bigint | undefined;
   /** Each session that must perform a sort allocates a buffer of this size. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_sort_buffer_size) for details. */
-  sortBufferSize?: string | undefined;
+  sortBufferSize?: bigint | undefined;
   /** The number of table definitions that can be stored in the definition cache. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_table_definition_cache) for details. */
-  tableDefinitionCache?: string | undefined;
+  tableDefinitionCache?: bigint | undefined;
   /** The number of open tables for all threads. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_table_open_cache) for details. */
-  tableOpenCache?: string | undefined;
+  tableOpenCache?: bigint | undefined;
   /** The number of open tables cache instances. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_table_open_cache_instances) for details. */
-  tableOpenCacheInstances?: string | undefined;
+  tableOpenCacheInstances?: bigint | undefined;
   /** Determines whether the server enables certain nonstandard behaviors for default values and NULL-value handling in TIMESTAMP columns. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_explicit_defaults_for_timestamp) for details. */
   explicitDefaultsForTimestamp?: boolean | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-source.html#sysvar_auto_increment_increment) for details. */
-  autoIncrementIncrement?: string | undefined;
+  autoIncrementIncrement?: bigint | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-source.html#sysvar_auto_increment_offset) for details. */
-  autoIncrementOffset?: string | undefined;
+  autoIncrementOffset?: bigint | undefined;
   /** Controls how often the MySQL server synchronizes the binary log to disk. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_sync_binlog) for details. */
-  syncBinlog?: string | undefined;
+  syncBinlog?: bigint | undefined;
   /** The size of the cache to hold changes to the binary log during a transaction. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_cache_size) for details. */
-  binlogCacheSize?: string | undefined;
+  binlogCacheSize?: bigint | undefined;
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. See [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay) for details. */
-  binlogGroupCommitSyncDelay?: string | undefined;
+  binlogGroupCommitSyncDelay?: bigint | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_row_image) for details. */
   binlogRowImage?: MysqlConfig5_7BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events) for details. */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-source.html#sysvar_rpl_semi_sync_master_wait_for_slave_count) for details. */
-  rplSemiSyncMasterWaitForSlaveCount?: string | undefined;
+  rplSemiSyncMasterWaitForSlaveCount?: bigint | undefined;
   /** When using a multi-threaded replica, this variable specifies the policy used to decide which transactions are allowed to execute in parallel on the replica. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-replica.html#sysvar_slave_parallel_type) for details. */
   slaveParallelType?: MysqlConfig5_7SlaveParallelType | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-replica.html#sysvar_slave_parallel_workers) for details. */
-  slaveParallelWorkers?: string | undefined;
+  slaveParallelWorkers?: bigint | undefined;
   /** The size of the binary log to hold. */
-  mdbPreserveBinlogBytes?: string | undefined;
+  mdbPreserveBinlogBytes?: bigint | undefined;
   /** The number of seconds the server waits for activity on an interactive connection before closing it. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_interactive_timeout) for details. */
-  interactiveTimeout?: string | undefined;
+  interactiveTimeout?: bigint | undefined;
   /** The number of seconds the server waits for activity on a noninteractive connection before closing it. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_wait_timeout) for details. */
-  waitTimeout?: string | undefined;
+  waitTimeout?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = ON' to prevent users from reading stale data. */
-  mdbOfflineModeEnableLag?: string | undefined;
+  mdbOfflineModeEnableLag?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = OFF'. Should be less than mdb_offline_mode_enable_lag value. */
-  mdbOfflineModeDisableLag?: string | undefined;
+  mdbOfflineModeDisableLag?: bigint | undefined;
   /** The limit on memory consumption for the range optimizer. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_range_optimizer_max_mem_size) for details. */
-  rangeOptimizerMaxMemSize?: string | undefined;
+  rangeOptimizerMaxMemSize?: bigint | undefined;
   /** The limit in bytes on the size of the temporary log files used during online DDL operations For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_online_alter_log_max_size). */
-  innodbOnlineAlterLogMaxSize?: string | undefined;
+  innodbOnlineAlterLogMaxSize?: bigint | undefined;
   /** Minimum length of words that are stored in an InnoDB FULLTEXT index For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_ft_min_token_size). */
-  innodbFtMinTokenSize?: string | undefined;
+  innodbFtMinTokenSize?: bigint | undefined;
   /** Maximum length of words that are stored in an InnoDB FULLTEXT index For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_ft_max_token_size). */
-  innodbFtMaxTokenSize?: string | undefined;
+  innodbFtMaxTokenSize?: bigint | undefined;
   /** Table names storage and comparison strategy For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_lower_case_table_names). */
-  lowerCaseTableNames?: string | undefined;
+  lowerCaseTableNames?: bigint | undefined;
   /** Manages MySQL 5.6 compatibility For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_show_compatibility_56). */
   showCompatibility56?: boolean | undefined;
   /** Manages slow query log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_slow_query_log) for details. */
@@ -337,19 +337,19 @@ export interface MysqlConfig5_7 {
   /** Specifies slow log granularity for `log_slow_rate_limit` values QUERY or SESSION. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_type) for details. */
   logSlowRateType?: MysqlConfig5_7LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_limit) for details. */
-  logSlowRateLimit?: string | undefined;
+  logSlowRateLimit?: bigint | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_sp_statements) for details. */
   logSlowSpStatements?: boolean | undefined;
   /** Filters the slow log by the query's execution plan. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_filter) for details. */
   logSlowFilter?: MysqlConfig5_7LogSlowFilterTypeList | undefined;
   /** Replication lag threshold (seconds) which allows replica to be promoted to master while executing "switchover from". Should be less than mdb_offline_mode_disable_lag. */
-  mdbPriorityChoiceMaxLag?: string | undefined;
+  mdbPriorityChoiceMaxLag?: bigint | undefined;
   /** Specifies the page size for InnoDB tablespaces. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_page_size). */
-  innodbPageSize?: string | undefined;
+  innodbPageSize?: bigint | undefined;
   /** The number of times that any given stored procedure may be called recursively. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_sp_recursion_depth). */
-  maxSpRecursionDepth?: string | undefined;
+  maxSpRecursionDepth?: bigint | undefined;
   /** The level of zlib compression to use for InnoDB compressed tables and indexes. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_compression_level). */
-  innodbCompressionLevel?: string | undefined;
+  innodbCompressionLevel?: bigint | undefined;
   /** Specifies how the source mysqld generates the dependency information that it writes in the binary log to help replicas determine which transactions can be executed in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_transaction_dependency_tracking). */
   binlogTransactionDependencyTracking?:
     | MysqlConfig5_7BinlogTransactionDependencyTracking
@@ -363,41 +363,41 @@ export interface MysqlConfig5_7 {
   /** Makes InnoDB to write information about all lock wait timeout errors into the log file. For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/5.7/diagnostics/innodb_show_status.html?highlight=innodb_print_lock_wait_timeout_info). */
   innodbPrintLockWaitTimeoutInfo?: boolean | undefined;
   /** System variable specifies the verbosity for handling events intended for the error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_log_error_verbosity). */
-  logErrorVerbosity?: string | undefined;
+  logErrorVerbosity?: bigint | undefined;
   /** The maximum number of bytes of memory reserved per session for computation of normalized statement digests. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_digest_length). */
-  maxDigestLength?: string | undefined;
+  maxDigestLength?: bigint | undefined;
   /** Do not cache results that are larger than this number of bytes. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_query_cache_limit). */
-  queryCacheLimit?: string | undefined;
+  queryCacheLimit?: bigint | undefined;
   /** The amount of memory allocated for caching query results. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_query_cache_size). */
-  queryCacheSize?: string | undefined;
+  queryCacheSize?: bigint | undefined;
   /** Set the query cache type. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_query_cache_type). */
-  queryCacheType?: string | undefined;
+  queryCacheType?: bigint | undefined;
   /** // This variable specifies the timeout in seconds for attempts to acquire metadata locks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_lock_wait_timeout). */
-  lockWaitTimeout?: string | undefined;
+  lockWaitTimeout?: bigint | undefined;
   /** This variable limits the total number of prepared statements in the server. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_prepared_stmt_count). */
-  maxPreparedStmtCount?: string | undefined;
+  maxPreparedStmtCount?: bigint | undefined;
   /** The system variable enables control over optimizer behavior. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_optimizer_switch) https://dev.mysql.com/doc/refman/5.7/en/switchable-optimizations.html */
   optimizerSwitch?: string | undefined;
   /** The maximum depth of search performed by the query optimizer For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html) */
-  optimizerSearchDepth?: string | undefined;
+  optimizerSearchDepth?: bigint | undefined;
   /** Enables and disables collection of query times For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/5.7/diagnostics/response_time_distribution.html#query_response_time_stats). */
   queryResponseTimeStats?: boolean | undefined;
   /** Enables or disables collection of statistics For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/5.7/diagnostics/user_stats.html#userstat). */
   userstat?: boolean | undefined;
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_execution_time) */
-  maxExecutionTime?: string | undefined;
+  maxExecutionTime?: bigint | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/audit-log-reference.html#sysvar_audit_log_policy) */
   auditLogPolicy?: MysqlConfig5_7AuditLogPolicy | undefined;
   /** A parameter that influences the algorithms and heuristics for the flush operation for the InnoDB buffer pool For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_lru_scan_depth) */
-  innodbLruScanDepth?: string | undefined;
+  innodbLruScanDepth?: bigint | undefined;
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
   innodbChangeBuffering?: MysqlConfig5_7InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_write_lock_count). */
-  maxWriteLockCount?: string | undefined;
+  maxWriteLockCount?: bigint | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
-  innodbAdaptiveHashIndexParts?: string | undefined;
+  innodbAdaptiveHashIndexParts?: bigint | undefined;
 }
 export type MysqlConfig8_0SQLMode =
   | "SQLMODE_UNSPECIFIED"
@@ -489,9 +489,9 @@ export type MysqlConfig8_0InnodbChangeBuffering =
 /** Options and structure of `MysqlConfig8_0` reflects MySQL 8.0 configuration file. */
 export interface MysqlConfig8_0 {
   /** Size of the InnoDB buffer pool used for caching table and index data. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size) for details. */
-  innodbBufferPoolSize?: string | undefined;
+  innodbBufferPoolSize?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_connections) for details. */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Time that it takes to process a query before it is considered slow. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_long_query_time) for details. */
   longQueryTime?: number | undefined;
   /** Enable writing of general query log of MySQL. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_general_log) for details. */
@@ -501,27 +501,27 @@ export interface MysqlConfig8_0 {
   /** Server SQL mode of MySQL. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html#sql-mode-setting) for details. */
   sqlMode?: MysqlConfig8_0SQLModeList | undefined;
   /** The maximum size in bytes of one packet. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_allowed_packet) for details. */
-  maxAllowedPacket?: string | undefined;
+  maxAllowedPacket?: bigint | undefined;
   /** Authentication plugin used in the managed MySQL cluster. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_default_authentication_plugin) for details. */
   defaultAuthenticationPlugin?: MysqlConfig8_0AuthPlugin | undefined;
   /** Transaction log flush behaviour. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit) for details. */
-  innodbFlushLogAtTrxCommit?: string | undefined;
+  innodbFlushLogAtTrxCommit?: bigint | undefined;
   /** Max time in seconds for a transaction to wait for a row lock. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) for details. */
-  innodbLockWaitTimeout?: string | undefined;
+  innodbLockWaitTimeout?: bigint | undefined;
   /** Default transaction isolation level. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_transaction_isolation) for details. */
   transactionIsolation?: MysqlConfig8_0TransactionIsolation | undefined;
   /** Print information about deadlocks in error log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) for details. */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_net_read_timeout) for details. */
-  netReadTimeout?: string | undefined;
+  netReadTimeout?: bigint | undefined;
   /** The number of seconds to wait for a block to be written to a connection before aborting the write. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_net_write_timeout) for details. */
-  netWriteTimeout?: string | undefined;
+  netWriteTimeout?: bigint | undefined;
   /** The maximum permitted result length in bytes for the GROUP_CONCAT() function. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_group_concat_max_len) for details. */
-  groupConcatMaxLen?: string | undefined;
+  groupConcatMaxLen?: bigint | undefined;
   /** The maximum size of internal in-memory temporary tables. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_tmp_table_size) for details. */
-  tmpTableSize?: string | undefined;
+  tmpTableSize?: bigint | undefined;
   /** This variable sets the maximum size to which user-created MEMORY tables are permitted to grow. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_heap_table_size) for details. */
-  maxHeapTableSize?: string | undefined;
+  maxHeapTableSize?: bigint | undefined;
   /** The servers default time zone. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-options.html#option_mysqld_default-time-zone) for details. */
   defaultTimeZone?: string | undefined;
   /** The servers default character set. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_character_set_server) for details. */
@@ -533,81 +533,81 @@ export interface MysqlConfig8_0 {
   /** Enables the NUMA interleave memory policy for allocation of the InnoDB buffer pool. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_numa_interleave) for details. */
   innodbNumaInterleave?: boolean | undefined;
   /** The size in bytes of the buffer that InnoDB uses to write to the log files on disk. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_log_buffer_size) for details. */
-  innodbLogBufferSize?: string | undefined;
+  innodbLogBufferSize?: bigint | undefined;
   /** The size in bytes of the single InnoDB Redo log file. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_log_file_size) for details. */
-  innodbLogFileSize?: string | undefined;
+  innodbLogFileSize?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_io_capacity) for details. */
-  innodbIoCapacity?: string | undefined;
+  innodbIoCapacity?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_io_capacity_max) for details. */
-  innodbIoCapacityMax?: string | undefined;
+  innodbIoCapacityMax?: bigint | undefined;
   /** The number of I/O threads for read operations in InnoDB. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_read_io_threads) for details. */
-  innodbReadIoThreads?: string | undefined;
+  innodbReadIoThreads?: bigint | undefined;
   /** The number of I/O threads for write operations in InnoDB. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_write_io_threads) for details. */
-  innodbWriteIoThreads?: string | undefined;
+  innodbWriteIoThreads?: bigint | undefined;
   /** The number of background threads devoted to the InnoDB purge operation. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_purge_threads) for details. */
-  innodbPurgeThreads?: string | undefined;
+  innodbPurgeThreads?: bigint | undefined;
   /** Defines the maximum number of threads permitted inside of InnoDB. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_thread_concurrency) for details. */
-  innodbThreadConcurrency?: string | undefined;
+  innodbThreadConcurrency?: bigint | undefined;
   /** Limits the max size of InnoDB temp tablespace. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_temp_data_file_path) for details. */
-  innodbTempDataFileMaxSize?: string | undefined;
+  innodbTempDataFileMaxSize?: bigint | undefined;
   /** How many threads the server should cache for reuse. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_thread_cache_size) for details. */
-  threadCacheSize?: string | undefined;
+  threadCacheSize?: bigint | undefined;
   /** The stack size for each thread. The default is large enough for normal operation. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_thread_stack) for details. */
-  threadStack?: string | undefined;
+  threadStack?: bigint | undefined;
   /** The minimum size of the buffer that is used for plain index scans, range index scans, and joins that don't use indexes and thus perform full table scans. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_join_buffer_size) for details. */
-  joinBufferSize?: string | undefined;
+  joinBufferSize?: bigint | undefined;
   /** Each session that must perform a sort allocates a buffer of this size. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_sort_buffer_size) for details. */
-  sortBufferSize?: string | undefined;
+  sortBufferSize?: bigint | undefined;
   /** The number of table definitions that can be stored in the definition cache. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_table_definition_cache) for details. */
-  tableDefinitionCache?: string | undefined;
+  tableDefinitionCache?: bigint | undefined;
   /** The number of open tables for all threads. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_table_open_cache) for details. */
-  tableOpenCache?: string | undefined;
+  tableOpenCache?: bigint | undefined;
   /** The number of open tables cache instances. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_table_open_cache_instances) for details. */
-  tableOpenCacheInstances?: string | undefined;
+  tableOpenCacheInstances?: bigint | undefined;
   /** Determines whether the server enables certain nonstandard behaviors for default values and NULL-value handling in TIMESTAMP columns. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_explicit_defaults_for_timestamp) for details. */
   explicitDefaultsForTimestamp?: boolean | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-source.html#sysvar_auto_increment_increment) for details. */
-  autoIncrementIncrement?: string | undefined;
+  autoIncrementIncrement?: bigint | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-source.html#sysvar_auto_increment_offset) for details. */
-  autoIncrementOffset?: string | undefined;
+  autoIncrementOffset?: bigint | undefined;
   /** Controls how often the MySQL server synchronizes the binary log to disk. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_sync_binlog) for details. */
-  syncBinlog?: string | undefined;
+  syncBinlog?: bigint | undefined;
   /** The size of the cache to hold changes to the binary log during a transaction. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_cache_size) for details. */
-  binlogCacheSize?: string | undefined;
+  binlogCacheSize?: bigint | undefined;
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay) for details. */
-  binlogGroupCommitSyncDelay?: string | undefined;
+  binlogGroupCommitSyncDelay?: bigint | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_row_image) for details. */
   binlogRowImage?: MysqlConfig8_0BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events) for details. */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-source.html#sysvar_rpl_semi_sync_master_wait_for_slave_count) for details. */
-  rplSemiSyncMasterWaitForSlaveCount?: string | undefined;
+  rplSemiSyncMasterWaitForSlaveCount?: bigint | undefined;
   /** When using a multi-threaded replica, this variable specifies the policy used to decide which transactions are allowed to execute in parallel on the replica. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_slave_parallel_type) for details. */
   slaveParallelType?: MysqlConfig8_0SlaveParallelType | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_slave_parallel_workers) for details. */
-  slaveParallelWorkers?: string | undefined;
+  slaveParallelWorkers?: bigint | undefined;
   /** The time limit for regular expression matching operations performed by REGEXP_LIKE and similar functions. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_regexp_time_limit) for details. */
-  regexpTimeLimit?: string | undefined;
+  regexpTimeLimit?: bigint | undefined;
   /** The size of the binary log to hold. */
-  mdbPreserveBinlogBytes?: string | undefined;
+  mdbPreserveBinlogBytes?: bigint | undefined;
   /** The number of seconds the server waits for activity on an interactive connection before closing it. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_interactive_timeout) for details. */
-  interactiveTimeout?: string | undefined;
+  interactiveTimeout?: bigint | undefined;
   /** The number of seconds the server waits for activity on a noninteractive connection before closing it. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_wait_timeout) for details. */
-  waitTimeout?: string | undefined;
+  waitTimeout?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = ON' to prevent users from reading stale data. */
-  mdbOfflineModeEnableLag?: string | undefined;
+  mdbOfflineModeEnableLag?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = OFF'. Should be less than mdb_offline_mode_enable_lag. */
-  mdbOfflineModeDisableLag?: string | undefined;
+  mdbOfflineModeDisableLag?: bigint | undefined;
   /** The limit on memory consumption for the range optimizer. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_range_optimizer_max_mem_size) for details. */
-  rangeOptimizerMaxMemSize?: string | undefined;
+  rangeOptimizerMaxMemSize?: bigint | undefined;
   /** The limit in bytes on the size of the temporary log files used during online DDL operations See [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_online_alter_log_max_size) for details. */
-  innodbOnlineAlterLogMaxSize?: string | undefined;
+  innodbOnlineAlterLogMaxSize?: bigint | undefined;
   /** Minimum length of words that are stored in an InnoDB FULLTEXT index See [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_ft_min_token_size) for details. */
-  innodbFtMinTokenSize?: string | undefined;
+  innodbFtMinTokenSize?: bigint | undefined;
   /** Maximum length of words that are stored in an InnoDB FULLTEXT index See [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_ft_max_token_size) for details. */
-  innodbFtMaxTokenSize?: string | undefined;
+  innodbFtMaxTokenSize?: bigint | undefined;
   /** Table names storage and comparison strategy See [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_lower_case_table_names) for details. */
-  lowerCaseTableNames?: string | undefined;
+  lowerCaseTableNames?: bigint | undefined;
   /** Manages slow query log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_slow_query_log) for details. */
   slowQueryLog?: boolean | undefined;
   /** Query execution time, after which query to be logged unconditionally, that is, `log_slow_rate_limit` will not apply to it. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#slow_query_log_always_write_time) for details. */
@@ -615,19 +615,19 @@ export interface MysqlConfig8_0 {
   /** Specifies slow log granularity for `log_slow_rate_limit` QUERY or SESSION value. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_type) for details. */
   logSlowRateType?: MysqlConfig8_0LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_limit) for details. */
-  logSlowRateLimit?: string | undefined;
+  logSlowRateLimit?: bigint | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_sp_statements) for details. */
   logSlowSpStatements?: boolean | undefined;
   /** Filters the slow log by the query's execution plan. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_filter) for details. */
   logSlowFilter?: MysqlConfig8_0LogSlowFilterTypeList | undefined;
   /** Replication lag threshold (seconds) which allows replica to be promoted to master while executing "switchover from". Should be less than mdb_offline_mode_disable_lag. */
-  mdbPriorityChoiceMaxLag?: string | undefined;
+  mdbPriorityChoiceMaxLag?: bigint | undefined;
   /** Specifies the page size for InnoDB tablespaces. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_page_size). */
-  innodbPageSize?: string | undefined;
+  innodbPageSize?: bigint | undefined;
   /** The number of times that any given stored procedure may be called recursively. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_sp_recursion_depth). */
-  maxSpRecursionDepth?: string | undefined;
+  maxSpRecursionDepth?: bigint | undefined;
   /** The level of zlib compression to use for InnoDB compressed tables and indexes. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_compression_level). */
-  innodbCompressionLevel?: string | undefined;
+  innodbCompressionLevel?: bigint | undefined;
   /** Specifies how the source mysqld generates the dependency information that it writes in the binary log to help replicas determine which transactions can be executed in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_transaction_dependency_tracking). */
   binlogTransactionDependencyTracking?:
     | MysqlConfig8_0BinlogTransactionDependencyTracking
@@ -641,21 +641,21 @@ export interface MysqlConfig8_0 {
   /** Makes InnoDB to write information about all lock wait timeout errors into the log file. For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/8.0/diagnostics/innodb_show_status.html?highlight=innodb_print_lock_wait_timeout_info). */
   innodbPrintLockWaitTimeoutInfo?: boolean | undefined;
   /** System variable specifies the verbosity for handling events intended for the error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_log_error_verbosity). */
-  logErrorVerbosity?: string | undefined;
+  logErrorVerbosity?: bigint | undefined;
   /** The maximum number of bytes of memory reserved per session for computation of normalized statement digests. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_digest_length). */
-  maxDigestLength?: string | undefined;
+  maxDigestLength?: bigint | undefined;
   /** This variable specifies the timeout in seconds for attempts to acquire metadata locks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_lock_wait_timeout). */
-  lockWaitTimeout?: string | undefined;
+  lockWaitTimeout?: bigint | undefined;
   /** This variable limits the total number of prepared statements in the server. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_prepared_stmt_count). */
-  maxPreparedStmtCount?: string | undefined;
+  maxPreparedStmtCount?: bigint | undefined;
   /** The system variable enables control over optimizer behavior. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_optimizer_switch) https://dev.mysql.com/doc/refman/8.0/en/switchable-optimizations.html */
   optimizerSwitch?: string | undefined;
   /** The maximum depth of search performed by the query optimizer For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html) */
-  optimizerSearchDepth?: string | undefined;
+  optimizerSearchDepth?: bigint | undefined;
   /** Enables or disables collection of statistics For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/8.0/diagnostics/user_stats.html#userstat). */
   userstat?: boolean | undefined;
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_execution_time) */
-  maxExecutionTime?: string | undefined;
+  maxExecutionTime?: bigint | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/audit-log-reference.html#sysvar_audit_log_policy) */
   auditLogPolicy?: MysqlConfig8_0AuditLogPolicy | undefined;
   /** Limit callbacks to improve performance for semisynchronous replication For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_replication_sender_observe_commit_only). */
@@ -663,7 +663,7 @@ export interface MysqlConfig8_0 {
   /** Use shared locks, and avoid unnecessary lock acquisitions, to improve performance for semisynchronous replication For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_replication_optimize_for_static_plugin_config). */
   replicationOptimizeForStaticPluginConfig?: boolean | undefined;
   /** A parameter that influences the algorithms and heuristics for the flush operation for the InnoDB buffer pool For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_lru_scan_depth) */
-  innodbLruScanDepth?: string | undefined;
+  innodbLruScanDepth?: bigint | undefined;
   /** Whether statements that create new tables or alter the structure of existing tables enforce the requirement that tables have a primary key For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_sql_require_primary_key). */
   sqlRequirePrimaryKey?: boolean | undefined;
   /** Force ssl on all hosts (require_secure_transport) */
@@ -671,9 +671,9 @@ export interface MysqlConfig8_0 {
   /** An optimization for change buffering For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
   innodbChangeBuffering?: MysqlConfig8_0InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_write_lock_count). */
-  maxWriteLockCount?: string | undefined;
+  maxWriteLockCount?: bigint | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
-  innodbAdaptiveHashIndexParts?: string | undefined;
+  innodbAdaptiveHashIndexParts?: bigint | undefined;
 }
 export type MysqlConfig8_4SQLMode =
   | "SQLMODE_UNSPECIFIED"
@@ -751,9 +751,9 @@ export type MysqlConfig8_4InnodbChangeBuffering =
 /** Options and structure of `MysqlConfig8_4` reflects MySQL 8.4 configuration file */
 export interface MysqlConfig8_4 {
   /** Size of the InnoDB buffer pool used for caching table and index data. For details, see [MySQL documentation for the parameter](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size). */
-  innodbBufferPoolSize?: string | undefined;
+  innodbBufferPoolSize?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_connections). */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Time that it takes to process a query before it is considered slow. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_long_query_time). */
   longQueryTime?: number | undefined;
   /** Enable writing of audit log of MySQL. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/audit-log-reference.html#audit-log-options-variables). */
@@ -761,25 +761,25 @@ export interface MysqlConfig8_4 {
   /** Server SQL mode of MySQL. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html#sql-mode-setting). */
   sqlMode?: MysqlConfig8_4SQLModeList | undefined;
   /** The maximum size in bytes of one packet. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_allowed_packet). */
-  maxAllowedPacket?: string | undefined;
+  maxAllowedPacket?: bigint | undefined;
   /** Transaction log flush behaviour. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit) */
-  innodbFlushLogAtTrxCommit?: string | undefined;
+  innodbFlushLogAtTrxCommit?: bigint | undefined;
   /** Max time in seconds for a transaction to wait for a row lock For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) */
-  innodbLockWaitTimeout?: string | undefined;
+  innodbLockWaitTimeout?: bigint | undefined;
   /** Default transaction isolation level. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_transaction_isolation) */
   transactionIsolation?: MysqlConfig8_4TransactionIsolation | undefined;
   /** Print information about deadlocks in error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_net_read_timeout) */
-  netReadTimeout?: string | undefined;
+  netReadTimeout?: bigint | undefined;
   /** The number of seconds to wait for a block to be written to a connection before aborting the write. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_net_write_timeout) */
-  netWriteTimeout?: string | undefined;
+  netWriteTimeout?: bigint | undefined;
   /** The maximum permitted result length in bytes for the GROUP_CONCAT() function. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_group_concat_max_len) */
-  groupConcatMaxLen?: string | undefined;
+  groupConcatMaxLen?: bigint | undefined;
   /** The maximum size of internal in-memory temporary tables. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_tmp_table_size) */
-  tmpTableSize?: string | undefined;
+  tmpTableSize?: bigint | undefined;
   /** This variable sets the maximum size to which user-created MEMORY tables are permitted to grow. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_heap_table_size) */
-  maxHeapTableSize?: string | undefined;
+  maxHeapTableSize?: bigint | undefined;
   /** The servers default time zone. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-options.html#option_mysqld_default-time-zone) */
   defaultTimeZone?: string | undefined;
   /** The servers default character set. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_character_set_server) */
@@ -791,81 +791,81 @@ export interface MysqlConfig8_4 {
   /** Enables the NUMA interleave memory policy for allocation of the InnoDB buffer pool. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_numa_interleave) */
   innodbNumaInterleave?: boolean | undefined;
   /** The size in bytes of the buffer that InnoDB uses to write to the log files on disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_log_buffer_size) */
-  innodbLogBufferSize?: string | undefined;
+  innodbLogBufferSize?: bigint | undefined;
   /** The size in bytes of the single Innodb Redo log file. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_log_file_size) */
-  innodbLogFileSize?: string | undefined;
+  innodbLogFileSize?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_io_capacity) */
-  innodbIoCapacity?: string | undefined;
+  innodbIoCapacity?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_io_capacity_max) */
-  innodbIoCapacityMax?: string | undefined;
+  innodbIoCapacityMax?: bigint | undefined;
   /** The number of I/O threads for read operations in InnoDB. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_read_io_threads) */
-  innodbReadIoThreads?: string | undefined;
+  innodbReadIoThreads?: bigint | undefined;
   /** The number of I/O threads for write operations in InnoDB. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_write_io_threads) */
-  innodbWriteIoThreads?: string | undefined;
+  innodbWriteIoThreads?: bigint | undefined;
   /** The number of background threads devoted to the InnoDB purge operation. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_purge_threads) */
-  innodbPurgeThreads?: string | undefined;
+  innodbPurgeThreads?: bigint | undefined;
   /** Defines the maximum number of threads permitted inside of InnoDB. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_thread_concurrency) */
-  innodbThreadConcurrency?: string | undefined;
+  innodbThreadConcurrency?: bigint | undefined;
   /** Limits the max size of InnoDB temp tablespace For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_temp_data_file_path) */
-  innodbTempDataFileMaxSize?: string | undefined;
+  innodbTempDataFileMaxSize?: bigint | undefined;
   /** How many threads the server should cache for reuse. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_thread_cache_size). */
-  threadCacheSize?: string | undefined;
+  threadCacheSize?: bigint | undefined;
   /** The stack size for each thread. The default is large enough for normal operation. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_thread_stack). */
-  threadStack?: string | undefined;
+  threadStack?: bigint | undefined;
   /** The minimum size of the buffer that is used for plain index scans, range index scans, and joins that don't use indexes and thus perform full table scans. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_join_buffer_size). */
-  joinBufferSize?: string | undefined;
+  joinBufferSize?: bigint | undefined;
   /** Each session that must perform a sort allocates a buffer of this size. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_sort_buffer_size). */
-  sortBufferSize?: string | undefined;
+  sortBufferSize?: bigint | undefined;
   /** The number of table definitions that can be stored in the definition cache. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_table_definition_cache). */
-  tableDefinitionCache?: string | undefined;
+  tableDefinitionCache?: bigint | undefined;
   /** The number of open tables for all threads. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_table_open_cache). */
-  tableOpenCache?: string | undefined;
+  tableOpenCache?: bigint | undefined;
   /** The number of open tables cache instances. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_table_open_cache_instances). */
-  tableOpenCacheInstances?: string | undefined;
+  tableOpenCacheInstances?: bigint | undefined;
   /** This system variable determines whether the server enables certain nonstandard behaviors for default values and NULL-value handling in TIMESTAMP columns. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_explicit_defaults_for_timestamp). */
   explicitDefaultsForTimestamp?: boolean | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-master.html#sysvar_auto_increment_increment). */
-  autoIncrementIncrement?: string | undefined;
+  autoIncrementIncrement?: bigint | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-master.html#sysvar_auto_increment_offset). */
-  autoIncrementOffset?: string | undefined;
+  autoIncrementOffset?: bigint | undefined;
   /** Controls how often the MySQL server synchronizes the binary log to disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_sync_binlog). */
-  syncBinlog?: string | undefined;
+  syncBinlog?: bigint | undefined;
   /** The size of the cache to hold changes to the binary log during a transaction. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_cache_size). */
-  binlogCacheSize?: string | undefined;
+  binlogCacheSize?: bigint | undefined;
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay). */
-  binlogGroupCommitSyncDelay?: string | undefined;
+  binlogGroupCommitSyncDelay?: bigint | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_row_image). */
   binlogRowImage?: MysqlConfig8_4BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events). */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-master.html#sysvar_rpl_semi_sync_master_wait_for_slave_count). */
-  rplSemiSyncMasterWaitForSlaveCount?: string | undefined;
+  rplSemiSyncMasterWaitForSlaveCount?: bigint | undefined;
   /** When using a multithreaded replica, this variable specifies the policy used to decide which transactions are allowed to execute in parallel on the replica. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_slave_parallel_type). */
   slaveParallelType?: MysqlConfig8_4SlaveParallelType | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_slave_parallel_workers). */
-  slaveParallelWorkers?: string | undefined;
+  slaveParallelWorkers?: bigint | undefined;
   /** The time limit for regular expression matching operations performed by REGEXP_LIKE and similar functions For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_regexp_time_limit). */
-  regexpTimeLimit?: string | undefined;
+  regexpTimeLimit?: bigint | undefined;
   /** The size of the binary log to hold. */
-  mdbPreserveBinlogBytes?: string | undefined;
+  mdbPreserveBinlogBytes?: bigint | undefined;
   /** The number of seconds the server waits for activity on an interactive connection before closing it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_interactive_timeout). */
-  interactiveTimeout?: string | undefined;
+  interactiveTimeout?: bigint | undefined;
   /** The number of seconds the server waits for activity on a noninteractive connection before closing it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_wait_timeout). */
-  waitTimeout?: string | undefined;
+  waitTimeout?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = ON' to prevent users from reading stale data. */
-  mdbOfflineModeEnableLag?: string | undefined;
+  mdbOfflineModeEnableLag?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = OFF'. Should be less than mdb_offline_mode_enable_lag. */
-  mdbOfflineModeDisableLag?: string | undefined;
+  mdbOfflineModeDisableLag?: bigint | undefined;
   /** The limit on memory consumption for the range optimizer. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_range_optimizer_max_mem_size). */
-  rangeOptimizerMaxMemSize?: string | undefined;
+  rangeOptimizerMaxMemSize?: bigint | undefined;
   /** The limit in bytes on the size of the temporary log files used during online DDL operations For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_online_alter_log_max_size). */
-  innodbOnlineAlterLogMaxSize?: string | undefined;
+  innodbOnlineAlterLogMaxSize?: bigint | undefined;
   /** Minimum length of words that are stored in an InnoDB FULLTEXT index For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_ft_min_token_size). */
-  innodbFtMinTokenSize?: string | undefined;
+  innodbFtMinTokenSize?: bigint | undefined;
   /** Maximum length of words that are stored in an InnoDB FULLTEXT index For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_ft_max_token_size). */
-  innodbFtMaxTokenSize?: string | undefined;
+  innodbFtMaxTokenSize?: bigint | undefined;
   /** Table names storage and comparison strategy For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_lower_case_table_names). */
-  lowerCaseTableNames?: string | undefined;
+  lowerCaseTableNames?: bigint | undefined;
   /** Manages slow query log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_slow_query_log). */
   slowQueryLog?: boolean | undefined;
   /** Query execution time, after which query to be logged unconditionally, that is, log_slow_rate_limit will not apply to it For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#slow_query_log_always_write_time). */
@@ -873,19 +873,19 @@ export interface MysqlConfig8_4 {
   /** Specifies slow log granularity for log_slow_rate_limit: QUERY or SESSION For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_rate_type). */
   logSlowRateType?: MysqlConfig8_4LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_rate_limit). */
-  logSlowRateLimit?: string | undefined;
+  logSlowRateLimit?: bigint | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_sp_statements). */
   logSlowSpStatements?: boolean | undefined;
   /** Filters the slow log by the query's execution plan For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_filter). */
   logSlowFilter?: MysqlConfig8_4LogSlowFilterTypeList | undefined;
   /** Replication lag threshold (seconds) which allows replica to be promoted to master while executing "switchover from". Should be less than mdb_offline_mode_disable_lag. */
-  mdbPriorityChoiceMaxLag?: string | undefined;
+  mdbPriorityChoiceMaxLag?: bigint | undefined;
   /** Specifies the page size for InnoDB tablespaces. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_page_size). */
-  innodbPageSize?: string | undefined;
+  innodbPageSize?: bigint | undefined;
   /** The number of times that any given stored procedure may be called recursively. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_sp_recursion_depth). */
-  maxSpRecursionDepth?: string | undefined;
+  maxSpRecursionDepth?: bigint | undefined;
   /** The level of zlib compression to use for InnoDB compressed tables and indexes. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_compression_level). */
-  innodbCompressionLevel?: string | undefined;
+  innodbCompressionLevel?: bigint | undefined;
   /** Config specific will be all changes to a table take effect immediately or you must use COMMIT to accept a transaction or ROLLBACK to cancel it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_autocommit). */
   autocommit?: boolean | undefined;
   /** Enables or disables periodic output for the standard InnoDB Monitor. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_status_output). */
@@ -895,21 +895,21 @@ export interface MysqlConfig8_4 {
   /** Makes InnoDB to write information about all lock wait timeout errors into the log file. For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/8.4/diagnostics/innodb_show_status.html?highlight=innodb_print_lock_wait_timeout_info). */
   innodbPrintLockWaitTimeoutInfo?: boolean | undefined;
   /** System variable specifies the verbosity for handling events intended for the error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_log_error_verbosity). */
-  logErrorVerbosity?: string | undefined;
+  logErrorVerbosity?: bigint | undefined;
   /** The maximum number of bytes of memory reserved per session for computation of normalized statement digests. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_digest_length). */
-  maxDigestLength?: string | undefined;
+  maxDigestLength?: bigint | undefined;
   /** This variable specifies the timeout in seconds for attempts to acquire metadata locks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_lock_wait_timeout). */
-  lockWaitTimeout?: string | undefined;
+  lockWaitTimeout?: bigint | undefined;
   /** This variable limits the total number of prepared statements in the server. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_prepared_stmt_count). */
-  maxPreparedStmtCount?: string | undefined;
+  maxPreparedStmtCount?: bigint | undefined;
   /** The system variable enables control over optimizer behavior. For details, see [MySQL documentation for the variable] https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_optimizer_switch https://dev.mysql.com/doc/refman/8.4/en/switchable-optimizations.html */
   optimizerSwitch?: string | undefined;
   /** The maximum depth of search performed by the query optimizer For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html) */
-  optimizerSearchDepth?: string | undefined;
+  optimizerSearchDepth?: bigint | undefined;
   /** Enables or disables collection of statistics For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/8.4/diagnostics/user_stats.html#userstat). */
   userstat?: boolean | undefined;
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_execution_time) */
-  maxExecutionTime?: string | undefined;
+  maxExecutionTime?: bigint | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/audit-log-reference.html#sysvar_audit_log_policy) */
   auditLogPolicy?: MysqlConfig8_4AuditLogPolicy | undefined;
   /** Limit callbacks to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_replication_sender_observe_commit_only). */
@@ -917,21 +917,21 @@ export interface MysqlConfig8_4 {
   /** Use shared locks, and avoid unnecessary lock acquisitions, to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_replication_optimize_for_static_plugin_config). */
   replicationOptimizeForStaticPluginConfig?: boolean | undefined;
   /** A parameter that influences the algorithms and heuristics for the flush operation for the InnoDB buffer pool For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_lru_scan_depth) */
-  innodbLruScanDepth?: string | undefined;
+  innodbLruScanDepth?: bigint | undefined;
   /** Whether statements that create new tables or alter the structure of existing tables enforce the requirement that tables have a primary key For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_sql_require_primary_key). */
   sqlRequirePrimaryKey?: boolean | undefined;
   /** Enable async replication */
   mdbUseAsyncReplication?: boolean | undefined;
   /** Async replication allowed lag (seconds) */
-  mdbAsyncAllowedLag?: string | undefined;
+  mdbAsyncAllowedLag?: bigint | undefined;
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
   innodbChangeBuffering?: MysqlConfig8_4InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_write_lock_count). */
-  maxWriteLockCount?: string | undefined;
+  maxWriteLockCount?: bigint | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
-  innodbAdaptiveHashIndexParts?: string | undefined;
+  innodbAdaptiveHashIndexParts?: bigint | undefined;
 }
 export type MysqlConfig9_7SQLMode =
   | "SQLMODE_UNSPECIFIED"
@@ -1005,9 +1005,9 @@ export type MysqlConfig9_7InnodbChangeBuffering =
 /** Options and structure of `MysqlConfig9_7` reflects MySQL 9.7 configuration file */
 export interface MysqlConfig9_7 {
   /** Size of the InnoDB buffer pool used for caching table and index data. For details, see [MySQL documentation for the parameter](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size). */
-  innodbBufferPoolSize?: string | undefined;
+  innodbBufferPoolSize?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_connections). */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Time that it takes to process a query before it is considered slow. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_long_query_time). */
   longQueryTime?: number | undefined;
   /** Enable writing of audit log of MySQL. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/audit-log-reference.html#audit-log-options-variables). */
@@ -1015,25 +1015,25 @@ export interface MysqlConfig9_7 {
   /** Server SQL mode of MySQL. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/sql-mode.html#sql-mode-setting). */
   sqlMode?: MysqlConfig9_7SQLModeList | undefined;
   /** The maximum size in bytes of one packet. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_allowed_packet). */
-  maxAllowedPacket?: string | undefined;
+  maxAllowedPacket?: bigint | undefined;
   /** Transaction log flush behaviour. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit) */
-  innodbFlushLogAtTrxCommit?: string | undefined;
+  innodbFlushLogAtTrxCommit?: bigint | undefined;
   /** Max time in seconds for a transaction to wait for a row lock For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) */
-  innodbLockWaitTimeout?: string | undefined;
+  innodbLockWaitTimeout?: bigint | undefined;
   /** Default transaction isolation level. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_transaction_isolation) */
   transactionIsolation?: MysqlConfig9_7TransactionIsolation | undefined;
   /** Print information about deadlocks in error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_net_read_timeout) */
-  netReadTimeout?: string | undefined;
+  netReadTimeout?: bigint | undefined;
   /** The number of seconds to wait for a block to be written to a connection before aborting the write. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_net_write_timeout) */
-  netWriteTimeout?: string | undefined;
+  netWriteTimeout?: bigint | undefined;
   /** The maximum permitted result length in bytes for the GROUP_CONCAT() function. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_group_concat_max_len) */
-  groupConcatMaxLen?: string | undefined;
+  groupConcatMaxLen?: bigint | undefined;
   /** The maximum size of internal in-memory temporary tables. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_tmp_table_size) */
-  tmpTableSize?: string | undefined;
+  tmpTableSize?: bigint | undefined;
   /** This variable sets the maximum size to which user-created MEMORY tables are permitted to grow. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_heap_table_size) */
-  maxHeapTableSize?: string | undefined;
+  maxHeapTableSize?: bigint | undefined;
   /** The servers default time zone. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-options.html#option_mysqld_default-time-zone) */
   defaultTimeZone?: string | undefined;
   /** The servers default character set. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_character_set_server) */
@@ -1045,77 +1045,77 @@ export interface MysqlConfig9_7 {
   /** Enables the NUMA interleave memory policy for allocation of the InnoDB buffer pool. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_numa_interleave) */
   innodbNumaInterleave?: boolean | undefined;
   /** The size in bytes of the buffer that InnoDB uses to write to the log files on disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_log_buffer_size) */
-  innodbLogBufferSize?: string | undefined;
+  innodbLogBufferSize?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_io_capacity) */
-  innodbIoCapacity?: string | undefined;
+  innodbIoCapacity?: bigint | undefined;
   /** Limits IO available for InnoDB background tasks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_io_capacity_max) */
-  innodbIoCapacityMax?: string | undefined;
+  innodbIoCapacityMax?: bigint | undefined;
   /** The number of I/O threads for read operations in InnoDB. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_read_io_threads) */
-  innodbReadIoThreads?: string | undefined;
+  innodbReadIoThreads?: bigint | undefined;
   /** The number of I/O threads for write operations in InnoDB. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_write_io_threads) */
-  innodbWriteIoThreads?: string | undefined;
+  innodbWriteIoThreads?: bigint | undefined;
   /** The number of background threads devoted to the InnoDB purge operation. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_purge_threads) */
-  innodbPurgeThreads?: string | undefined;
+  innodbPurgeThreads?: bigint | undefined;
   /** Defines the maximum number of threads permitted inside of InnoDB. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_thread_concurrency) */
-  innodbThreadConcurrency?: string | undefined;
+  innodbThreadConcurrency?: bigint | undefined;
   /** Limits the max size of InnoDB temp tablespace For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_temp_data_file_path) */
-  innodbTempDataFileMaxSize?: string | undefined;
+  innodbTempDataFileMaxSize?: bigint | undefined;
   /** How many threads the server should cache for reuse. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_thread_cache_size). */
-  threadCacheSize?: string | undefined;
+  threadCacheSize?: bigint | undefined;
   /** The stack size for each thread. The default is large enough for normal operation. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_thread_stack). */
-  threadStack?: string | undefined;
+  threadStack?: bigint | undefined;
   /** The minimum size of the buffer that is used for plain index scans, range index scans, and joins that don't use indexes and thus perform full table scans. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_join_buffer_size). */
-  joinBufferSize?: string | undefined;
+  joinBufferSize?: bigint | undefined;
   /** Each session that must perform a sort allocates a buffer of this size. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sort_buffer_size). */
-  sortBufferSize?: string | undefined;
+  sortBufferSize?: bigint | undefined;
   /** The number of table definitions that can be stored in the definition cache. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_table_definition_cache). */
-  tableDefinitionCache?: string | undefined;
+  tableDefinitionCache?: bigint | undefined;
   /** The number of open tables for all threads. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_table_open_cache). */
-  tableOpenCache?: string | undefined;
+  tableOpenCache?: bigint | undefined;
   /** The number of open tables cache instances. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_table_open_cache_instances). */
-  tableOpenCacheInstances?: string | undefined;
+  tableOpenCacheInstances?: bigint | undefined;
   /** This system variable determines whether the server enables certain nonstandard behaviors for default values and NULL-value handling in TIMESTAMP columns. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_explicit_defaults_for_timestamp). */
   explicitDefaultsForTimestamp?: boolean | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-source.html#sysvar_auto_increment_increment). */
-  autoIncrementIncrement?: string | undefined;
+  autoIncrementIncrement?: bigint | undefined;
   /** Can be used to control the operation of AUTO_INCREMENT columns. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-source.html#sysvar_auto_increment_offset). */
-  autoIncrementOffset?: string | undefined;
+  autoIncrementOffset?: bigint | undefined;
   /** Controls how often the MySQL server synchronizes the binary log to disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_sync_binlog). */
-  syncBinlog?: string | undefined;
+  syncBinlog?: bigint | undefined;
   /** The size of the cache to hold changes to the binary log during a transaction. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_cache_size). */
-  binlogCacheSize?: string | undefined;
+  binlogCacheSize?: bigint | undefined;
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay). */
-  binlogGroupCommitSyncDelay?: string | undefined;
+  binlogGroupCommitSyncDelay?: bigint | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_row_image). */
   binlogRowImage?: MysqlConfig9_7BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events). */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-source.html#sysvar_rpl_semi_sync_source_wait_for_replica_count). */
-  rplSemiSyncSourceWaitForReplicaCount?: string | undefined;
+  rplSemiSyncSourceWaitForReplicaCount?: bigint | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_replica_parallel_workers). */
-  replicaParallelWorkers?: string | undefined;
+  replicaParallelWorkers?: bigint | undefined;
   /** The time limit for regular expression matching operations performed by REGEXP_LIKE and similar functions For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_regexp_time_limit). */
-  regexpTimeLimit?: string | undefined;
+  regexpTimeLimit?: bigint | undefined;
   /** The size of the binary log to hold. */
-  mdbPreserveBinlogBytes?: string | undefined;
+  mdbPreserveBinlogBytes?: bigint | undefined;
   /** The number of seconds the server waits for activity on an interactive connection before closing it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_interactive_timeout). */
-  interactiveTimeout?: string | undefined;
+  interactiveTimeout?: bigint | undefined;
   /** The number of seconds the server waits for activity on a noninteractive connection before closing it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_wait_timeout). */
-  waitTimeout?: string | undefined;
+  waitTimeout?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = ON' to prevent users from reading stale data. */
-  mdbOfflineModeEnableLag?: string | undefined;
+  mdbOfflineModeEnableLag?: bigint | undefined;
   /** Replication lag threshold (seconds) which will switch MySQL to 'offline_mode = OFF'. Should be less than mdb_offline_mode_enable_lag. */
-  mdbOfflineModeDisableLag?: string | undefined;
+  mdbOfflineModeDisableLag?: bigint | undefined;
   /** The limit on memory consumption for the range optimizer. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_range_optimizer_max_mem_size). */
-  rangeOptimizerMaxMemSize?: string | undefined;
+  rangeOptimizerMaxMemSize?: bigint | undefined;
   /** The limit in bytes on the size of the temporary log files used during online DDL operations For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_online_alter_log_max_size). */
-  innodbOnlineAlterLogMaxSize?: string | undefined;
+  innodbOnlineAlterLogMaxSize?: bigint | undefined;
   /** Minimum length of words that are stored in an InnoDB FULLTEXT index For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_ft_min_token_size). */
-  innodbFtMinTokenSize?: string | undefined;
+  innodbFtMinTokenSize?: bigint | undefined;
   /** Maximum length of words that are stored in an InnoDB FULLTEXT index For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_ft_max_token_size). */
-  innodbFtMaxTokenSize?: string | undefined;
+  innodbFtMaxTokenSize?: bigint | undefined;
   /** Table names storage and comparison strategy For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_lower_case_table_names). */
-  lowerCaseTableNames?: string | undefined;
+  lowerCaseTableNames?: bigint | undefined;
   /** Manages slow query log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_slow_query_log). */
   slowQueryLog?: boolean | undefined;
   /** Query execution time, after which query to be logged unconditionally, that is, log_slow_rate_limit will not apply to it For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#slow_query_log_always_write_time). */
@@ -1123,19 +1123,19 @@ export interface MysqlConfig9_7 {
   /** Specifies slow log granularity for log_slow_rate_limit: QUERY or SESSION For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_rate_type). */
   logSlowRateType?: MysqlConfig9_7LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_rate_limit). */
-  logSlowRateLimit?: string | undefined;
+  logSlowRateLimit?: bigint | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_sp_statements). */
   logSlowSpStatements?: boolean | undefined;
   /** Filters the slow log by the query's execution plan For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_filter). */
   logSlowFilter?: MysqlConfig9_7LogSlowFilterTypeList | undefined;
   /** Replication lag threshold (seconds) which allows replica to be promoted to source while executing "switchover from". Should be less than mdb_offline_mode_disable_lag. */
-  mdbPriorityChoiceMaxLag?: string | undefined;
+  mdbPriorityChoiceMaxLag?: bigint | undefined;
   /** Specifies the page size for InnoDB tablespaces. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_page_size). */
-  innodbPageSize?: string | undefined;
+  innodbPageSize?: bigint | undefined;
   /** The number of times that any given stored procedure may be called recursively. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_sp_recursion_depth). */
-  maxSpRecursionDepth?: string | undefined;
+  maxSpRecursionDepth?: bigint | undefined;
   /** The level of zlib compression to use for InnoDB compressed tables and indexes. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_compression_level). */
-  innodbCompressionLevel?: string | undefined;
+  innodbCompressionLevel?: bigint | undefined;
   /** Config specific will be all changes to a table take effect immediately or you must use COMMIT to accept a transaction or ROLLBACK to cancel it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_autocommit). */
   autocommit?: boolean | undefined;
   /** Enables or disables periodic output for the standard InnoDB Monitor. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_status_output). */
@@ -1145,21 +1145,21 @@ export interface MysqlConfig9_7 {
   /** Makes InnoDB to write information about all lock wait timeout errors into the log file. For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/9.7/diagnostics/innodb_show_status.html?highlight=innodb_print_lock_wait_timeout_info). */
   innodbPrintLockWaitTimeoutInfo?: boolean | undefined;
   /** System variable specifies the verbosity for handling events intended for the error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_log_error_verbosity). */
-  logErrorVerbosity?: string | undefined;
+  logErrorVerbosity?: bigint | undefined;
   /** The maximum number of bytes of memory reserved per session for computation of normalized statement digests. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_digest_length). */
-  maxDigestLength?: string | undefined;
+  maxDigestLength?: bigint | undefined;
   /** This variable specifies the timeout in seconds for attempts to acquire metadata locks For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_lock_wait_timeout). */
-  lockWaitTimeout?: string | undefined;
+  lockWaitTimeout?: bigint | undefined;
   /** This variable limits the total number of prepared statements in the server. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_prepared_stmt_count). */
-  maxPreparedStmtCount?: string | undefined;
+  maxPreparedStmtCount?: bigint | undefined;
   /** The system variable enables control over optimizer behavior. For details, see [MySQL documentation for the variable] https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_optimizer_switch https://dev.mysql.com/doc/refman/9.7/en/switchable-optimizations.html */
   optimizerSwitch?: string | undefined;
   /** The maximum depth of search performed by the query optimizer For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html) */
-  optimizerSearchDepth?: string | undefined;
+  optimizerSearchDepth?: bigint | undefined;
   /** Enables or disables collection of statistics For details, see [Percona documentation for the variable](https://docs.percona.com/percona-server/9.7/diagnostics/user_stats.html#userstat). */
   userstat?: boolean | undefined;
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_execution_time) */
-  maxExecutionTime?: string | undefined;
+  maxExecutionTime?: bigint | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/audit-log-reference.html#sysvar_audit_log_policy) */
   auditLogPolicy?: MysqlConfig9_7AuditLogPolicy | undefined;
   /** Limit callbacks to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_replication_sender_observe_commit_only). */
@@ -1167,30 +1167,30 @@ export interface MysqlConfig9_7 {
   /** Use shared locks, and avoid unnecessary lock acquisitions, to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_replication_optimize_for_static_plugin_config). */
   replicationOptimizeForStaticPluginConfig?: boolean | undefined;
   /** A parameter that influences the algorithms and heuristics for the flush operation for the InnoDB buffer pool For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_lru_scan_depth) */
-  innodbLruScanDepth?: string | undefined;
+  innodbLruScanDepth?: bigint | undefined;
   /** Whether statements that create new tables or alter the structure of existing tables enforce the requirement that tables have a primary key For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sql_require_primary_key). */
   sqlRequirePrimaryKey?: boolean | undefined;
   /** Enable async replication */
   mdbUseAsyncReplication?: boolean | undefined;
   /** Async replication allowed lag (seconds) */
-  mdbAsyncAllowedLag?: string | undefined;
+  mdbAsyncAllowedLag?: bigint | undefined;
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
   innodbChangeBuffering?: MysqlConfig9_7InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_write_lock_count). */
-  maxWriteLockCount?: string | undefined;
+  maxWriteLockCount?: bigint | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
-  innodbAdaptiveHashIndexParts?: string | undefined;
+  innodbAdaptiveHashIndexParts?: bigint | undefined;
   /** Total size of the InnoDB redo log, in bytes. Must be a multiple of 1048576 (1 MiB). For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_redo_log_capacity). */
-  innodbRedoLogCapacity?: string | undefined;
+  innodbRedoLogCapacity?: bigint | undefined;
 }
 /** Cluster resource preset. */
 export interface Resources {
   /** ID of the resource preset that defines available computational resources (vCPU, RAM, etc.) for a cluster host. All available presets are listed in [the documentation](/docs/managed-mysql/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage (for each cluster host, in bytes). */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage. Possible values: * `network-hdd` - standard network storage * `network-ssd` - fast network storage * `network-ssd-nonreplicated` - fast network nonreplicated storage * `local-ssd` - fast local storage. See [the documentation](/docs/managed-mysql/concepts/storage) for details. */
   diskTypeId?: string | undefined;
 }
@@ -1219,17 +1219,17 @@ export interface PerformanceDiagnostics {
   /** Flag that shows if performance statistics gathering is enabled for the cluster. */
   enabled?: boolean | undefined;
   /** Interval (in seconds) for `my_session` sampling. */
-  sessionsSamplingInterval?: string | undefined;
+  sessionsSamplingInterval?: bigint | undefined;
   /** Interval (in seconds) for `my_statements` sampling. */
-  statementsSamplingInterval?: string | undefined;
+  statementsSamplingInterval?: bigint | undefined;
 }
 export interface DiskSizeAutoscaling {
   /** Amount of used storage for automatic disk scaling in the maintenance window, 0 means disabled, in percent. */
-  plannedUsageThreshold?: string | undefined;
+  plannedUsageThreshold?: bigint | undefined;
   /** Amount of used storage for immediately automatic disk scaling, 0 means disabled, in percent. */
-  emergencyUsageThreshold?: string | undefined;
+  emergencyUsageThreshold?: bigint | undefined;
   /** Limit on how large the storage for database instances can automatically grow, in bytes. */
-  diskSizeLimit?: string | undefined;
+  diskSizeLimit?: bigint | undefined;
 }
 /** A message representing the Connection Manager integration status and settings for a cluster. */
 export interface ClusterConnectionManager {
@@ -1260,7 +1260,7 @@ export interface ConfigSpec {
   /** Configuration of the performance diagnostics service. */
   performanceDiagnostics?: PerformanceDiagnostics | undefined;
   /** Retention policy of automated backups. */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Disk size autoscaling */
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
   /** Cluster-wide Connection Manager integration configuration */
@@ -1321,13 +1321,13 @@ export type GlobalPermission =
 export type GlobalPermissionList = Array<GlobalPermission>;
 export interface ConnectionLimits {
   /** The maximum permitted number of user questions per hour. */
-  maxQuestionsPerHour?: string | undefined;
+  maxQuestionsPerHour?: bigint | undefined;
   /** The maximum permitted number of user updates per hour. */
-  maxUpdatesPerHour?: string | undefined;
+  maxUpdatesPerHour?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections per hour. */
-  maxConnectionsPerHour?: string | undefined;
+  maxConnectionsPerHour?: bigint | undefined;
   /** The maximum number of simultaneous connections permitted to any given MySQL user account. */
-  maxUserConnections?: string | undefined;
+  maxUserConnections?: bigint | undefined;
 }
 export type AuthPlugin =
   | "AUTH_PLUGIN_UNSPECIFIED"
@@ -1384,7 +1384,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** Configuration of a maintenance window in a MySQL cluster. */
 export interface MaintenanceWindow {
@@ -1413,7 +1413,7 @@ export interface BackupRetentionPolicySpec {
   /** CronTab schedule. */
   cron?: CronTab | undefined;
   /** Retention duration. */
-  retainForDays?: string | undefined;
+  retainForDays?: bigint | undefined;
   /** Human-readable description. */
   description?: string | undefined;
 }
@@ -1624,7 +1624,7 @@ export interface ClusterConfig {
   /** Configuration of the performance diagnostics service. */
   performanceDiagnostics?: PerformanceDiagnostics | undefined;
   /** Retention policy of automated backups. */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Disk size autoscaling */
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
   /** Full version */
@@ -1696,7 +1696,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -1726,7 +1726,7 @@ export interface ListBackupsRequest {
   /** ID of the cluster to list backups for. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in the subsequent [ClusterService.ListBackups] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous [ClusterService.ListBackups] request. */
   pageToken?: string | undefined;
 }
@@ -1749,13 +1749,13 @@ export interface Backup {
   /** Start timestamp (the time when the backup operation was started). */
   startedAt?: string | undefined;
   /** Size of backup, in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupCreationType;
   /** Status of backup */
   status: BackupBackupStatus;
   /** Size of the journal associated with backup, in bytes. */
-  journalSize: string;
+  journalSize: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -1768,7 +1768,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list clusters in. To get this ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in the subsequent [ClusterService.List] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous [ClusterService.List] request. */
   pageToken?: string | undefined;
   /** A filter expression that selects clusters listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -1828,7 +1828,7 @@ export interface ListHostsRequest {
   /** ID of the cluster to list hosts for. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in the subsequent [ClusterService.ListHosts] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous [ClusterService.ListHosts] request. */
   pageToken?: string | undefined;
 }
@@ -1871,9 +1871,9 @@ export interface Host {
   /** Name of the host to be used as the replication source for cascading replication. */
   replicationSource: string;
   /** Host backup priority. */
-  backupPriority: string;
+  backupPriority: bigint;
   /** Host master promotion priority. */
-  priority: string;
+  priority: bigint;
 }
 export type HostList = Array<Host>;
 export interface ListHostsResponse {
@@ -1901,7 +1901,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request. The logs in the response will be within [from_time] to [to_time] range. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in the subsequent [ClusterService.ListLogs] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous [ClusterService.ListLogs] request. */
   pageToken?: string | undefined;
   /** Option that controls the behavior of result pagination. If it is set to `true`, then [ListClusterLogsResponse.next_page_token] will always be returned, even if the current page is empty. */
@@ -1929,7 +1929,7 @@ export interface ListOperationsRequest {
   /** ID of the cluster to list operations for. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in the subsequent [ClusterService.ListOperations] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous [ClusterService.ListOperations] request. */
   pageToken?: string | undefined;
 }
@@ -2267,11 +2267,11 @@ export interface UpdateHostSpec {
   /** Field mask that specifies which settings of the MySQL host should be updated. */
   updateMask?: string | undefined;
   /** Host backup priority. */
-  backupPriority?: string | undefined;
+  backupPriority?: bigint | undefined;
   /** Whether the host should get a public IP address on creation. */
   assignPublicIp?: boolean | undefined;
   /** Host master promotion priority. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
 }
 export type UpdateHostSpecList = Array<UpdateHostSpec>;
 export interface UpdateHostsRequest {
@@ -2812,8 +2812,8 @@ function __c2(j: number): any {
           subnetId: S.optional(S.String),
           assignPublicIp: S.optional(S.Boolean),
           replicationSource: S.optional(S.String),
-          backupPriority: S.optional(S.String),
-          priority: S.optional(S.String),
+          backupPriority: S.optional(S.BigInt.pipe(T.BigIntString())),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HostSpec" });
     case 1:
@@ -2847,7 +2847,7 @@ function __c4(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2885,7 +2885,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3097,10 +3097,10 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          maxQuestionsPerHour: S.optional(S.String),
-          maxUpdatesPerHour: S.optional(S.String),
-          maxConnectionsPerHour: S.optional(S.String),
-          maxUserConnections: S.optional(S.String),
+          maxQuestionsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUpdatesPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnectionsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUserConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConnectionLimits" });
     case 5:
@@ -3142,7 +3142,7 @@ function __c14(j: number): any {
         S.Struct({
           policyName: S.optional(S.String),
           cron: S.optional(__S(456, __c14, 8)),
-          retainForDays: S.optional(S.String),
+          retainForDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupRetentionPolicySpec" });
@@ -3193,7 +3193,7 @@ function __c15(j: number): any {
           backupWindowStart: S.optional(__S(581, __c18, 5)),
           access: S.optional(__S(582, __c18, 6)),
           performanceDiagnostics: S.optional(__S(583, __c18, 7)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskSizeAutoscaling: S.optional(__S(584, __c18, 8)),
           connectionManager: S.optional(__S(585, __c18, 9)),
         }),
@@ -3219,86 +3219,86 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          innodbBufferPoolSize: S.optional(S.String),
-          maxConnections: S.optional(S.String),
+          innodbBufferPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
           longQueryTime: S.optional(S.Number),
           generalLog: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
           sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          maxAllowedPacket: S.optional(S.String),
+          maxAllowedPacket: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultAuthenticationPlugin: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED"),
           ),
-          innodbFlushLogAtTrxCommit: S.optional(S.String),
-          innodbLockWaitTimeout: S.optional(S.String),
+          innodbFlushLogAtTrxCommit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           transactionIsolation: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
           ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
-          netReadTimeout: S.optional(S.String),
-          netWriteTimeout: S.optional(S.String),
-          groupConcatMaxLen: S.optional(S.String),
-          tmpTableSize: S.optional(S.String),
-          maxHeapTableSize: S.optional(S.String),
+          netReadTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          netWriteTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupConcatMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tmpTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxHeapTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
-          innodbLogBufferSize: S.optional(S.String),
-          innodbLogFileSize: S.optional(S.String),
-          innodbIoCapacity: S.optional(S.String),
-          innodbIoCapacityMax: S.optional(S.String),
-          innodbReadIoThreads: S.optional(S.String),
-          innodbWriteIoThreads: S.optional(S.String),
-          innodbPurgeThreads: S.optional(S.String),
-          innodbThreadConcurrency: S.optional(S.String),
-          innodbTempDataFileMaxSize: S.optional(S.String),
-          threadCacheSize: S.optional(S.String),
-          threadStack: S.optional(S.String),
-          joinBufferSize: S.optional(S.String),
-          sortBufferSize: S.optional(S.String),
-          tableDefinitionCache: S.optional(S.String),
-          tableOpenCache: S.optional(S.String),
-          tableOpenCacheInstances: S.optional(S.String),
+          innodbLogBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLogFileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacityMax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbReadIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbWriteIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPurgeThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbThreadConcurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbTempDataFileMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadStack: S.optional(S.BigInt.pipe(T.BigIntString())),
+          joinBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sortBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableDefinitionCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCacheInstances: S.optional(S.BigInt.pipe(T.BigIntString())),
           explicitDefaultsForTimestamp: S.optional(S.Boolean),
-          autoIncrementIncrement: S.optional(S.String),
-          autoIncrementOffset: S.optional(S.String),
-          syncBinlog: S.optional(S.String),
-          binlogCacheSize: S.optional(S.String),
-          binlogGroupCommitSyncDelay: S.optional(S.String),
+          autoIncrementIncrement: S.optional(S.BigInt.pipe(T.BigIntString())),
+          autoIncrementOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          syncBinlog: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogGroupCommitSyncDelay: S.optional(S.BigInt.pipe(T.BigIntString())),
           binlogRowImage: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
           ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
-          rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
+          rplSemiSyncMasterWaitForSlaveCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           slaveParallelType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
           ),
-          slaveParallelWorkers: S.optional(S.String),
-          mdbPreserveBinlogBytes: S.optional(S.String),
-          interactiveTimeout: S.optional(S.String),
-          waitTimeout: S.optional(S.String),
-          mdbOfflineModeEnableLag: S.optional(S.String),
-          mdbOfflineModeDisableLag: S.optional(S.String),
-          rangeOptimizerMaxMemSize: S.optional(S.String),
-          innodbOnlineAlterLogMaxSize: S.optional(S.String),
-          innodbFtMinTokenSize: S.optional(S.String),
-          innodbFtMaxTokenSize: S.optional(S.String),
-          lowerCaseTableNames: S.optional(S.String),
+          slaveParallelWorkers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbPreserveBinlogBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interactiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          waitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeEnableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeDisableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rangeOptimizerMaxMemSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbOnlineAlterLogMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMinTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMaxTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lowerCaseTableNames: S.optional(S.BigInt.pipe(T.BigIntString())),
           showCompatibility56: S.optional(S.Boolean.pipe(T.Body("showCompatibility_56"))),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
           logSlowRateType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
           ),
-          logSlowRateLimit: S.optional(S.String),
+          logSlowRateLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           logSlowSpStatements: S.optional(S.Boolean),
           logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          mdbPriorityChoiceMaxLag: S.optional(S.String),
-          innodbPageSize: S.optional(S.String),
-          maxSpRecursionDepth: S.optional(S.String),
-          innodbCompressionLevel: S.optional(S.String),
+          mdbPriorityChoiceMaxLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSpRecursionDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbCompressionLevel: S.optional(S.BigInt.pipe(T.BigIntString())),
           binlogTransactionDependencyTracking: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"),
           ),
@@ -3306,113 +3306,113 @@ function __c18(j: number): any {
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
           innodbPrintLockWaitTimeoutInfo: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
-          maxDigestLength: S.optional(S.String),
-          queryCacheLimit: S.optional(S.String),
-          queryCacheSize: S.optional(S.String),
-          queryCacheType: S.optional(S.String),
-          lockWaitTimeout: S.optional(S.String),
-          maxPreparedStmtCount: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxDigestLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheType: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPreparedStmtCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          optimizerSearchDepth: S.optional(S.String),
+          optimizerSearchDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryResponseTimeStats: S.optional(S.Boolean),
           userstat: S.optional(S.Boolean),
-          maxExecutionTime: S.optional(S.String),
+          maxExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           auditLogPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
           ),
-          innodbLruScanDepth: S.optional(S.String),
+          innodbLruScanDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           mdbForceSsl: S.optional(S.Boolean),
           innodbChangeBuffering: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
           ),
-          maxWriteLockCount: S.optional(S.String),
-          innodbAdaptiveHashIndexParts: S.optional(S.String),
+          maxWriteLockCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbAdaptiveHashIndexParts: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MysqlConfig5_7" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          innodbBufferPoolSize: S.optional(S.String),
-          maxConnections: S.optional(S.String),
+          innodbBufferPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
           longQueryTime: S.optional(S.Number),
           generalLog: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
           sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          maxAllowedPacket: S.optional(S.String),
+          maxAllowedPacket: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultAuthenticationPlugin: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED"),
           ),
-          innodbFlushLogAtTrxCommit: S.optional(S.String),
-          innodbLockWaitTimeout: S.optional(S.String),
+          innodbFlushLogAtTrxCommit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           transactionIsolation: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
           ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
-          netReadTimeout: S.optional(S.String),
-          netWriteTimeout: S.optional(S.String),
-          groupConcatMaxLen: S.optional(S.String),
-          tmpTableSize: S.optional(S.String),
-          maxHeapTableSize: S.optional(S.String),
+          netReadTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          netWriteTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupConcatMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tmpTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxHeapTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
-          innodbLogBufferSize: S.optional(S.String),
-          innodbLogFileSize: S.optional(S.String),
-          innodbIoCapacity: S.optional(S.String),
-          innodbIoCapacityMax: S.optional(S.String),
-          innodbReadIoThreads: S.optional(S.String),
-          innodbWriteIoThreads: S.optional(S.String),
-          innodbPurgeThreads: S.optional(S.String),
-          innodbThreadConcurrency: S.optional(S.String),
-          innodbTempDataFileMaxSize: S.optional(S.String),
-          threadCacheSize: S.optional(S.String),
-          threadStack: S.optional(S.String),
-          joinBufferSize: S.optional(S.String),
-          sortBufferSize: S.optional(S.String),
-          tableDefinitionCache: S.optional(S.String),
-          tableOpenCache: S.optional(S.String),
-          tableOpenCacheInstances: S.optional(S.String),
+          innodbLogBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLogFileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacityMax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbReadIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbWriteIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPurgeThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbThreadConcurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbTempDataFileMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadStack: S.optional(S.BigInt.pipe(T.BigIntString())),
+          joinBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sortBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableDefinitionCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCacheInstances: S.optional(S.BigInt.pipe(T.BigIntString())),
           explicitDefaultsForTimestamp: S.optional(S.Boolean),
-          autoIncrementIncrement: S.optional(S.String),
-          autoIncrementOffset: S.optional(S.String),
-          syncBinlog: S.optional(S.String),
-          binlogCacheSize: S.optional(S.String),
-          binlogGroupCommitSyncDelay: S.optional(S.String),
+          autoIncrementIncrement: S.optional(S.BigInt.pipe(T.BigIntString())),
+          autoIncrementOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          syncBinlog: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogGroupCommitSyncDelay: S.optional(S.BigInt.pipe(T.BigIntString())),
           binlogRowImage: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
           ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
-          rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
+          rplSemiSyncMasterWaitForSlaveCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           slaveParallelType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
           ),
-          slaveParallelWorkers: S.optional(S.String),
-          regexpTimeLimit: S.optional(S.String),
-          mdbPreserveBinlogBytes: S.optional(S.String),
-          interactiveTimeout: S.optional(S.String),
-          waitTimeout: S.optional(S.String),
-          mdbOfflineModeEnableLag: S.optional(S.String),
-          mdbOfflineModeDisableLag: S.optional(S.String),
-          rangeOptimizerMaxMemSize: S.optional(S.String),
-          innodbOnlineAlterLogMaxSize: S.optional(S.String),
-          innodbFtMinTokenSize: S.optional(S.String),
-          innodbFtMaxTokenSize: S.optional(S.String),
-          lowerCaseTableNames: S.optional(S.String),
+          slaveParallelWorkers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          regexpTimeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbPreserveBinlogBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interactiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          waitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeEnableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeDisableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rangeOptimizerMaxMemSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbOnlineAlterLogMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMinTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMaxTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lowerCaseTableNames: S.optional(S.BigInt.pipe(T.BigIntString())),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
           logSlowRateType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
           ),
-          logSlowRateLimit: S.optional(S.String),
+          logSlowRateLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           logSlowSpStatements: S.optional(S.Boolean),
           logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          mdbPriorityChoiceMaxLag: S.optional(S.String),
-          innodbPageSize: S.optional(S.String),
-          maxSpRecursionDepth: S.optional(S.String),
-          innodbCompressionLevel: S.optional(S.String),
+          mdbPriorityChoiceMaxLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSpRecursionDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbCompressionLevel: S.optional(S.BigInt.pipe(T.BigIntString())),
           binlogTransactionDependencyTracking: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"),
           ),
@@ -3420,240 +3420,240 @@ function __c18(j: number): any {
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
           innodbPrintLockWaitTimeoutInfo: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
-          maxDigestLength: S.optional(S.String),
-          lockWaitTimeout: S.optional(S.String),
-          maxPreparedStmtCount: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxDigestLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPreparedStmtCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          optimizerSearchDepth: S.optional(S.String),
+          optimizerSearchDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           userstat: S.optional(S.Boolean),
-          maxExecutionTime: S.optional(S.String),
+          maxExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           auditLogPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
           ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
-          innodbLruScanDepth: S.optional(S.String),
+          innodbLruScanDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           sqlRequirePrimaryKey: S.optional(S.Boolean),
           mdbForceSsl: S.optional(S.Boolean),
           innodbChangeBuffering: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
           ),
-          maxWriteLockCount: S.optional(S.String),
-          innodbAdaptiveHashIndexParts: S.optional(S.String),
+          maxWriteLockCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbAdaptiveHashIndexParts: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MysqlConfig8_0" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          innodbBufferPoolSize: S.optional(S.String),
-          maxConnections: S.optional(S.String),
+          innodbBufferPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
           longQueryTime: S.optional(S.Number),
           auditLog: S.optional(S.Boolean),
           sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          maxAllowedPacket: S.optional(S.String),
-          innodbFlushLogAtTrxCommit: S.optional(S.String),
-          innodbLockWaitTimeout: S.optional(S.String),
+          maxAllowedPacket: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFlushLogAtTrxCommit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           transactionIsolation: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
           ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
-          netReadTimeout: S.optional(S.String),
-          netWriteTimeout: S.optional(S.String),
-          groupConcatMaxLen: S.optional(S.String),
-          tmpTableSize: S.optional(S.String),
-          maxHeapTableSize: S.optional(S.String),
+          netReadTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          netWriteTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupConcatMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tmpTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxHeapTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
-          innodbLogBufferSize: S.optional(S.String),
-          innodbLogFileSize: S.optional(S.String),
-          innodbIoCapacity: S.optional(S.String),
-          innodbIoCapacityMax: S.optional(S.String),
-          innodbReadIoThreads: S.optional(S.String),
-          innodbWriteIoThreads: S.optional(S.String),
-          innodbPurgeThreads: S.optional(S.String),
-          innodbThreadConcurrency: S.optional(S.String),
-          innodbTempDataFileMaxSize: S.optional(S.String),
-          threadCacheSize: S.optional(S.String),
-          threadStack: S.optional(S.String),
-          joinBufferSize: S.optional(S.String),
-          sortBufferSize: S.optional(S.String),
-          tableDefinitionCache: S.optional(S.String),
-          tableOpenCache: S.optional(S.String),
-          tableOpenCacheInstances: S.optional(S.String),
+          innodbLogBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLogFileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacityMax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbReadIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbWriteIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPurgeThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbThreadConcurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbTempDataFileMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadStack: S.optional(S.BigInt.pipe(T.BigIntString())),
+          joinBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sortBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableDefinitionCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCacheInstances: S.optional(S.BigInt.pipe(T.BigIntString())),
           explicitDefaultsForTimestamp: S.optional(S.Boolean),
-          autoIncrementIncrement: S.optional(S.String),
-          autoIncrementOffset: S.optional(S.String),
-          syncBinlog: S.optional(S.String),
-          binlogCacheSize: S.optional(S.String),
-          binlogGroupCommitSyncDelay: S.optional(S.String),
+          autoIncrementIncrement: S.optional(S.BigInt.pipe(T.BigIntString())),
+          autoIncrementOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          syncBinlog: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogGroupCommitSyncDelay: S.optional(S.BigInt.pipe(T.BigIntString())),
           binlogRowImage: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
           ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
-          rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
+          rplSemiSyncMasterWaitForSlaveCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           slaveParallelType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
           ),
-          slaveParallelWorkers: S.optional(S.String),
-          regexpTimeLimit: S.optional(S.String),
-          mdbPreserveBinlogBytes: S.optional(S.String),
-          interactiveTimeout: S.optional(S.String),
-          waitTimeout: S.optional(S.String),
-          mdbOfflineModeEnableLag: S.optional(S.String),
-          mdbOfflineModeDisableLag: S.optional(S.String),
-          rangeOptimizerMaxMemSize: S.optional(S.String),
-          innodbOnlineAlterLogMaxSize: S.optional(S.String),
-          innodbFtMinTokenSize: S.optional(S.String),
-          innodbFtMaxTokenSize: S.optional(S.String),
-          lowerCaseTableNames: S.optional(S.String),
+          slaveParallelWorkers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          regexpTimeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbPreserveBinlogBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interactiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          waitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeEnableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeDisableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rangeOptimizerMaxMemSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbOnlineAlterLogMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMinTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMaxTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lowerCaseTableNames: S.optional(S.BigInt.pipe(T.BigIntString())),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
           logSlowRateType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
           ),
-          logSlowRateLimit: S.optional(S.String),
+          logSlowRateLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           logSlowSpStatements: S.optional(S.Boolean),
           logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          mdbPriorityChoiceMaxLag: S.optional(S.String),
-          innodbPageSize: S.optional(S.String),
-          maxSpRecursionDepth: S.optional(S.String),
-          innodbCompressionLevel: S.optional(S.String),
+          mdbPriorityChoiceMaxLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSpRecursionDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbCompressionLevel: S.optional(S.BigInt.pipe(T.BigIntString())),
           autocommit: S.optional(S.Boolean),
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
           innodbPrintLockWaitTimeoutInfo: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
-          maxDigestLength: S.optional(S.String),
-          lockWaitTimeout: S.optional(S.String),
-          maxPreparedStmtCount: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxDigestLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPreparedStmtCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          optimizerSearchDepth: S.optional(S.String),
+          optimizerSearchDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           userstat: S.optional(S.Boolean),
-          maxExecutionTime: S.optional(S.String),
+          maxExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           auditLogPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
           ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
-          innodbLruScanDepth: S.optional(S.String),
+          innodbLruScanDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           sqlRequirePrimaryKey: S.optional(S.Boolean),
           mdbUseAsyncReplication: S.optional(S.Boolean),
-          mdbAsyncAllowedLag: S.optional(S.String),
+          mdbAsyncAllowedLag: S.optional(S.BigInt.pipe(T.BigIntString())),
           mdbForceSsl: S.optional(S.Boolean),
           innodbChangeBuffering: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
           ),
-          maxWriteLockCount: S.optional(S.String),
-          innodbAdaptiveHashIndexParts: S.optional(S.String),
+          maxWriteLockCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbAdaptiveHashIndexParts: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MysqlConfig8_4" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          innodbBufferPoolSize: S.optional(S.String),
-          maxConnections: S.optional(S.String),
+          innodbBufferPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
           longQueryTime: S.optional(S.Number),
           auditLog: S.optional(S.Boolean),
           sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          maxAllowedPacket: S.optional(S.String),
-          innodbFlushLogAtTrxCommit: S.optional(S.String),
-          innodbLockWaitTimeout: S.optional(S.String),
+          maxAllowedPacket: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFlushLogAtTrxCommit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbLockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           transactionIsolation: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
           ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
-          netReadTimeout: S.optional(S.String),
-          netWriteTimeout: S.optional(S.String),
-          groupConcatMaxLen: S.optional(S.String),
-          tmpTableSize: S.optional(S.String),
-          maxHeapTableSize: S.optional(S.String),
+          netReadTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          netWriteTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupConcatMaxLen: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tmpTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxHeapTableSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
-          innodbLogBufferSize: S.optional(S.String),
-          innodbIoCapacity: S.optional(S.String),
-          innodbIoCapacityMax: S.optional(S.String),
-          innodbReadIoThreads: S.optional(S.String),
-          innodbWriteIoThreads: S.optional(S.String),
-          innodbPurgeThreads: S.optional(S.String),
-          innodbThreadConcurrency: S.optional(S.String),
-          innodbTempDataFileMaxSize: S.optional(S.String),
-          threadCacheSize: S.optional(S.String),
-          threadStack: S.optional(S.String),
-          joinBufferSize: S.optional(S.String),
-          sortBufferSize: S.optional(S.String),
-          tableDefinitionCache: S.optional(S.String),
-          tableOpenCache: S.optional(S.String),
-          tableOpenCacheInstances: S.optional(S.String),
+          innodbLogBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbIoCapacityMax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbReadIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbWriteIoThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPurgeThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbThreadConcurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbTempDataFileMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threadStack: S.optional(S.BigInt.pipe(T.BigIntString())),
+          joinBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sortBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableDefinitionCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tableOpenCacheInstances: S.optional(S.BigInt.pipe(T.BigIntString())),
           explicitDefaultsForTimestamp: S.optional(S.Boolean),
-          autoIncrementIncrement: S.optional(S.String),
-          autoIncrementOffset: S.optional(S.String),
-          syncBinlog: S.optional(S.String),
-          binlogCacheSize: S.optional(S.String),
-          binlogGroupCommitSyncDelay: S.optional(S.String),
+          autoIncrementIncrement: S.optional(S.BigInt.pipe(T.BigIntString())),
+          autoIncrementOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          syncBinlog: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          binlogGroupCommitSyncDelay: S.optional(S.BigInt.pipe(T.BigIntString())),
           binlogRowImage: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
           ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
-          rplSemiSyncSourceWaitForReplicaCount: S.optional(S.String),
-          replicaParallelWorkers: S.optional(S.String),
-          regexpTimeLimit: S.optional(S.String),
-          mdbPreserveBinlogBytes: S.optional(S.String),
-          interactiveTimeout: S.optional(S.String),
-          waitTimeout: S.optional(S.String),
-          mdbOfflineModeEnableLag: S.optional(S.String),
-          mdbOfflineModeDisableLag: S.optional(S.String),
-          rangeOptimizerMaxMemSize: S.optional(S.String),
-          innodbOnlineAlterLogMaxSize: S.optional(S.String),
-          innodbFtMinTokenSize: S.optional(S.String),
-          innodbFtMaxTokenSize: S.optional(S.String),
-          lowerCaseTableNames: S.optional(S.String),
+          rplSemiSyncSourceWaitForReplicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicaParallelWorkers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          regexpTimeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbPreserveBinlogBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interactiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          waitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeEnableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mdbOfflineModeDisableLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rangeOptimizerMaxMemSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbOnlineAlterLogMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMinTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbFtMaxTokenSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lowerCaseTableNames: S.optional(S.BigInt.pipe(T.BigIntString())),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
           logSlowRateType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
           ),
-          logSlowRateLimit: S.optional(S.String),
+          logSlowRateLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           logSlowSpStatements: S.optional(S.Boolean),
           logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
-          mdbPriorityChoiceMaxLag: S.optional(S.String),
-          innodbPageSize: S.optional(S.String),
-          maxSpRecursionDepth: S.optional(S.String),
-          innodbCompressionLevel: S.optional(S.String),
+          mdbPriorityChoiceMaxLag: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbPageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSpRecursionDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbCompressionLevel: S.optional(S.BigInt.pipe(T.BigIntString())),
           autocommit: S.optional(S.Boolean),
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
           innodbPrintLockWaitTimeoutInfo: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
-          maxDigestLength: S.optional(S.String),
-          lockWaitTimeout: S.optional(S.String),
-          maxPreparedStmtCount: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxDigestLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lockWaitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPreparedStmtCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          optimizerSearchDepth: S.optional(S.String),
+          optimizerSearchDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           userstat: S.optional(S.Boolean),
-          maxExecutionTime: S.optional(S.String),
+          maxExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           auditLogPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
           ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
-          innodbLruScanDepth: S.optional(S.String),
+          innodbLruScanDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           sqlRequirePrimaryKey: S.optional(S.Boolean),
           mdbUseAsyncReplication: S.optional(S.Boolean),
-          mdbAsyncAllowedLag: S.optional(S.String),
+          mdbAsyncAllowedLag: S.optional(S.BigInt.pipe(T.BigIntString())),
           mdbForceSsl: S.optional(S.Boolean),
           innodbChangeBuffering: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
           ),
-          maxWriteLockCount: S.optional(S.String),
-          innodbAdaptiveHashIndexParts: S.optional(S.String),
-          innodbRedoLogCapacity: S.optional(S.String),
+          maxWriteLockCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbAdaptiveHashIndexParts: S.optional(S.BigInt.pipe(T.BigIntString())),
+          innodbRedoLogCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MysqlConfig9_7" });
     case 5:
@@ -3678,16 +3678,26 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          sessionsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          statementsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sessionsSamplingInterval: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          statementsSamplingInterval: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PerformanceDiagnostics" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          emergencyUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          diskSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          plannedUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          emergencyUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          diskSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 9:
@@ -3704,7 +3714,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 12:
@@ -3746,7 +3756,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
@@ -3787,9 +3797,9 @@ function __c21(j: number): any {
           hostName: S.optional(S.String),
           replicationSource: S.optional(S.String),
           updateMask: S.optional(S.String),
-          backupPriority: S.optional(S.String),
+          backupPriority: S.optional(S.BigInt.pipe(T.BigIntString())),
           assignPublicIp: S.optional(S.Boolean),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UpdateHostSpec" });
     case 1:
@@ -3918,7 +3928,7 @@ function __c25(j: number): any {
           backupWindowStart: S.optional(__S(581, __c18, 5)),
           access: S.optional(__S(582, __c18, 6)),
           performanceDiagnostics: S.optional(__S(583, __c18, 7)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskSizeAutoscaling: S.optional(__S(584, __c18, 8)),
           fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(585, __c18, 9)),
@@ -3964,7 +3974,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4015,7 +4025,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4034,10 +4044,10 @@ function __c29(j: number): any {
           createdAt: S.optional(S.String),
           sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
           status: S.String.pipe(S.withDecodingDefaultKey("BACKUP_STATUS_UNSPECIFIED")),
-          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          journalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -4057,7 +4067,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4086,7 +4096,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4119,8 +4129,8 @@ function __c31(j: number): any {
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           replicationSource: S.String.pipe(S.withDecodingDefaultKey("")),
-          backupPriority: S.String.pipe(S.withDecodingDefaultKey("0")),
-          priority: S.String.pipe(S.withDecodingDefaultKey("0")),
+          backupPriority: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          priority: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Host" });
     case 4:

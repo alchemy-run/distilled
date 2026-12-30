@@ -470,7 +470,7 @@ export interface Backup {
   /** The time at which the hot backup will be converted to a standard backup. Once the `hot_to_standard_time` has passed, Cloud Bigtable will convert the hot backup to a standard backup. This value must be greater than the backup creation time by: - At least 24 hours This field only applies for hot backups. When creating or updating a standard backup, attempting to set this field will fail the request. */
   hotToStandardTime?: string | undefined;
   /** Output only. Size of the backup in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** A globally unique identifier for the backup which cannot be changed. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}/ backups/_a-zA-Z0-9*` The final segment of the name must be between 1 and 50 characters in length. The backup is stored in the cluster identified by the prefix of the backup name of the form `projects/{project}/instances/{instance}/clusters/{cluster}`. */
   name?: string | undefined;
 }
@@ -800,13 +800,13 @@ export interface ChangeStreamConfig {
 /** Approximate statistics related to a table. These statistics are calculated infrequently, while simultaneously, data in the table can change rapidly. Thus the values reported here (e.g. row count) are very likely out-of date, even the instant they are received in this API. Thus, only treat these values as approximate. IMPORTANT: Everything below is approximate, unless otherwise specified. */
 export interface TableStats {
   /** This is roughly how many bytes would be needed to read the entire table (e.g. by streaming all contents out). */
-  logicalDataBytes?: string | undefined;
+  logicalDataBytes?: bigint | undefined;
   /** How many (column family, column qualifier) combinations are present per row in the table, averaged over all rows in the table. e.g. A table with 2 rows: * A row with cells in "family:col" and "other:col" (2 distinct columns) * A row with cells in "family:col", "family:other_col", and "other:data" (3 distinct columns) would report (2 + 3)/2 = 2.5 in this field. */
   averageColumnsPerRow?: number | undefined;
   /** How many cells are present per column (column family, column qualifier) combinations, averaged over all columns in all rows in the table. e.g. A table with 2 rows: * A row with 3 cells in "family:col" and 1 cell in "other:col" (4 cells / 2 columns) * A row with 1 cell in "family:col", 7 cells in "family:other_col", and 7 cells in "other:data" (15 cells / 3 columns) would report (4 + 15)/(2 + 3) = 3.8 in this field. */
   averageCellsPerColumn?: number | undefined;
   /** How many rows are in the table. */
-  rowCount?: string | undefined;
+  rowCount?: bigint | undefined;
 }
 export type EncryptionInfoList = Array<EncryptionInfo>;
 export type ClusterStateReplicationStateEnum =
@@ -829,11 +829,11 @@ export interface ColumnFamilyStats {
   /** How many column qualifiers are present in this column family, averaged over all rows in the table. e.g. For column family "family" in a table with 3 rows: * A row with cells in "family:col" and "other:col" (1 column in "family") * A row with cells in "family:col", "family:other_col", and "other:data" (2 columns in "family") * A row with cells in "other:col" (0 columns in "family", "family" not present) would report (1 + 2 + 0)/3 = 1.5 in this field. */
   averageColumnsPerRow?: number | undefined;
   /** Output only. The logical data bytes of the column family stored on HDD. */
-  logicalDataHddBytes?: string | undefined;
+  logicalDataHddBytes?: bigint | undefined;
   /** How much space the data in the column family occupies. This is roughly how many bytes would be needed to read the contents of the entire column family (e.g. by streaming all contents out). */
-  logicalDataBytes?: string | undefined;
+  logicalDataBytes?: bigint | undefined;
   /** Output only. The logical data bytes of the column family stored on SSD. */
-  logicalDataSsdBytes?: string | undefined;
+  logicalDataSsdBytes?: bigint | undefined;
   /** How many cells are present per column qualifier in this column family, averaged over all rows containing any column in the column family. e.g. For column family "family" in a table with 3 rows: * A row with 3 cells in "family:col" and 1 cell in "other:col" (3 cells / 1 column in "family") * A row with 1 cell in "family:col", 7 cells in "family:other_col", and 7 cells in "other:data" (8 cells / 2 columns in "family") * A row with 3 cells in "other:col" (0 columns in "family", "family" not present) would report (3 + 8 + 0)/(1 + 2 + 0) = 3.66 in this field. */
   averageCellsPerColumn?: number | undefined;
 }
@@ -3981,7 +3981,7 @@ function __c6(j: number): any {
           encryptionInfo: S.optional(__S(160, __c5, 0)),
           startTime: S.optional(S.String),
           hotToStandardTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
@@ -4315,10 +4315,10 @@ function __c12(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          logicalDataBytes: S.optional(S.String),
+          logicalDataBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageColumnsPerRow: S.optional(S.Number),
           averageCellsPerColumn: S.optional(S.Number),
-          rowCount: S.optional(S.String),
+          rowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TableStats" });
     case 30:
@@ -4340,9 +4340,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           averageColumnsPerRow: S.optional(S.Number),
-          logicalDataHddBytes: S.optional(S.String),
-          logicalDataBytes: S.optional(S.String),
-          logicalDataSsdBytes: S.optional(S.String),
+          logicalDataHddBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logicalDataBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logicalDataSsdBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageCellsPerColumn: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ColumnFamilyStats" });

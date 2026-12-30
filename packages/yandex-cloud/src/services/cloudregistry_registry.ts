@@ -192,7 +192,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -224,7 +224,7 @@ export interface ListArtifactsRequest {
   /** The path to a specific node where the registry artifact is located. */
   path?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListRepositoriesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 10. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListArtifactsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -241,7 +241,7 @@ export interface Descriptor {
   /** Digest of the content. */
   digest: string;
   /** Size of the content in bytes. */
-  size: string;
+  size: bigint;
 }
 export type DescriptorList = Array<Descriptor>;
 /** Image manifest describing a single-platform Docker image. */
@@ -344,7 +344,7 @@ export interface ListRegistriesRequest {
   /** ID of the folder to list registries in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListRegistriesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 10. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListRegistriesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter by registry name. The expression must specify: 1. The field name 2. An operator: =, !=. 3. The value in double quotes. Examples: name = "my-registry" name != "my-registry" No regular expressions allowed. */
@@ -1045,7 +1045,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1097,7 +1097,7 @@ function __c14(j: number): any {
         S.Struct({
           registryId: S.String.pipe(T.Label()),
           path: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1112,7 +1112,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           digest: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Descriptor" });
     case 2:
@@ -1238,7 +1238,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           nameFilter: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(__S(288, __c18, 0).pipe(T.Query())),

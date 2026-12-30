@@ -258,11 +258,11 @@ export interface LeaderboardConfiguration {
   id?: string | undefined;
   scoreOrder?: LeaderboardConfigurationScoreOrderEnum | (string & {}) | undefined;
   /** Maximum score that can be posted to this leaderboard. */
-  scoreMax?: string | undefined;
+  scoreMax?: bigint | undefined;
   /** The read-only published data of the leaderboard. */
   published?: LeaderboardConfigurationDetail | undefined;
   /** Minimum score that can be posted to this leaderboard. */
-  scoreMin?: string | undefined;
+  scoreMin?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfiguration`. */
   kind?: string | undefined;
 }
@@ -807,9 +807,9 @@ function __c11(j: number): any {
           draft: S.optional(__S(46, __c11, 2)),
           id: S.optional(S.String),
           scoreOrder: S.optional(S.String),
-          scoreMax: S.optional(S.String),
+          scoreMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           published: S.optional(__S(46, __c11, 2)),
-          scoreMin: S.optional(S.String),
+          scoreMin: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardConfiguration" });

@@ -1020,7 +1020,7 @@ export interface GoogleCloudDialogflowCxV3Playbook {
   llmModelSettings?: GoogleCloudDialogflowCxV3LlmModelSettings | undefined;
   playbookType?: GoogleCloudDialogflowCxV3PlaybookPlaybookTypeEnum | (string & {}) | undefined;
   createTime?: string | undefined;
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
   outputParameterDefinitions?: GoogleCloudDialogflowCxV3ParameterDefinitionList | undefined;
   inputParameterDefinitions?: GoogleCloudDialogflowCxV3ParameterDefinitionList | undefined;
   name?: string | undefined;
@@ -1110,7 +1110,7 @@ export type GoogleCloudDialogflowCxV3ExampleConversationStateEnum =
 export interface GoogleCloudDialogflowCxV3Example {
   actions?: GoogleCloudDialogflowCxV3ActionList | undefined;
   name?: string | undefined;
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
   playbookInput?: GoogleCloudDialogflowCxV3PlaybookInput | undefined;
   languageCode?: string | undefined;
   updateTime?: string | undefined;
@@ -9111,7 +9111,7 @@ function __c95(j: number): any {
           llmModelSettings: S.optional(__S(2848, __c89, 0)),
           playbookType: S.optional(S.String),
           createTime: S.optional(S.String),
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           outputParameterDefinitions: S.optional(__S(5220, __c163, 4)),
           inputParameterDefinitions: S.optional(__S(5220, __c163, 4)),
           name: S.optional(S.String),
@@ -9226,7 +9226,7 @@ function __c98(j: number): any {
         S.Struct({
           actions: S.optional(__S(3112, __c97, 8)),
           name: S.optional(S.String),
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           playbookInput: S.optional(__S(3106, __c97, 2)),
           languageCode: S.optional(S.String),
           updateTime: S.optional(S.String),

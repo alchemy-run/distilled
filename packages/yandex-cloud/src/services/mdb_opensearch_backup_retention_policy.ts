@@ -48,7 +48,7 @@ export interface CreateBackupRetentionPolicyRequest {
   /** CronTab schedule. */
   cron?: CronTab | undefined;
   /** Retention duration. */
-  retainForDays?: string | undefined;
+  retainForDays?: bigint | undefined;
   /** Policy description. */
   description?: string | undefined;
   /** Required. Policy name. */
@@ -128,7 +128,7 @@ export interface GetBackupRetentionPolicyResponse {
   /** CronTab schedule. */
   cron?: CronTab | undefined;
   /** Retention duration. */
-  retainForDays: string;
+  retainForDays: bigint;
   /** Human-readable description. */
   description: string;
 }
@@ -136,7 +136,7 @@ export interface ListBackupRetentionPoliciesRequest {
   /** ID of the OpenSearch cluster. To get the OpenSearch cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListBackupRetentionPoliciesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListBackupRetentionPoliciesResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -153,7 +153,7 @@ export interface BackupRetentionPolicy {
   /** CronTab schedule. */
   cron?: CronTab | undefined;
   /** Retention duration. */
-  retainForDays: string;
+  retainForDays: bigint;
   /** Human-readable description. */
   description: string;
 }
@@ -168,7 +168,7 @@ export interface ListByFolderRequest {
   /** ID of the folder to list retention policies in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListBackupRetentionPoliciesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListBackupRetentionPoliciesResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -296,7 +296,7 @@ function __c0(j: number): any {
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
           cron: S.optional(__S(8, __c2, 0)),
-          retainForDays: S.optional(S.String),
+          retainForDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           policyName: S.optional(S.String),
         }).pipe(
@@ -398,7 +398,7 @@ function __c5(j: number): any {
           policyName: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           cron: S.optional(__S(8, __c2, 0)),
-          retainForDays: S.String.pipe(S.withDecodingDefaultKey("0")),
+          retainForDays: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetBackupRetentionPolicyResponse" });
@@ -410,7 +410,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -442,7 +442,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -189,7 +189,7 @@ export interface PrewarmedArtifact {
   /** Output only. The time the artifact was first prewarmed. */
   createTime?: string | undefined;
   /** Output only. The compressed size of the prewarmed artifact in bytes. This is the size counted against the prewarm storage quota. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** The location of the prewarmed artifact. */
   location?: string | undefined;
   /** URL to access the image. Example: us-west4-docker.pkg.dev/test-project/test-repo/nginx@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf */
@@ -536,7 +536,7 @@ export interface Repository {
   /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
   name?: string | undefined;
   /** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Docker repository config contains repository level configuration for the repositories of docker type. */
   dockerConfig?: DockerRepositoryConfig | undefined;
   /** Output only. The repository endpoint, for example: `us-docker.pkg.dev/my-proj/my-repo`. */
@@ -552,7 +552,7 @@ export interface Repository {
   /** Labels with user-defined metadata. This field may contain up to 64 entries. Label keys and values may be no longer than 63 characters. Label keys must begin with a lowercase letter and may only contain lowercase letters, numeric characters, underscores, and dashes. */
   labels?: StringMap | undefined;
   /** Optional. The maximum allowed size of the repository in bytes. If set to a positive value, pushes and uploads to the repository will be rejected once the repository size reaches or exceeds this limit. If `0`, no size limit is enforced. Only supported for `STANDARD_REPOSITORY`. */
-  maxSizeBytes?: string | undefined;
+  maxSizeBytes?: bigint | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRequest extends Repository {
   /** Selector specifying which fields to include in a partial response. */
@@ -853,7 +853,7 @@ export interface DockerImage {
   /** Tags attached to this image. */
   tags?: StringList | undefined;
   /** Calculated size of the image. This field is returned as the 'metadata.imageSizeBytes' field in the Version resource. */
-  imageSizeBytes?: string | undefined;
+  imageSizeBytes?: bigint | undefined;
   /** Required. URL to access the image. Example: us-west4-docker.pkg.dev/test-project/test-repo/nginx@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf */
   uri?: string | undefined;
 }
@@ -881,7 +881,7 @@ export interface GoogleDevtoolsArtifactregistryV1File {
   /** The name of the file, for example: `projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`. If the file ID part contains slashes, they are escaped. */
   name?: string | undefined;
   /** The size of the File in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** The hashes of the file content. */
   hashes?: HashList | undefined;
   /** Output only. The time when the File was created. */
@@ -1417,7 +1417,7 @@ export interface PrewarmArtifactRequest {
   /** Optional. The location to cache the artifact in. If not specified, the artifact will be cached in the same location as the artifact. multi-region is not supported for this field. */
   streamLocation?: string | undefined;
   /** Optional. The retention days of the prewarmed artifact. If not specified, the artifact will be cached for 3 days. */
-  retentionDays?: string | undefined;
+  retentionDays?: bigint | undefined;
   /** Optional. If true, old artifact will be evicted to make room for the new artifact. */
   force?: boolean | undefined;
   /** Optional. The platform (architecture and OS) of the image or tag. */
@@ -3691,7 +3691,7 @@ function __c24(j: number): any {
           imageManifests: S.optional(__S(769, __c24, 1)),
           uploadTime: S.optional(S.String),
           tags: S.optional(__S(1600, __c50, 0)),
-          imageSizeBytes: S.optional(S.String),
+          imageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "DockerImage" });
@@ -3735,7 +3735,7 @@ function __c27(j: number): any {
           fetchTime: S.optional(S.String),
           annotations: S.optional(__S(2880, __c90, 0)),
           name: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           hashes: S.optional(__S(833, __c26, 1)),
           createTime: S.optional(S.String),
           owner: S.optional(S.String),
@@ -4669,7 +4669,7 @@ function __c72(j: number): any {
         S.Struct({
           version: S.optional(S.String),
           streamLocation: S.optional(S.String),
-          retentionDays: S.optional(S.String),
+          retentionDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           force: S.optional(S.Boolean),
           platform: S.optional(__S(2304, __c72, 0)),
           tag: S.optional(S.String),
@@ -4728,7 +4728,7 @@ function __c74(j: number): any {
         S.Struct({
           expirationTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
           uri: S.optional(S.String),
           errorMessage: S.optional(S.String),
@@ -5223,7 +5223,7 @@ function __c89(j: number): any {
           platformLogsConfig: S.optional(__S(2816, __c88, 0)),
           format: S.optional(S.String),
           name: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           dockerConfig: S.optional(__S(2849, __c89, 1)),
           registryUri: S.optional(S.String),
           vulnerabilityScanningConfig: S.optional(__S(2850, __c89, 2)),
@@ -5231,7 +5231,7 @@ function __c89(j: number): any {
           virtualRepositoryConfig: S.optional(__S(2857, __c89, 9)),
           remoteRepositoryConfig: S.optional(__S(2867, __c89, 19)),
           labels: S.optional(__S(2880, __c90, 0)),
-          maxSizeBytes: S.optional(S.String),
+          maxSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Repository" });
   }

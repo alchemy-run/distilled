@@ -297,7 +297,7 @@ export interface GcsSource {
   /** Required. Cloud Storage object URI. Format: `gs://{bucket_name}/{object_name}` */
   uri?: string | undefined;
   /** Optional. Cloud Storage object generation ID. If not specified, the latest generation is used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 /** Direct write-only raw archive payload upload. */
 export interface ArchiveUploadSource {
@@ -363,7 +363,7 @@ export interface SkillRevision {
   /** Output only. Scan result of the skill revision. */
   scanResult?: ScanResult | undefined;
   /** Output only. Size of the compiled zip payload in bytes (assists client download progress). */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type SkillTargetStateEnum =
   | "TARGET_STATE_UNSPECIFIED"
@@ -850,7 +850,7 @@ export interface GetProjectsLocationsFindingsRequest {
 /** File location of the finding. */
 export interface File {
   /** Optional. Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
   /** Optional. Relative path of the file containing the finding. */
   path?: string | undefined;
 }
@@ -3160,7 +3160,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.String),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "File" });
@@ -4293,7 +4293,7 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GcsSource" });
     case 1:
@@ -4333,7 +4333,7 @@ function __c83(j: number): any {
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           scanResult: S.optional(__S(667, __c83, 3)),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SkillRevision" });
   }

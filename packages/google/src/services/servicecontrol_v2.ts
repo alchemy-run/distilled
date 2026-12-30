@@ -137,9 +137,9 @@ export interface Response {
   /** The amount of time it takes the backend service to fully respond to a request. Measured from when the destination service starts to send the request to the backend until when the destination service receives the complete response from the backend. */
   backendLatency?: string | undefined;
   /** The HTTP response status code, such as `200` and `404`. */
-  code?: string | undefined;
+  code?: bigint | undefined;
   /** The HTTP response size in bytes. If unknown, it must be -1. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** The timestamp when the `destination` service sends the last byte of the response. */
   time?: string | undefined;
   /** The HTTP response headers. If multiple headers share the same key, they must be merged according to HTTP spec. All header keys must be lowercased, because HTTP header keys are case-insensitive. */
@@ -189,7 +189,7 @@ export interface Request {
   /** The HTTP request headers. If multiple headers share the same key, they must be merged according to the HTTP spec. All header keys must be lowercased, because HTTP header keys are case-insensitive. */
   headers?: StringMap | undefined;
   /** The HTTP request size in bytes. If unknown, it must be -1. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** The network protocol used with the request, such as "http/1.1", "spdy/3", "h2", "h2c", "webrtc", "tcp", "udp", "quic". See https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids for details. */
   protocol?: string | undefined;
   /** The HTTP URL path, excluding the query parameters. */
@@ -217,7 +217,7 @@ export interface Peer {
   /** The CLDR country/region code associated with the above IP address. If the IP address is private, the `region_code` should reflect the physical location where this peer is running. */
   regionCode?: string | undefined;
   /** The network port of the peer. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** The IP address of the peer. */
   ip?: string | undefined;
 }
@@ -427,8 +427,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backendLatency: S.optional(S.String),
-          code: S.optional(S.String),
-          size: S.optional(S.String),
+          code: S.optional(S.BigInt.pipe(T.BigIntString())),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           time: S.optional(S.String),
           headers: S.optional(__S(18, __c1, 2)),
         }),
@@ -465,7 +465,7 @@ function __c1(j: number): any {
           query: S.optional(S.String),
           method: S.optional(S.String),
           headers: S.optional(__S(18, __c1, 2)),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           protocol: S.optional(S.String),
           path: S.optional(S.String),
           id: S.optional(S.String),
@@ -486,7 +486,7 @@ function __c1(j: number): any {
           labels: S.optional(__S(18, __c1, 2)),
           principal: S.optional(S.String),
           regionCode: S.optional(S.String),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           ip: S.optional(S.String),
         }),
       ).annotate({ identifier: "Peer" });

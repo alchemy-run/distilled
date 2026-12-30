@@ -234,7 +234,7 @@ export type AttributesOfferTypeEnum = "OFFER_TYPE_UNSPECIFIED" | "NO_CODE" | "GE
 /** The price represented as a number and currency. */
 export interface Price {
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
   currencyCode?: string | undefined;
 }
@@ -313,17 +313,17 @@ export interface Attributes {
   /** Optional. Product filter by item group ID for the promotion. The product filter attributes only applies when the products eligible for promotion product applicability [product_applicability] attribute is set to [specific_products](https://support.google.com/merchants/answer/13837299?ref_topic=13773355). */
   itemGroupIdInclusion?: StringList | undefined;
   /** Optional. The number of items discounted in the promotion. The attribute is set when `couponValueType` is equal to `buy_m_get_n_money_off` or `buy_m_get_n_percent_off`. */
-  getThisQuantityDiscounted?: string | undefined;
+  getThisQuantityDiscounted?: bigint | undefined;
   /** Optional. [Free gift description](https://support.google.com/merchants/answer/13847245?ref_topic=13773355) for the promotion. */
   freeGiftDescription?: string | undefined;
   /** Optional. The [money off amount](https://support.google.com/merchants/answer/13838101?ref_topic=13773355) offered in the promotion. */
   moneyOffAmount?: Price | undefined;
   /** Optional. Minimum percent off for a promotion with `PERCENT_OFF_RANGE` coupon value type. At least one of `min_percent_off` or `max_percent_off` must be present when the coupon value type is `PERCENT_OFF_RANGE`. If neither is provided an `INVALID_PROMOTION_MISSING_BENEFIT_OR_RESTRICTION` error is returned. */
-  minPercentOff?: string | undefined;
+  minPercentOff?: bigint | undefined;
   /** Required. `TimePeriod` representation of the promotion's effective dates. This attribute specifies that the promotion can be tested on your online store during this time period. */
   promotionEffectiveTimePeriod?: Interval | undefined;
   /** Optional. Maximum percent off for a promotion with `PERCENT_OFF_RANGE` coupon value type. At least one of `min_percent_off` or `max_percent_off` must be present when the coupon value type is `PERCENT_OFF_RANGE`. If neither is provided an `INVALID_PROMOTION_MISSING_BENEFIT_OR_RESTRICTION` error is returned. */
-  maxPercentOff?: string | undefined;
+  maxPercentOff?: bigint | undefined;
   /** Optional. Generic redemption code for the promotion. To be used with the `offerType` field and must meet the [minimum requirements](https://support.google.com/merchants/answer/13837405?ref_topic=13773355). */
   genericRedemptionCode?: string | undefined;
   /** Required. The list of destinations (also known as [Marketing methods](https://support.google.com/merchants/answer/15130232)) where the promotion applies to. If you don't specify a destination by including a supported value in your data source, your promotion will display in Shopping ads and free listings by default. You may have previously submitted the following values as destinations for your products: Shopping Actions, Surfaces across Google, Local surfaces across Google. To represent these values use `FREE_LISTINGS`, `FREE_LOCAL_LISTINGS`, `LOCAL_INVENTORY_ADS`. For more details see [Promotion destination](https://support.google.com/merchants/answer/13837465) */
@@ -347,7 +347,7 @@ export interface Attributes {
   /** Optional. Product filter by [item group ID](https://support.google.com/merchants/answer/13837298?ref_topic=13773355). The product filter attributes only applies when the products eligible for promotion product applicability `product_applicability` attribute is set to [specific_products](https://support.google.com/merchants/answer/13837299?ref_topic=13773355). exclusion for the promotion. */
   itemGroupIdExclusion?: StringList | undefined;
   /** Optional. The [percentage discount](https://support.google.com/merchants/answer/13837404?sjid=17642868584668136159-NC) offered in the promotion. */
-  percentOff?: string | undefined;
+  percentOff?: bigint | undefined;
   /** Optional. Product filter by [product type exclusion](https://support.google.com/merchants/answer/13863746?ref_topic=13773355) for the promotion. The product filter attributes only applies when the products eligible for promotion product applicability `product_applicability` attribute is set to [specific_products](https://support.google.com/merchants/answer/13837299?ref_topic=13773355). */
   productTypeExclusion?: StringList | undefined;
   /** Optional. A list of Google product categories for this promotion. Set if `EventApplicability` is `SPECIFIC_CATEGORIES`. Up to 5 product categories can be specified. For more details on eligible values for product categories, checkout the `google_product_category` attribute in the [Promotion data specification](https://support.google.com/merchants/answer/2906014). */
@@ -370,9 +370,9 @@ export interface Attributes {
   itemIdInclusion?: StringList | undefined;
   /** Optional. Maximum money off amount for a promotion with `MONEY_OFF_RANGE` coupon value type. At least one of `min_money_off_amount` or `max_money_off_amount` must be present when the coupon value type is `MONEY_OFF_RANGE`. If neither is provided an `INVALID_PROMOTION_MISSING_BENEFIT_OR_RESTRICTION` error is returned. */
   maxMoneyOffAmount?: Price | undefined;
-  minimumPurchaseQuantity?: string | undefined;
+  minimumPurchaseQuantity?: bigint | undefined;
   /** Optional. [Maximum purchase quantity](https://support.google.com/merchants/answer/13861564?ref_topic=13773355) for the promotion. */
-  limitQuantity?: string | undefined;
+  limitQuantity?: bigint | undefined;
   /** Optional. A list of [regions](https://support.google.com/merchants/answer/15406457?#howregionswork) where the promotion is applicable. Must be set if `audience` is set to `LOCATION`. */
   regionIdInclusion?: StringList | undefined;
   /** Optional. `TimePeriod` representation of the promotion's display dates. This attribute specifies the date and time frame when the promotion will be live on Google.com and Shopping ads. If the display time period for promotion `promotion_display_time_period` attribute is not specified, the promotion effective time period `promotion_effective_time_period` determines the date and time frame when the promotion will be live on Google.com and Shopping ads. */
@@ -406,7 +406,7 @@ export interface Promotion {
   /** Output only. The [status of a promotion](https://support.google.com/merchants/answer/3398326?ref_topic=7322924&sjid=5155774230887277618-NC), data validation issues, that is, information about a promotion computed asynchronously. */
   promotionStatus?: PromotionStatus | undefined;
   /** Optional. Represents the existing version (freshness) of the promotion, which can be used to preserve the right order when multiple updates are done at the same time. If set, the insertion is prevented when version number is lower than the current version number of the existing promotion. Re-insertion (for example, promotion refresh after 30 days) can be performed with the current `version_number`. If the operation is prevented, the aborted exception will be thrown. */
-  versionNumber?: string | undefined;
+  versionNumber?: bigint | undefined;
   /** Identifier. The name of the promotion. Format: `accounts/{account}/promotions/{promotion}` */
   name?: string | undefined;
   /** Optional. A list of promotion attributes. */
@@ -575,7 +575,7 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
@@ -596,12 +596,12 @@ function __c1(j: number): any {
           itemIdExclusion: S.optional(__S(20, __c1, 4)),
           maxDiscountAmount: S.optional(__S(24, __c1, 8)),
           itemGroupIdInclusion: S.optional(__S(20, __c1, 4)),
-          getThisQuantityDiscounted: S.optional(S.String),
+          getThisQuantityDiscounted: S.optional(S.BigInt.pipe(T.BigIntString())),
           freeGiftDescription: S.optional(S.String),
           moneyOffAmount: S.optional(__S(24, __c1, 8)),
-          minPercentOff: S.optional(S.String),
+          minPercentOff: S.optional(S.BigInt.pipe(T.BigIntString())),
           promotionEffectiveTimePeriod: S.optional(__S(25, __c1, 9)),
-          maxPercentOff: S.optional(S.String),
+          maxPercentOff: S.optional(S.BigInt.pipe(T.BigIntString())),
           genericRedemptionCode: S.optional(S.String),
           promotionDestinations: S.optional(__S(26, __c1, 10)),
           minMoneyOffAmount: S.optional(__S(24, __c1, 8)),
@@ -613,7 +613,7 @@ function __c1(j: number): any {
           eventApplicability: S.optional(S.String),
           storeApplicability: S.optional(S.String),
           itemGroupIdExclusion: S.optional(__S(20, __c1, 4)),
-          percentOff: S.optional(S.String),
+          percentOff: S.optional(S.BigInt.pipe(T.BigIntString())),
           productTypeExclusion: S.optional(__S(20, __c1, 4)),
           googleProductCategories: S.optional(__S(20, __c1, 4)),
           storeCodesInclusion: S.optional(__S(20, __c1, 4)),
@@ -625,8 +625,8 @@ function __c1(j: number): any {
           freeGiftItemId: S.optional(S.String),
           itemIdInclusion: S.optional(__S(20, __c1, 4)),
           maxMoneyOffAmount: S.optional(__S(24, __c1, 8)),
-          minimumPurchaseQuantity: S.optional(S.String),
-          limitQuantity: S.optional(S.String),
+          minimumPurchaseQuantity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          limitQuantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           regionIdInclusion: S.optional(__S(20, __c1, 4)),
           promotionDisplayTimePeriod: S.optional(__S(25, __c1, 9)),
           productTypeInclusion: S.optional(__S(20, __c1, 4)),
@@ -643,7 +643,7 @@ function __c1(j: number): any {
           promotionId: S.optional(S.String),
           targetCountry: S.optional(S.String),
           promotionStatus: S.optional(__S(23, __c1, 7)),
-          versionNumber: S.optional(S.String),
+          versionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           attributes: S.optional(__S(27, __c1, 11)),
           redemptionChannel: S.optional(__S(26, __c1, 10)),

@@ -660,13 +660,13 @@ export type Datastream_ErrorList = Array<Datastream_Error>;
 /** Integer range partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#integer_range */
 export interface IntegerRangePartition {
   /** Required. The interval of each range within the partition. */
-  interval?: string | undefined;
+  interval?: bigint | undefined;
   /** Required. The partitioning column. */
   column?: string | undefined;
   /** Required. The starting value for range partitioning (inclusive). */
-  start?: string | undefined;
+  start?: bigint | undefined;
   /** Required. The ending value for range partitioning (exclusive). */
-  end?: string | undefined;
+  end?: bigint | undefined;
 }
 export type TimeUnitPartitionPartitioningTimeGranularityEnum =
   | "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"
@@ -972,7 +972,7 @@ export interface SpannerColumn {
   /** Optional. Spanner data type. */
   dataType?: string | undefined;
   /** Optional. The ordinal position of the column in the table. */
-  ordinalPosition?: string | undefined;
+  ordinalPosition?: bigint | undefined;
 }
 export type SpannerColumnList = Array<SpannerColumn>;
 /** Spanner table. */
@@ -1874,7 +1874,7 @@ export interface MongodbChangeStreamPosition {
 /** Oracle SCN position */
 export interface OracleScnPosition {
   /** Required. SCN number from where Logs will be read */
-  scn?: string | undefined;
+  scn?: bigint | undefined;
 }
 /** MySQL GTID position */
 export interface MysqlGtidPosition {
@@ -3286,7 +3286,7 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scn: S.optional(S.String),
+          scn: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "OracleScnPosition" });
     case 3:
@@ -4106,7 +4106,7 @@ function __c43(j: number): any {
           isPrimaryKey: S.optional(S.Boolean),
           column: S.optional(S.String),
           dataType: S.optional(S.String),
-          ordinalPosition: S.optional(S.String),
+          ordinalPosition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SpannerColumn" });
   }
@@ -4225,10 +4225,10 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(S.String),
+          interval: S.optional(S.BigInt.pipe(T.BigIntString())),
           column: S.optional(S.String),
-          start: S.optional(S.String),
-          end: S.optional(S.String),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
+          end: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IntegerRangePartition" });
     case 2:

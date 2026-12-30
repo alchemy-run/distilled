@@ -55,7 +55,7 @@ export interface SearchQuery {
   /** Rule for filtering search results and determines whether any documents should be excluded. */
   familyMode?: SearchQueryFamilyMode | undefined;
   /** The number of a requested page with search results */
-  page?: string | undefined;
+  page?: bigint | undefined;
   /** Typos autocorrections mode */
   fixTypoMode?: SearchQueryFixTypoMode | undefined;
 }
@@ -84,9 +84,9 @@ export interface GroupSpec {
   /** Grouping method. */
   groupMode?: GroupSpecGroupMode | undefined;
   /** Maximum number of groups that can be returned per page with search results. */
-  groupsOnPage?: string | undefined;
+  groupsOnPage?: bigint | undefined;
   /** Maximum number of documents that can be returned per group. */
-  docsInGroup?: string | undefined;
+  docsInGroup?: bigint | undefined;
 }
 export type WebSearchRequestLocalization =
   | "LOCALIZATION_UNSPECIFIED"
@@ -122,7 +122,7 @@ export interface SearchWebSearchRequest {
   /** Grouping settings that are used to group documents from a single domain into a container. */
   groupSpec?: GroupSpec | undefined;
   /** The maximum number of passages that can be used when generating a document snippet. */
-  maxPassages?: string | undefined;
+  maxPassages?: bigint | undefined;
   /** ID of the search country or region that impacts the document ranking rules. */
   region?: string | undefined;
   /** The notification language for a search response. */
@@ -168,7 +168,7 @@ function __c0(j: number): any {
           searchType: S.optional(S.String),
           queryText: S.optional(S.String),
           familyMode: S.optional(S.String),
-          page: S.optional(S.String),
+          page: S.optional(S.BigInt.pipe(T.BigIntString())),
           fixTypoMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchQuery" });
@@ -183,8 +183,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupMode: S.optional(S.String),
-          groupsOnPage: S.optional(S.String),
-          docsInGroup: S.optional(S.String),
+          groupsOnPage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          docsInGroup: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GroupSpec" });
     case 3:
@@ -201,7 +201,7 @@ function __c0(j: number): any {
           query: S.optional(__S(0, __c0, 0)),
           sortSpec: S.optional(__S(1, __c0, 1)),
           groupSpec: S.optional(__S(2, __c0, 2)),
-          maxPassages: S.optional(S.String),
+          maxPassages: S.optional(S.BigInt.pipe(T.BigIntString())),
           region: S.optional(S.String),
           l10n: S.optional(S.String),
           folderId: S.optional(S.String),

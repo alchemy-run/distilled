@@ -1044,7 +1044,7 @@ export interface Recipe {
   /** Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Since the arguments field can greatly vary in structure, depending on the builder and recipe type, this is of form "Any". */
   arguments?: DocumentMapList | undefined;
   /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  definedInMaterial?: bigint | undefined;
 }
 export interface BuilderConfig {
   id?: string | undefined;
@@ -1086,7 +1086,7 @@ export interface SlsaRecipe {
   /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
   entryPoint?: string | undefined;
   /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  definedInMaterial?: bigint | undefined;
   /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
   type?: string | undefined;
   /** Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Depending on the recipe Type, the structure may be different. */
@@ -1377,15 +1377,15 @@ export type MaliciousContentLLMResultMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | 
 /** Token usage associated with an AI scan. */
 export interface TokenUsage {
   /** Tokens in the user request. */
-  promptCount?: string | undefined;
+  promptCount?: bigint | undefined;
   /** Tokens in the model response. */
-  candidateCount?: string | undefined;
+  candidateCount?: bigint | undefined;
   /** Cache matched tokens for implicit cache. */
-  cacheCount?: string | undefined;
+  cacheCount?: bigint | undefined;
   /** Tokens in the thinking output. */
-  thinkingCount?: string | undefined;
+  thinkingCount?: bigint | undefined;
   /** Prompt tokens for using tools. */
-  toolUsePromptCount?: string | undefined;
+  toolUsePromptCount?: bigint | undefined;
 }
 export type MaliciousContentLLMResultScanStatusEnum =
   | "SCAN_STATUS_UNSPECIFIED"
@@ -1417,7 +1417,7 @@ export interface FindingLocation {
   /** Relative path of the file containing the finding. */
   filePath?: string | undefined;
   /** Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
 }
 export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
 export type FindingScannerEnum =
@@ -2099,11 +2099,11 @@ export interface FixableTotalByDigest {
   /** The affected resource. */
   resourceUri?: string | undefined;
   /** The number of fixable vulnerabilities associated with this resource. */
-  fixableCount?: string | undefined;
+  fixableCount?: bigint | undefined;
   /** The severity for this count. SEVERITY_UNSPECIFIED indicates total across all severities. */
   severity?: FixableTotalByDigestSeverityEnum | undefined;
   /** The total number of vulnerabilities associated with this resource. */
-  totalCount?: string | undefined;
+  totalCount?: bigint | undefined;
 }
 export type FixableTotalByDigestList = Array<FixableTotalByDigest>;
 /** A summary of how many vulnerability occurrences there are per resource and severity type. */
@@ -3705,9 +3705,9 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceUri: S.optional(S.String),
-          fixableCount: S.optional(S.String),
+          fixableCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           severity: S.optional(S.String),
-          totalCount: S.optional(S.String),
+          totalCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FixableTotalByDigest" });
     case 1:
@@ -4852,7 +4852,7 @@ function __c57(j: number): any {
           type: S.optional(S.String),
           environment: S.optional(__S(1854, __c57, 30)),
           arguments: S.optional(__S(1854, __c57, 30)),
-          definedInMaterial: S.optional(S.String),
+          definedInMaterial: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Recipe" });
   }
@@ -4896,7 +4896,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           entryPoint: S.optional(S.String),
-          definedInMaterial: S.optional(S.String),
+          definedInMaterial: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           arguments: S.optional(__S(1824, __c57, 0)),
           environment: S.optional(__S(1824, __c57, 0)),
@@ -5119,11 +5119,11 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          promptCount: S.optional(S.String),
-          candidateCount: S.optional(S.String),
-          cacheCount: S.optional(S.String),
-          thinkingCount: S.optional(S.String),
-          toolUsePromptCount: S.optional(S.String),
+          promptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          candidateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cacheCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          thinkingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          toolUsePromptCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TokenUsage" });
     case 3:
@@ -5148,7 +5148,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filePath: S.optional(S.String),
-          lineNumber: S.optional(S.String),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FindingLocation" });
     case 6:

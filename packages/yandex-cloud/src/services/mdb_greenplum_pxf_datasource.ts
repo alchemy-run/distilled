@@ -49,21 +49,21 @@ export interface PXFDatasourceJDBC {
   /** Password of the DB owner. */
   password?: Redacted.Redacted<string> | undefined;
   /** Number of rows to read in an external table, in a batch. The default value is `100`. */
-  statementBatchSize?: string | undefined;
+  statementBatchSize?: bigint | undefined;
   /** Number of rows to fetch (buffer) when reading from an external table. The default value is `1000`. */
-  statementFetchSize?: string | undefined;
+  statementFetchSize?: bigint | undefined;
   /** Amount of time (in seconds) the JDBC driver waits for a statement to run. This timeout applies to statements created for both read and write operations. The default value is `60`. */
-  statementQueryTimeout?: string | undefined;
+  statementQueryTimeout?: bigint | undefined;
   /** Determines whether JDBC connection pooling is used in a server configuration. By default, it is used. */
   poolEnabled?: boolean | undefined;
   /** Maximum number of connections to the DB backend. The default value is `5`. */
-  poolMaximumSize?: string | undefined;
+  poolMaximumSize?: bigint | undefined;
   /** Maximum time, in milliseconds, to wait for a connection from the pool. The default value is `30000`. */
-  poolConnectionTimeout?: string | undefined;
+  poolConnectionTimeout?: bigint | undefined;
   /** Maximum amount of time, in milliseconds, after which an inactive connection is considered idle. The default value is `30000`. */
-  poolIdleTimeout?: string | undefined;
+  poolIdleTimeout?: bigint | undefined;
   /** Minimum number of idle connections maintained in the connection pool. The default value is `0`. */
-  poolMinimumIdle?: string | undefined;
+  poolMinimumIdle?: bigint | undefined;
 }
 export interface PXFDatasourceCore {
   /** URI whose scheme and authority determine the file system implementation. */
@@ -150,7 +150,7 @@ export interface PXFDatasourceHDFS {
   /** Login username for the remote file storage or DBMS if authentication on behalf of the Greenplum® user is enabled. */
   username?: string | undefined;
   /** Maximum number of times that PXF retries a SASL connection request after a refused connection returns a `GSS initiate failed` error. The default value is `5`. */
-  saslConnectionRetries?: string | undefined;
+  saslConnectionRetries?: bigint | undefined;
   /** ZooKeeper server hosts. Specify values in the `<address>:<port>` format. */
   zkHosts?: StringList | undefined;
   /** Settings of the distributed file system. */
@@ -168,7 +168,7 @@ export interface PXFDatasourceHive {
   /** Login username for the remote file storage or DBMS if authentication on behalf of the Greenplum® user is enabled. */
   username?: string | undefined;
   /** Maximum number of times that PXF retries a SASL connection request after a refused connection returns a `GSS initiate failed` error. The default value is `5`. */
-  saslConnectionRetries?: string | undefined;
+  saslConnectionRetries?: bigint | undefined;
   /** ZooKeeper server hosts. Specify values in the `<address>:<port>` format. */
   zkHosts?: StringList | undefined;
   /** Specifies if predicate pushdown is enabled for queries on external tables. The predicate pushdown is enabled by default. */
@@ -432,14 +432,14 @@ function __c2(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
           ),
-          statementBatchSize: S.optional(S.String),
-          statementFetchSize: S.optional(S.String),
-          statementQueryTimeout: S.optional(S.String),
+          statementBatchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          statementFetchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          statementQueryTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           poolEnabled: S.optional(S.Boolean),
-          poolMaximumSize: S.optional(S.String),
-          poolConnectionTimeout: S.optional(S.String),
-          poolIdleTimeout: S.optional(S.String),
-          poolMinimumIdle: S.optional(S.String),
+          poolMaximumSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolConnectionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolIdleTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolMinimumIdle: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PXFDatasourceJDBC" });
     case 2:
@@ -518,7 +518,7 @@ function __c2(j: number): any {
           kerberos: S.optional(__S(36, __c2, 4)),
           userImpersonation: S.optional(S.Boolean),
           username: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          saslConnectionRetries: S.optional(S.String),
+          saslConnectionRetries: S.optional(S.BigInt.pipe(T.BigIntString())),
           zkHosts: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
           dfs: S.optional(__S(39, __c2, 7)),
           yarn: S.optional(__S(42, __c2, 10)),
@@ -531,7 +531,7 @@ function __c2(j: number): any {
           kerberos: S.optional(__S(36, __c2, 4)),
           userImpersonation: S.optional(S.Boolean),
           username: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          saslConnectionRetries: S.optional(S.String),
+          saslConnectionRetries: S.optional(S.BigInt.pipe(T.BigIntString())),
           zkHosts: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
           ppd: S.optional(S.Boolean),
           metastoreUris: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),

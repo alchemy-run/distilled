@@ -108,9 +108,10 @@ const bigInt = (kind: "signed" | "unsigned") =>
   );
 export { bigInt as BigInt };
 
+const stringCodec: BigIntCodec = { decode, encode: String };
+
 /**
  * Mark an `S.BigInt` member that JSON carries as a string of decimal
  * digits, as proto3 JSON does.
  */
-export const BigIntString = () =>
-  makeAnnotation(bigIntSymbol, { decode, encode: String } satisfies BigIntCodec);
+export const BigIntString = () => makeAnnotation(bigIntSymbol, stringCodec);

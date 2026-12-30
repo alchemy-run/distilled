@@ -220,7 +220,7 @@ export interface Artifact {
   expiresAt?: string | undefined;
   labels: LabelList;
   /** The size of the uploaded data in bytes. */
-  size: string;
+  size: bigint;
   /** URL to the dashboard for this artifact. */
   webUrl: string;
   /** In which state this artifact is. */
@@ -245,9 +245,9 @@ export type LabelFilterEntryList = Array<LabelFilterEntry>;
 export type ListArtifactsRequestOrderBy = "ORDER_BY_UNKNOWN" | "CreatedAt_Desc" | (string & {});
 export interface Int64Range {
   /** Inclusive. */
-  low?: string | undefined;
+  low?: bigint | undefined;
   /** Inclusive. */
-  high?: string | undefined;
+  high?: bigint | undefined;
 }
 export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
@@ -590,7 +590,7 @@ function __c1(j: number): any {
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           labels: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           webUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATE_UNKNOWN")),
         }),
@@ -614,8 +614,8 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          low: S.optional(S.String),
-          high: S.optional(S.String),
+          low: S.optional(S.BigInt.pipe(T.BigIntString())),
+          high: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Int64Range" });
     case 4:

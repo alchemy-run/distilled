@@ -163,11 +163,11 @@ export type StringMap = { [key: string]: string | undefined };
 /** Position contains source position information about the stack trace element such as line number, column number and length of the code block in bytes. */
 export interface Position {
   /** The source code line number the current instruction was generated from. */
-  line?: string | undefined;
+  line?: bigint | undefined;
   /** The source code column position (of the line) the current instruction was generated from. */
-  column?: string | undefined;
+  column?: bigint | undefined;
   /** The number of bytes of source code making up this stack trace element. */
-  length?: string | undefined;
+  length?: bigint | undefined;
 }
 /** A single stack element (frame) where an error occurred. */
 export interface StackTraceElement {
@@ -306,17 +306,17 @@ export type StepEntryStepTypeEnum =
   | "STEP_RETURN"
   | "STEP_RAISE"
   | "STEP_GOTO";
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** NavigationInfo describes what steps if any come before or after this step, or what steps are parents or children of this step. */
 export interface NavigationInfo {
   /** The index of the next step in the current workflow, if any. */
-  next?: string | undefined;
+  next?: bigint | undefined;
   /** Step entries that can be reached by "stepping into" e.g. a subworkflow call. */
-  children?: StringList | undefined;
+  children?: LongList | undefined;
   /** The step entry, if any, that can be reached by "stepping out" of the current workflow being executed. */
-  parent?: string | undefined;
+  parent?: bigint | undefined;
   /** The index of the previous step in the current workflow, if any. */
-  previous?: string | undefined;
+  previous?: bigint | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** VariableData contains the variable data for this step. */
@@ -340,11 +340,11 @@ export type StepEntryMetadataProgressTypeEnum =
 /** StepEntryMetadata contains metadata information about this step. */
 export interface StepEntryMetadata {
   /** Expected iteration represents the expected number of iterations in the step's progress. */
-  expectedIteration?: string | undefined;
+  expectedIteration?: bigint | undefined;
   /** Progress type of this step entry. */
   progressType?: StepEntryMetadataProgressTypeEnum | undefined;
   /** Progress number represents the current state of the current progress. eg: A step entry represents the 4th iteration in a progress of PROGRESS_TYPE_FOR. Note: This field is only populated when an iteration exists and the starting value is 1. */
-  progressNumber?: string | undefined;
+  progressNumber?: bigint | undefined;
   /** Child thread id that this step entry belongs to. */
   threadId?: string | undefined;
 }
@@ -360,7 +360,7 @@ export interface StepEntry {
   /** Output only. The NavigationInfo associated with this step. */
   navigationInfo?: NavigationInfo | undefined;
   /** Output only. The numeric ID of this step entry, used for navigation. */
-  entryId?: string | undefined;
+  entryId?: bigint | undefined;
   /** Output only. The most recently updated time of the step entry. */
   updateTime?: string | undefined;
   /** Output only. The name of the routine this step entry belongs to. A routine name is the subworkflow name defined in the YAML source code. The top level routine name is `main`. */
@@ -418,12 +418,13 @@ export interface ListProjectsLocationsWorkflowsExecutionsCallbacksRequest {
   /** A page token, received from a previous `ListCallbacks` call. Provide this to retrieve the subsequent page. Note that pagination is applied to dynamic data. The list of callbacks returned can change between page requests if callbacks are created or deleted. */
   pageToken?: string | undefined;
 }
+export type StringList = Array<string>;
 /** An instance of a Callback created by an execution. */
 export interface Callback {
   /** Output only. The resource name of the callback. Format: projects/{project}/locations/{location}/workflows/{workflow}/executions/{execution}/callback/{callback} */
   name?: string | undefined;
   /** Output only. Number of execution steps waiting on this callback. */
-  waiters?: string | undefined;
+  waiters?: bigint | undefined;
   /** Output only. The payloads received by the callback that have not been processed by a waiting execution step. */
   availablePayloads?: StringList | undefined;
   /** Output only. The method accepted by the callback. For example: GET, POST, PUT. */
@@ -628,7 +629,7 @@ export const getProjectsLocationsWorkflowsExecutionsStepEntries: API.OperationMe
     __c11,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkflowsExecutionsStepEntriesRequest>,
-  output: __S(213, __c13, 5) as any as S.Schema<StepEntry>,
+  output: __S(198, __c12, 6) as any as S.Schema<StepEntry>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -674,7 +675,7 @@ export const listProjectsLocationsWorkflowsExecutionsCallbacks: API.PaginatedOpe
     __c1,
     0,
   ) as any as S.Schema<ListProjectsLocationsWorkflowsExecutionsCallbacksRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<ListCallbacksResponse>,
+  output: __S(20, __c1, 4) as any as S.Schema<ListCallbacksResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -788,21 +789,23 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWorkflowsExecutionsCallbacksRequest" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          waiters: S.optional(S.String),
-          availablePayloads: S.optional(__S(192, __c12, 0)),
+          waiters: S.optional(S.BigInt.pipe(T.BigIntString())),
+          availablePayloads: S.optional(__S(17, __c1, 1)),
           method: S.optional(S.String),
         }),
       ).annotate({ identifier: "Callback" });
-    case 2:
-      return S.Array(__S(17, __c1, 1));
     case 3:
+      return S.Array(__S(18, __c1, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          callbacks: S.optional(__S(18, __c1, 2)),
+          callbacks: S.optional(__S(19, __c1, 3)),
         }),
       ).annotate({ identifier: "ListCallbacksResponse" });
   }
@@ -829,7 +832,7 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWorkflowsExecutionsStepEntriesRequest" });
     case 1:
-      return S.Array(__S(213, __c13, 5));
+      return S.Array(__S(198, __c12, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -926,9 +929,9 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          line: S.optional(S.String),
-          column: S.optional(S.String),
-          length: S.optional(S.String),
+          line: S.optional(S.BigInt.pipe(T.BigIntString())),
+          column: S.optional(S.BigInt.pipe(T.BigIntString())),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Position" });
     case 6:
@@ -1086,58 +1089,54 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          next: S.optional(S.String),
+          next: S.optional(S.BigInt.pipe(T.BigIntString())),
           children: S.optional(__S(192, __c12, 0)),
-          parent: S.optional(S.String),
-          previous: S.optional(S.String),
+          parent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          previous: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NavigationInfo" });
-    case 1:
-      return S.Record(S.String, S.Unknown);
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          variables: S.optional(__S(209, __c13, 1)),
-        }),
-      ).annotate({ identifier: "VariableData" });
+      return S.Record(S.String, S.Unknown);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expectedIteration: S.optional(S.String),
+          variables: S.optional(__S(194, __c12, 2)),
+        }),
+      ).annotate({ identifier: "VariableData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          expectedIteration: S.optional(S.BigInt.pipe(T.BigIntString())),
           progressType: S.optional(S.String),
-          progressNumber: S.optional(S.String),
+          progressNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           threadId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StepEntryMetadata" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           payload: S.optional(S.String),
         }),
       ).annotate({ identifier: "Exception" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           stepType: S.optional(S.String),
-          navigationInfo: S.optional(__S(208, __c13, 0)),
-          entryId: S.optional(S.String),
+          navigationInfo: S.optional(__S(193, __c12, 1)),
+          entryId: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           routine: S.optional(S.String),
-          variableData: S.optional(__S(210, __c13, 2)),
+          variableData: S.optional(__S(195, __c12, 3)),
           state: S.optional(S.String),
           name: S.optional(S.String),
           step: S.optional(S.String),
-          stepEntryMetadata: S.optional(__S(211, __c13, 3)),
+          stepEntryMetadata: S.optional(__S(196, __c12, 4)),
           createTime: S.optional(S.String),
-          exception: S.optional(__S(212, __c13, 4)),
+          exception: S.optional(__S(197, __c12, 5)),
         }),
       ).annotate({ identifier: "StepEntry" });
   }

@@ -67,7 +67,7 @@ export interface ConnectorConfigMirrorMakerSpec {
   /** List of Kafka topics, separated by `,`. */
   topics?: string | undefined;
   /** Replication factor for automatically created topics. */
-  replicationFactor?: string | undefined;
+  replicationFactor?: bigint | undefined;
 }
 export interface ExternalS3StorageSpec {
   /** ID of the AWS access key. */
@@ -93,7 +93,7 @@ export interface ConnectorConfigS3SinkSpec {
   /** The compression type used for files put on GCS. The supported values are: `gzip`, `snappy`, `zstd`, `none`. Optional, the default is `none`. */
   fileCompressionType?: string | undefined;
   /** Max records per file. */
-  fileMaxRecords?: string | undefined;
+  fileMaxRecords?: bigint | undefined;
   /** Credentials for connecting to S3 storage. */
   s3Connection?: S3ConnectionSpec | undefined;
 }
@@ -141,11 +141,11 @@ export interface IcebergControlSpec {
   /** Consumer group ID prefix for control topic. Default: "cg-control" */
   groupIdPrefix?: string | undefined;
   /** Interval between commits in milliseconds. Default: 300000 (5 minutes) */
-  commitIntervalMs?: string | undefined;
+  commitIntervalMs?: bigint | undefined;
   /** Commit operation timeout in milliseconds. Default: 30000 (30 seconds) */
-  commitTimeoutMs?: string | undefined;
+  commitTimeoutMs?: bigint | undefined;
   /** Number of threads for commit operations. Default: cores * 2 */
-  commitThreads?: string | undefined;
+  commitThreads?: bigint | undefined;
   /** Prefix for transactional operations. Default: "" */
   transactionalPrefix?: string | undefined;
 }
@@ -196,7 +196,7 @@ export interface ConnectorSpec {
   /** Name of the connector. */
   name?: string | undefined;
   /** Maximum number of connector tasks. Default value is the number of brokers. */
-  tasksMax?: string | undefined;
+  tasksMax?: bigint | undefined;
   /** A set of properties passed to Managed Service for Apache Kafka® with the connector configuration. Example: `sync.topics.config.enabled: true`. */
   properties?: StringMap | undefined;
   /** Placement of the connector workers. */
@@ -307,7 +307,7 @@ export interface ConnectorConfigMirrorMaker {
   /** List of Kafka topics, separated by `,`. */
   topics: string;
   /** Replication factor for automatically created topics. */
-  replicationFactor?: string | undefined;
+  replicationFactor?: bigint | undefined;
 }
 export interface ExternalS3Storage {
   /** ID of the AWS access key. */
@@ -331,7 +331,7 @@ export interface ConnectorConfigS3Sink {
   /** The compression type used for files put on GCS. The supported values are: `gzip`, `snappy`, `zstd`, `none`. Optional, the default is `none`. */
   fileCompressionType: string;
   /** Max records per file. */
-  fileMaxRecords?: string | undefined;
+  fileMaxRecords?: bigint | undefined;
   /** Credentials for connecting to S3 storage. */
   s3Connection?: S3Connection | undefined;
 }
@@ -381,11 +381,11 @@ export interface IcebergControl {
   /** Consumer group ID prefix for control topic. Default: "cg-control" */
   groupIdPrefix: string;
   /** Interval between commits in milliseconds. Default: 300000 (5 minutes) */
-  commitIntervalMs?: string | undefined;
+  commitIntervalMs?: bigint | undefined;
   /** Commit operation timeout in milliseconds. Default: 30000 (30 seconds) */
-  commitTimeoutMs?: string | undefined;
+  commitTimeoutMs?: bigint | undefined;
   /** Number of threads for commit operations. Default: cores * 2 */
-  commitThreads?: string | undefined;
+  commitThreads?: bigint | undefined;
   /** Prefix for transactional operations. Default: "" */
   transactionalPrefix: string;
 }
@@ -424,7 +424,7 @@ export interface GetConnectorResponse {
   /** Name of the connector. */
   name: string;
   /** Maximum number of connector tasks. Default value is the number of brokers. */
-  tasksMax?: string | undefined;
+  tasksMax?: bigint | undefined;
   /** A set of properties passed to Managed Service for Apache Kafka® with the connector configuration. Example: `sync.topics.config.enabled: true`. */
   properties: StringMap;
   /** Connector health. */
@@ -448,7 +448,7 @@ export interface ListConnectorsRequest {
   /** ID of the Apache Kafka® cluster to list connectors in. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListConnectorsResponse.next_page_token] that can be used to get the next page of results in the subsequent [ConnectorService.List] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListConnectorsResponse.next_page_token] returned by the previous [ConnectorService.List] request. */
   pageToken?: string | undefined;
 }
@@ -456,7 +456,7 @@ export interface Connector {
   /** Name of the connector. */
   name: string;
   /** Maximum number of connector tasks. Default value is the number of brokers. */
-  tasksMax?: string | undefined;
+  tasksMax?: bigint | undefined;
   /** A set of properties passed to Managed Service for Apache Kafka® with the connector configuration. Example: `sync.topics.config.enabled: true`. */
   properties: StringMap;
   /** Connector health. */
@@ -540,7 +540,7 @@ export interface UpdateConnectorConfigS3SinkSpec {
   /** List of Kafka topics, separated by ','. */
   topics?: string | undefined;
   /** Max records per file. */
-  fileMaxRecords?: string | undefined;
+  fileMaxRecords?: bigint | undefined;
   /** Credentials for connecting to S3 storage. */
   s3Connection?: S3ConnectionSpec | undefined;
 }
@@ -571,7 +571,7 @@ export interface UpdateConnectorConfigMirrorCheckpointSpec {
 }
 export interface UpdateConnectorSpec {
   /** Maximum number of connector tasks to update. */
-  tasksMax?: string | undefined;
+  tasksMax?: bigint | undefined;
   /** A set of new or changed properties to update for the connector. They are passed with the connector configuration to Managed Service for Apache Kafka®. Example: `sync.topics.config.enabled: false`. */
   properties?: StringMap | undefined;
   /** Configuration of the MirrorMaker connector. */
@@ -757,7 +757,7 @@ function __c0(j: number): any {
         S.Struct({
           topics: S.optional(S.String),
           fileCompressionType: S.optional(S.String),
-          fileMaxRecords: S.optional(S.String),
+          fileMaxRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
           s3Connection: S.optional(__S(68, __c4, 4)),
         }),
       ).annotate({ identifier: "ConnectorConfigS3SinkSpec" });
@@ -800,7 +800,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          tasksMax: S.optional(S.String),
+          tasksMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           properties: S.optional(__S(48, __c3, 0)),
           placement: S.optional(__S(32, __c2, 0)),
           connectorConfigMirrormaker: S.optional(__S(66, __c4, 2)),
@@ -900,7 +900,7 @@ function __c4(j: number): any {
           sourceCluster: S.optional(__S(65, __c4, 1)),
           targetCluster: S.optional(__S(65, __c4, 1)),
           topics: S.optional(S.String),
-          replicationFactor: S.optional(S.String),
+          replicationFactor: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConnectorConfigMirrorMakerSpec" });
     case 3:
@@ -955,9 +955,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupIdPrefix: S.optional(S.String),
-          commitIntervalMs: S.optional(S.String),
-          commitTimeoutMs: S.optional(S.String),
-          commitThreads: S.optional(S.String),
+          commitIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commitTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commitThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
           transactionalPrefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "IcebergControlSpec" });
@@ -1024,7 +1024,7 @@ function __c7(j: number): any {
           sourceCluster: S.optional(__S(113, __c7, 1)),
           targetCluster: S.optional(__S(113, __c7, 1)),
           topics: S.String.pipe(S.withDecodingDefaultKey("")),
-          replicationFactor: S.optional(S.String),
+          replicationFactor: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConnectorConfigMirrorMaker" });
     case 3:
@@ -1047,7 +1047,7 @@ function __c7(j: number): any {
         S.Struct({
           topics: S.String.pipe(S.withDecodingDefaultKey("")),
           fileCompressionType: S.String.pipe(S.withDecodingDefaultKey("")),
-          fileMaxRecords: S.optional(S.String),
+          fileMaxRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
           s3Connection: S.optional(__S(116, __c7, 4)),
         }),
       ).annotate({ identifier: "ConnectorConfigS3Sink" });
@@ -1099,9 +1099,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupIdPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
-          commitIntervalMs: S.optional(S.String),
-          commitTimeoutMs: S.optional(S.String),
-          commitThreads: S.optional(S.String),
+          commitIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commitTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commitThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
           transactionalPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IcebergControl" });
@@ -1136,7 +1136,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
-          tasksMax: S.optional(S.String),
+          tasksMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           properties: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
@@ -1156,7 +1156,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1220,7 +1220,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           topics: S.optional(S.String),
-          fileMaxRecords: S.optional(S.String),
+          fileMaxRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
           s3Connection: S.optional(__S(68, __c4, 4)),
         }),
       ).annotate({ identifier: "UpdateConnectorConfigS3SinkSpec" });
@@ -1247,7 +1247,7 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tasksMax: S.optional(S.String),
+          tasksMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           properties: S.optional(__S(48, __c3, 0)),
           connectorConfigMirrormaker: S.optional(__S(66, __c4, 2)),
           connectorConfigS3Sink: S.optional(__S(176, __c11, 0)),

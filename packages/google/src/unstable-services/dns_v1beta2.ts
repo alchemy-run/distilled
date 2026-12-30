@@ -399,7 +399,7 @@ export interface ManagedZone {
   /** The time that this resource was created on the server. This is in RFC3339 text format. Output only. */
   creationTime?: string | undefined;
   /** Unique identifier for the resource; defined by the server (output only) */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** DNSSEC configuration. */
   dnssecConfig?: ManagedZoneDnsSecConfig | undefined;
   /** The presence of this field indicates that DNS Peering is enabled for this zone. The value of this field contains the network to peer with. */
@@ -537,7 +537,7 @@ export interface Policy {
   /** Allows networks bound to this policy to receive DNS queries sent by VMs or applications over VPN connections. When enabled, a virtual IP address is allocated from each of the subnetworks that are bound to this policy. */
   enableInboundForwarding?: boolean | undefined;
   /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Controls whether logging is enabled for the networks bound to this policy. Defaults to no logging if not set. */
   enableLogging?: boolean | undefined;
   /** A mutable string of at most 1024 characters associated with this resource for the user's convenience. Has no effect on the policy's function. */
@@ -591,7 +591,7 @@ export interface ResponsePolicy {
   /** List of network names specifying networks to which this policy is applied. */
   networks?: ResponsePolicyNetworkList | undefined;
   /** Unique identifier for the resource; defined by the server (output only). */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** User-provided description for this Response Policy. */
   description?: string | undefined;
 }
@@ -1003,7 +1003,7 @@ export interface Quota {
 /** A project resource. The project is a top level container for resources including Cloud DNS ManagedZones. Projects can be created only in the APIs console. */
 export interface Project {
   /** Unique numeric identifier for the resource; defined by the server (output only). */
-  number?: string | undefined;
+  number?: bigint | undefined;
   /** Quotas assigned to this project (output only). */
   quota?: Quota | undefined;
   /** User assigned unique identifier for the resource (output only). */
@@ -2488,7 +2488,7 @@ function __c1(j: number): any {
           kind: S.optional(S.String),
           gkeClusters: S.optional(__S(33, __c1, 1)),
           networks: S.optional(__S(2241, __c70, 1)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResponsePolicy" });
@@ -3028,7 +3028,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          number: S.optional(S.String),
+          number: S.optional(S.BigInt.pipe(T.BigIntString())),
           quota: S.optional(__S(769, __c24, 1)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
@@ -4064,7 +4064,7 @@ function __c63(j: number): any {
           dnsName: S.optional(S.String),
           nameServerSet: S.optional(S.String),
           creationTime: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           dnssecConfig: S.optional(__S(2028, __c63, 12)),
           peeringConfig: S.optional(__S(2030, __c63, 14)),
           reverseLookupConfig: S.optional(__S(2031, __c63, 15)),
@@ -4238,7 +4238,7 @@ function __c71(j: number): any {
           kind: S.optional(S.String),
           name: S.optional(S.String),
           enableInboundForwarding: S.optional(S.Boolean),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableLogging: S.optional(S.Boolean),
           description: S.optional(S.String),
           networks: S.optional(__S(2241, __c70, 1)),

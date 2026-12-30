@@ -68,9 +68,9 @@ export interface HttpRouteMatch {
 /** Limit is a rate limit value settings. */
 export interface RateLimitLimit {
   /** PerSecond is a limit value specified with per second time unit. */
-  perSecond?: string | undefined;
+  perSecond?: bigint | undefined;
   /** PerMinute is a limit value specified with per minute time unit. */
-  perMinute?: string | undefined;
+  perMinute?: bigint | undefined;
 }
 /** RateLimit is a set of settings for global rate limiting. */
 export interface RateLimit {
@@ -121,7 +121,7 @@ export interface RedirectAction {
   /** URI host replacement. If not specified, the original host is used. */
   replaceHost?: string | undefined;
   /** URI host replacement. If not specified, the original host is used. */
-  replacePort?: string | undefined;
+  replacePort?: bigint | undefined;
   /** Replacement for the whole path. */
   replacePath?: string | undefined;
   /** Replacement for the path prefix matched by [StringMatch]. For instance, if [StringMatch.prefix_match] value is `/foo` and `replace_prefix` value is `/bar`, a request with `https://example.com/foobaz` URI is redirected to `https://example.com/barbaz`. For [StringMatch.exact_match], the whole path is replaced. */
@@ -139,7 +139,7 @@ export interface Payload {
 /** A direct response action resource. */
 export interface DirectResponseAction {
   /** HTTP status code to use in responses. */
-  status?: string | undefined;
+  status?: bigint | undefined;
   /** Response body. */
   body?: Payload | undefined;
 }
@@ -389,7 +389,7 @@ export interface ListHttpRoutersRequest {
   /** ID of the folder to list HTTP routers in. To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListHttpRoutersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListHttpRoutersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters HTTP routers listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [HttpRouter.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-http-router`. */
@@ -424,7 +424,7 @@ export interface ListOperationsRequest {
   /** ID of the HTTP router to get operations for. To get the HTTP router ID, use a [HttpRouterService.List] request. */
   httpRouterId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListHttpRouterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListHttpRouterOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -706,8 +706,8 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          perSecond: S.optional(S.String),
-          perMinute: S.optional(S.String),
+          perSecond: S.optional(S.BigInt.pipe(T.BigIntString())),
+          perMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RateLimitLimit" });
     case 7:
@@ -743,7 +743,9 @@ function __c2(j: number): any {
         S.Struct({
           replaceScheme: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           replaceHost: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          replacePort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          replacePort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           replacePath: S.optional(S.String),
           replacePrefix: S.optional(S.String),
           removeQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
@@ -759,7 +761,7 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          status: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           body: S.optional(__S(75, __c2, 11)),
         }),
       ).annotate({ identifier: "DirectResponseAction" });
@@ -945,7 +947,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -974,7 +976,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           httpRouterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

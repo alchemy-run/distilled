@@ -138,7 +138,7 @@ export type ProductSustainabilityIncentiveTypeEnum =
 /** The price represented as a number and currency. */
 export interface Price {
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
   currencyCode?: string | undefined;
 }
@@ -166,7 +166,7 @@ export interface UnitPricingBaseMeasure {
   /** The unit of the denominator. */
   unit?: string | undefined;
   /** The denominator of the unit price. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 export type MileageUnitEnum = "UNIT_UNSPECIFIED" | "MILES" | "KM";
 /** The mileage of the vehicle. */
@@ -174,7 +174,7 @@ export interface Mileage {
   /** The unit of the mileage. */
   unit?: MileageUnitEnum | (string & {}) | undefined;
   /** The distance value. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** The dimension of the product. */
 export interface ProductDimension {
@@ -207,7 +207,7 @@ export type WarrantyDurationUnitEnum = "WARRANTY_DURATION_UNIT_UNSPECIFIED" | "M
 /** The warranty of the product. */
 export interface Warranty {
   /** The warranty duration in units. Default is in months, can be overridden by the `duration_unit` field. */
-  duration?: string | undefined;
+  duration?: bigint | undefined;
   /** The warranty mileage (only applies to vehicles). */
   mileage?: Mileage | undefined;
   /** The unit for the warranty duration. Assumed to be `MONTH` if equal to `WARRANTY_DURATION_UNIT_UNSPECIFIED`. */
@@ -326,7 +326,7 @@ export interface CarrierShipping {
   /** Selected carrier to calculate the shipping price from. Select a carrier from the [available carriers list](https://support.google.com/merchants/answer/15449142#Supported), for example `AUSTRALIA_POST_REGULAR`. Price will be calculated by this selected carrier, the location expressed in originPostalCode, along with the user location to determine the accurate shipping price. Carrier is represented by a carrier service name or a carrier service ID. Cannot be set together with flatPrice. */
   carrierPrice?: CarrierShippingCarrierPriceEnum | (string & {}) | undefined;
   /** Maximum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. Both maxHandlingTime and fixedMaxTransitTime or carrierTransitTime are required if providing shipping speeds. */
-  maxHandlingTime?: string | undefined;
+  maxHandlingTime?: bigint | undefined;
   /** The [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) of the country to which an item will ship. */
   country?: string | undefined;
   /** A flat adjustment on the carrier price. Can be either positive or negative. Cannot be zero. Requires `carrier_price` to be present. Cannot be set together with flatPrice and carrierPricePercentageAdjustment. */
@@ -338,13 +338,13 @@ export interface CarrierShipping {
   /** The source location postal code from which this offer ships. Represented only by a full-length postal code. */
   originPostalCode?: string | undefined;
   /** Maximum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. Needs to be provided together with maxHandlingTime. Cannot be set if carrierTransitTime is present. */
-  fixedMaxTransitTime?: string | undefined;
+  fixedMaxTransitTime?: bigint | undefined;
   /** Minimum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. minHandlingTime can only be set if maxHandlingTime is also set. */
-  minHandlingTime?: string | undefined;
+  minHandlingTime?: bigint | undefined;
   /** The geographic region to which a shipping rate applies. See [region](https://support.google.com/merchants/answer/6324484) for more information. */
   region?: string | undefined;
   /** Minimum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. fixedMinTransitTime can only be set if fixedMaxTransitTime is set. Cannot be set if carrierTransitTime is present. */
-  fixedMinTransitTime?: string | undefined;
+  fixedMinTransitTime?: bigint | undefined;
 }
 export type CarrierShippingList = Array<CarrierShipping>;
 export type StructuredTitleDigitalSourceTypeEnum =
@@ -464,7 +464,7 @@ export interface LoyaltyPoints {
   /** The ratio of a point when converted to currency. Google assumes currency based on Merchant Center settings. If ratio is left out, it defaults to 1.0. */
   ratio?: number | undefined;
   /** The retailer's loyalty points in absolute value. */
-  pointsValue?: string | undefined;
+  pointsValue?: bigint | undefined;
   /** Name of loyalty points program. It is recommended to limit the name to 12 full-width characters or 24 Roman characters. */
   name?: string | undefined;
 }
@@ -492,7 +492,7 @@ export interface SubscriptionCost {
   /** The amount the buyer has to pay per subscription period. */
   amount?: Price | undefined;
   /** The number of subscription periods the buyer has to pay. */
-  periodLength?: string | undefined;
+  periodLength?: bigint | undefined;
 }
 export type ProductAttributesMinEnergyEfficiencyClassEnum =
   | "ENERGY_EFFICIENCY_CLASS_UNSPECIFIED"
@@ -536,7 +536,7 @@ export interface LoyaltyProgram {
   /** A date range during which the item is eligible for member price. If not specified, the member price is always applicable. The date range is represented by a pair of ISO 8601 dates separated by a space, comma, or slash. */
   memberPriceEffectiveDate?: Interval | undefined;
   /** The amount of loyalty points earned on a purchase. */
-  loyaltyPoints?: string | undefined;
+  loyaltyPoints?: bigint | undefined;
   /** The label of the loyalty program. This is an internal label that uniquely identifies the relationship between a business entity and a loyalty program entity. The label must be provided so that the system can associate the assets below (for example, price and points) with a business. The corresponding program must be linked to the Merchant Center account. */
   programLabel?: string | undefined;
   /** The label of the shipping benefit. If the field has value, this offer has loyalty shipping benefit. If the field value isn't provided, the item is not eligible for loyalty shipping for the given loyalty tier. */
@@ -632,7 +632,7 @@ export type ReturnsMethodsItemEnumList = Array<ReturnsMethodsItemEnum | (string 
 /** The returns of the product. */
 export interface Returns {
   /** The duration of the return window in days. */
-  windowDays?: string | undefined;
+  windowDays?: bigint | undefined;
   /** The type of return shipping fee. */
   shippingFeeType?: ReturnsShippingFeeTypeEnum | (string & {}) | undefined;
   /** The condition the item must be in to be accepted. */
@@ -684,7 +684,7 @@ export interface LeaseTerm {
   /** The duration unit of the lease term. */
   durationUnit?: LeaseTermDurationUnitEnum | (string & {}) | undefined;
   /** The duration value of the lease term. */
-  durationValue?: string | undefined;
+  durationValue?: bigint | undefined;
 }
 export type ProductInstallmentCreditTypeEnum = "CREDIT_TYPE_UNSPECIFIED" | "FINANCE" | "LEASE";
 /** A message that represents installment. */
@@ -702,7 +702,7 @@ export interface ProductInstallment {
   /** The amount the buyer has to pay per month. */
   amount?: Price | undefined;
   /** The number of installments the buyer has to pay. */
-  months?: string | undefined;
+  months?: bigint | undefined;
 }
 /** The ShippingDimension of the product. */
 export interface ShippingDimension {
@@ -810,7 +810,7 @@ export interface PickupCost {
 /** The Shipping of the product. */
 export interface Shipping {
   /** Maximum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. Both maxHandlingTime and maxTransitTime are required if providing shipping speeds. minHandlingTime is optional if maxHandlingTime is present. */
-  maxHandlingTime?: string | undefined;
+  maxHandlingTime?: bigint | undefined;
   /** [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example `Europe/Zurich`. This field only applies if `handling_cutoff_time` is set. If `handling_cutoff_time` is set but this field is not set, the shipping destination timezone will be used. If both fields are not set, the handling cutoff time will default to 8AM PST. */
   handlingCutoffTimezone?: string | undefined;
   /** The handling cutoff time until which an order has to be placed to be processed in the same day. This is a string in format of HHMM (e.g. `1530`) for 3:30 PM. If not configured, the cutoff time will be defaulted to 8AM PST and `handling_cutoff_timezone` will be ignored. */
@@ -824,21 +824,21 @@ export interface Shipping {
   /** Optional. The label of the [loyalty program](https://support.google.com/merchants/answer/6324484). Must match one of the program labels set in loyalty_programs. When set (in combination with [loyalty_tier_label](https://support.google.com/merchants/answer/6324484)), this shipping option is only applicable to loyalty program members of the specified tier. */
   loyaltyProgramLabel?: string | undefined;
   /** The numeric ID of a location that the shipping rate applies to as defined in the [AdWords API](https://developers.google.com/adwords/api/docs/appendix/geotargeting). */
-  locationId?: string | undefined;
+  locationId?: bigint | undefined;
   /** A free-form description of the service class or delivery speed. */
   service?: string | undefined;
   /** The location where the shipping is applicable, represented by a location group name. */
   locationGroupName?: string | undefined;
   /** Minimum handling time (inclusive) between when the order is received and shipped in business days. 0 means that the order is shipped on the same day as it is received if it happens before the cut-off time. minHandlingTime can only be present together with maxHandlingTime; but it is not required if maxHandlingTime is present. */
-  minHandlingTime?: string | undefined;
+  minHandlingTime?: bigint | undefined;
   /** Maximum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. Both maxHandlingTime and maxTransitTime are required if providing shipping speeds. minTransitTime is optional if maxTransitTime is present. */
-  maxTransitTime?: string | undefined;
+  maxTransitTime?: bigint | undefined;
   /** Fixed shipping price, represented as a number. */
   price?: Price | undefined;
   /** Optional. The label of the [loyalty tier](https://support.google.com/merchants/answer/6324484) within the loyalty program. Must match one of the tiers set in the loyalty_programs. When set (in combination with [loyalty_program_label](https://support.google.com/merchants/answer/6324484)), this shipping option is only applicable to loyalty program members of the specified tier. */
   loyaltyTierLabel?: string | undefined;
   /** Minimum transit time (inclusive) between when the order has shipped and when it is delivered in business days. 0 means that the order is delivered on the same day as it ships. minTransitTime can only be present together with maxTransitTime; but it is not required if maxTransitTime is present. */
-  minTransitTime?: string | undefined;
+  minTransitTime?: bigint | undefined;
 }
 export type ShippingList = Array<Shipping>;
 export type ProductAttributesVehiclePriceTypeEnum =
@@ -980,6 +980,7 @@ export type ProductAttributesAmenityFeatureItemEnum =
 export type ProductAttributesAmenityFeatureItemEnumList = Array<
   ProductAttributesAmenityFeatureItemEnum | (string & {})
 >;
+export type LongList = Array<bigint>;
 export type DoubleList = Array<number>;
 /** Product property for the Cloud Retail API. For example, properties for a TV product could be "Screen-Resolution" or "Screen-Size". */
 export interface CloudExportAdditionalProperties {
@@ -992,7 +993,7 @@ export interface CloudExportAdditionalProperties {
   /** Boolean value of the given property. For example for a TV product, "True" or "False" if the screen is UHD. */
   boolValue?: boolean | undefined;
   /** Integer values of the given property. For example, 1080 for a TV product's Screen Resolution. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. */
-  intValue?: StringList | undefined;
+  intValue?: LongList | undefined;
   /** Float values of the given property. For example for a TV product 1.2345. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. */
   floatValue?: DoubleList | undefined;
   /** Text value of the given property. For example, "8K(UHD)" could be a text value for a TV product. Maximum repeatedness of this value is 400. Values are stored in an arbitrary but consistent order. Maximum string size is 256 characters. */
@@ -1025,7 +1026,7 @@ export interface Co2Emissions {
   /** The unit of the co2 emission. */
   unit?: Co2EmissionsUnitEnum | (string & {}) | undefined;
   /** The co2 emission value. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** Product attributes. */
 export interface ProductAttributes {
@@ -1202,7 +1203,7 @@ export interface ProductAttributes {
   /** The [Vehicle Identification Number (VIN)](https://support.google.com/google-ads/answer/14154510) of the vehicle. */
   vin?: string | undefined;
   /** The [Year](https://support.google.com/google-ads/answer/14152816) of the vehicle model. */
-  year?: string | undefined;
+  year?: bigint | undefined;
   /** The type of property. */
   propertyType?: ProductAttributesPropertyTypeEnum | (string & {}) | undefined;
   /** The [pickup](https://support.google.com/merchants/answer/14634021) option for the item. */
@@ -1240,7 +1241,7 @@ export interface ProductAttributes {
   /** [Custom label 3](https://support.google.com/merchants/answer/6324473) for custom grouping of items in a Shopping campaign. */
   customLabel3?: string | undefined;
   /** The number of units available for a specific floor plan of the property. The value must be greater than 0. */
-  numberOfUnits?: string | undefined;
+  numberOfUnits?: bigint | undefined;
   /** The date the vehicle was first registered. Format: `YYYY-MM`. See the [Date first registered](https://support.google.com/google-ads/answer/14546138) for more information. */
   dateFirstRegistered?: string | undefined;
   /** URL directly linking to your item's page on your online store. */
@@ -1272,9 +1273,9 @@ export interface ProductAttributes {
   /** URL for the canonical version of your item's landing page. */
   canonicalLink?: string | undefined;
   /** The quantity of the product that is available for selling on Google. Supported only for online products. */
-  sellOnGoogleQuantity?: string | undefined;
+  sellOnGoogleQuantity?: bigint | undefined;
   /** The number of identical products in a business-defined multipack. */
-  multipack?: string | undefined;
+  multipack?: bigint | undefined;
   /** Bullet points describing the most relevant [product highlights](https://support.google.com/merchants/answer/9216100). */
   productHighlights?: StringList | undefined;
   /** The unique ID of a promotion. */
@@ -1294,9 +1295,9 @@ export interface ProductAttributes {
   /** Optional. Contains user-, merchant-, and manufacturer-authored [questions and answers](https://support.google.com/merchants/answer/17085211) about the product. Max 30 question and answer pairs. Max 10000 characters total. Each question can have max 1000 characters. Each answer can have max 1000 characters. */
   questionsAndAnswers?: QuestionAndAnswerList | undefined;
   /** Minimal product handling time (in business days). */
-  minHandlingTime?: string | undefined;
+  minHandlingTime?: bigint | undefined;
   /** Maximal product handling time (in business days). */
-  maxHandlingTime?: string | undefined;
+  maxHandlingTime?: bigint | undefined;
   /** The day a pre-ordered product becomes available for delivery, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
   availabilityDate?: string | undefined;
   /** The business days during which orders can be handled. If not provided, Monday to Friday business days will be assumed. */
@@ -1468,7 +1469,7 @@ export interface Product {
   /** Output only. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
   contentLanguage?: string | undefined;
   /** Output only. Represents the existing version (freshness) of the product, which can be used to preserve the right order when multiple updates are done at the same time. If set, the insertion is prevented when version number is lower than the current version number of the existing product. Re-insertion (for example, product refresh after 30 days) can be performed with the current `version_number`. Only supported for insertions into primary data sources. If the operation is prevented, the aborted exception will be thrown. */
-  versionNumber?: string | undefined;
+  versionNumber?: bigint | undefined;
 }
 /** This resource represents input data you submit for a product, not the processed product that you see in Merchant Center, in Shopping ads, or across Google surfaces. Product inputs, rules and supplemental data source data are combined to create the processed Product. For more information, see [Manage products](https://developers.google.com/merchant/api/guides/products/overview), [Add and manage products](https://developers.google.com/merchant/api/guides/products/add-manage), [Make frequent updates to your products](https://developers.google.com/merchant/api/guides/products/frequent-updates), and [Manage API data sources](https://developers.google.com/merchant/api/guides/data-sources/api-sources#create-primary-data-source). Required product input attributes to pass data validation checks are primarily defined in the [Products Data Specification](https://support.google.com/merchants/answer/188494). The following attributes are required: feedLabel, contentLanguage and offerId. After inserting, updating, or deleting a product input, it may take several minutes before the processed product can be retrieved. All fields in the product input and its sub-messages match the English name of their corresponding attribute in the [Products Data Specification](https://support.google.com/merchants/answer/188494) with [some exceptions](https://support.google.com/merchants/answer/7052112). The following reference documentation lists the field names in the **camelCase** casing style while the Products Data Specification lists the names in the **snake_case** casing style. */
 export interface ProductInput {
@@ -1481,7 +1482,7 @@ export interface ProductInput {
   /** Optional. A list of custom (merchant-provided) attributes. It can also be used for submitting any attribute of the data specification in its generic form (for example, `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API. Maximum allowed number of characters for each custom attribute is 10240 (represents sum of characters for name and value). Maximum 2500 custom attributes can be set per product, with total size of 102.4kB. Underscores in custom attribute names are replaced by spaces upon insertion. */
   customAttributes?: CustomAttributeList | undefined;
   /** Optional. Immutable. Represents the existing version (freshness) of the product, which can be used to preserve the right order when multiple updates are done at the same time. If set, the insertion is prevented when version number is lower than the current version number of the existing product. Re-insertion (for example, product refresh after 30 days) can be performed with the current `version_number`. Only supported for insertions into primary data sources. Do not set this field for updates. Do not set this field for insertions into supplemental data sources. If the operation is prevented, the aborted exception will be thrown. */
-  versionNumber?: string | undefined;
+  versionNumber?: bigint | undefined;
   /** Required. Immutable. The feed label that lets you categorize and identify your products. The maximum allowed characters are 20, and the supported characters are `A-Z`, `0-9`, hyphen, and underscore. The feed label must not include any spaces. For more information, see [Using feed labels](//support.google.com/merchants/answer/14994087). */
   feedLabel?: string | undefined;
   /** Identifier. The name of the product. Format: `accounts/{account}/productInputs/{productinput}` The {productinput} segment is a unique identifier for the product. This identifier must be unique within a merchant account and generally follows the structure: `content_language~feed_label~offer_id`. Example: `en~US~sku123` For legacy local products, the structure is: `local~content_language~feed_label~offer_id`. Example: `local~en~US~sku123` The format of the {productinput} segment in the URL is automatically detected by the server, supporting two options: 1. **Encoded Format**: The `{productinput}` segment is an unpadded base64url encoded string (RFC 4648 Section 5). The decoded string must result in the `content_language~feed_label~offer_id` structure. This encoding MUST be used if any part of the product identifier (like `offer_id`) contains characters such as `/`, `%`, or `~`. * Example: To represent the product ID `en~US~sku/123`, the `{productinput}` segment must be the unpadded base64url encoding of this string, which is `ZW5-VVN-c2t1LzEyMw`. The full resource name for the product would be `accounts/123/productInputs/ZW5-VVN-c2t1LzEyMw`. 2. **Plain Format**: The `{productinput}` segment is the tilde-separated string `content_language~feed_label~offer_id`. This format is suitable only when `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct parsing, especially those containing special characters. The presence of tilde (`~`) characters in the `{productinput}` segment is used to differentiate between the two formats. */
@@ -1681,7 +1682,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
@@ -1708,14 +1709,14 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UnitPricingBaseMeasure" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Mileage" });
     case 7:
@@ -1730,7 +1731,7 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
+          duration: S.optional(S.BigInt.pipe(T.BigIntString())),
           mileage: S.optional(__S(70, __c2, 6)),
           durationUnit: S.optional(S.String),
         }),
@@ -1741,16 +1742,16 @@ function __c2(j: number): any {
           carrierTransitTime: S.optional(S.String),
           carrierPricePercentageAdjustment: S.optional(S.Number),
           carrierPrice: S.optional(S.String),
-          maxHandlingTime: S.optional(S.String),
+          maxHandlingTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           country: S.optional(S.String),
           carrierPriceFlatAdjustment: S.optional(__S(64, __c2, 0)),
           postalCode: S.optional(S.String),
           flatPrice: S.optional(__S(64, __c2, 0)),
           originPostalCode: S.optional(S.String),
-          fixedMaxTransitTime: S.optional(S.String),
-          minHandlingTime: S.optional(S.String),
+          fixedMaxTransitTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minHandlingTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           region: S.optional(S.String),
-          fixedMinTransitTime: S.optional(S.String),
+          fixedMinTransitTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CarrierShipping" });
     case 11:
@@ -1808,7 +1809,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ratio: S.optional(S.Number),
-          pointsValue: S.optional(S.String),
+          pointsValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoyaltyPoints" });
@@ -1817,7 +1818,7 @@ function __c2(j: number): any {
         S.Struct({
           period: S.optional(S.String),
           amount: S.optional(__S(64, __c2, 0)),
-          periodLength: S.optional(S.String),
+          periodLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SubscriptionCost" });
     case 23:
@@ -1839,7 +1840,7 @@ function __c2(j: number): any {
         S.Struct({
           price: S.optional(__S(64, __c2, 0)),
           memberPriceEffectiveDate: S.optional(__S(88, __c2, 24)),
-          loyaltyPoints: S.optional(S.String),
+          loyaltyPoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           programLabel: S.optional(S.String),
           shippingLabel: S.optional(S.String),
           cashbackForFutureUse: S.optional(__S(64, __c2, 0)),
@@ -1868,7 +1869,7 @@ function __c2(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          windowDays: S.optional(S.String),
+          windowDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           shippingFeeType: S.optional(S.String),
           itemConditions: S.optional(__S(77, __c2, 13)),
           restockingFee: S.optional(__S(64, __c2, 0)),
@@ -1892,7 +1893,7 @@ function __c3(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           durationUnit: S.optional(S.String),
-          durationValue: S.optional(S.String),
+          durationValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LeaseTerm" });
     case 1:
@@ -1904,7 +1905,7 @@ function __c3(j: number): any {
           mileageAllowance: S.optional(__S(70, __c2, 6)),
           creditType: S.optional(S.String),
           amount: S.optional(__S(64, __c2, 0)),
-          months: S.optional(S.String),
+          months: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ProductInstallment" });
     case 2:
@@ -1933,21 +1934,21 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maxHandlingTime: S.optional(S.String),
+          maxHandlingTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           handlingCutoffTimezone: S.optional(S.String),
           handlingCutoffTime: S.optional(S.String),
           region: S.optional(S.String),
           postalCode: S.optional(S.String),
           country: S.optional(S.String),
           loyaltyProgramLabel: S.optional(S.String),
-          locationId: S.optional(S.String),
+          locationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           service: S.optional(S.String),
           locationGroupName: S.optional(S.String),
-          minHandlingTime: S.optional(S.String),
-          maxTransitTime: S.optional(S.String),
+          minHandlingTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTransitTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           price: S.optional(__S(64, __c2, 0)),
           loyaltyTierLabel: S.optional(S.String),
-          minTransitTime: S.optional(S.String),
+          minTransitTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Shipping" });
     case 7:
@@ -2002,23 +2003,25 @@ function __c3(j: number): any {
     case 16:
       return S.Array(__S(111, __c3, 15));
     case 17:
-      return S.Array(S.Number);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 18:
+      return S.Array(S.Number);
+    case 19:
       return S.suspend(() =>
         S.Struct({
           minValue: S.optional(S.Number),
           propertyName: S.optional(S.String),
           unitCode: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
-          intValue: S.optional(__S(68, __c2, 4)),
-          floatValue: S.optional(__S(113, __c3, 17)),
+          intValue: S.optional(__S(113, __c3, 17)),
+          floatValue: S.optional(__S(114, __c3, 18)),
           textValue: S.optional(__S(68, __c2, 4)),
           maxValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CloudExportAdditionalProperties" });
-    case 19:
-      return S.Array(__S(114, __c3, 18));
     case 20:
+      return S.Array(__S(115, __c3, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           googleProductCategory: S.optional(S.String),
@@ -2104,7 +2107,7 @@ function __c3(j: number): any {
           shippingWidth: S.optional(__S(98, __c3, 2)),
           shippingLabel: S.optional(S.String),
           vin: S.optional(S.String),
-          year: S.optional(S.String),
+          year: S.optional(S.BigInt.pipe(T.BigIntString())),
           propertyType: S.optional(S.String),
           pickupMethod: S.optional(S.String),
           vehicleAllInPrice: S.optional(__S(64, __c2, 0)),
@@ -2123,7 +2126,7 @@ function __c3(j: number): any {
           shipping: S.optional(__S(103, __c3, 7)),
           certifiedPreOwned: S.optional(S.Boolean),
           customLabel3: S.optional(S.String),
-          numberOfUnits: S.optional(S.String),
+          numberOfUnits: S.optional(S.BigInt.pipe(T.BigIntString())),
           dateFirstRegistered: S.optional(S.String),
           link: S.optional(S.String),
           customLabel1: S.optional(S.String),
@@ -2139,8 +2142,8 @@ function __c3(j: number): any {
           displayAddress: S.optional(__S(108, __c3, 12)),
           adult: S.optional(S.Boolean),
           canonicalLink: S.optional(S.String),
-          sellOnGoogleQuantity: S.optional(S.String),
-          multipack: S.optional(S.String),
+          sellOnGoogleQuantity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          multipack: S.optional(S.BigInt.pipe(T.BigIntString())),
           productHighlights: S.optional(__S(68, __c2, 4)),
           promotionIds: S.optional(__S(68, __c2, 4)),
           vehicleMsrp: S.optional(__S(64, __c2, 0)),
@@ -2150,15 +2153,15 @@ function __c3(j: number): any {
           shippingHeight: S.optional(__S(98, __c3, 2)),
           autoPricingMinPrice: S.optional(__S(64, __c2, 0)),
           questionsAndAnswers: S.optional(__S(112, __c3, 16)),
-          minHandlingTime: S.optional(S.String),
-          maxHandlingTime: S.optional(S.String),
+          minHandlingTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxHandlingTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           availabilityDate: S.optional(S.String),
           shippingHandlingBusinessDays: S.optional(__S(107, __c3, 11)),
           ageGroup: S.optional(S.String),
           productTypes: S.optional(__S(68, __c2, 4)),
           engine: S.optional(S.String),
           amenityFeature: S.optional(__S(77, __c2, 13)),
-          cloudExportAdditionalProperties: S.optional(__S(115, __c3, 19)),
+          cloudExportAdditionalProperties: S.optional(__S(116, __c3, 20)),
           externalSellerId: S.optional(S.String),
           numberOfBathrooms: S.optional(S.Number),
           includedDestinations: S.optional(__S(77, __c2, 13)),
@@ -2168,16 +2171,16 @@ function __c3(j: number): any {
           longitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ProductAttributes" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
           name: S.optional(S.String),
-          groupValues: S.optional(S.suspend(() => __S(118, __c3, 22))),
+          groupValues: S.optional(S.suspend(() => __S(119, __c3, 23))),
         }),
       ).annotate({ identifier: "CustomAttribute" });
-    case 22:
-      return S.Array(__S(117, __c3, 21));
+    case 23:
+      return S.Array(__S(118, __c3, 22));
   }
 }
 function __c4(j: number): any {
@@ -2230,8 +2233,8 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          productAttributes: S.optional(__S(116, __c3, 20)),
-          customAttributes: S.optional(__S(118, __c3, 22)),
+          productAttributes: S.optional(__S(117, __c3, 21)),
+          customAttributes: S.optional(__S(119, __c3, 23)),
           offerId: S.optional(S.String),
           dataSource: S.optional(S.String),
           name: S.optional(S.String),
@@ -2242,7 +2245,7 @@ function __c4(j: number): any {
           feedLabel: S.optional(S.String),
           productStatus: S.optional(__S(133, __c4, 5)),
           contentLanguage: S.optional(S.String),
-          versionNumber: S.optional(S.String),
+          versionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Product" });
   }
@@ -2276,14 +2279,14 @@ function __c6(j: number): any {
           base64EncodedProduct: S.optional(S.String),
           product: S.optional(S.String),
           legacyLocal: S.optional(S.Boolean),
-          customAttributes: S.optional(__S(118, __c3, 22)),
-          versionNumber: S.optional(S.String),
+          customAttributes: S.optional(__S(119, __c3, 23)),
+          versionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           feedLabel: S.optional(S.String),
           name: S.optional(S.String),
           contentLanguage: S.optional(S.String),
           offerId: S.optional(S.String),
           base64EncodedName: S.optional(S.String),
-          productAttributes: S.optional(__S(116, __c3, 20)),
+          productAttributes: S.optional(__S(117, __c3, 21)),
         }),
       ).annotate({ identifier: "ProductInput" });
   }

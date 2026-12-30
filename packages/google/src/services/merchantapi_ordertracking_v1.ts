@@ -173,7 +173,7 @@ export type ShippingInfoList = Array<ShippingInfo>;
 /** Represents how many items are in the shipment for the given shipment_id and line_item_id. */
 export interface ShipmentLineItemMapping {
   /** Required. The line item quantity in the shipment. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Required. The shipment ID. This field will be hashed in returned OrderTrackingSignal creation response. */
   shipmentId?: string | undefined;
   /** Required. The line item ID. */
@@ -185,7 +185,7 @@ export interface Price {
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
   currencyCode?: string | undefined;
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
 }
 export type StringList = Array<string>;
 /** The line items of the order. */
@@ -193,7 +193,7 @@ export interface LineItemDetails {
   /** Optional. The Global Trade Item Numbers. */
   gtins?: StringList | undefined;
   /** Required. The quantity of the line item in the order. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Optional. Brand of the product. */
   brand?: string | undefined;
   /** Optional. The manufacturer part number. */
@@ -217,11 +217,11 @@ export interface OrderTrackingSignal {
   /** Optional. The mapping of the line items to the shipment information. */
   shipmentLineItemMapping?: ShipmentLineItemMappingList | undefined;
   /** Output only. The ID that uniquely identifies this order tracking signal. */
-  orderTrackingSignalId?: string | undefined;
+  orderTrackingSignalId?: bigint | undefined;
   /** Required. The time when the order was created on the businesses side. Include the year and timezone string, if available. */
   orderCreatedTime?: DateTime | undefined;
   /** Optional. The Google Merchant Center ID of this order tracking signal. This value is optional. If left unset, the caller's Merchant Center ID is used. You must request access in order to provide data on behalf of another business. For more information, see [Manage order tracking signals](https://developers.google.com/merchant/api/guides/order/overview). */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Optional. The shipping fee of the order; this value should be set to zero in the case of free shipping. */
   customerShippingFee?: Price | undefined;
   /** Required. Information about line items in the order. */
@@ -308,7 +308,7 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           shipmentId: S.optional(S.String),
           lineItemId: S.optional(S.String),
         }),
@@ -319,7 +319,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Price" });
     case 7:
@@ -328,7 +328,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gtins: S.optional(__S(7, __c0, 7)),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           brand: S.optional(S.String),
           mpn: S.optional(S.String),
           lineItemId: S.optional(S.String),
@@ -345,9 +345,9 @@ function __c0(j: number): any {
           shippingInfo: S.optional(__S(3, __c0, 3)),
           deliveryRegionCode: S.optional(S.String),
           shipmentLineItemMapping: S.optional(__S(5, __c0, 5)),
-          orderTrackingSignalId: S.optional(S.String),
+          orderTrackingSignalId: S.optional(S.BigInt.pipe(T.BigIntString())),
           orderCreatedTime: S.optional(__S(1, __c0, 1)),
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           customerShippingFee: S.optional(__S(6, __c0, 6)),
           lineItems: S.optional(__S(9, __c0, 9)),
           deliveryPostalCode: S.optional(S.String),

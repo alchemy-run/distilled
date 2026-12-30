@@ -362,7 +362,7 @@ export interface UriOverride {
   /** URI query. When specified, replaces the query part of the task URI. Setting the query value to an empty string clears the URI query segment. */
   queryOverride?: QueryOverride | undefined;
   /** Port override. When specified, replaces the port part of the task URI. For instance, for a URI "https://www.example.com/example" and port=123, the overridden URI becomes "https://www.example.com:123/example". Note that the port value must be a positive integer. Setting the port to 0 (Zero) clears the URI port. */
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 export type HttpTargetHttpMethodEnum =
   | "HTTP_METHOD_UNSPECIFIED"
@@ -1978,7 +1978,7 @@ function __c33(j: number): any {
           pathOverride: S.optional(__S(529, __c33, 1)),
           uriOverrideEnforceMode: S.optional(S.String),
           queryOverride: S.optional(__S(530, __c33, 2)),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UriOverride" });
     case 4:

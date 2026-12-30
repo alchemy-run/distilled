@@ -32,7 +32,7 @@ export interface ListRentalPeriodsRequest {
   /** ID of the Configuration resource to return a Rental Period for. To get the configuration ID, use a [ConfigurationService.List] request. */
   configurationId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListRentalPeriodsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListRentalPeriodsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -83,7 +83,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           configurationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

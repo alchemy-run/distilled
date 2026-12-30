@@ -152,7 +152,7 @@ export interface SecretPayload {
   /** The secret data. Must be no larger than 64KiB. */
   data?: Redacted.Redacted<string> | undefined;
   /** Optional. If specified, SecretManagerService will verify the integrity of the received data on SecretManagerService.AddSecretVersion calls using the crc32c checksum and store it to include in future SecretManagerService.AccessSecretVersion responses. If a checksum is not provided in the SecretManagerService.AddSecretVersion request, the SecretManagerService will generate and store one for you. The CRC32C value is encoded as a Int64 for compatibility, and can be safely downconverted to uint32 in languages that support this type. https://cloud.google.com/apis/design/design_patterns#integer_types */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
 }
 /** Response message for SecretManagerService.AccessSecretVersion. */
 export interface AccessSecretVersionResponse {
@@ -307,6 +307,7 @@ export type SecretSecretTypeEnum =
   | "CERTIFICATE"
   | "OTHER_DB_CREDENTIALS"
   | "OTHER";
+export type LongMap = { [key: string]: bigint | undefined };
 export type ManagedRotationStatusStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE";
 /** Represents the status of a managed rotation. This is applicable only to Typed Secrets. It indicates whether the rotation is active and any errors that may have occurred during the asynchronous managed rotation. */
 export interface ManagedRotationStatus {
@@ -380,7 +381,7 @@ export interface Secret {
   /** Optional. Immutable. This defines the type of the secret. Enforces certain structural requirements on the SecretVersions. For secret of type UNSPECIFIED, the SecretVersions can be of any type. */
   secretType?: SecretSecretTypeEnum | (string & {}) | undefined;
   /** Optional. Mapping from version alias to version name. A version alias is a string with a maximum length of 63 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore ('_') characters. An alias string must start with a letter and cannot be the string 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret. Version-Alias pairs will be viewable via GetSecret and modifiable via UpdateSecret. Access by alias is only be supported on GetSecretVersion and AccessSecretVersion. */
-  versionAliases?: StringMap | undefined;
+  versionAliases?: LongMap | undefined;
   /** Input only. The TTL for the Secret. */
   ttl?: string | undefined;
   /** Identifier. The resource name of the Secret in the format `projects/*\/secrets/*`. */
@@ -1031,7 +1032,7 @@ export const createProjectsLocationsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<CreateProjectsLocationsSecretsRequest>,
-  output: __S(123, __c7, 11) as any as S.Schema<Secret>,
+  output: __S(124, __c7, 12) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1050,7 +1051,7 @@ export const createProjectsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<CreateProjectsSecretsRequest>,
-  output: __S(123, __c7, 11) as any as S.Schema<Secret>,
+  output: __S(124, __c7, 12) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1422,7 +1423,7 @@ export const getProjectsLocationsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c30, 0) as any as S.Schema<GetProjectsLocationsSecretsRequest>,
-  output: __S(123, __c7, 11) as any as S.Schema<Secret>,
+  output: __S(124, __c7, 12) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1458,7 +1459,7 @@ export const getProjectsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<GetProjectsSecretsRequest>,
-  output: __S(123, __c7, 11) as any as S.Schema<Secret>,
+  output: __S(124, __c7, 12) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1663,7 +1664,7 @@ export const patchProjectsLocationsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c44, 0) as any as S.Schema<PatchProjectsLocationsSecretsRequest>,
-  output: __S(123, __c7, 11) as any as S.Schema<Secret>,
+  output: __S(124, __c7, 12) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1682,7 +1683,7 @@ export const patchProjectsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(720, __c45, 0) as any as S.Schema<PatchProjectsSecretsRequest>,
-  output: __S(123, __c7, 11) as any as S.Schema<Secret>,
+  output: __S(124, __c7, 12) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1945,7 +1946,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(123, __c7, 11),
+          __S(124, __c7, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1964,70 +1965,72 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
           error: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "ManagedRotationStatus" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           rotationPeriod: S.optional(S.String),
           nextRotationTime: S.optional(S.String),
-          managedRotationStatus: S.optional(__S(112, __c7, 0)),
+          managedRotationStatus: S.optional(__S(113, __c7, 1)),
         }),
       ).annotate({ identifier: "Rotation" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           kmsKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerManagedEncryption" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           iamPolicyNamePrincipal: S.optional(S.String),
           iamPolicyUidPrincipal: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourcePolicyMember" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          customerManagedEncryption: S.optional(__S(114, __c7, 2)),
-        }),
-      ).annotate({ identifier: "Automatic" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          customerManagedEncryption: S.optional(__S(114, __c7, 2)),
+          customerManagedEncryption: S.optional(__S(115, __c7, 3)),
         }),
-      ).annotate({ identifier: "Replica" });
+      ).annotate({ identifier: "Automatic" });
     case 6:
-      return S.Array(__S(117, __c7, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          replicas: S.optional(__S(118, __c7, 6)),
+          location: S.optional(S.String),
+          customerManagedEncryption: S.optional(__S(115, __c7, 3)),
         }),
-      ).annotate({ identifier: "UserManaged" });
+      ).annotate({ identifier: "Replica" });
+    case 7:
+      return S.Array(__S(118, __c7, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          automatic: S.optional(__S(116, __c7, 4)),
-          userManaged: S.optional(__S(119, __c7, 7)),
+          replicas: S.optional(__S(119, __c7, 7)),
+        }),
+      ).annotate({ identifier: "UserManaged" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          automatic: S.optional(__S(117, __c7, 5)),
+          userManaged: S.optional(__S(120, __c7, 8)),
         }),
       ).annotate({ identifier: "Replication" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Topic" });
-    case 10:
-      return S.Array(__S(121, __c7, 9));
     case 11:
+      return S.Array(__S(122, __c7, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
@@ -2035,18 +2038,18 @@ function __c7(j: number): any {
           etag: S.optional(S.String),
           versionDestroyTtl: S.optional(S.String),
           secretType: S.optional(S.String),
-          versionAliases: S.optional(__S(48, __c3, 0)),
+          versionAliases: S.optional(__S(112, __c7, 0)),
           ttl: S.optional(S.String),
           name: S.optional(S.String),
           labels: S.optional(__S(48, __c3, 0)),
-          rotation: S.optional(__S(113, __c7, 1)),
-          customerManagedEncryption: S.optional(__S(114, __c7, 2)),
-          policyMember: S.optional(__S(115, __c7, 3)),
+          rotation: S.optional(__S(114, __c7, 2)),
+          customerManagedEncryption: S.optional(__S(115, __c7, 3)),
+          policyMember: S.optional(__S(116, __c7, 4)),
           tags: S.optional(__S(48, __c3, 0)),
           annotations: S.optional(__S(48, __c3, 0)),
           createTime: S.optional(S.String),
-          replication: S.optional(__S(120, __c7, 8)),
-          topics: S.optional(__S(122, __c7, 10)),
+          replication: S.optional(__S(121, __c7, 9)),
+          topics: S.optional(__S(123, __c7, 11)),
         }),
       ).annotate({ identifier: "Secret" });
   }
@@ -2056,7 +2059,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(123, __c7, 11),
+          __S(124, __c7, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             secretId: S.optional(S.String.pipe(T.Query())),
@@ -2654,7 +2657,7 @@ function __c37(j: number): any {
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(123, __c7, 11));
+      return S.Array(__S(124, __c7, 12));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2765,7 +2768,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(123, __c7, 11),
+          __S(124, __c7, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -2786,7 +2789,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(123, __c7, 11),
+          __S(124, __c7, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -3001,7 +3004,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dataCrc32c: S.optional(S.String),
+          dataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SecretPayload" });
   }

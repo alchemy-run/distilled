@@ -145,7 +145,7 @@ export interface PropertyValue {
   /** A duration value. */
   durationValue?: string | undefined;
   /** An integer value. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** A string value. */
   stringValue?: string | undefined;
   /** A boolean value. */
@@ -405,7 +405,7 @@ export interface Application {
   /** The ID of the application. */
   id?: string | undefined;
   /** The last updated timestamp of the application. */
-  lastUpdatedTimestamp?: string | undefined;
+  lastUpdatedTimestamp?: bigint | undefined;
 }
 export type GetEndPointApplicationsEndPointTypeEnum = "PROFILE_CREATION" | "PROFILE_SETTINGS";
 export interface GetEndPointApplicationsRequest {
@@ -454,11 +454,11 @@ export interface PlayerLevel {
   /** The level for the user. */
   level?: number | undefined;
   /** The maximum experience points for this level. */
-  maxExperiencePoints?: string | undefined;
+  maxExperiencePoints?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLevel`. */
   kind?: string | undefined;
   /** The minimum experience points for this level. */
-  minExperiencePoints?: string | undefined;
+  minExperiencePoints?: bigint | undefined;
 }
 export type PlayerLevelList = Array<PlayerLevel>;
 /** The metagame config resource */
@@ -520,13 +520,13 @@ export interface ProfileSettings {
 /** 1P/3P metadata about the player's experience. */
 export interface PlayerExperienceInfo {
   /** The current number of experience points for the player. */
-  currentExperiencePoints?: string | undefined;
+  currentExperiencePoints?: bigint | undefined;
   /** The current level of the player. */
   currentLevel?: PlayerLevel | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerExperienceInfo`. */
   kind?: string | undefined;
   /** The timestamp when the player was leveled up, in millis since Unix epoch UTC. */
-  lastLevelUpTimestampMillis?: string | undefined;
+  lastLevelUpTimestampMillis?: bigint | undefined;
   /** The next level of the player. If the current level is the maximum level, this should be same as the current level. */
   nextLevel?: PlayerLevel | undefined;
 }
@@ -594,9 +594,9 @@ export interface GetScoresRequest {
 /** A score rank in a leaderboard. */
 export interface LeaderboardScoreRank {
   /** The rank in the leaderboard. */
-  rank?: string | undefined;
+  rank?: bigint | undefined;
   /** The number of scores in the leaderboard. */
-  numScores?: string | undefined;
+  numScores?: bigint | undefined;
   /** The number of scores in the leaderboard as a string. */
   formattedNumScores?: string | undefined;
   /** The rank in the leaderboard as a string. */
@@ -614,11 +614,11 @@ export interface PlayerLeaderboardScore {
   /** The rank of the score in the friends collection for this leaderboard. */
   friendsRank?: LeaderboardScoreRank | undefined;
   /** The timestamp at which this score was recorded, in milliseconds since the epoch in UTC. */
-  writeTimestamp?: string | undefined;
+  writeTimestamp?: bigint | undefined;
   /** The social rank of the score in this leaderboard. */
   socialRank?: LeaderboardScoreRank | undefined;
   /** The numerical value of this score. */
-  scoreValue?: string | undefined;
+  scoreValue?: bigint | undefined;
   /** The formatted value of this score. */
   scoreString?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLeaderboardScore`. */
@@ -671,7 +671,7 @@ export interface Snapshot {
   /** The cover image of this snapshot. May be absent if there is no image. */
   coverImage?: SnapshotImage | undefined;
   /** The progress value (64-bit integer set by developer) associated with this snapshot. */
-  progressValue?: string | undefined;
+  progressValue?: bigint | undefined;
   /** The ID of the snapshot. */
   id?: string | undefined;
   /** The ID of the file underlying this snapshot in the Drive API. Only present if the snapshot is a view on a Drive file and the file is owned by the caller. */
@@ -679,9 +679,9 @@ export interface Snapshot {
   /** The title of this snapshot. */
   title?: string | undefined;
   /** The timestamp (in millis since Unix epoch) of the last modification to this snapshot. */
-  lastModifiedMillis?: string | undefined;
+  lastModifiedMillis?: bigint | undefined;
   /** The duration associated with this snapshot, in millis. */
-  durationMillis?: string | undefined;
+  durationMillis?: bigint | undefined;
   /** The unique name provided when the snapshot was created. */
   uniqueName?: string | undefined;
   /** The description of this snapshot. */
@@ -732,7 +732,7 @@ export interface IncrementAchievementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** A randomly generated numeric ID for each request specified by the caller. This number is used at the server to ensure that the request is handled correctly across retries. */
-  requestId?: string | undefined;
+  requestId?: bigint | undefined;
   /** Required. The number of steps to increment. */
   stepsToIncrement: number;
   /** The ID of the achievement used by this method. */
@@ -813,7 +813,7 @@ export interface AchievementDefinition {
   /** The image URL for the revealed achievement icon. */
   revealedIconUrl?: string | undefined;
   /** Experience points which will be earned when unlocking this achievement. */
-  experiencePoints?: string | undefined;
+  experiencePoints?: bigint | undefined;
   /** The description of the achievement. */
   description?: string | undefined;
   /** The image URL for the unlocked achievement icon. */
@@ -870,7 +870,7 @@ export interface PlayerAchievement {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerAchievement`. */
   kind?: string | undefined;
   /** Experience points earned for the achievement. This field is absent for achievements that have not yet been unlocked and 0 for achievements that have been unlocked by testers but that are unpublished. */
-  experiencePoints?: string | undefined;
+  experiencePoints?: bigint | undefined;
   /** The current steps for an incremental achievement. */
   currentSteps?: number | undefined;
   /** The ID of the achievement. */
@@ -880,7 +880,7 @@ export interface PlayerAchievement {
   /** The current steps for an incremental achievement as a string. */
   formattedCurrentStepsString?: string | undefined;
   /** The timestamp of the last modification to this achievement's state. */
-  lastUpdatedTimestamp?: string | undefined;
+  lastUpdatedTimestamp?: bigint | undefined;
 }
 export type PlayerAchievementList = Array<PlayerAchievement>;
 /** A list of achievement objects. */
@@ -909,7 +909,7 @@ export interface PlayerEvent {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerEvent`. */
   kind?: string | undefined;
   /** The current number of times this event has occurred. */
-  numEvents?: string | undefined;
+  numEvents?: bigint | undefined;
   /** The ID of the player. */
   playerId?: string | undefined;
   /** The ID of the event definition. */
@@ -945,7 +945,7 @@ export interface Category {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#category`. */
   kind?: string | undefined;
   /** Experience points earned in this category. */
-  experiencePoints?: string | undefined;
+  experiencePoints?: bigint | undefined;
   /** The category name. */
   category?: string | undefined;
 }
@@ -1084,11 +1084,11 @@ export interface LeaderboardEntry {
   /** The time span of this high score. */
   timeSpan?: LeaderboardEntryTimeSpanEnum | undefined;
   /** The rank of this score for this leaderboard. */
-  scoreRank?: string | undefined;
+  scoreRank?: bigint | undefined;
   /** The timestamp at which this score was recorded, in milliseconds since the epoch in UTC. */
-  writeTimestampMillis?: string | undefined;
+  writeTimestampMillis?: bigint | undefined;
   /** The numerical value of this score. */
-  scoreValue?: string | undefined;
+  scoreValue?: bigint | undefined;
 }
 export type LeaderboardEntryList = Array<LeaderboardEntry>;
 /** A ListScores response. */
@@ -1102,7 +1102,7 @@ export interface LeaderboardScores {
   /** The score of the requesting player on the leaderboard. The player's score may appear both here and in the list of scores above. If you are viewing a public leaderboard and the player is not sharing their gameplay information publicly, the `scoreRank`and `formattedScoreRank` values will not be present. */
   playerScore?: LeaderboardEntry | undefined;
   /** The total number of scores in the leaderboard. */
-  numScores?: string | undefined;
+  numScores?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboardScores`. */
   kind?: string | undefined;
 }
@@ -1160,7 +1160,7 @@ export interface EventUpdateRequest {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventUpdateRequest`. */
   kind?: string | undefined;
   /** The number of times this event occurred in this time period. */
-  updateCount?: string | undefined;
+  updateCount?: bigint | undefined;
   /** The ID of the event being modified in this update. */
   definitionId?: string | undefined;
 }
@@ -1170,9 +1170,9 @@ export interface EventPeriodRange {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventPeriodRange`. */
   kind?: string | undefined;
   /** The time when this update period ends, in millis, since 1970 UTC (Unix Epoch). */
-  periodEndMillis?: string | undefined;
+  periodEndMillis?: bigint | undefined;
   /** The time when this update period begins, in millis, since 1970 UTC (Unix Epoch). */
-  periodStartMillis?: string | undefined;
+  periodStartMillis?: bigint | undefined;
 }
 /** An event period update resource. */
 export interface EventPeriodUpdate {
@@ -1187,9 +1187,9 @@ export type EventPeriodUpdateList = Array<EventPeriodUpdate>;
 /** An event period update resource. */
 export interface EventRecordRequest {
   /** The request ID used to identify this attempt to record events. */
-  requestId?: string | undefined;
+  requestId?: bigint | undefined;
   /** The current time when this update was sent, in milliseconds, since 1970 UTC (Unix Epoch). */
-  currentTimeMillis?: string | undefined;
+  currentTimeMillis?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventRecordRequest`. */
   kind?: string | undefined;
   /** A list of the time period updates being made in this request. */
@@ -1294,7 +1294,7 @@ export interface ScoreSubmission {
   /** Signature Values will contain URI-safe characters as defined by section 2.3 of RFC 3986. */
   signature?: string | undefined;
   /** The new score being submitted. */
-  score?: string | undefined;
+  score?: bigint | undefined;
   /** The leaderboard this score is being submitted to. */
   leaderboardId?: string | undefined;
 }
@@ -1322,7 +1322,7 @@ export interface PlayerScore {
   /** Additional information about this score. Values will contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
   scoreTag?: string | undefined;
   /** The numerical value for this player score. */
-  score?: string | undefined;
+  score?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerScore`. */
   kind?: string | undefined;
 }
@@ -1359,7 +1359,7 @@ export interface SubmitScoresRequest {
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** Required. The score you're submitting. The submitted score is ignored if it is worse than a previously submitted score, where worse depends on the leaderboard sort order. The meaning of the score value depends on the leaderboard format type. For fixed-point, the score represents the raw value. For time, the score represents elapsed time in milliseconds. For currency, the score represents a value in micro units. */
-  score: string;
+  score: bigint;
   /** The ID of the leaderboard. */
   leaderboardId: string;
   /** Additional information about the score you're submitting. Values must contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
@@ -1408,7 +1408,7 @@ export interface GamesAchievementIncrement {
   /** The number of steps to be incremented. */
   steps?: number | undefined;
   /** The requestId associated with an increment to an achievement. */
-  requestId?: string | undefined;
+  requestId?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#GamesAchievementIncrement`. */
   kind?: string | undefined;
 }
@@ -2347,9 +2347,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           level: S.optional(S.Number),
-          maxExperiencePoints: S.optional(S.String),
+          maxExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          minExperiencePoints: S.optional(S.String),
+          minExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PlayerLevel" });
   }
@@ -2425,10 +2425,10 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          currentExperiencePoints: S.optional(S.String),
+          currentExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           currentLevel: S.optional(__S(64, __c4, 0)),
           kind: S.optional(S.String),
-          lastLevelUpTimestampMillis: S.optional(S.String),
+          lastLevelUpTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextLevel: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "PlayerExperienceInfo" });
@@ -2499,8 +2499,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rank: S.optional(S.String),
-          numScores: S.optional(S.String),
+          rank: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numScores: S.optional(S.BigInt.pipe(T.BigIntString())),
           formattedNumScores: S.optional(S.String),
           formattedRank: S.optional(S.String),
           kind: S.optional(S.String),
@@ -2512,9 +2512,9 @@ function __c9(j: number): any {
           scoreTag: S.optional(S.String),
           leaderboard_id: S.optional(S.String),
           friendsRank: S.optional(__S(145, __c9, 1)),
-          writeTimestamp: S.optional(S.String),
+          writeTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           socialRank: S.optional(__S(145, __c9, 1)),
-          scoreValue: S.optional(S.String),
+          scoreValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           scoreString: S.optional(S.String),
           kind: S.optional(S.String),
           publicRank: S.optional(__S(145, __c9, 1)),
@@ -2570,12 +2570,12 @@ function __c11(j: number): any {
           type: S.optional(S.String),
           kind: S.optional(S.String),
           coverImage: S.optional(__S(176, __c11, 0)),
-          progressValue: S.optional(S.String),
+          progressValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
           driveId: S.optional(S.String),
           title: S.optional(S.String),
-          lastModifiedMillis: S.optional(S.String),
-          durationMillis: S.optional(S.String),
+          lastModifiedMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           uniqueName: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -2645,7 +2645,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           stepsToIncrement: S.Number.pipe(T.Query()),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
@@ -2747,7 +2747,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           revealedIconUrl: S.optional(S.String),
-          experiencePoints: S.optional(S.String),
+          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           unlockedIconUrl: S.optional(S.String),
           kind: S.optional(S.String),
@@ -2797,12 +2797,12 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          experiencePoints: S.optional(S.String),
+          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           currentSteps: S.optional(S.Number),
           id: S.optional(S.String),
           achievementState: S.optional(S.String),
           formattedCurrentStepsString: S.optional(S.String),
-          lastUpdatedTimestamp: S.optional(S.String),
+          lastUpdatedTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PlayerAchievement" });
     case 2:
@@ -2851,7 +2851,7 @@ function __c20(j: number): any {
         S.Struct({
           formattedNumEvents: S.optional(S.String),
           kind: S.optional(S.String),
-          numEvents: S.optional(S.String),
+          numEvents: S.optional(S.BigInt.pipe(T.BigIntString())),
           playerId: S.optional(S.String),
           definitionId: S.optional(S.String),
         }),
@@ -2883,7 +2883,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          experiencePoints: S.optional(S.String),
+          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           category: S.optional(S.String),
         }),
       ).annotate({ identifier: "Category" });
@@ -3042,9 +3042,9 @@ function __c26(j: number): any {
           scoreTag: S.optional(S.String),
           kind: S.optional(S.String),
           timeSpan: S.optional(S.String),
-          scoreRank: S.optional(S.String),
-          writeTimestampMillis: S.optional(S.String),
-          scoreValue: S.optional(S.String),
+          scoreRank: S.optional(S.BigInt.pipe(T.BigIntString())),
+          writeTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          scoreValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LeaderboardEntry" });
     case 1:
@@ -3056,7 +3056,7 @@ function __c26(j: number): any {
           items: __S(417, __c26, 1),
           nextPageToken: S.optional(S.String),
           playerScore: S.optional(__S(416, __c26, 0)),
-          numScores: S.optional(S.String),
+          numScores: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardScores" });
@@ -3140,7 +3140,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          updateCount: S.optional(S.String),
+          updateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           definitionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventUpdateRequest" });
@@ -3150,8 +3150,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          periodEndMillis: S.optional(S.String),
-          periodStartMillis: S.optional(S.String),
+          periodEndMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          periodStartMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EventPeriodRange" });
     case 3:
@@ -3167,8 +3167,8 @@ function __c30(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String),
-          currentTimeMillis: S.optional(S.String),
+          requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           timePeriods: S.optional(__S(484, __c30, 4)),
         }),
@@ -3313,7 +3313,7 @@ function __c35(j: number): any {
           kind: S.optional(S.String),
           scoreTag: S.optional(S.String),
           signature: S.optional(S.String),
-          score: S.optional(S.String),
+          score: S.optional(S.BigInt.pipe(T.BigIntString())),
           leaderboardId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScoreSubmission" });
@@ -3361,7 +3361,7 @@ function __c36(j: number): any {
           timeSpan: S.optional(S.String),
           formattedScore: S.optional(S.String),
           scoreTag: S.optional(S.String),
-          score: S.optional(S.String),
+          score: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerScore" });
@@ -3387,7 +3387,7 @@ function __c37(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
-          score: S.String.pipe(T.Query()),
+          score: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           leaderboardId: S.String.pipe(T.Label()),
           scoreTag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3417,7 +3417,7 @@ function __c38(j: number): any {
         S.Struct({
           doubleValue: S.optional(S.Number),
           durationValue: S.optional(S.String),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           stringValue: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
         }),
@@ -3548,7 +3548,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           steps: S.optional(S.Number),
-          requestId: S.optional(S.String),
+          requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "GamesAchievementIncrement" });
@@ -3863,7 +3863,7 @@ function __c51(j: number): any {
           achievement_count: S.optional(S.Number),
           instances: S.optional(__S(824, __c51, 8)),
           id: S.optional(S.String),
-          lastUpdatedTimestamp: S.optional(S.String),
+          lastUpdatedTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Application" });
   }

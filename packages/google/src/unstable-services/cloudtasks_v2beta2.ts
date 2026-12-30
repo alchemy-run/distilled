@@ -383,13 +383,13 @@ export interface RateLimits {
 /** Statistics for a queue. */
 export interface QueueStats {
   /** Output only. The number of tasks that the queue has dispatched and received a reply for during the last minute. This variable counts both successful and non-successful executions. */
-  executedLastMinuteCount?: string | undefined;
+  executedLastMinuteCount?: bigint | undefined;
   /** Output only. The current maximum number of tasks per second executed by the queue. The maximum value of this variable is controlled by the RateLimits of the Queue. However, this value could be less to avoid overloading the endpoints tasks in the queue are targeting. */
   effectiveExecutionRate?: number | undefined;
   /** Output only. An estimation of the number of tasks in the queue, that is, the tasks in the queue that haven't been executed, the tasks in the queue which the queue has dispatched but has not yet received a reply for, and the failed tasks that the queue is retrying. */
-  tasksCount?: string | undefined;
+  tasksCount?: bigint | undefined;
   /** Output only. The number of requests that the queue has dispatched but has not received a reply for yet. */
-  concurrentDispatchesCount?: string | undefined;
+  concurrentDispatchesCount?: bigint | undefined;
   /** Output only. An estimation of the nearest time in the future where a task in the queue is scheduled to be executed. */
   oldestEstimatedArrivalTime?: string | undefined;
 }
@@ -442,7 +442,7 @@ export interface UriOverride {
   /** Scheme override. When specified, the task URI scheme is replaced by the provided value (HTTP or HTTPS). */
   scheme?: UriOverrideSchemeEnum | (string & {}) | undefined;
   /** Port override. When specified, replaces the port part of the task URI. For instance, for a URI "https://www.example.com/example" and port=123, the overridden URI becomes "https://www.example.com:123/example". Note that the port value must be a positive integer. Setting the port to 0 (Zero) clears the URI port. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** URI Override Enforce Mode When specified, determines the Target UriOverride mode. If not specified, it defaults to ALWAYS. */
   uriOverrideEnforceMode?: UriOverrideUriOverrideEnforceModeEnum | (string & {}) | undefined;
   /** URI Query. When specified, replaces the query part of the task URI. Setting the query value to an empty string clears the URI query segment. */
@@ -2392,10 +2392,10 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executedLastMinuteCount: S.optional(S.String),
+          executedLastMinuteCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           effectiveExecutionRate: S.optional(S.Number),
-          tasksCount: S.optional(S.String),
-          concurrentDispatchesCount: S.optional(S.String),
+          tasksCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          concurrentDispatchesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           oldestEstimatedArrivalTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueueStats" });
@@ -2437,7 +2437,7 @@ function __c44(j: number): any {
         S.Struct({
           pathOverride: S.optional(__S(710, __c44, 6)),
           scheme: S.optional(S.String),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           uriOverrideEnforceMode: S.optional(S.String),
           queryOverride: S.optional(__S(711, __c44, 7)),
           host: S.optional(S.String),

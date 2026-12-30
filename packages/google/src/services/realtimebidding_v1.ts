@@ -160,12 +160,12 @@ export type PretargetingConfigIncludedUserIdTypesItemEnumList = Array<
 /** The dimensions of a creative. This applies to only HTML and Native creatives. */
 export interface CreativeDimensions {
   /** The height of the creative in pixels. */
-  height?: string | undefined;
+  height?: bigint | undefined;
   /** The width of the creative in pixels. */
-  width?: string | undefined;
+  width?: bigint | undefined;
 }
 export type CreativeDimensionsList = Array<CreativeDimensions>;
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 export type PretargetingConfigIncludedFormatsItemEnum =
   | "CREATIVE_FORMAT_UNSPECIFIED"
   | "HTML"
@@ -192,6 +192,7 @@ export type StringTargetingDimensionTargetingModeEnum =
   | "TARGETING_MODE_UNSPECIFIED"
   | "INCLUSIVE"
   | "EXCLUSIVE";
+export type StringList = Array<string>;
 /** Generic targeting with string values used in app, website and publisher targeting. */
 export interface StringTargetingDimension {
   /** How the items in this list should be targeted. */
@@ -202,9 +203,9 @@ export interface StringTargetingDimension {
 /** Generic targeting used for targeting dimensions that contain a list of included and excluded numeric IDs used in app, user list, geo, and vertical id targeting. */
 export interface NumericTargetingDimension {
   /** The IDs excluded in a config. */
-  excludedIds?: StringList | undefined;
+  excludedIds?: LongList | undefined;
   /** The IDs included in a config. */
-  includedIds?: StringList | undefined;
+  includedIds?: LongList | undefined;
 }
 /** A subset of app inventory to target. Bid requests that match criteria in at least one of the specified dimensions will be sent. */
 export interface AppTargeting {
@@ -234,11 +235,11 @@ export interface PretargetingConfig {
   /** Creative dimensions included by this config. Only bid requests eligible for at least one of the specified creative dimensions will be sent. An unset value allows all bid requests to be sent, regardless of creative dimension. */
   includedCreativeDimensions?: CreativeDimensionsList | undefined;
   /** Output only. Existing included or excluded geos that are invalid. Previously targeted geos may become invalid due to privacy restrictions. */
-  invalidGeoIds?: StringList | undefined;
+  invalidGeoIds?: LongList | undefined;
   /** Creative formats included by this config. Only bid requests eligible for at least one of the specified creative formats will be sent. An unset value will allow all bid requests to be sent, regardless of format. */
   includedFormats?: PretargetingConfigIncludedFormatsItemEnumList | undefined;
   /** The maximum QPS threshold for this config. The bidder should receive no more than this number of bid requests matching this config per second across all their bidding endpoints among all trading locations. Further information available at https://developers.google.com/authorized-buyers/rtb/peer-guide */
-  maximumQps?: string | undefined;
+  maximumQps?: bigint | undefined;
   /** The platforms included by this config. Bid requests for devices with the specified platform types will be sent. An unset value allows all bid requests to be sent, regardless of platform. */
   includedPlatforms?: PretargetingConfigIncludedPlatformsItemEnumList | undefined;
   /** Output only. The state of this pretargeting config. */
@@ -250,17 +251,17 @@ export interface PretargetingConfig {
   /** Targeting on a subset of app inventory. If APP is listed in targeted_environments, the specified targeting is applied. A maximum of 30,000 app IDs can be targeted. An unset value for targeting allows all app-based bid requests to be sent. Apps can either be targeting positively (bid requests will be sent only if the destination app is listed in the targeting dimension) or negatively (bid requests will be sent only if the destination app is not listed in the targeting dimension). */
   appTargeting?: AppTargeting | undefined;
   /** The sensitive content category label IDs excluded in this config. Bid requests for inventory with any of the specified content label IDs will not be sent. Refer to this file https://storage.googleapis.com/adx-rtb-dictionaries/content-labels.txt for category IDs. */
-  excludedContentLabelIds?: StringList | undefined;
+  excludedContentLabelIds?: LongList | undefined;
   /** Deprecated: The value of this field no longer has any effect. Targeting modes included by this config. A bid request must allow all the specified targeting modes. An unset value allows all bid requests to be sent, regardless of which targeting modes they allow. */
   allowedUserTargetingModes?: PretargetingConfigAllowedUserTargetingModesItemEnumList | undefined;
   /** Output only. The identifier that corresponds to this pretargeting config that helps buyers track and attribute their spend across their own arbitrary divisions. If a bid request matches more than one config, the buyer chooses which billing_id to attribute each of their bids. */
-  billingId?: string | undefined;
+  billingId?: bigint | undefined;
   /** The languages included in this config, represented by their language code. See https://developers.google.com/adwords/api/docs/appendix/languagecodes. */
   includedLanguages?: StringList | undefined;
   /** The targeted minimum viewability decile, ranging in values [0, 10]. A value of 5 means that the config will only match adslots for which we predict at least 50% viewability. Values > 10 will be rounded down to 10. An unset value or a value of 0 indicates that bid requests will be sent regardless of viewability. */
   minimumViewabilityDecile?: number | undefined;
   /** The mobile operating systems included in this config as defined in https://storage.googleapis.com/adx-rtb-dictionaries/mobile-os.csv */
-  includedMobileOperatingSystemIds?: StringList | undefined;
+  includedMobileOperatingSystemIds?: LongList | undefined;
   /** Targeting on a subset of publisher inventory. Publishers can either be targeted positively (bid requests will be sent only if the publisher is listed in the targeting dimension) or negatively (bid requests will be sent only if the publisher is not listed in the targeting dimension). A maximum of 10,000 publisher IDs can be targeted. Publisher IDs are found in [ads.txt](https://iabtechlab.com/ads-txt/) / [app-ads.txt](https://iabtechlab.com/app-ads-txt/) and in bid requests in the `BidRequest.publisher_id` field on the [Google RTB protocol](https://developers.google.com/authorized-buyers/rtb/downloads/realtime-bidding-proto) or the `BidRequest.site.publisher.id` / `BidRequest.app.publisher.id` field on the [OpenRTB protocol](https://developers.google.com/authorized-buyers/rtb/downloads/openrtb-adx-proto). Publisher IDs will be returned in the order that they were entered. */
   publisherTargeting?: StringTargetingDimension | undefined;
   /** Output only. Name of the pretargeting config that must follow the pattern `bidders/{bidder_account_id}/pretargetingConfigs/{config_id}` */
@@ -317,7 +318,7 @@ export interface MediaFile {
   /** The MIME type of this media file. Can be used to filter the response of the creatives.list method. */
   mimeType?: MediaFileMimeTypeEnum | (string & {}) | undefined;
   /** Bitrate of the video file, in Kbps. Can be used to filter the response of the creatives.list method. */
-  bitrate?: string | undefined;
+  bitrate?: bigint | undefined;
 }
 export type MediaFileList = Array<MediaFile>;
 /** Video metadata for a creative. */
@@ -453,11 +454,11 @@ export interface HtmlContent {
 /** Detected advertiser and brand information. */
 export interface AdvertiserAndBrand {
   /** See https://storage.googleapis.com/adx-rtb-dictionaries/advertisers.txt for the list of possible values. Can be used to filter the response of the creatives.list method. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Advertiser name. Can be used to filter the response of the creatives.list method. */
   advertiserName?: string | undefined;
   /** Detected brand ID or zero if no brand has been detected. See https://storage.googleapis.com/adx-rtb-dictionaries/brands.txt for the list of possible values. Can be used to filter the response of the creatives.list method. */
-  brandId?: string | undefined;
+  brandId?: bigint | undefined;
   /** Brand name. Can be used to filter the response of the creatives.list method. */
   brandName?: string | undefined;
 }
@@ -614,9 +615,9 @@ export interface AdTechnologyProviders {
   /** Domains of detected unidentified ad technology providers (if any). You must ensure that the creatives used in bids placed for inventory that will serve to EEA or UK users does not contain unidentified ad technology providers. Google reserves the right to filter non-compliant bids. */
   unidentifiedProviderDomains?: StringList | undefined;
   /** The detected IAB Global Vendor List (GVL) IDs for this creative. See the IAB Global Vendor List at https://vendor-list.consensu.org/v2/vendor-list.json for details about the vendors. */
-  detectedGvlIds?: StringList | undefined;
+  detectedGvlIds?: LongList | undefined;
   /** The detected [Google Ad Tech Providers (ATP)](https://support.google.com/admanager/answer/9012903) for this creative. See https://storage.googleapis.com/adx-rtb-dictionaries/providers.csv for mapping of provider ID to provided name, a privacy policy URL, and a list of domains which can be attributed to the provider. */
-  detectedProviderIds?: StringList | undefined;
+  detectedProviderIds?: LongList | undefined;
 }
 export type CreativeServingDecisionDetectedAttributesItemEnum =
   | "ATTRIBUTE_UNSPECIFIED"
@@ -713,7 +714,7 @@ export interface Creative {
   /** Output only. IDs of all of the deals with which this creative has been used in bidding. Can be used to filter the response of the creatives.list method. */
   dealIds?: StringList | undefined;
   /** Output only. ID of the buyer account that this creative is owned by. Can be used to filter the response of the creatives.list method with equality and inequality check. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Buyer-specific creative ID that references this creative in bid responses. This field is Ignored in update operations. Can be used to filter the response of the creatives.list method. The maximum length of the creative ID is 128 bytes. */
   creativeId?: string | undefined;
   /** All declared attributes for the ads that may be shown from this creative. Can be used to filter the response of the creatives.list method. If the `excluded_attribute` field of a [bid request](https://developers.google.com/authorized-buyers/rtb/downloads/realtime-bidding-proto") contains one of the attributes that were declared or detected for a given creative, and a bid is submitted with that creative, the bid will be filtered before the auction. */
@@ -733,7 +734,7 @@ export interface Creative {
   /** Output only. The last update timestamp of the creative through the API. */
   apiUpdateTime?: string | undefined;
   /** The agency ID for this creative. */
-  agencyId?: string | undefined;
+  agencyId?: bigint | undefined;
   /** The set of URLs to be called to record an impression. */
   impressionTrackingUrls?: StringList | undefined;
   /** A native creative. */
@@ -901,7 +902,7 @@ export type UserListStatusEnum = "STATUS_UNSPECIFIED" | "OPEN" | "CLOSED";
 /** Represents an Authorized Buyers user list. Authorized Buyers can create/update/list user lists. Once a user list is created in the system, Authorized Buyers can add users to the user list using the bulk uploader API. Alternatively, users can be added by hosting a tag on the advertiser's page. */
 export interface UserList {
   /** Required. The number of days a user's cookie stays on the user list. The field must be between 0 and 540 inclusive. */
-  membershipDurationDays?: string | undefined;
+  membershipDurationDays?: bigint | undefined;
   /** The description for the user list. */
   description?: string | undefined;
   /** Output only. Name of the user list that must follow the pattern `buyers/{buyer}/userLists/{user_list}`, where `{buyer}` represents the account ID of the buyer who owns the user list. For a bidder accessing user lists on behalf of a child seat buyer, `{buyer}` represents the account ID of the child seat buyer. `{user_list}` is an int64 identifier assigned by Google to uniquely identify a user list. */
@@ -986,7 +987,7 @@ export interface Endpoint {
   /** The trading location that bid requests should be sent from. See https://developers.google.com/authorized-buyers/rtb/peer-guide#trading-locations for further information. */
   tradingLocation?: EndpointTradingLocationEnum | (string & {}) | undefined;
   /** The maximum number of queries per second allowed to be sent to this server. */
-  maximumQps?: string | undefined;
+  maximumQps?: bigint | undefined;
 }
 export interface GetBiddersPretargetingConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1011,11 +1012,11 @@ export interface Buyer {
   /** Output only. Name of the buyer resource that must follow the pattern `buyers/{buyerAccountId}`, where `{buyerAccountId}` is the account ID of the buyer account whose information is to be received. One can get their account ID on the Authorized Buyers or Open Bidding UI, or by contacting their Google account manager. */
   name?: string | undefined;
   /** Output only. The maximum number of active creatives that this buyer can have. */
-  maximumActiveCreativeCount?: string | undefined;
+  maximumActiveCreativeCount?: bigint | undefined;
   /** Output only. The diplay name associated with this buyer account, as visible to sellers. */
   displayName?: string | undefined;
   /** Output only. The number of creatives that this buyer submitted through the API or bid with in the last 30 days. This is counted against the maximum number of active creatives. */
-  activeCreativeCount?: string | undefined;
+  activeCreativeCount?: bigint | undefined;
   /** Output only. The name of the bidder resource that is responsible for receiving bidding traffic for this account. The bidder name must follow the pattern `bidders/{bidderAccountId}`, where `{bidderAccountId}` is the account ID of the bidder receiving traffic for this buyer. */
   bidder?: string | undefined;
   /** Output only. A list of billing IDs associated with this account. These IDs appear on: 1. A bid request, to signal which buyers are eligible to bid on a given opportunity, and which pretargeting configurations were matched for each eligible buyer. 2. The bid response, to attribute a winning impression to a specific account for billing, reporting, policy and publisher block enforcement. */
@@ -2335,7 +2336,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          membershipDurationDays: S.optional(S.String),
+          membershipDurationDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           name: S.optional(S.String),
           urlRestriction: S.optional(__S(193, __c6, 1)),
@@ -2479,7 +2480,7 @@ function __c14(j: number): any {
           bidProtocol: S.optional(S.String),
           url: S.optional(S.String),
           tradingLocation: S.optional(S.String),
-          maximumQps: S.optional(S.String),
+          maximumQps: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Endpoint" });
   }
@@ -2541,9 +2542,9 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          maximumActiveCreativeCount: S.optional(S.String),
+          maximumActiveCreativeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
-          activeCreativeCount: S.optional(S.String),
+          activeCreativeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           bidder: S.optional(S.String),
           billingIds: S.optional(__S(1440, __c45, 0)),
         }),
@@ -3111,6 +3112,8 @@ function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
+    case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
   }
 }
 function __c47(j: number): any {
@@ -3118,8 +3121,8 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          height: S.optional(S.String),
-          width: S.optional(S.String),
+          height: S.optional(S.BigInt.pipe(T.BigIntString())),
+          width: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreativeDimensions" });
     case 1:
@@ -3134,8 +3137,8 @@ function __c47(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          excludedIds: S.optional(__S(1440, __c45, 0)),
-          includedIds: S.optional(__S(1440, __c45, 0)),
+          excludedIds: S.optional(__S(1473, __c46, 1)),
+          includedIds: S.optional(__S(1473, __c46, 1)),
         }),
       ).annotate({ identifier: "NumericTargetingDimension" });
     case 4:
@@ -3150,20 +3153,20 @@ function __c47(j: number): any {
         S.Struct({
           includedUserIdTypes: S.optional(__S(1472, __c46, 0)),
           includedCreativeDimensions: S.optional(__S(1505, __c47, 1)),
-          invalidGeoIds: S.optional(__S(1440, __c45, 0)),
+          invalidGeoIds: S.optional(__S(1473, __c46, 1)),
           includedFormats: S.optional(__S(1472, __c46, 0)),
-          maximumQps: S.optional(S.String),
+          maximumQps: S.optional(S.BigInt.pipe(T.BigIntString())),
           includedPlatforms: S.optional(__S(1472, __c46, 0)),
           state: S.optional(S.String),
           interstitialTargeting: S.optional(S.String),
           webTargeting: S.optional(__S(1506, __c47, 2)),
           appTargeting: S.optional(__S(1508, __c47, 4)),
-          excludedContentLabelIds: S.optional(__S(1440, __c45, 0)),
+          excludedContentLabelIds: S.optional(__S(1473, __c46, 1)),
           allowedUserTargetingModes: S.optional(__S(1472, __c46, 0)),
-          billingId: S.optional(S.String),
+          billingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           includedLanguages: S.optional(__S(1440, __c45, 0)),
           minimumViewabilityDecile: S.optional(S.Number),
-          includedMobileOperatingSystemIds: S.optional(__S(1440, __c45, 0)),
+          includedMobileOperatingSystemIds: S.optional(__S(1473, __c46, 1)),
           publisherTargeting: S.optional(__S(1506, __c47, 2)),
           name: S.optional(S.String),
           geoTargeting: S.optional(__S(1507, __c47, 3)),
@@ -3207,7 +3210,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mimeType: S.optional(S.String),
-          bitrate: S.optional(S.String),
+          bitrate: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MediaFile" });
     case 1:
@@ -3270,9 +3273,9 @@ function __c49(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           advertiserName: S.optional(S.String),
-          brandId: S.optional(S.String),
+          brandId: S.optional(S.BigInt.pipe(T.BigIntString())),
           brandName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdvertiserAndBrand" });
@@ -3386,8 +3389,8 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unidentifiedProviderDomains: S.optional(__S(1440, __c45, 0)),
-          detectedGvlIds: S.optional(__S(1440, __c45, 0)),
-          detectedProviderIds: S.optional(__S(1440, __c45, 0)),
+          detectedGvlIds: S.optional(__S(1473, __c46, 1)),
+          detectedProviderIds: S.optional(__S(1473, __c46, 1)),
         }),
       ).annotate({ identifier: "AdTechnologyProviders" });
     case 27:
@@ -3417,7 +3420,7 @@ function __c49(j: number): any {
         S.Struct({
           video: S.optional(__S(1571, __c49, 3)),
           dealIds: S.optional(__S(1440, __c45, 0)),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           creativeId: S.optional(S.String),
           declaredAttributes: S.optional(__S(1472, __c46, 0)),
           adChoicesDestinationUrl: S.optional(S.String),
@@ -3427,7 +3430,7 @@ function __c49(j: number): any {
           advertiserName: S.optional(S.String),
           creativeFormat: S.optional(S.String),
           apiUpdateTime: S.optional(S.String),
-          agencyId: S.optional(S.String),
+          agencyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           impressionTrackingUrls: S.optional(__S(1440, __c45, 0)),
           native: S.optional(__S(1573, __c49, 5)),
           declaredVendorIds: S.optional(__S(1574, __c49, 6)),

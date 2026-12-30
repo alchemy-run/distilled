@@ -148,7 +148,7 @@ export interface CollectProjectsLocationsCatalogsEventStoresUserEventsRequest {
   /** Optional. The url including cgi-parameters but excluding the hash fragment. The URL must be truncated to 1.5K bytes to conservatively be under the 2K bytes. This is often more useful than the referer url, because many browsers only send the domain for 3rd party requests. */
   uri?: string | undefined;
   /** Optional. The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -196,7 +196,7 @@ export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPr
 /** ProductCatalogItem captures item metadata specific to retail products. */
 export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItem {
   /** Optional. The available quantity of the item. */
-  availableQuantity?: string | undefined;
+  availableQuantity?: bigint | undefined;
   /** Optional. A map to pass the costs associated with the product. For example: {"manufacturing": 45.5} The profit of selling this item is computed like so: * If 'exactPrice' is provided, profit = displayPrice - sum(costs) * If 'priceRange' is provided, profit = minPrice - sum(costs) */
   costs?: DoubleMap | undefined;
   /** Optional. Product images for the catalog item. */
@@ -2018,7 +2018,7 @@ function __c24(j: number): any {
           userEvent: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           uri: S.optional(S.String.pipe(T.Query())),
-          ets: S.optional(S.String.pipe(T.Query())),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2149,7 +2149,7 @@ function __c30(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          availableQuantity: S.optional(S.String),
+          availableQuantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           costs: S.optional(__S(464, __c29, 0)),
           images: S.optional(__S(481, __c30, 1)),
           stockState: S.optional(S.String),

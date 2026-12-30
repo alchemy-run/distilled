@@ -246,17 +246,22 @@ const stringEncode = (value: unknown): unknown =>
 const bigIntOf = (ast: AST.AST): BigIntCodec | undefined =>
   (getAnn(ast, bigIntSymbol) ?? getAnn(resolveNode(ast), bigIntSymbol)) as BigIntCodec | undefined;
 
+const bigInts = /*@__PURE__*/ new WeakMap<AST.AST, BigIntCodec | null>();
+
 /**
  * The codec of a 64-bit integer a value of the type `root` can hold, or
  * `undefined`. One that parses the body itself wins over one that doesn't.
  */
 export const bigIntsBelow = (root: AST.AST): BigIntCodec | undefined => {
+  const cached = bigInts.get(root);
+  if (cached !== undefined) return cached ?? undefined;
   let found: BigIntCodec | undefined;
   someBelow(root, (ast) => {
     const codec = bigIntOf(ast);
     found = codec ?? found;
     return codec?.parse !== undefined;
   });
+  bigInts.set(root, found ?? null);
   return found;
 };
 
@@ -548,7 +553,9 @@ const walkKeys = (
       const v = (value as Record<string, unknown>)[from];
       if (v === undefined) {
         if (direction === "decode" && hasDecodingDefault(type)) {
-          out[to] = decodingDefaultOf(type.decodingDefault);
+          const value = decodingDefaultOf(type.decodingDefault);
+          // The default is in its JSON form: `"0"` for a 64-bit integer.
+          out[to] = bigInts === true ? (bigIntOf(type)?.decode(value) ?? value) : value;
         }
         continue;
       }

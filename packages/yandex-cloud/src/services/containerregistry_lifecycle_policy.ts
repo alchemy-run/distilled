@@ -40,7 +40,7 @@ export interface LifecycleRule {
   /** Tag for applying the rule to Docker images without tags. */
   untagged?: boolean | undefined;
   /** Number of Docker images (falling under the specified filter by tags) that must be left, even if the expire_period has already expired. */
-  retainedTop?: string | undefined;
+  retainedTop?: bigint | undefined;
 }
 export type LifecycleRuleList = Array<LifecycleRule>;
 export interface CreateLifecyclePolicyRequest {
@@ -121,7 +121,7 @@ export interface GetDryRunResultResponse {
   /** Time of the getting result. */
   runAt?: string | undefined;
   /** Count of affected images. */
-  affectedImagesCount: string;
+  affectedImagesCount: bigint;
 }
 export interface GetLifecyclePolicyRequest {
   /** ID of the lifecycle policy. */
@@ -147,7 +147,7 @@ export interface ListDryRunResultAffectedImagesRequest {
   /** ID of the dry run result of the lifecycle policy */
   dryRunLifecyclePolicyResultId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDryRunLifecyclePolicyResultAffectedImagesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDryRunLifecyclePolicyResultAffectedImagesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters affected images listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [LifecyclePolicy.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -163,7 +163,7 @@ export interface Blob {
   /** Content-addressable identifier of the blob. */
   digest: string;
   /** Size of the blob, specified in bytes. */
-  size: string;
+  size: bigint;
   /** List of blob urls. */
   urls: StringList;
 }
@@ -177,7 +177,7 @@ export interface Image {
   /** Content-addressable identifier of the Docker image. */
   digest: string;
   /** Compressed size of the Docker image, specified in bytes. */
-  compressedSize: string;
+  compressedSize: bigint;
   /** Configuration of the Docker image. */
   config?: Blob | undefined;
   /** Layers of the Docker image. */
@@ -198,7 +198,7 @@ export interface ListDryRunResultsRequest {
   /** ID of the lifecycle policy. */
   lifecyclePolicyId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDryRunLifecyclePolicyResultsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDryRunLifecyclePolicyResultsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters dry run results listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [LifecyclePolicy.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -214,7 +214,7 @@ export interface DryRunLifecyclePolicyResult {
   /** Time of the getting result. */
   runAt?: string | undefined;
   /** Count of affected images. */
-  affectedImagesCount: string;
+  affectedImagesCount: bigint;
 }
 export type DryRunLifecyclePolicyResultList = Array<DryRunLifecyclePolicyResult>;
 export interface ListDryRunResultsResponse {
@@ -229,7 +229,7 @@ export interface ListLifecyclePoliciesRequest {
   /** Repository of the lifecycle policy. */
   repositoryId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListLifecyclePoliciesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListLifecyclePoliciesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters lifecycle policy resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [LifecyclePolicy.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -569,7 +569,9 @@ function __c2(j: number): any {
           expirePeriod: S.optional(S.String),
           tagRegexp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           untagged: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          retainedTop: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          retainedTop: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "LifecycleRule" });
     case 1:
@@ -618,7 +620,7 @@ function __c5(j: number): any {
           dryRunLifecyclePolicyResultId: S.String.pipe(S.withDecodingDefaultKey("")),
           lifecyclePolicyId: S.String.pipe(S.withDecodingDefaultKey("")),
           runAt: S.optional(S.String),
-          affectedImagesCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          affectedImagesCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetDryRunResultResponse" });
   }
@@ -662,7 +664,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dryRunLifecyclePolicyResultId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -682,7 +684,7 @@ function __c8(j: number): any {
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           digest: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           urls: __S(65, __c8, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Blob" });
@@ -694,7 +696,7 @@ function __c8(j: number): any {
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           digest: S.String.pipe(S.withDecodingDefaultKey("")),
-          compressedSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          compressedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           config: S.optional(__S(66, __c8, 2)),
           layers: __S(67, __c8, 3).pipe(S.withDecodingDefaultKey([])),
           tags: __S(65, __c8, 1).pipe(S.withDecodingDefaultKey([])),
@@ -718,7 +720,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lifecyclePolicyId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -749,7 +751,7 @@ function __c10(j: number): any {
         S.Struct({
           registryId: S.optional(S.String.pipe(T.Query())),
           repositoryId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),

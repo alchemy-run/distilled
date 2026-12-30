@@ -133,7 +133,7 @@ export interface PasswordPayloadSpecification {
   /** key of the entry to store generated password value */
   passwordKey?: Redacted.Redacted<string> | undefined;
   /** password length; by default, a reasonable length will be decided */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** whether at least one A..Z character is included in the password, true by default */
   includeUppercase?: boolean | undefined;
   /** whether at least one a..z character is included in the password, true by default */
@@ -298,7 +298,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -328,7 +328,7 @@ export interface ListOperationsRequest {
   /** ID of the secret to get operations for. */
   secretId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a [ListSecretOperationsRequest.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListSecretOperationsRequest.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -364,7 +364,7 @@ export interface ListSecretsRequest {
   /** ID of the folder to list secrets in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListSecretsRequest.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListSecretsRequest.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -403,7 +403,7 @@ export interface ListVersionsRequest {
   /** ID of the secret to list versions for. */
   secretId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListVersionsRequest.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListVersionsRequest.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -981,7 +981,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           secretId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1160,7 +1160,7 @@ function __c12(j: number): any {
           passwordKey: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
           ),
-          length: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           includeUppercase: S.optional(S.Boolean),
           includeLowercase: S.optional(S.Boolean),
           includeDigits: S.optional(S.Boolean),
@@ -1273,7 +1273,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1324,7 +1324,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           secretId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1352,7 +1352,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -278,7 +278,7 @@ export interface GoogleCloudVisionV1p2beta1Property {
   /** Value of the property. */
   value?: string | undefined;
   /** Value of numeric properties. */
-  uint64Value?: string | undefined;
+  uint64Value?: bigint | undefined;
 }
 export type GoogleCloudVisionV1p2beta1PropertyList = Array<GoogleCloudVisionV1p2beta1Property>;
 /** Set of detected entity features. */
@@ -1532,7 +1532,7 @@ function __c10(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
-          uint64Value: S.optional(S.String),
+          uint64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudVisionV1p2beta1Property" });
     case 3:

@@ -382,7 +382,7 @@ export interface Results {
   /** Output only. Generic artifacts uploaded to Artifact Registry at the end of the build. */
   genericArtifacts?: UploadedGenericArtifactList | undefined;
   /** Number of non-container artifacts uploaded to Cloud Storage. Only populated when artifacts are uploaded to Cloud Storage. */
-  numArtifacts?: string | undefined;
+  numArtifacts?: bigint | undefined;
   /** List of build step outputs, produced by builder images, in the order corresponding to build step indices. [Cloud Builders](https://cloud.google.com/cloud-build/docs/cloud-builders) can produce this output by writing to `$BUILDER_OUTPUT/output`. Only the first 50KB of data is stored. Note that the `$BUILDER_OUTPUT` variable is read-only and can't be substituted. */
   buildStepOutputs?: StringList | undefined;
   /** List of build step digests, in the order corresponding to build step indices. */
@@ -654,7 +654,7 @@ export interface StorageSourceManifest {
   /** Required. Cloud Storage bucket containing the source manifest (see [Bucket Name Requirements](https://cloud.google.com/storage/docs/bucket-naming#requirements)). */
   bucket?: string | undefined;
   /** Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 export type StorageSourceSourceFetcherEnum =
   | "SOURCE_FETCHER_UNSPECIFIED"
@@ -663,7 +663,7 @@ export type StorageSourceSourceFetcherEnum =
 /** Location of the source in an archive file in Cloud Storage. */
 export interface StorageSource {
   /** Optional. Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Optional. Option to specify the tool to fetch the source file for the build. */
   sourceFetcher?: StorageSourceSourceFetcherEnum | (string & {}) | undefined;
   /** Cloud Storage bucket containing the source (see [Bucket Name Requirements](https://cloud.google.com/storage/docs/bucket-naming#requirements)). */
@@ -721,7 +721,7 @@ export interface GitSourceDependency {
   /** Required. Where should the files be placed on the worker. */
   destPath?: string | undefined;
   /** Optional. How much history should be fetched for the build (default 1, -1 for all history). */
-  depth?: string | undefined;
+  depth?: bigint | undefined;
 }
 /** Represents a generic artifact as a build dependency. */
 export interface GenericArtifactDependency {
@@ -853,7 +853,7 @@ export interface BuildOptions {
   /** Optional. Specification for execution on a `WorkerPool`. See [running builds in a private pool](https://cloud.google.com/build/docs/private-pools/run-builds-in-private-pool) for more information. */
   pool?: PoolOption | undefined;
   /** Requested disk size for the VM that runs the build. Note that this is *NOT* "disk free"; some of the space will be used by the operating system and build utilities. Also note that this is the minimum disk size that will be allocated for the build -- the build may run with a larger disk than requested. At present, the maximum disk size is 4000GB; builds that request more than the maximum are rejected with an error. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
   /** Output only. Worker release resolved from the release channel. */
   resolvedWorkerRelease?: string | undefined;
   /** A list of global environment variable definitions that will exist for all build steps in this build. If a variable is defined in both globally and in a build step, the variable will use the build step value. The elements are of the form "KEY=VALUE" for the environment variable "KEY" being given the value "VALUE". */
@@ -1012,7 +1012,7 @@ export interface GitHubEnterpriseConfig {
   /** Optional. Names of secrets in Secret Manager. */
   secrets?: GitHubEnterpriseSecrets | undefined;
   /** Required. The GitHub app id of the Cloud Build app on the GitHub Enterprise server. */
-  appId?: string | undefined;
+  appId?: bigint | undefined;
   /** Identifier. The full resource name for the GitHubEnterpriseConfig For example: "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}" */
   name?: string | undefined;
   /** The key that should be attached to webhook calls to the ReceiveWebhook endpoint. */
@@ -1197,7 +1197,7 @@ export interface BitbucketServerTriggerConfig {
 /** GitHubEventsConfig describes the configuration of a trigger that creates a build whenever a GitHub event is received. */
 export interface GitHubEventsConfig {
   /** The installationID that emits the GitHub event. */
-  installationId?: string | undefined;
+  installationId?: bigint | undefined;
   /** filter to match changes in pull requests. */
   pullRequest?: PullRequestFilter | undefined;
   /** Owner of the repository. For example: The owner for https://github.com/googlecloudplatform/cloud-builders is "googlecloudplatform". */
@@ -1361,7 +1361,7 @@ export interface WorkerConfig {
   /** Optional. Enable nested virtualization on the worker, if supported by the machine type. By default, nested virtualization is disabled. */
   enableNestedVirtualization?: boolean | undefined;
   /** Size of the disk attached to the worker, in GB. See [Worker pool config file](https://cloud.google.com/build/docs/private-pools/worker-pool-config-file-schema). Specify a value of up to 4000. If `0` is specified, Cloud Build will use a standard disk size. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
 }
 export type NetworkConfigEgressOptionEnum =
   | "EGRESS_OPTION_UNSPECIFIED"
@@ -3228,7 +3228,7 @@ function __c3(j: number): any {
           sslCa: S.optional(S.String),
           createTime: S.optional(S.String),
           secrets: S.optional(__S(96, __c3, 0)),
-          appId: S.optional(S.String),
+          appId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           webhookKey: S.optional(S.String),
         }),
@@ -3418,7 +3418,7 @@ function __c9(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          installationId: S.optional(S.String),
+          installationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           pullRequest: S.optional(__S(290, __c9, 2)),
           owner: S.optional(S.String),
           name: S.optional(S.String),
@@ -3520,7 +3520,7 @@ function __c11(j: number): any {
           machineType: S.optional(S.String),
           rankedMachineSeries: S.optional(__S(2304, __c72, 0)),
           enableNestedVirtualization: S.optional(S.Boolean),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "WorkerConfig" });
     case 2:
@@ -4863,7 +4863,7 @@ function __c74(j: number): any {
           mavenArtifacts: S.optional(__S(2380, __c74, 12)),
           buildStepResults: S.optional(__S(2382, __c74, 14)),
           genericArtifacts: S.optional(__S(2385, __c74, 17)),
-          numArtifacts: S.optional(S.String),
+          numArtifacts: S.optional(S.BigInt.pipe(T.BigIntString())),
           buildStepOutputs: S.optional(__S(2386, __c74, 18)),
           buildStepImages: S.optional(__S(2386, __c74, 18)),
           artifactTiming: S.optional(__S(2371, __c74, 3)),
@@ -5073,13 +5073,13 @@ function __c75(j: number): any {
         S.Struct({
           object: S.optional(S.String),
           bucket: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StorageSourceManifest" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           sourceFetcher: S.optional(S.String),
           bucket: S.optional(S.String),
           object: S.optional(S.String),
@@ -5118,7 +5118,7 @@ function __c75(j: number): any {
           repository: S.optional(__S(2425, __c75, 25)),
           fetchTags: S.optional(S.Boolean),
           destPath: S.optional(S.String),
-          depth: S.optional(S.String),
+          depth: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GitSourceDependency" });
     case 27:
@@ -5203,7 +5203,7 @@ function __c76(j: number): any {
         S.Struct({
           requestedVerifyOption: S.optional(S.String),
           pool: S.optional(__S(2436, __c76, 4)),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           resolvedWorkerRelease: S.optional(S.String),
           env: S.optional(__S(2386, __c74, 18)),
           dynamicSubstitutions: S.optional(S.Boolean),

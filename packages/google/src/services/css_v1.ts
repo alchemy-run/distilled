@@ -123,9 +123,9 @@ export interface AccountLabel {
   /** The description of this label. */
   description?: string | undefined;
   /** Output only. The ID of the label. */
-  labelId?: string | undefined;
+  labelId?: bigint | undefined;
   /** Output only. The ID of account this label belongs to. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Output only. The type of this label. */
   labelType?: AccountLabelLabelTypeEnum | (string & {}) | undefined;
   /** The display name of this label. */
@@ -143,7 +143,7 @@ export interface DeleteAccountsCssProductInputsRequest {
   /** Required. The name of the CSS product input resource to delete. Format: accounts/{account}/cssProductInputs/{css_product_input}, where the last section `css_product_input` consists of 3 parts: contentLanguage~feedLabel~offerId. Example: accounts/123/cssProductInputs/de~DE~rawProvidedId123 */
   name: string;
   /** The Content API Supplemental Feed ID. The field must not be set if the action applies to a primary feed. If the field is set, then product action applies to a supplemental feed instead of primary Content API feed. */
-  supplementalFeedId?: string | undefined;
+  supplementalFeedId?: bigint | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -161,7 +161,7 @@ export interface GetAccountsRequest {
   /** Optional. Only required when retrieving MC account information. The CSS domain that is the parent resource of the MC account. Format: accounts/{account} */
   parent?: string | undefined;
 }
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 export type AccountAccountTypeEnum =
   | "ACCOUNT_TYPE_UNSPECIFIED"
   | "CSS_GROUP"
@@ -175,7 +175,7 @@ export type AccountAccountTypeEnum =
 /** Information about CSS/MC account. */
 export interface Account {
   /** Automatically created label IDs assigned to the MC account by CSS Center. */
-  automaticLabelIds?: StringList | undefined;
+  automaticLabelIds?: LongList | undefined;
   /** Output only. Immutable. The CSS/MC account's full name. */
   fullName?: string | undefined;
   /** The CSS/MC account's parent resource. CSS group for CSS domains; CSS domain for MC accounts. Returned only if the user has access to the parent account. Note: For MC sub-accounts, this is also the CSS domain that is the parent resource of the MCA account, since we are effectively flattening the hierarchy." */
@@ -187,7 +187,7 @@ export interface Account {
   /** Output only. The type of this account. */
   accountType?: AccountAccountTypeEnum | undefined;
   /** Manually created label IDs assigned to the CSS/MC account by a CSS parent account. */
-  labelIds?: StringList | undefined;
+  labelIds?: LongList | undefined;
   /** Output only. Immutable. The CSS/MC account's homepage. */
   homepageUri?: string | undefined;
 }
@@ -204,6 +204,7 @@ export interface ProductDimension {
   /** Required. The dimension units. Acceptable values are: * "`in`" * "`cm`" */
   unit?: string | undefined;
 }
+export type StringList = Array<string>;
 /** The weight of the product. */
 export interface ProductWeight {
   /** Required. The weight unit. Acceptable values are: * "`g`" * "`kg`" * "`oz`" * "`lb`" */
@@ -214,7 +215,7 @@ export interface ProductWeight {
 /** The price represented as a number and currency. */
 export interface Price {
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
   currencyCode?: string | undefined;
 }
@@ -223,7 +224,7 @@ export interface HeadlineOfferInstallment {
   /** The amount the buyer has to pay per month. */
   amount?: Price | undefined;
   /** The number of installments the buyer has to pay. */
-  months?: string | undefined;
+  months?: bigint | undefined;
   /** The up-front down payment amount the buyer has to pay. */
   downpayment?: Price | undefined;
 }
@@ -258,7 +259,7 @@ export interface HeadlineOfferSubscriptionCost {
   /** The amount the buyer has to pay per subscription period. */
   amount?: Price | undefined;
   /** The number of subscription periods the buyer has to pay. */
-  periodLength?: string | undefined;
+  periodLength?: bigint | undefined;
 }
 /** Attributes for CSS Product. */
 export interface Attributes {
@@ -281,7 +282,7 @@ export interface Attributes {
   /** URL of an image of the item. */
   imageLink?: string | undefined;
   /** Minimum rating score of the product. Required if `rating` is provided. */
-  minRating?: string | undefined;
+  minRating?: bigint | undefined;
   /** The weight of the product in the units provided. The value must be between 0 (exclusive) and 2000 (inclusive). */
   productWeight?: ProductWeight | undefined;
   /** The cut of the item. It can be used to represent combined size types for apparel items. Maximum two of size types can be provided (see [size type](https://support.google.com/merchants/answer/6324497). */
@@ -289,7 +290,7 @@ export interface Attributes {
   /** Target age group of the item. */
   ageGroup?: string | undefined;
   /** Number of reviews of the product. Required if `rating` is provided. */
-  reviewCount?: string | undefined;
+  reviewCount?: bigint | undefined;
   /** Categories of the item (formatted as in [products data specification](https://support.google.com/merchants/answer/6324406)). */
   productTypes?: StringList | undefined;
   /** Mobile Link to the headline offer. */
@@ -303,13 +304,13 @@ export interface Attributes {
   /** Average rating score of the product. The value must be within the range of [`min_rating`, `max_rating`], inclusive. When displayed on the product page, this rating is normalized to a scale of [1, 5] with one decimal place. If provided, `review_count`, `min_rating`, and `max_rating` are also required. */
   rating?: number | undefined;
   /** The number of identical products in a merchant-defined multipack. */
-  multipack?: string | undefined;
+  multipack?: bigint | undefined;
   /** URL for the mobile-optimized version of the Product Detail Page of the CSS. */
   cppMobileLink?: string | undefined;
   /** Title of the item. */
   title?: string | undefined;
   /** Maximum rating score of the product. Required if `rating` is provided. */
-  maxRating?: string | undefined;
+  maxRating?: bigint | undefined;
   /** The length of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
   productLength?: ProductDimension | undefined;
   /** The material of which the item is made. */
@@ -341,7 +342,7 @@ export interface Attributes {
   /** Google's category of the item (see [Google product taxonomy](https://support.google.com/merchants/answer/1705911)). When querying products, this field will contain the user provided value. There is currently no way to get back the auto assigned google product categories through the API. */
   googleProductCategory?: string | undefined;
   /** The number of CSS Products. */
-  numberOfOffers?: string | undefined;
+  numberOfOffers?: bigint | undefined;
   /** Low Price of the CSS Product. */
   lowPrice?: Price | undefined;
   /** Custom label 1 for custom grouping of items in a Shopping campaign. */
@@ -468,7 +469,7 @@ export interface InsertAccountsCssProductInputsRequest extends CssProductInput {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. DEPRECATED. Feed id is not required for CSS Products. The primary or supplemental feed id. If CSS Product already exists and feed id provided is different, then the CSS Product will be moved to a new feed. Note: For now, CSSs do not need to provide feed ids as we create feeds on the fly. We do not have supplemental feed support for CSS Products yet. */
-  feedId?: string | undefined;
+  feedId?: bigint | undefined;
   /** Required. The account where this CSS Product will be inserted. Format: accounts/{account} */
   parent: string;
 }
@@ -535,13 +536,13 @@ export interface QuotaGroup {
   /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Example: `accounts/12345678/quotas/css-products-insert` Note: The {group} part is not guaranteed to follow a specific pattern. */
   name?: string | undefined;
   /** Output only. The maximum number of calls allowed per minute for the group. */
-  quotaMinuteLimit?: string | undefined;
+  quotaMinuteLimit?: bigint | undefined;
   /** Output only. The maximum number of calls allowed per day for the group. */
-  quotaLimit?: string | undefined;
+  quotaLimit?: bigint | undefined;
   /** Output only. List of all methods group quota applies to. */
   methodDetails?: MethodDetailsList | undefined;
   /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
-  quotaUsage?: string | undefined;
+  quotaUsage?: bigint | undefined;
 }
 export type QuotaGroupList = Array<QuotaGroup>;
 /** Response message for the ListMethodGroups method. */
@@ -557,7 +558,7 @@ export interface ListChildAccountsAccountsRequest {
   /** Optional. A page token, received from a previous `ListChildAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListChildAccounts` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** If set, only the MC accounts with the given label ID will be returned. */
-  labelId?: string | undefined;
+  labelId?: bigint | undefined;
   /** Required. The parent account. Must be a CSS group or domain. Format: accounts/{account} */
   parent: string;
   /** If set, only the MC accounts with the given name (case sensitive) will be returned. */
@@ -592,7 +593,7 @@ export interface UpdateAccountLabelsRequest {
   /** Optional. Only required when updating MC account labels. The CSS domain that is the parent resource of the MC account. Format: accounts/{account} */
   parent?: string | undefined;
   /** The list of label IDs to overwrite the existing account label IDs. If the list is empty, all currently assigned label IDs will be deleted. */
-  labelIds?: StringList | undefined;
+  labelIds?: LongList | undefined;
 }
 export interface UpdateLabelsAccountsRequest extends UpdateAccountLabelsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -671,7 +672,7 @@ export const getAccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<GetAccountsRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<Account>,
+  output: __S(209, __c13, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -688,8 +689,8 @@ export const getAccountsCssProducts: API.OperationMethod<
   GetAccountsCssProductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetAccountsCssProductsRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<CssProduct>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetAccountsCssProductsRequest>,
+  output: __S(245, __c15, 5) as any as S.Schema<CssProduct>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -711,8 +712,8 @@ export const insertAccountsCssProductInputs: API.OperationMethod<
   InsertAccountsCssProductInputsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<InsertAccountsCssProductInputsRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<CssProductInput>,
+  input: __S(272, __c17, 0) as any as S.Schema<InsertAccountsCssProductInputsRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<CssProductInput>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -816,7 +817,7 @@ export const patchAccountsCssProductInputs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<PatchAccountsCssProductInputsRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<CssProductInput>,
+  output: __S(288, __c18, 0) as any as S.Schema<CssProductInput>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -854,7 +855,7 @@ export const updateLabelsAccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(97, __c6, 1) as any as S.Schema<UpdateLabelsAccountsRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<Account>,
+  output: __S(209, __c13, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -883,7 +884,7 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsCssProductsRequest" });
     case 1:
-      return S.Array(__S(261, __c16, 5));
+      return S.Array(__S(245, __c15, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -953,10 +954,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          quotaMinuteLimit: S.optional(S.String),
-          quotaLimit: S.optional(S.String),
+          quotaMinuteLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          quotaLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           methodDetails: S.optional(__S(34, __c2, 2)),
-          quotaUsage: S.optional(S.String),
+          quotaUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QuotaGroup" });
     case 4:
@@ -977,7 +978,7 @@ function __c3(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          labelId: S.optional(S.String.pipe(T.Query())),
+          labelId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           fullName: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -990,7 +991,7 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListChildAccountsAccountsRequest" });
     case 1:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(209, __c13, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1005,7 +1006,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(304, __c19, 0),
+          __S(288, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1039,7 +1040,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.optional(S.String),
-          labelIds: S.optional(__S(224, __c14, 0)),
+          labelIds: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "UpdateAccountLabelsRequest" });
     case 1:
@@ -1087,8 +1088,8 @@ function __c8(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           description: S.optional(S.String),
-          labelId: S.optional(S.String),
-          accountId: S.optional(S.String),
+          labelId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           labelType: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
@@ -1102,7 +1103,7 @@ function __c9(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          supplementalFeedId: S.optional(S.String.pipe(T.Query())),
+          supplementalFeedId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://css.googleapis.com/" }),
         ),
@@ -1145,27 +1146,23 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          automaticLabelIds: S.optional(__S(224, __c14, 0)),
+          automaticLabelIds: S.optional(__S(208, __c13, 0)),
           fullName: S.optional(S.String),
           parent: S.optional(S.String),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           accountType: S.optional(S.String),
-          labelIds: S.optional(__S(224, __c14, 0)),
+          labelIds: S.optional(__S(208, __c13, 0)),
           homepageUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Account" });
   }
 }
 function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1178,26 +1175,26 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetAccountsCssProductsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           destination: S.optional(S.String),
-          pendingCountries: S.optional(__S(224, __c14, 0)),
-          disapprovedCountries: S.optional(__S(224, __c14, 0)),
-          approvedCountries: S.optional(__S(224, __c14, 0)),
+          pendingCountries: S.optional(__S(257, __c16, 1)),
+          disapprovedCountries: S.optional(__S(257, __c16, 1)),
+          approvedCountries: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "DestinationStatus" });
     case 1:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(240, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           attribute: S.optional(S.String),
           resolution: S.optional(S.String),
           servability: S.optional(S.String),
-          applicableCountries: S.optional(__S(224, __c14, 0)),
+          applicableCountries: S.optional(__S(257, __c16, 1)),
           detail: S.optional(S.String),
           documentation: S.optional(S.String),
           destination: S.optional(S.String),
@@ -1206,32 +1203,32 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "ItemLevelIssue" });
     case 3:
-      return S.Array(__S(258, __c16, 2));
+      return S.Array(__S(242, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           googleExpirationDate: S.optional(S.String),
           lastUpdateDate: S.optional(S.String),
-          destinationStatuses: S.optional(__S(257, __c16, 1)),
+          destinationStatuses: S.optional(__S(241, __c15, 1)),
           creationDate: S.optional(S.String),
-          itemLevelIssues: S.optional(__S(259, __c16, 3)),
+          itemLevelIssues: S.optional(__S(243, __c15, 3)),
         }),
       ).annotate({ identifier: "CssProductStatus" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(281, __c17, 9)),
-          customAttributes: S.optional(__S(283, __c17, 11)),
+          attributes: S.optional(__S(266, __c16, 10)),
+          customAttributes: S.optional(__S(268, __c16, 12)),
           rawProvidedId: S.optional(S.String),
           contentLanguage: S.optional(S.String),
-          cssProductStatus: S.optional(__S(260, __c16, 4)),
+          cssProductStatus: S.optional(__S(244, __c15, 4)),
           name: S.optional(S.String),
           feedLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "CssProduct" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1241,28 +1238,30 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "ProductDimension" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ProductWeight" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          amountMicros: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Price" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(274, __c17, 2)),
-          months: S.optional(S.String),
-          downpayment: S.optional(__S(274, __c17, 2)),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Price" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.optional(__S(259, __c16, 3)),
+          months: S.optional(S.BigInt.pipe(T.BigIntString())),
+          downpayment: S.optional(__S(259, __c16, 3)),
         }),
       ).annotate({ identifier: "HeadlineOfferInstallment" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           authority: S.optional(S.String),
@@ -1270,9 +1269,9 @@ function __c17(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Certification" });
-    case 5:
-      return S.Array(__S(276, __c17, 4));
     case 6:
+      return S.Array(__S(261, __c16, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           attributeName: S.optional(S.String),
@@ -1280,96 +1279,96 @@ function __c17(j: number): any {
           attributeValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductDetail" });
-    case 7:
-      return S.Array(__S(278, __c17, 6));
     case 8:
+      return S.Array(__S(263, __c16, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           period: S.optional(S.String),
-          amount: S.optional(__S(274, __c17, 2)),
-          periodLength: S.optional(S.String),
+          amount: S.optional(__S(259, __c16, 3)),
+          periodLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HeadlineOfferSubscriptionCost" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           cppLink: S.optional(S.String),
           gtin: S.optional(S.String),
-          productWidth: S.optional(__S(272, __c17, 0)),
+          productWidth: S.optional(__S(256, __c16, 0)),
           adult: S.optional(S.Boolean),
           customLabel0: S.optional(S.String),
           headlineOfferCondition: S.optional(S.String),
-          productHighlights: S.optional(__S(224, __c14, 0)),
+          productHighlights: S.optional(__S(257, __c16, 1)),
           customLabel4: S.optional(S.String),
           imageLink: S.optional(S.String),
-          minRating: S.optional(S.String),
-          productWeight: S.optional(__S(273, __c17, 1)),
-          sizeTypes: S.optional(__S(224, __c14, 0)),
+          minRating: S.optional(S.BigInt.pipe(T.BigIntString())),
+          productWeight: S.optional(__S(258, __c16, 2)),
+          sizeTypes: S.optional(__S(257, __c16, 1)),
           ageGroup: S.optional(S.String),
-          reviewCount: S.optional(S.String),
-          productTypes: S.optional(__S(224, __c14, 0)),
+          reviewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          productTypes: S.optional(__S(257, __c16, 1)),
           headlineOfferMobileLink: S.optional(S.String),
           pause: S.optional(S.String),
           cppAdsRedirect: S.optional(S.String),
-          headlineOfferInstallment: S.optional(__S(275, __c17, 3)),
+          headlineOfferInstallment: S.optional(__S(260, __c16, 4)),
           rating: S.optional(S.Number),
-          multipack: S.optional(S.String),
+          multipack: S.optional(S.BigInt.pipe(T.BigIntString())),
           cppMobileLink: S.optional(S.String),
           title: S.optional(S.String),
-          maxRating: S.optional(S.String),
-          productLength: S.optional(__S(272, __c17, 0)),
+          maxRating: S.optional(S.BigInt.pipe(T.BigIntString())),
+          productLength: S.optional(__S(256, __c16, 0)),
           material: S.optional(S.String),
           brand: S.optional(S.String),
           mpn: S.optional(S.String),
           itemGroupId: S.optional(S.String),
           description: S.optional(S.String),
           pattern: S.optional(S.String),
-          certifications: S.optional(__S(277, __c17, 5)),
-          additionalImageLinks: S.optional(__S(224, __c14, 0)),
+          certifications: S.optional(__S(262, __c16, 6)),
+          additionalImageLinks: S.optional(__S(257, __c16, 1)),
           gender: S.optional(S.String),
           color: S.optional(S.String),
-          productDetails: S.optional(__S(279, __c17, 7)),
+          productDetails: S.optional(__S(264, __c16, 8)),
           customLabel2: S.optional(S.String),
           size: S.optional(S.String),
           googleProductCategory: S.optional(S.String),
-          numberOfOffers: S.optional(S.String),
-          lowPrice: S.optional(__S(274, __c17, 2)),
+          numberOfOffers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lowPrice: S.optional(__S(259, __c16, 3)),
           customLabel1: S.optional(S.String),
-          headlineOfferSubscriptionCost: S.optional(__S(280, __c17, 8)),
-          includedDestinations: S.optional(__S(224, __c14, 0)),
+          headlineOfferSubscriptionCost: S.optional(__S(265, __c16, 9)),
+          includedDestinations: S.optional(__S(257, __c16, 1)),
           expirationDate: S.optional(S.String),
-          headlineOfferPrice: S.optional(__S(274, __c17, 2)),
+          headlineOfferPrice: S.optional(__S(259, __c16, 3)),
           isBundle: S.optional(S.Boolean),
           headlineOfferLink: S.optional(S.String),
           sizeSystem: S.optional(S.String),
-          headlineOfferShippingPrice: S.optional(__S(274, __c17, 2)),
-          excludedDestinations: S.optional(__S(224, __c14, 0)),
+          headlineOfferShippingPrice: S.optional(__S(259, __c16, 3)),
+          excludedDestinations: S.optional(__S(257, __c16, 1)),
           customLabel3: S.optional(S.String),
-          highPrice: S.optional(__S(274, __c17, 2)),
-          productHeight: S.optional(__S(272, __c17, 0)),
+          highPrice: S.optional(__S(259, __c16, 3)),
+          productHeight: S.optional(__S(256, __c16, 0)),
         }),
       ).annotate({ identifier: "Attributes" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
-          groupValues: S.optional(S.suspend(() => __S(283, __c17, 11))),
+          groupValues: S.optional(S.suspend(() => __S(268, __c16, 12))),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomAttribute" });
-    case 11:
-      return S.Array(__S(282, __c17, 10));
+    case 12:
+      return S.Array(__S(267, __c16, 11));
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(304, __c19, 0),
+          __S(288, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            feedId: S.optional(S.String.pipe(T.Query())),
+            feedId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1382,17 +1381,17 @@ function __c18(j: number): any {
       ).annotate({ identifier: "InsertAccountsCssProductInputsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           freshnessTime: S.optional(S.String),
           feedLabel: S.optional(S.String),
-          customAttributes: S.optional(__S(283, __c17, 11)),
+          customAttributes: S.optional(__S(268, __c16, 12)),
           contentLanguage: S.optional(S.String),
           rawProvidedId: S.optional(S.String),
-          attributes: S.optional(__S(281, __c17, 9)),
+          attributes: S.optional(__S(266, __c16, 10)),
           name: S.optional(S.String),
           finalName: S.optional(S.String),
         }),

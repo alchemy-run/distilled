@@ -38,7 +38,7 @@ export interface PushRule {
 export type ScheduledRuleIntervalUnit = "INTERVAL_UNIT_UNSPECIFIED" | "DAYS" | (string & {});
 export interface ScheduledRule {
   /** Amount of time units for the scan interval. */
-  amount?: string | undefined;
+  amount?: bigint | undefined;
   /** Unit for the scan interval. */
   intervalUnit?: ScheduledRuleIntervalUnit | undefined;
   /** List of paths that are scanned with rule. Child paths are included into parent node. "*" - means all artifacts in registry */
@@ -360,7 +360,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          amount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           intervalUnit: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INTERVAL_UNIT_UNSPECIFIED"),
           ),

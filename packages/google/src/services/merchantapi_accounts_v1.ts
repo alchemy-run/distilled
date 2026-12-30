@@ -235,11 +235,11 @@ export interface AccountService {
   /** Output only. Information about the state of the service in terms of establishing it (e.g. is it pending approval or approved). */
   handshake?: Handshake | undefined;
 }
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** A list of geotargets that defines the region area. */
 export interface GeoTargetArea {
   /** Required. A non-empty list of [location IDs](https://developers.google.com/adwords/api/docs/appendix/geotargeting). They must all be of the same location type (for example, state). */
-  geotargetCriteriaIds?: StringList | undefined;
+  geotargetCriteriaIds?: LongList | undefined;
 }
 /** A range of postal codes that defines the region area. */
 export interface PostalCodeRange {
@@ -508,7 +508,7 @@ export interface CreateAccountsOmnichannelSettingsRequest extends OmnichannelSet
 /** The price represented as a number and currency. */
 export interface Price {
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
   currencyCode?: string | undefined;
 }
@@ -570,8 +570,9 @@ export interface Policy {
   /** Policy type. */
   type?: PolicyTypeEnum | (string & {}) | undefined;
   /** The number of days items can be returned after delivery, where one day is defined as 24 hours after the delivery timestamp. Required for `NUMBER_OF_DAYS_AFTER_DELIVERY` returns. */
-  days?: string | undefined;
+  days?: bigint | undefined;
 }
+export type StringList = Array<string>;
 /** [Online return policy](https://support.google.com/merchants/answer/10220642) object. This is currently used to represent return policies for ads and free listings programs. For more information, see [Manage your online return policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview). */
 export interface OnlineReturnPolicy {
   /** Optional. Immutable. This field represents the unique user-defined label of the return policy for the given country. It is important to note that the same label cannot be used in different return policies for the same country. If not given, policies will be automatically treated as the 'default' for the country. When using label, you are creating an exception policy in that country to assign a custom return policy to certain product groups, follow the instructions provided in the [Return policy label] (https://support.google.com/merchants/answer/9445425). The label can contain up to 50 characters. */
@@ -732,7 +733,7 @@ export interface ShippingBenefit {
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
@@ -768,7 +769,7 @@ export interface FixedRewardRule {
   /** Optional. The reward to be redeemed when the required points are met. Can be a fixed currency amount (e.g., $5.00 off) or a percentage discount (e.g., 15 for 15% off). */
   reward?: RedemptionReward | undefined;
   /** Optional. The number of points required to redeem the reward. */
-  requiredPoints?: string | undefined;
+  requiredPoints?: bigint | undefined;
 }
 /** Redemption rules for points redemption. */
 export interface PointsRedemptionBenefit {
@@ -795,7 +796,7 @@ export interface StructuredBenefit {
   /** Price benefit. */
   priceBenefit?: PriceBenefit | undefined;
   /** Optional. Merchant-provided identifier for the benefit rule. */
-  customId?: string | undefined;
+  customId?: bigint | undefined;
 }
 /** A benefit for a `LoyaltyProgramTier`. Each tier must have at least 1 benefit. */
 export interface TierBenefit {
@@ -840,7 +841,7 @@ export interface PlacedOrders {
   /** Optional. The cadence/frequency for placing these orders, if applicable. For example, orders placed per year. The field does not need to be set if the orders are lifetime orders. */
   frequency?: PlacedOrdersFrequencyEnum | (string & {}) | undefined;
   /** Required. Number of orders required. */
-  orderCount?: string | undefined;
+  orderCount?: bigint | undefined;
 }
 export type LoyaltyPointsFrequencyEnum =
   | "CALENDAR_PERIOD_UNSPECIFIED"
@@ -856,7 +857,7 @@ export interface LoyaltyPoints {
   /** Optional. The earning frequency of the points, for example per year, per month. The field does not need to be set if the points are total accumulated or lifetime points. */
   frequency?: LoyaltyPointsFrequencyEnum | (string & {}) | undefined;
   /** Required. Number of points required. */
-  pointAmount?: string | undefined;
+  pointAmount?: bigint | undefined;
 }
 /** The requirements to join a particular tier of a `LoyaltyProgram`. */
 export interface LoyaltyProgramTierRequirements {
@@ -971,7 +972,7 @@ export interface Account {
   /** Output only. Whether this is a test account. */
   testAccount?: boolean | undefined;
   /** Output only. The ID of the account. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Identifier. The resource name of the account. Format: `accounts/{account}` */
   name?: string | undefined;
   /** Optional. Whether this account contains adult content. */
@@ -1541,7 +1542,7 @@ export interface Address {
 /** A fulfillment warehouse, which stores and handles inventory. */
 export interface Warehouse {
   /** Required. The number of days it takes for this warehouse to pack up and ship an item. This is on the warehouse level, but can be overridden on the offer level based on the attributes of an item. */
-  handlingDays?: string | undefined;
+  handlingDays?: bigint | undefined;
   /** Required. The latest time of day that an order can be accepted and begin processing. Later orders will be processed in the next day. The time is based on the warehouse postal code. */
   cutoffTime?: WarehouseCutoffTime | undefined;
   /** Business days of the warehouse. If not set, will be Monday to Friday by default. */
@@ -1650,23 +1651,23 @@ export type DistanceUnitEnum = "UNIT_UNSPECIFIED" | "MILES" | "KILOMETERS";
 /** Maximum delivery radius. This is only required for the local delivery shipment type. */
 export interface Distance {
   /** Integer value of distance. */
-  value?: string | undefined;
+  value?: bigint | undefined;
   /** Unit can differ based on country, it is parameterized to include miles and kilometers. */
   unit?: DistanceUnitEnum | (string & {}) | undefined;
 }
 /** Time that local delivery ends for the day. */
 export interface LocalCutoffTime {
   /** Minute local delivery orders must be placed by to process the same day. */
-  minute?: string | undefined;
+  minute?: bigint | undefined;
   /** Hour local delivery orders must be placed by to process the same day. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** Configs related to local delivery ends for the day. */
 export interface CutoffConfig {
   /** Businesses can opt-out of showing n+1 day local delivery when they have a shipping service configured to n day local delivery. For example, if the shipping service defines same-day delivery, and it's past the cut-off, setting this field to `true` results in the calculated shipping service rate returning `NO_DELIVERY_POST_CUTOFF`. In the same example, setting this field to `false` results in the calculated shipping time being one day. This is only for local delivery. */
   noDeliveryPostCutoff?: boolean | undefined;
   /** Only valid with local delivery fulfillment. Represents cutoff time as the number of hours before store closing. Mutually exclusive with `local_cutoff_time`. */
-  storeCloseOffsetHours?: string | undefined;
+  storeCloseOffsetHours?: bigint | undefined;
   /** Time that local delivery ends for the day. */
   localCutoffTime?: LocalCutoffTime | undefined;
 }
@@ -1727,7 +1728,7 @@ export interface Weight {
   /** Required. The weight unit. Acceptable values are: kg and lb */
   unit?: WeightUnitEnum | (string & {}) | undefined;
   /** Required. The weight represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 kg = 1000000 micros). This field can also be set as infinity by setting to -1. This field only support -1 and positive value. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
 }
 export type WeightList = Array<Weight>;
 export type PriceList = Array<Price>;
@@ -1892,7 +1893,7 @@ export type GbpAccountTypeEnum = "TYPE_UNSPECIFIED" | "USER" | "BUSINESS_ACCOUNT
 /** Collection of information related to a Google Business Profile (GBP) account. For more information, see [Link a Google business profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile). */
 export interface GbpAccount {
   /** Number of listings under this account. */
-  listingCount?: string | undefined;
+  listingCount?: bigint | undefined;
   /** The type of the Business Profile. */
   type?: GbpAccountTypeEnum | undefined;
   /** Identifier. The resource name of the GBP account. Format: `accounts/{account}/gbpAccount/{gbp_account}` */
@@ -2356,8 +2357,8 @@ export const acceptTermsOfService: API.OperationMethod<
   AcceptTermsOfServiceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<AcceptTermsOfServiceRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<AcceptTermsOfServiceResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<AcceptTermsOfServiceRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<AcceptTermsOfServiceResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2379,8 +2380,8 @@ export const approveAccountsServices: API.OperationMethod<
   ApproveAccountsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ApproveAccountsServicesRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<AccountService>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ApproveAccountsServicesRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<AccountService>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2402,8 +2403,8 @@ export const batchCreateAccountsRegions: API.OperationMethod<
   BatchCreateAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2467, __c77, 3) as any as S.Schema<BatchCreateAccountsRegionsRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<BatchCreateRegionsResponse>,
+  input: __S(2499, __c78, 3) as any as S.Schema<BatchCreateAccountsRegionsRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<BatchCreateRegionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2426,7 +2427,7 @@ export const batchDeleteAccountsRegions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2946, __c92, 2) as any as S.Schema<BatchDeleteAccountsRegionsRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2449,7 +2450,7 @@ export const batchUpdateAccountsRegions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3331, __c104, 3) as any as S.Schema<BatchUpdateAccountsRegionsRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<BatchUpdateRegionsResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<BatchUpdateRegionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2513,7 +2514,7 @@ export const createAccountsOnlineReturnPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CreateAccountsOnlineReturnPoliciesRequest>,
-  output: __S(165, __c5, 5) as any as S.Schema<OnlineReturnPolicy>,
+  output: __S(197, __c6, 5) as any as S.Schema<OnlineReturnPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2535,8 +2536,8 @@ export const createAccountsProgramsCheckoutSettings: API.OperationMethod<
   CreateAccountsProgramsCheckoutSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateAccountsProgramsCheckoutSettingsRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<CheckoutSettings>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateAccountsProgramsCheckoutSettingsRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<CheckoutSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2558,8 +2559,8 @@ export const createAccountsProgramsLoyaltyPrograms: API.OperationMethod<
   CreateAccountsProgramsLoyaltyProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(257, __c8, 1) as any as S.Schema<CreateAccountsProgramsLoyaltyProgramsRequest>,
-  output: __S(308, __c9, 20) as any as S.Schema<AccountLoyaltyProgram>,
+  input: __S(289, __c9, 1) as any as S.Schema<CreateAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(340, __c10, 20) as any as S.Schema<AccountLoyaltyProgram>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2576,8 +2577,8 @@ export const createAccountsRegions: API.OperationMethod<
   CreateAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateAccountsRegionsRequest>,
-  output: __S(2566, __c80, 6) as any as S.Schema<Region>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateAccountsRegionsRequest>,
+  output: __S(2567, __c80, 7) as any as S.Schema<Region>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2594,8 +2595,8 @@ export const createAccountsUsers: API.OperationMethod<
   CreateAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateAccountsUsersRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<User>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateAccountsUsersRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2617,8 +2618,8 @@ export const createAndConfigureAccounts: API.OperationMethod<
   CreateAndConfigureAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c13, 8) as any as S.Schema<CreateAndConfigureAccountsRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<Account>,
+  input: __S(456, __c14, 8) as any as S.Schema<CreateAndConfigureAccountsRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2640,8 +2641,8 @@ export const createTestAccountAccounts: API.OperationMethod<
   CreateTestAccountAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateTestAccountAccountsRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<Account>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateTestAccountAccountsRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2658,8 +2659,8 @@ export const deleteAccounts: API.OperationMethod<
   DeleteAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteAccountsRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteAccountsRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2681,8 +2682,8 @@ export const deleteAccountsOnlineReturnPolicies: API.OperationMethod<
   DeleteAccountsOnlineReturnPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteAccountsOnlineReturnPoliciesRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteAccountsOnlineReturnPoliciesRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2704,8 +2705,8 @@ export const deleteAccountsProgramsLoyaltyPrograms: API.OperationMethod<
   DeleteAccountsProgramsLoyaltyProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteAccountsProgramsLoyaltyProgramsRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2722,8 +2723,8 @@ export const deleteAccountsRegions: API.OperationMethod<
   DeleteAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DeleteAccountsRegionsRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteAccountsRegionsRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2740,8 +2741,8 @@ export const deleteAccountsUsers: API.OperationMethod<
   DeleteAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteAccountsUsersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteAccountsUsersRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2764,11 +2765,11 @@ export const deleteCheckoutSettingsAccountsProgramsCheckoutSettings: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    672,
-    __c21,
+    704,
+    __c22,
     0,
   ) as any as S.Schema<DeleteCheckoutSettingsAccountsProgramsCheckoutSettingsRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2790,8 +2791,8 @@ export const disableAccountsPrograms: API.OperationMethod<
   DisableAccountsProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DisableAccountsProgramsRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<Program>,
+  input: __S(736, __c23, 0) as any as S.Schema<DisableAccountsProgramsRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<Program>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2808,8 +2809,8 @@ export const enableAccountsPrograms: API.OperationMethod<
   EnableAccountsProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<EnableAccountsProgramsRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<Program>,
+  input: __S(800, __c25, 0) as any as S.Schema<EnableAccountsProgramsRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<Program>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2827,8 +2828,8 @@ export const findAccountsOmnichannelSettingsLfpProviders: API.PaginatedOperation
   GcpOpContext,
   FindLfpProvidersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<FindAccountsOmnichannelSettingsLfpProvidersRequest>,
-  output: __S(803, __c25, 3) as any as S.Schema<FindLfpProvidersResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<FindAccountsOmnichannelSettingsLfpProvidersRequest>,
+  output: __S(835, __c26, 3) as any as S.Schema<FindLfpProvidersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2850,8 +2851,8 @@ export const getAccountForGcpRegistrationAccountsDeveloperRegistration: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
-    __c26,
+    864,
+    __c27,
     0,
   ) as any as S.Schema<GetAccountForGcpRegistrationAccountsDeveloperRegistrationRequest>,
   output: __S(2976, __c93, 0) as any as S.Schema<GetAccountForGcpRegistrationResponse>,
@@ -2871,8 +2872,8 @@ export const getAccounts: API.OperationMethod<
   GetAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetAccountsRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<Account>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetAccountsRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2889,7 +2890,7 @@ export const getAccountsOmnichannelSettings: API.OperationMethod<
   GetAccountsOmnichannelSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetAccountsOmnichannelSettingsRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetAccountsOmnichannelSettingsRequest>,
   output: __S(36, __c1, 4) as any as S.Schema<OmnichannelSetting>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2907,8 +2908,8 @@ export const getAccountsOnlineReturnPolicies: API.OperationMethod<
   GetAccountsOnlineReturnPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetAccountsOnlineReturnPoliciesRequest>,
-  output: __S(165, __c5, 5) as any as S.Schema<OnlineReturnPolicy>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetAccountsOnlineReturnPoliciesRequest>,
+  output: __S(197, __c6, 5) as any as S.Schema<OnlineReturnPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2925,8 +2926,8 @@ export const getAccountsPrograms: API.OperationMethod<
   GetAccountsProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetAccountsProgramsRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<Program>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetAccountsProgramsRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<Program>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2943,8 +2944,8 @@ export const getAccountsProgramsLoyaltyPrograms: API.OperationMethod<
   GetAccountsProgramsLoyaltyProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetAccountsProgramsLoyaltyProgramsRequest>,
-  output: __S(308, __c9, 20) as any as S.Schema<AccountLoyaltyProgram>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(340, __c10, 20) as any as S.Schema<AccountLoyaltyProgram>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2961,8 +2962,8 @@ export const getAccountsRegions: API.OperationMethod<
   GetAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetAccountsRegionsRequest>,
-  output: __S(2566, __c80, 6) as any as S.Schema<Region>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetAccountsRegionsRequest>,
+  output: __S(2567, __c80, 7) as any as S.Schema<Region>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2979,8 +2980,8 @@ export const getAccountsRelationships: API.OperationMethod<
   GetAccountsRelationshipsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetAccountsRelationshipsRequest>,
-  output: __S(1088, __c34, 0) as any as S.Schema<AccountRelationship>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetAccountsRelationshipsRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<AccountRelationship>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2997,8 +2998,8 @@ export const getAccountsServices: API.OperationMethod<
   GetAccountsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetAccountsServicesRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<AccountService>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetAccountsServicesRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<AccountService>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3015,8 +3016,8 @@ export const getAccountsTermsOfServiceAgreementStates: API.OperationMethod<
   GetAccountsTermsOfServiceAgreementStatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetAccountsTermsOfServiceAgreementStatesRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<TermsOfServiceAgreementState>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetAccountsTermsOfServiceAgreementStatesRequest>,
+  output: __S(1442, __c45, 2) as any as S.Schema<TermsOfServiceAgreementState>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3033,8 +3034,8 @@ export const getAccountsUsers: API.OperationMethod<
   GetAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetAccountsUsersRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<User>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetAccountsUsersRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3051,8 +3052,8 @@ export const getAutofeedSettingsAccountsAutofeedSettings: API.OperationMethod<
   GetAutofeedSettingsAccountsAutofeedSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetAutofeedSettingsAccountsAutofeedSettingsRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<AutofeedSettings>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetAutofeedSettingsAccountsAutofeedSettingsRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<AutofeedSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3073,11 +3074,11 @@ export const getAutomaticImprovementsAccountsAutomaticImprovements: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1280,
-    __c40,
+    1312,
+    __c41,
     0,
   ) as any as S.Schema<GetAutomaticImprovementsAccountsAutomaticImprovementsRequest>,
-  output: __S(1317, __c41, 5) as any as S.Schema<AutomaticImprovements>,
+  output: __S(1349, __c42, 5) as any as S.Schema<AutomaticImprovements>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3094,8 +3095,8 @@ export const getBusinessIdentityAccountsBusinessIdentity: API.OperationMethod<
   GetBusinessIdentityAccountsBusinessIdentityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetBusinessIdentityAccountsBusinessIdentityRequest>,
-  output: __S(1473, __c46, 1) as any as S.Schema<BusinessIdentity>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetBusinessIdentityAccountsBusinessIdentityRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<BusinessIdentity>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3112,8 +3113,8 @@ export const getBusinessInfoAccountsBusinessInfo: API.OperationMethod<
   GetBusinessInfoAccountsBusinessInfoError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetBusinessInfoAccountsBusinessInfoRequest>,
-  output: __S(1540, __c48, 4) as any as S.Schema<BusinessInfo>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetBusinessInfoAccountsBusinessInfoRequest>,
+  output: __S(1572, __c49, 4) as any as S.Schema<BusinessInfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3134,11 +3135,11 @@ export const getCheckoutSettingsAccountsProgramsCheckoutSettings: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c49,
+    1600,
+    __c50,
     0,
   ) as any as S.Schema<GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<CheckoutSettings>,
+  output: __S(257, __c8, 1) as any as S.Schema<CheckoutSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3159,11 +3160,11 @@ export const getDeveloperRegistrationAccountsDeveloperRegistration: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1600,
-    __c50,
+    1632,
+    __c51,
     0,
   ) as any as S.Schema<GetDeveloperRegistrationAccountsDeveloperRegistrationRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeveloperRegistration>,
+  output: __S(1664, __c52, 0) as any as S.Schema<DeveloperRegistration>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3180,8 +3181,8 @@ export const getEmailPreferencesAccountsEmailPreferences: API.OperationMethod<
   GetEmailPreferencesAccountsEmailPreferencesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetEmailPreferencesAccountsEmailPreferencesRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<EmailPreferences>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetEmailPreferencesAccountsEmailPreferencesRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<EmailPreferences>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3202,11 +3203,11 @@ export const getForApplicationAccountsTermsOfServiceAgreementStates: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<GetForApplicationAccountsTermsOfServiceAgreementStatesRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<TermsOfServiceAgreementState>,
+  output: __S(1442, __c45, 2) as any as S.Schema<TermsOfServiceAgreementState>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3223,7 +3224,7 @@ export const getHomepageAccountsHomepage: API.OperationMethod<
   GetHomepageAccountsHomepageError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetHomepageAccountsHomepageRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetHomepageAccountsHomepageRequest>,
   output: __S(3552, __c111, 0) as any as S.Schema<Homepage>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -3241,8 +3242,8 @@ export const getLatestTermsOfService: API.OperationMethod<
   GetLatestTermsOfServiceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetLatestTermsOfServiceRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<TermsOfService>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetLatestTermsOfServiceRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<TermsOfService>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3259,8 +3260,8 @@ export const getShippingSettingsAccountsShippingSettings: API.OperationMethod<
   GetShippingSettingsAccountsShippingSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetShippingSettingsAccountsShippingSettingsRequest>,
-  output: __S(1931, __c60, 11) as any as S.Schema<ShippingSettings>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetShippingSettingsAccountsShippingSettingsRequest>,
+  output: __S(1963, __c61, 11) as any as S.Schema<ShippingSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3277,8 +3278,8 @@ export const getTermsOfService: API.OperationMethod<
   GetTermsOfServiceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetTermsOfServiceRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<TermsOfService>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetTermsOfServiceRequest>,
+  output: __S(1856, __c58, 0) as any as S.Schema<TermsOfService>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3300,8 +3301,8 @@ export const insertAccountsShippingSettings: API.OperationMethod<
   InsertAccountsShippingSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<InsertAccountsShippingSettingsRequest>,
-  output: __S(1931, __c60, 11) as any as S.Schema<ShippingSettings>,
+  input: __S(2112, __c66, 0) as any as S.Schema<InsertAccountsShippingSettingsRequest>,
+  output: __S(1963, __c61, 11) as any as S.Schema<ShippingSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3323,8 +3324,8 @@ export const linkGbpAccountAccountsGbpAccounts: API.OperationMethod<
   LinkGbpAccountAccountsGbpAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2113, __c66, 1) as any as S.Schema<LinkGbpAccountAccountsGbpAccountsRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<LinkGbpAccountResponse>,
+  input: __S(2145, __c67, 1) as any as S.Schema<LinkGbpAccountAccountsGbpAccountsRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<LinkGbpAccountResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3347,11 +3348,11 @@ export const linkLfpProviderAccountsOmnichannelSettingsLfpProviders: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2177,
-    __c68,
+    2209,
+    __c69,
     1,
   ) as any as S.Schema<LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<LinkLfpProviderResponse>,
+  output: __S(2176, __c68, 0) as any as S.Schema<LinkLfpProviderResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3369,8 +3370,8 @@ export const listAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListAccountsRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<ListAccountsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListAccountsRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<ListAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3389,8 +3390,8 @@ export const listAccountsGbpAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGbpAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListAccountsGbpAccountsRequest>,
-  output: __S(2275, __c71, 3) as any as S.Schema<ListGbpAccountsResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListAccountsGbpAccountsRequest>,
+  output: __S(2307, __c72, 3) as any as S.Schema<ListGbpAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3409,8 +3410,8 @@ export const listAccountsIssues: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAccountIssuesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ListAccountsIssuesRequest>,
-  output: __S(2311, __c72, 7) as any as S.Schema<ListAccountIssuesResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListAccountsIssuesRequest>,
+  output: __S(2343, __c73, 7) as any as S.Schema<ListAccountIssuesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3429,8 +3430,8 @@ export const listAccountsOmnichannelSettings: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOmnichannelSettingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ListAccountsOmnichannelSettingsRequest>,
-  output: __S(2338, __c73, 2) as any as S.Schema<ListOmnichannelSettingsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListAccountsOmnichannelSettingsRequest>,
+  output: __S(2370, __c74, 2) as any as S.Schema<ListOmnichannelSettingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3449,8 +3450,8 @@ export const listAccountsOnlineReturnPolicies: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOnlineReturnPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ListAccountsOnlineReturnPoliciesRequest>,
-  output: __S(2370, __c74, 2) as any as S.Schema<ListOnlineReturnPoliciesResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListAccountsOnlineReturnPoliciesRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<ListOnlineReturnPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3469,8 +3470,8 @@ export const listAccountsPrograms: API.PaginatedOperationMethod<
   GcpOpContext,
   ListProgramsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ListAccountsProgramsRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<ListProgramsResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<ListAccountsProgramsRequest>,
+  output: __S(2434, __c76, 2) as any as S.Schema<ListProgramsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3489,8 +3490,8 @@ export const listAccountsProgramsLoyaltyPrograms: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLoyaltyProgramsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ListAccountsProgramsLoyaltyProgramsRequest>,
-  output: __S(2434, __c76, 2) as any as S.Schema<ListLoyaltyProgramsResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ListAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(2466, __c77, 2) as any as S.Schema<ListLoyaltyProgramsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3590,7 +3591,7 @@ export const listSubaccountsAccounts: API.PaginatedOperationMethod<
   ListSubAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<ListSubaccountsAccountsRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<ListSubAccountsResponse>,
+  output: __S(2273, __c71, 1) as any as S.Schema<ListSubAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3609,7 +3610,7 @@ export const patchAccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<PatchAccountsRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<Account>,
+  output: __S(481, __c15, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3655,7 +3656,7 @@ export const patchAccountsProgramsLoyaltyPrograms: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<PatchAccountsProgramsLoyaltyProgramsRequest>,
-  output: __S(308, __c9, 20) as any as S.Schema<AccountLoyaltyProgram>,
+  output: __S(340, __c10, 20) as any as S.Schema<AccountLoyaltyProgram>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3673,7 +3674,7 @@ export const patchAccountsRegions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<PatchAccountsRegionsRequest>,
-  output: __S(2566, __c80, 6) as any as S.Schema<Region>,
+  output: __S(2567, __c80, 7) as any as S.Schema<Region>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3696,7 +3697,7 @@ export const patchAccountsRelationships: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<PatchAccountsRelationshipsRequest>,
-  output: __S(1088, __c34, 0) as any as S.Schema<AccountRelationship>,
+  output: __S(1120, __c35, 0) as any as S.Schema<AccountRelationship>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3714,7 +3715,7 @@ export const patchAccountsUsers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3008, __c94, 0) as any as S.Schema<PatchAccountsUsersRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<User>,
+  output: __S(416, __c13, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3737,7 +3738,7 @@ export const proposeAccountsServices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3041, __c95, 1) as any as S.Schema<ProposeAccountsServicesRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<AccountService>,
+  output: __S(2049, __c64, 1) as any as S.Schema<AccountService>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3760,7 +3761,7 @@ export const registerGcpAccountsDeveloperRegistration: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3073, __c96, 1) as any as S.Schema<RegisterGcpAccountsDeveloperRegistrationRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeveloperRegistration>,
+  output: __S(1664, __c52, 0) as any as S.Schema<DeveloperRegistration>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3778,7 +3779,7 @@ export const rejectAccountsServices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<RejectAccountsServicesRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3851,7 +3852,7 @@ export const unregisterGcpAccountsDeveloperRegistration: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<UnregisterGcpAccountsDeveloperRegistrationRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  output: __S(2080, __c65, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3878,7 +3879,7 @@ export const updateAutofeedSettingsAccountsAutofeedSettings: API.OperationMethod
     __c101,
     0,
   ) as any as S.Schema<UpdateAutofeedSettingsAccountsAutofeedSettingsRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<AutofeedSettings>,
+  output: __S(1280, __c40, 0) as any as S.Schema<AutofeedSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3905,7 +3906,7 @@ export const updateAutomaticImprovementsAccountsAutomaticImprovements: API.Opera
     __c102,
     0,
   ) as any as S.Schema<UpdateAutomaticImprovementsAccountsAutomaticImprovementsRequest>,
-  output: __S(1317, __c41, 5) as any as S.Schema<AutomaticImprovements>,
+  output: __S(1349, __c42, 5) as any as S.Schema<AutomaticImprovements>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3932,7 +3933,7 @@ export const updateBusinessIdentityAccountsBusinessIdentity: API.OperationMethod
     __c103,
     0,
   ) as any as S.Schema<UpdateBusinessIdentityAccountsBusinessIdentityRequest>,
-  output: __S(1473, __c46, 1) as any as S.Schema<BusinessIdentity>,
+  output: __S(1505, __c47, 1) as any as S.Schema<BusinessIdentity>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3955,7 +3956,7 @@ export const updateBusinessInfoAccountsBusinessInfo: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<UpdateBusinessInfoAccountsBusinessInfoRequest>,
-  output: __S(1540, __c48, 4) as any as S.Schema<BusinessInfo>,
+  output: __S(1572, __c49, 4) as any as S.Schema<BusinessInfo>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3982,7 +3983,7 @@ export const updateCheckoutSettingsAccountsProgramsCheckoutSettings: API.Operati
     __c106,
     0,
   ) as any as S.Schema<UpdateCheckoutSettingsAccountsProgramsCheckoutSettingsRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<CheckoutSettings>,
+  output: __S(257, __c8, 1) as any as S.Schema<CheckoutSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4009,7 +4010,7 @@ export const updateEmailPreferencesAccountsEmailPreferences: API.OperationMethod
     __c107,
     0,
   ) as any as S.Schema<UpdateEmailPreferencesAccountsEmailPreferencesRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<EmailPreferences>,
+  output: __S(1728, __c54, 0) as any as S.Schema<EmailPreferences>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4055,7 +4056,7 @@ export const verifySelfAccountsUsersMe: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<VerifySelfAccountsUsersMeRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<User>,
+  output: __S(416, __c13, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4139,7 +4140,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(165, __c5, 5),
+          __S(197, __c6, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4163,12 +4164,7 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amountMicros: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Price" });
+      return S.Array(S.String);
   }
 }
 function __c5(j: number): any {
@@ -4176,26 +4172,37 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Price" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           microPercent: S.optional(S.Number),
-          fixedFee: S.optional(__S(128, __c4, 0)),
+          fixedFee: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "RestockingFee" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          returnUntilDate: S.optional(__S(1376, __c43, 0)),
+          returnUntilDate: S.optional(__S(1408, __c44, 0)),
           label: S.optional(S.String),
-          startDate: S.optional(__S(1376, __c43, 0)),
+          startDate: S.optional(__S(1408, __c44, 0)),
           returnDays: S.optional(S.Number),
-          endDate: S.optional(__S(1376, __c43, 0)),
+          endDate: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "SeasonalOverride" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fixedFee: S.optional(__S(128, __c4, 0)),
+          fixedFee: S.optional(__S(160, __c5, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReturnShippingFee" });
@@ -4203,37 +4210,37 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          days: S.optional(S.String),
+          days: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Policy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
-          restockingFee: S.optional(__S(160, __c5, 0)),
-          seasonalOverrides: S.optional(__S(162, __c5, 2)),
+          restockingFee: S.optional(__S(192, __c6, 0)),
+          seasonalOverrides: S.optional(__S(194, __c6, 2)),
           name: S.optional(S.String),
           returnMethods: S.optional(__S(96, __c3, 0)),
           itemConditions: S.optional(__S(96, __c3, 0)),
           processRefundDays: S.optional(S.Number),
           acceptExchange: S.optional(S.Boolean),
-          returnShippingFee: S.optional(__S(163, __c5, 3)),
+          returnShippingFee: S.optional(__S(195, __c6, 3)),
           returnLabelSource: S.optional(S.String),
           returnPolicyUri: S.optional(S.String),
-          policy: S.optional(__S(164, __c5, 4)),
+          policy: S.optional(__S(196, __c6, 4)),
           acceptDefectiveOnly: S.optional(S.Boolean),
-          countries: S.optional(__S(2528, __c79, 0)),
+          countries: S.optional(__S(128, __c4, 0)),
           returnPolicyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OnlineReturnPolicy" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(225, __c7, 1),
+          __S(257, __c8, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4248,7 +4255,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateAccountsProgramsCheckoutSettingsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4264,27 +4271,27 @@ function __c7(j: number): any {
           eligibleDestinations: S.optional(__S(96, __c3, 0)),
           name: S.optional(S.String),
           effectiveEnrollmentState: S.optional(S.String),
-          effectiveUriSettings: S.optional(__S(224, __c7, 0)),
-          uriSettings: S.optional(__S(224, __c7, 0)),
+          effectiveUriSettings: S.optional(__S(256, __c8, 0)),
+          uriSettings: S.optional(__S(256, __c8, 0)),
           effectiveReviewState: S.optional(S.String),
           enrollmentState: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckoutSettings" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          loyaltyProgram: S.optional(__S(308, __c9, 20)),
+          loyaltyProgram: S.optional(__S(340, __c10, 20)),
           programLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateLoyaltyProgramRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c8, 0),
+          __S(288, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4299,7 +4306,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateAccountsProgramsLoyaltyProgramsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4324,7 +4331,7 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
         }),
@@ -4332,15 +4339,15 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          amountSpent: S.optional(__S(291, __c9, 3)),
+          amountSpent: S.optional(__S(323, __c10, 3)),
           pointsEarned: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PointsEarningBenefitAnnotation" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          minimumMoneySpent: S.optional(__S(291, __c9, 3)),
-          pointsEarningBenefitAnnotation: S.optional(__S(292, __c9, 4)),
+          minimumMoneySpent: S.optional(__S(323, __c10, 3)),
+          pointsEarningBenefitAnnotation: S.optional(__S(324, __c10, 4)),
           disableGlobalApplicability: S.optional(S.Boolean),
           taxRate: S.optional(S.Number),
         }),
@@ -4348,23 +4355,23 @@ function __c9(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          amountOff: S.optional(__S(291, __c9, 3)),
+          amountOff: S.optional(__S(323, __c10, 3)),
           percentOff: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RedemptionReward" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          reward: S.optional(__S(294, __c9, 6)),
-          requiredPoints: S.optional(S.String),
+          reward: S.optional(__S(326, __c10, 6)),
+          requiredPoints: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FixedRewardRule" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fixedRewardRule: S.optional(__S(295, __c9, 7)),
-          minimumOrderValue: S.optional(__S(291, __c9, 3)),
-          maxDiscountValue: S.optional(__S(291, __c9, 3)),
+          fixedRewardRule: S.optional(__S(327, __c10, 7)),
+          minimumOrderValue: S.optional(__S(323, __c10, 3)),
+          maxDiscountValue: S.optional(__S(323, __c10, 3)),
         }),
       ).annotate({ identifier: "PointsRedemptionBenefit" });
     case 9:
@@ -4376,26 +4383,26 @@ function __c9(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          shippingBenefit: S.optional(__S(290, __c9, 2)),
-          pointsEarningBenefit: S.optional(__S(293, __c9, 5)),
-          pointsRedemptionBenefit: S.optional(__S(296, __c9, 8)),
-          priceBenefit: S.optional(__S(297, __c9, 9)),
-          customId: S.optional(S.String),
+          shippingBenefit: S.optional(__S(322, __c10, 2)),
+          pointsEarningBenefit: S.optional(__S(325, __c10, 5)),
+          pointsRedemptionBenefit: S.optional(__S(328, __c10, 8)),
+          priceBenefit: S.optional(__S(329, __c10, 9)),
+          customId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StructuredBenefit" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          structuredBenefit: S.optional(__S(298, __c9, 10)),
+          structuredBenefit: S.optional(__S(330, __c10, 10)),
           otherBenefit: S.optional(S.String),
         }),
       ).annotate({ identifier: "TierBenefit" });
     case 12:
-      return S.Array(__S(299, __c9, 11));
+      return S.Array(__S(331, __c10, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(__S(291, __c9, 3)),
+          amount: S.optional(__S(323, __c10, 3)),
           frequency: S.optional(S.String),
         }),
       ).annotate({ identifier: "MembershipCost" });
@@ -4409,60 +4416,60 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           frequency: S.optional(S.String),
-          orderCount: S.optional(S.String),
+          orderCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PlacedOrders" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           frequency: S.optional(S.String),
-          pointAmount: S.optional(S.String),
+          pointAmount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LoyaltyPoints" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          purchaseSpending: S.optional(__S(301, __c9, 13)),
-          membershipFee: S.optional(__S(301, __c9, 13)),
-          brandedCard: S.optional(__S(302, __c9, 14)),
+          purchaseSpending: S.optional(__S(333, __c10, 13)),
+          membershipFee: S.optional(__S(333, __c10, 13)),
+          brandedCard: S.optional(__S(334, __c10, 14)),
           freeToJoin: S.optional(S.Boolean),
-          orderPlacement: S.optional(__S(303, __c9, 15)),
-          loyaltyPointAccumulation: S.optional(__S(304, __c9, 16)),
+          orderPlacement: S.optional(__S(335, __c10, 15)),
+          loyaltyPointAccumulation: S.optional(__S(336, __c10, 16)),
         }),
       ).annotate({ identifier: "LoyaltyProgramTierRequirements" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           tierLabel: S.optional(S.String),
-          tierBenefits: S.optional(__S(300, __c9, 12)),
-          requirements: S.optional(__S(305, __c9, 17)),
+          tierBenefits: S.optional(__S(332, __c10, 12)),
+          requirements: S.optional(__S(337, __c10, 17)),
           signupUrl: S.optional(S.String),
           tierName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoyaltyProgramTier" });
     case 19:
-      return S.Array(__S(306, __c9, 18));
+      return S.Array(__S(338, __c10, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          programDescriptions: S.optional(__S(2528, __c79, 0)),
-          advancedSettings: S.optional(__S(288, __c9, 0)),
+          programDescriptions: S.optional(__S(128, __c4, 0)),
+          advancedSettings: S.optional(__S(320, __c10, 0)),
           programName: S.optional(S.String),
-          reviewResult: S.optional(__S(289, __c9, 1)),
+          reviewResult: S.optional(__S(321, __c10, 1)),
           name: S.optional(S.String),
           signupUrl: S.optional(S.String),
-          tiers: S.optional(__S(307, __c9, 19)),
-          regionCodes: S.optional(__S(2528, __c79, 0)),
+          tiers: S.optional(__S(339, __c10, 19)),
+          regionCodes: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "AccountLoyaltyProgram" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2566, __c80, 6),
+          __S(2567, __c80, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             regionId: S.optional(S.String.pipe(T.Query())),
@@ -4478,12 +4485,12 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateAccountsRegionsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(384, __c12, 0),
+          __S(416, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4499,7 +4506,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateAccountsUsersRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4511,22 +4518,22 @@ function __c12(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountManagement: S.optional(__S(2048, __c64, 0)),
-          productsManagement: S.optional(__S(2048, __c64, 0)),
-          campaignsManagement: S.optional(__S(2048, __c64, 0)),
-          comparisonShopping: S.optional(__S(2048, __c64, 0)),
+          accountManagement: S.optional(__S(2080, __c65, 0)),
+          productsManagement: S.optional(__S(2080, __c65, 0)),
+          campaignsManagement: S.optional(__S(2080, __c65, 0)),
+          comparisonShopping: S.optional(__S(2080, __c65, 0)),
           externalAccountId: S.optional(S.String),
           provider: S.optional(S.String),
-          accountAggregation: S.optional(__S(2048, __c64, 0)),
+          accountAggregation: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "AddAccountService" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4535,7 +4542,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "SetAliasForRelationship" });
     case 3:
-      return S.Array(__S(418, __c13, 2));
+      return S.Array(__S(450, __c14, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4545,26 +4552,26 @@ function __c13(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(384, __c12, 0)),
+          user: S.optional(__S(416, __c13, 0)),
           userId: S.optional(S.String),
-          verificationMailSettings: S.optional(__S(420, __c13, 4)),
+          verificationMailSettings: S.optional(__S(452, __c14, 4)),
         }),
       ).annotate({ identifier: "AddUser" });
     case 6:
-      return S.Array(__S(421, __c13, 5));
+      return S.Array(__S(453, __c14, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(__S(449, __c14, 1)),
-          service: S.optional(__S(417, __c13, 1)),
-          setAlias: S.optional(__S(419, __c13, 3)),
-          user: S.optional(__S(422, __c13, 6)),
+          account: S.optional(__S(481, __c15, 1)),
+          service: S.optional(__S(449, __c14, 1)),
+          setAlias: S.optional(__S(451, __c14, 3)),
+          user: S.optional(__S(454, __c14, 6)),
         }),
       ).annotate({ identifier: "CreateAndConfigureAccountRequest" });
     case 8:
       return S.suspend(() =>
         S.Extend(
-          __S(423, __c13, 7),
+          __S(455, __c14, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4578,7 +4585,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateAndConfigureAccountsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4590,11 +4597,11 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(__S(448, __c14, 0)),
+          timeZone: S.optional(__S(480, __c15, 0)),
           homePageUri: S.optional(S.String),
           accountName: S.optional(S.String),
           testAccount: S.optional(S.Boolean),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           adultContent: S.optional(S.Boolean),
           languageCode: S.optional(S.String),
@@ -4602,12 +4609,12 @@ function __c14(j: number): any {
       ).annotate({ identifier: "Account" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(449, __c14, 1),
+          __S(481, __c15, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4622,7 +4629,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateTestAccountAccountsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4640,7 +4647,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteAccountsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4657,7 +4664,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteAccountsOnlineReturnPoliciesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4674,7 +4681,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteAccountsProgramsLoyaltyProgramsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4691,7 +4698,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteAccountsRegionsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4708,7 +4715,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteAccountsUsersRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4725,14 +4732,14 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4743,38 +4750,38 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DisableAccountsProgramsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          affectedRegionCodes: S.optional(__S(2528, __c79, 0)),
+          affectedRegionCodes: S.optional(__S(128, __c4, 0)),
           title: S.optional(S.String),
           documentationUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Requirement" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           documentationUri: S.optional(S.String),
-          unmetRequirements: S.optional(__S(737, __c23, 1)),
+          unmetRequirements: S.optional(__S(769, __c24, 1)),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          activeRegionCodes: S.optional(__S(2528, __c79, 0)),
+          activeRegionCodes: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "Program" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4785,7 +4792,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "EnableAccountsProgramsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4811,17 +4818,17 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "LfpProvider" });
     case 2:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          lfpProviders: S.optional(__S(802, __c25, 2)),
+          lfpProviders: S.optional(__S(834, __c26, 2)),
         }),
       ).annotate({ identifier: "FindLfpProvidersResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4839,7 +4846,7 @@ function __c26(j: number): any {
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4856,7 +4863,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetAccountsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4873,7 +4880,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetAccountsOmnichannelSettingsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4890,7 +4897,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetAccountsOnlineReturnPoliciesRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4907,7 +4914,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetAccountsProgramsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4924,7 +4931,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAccountsProgramsLoyaltyProgramsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4941,7 +4948,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetAccountsRegionsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4958,7 +4965,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetAccountsRelationshipsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4969,23 +4976,6 @@ function __c34(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountRelationship" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+name}",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetAccountsServicesRequest" });
   }
 }
 function __c36(j: number): any {
@@ -5002,7 +4992,7 @@ function __c36(j: number): any {
             baseUrl: "https://merchantapi.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetAccountsTermsOfServiceAgreementStatesRequest" });
+      ).annotate({ identifier: "GetAccountsServicesRequest" });
   }
 }
 function __c37(j: number): any {
@@ -5019,7 +5009,7 @@ function __c37(j: number): any {
             baseUrl: "https://merchantapi.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetAccountsUsersRequest" });
+      ).annotate({ identifier: "GetAccountsTermsOfServiceAgreementStatesRequest" });
   }
 }
 function __c38(j: number): any {
@@ -5036,10 +5026,27 @@ function __c38(j: number): any {
             baseUrl: "https://merchantapi.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetAutofeedSettingsAccountsAutofeedSettingsRequest" });
+      ).annotate({ identifier: "GetAccountsUsersRequest" });
   }
 }
 function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetAutofeedSettingsAccountsAutofeedSettingsRequest" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5051,7 +5058,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "AutofeedSettings" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5068,7 +5075,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetAutomaticImprovementsAccountsAutomaticImprovementsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5084,7 +5091,7 @@ function __c41(j: number): any {
         S.Struct({
           effectiveAllowConditionUpdates: S.optional(S.Boolean),
           effectiveAllowAvailabilityUpdates: S.optional(S.Boolean),
-          accountItemUpdatesSettings: S.optional(__S(1312, __c41, 0)),
+          accountItemUpdatesSettings: S.optional(__S(1344, __c42, 0)),
           effectiveAllowStrictAvailabilityUpdates: S.optional(S.Boolean),
           effectiveAllowPriceUpdates: S.optional(S.Boolean),
         }),
@@ -5098,7 +5105,7 @@ function __c41(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accountImageImprovementsSettings: S.optional(__S(1314, __c41, 2)),
+          accountImageImprovementsSettings: S.optional(__S(1346, __c42, 2)),
           effectiveAllowAutomaticImageImprovements: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AutomaticImageImprovements" });
@@ -5111,15 +5118,15 @@ function __c41(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          itemUpdates: S.optional(__S(1313, __c41, 1)),
-          imageImprovements: S.optional(__S(1315, __c41, 3)),
-          shippingImprovements: S.optional(__S(1316, __c41, 4)),
+          itemUpdates: S.optional(__S(1345, __c42, 1)),
+          imageImprovements: S.optional(__S(1347, __c42, 3)),
+          shippingImprovements: S.optional(__S(1348, __c42, 4)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutomaticImprovements" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5139,12 +5146,12 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          termsOfServiceAgreementState: S.optional(__S(1410, __c44, 2)),
+          termsOfServiceAgreementState: S.optional(__S(1442, __c45, 2)),
         }),
       ).annotate({ identifier: "AcceptTermsOfServiceResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5156,7 +5163,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "Merchantapi_Date" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5170,22 +5177,22 @@ function __c44(j: number): any {
         S.Struct({
           termsOfService: S.optional(S.String),
           acceptedBy: S.optional(S.String),
-          validUntil: S.optional(__S(1376, __c43, 0)),
+          validUntil: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "Accepted" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          required: S.optional(__S(1408, __c44, 0)),
+          required: S.optional(__S(1440, __c45, 0)),
           name: S.optional(S.String),
           termsOfServiceKind: S.optional(S.String),
-          accepted: S.optional(__S(1409, __c44, 1)),
+          accepted: S.optional(__S(1441, __c45, 1)),
           regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "TermsOfServiceAgreementState" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5202,7 +5209,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetBusinessIdentityAccountsBusinessIdentityRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5213,18 +5220,18 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          latinoOwned: S.optional(__S(1472, __c46, 0)),
-          womenOwned: S.optional(__S(1472, __c46, 0)),
-          smallBusiness: S.optional(__S(1472, __c46, 0)),
+          latinoOwned: S.optional(__S(1504, __c47, 0)),
+          womenOwned: S.optional(__S(1504, __c47, 0)),
+          smallBusiness: S.optional(__S(1504, __c47, 0)),
           promotionsConsent: S.optional(S.String),
-          blackOwned: S.optional(__S(1472, __c46, 0)),
-          veteranOwned: S.optional(__S(1472, __c46, 0)),
+          blackOwned: S.optional(__S(1504, __c47, 0)),
+          veteranOwned: S.optional(__S(1504, __c47, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "BusinessIdentity" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5241,7 +5248,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetBusinessInfoAccountsBusinessInfoRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5254,7 +5261,7 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           extension: S.optional(S.String),
-          shortCode: S.optional(__S(1536, __c48, 0)),
+          shortCode: S.optional(__S(1568, __c49, 0)),
           e164Number: S.optional(S.String),
         }),
       ).annotate({ identifier: "PhoneNumber" });
@@ -5263,7 +5270,7 @@ function __c48(j: number): any {
         S.Struct({
           uri: S.optional(S.String),
           email: S.optional(S.String),
-          phone: S.optional(__S(1537, __c48, 1)),
+          phone: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "CustomerService" });
     case 3:
@@ -5277,39 +5284,22 @@ function __c48(j: number): any {
           sublocality: S.optional(S.String),
           revision: S.optional(S.Number),
           postalCode: S.optional(S.String),
-          recipients: S.optional(__S(2528, __c79, 0)),
+          recipients: S.optional(__S(128, __c4, 0)),
           administrativeArea: S.optional(S.String),
-          addressLines: S.optional(__S(2528, __c79, 0)),
+          addressLines: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "PostalAddress" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          customerService: S.optional(__S(1538, __c48, 2)),
+          customerService: S.optional(__S(1570, __c49, 2)),
           phoneVerificationState: S.optional(S.String),
-          phone: S.optional(__S(1537, __c48, 1)),
+          phone: S.optional(__S(1569, __c49, 1)),
           koreanBusinessRegistrationNumber: S.optional(S.String),
           name: S.optional(S.String),
-          address: S.optional(__S(1539, __c48, 3)),
+          address: S.optional(__S(1571, __c49, 3)),
         }),
       ).annotate({ identifier: "BusinessInfo" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+name}",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
   }
 }
 function __c50(j: number): any {
@@ -5326,7 +5316,7 @@ function __c50(j: number): any {
             baseUrl: "https://merchantapi.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetDeveloperRegistrationAccountsDeveloperRegistrationRequest" });
+      ).annotate({ identifier: "GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
   }
 }
 function __c51(j: number): any {
@@ -5334,13 +5324,30 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetDeveloperRegistrationAccountsDeveloperRegistrationRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String),
-          gcpIds: S.optional(__S(2528, __c79, 0)),
+          gcpIds: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "DeveloperRegistration" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5357,7 +5364,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetEmailPreferencesAccountsEmailPreferencesRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5368,7 +5375,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "EmailPreferences" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5385,7 +5392,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetForApplicationAccountsTermsOfServiceAgreementStatesRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5402,7 +5409,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetHomepageAccountsHomepageRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5420,7 +5427,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetLatestTermsOfServiceRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5434,7 +5441,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "TermsOfService" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5451,7 +5458,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetShippingSettingsAccountsShippingSettingsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5479,28 +5486,28 @@ function __c59(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          handlingDays: S.optional(S.String),
-          cutoffTime: S.optional(__S(1888, __c59, 0)),
-          businessDayConfig: S.optional(__S(1889, __c59, 1)),
-          shippingAddress: S.optional(__S(1890, __c59, 2)),
+          handlingDays: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cutoffTime: S.optional(__S(1920, __c60, 0)),
+          businessDayConfig: S.optional(__S(1921, __c60, 1)),
+          shippingAddress: S.optional(__S(1922, __c60, 2)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Warehouse" });
     case 4:
-      return S.Array(__S(1891, __c59, 3));
+      return S.Array(__S(1923, __c60, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          storeCodes: S.optional(__S(2528, __c79, 0)),
-          value: S.optional(__S(128, __c4, 0)),
+          storeCodes: S.optional(__S(128, __c4, 0)),
+          value: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "StoreCodeSetWithMov" });
     case 6:
-      return S.Array(__S(1893, __c59, 5));
+      return S.Array(__S(1925, __c60, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          storeCodeSetWithMovs: S.optional(__S(1894, __c59, 6)),
+          storeCodeSetWithMovs: S.optional(__S(1926, __c60, 6)),
         }),
       ).annotate({ identifier: "MinimumOrderValueTable" });
     case 8:
@@ -5519,21 +5526,21 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "TransitTimeValue" });
     case 10:
-      return S.Array(__S(1897, __c59, 9));
+      return S.Array(__S(1929, __c60, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(1898, __c59, 10)),
+          values: S.optional(__S(1930, __c60, 10)),
         }),
       ).annotate({ identifier: "TransitTimeRow" });
     case 12:
-      return S.Array(__S(1899, __c59, 11));
+      return S.Array(__S(1931, __c60, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          transitTimeLabels: S.optional(__S(2528, __c79, 0)),
-          rows: S.optional(__S(1900, __c59, 12)),
-          postalCodeGroupNames: S.optional(__S(2528, __c79, 0)),
+          transitTimeLabels: S.optional(__S(128, __c4, 0)),
+          rows: S.optional(__S(1932, __c60, 12)),
+          postalCodeGroupNames: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "TransitTable" });
     case 14:
@@ -5545,17 +5552,17 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "WarehouseBasedDeliveryTime" });
     case 15:
-      return S.Array(__S(1902, __c59, 14));
+      return S.Array(__S(1934, __c60, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          handlingBusinessDayConfig: S.optional(__S(1889, __c59, 1)),
-          cutoffTime: S.optional(__S(1896, __c59, 8)),
+          handlingBusinessDayConfig: S.optional(__S(1921, __c60, 1)),
+          cutoffTime: S.optional(__S(1928, __c60, 8)),
           minTransitDays: S.optional(S.Number),
-          transitBusinessDayConfig: S.optional(__S(1889, __c59, 1)),
-          transitTimeTable: S.optional(__S(1901, __c59, 13)),
+          transitBusinessDayConfig: S.optional(__S(1921, __c60, 1)),
+          transitTimeTable: S.optional(__S(1933, __c60, 13)),
           maxTransitDays: S.optional(S.Number),
-          warehouseBasedDeliveryTimes: S.optional(__S(1903, __c59, 15)),
+          warehouseBasedDeliveryTimes: S.optional(__S(1935, __c60, 15)),
           minHandlingDays: S.optional(S.Number),
           maxHandlingDays: S.optional(S.Number),
         }),
@@ -5567,51 +5574,51 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "LoyaltyProgramTiers" });
     case 18:
-      return S.Array(__S(1905, __c59, 17));
+      return S.Array(__S(1937, __c60, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           programLabel: S.optional(S.String),
-          loyaltyProgramTiers: S.optional(__S(1906, __c59, 18)),
+          loyaltyProgramTiers: S.optional(__S(1938, __c60, 18)),
         }),
       ).annotate({ identifier: "LoyaltyProgram" });
     case 20:
-      return S.Array(__S(1907, __c59, 19));
+      return S.Array(__S(1939, __c60, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
           unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "Distance" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          minute: S.optional(S.String),
-          hour: S.optional(S.String),
+          minute: S.optional(S.BigInt.pipe(T.BigIntString())),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LocalCutoffTime" });
     case 23:
       return S.suspend(() =>
         S.Struct({
           noDeliveryPostCutoff: S.optional(S.Boolean),
-          storeCloseOffsetHours: S.optional(S.String),
-          localCutoffTime: S.optional(__S(1910, __c59, 22)),
+          storeCloseOffsetHours: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localCutoffTime: S.optional(__S(1942, __c60, 22)),
         }),
       ).annotate({ identifier: "CutoffConfig" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          storeCodes: S.optional(__S(2528, __c79, 0)),
+          storeCodes: S.optional(__S(128, __c4, 0)),
           storeServiceType: S.optional(S.String),
-          serviceRadius: S.optional(__S(1909, __c59, 21)),
-          cutoffConfig: S.optional(__S(1911, __c59, 23)),
+          serviceRadius: S.optional(__S(1941, __c60, 21)),
+          cutoffConfig: S.optional(__S(1943, __c60, 23)),
         }),
       ).annotate({ identifier: "StoreConfig" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          flatAdjustment: S.optional(__S(128, __c4, 0)),
+          flatAdjustment: S.optional(__S(160, __c5, 0)),
           carrierService: S.optional(S.String),
           originPostalCode: S.optional(S.String),
           percentageAdjustment: S.optional(S.String),
@@ -5620,13 +5627,13 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "CarrierRate" });
     case 26:
-      return S.Array(__S(1913, __c59, 25));
+      return S.Array(__S(1945, __c60, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
           carrierRate: S.optional(S.String),
           subtable: S.optional(S.String),
-          flatRate: S.optional(__S(128, __c4, 0)),
+          flatRate: S.optional(__S(160, __c5, 0)),
           pricePercentage: S.optional(S.String),
           noShipping: S.optional(S.Boolean),
         }),
@@ -5634,100 +5641,100 @@ function __c59(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          locationIds: S.optional(__S(2528, __c79, 0)),
+          locationIds: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "LocationIdSet" });
     case 29:
-      return S.Array(__S(1916, __c59, 28));
+      return S.Array(__S(1948, __c60, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Weight" });
     case 31:
-      return S.Array(__S(1918, __c59, 30));
+      return S.Array(__S(1950, __c60, 30));
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(160, __c5, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          numberOfItems: S.optional(__S(2528, __c79, 0)),
-          locations: S.optional(__S(1917, __c59, 29)),
-          postalCodeGroupNames: S.optional(__S(2528, __c79, 0)),
-          weights: S.optional(__S(1919, __c59, 31)),
-          prices: S.optional(__S(1920, __c60, 0)),
+          numberOfItems: S.optional(__S(128, __c4, 0)),
+          locations: S.optional(__S(1949, __c60, 29)),
+          postalCodeGroupNames: S.optional(__S(128, __c4, 0)),
+          weights: S.optional(__S(1951, __c60, 31)),
+          prices: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "Headers" });
     case 2:
-      return S.Array(__S(1915, __c59, 27));
+      return S.Array(__S(1947, __c60, 27));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cells: S.optional(__S(1922, __c60, 2)),
+          cells: S.optional(__S(1954, __c61, 2)),
         }),
       ).annotate({ identifier: "Row" });
     case 4:
-      return S.Array(__S(1923, __c60, 3));
+      return S.Array(__S(1955, __c61, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rowHeaders: S.optional(__S(1921, __c60, 1)),
-          rows: S.optional(__S(1924, __c60, 4)),
+          rowHeaders: S.optional(__S(1953, __c61, 1)),
+          rows: S.optional(__S(1956, __c61, 4)),
           name: S.optional(S.String),
-          columnHeaders: S.optional(__S(1921, __c60, 1)),
+          columnHeaders: S.optional(__S(1953, __c61, 1)),
         }),
       ).annotate({ identifier: "Table" });
     case 6:
-      return S.Array(__S(1925, __c60, 5));
+      return S.Array(__S(1957, __c61, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          carrierRates: S.optional(__S(1914, __c59, 26)),
-          singleValue: S.optional(__S(1915, __c59, 27)),
-          mainTable: S.optional(__S(1925, __c60, 5)),
-          applicableShippingLabels: S.optional(__S(2528, __c79, 0)),
-          subtables: S.optional(__S(1926, __c60, 6)),
+          carrierRates: S.optional(__S(1946, __c60, 26)),
+          singleValue: S.optional(__S(1947, __c60, 27)),
+          mainTable: S.optional(__S(1957, __c61, 5)),
+          applicableShippingLabels: S.optional(__S(128, __c4, 0)),
+          subtables: S.optional(__S(1958, __c61, 6)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "RateGroup" });
     case 8:
-      return S.Array(__S(1927, __c60, 7));
+      return S.Array(__S(1959, __c61, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          deliveryCountries: S.optional(__S(2528, __c79, 0)),
-          minimumOrderValue: S.optional(__S(128, __c4, 0)),
+          deliveryCountries: S.optional(__S(128, __c4, 0)),
+          minimumOrderValue: S.optional(__S(160, __c5, 0)),
           serviceName: S.optional(S.String),
           active: S.optional(S.Boolean),
-          minimumOrderValueTable: S.optional(__S(1895, __c59, 7)),
-          deliveryTime: S.optional(__S(1904, __c59, 16)),
-          loyaltyPrograms: S.optional(__S(1908, __c59, 20)),
-          storeConfig: S.optional(__S(1912, __c59, 24)),
+          minimumOrderValueTable: S.optional(__S(1927, __c60, 7)),
+          deliveryTime: S.optional(__S(1936, __c60, 16)),
+          loyaltyPrograms: S.optional(__S(1940, __c60, 20)),
+          storeConfig: S.optional(__S(1944, __c60, 24)),
           shipmentType: S.optional(S.String),
-          rateGroups: S.optional(__S(1928, __c60, 8)),
+          rateGroups: S.optional(__S(1960, __c61, 8)),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Service" });
     case 10:
-      return S.Array(__S(1929, __c60, 9));
+      return S.Array(__S(1961, __c61, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           etag: S.optional(S.String),
-          warehouses: S.optional(__S(1892, __c59, 4)),
-          services: S.optional(__S(1930, __c60, 10)),
+          warehouses: S.optional(__S(1924, __c60, 4)),
+          services: S.optional(__S(1962, __c61, 10)),
         }),
       ).annotate({ identifier: "ShippingSettings" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5744,14 +5751,14 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetTermsOfServiceRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5762,7 +5769,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ApproveAccountsServicesRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5776,32 +5783,32 @@ function __c63(j: number): any {
         S.Struct({
           provider: S.optional(S.String),
           providerDisplayName: S.optional(S.String),
-          comparisonShopping: S.optional(__S(2048, __c64, 0)),
+          comparisonShopping: S.optional(__S(2080, __c65, 0)),
           name: S.optional(S.String),
           mutability: S.optional(S.String),
-          localListingManagement: S.optional(__S(2048, __c64, 0)),
-          accountAggregation: S.optional(__S(2048, __c64, 0)),
+          localListingManagement: S.optional(__S(2080, __c65, 0)),
+          accountAggregation: S.optional(__S(2080, __c65, 0)),
           externalAccountId: S.optional(S.String),
-          campaignsManagement: S.optional(__S(2048, __c64, 0)),
-          productsManagement: S.optional(__S(2048, __c64, 0)),
-          accountManagement: S.optional(__S(2048, __c64, 0)),
-          handshake: S.optional(__S(2016, __c63, 0)),
+          campaignsManagement: S.optional(__S(2080, __c65, 0)),
+          productsManagement: S.optional(__S(2080, __c65, 0)),
+          accountManagement: S.optional(__S(2080, __c65, 0)),
+          handshake: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "AccountService" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "ApproveAccountServiceRequest" });
   }
 }
 function __c65(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "ApproveAccountServiceRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1931, __c60, 11),
+          __S(1963, __c61, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5816,7 +5823,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "InsertAccountsShippingSettingsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5827,7 +5834,7 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2112, __c66, 0),
+          __S(2144, __c67, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5842,17 +5849,17 @@ function __c66(j: number): any {
       ).annotate({ identifier: "LinkGbpAccountAccountsGbpAccountsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(2048, __c64, 0)),
+          response: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "LinkGbpAccountResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5863,7 +5870,7 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2176, __c68, 0),
+          __S(2208, __c69, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5878,7 +5885,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5897,20 +5904,20 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ListAccountsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(481, __c15, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accounts: S.optional(__S(2240, __c70, 0)),
+          accounts: S.optional(__S(2272, __c71, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5930,7 +5937,7 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          listingCount: S.optional(S.String),
+          listingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           name: S.optional(S.String),
           gbpAccountId: S.optional(S.String),
@@ -5938,17 +5945,17 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "GbpAccount" });
     case 2:
-      return S.Array(__S(2273, __c71, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          gbpAccounts: S.optional(__S(2274, __c71, 2)),
+          gbpAccounts: S.optional(__S(2306, __c72, 2)),
         }),
       ).annotate({ identifier: "ListGbpAccountsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5975,21 +5982,21 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "Impact" });
     case 2:
-      return S.Array(__S(2305, __c72, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          impacts: S.optional(__S(2306, __c72, 2)),
+          impacts: S.optional(__S(2338, __c73, 2)),
           reportingContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImpactedDestination" });
     case 4:
-      return S.Array(__S(2307, __c72, 3));
+      return S.Array(__S(2339, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           detail: S.optional(S.String),
-          impactedDestinations: S.optional(__S(2308, __c72, 4)),
+          impactedDestinations: S.optional(__S(2340, __c73, 4)),
           documentationUri: S.optional(S.String),
           name: S.optional(S.String),
           title: S.optional(S.String),
@@ -5997,17 +6004,17 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "AccountIssue" });
     case 6:
-      return S.Array(__S(2309, __c72, 5));
+      return S.Array(__S(2341, __c73, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          accountIssues: S.optional(__S(2310, __c72, 6)),
+          accountIssues: S.optional(__S(2342, __c73, 6)),
         }),
       ).annotate({ identifier: "ListAccountIssuesResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6029,13 +6036,13 @@ function __c73(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          omnichannelSettings: S.optional(__S(2337, __c73, 1)),
+          omnichannelSettings: S.optional(__S(2369, __c74, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOmnichannelSettingsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6053,17 +6060,17 @@ function __c74(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsOnlineReturnPoliciesRequest" });
     case 1:
-      return S.Array(__S(165, __c5, 5));
+      return S.Array(__S(197, __c6, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          onlineReturnPolicies: S.optional(__S(2369, __c74, 1)),
+          onlineReturnPolicies: S.optional(__S(2401, __c75, 1)),
         }),
       ).annotate({ identifier: "ListOnlineReturnPoliciesResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6081,17 +6088,17 @@ function __c75(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsProgramsRequest" });
     case 1:
-      return S.Array(__S(738, __c23, 2));
+      return S.Array(__S(770, __c24, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          programs: S.optional(__S(2401, __c75, 1)),
+          programs: S.optional(__S(2433, __c76, 1)),
         }),
       ).annotate({ identifier: "ListProgramsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6109,38 +6116,38 @@ function __c76(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsProgramsLoyaltyProgramsRequest" });
     case 1:
-      return S.Array(__S(308, __c9, 20));
+      return S.Array(__S(340, __c10, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          loyaltyPrograms: S.optional(__S(2433, __c76, 1)),
+          loyaltyPrograms: S.optional(__S(2465, __c77, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLoyaltyProgramsResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           parent: S.optional(S.String),
           regionId: S.optional(S.String),
-          region: S.optional(__S(2566, __c80, 6)),
+          region: S.optional(__S(2567, __c80, 7)),
         }),
       ).annotate({ identifier: "CreateRegionRequest" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2465, __c77, 1)),
+          requests: S.optional(__S(2497, __c78, 1)),
         }),
       ).annotate({ identifier: "BatchCreateRegionsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2466, __c77, 2),
+          __S(2498, __c78, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6155,7 +6162,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "BatchCreateAccountsRegionsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6165,62 +6172,58 @@ function __c78(j: number): any {
       ).annotate({ identifier: "BatchCreateRegionsResponse" });
   }
 }
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
 function __c80(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          geotargetCriteriaIds: S.optional(__S(2528, __c79, 0)),
+          geotargetCriteriaIds: S.optional(__S(2560, __c80, 0)),
         }),
       ).annotate({ identifier: "GeoTargetArea" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           begin: S.optional(S.String),
           end: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalCodeRange" });
-    case 2:
-      return S.Array(__S(2561, __c80, 1));
     case 3:
+      return S.Array(__S(2562, __c80, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          postalCodes: S.optional(__S(2562, __c80, 2)),
+          postalCodes: S.optional(__S(2563, __c80, 3)),
           regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalCodeArea" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           latitude: S.optional(S.Number),
           longitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatLng" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           radius: S.optional(S.Number),
           regionCode: S.optional(S.String),
           radiusUnits: S.optional(S.String),
-          latLng: S.optional(__S(2564, __c80, 4)),
+          latLng: S.optional(__S(2565, __c80, 5)),
         }),
       ).annotate({ identifier: "RadiusArea" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
           shippingEligible: S.optional(S.Boolean),
           regionalInventoryEligible: S.optional(S.Boolean),
           name: S.optional(S.String),
-          geotargetArea: S.optional(__S(2560, __c80, 0)),
-          postalCodeArea: S.optional(__S(2563, __c80, 3)),
-          radiusArea: S.optional(__S(2565, __c80, 5)),
+          geotargetArea: S.optional(__S(2561, __c80, 1)),
+          postalCodeArea: S.optional(__S(2564, __c80, 4)),
+          radiusArea: S.optional(__S(2566, __c80, 6)),
         }),
       ).annotate({ identifier: "Region" });
   }
@@ -6228,7 +6231,7 @@ function __c80(j: number): any {
 function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2566, __c80, 6));
+      return S.Array(__S(2567, __c80, 7));
   }
 }
 function __c82(j: number): any {
@@ -6275,7 +6278,7 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsRelationshipsRequest" });
     case 1:
-      return S.Array(__S(1088, __c34, 0));
+      return S.Array(__S(1120, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6303,7 +6306,7 @@ function __c84(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsServicesRequest" });
     case 1:
-      return S.Array(__S(2017, __c63, 1));
+      return S.Array(__S(2049, __c64, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6331,7 +6334,7 @@ function __c85(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsUsersRequest" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6365,7 +6368,7 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(449, __c14, 1),
+          __S(481, __c15, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6407,7 +6410,7 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(308, __c9, 20),
+          __S(340, __c10, 20),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6428,7 +6431,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2566, __c80, 6),
+          __S(2567, __c80, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6449,7 +6452,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1088, __c34, 0),
+          __S(1120, __c35, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6508,7 +6511,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(384, __c12, 0),
+          __S(416, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6529,7 +6532,7 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountService: S.optional(__S(2017, __c63, 1)),
+          accountService: S.optional(__S(2049, __c64, 1)),
           provider: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProposeAccountServiceRequest" });
@@ -6584,7 +6587,7 @@ function __c97(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6602,7 +6605,7 @@ function __c98(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6626,7 +6629,7 @@ function __c99(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6644,7 +6647,7 @@ function __c100(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6660,7 +6663,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1248, __c39, 0),
+          __S(1280, __c40, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6681,7 +6684,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1317, __c41, 5),
+          __S(1349, __c42, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6702,7 +6705,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1473, __c46, 1),
+          __S(1505, __c47, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6724,7 +6727,7 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
-          region: S.optional(__S(2566, __c80, 6)),
+          region: S.optional(__S(2567, __c80, 7)),
         }),
       ).annotate({ identifier: "UpdateRegionRequest" });
     case 1:
@@ -6758,7 +6761,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1540, __c48, 4),
+          __S(1572, __c49, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6779,7 +6782,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(225, __c7, 1),
+          __S(257, __c8, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6800,7 +6803,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1696, __c53, 0),
+          __S(1728, __c54, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6844,7 +6847,7 @@ function __c109(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           account: S.String.pipe(T.Label()),
-          body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2080, __c65, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "PATCH",

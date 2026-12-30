@@ -342,7 +342,7 @@ export interface GetLinkStatsV1Request {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The span of time requested in days. */
-  durationDays?: string | undefined;
+  durationDays?: bigint | undefined;
   /** Dynamic Link URL. e.g. https://abcd.app.goo.gl/wxyz */
   dynamicLink: string;
   /** Google SDK version. Version takes the form "$major.$minor.$patch" */
@@ -366,7 +366,7 @@ export interface DynamicLinkEventStat {
   /** Requested platform. */
   platform?: DynamicLinkEventStatPlatformEnum | undefined;
   /** The number of times this event occurred. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Link event. */
   event?: DynamicLinkEventStatEventEnum | undefined;
 }
@@ -392,9 +392,9 @@ export interface DeviceInfo {
   /** Device model name. */
   deviceModelName?: string | undefined;
   /** Device display resolution height. */
-  screenResolutionHeight?: string | undefined;
+  screenResolutionHeight?: bigint | undefined;
   /** Device display resolution width. */
-  screenResolutionWidth?: string | undefined;
+  screenResolutionWidth?: bigint | undefined;
   /** Device language code setting. */
   languageCode?: string | undefined;
   /** Device timezone setting. */
@@ -424,7 +424,7 @@ export interface GetIosPostInstallAttributionRequest {
   /** Strong match page information. Disambiguates between default UI and custom page to present when strong match succeeds/fails to find cookie. */
   visualStyle?: GetIosPostInstallAttributionRequestVisualStyleEnum | (string & {}) | undefined;
   /** App installation epoch time (https://en.wikipedia.org/wiki/Unix_time). This is a client signal for a more accurate weak match. */
-  appInstallationTime?: string | undefined;
+  appInstallationTime?: bigint | undefined;
 }
 export interface InstallAttributionV1Request extends GetIosPostInstallAttributionRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -805,7 +805,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          durationDays: S.optional(S.String.pipe(T.Query())),
+          durationDays: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           dynamicLink: S.String.pipe(T.Label()),
           sdkVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -820,7 +820,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           platform: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           event: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicLinkEventStat" });
@@ -843,8 +843,8 @@ function __c5(j: number): any {
           languageCodeRaw: S.optional(S.String),
           languageCodeFromWebview: S.optional(S.String),
           deviceModelName: S.optional(S.String),
-          screenResolutionHeight: S.optional(S.String),
-          screenResolutionWidth: S.optional(S.String),
+          screenResolutionHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          screenResolutionWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
           languageCode: S.optional(S.String),
           timezone: S.optional(S.String),
         }),
@@ -859,7 +859,7 @@ function __c5(j: number): any {
           bundleId: S.optional(S.String),
           uniqueMatchLinkToCheck: S.optional(S.String),
           visualStyle: S.optional(S.String),
-          appInstallationTime: S.optional(S.String),
+          appInstallationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetIosPostInstallAttributionRequest" });
     case 2:

@@ -288,13 +288,13 @@ export interface CoordinatorConfig {
 }
 export interface FixedScalePolicy {
   /** Specifies the number of worker instances. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface AutoScalePolicyScalingConfig {
   /** Target average CPU utilization of workers, as a percentage of requested CPU. The autoscaler does not scale on CPU while the utilization stays close to the target. If not set, the service default is used. */
-  cpuUtilizationTarget?: string | undefined;
+  cpuUtilizationTarget?: bigint | undefined;
   /** Target utilization of the worker query memory pool, in percent. The autoscaler considers both average utilization and memory pressure on individual workers. If not set, the service default is used. */
-  queryMemoryUtilizationTarget?: string | undefined;
+  queryMemoryUtilizationTarget?: bigint | undefined;
   /** How long the load must stay low before the number of workers is reduced. During this period the pool keeps the highest number of workers the load required. After that the pool shrinks gradually, and each removed worker first gets drain_timeout to finish its tasks. If not set, the service default is used. */
   scaleDownStabilizationWindow?: string | undefined;
   /** How long the last worker stays after the last query before the pool scales to zero. Applies only when min_count is 0. The last worker never stops earlier than scale_down_stabilization_window allows. If not set, the service default is used. */
@@ -304,9 +304,9 @@ export interface AutoScalePolicyScalingConfig {
 }
 export interface AutoScalePolicy {
   /** Minimum number of worker instances. */
-  minCount?: string | undefined;
+  minCount?: bigint | undefined;
   /** Maximum number of worker instances. */
-  maxCount?: string | undefined;
+  maxCount?: bigint | undefined;
   /** Settings of worker autoscaling. On update of the whole policy an omitted value keeps the current settings and an empty value resets every setting to its default. */
   scalingConfig?: AutoScalePolicyScalingConfig | undefined;
 }
@@ -626,11 +626,11 @@ export interface ResourceGroupConfig {
   /** Resource group name. */
   name?: string | undefined;
   /** Maximum number of queued queries. */
-  maxQueued?: string | undefined;
+  maxQueued?: bigint | undefined;
   /** Number of concurrently running queries after which new queries only run if peer groups are below soft limits. */
-  softConcurrencyLimit?: string | undefined;
+  softConcurrencyLimit?: bigint | undefined;
   /** Maximum number of queries that can run concurrently. */
-  hardConcurrencyLimit?: string | undefined;
+  hardConcurrencyLimit?: bigint | undefined;
   /** Maximum amount of distributed memory this group can use. */
   softMemoryLimit?: string | undefined;
   /** Maximum CPU time per period this group can use before applying penalty to running queries (requires hard_cpu_limit). */
@@ -640,7 +640,7 @@ export interface ResourceGroupConfig {
   /** Policy for selecting queued queries and sub-group eligibility. */
   schedulingPolicy?: ResourceGroupConfigSchedulingPolicy | undefined;
   /** Weight for weighted and weighted_fair scheduling policies. */
-  schedulingWeight?: string | undefined;
+  schedulingWeight?: bigint | undefined;
   /** List of sub-groups. */
   subGroups?: ResourceGroupConfigList | undefined;
 }
@@ -773,7 +773,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week when maintenance can occur. */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC when the maintenance window starts. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 export interface MaintenanceWindow {
   /** The cluster may be restarted for maintenance at any time. */
@@ -1002,7 +1002,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -1032,7 +1032,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Trino clusters in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -1088,7 +1088,7 @@ export interface ListOperationsRequest {
   /** ID of the Trino Cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1801,14 +1801,14 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "FixedScalePolicy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationTarget: S.optional(S.String),
-          queryMemoryUtilizationTarget: S.optional(S.String),
+          cpuUtilizationTarget: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryMemoryUtilizationTarget: S.optional(S.BigInt.pipe(T.BigIntString())),
           scaleDownStabilizationWindow: S.optional(S.String),
           scaleToZeroIdleTimeout: S.optional(S.String),
           drainTimeout: S.optional(S.String),
@@ -1817,8 +1817,8 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          minCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           scalingConfig: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "AutoScalePolicy" });
@@ -2028,16 +2028,24 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          maxQueued: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          softConcurrencyLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          hardConcurrencyLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxQueued: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          softConcurrencyLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          hardConcurrencyLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           softMemoryLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           softCpuLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           hardCpuLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           schedulingPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("SCHEDULING_POLICY_UNSPECIFIED"),
           ),
-          schedulingWeight: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          schedulingWeight: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           subGroups: S.optional(S.suspend(() => __S(134, __c4, 6))).pipe(
             S.withDecodingDefaultKey([]),
           ),
@@ -2111,7 +2119,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 17:
@@ -2306,7 +2314,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2357,7 +2365,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2386,7 +2394,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

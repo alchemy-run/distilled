@@ -139,7 +139,7 @@ export interface CreateAccountsCustomAppsRequest extends CustomApp {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Developer account ID. */
-  account: string;
+  account: bigint;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 10737418240 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -195,7 +195,7 @@ function __c0(j: number): any {
           __S(2, __c0, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            account: S.String.pipe(T.Label()),
+            account: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),

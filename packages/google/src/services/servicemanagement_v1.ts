@@ -564,7 +564,7 @@ export interface BatchingSettingsProto {
   /** The maximum size of data allowed by flow control. */
   flowControlByteLimit?: number | undefined;
   /** The aggregated size of the batched field which, if exceeded, causes the batch to be sent. This size is computed by aggregating the sizes of the request field to be batched, not of the entire request message. */
-  requestByteThreshold?: string | undefined;
+  requestByteThreshold?: bigint | undefined;
   /** The number of elements of a field collected into a batch which, if exceeded, causes the batch to be sent. */
   elementCountThreshold?: number | undefined;
   /** The behavior to take when the flow control limit is exceeded. */
@@ -695,14 +695,15 @@ export interface Backend {
   /** A list of API backend rules that apply to individual API methods. **NOTE:** All service configuration rules follow "last one wins" order. */
   rules?: BackendRuleList | undefined;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 /** Bind API methods to metrics. Binding a method to a metric causes that metric's configured quota behaviors to apply to the method call. */
 export interface MetricRule {
   /** Optional. Metrics to update when the selected methods are called, and the associated cost applied to each metric, iff the source of the call is not an agent. The key of the map is the metric name, and the values are the amount increased for the metric against which the quota limits are defined. The value must not be negative. */
-  nonagenticMetricCosts?: StringMap | undefined;
+  nonagenticMetricCosts?: LongMap | undefined;
   /** Optional. Metrics to update when the selected methods are called, and the associated cost applied to each metric, iff the source of the call is an agent. The key of the map is the metric name, and the values are the amount increased for the metric against which the quota limits are defined. The value must not be negative. */
-  agenticMetricCosts?: StringMap | undefined;
+  agenticMetricCosts?: LongMap | undefined;
   /** Metrics to update when the selected methods are called, and the associated cost applied to each metric. The key of the map is the metric name, and the values are the amount increased for the metric against which the quota limits are defined. The value must not be negative. */
-  metricCosts?: StringMap | undefined;
+  metricCosts?: LongMap | undefined;
   /** Selects the methods to which this rule applies. Refer to selector for syntax details. */
   selector?: string | undefined;
 }
@@ -714,23 +715,23 @@ export type QuotaLimitTrafficSourceEnum =
 /** `QuotaLimit` defines a specific limit that applies over a specified duration for a limit type. There can be at most one limit for a duration and limit type combination defined within a `QuotaGroup`. */
 export interface QuotaLimit {
   /** Tiered limit values. You must specify this as a key:value pair, with an integer value that is the maximum number of requests allowed for the specified unit. Currently only STANDARD is supported. */
-  values?: StringMap | undefined;
+  values?: LongMap | undefined;
   /** The name of the metric this quota limit applies to. The quota limits with the same metric will be checked together during runtime. The metric must be defined within the service config. */
   metric?: string | undefined;
   /** Maximum number of tokens that can be consumed during the specified duration. Client application developers can override the default limit up to this maximum. If specified, this value cannot be set to a value less than the default limit. If not specified, it is set to the default limit. To allow clients to apply overrides with no upper bound, set this to -1, indicating unlimited maximum quota. Used by group-based quotas only. */
-  maxLimit?: string | undefined;
+  maxLimit?: bigint | undefined;
   /** Specify the unit of the quota limit. It uses the same syntax as MetricDescriptor.unit. The supported unit kinds are determined by the quota backend system. Here are some examples: * "1/min/{project}" for quota per minute per project. Note: the order of unit components is insignificant. The "1" at the beginning is required to follow the metric unit syntax. */
   unit?: string | undefined;
   /** User-visible display name for this limit. Optional. If not set, the UI will provide a default display name based on the quota configuration. This field can be used to override the default display name generated from the configuration. */
   displayName?: string | undefined;
   /** Default number of tokens that can be consumed during the specified duration. This is the number of tokens assigned when a client application developer activates the service for his/her project. Specifying a value of 0 will block all requests. This can be used if you are provisioning quota to selected consumers and blocking others. Similarly, a value of -1 will indicate an unlimited quota. No other negative values are allowed. Used by group-based quotas only. */
-  defaultLimit?: string | undefined;
+  defaultLimit?: bigint | undefined;
   /** Optional. User-visible, extended description for this quota limit. Should be used only when more context is needed to understand this limit than provided by the limit's display name (see: `display_name`). */
   description?: string | undefined;
   /** Name of the quota limit. The name must be provided, and it must be unique within the service. The name can only include alphanumeric characters as well as '-'. The maximum length of the limit name is 64 characters. */
   name?: string | undefined;
   /** Free tier value displayed in the Developers Console for this limit. The free tier is the number of tokens that will be subtracted from the billed amount when billing is enabled. This field can only be set on a limit with duration "1d", in a billable group; it is invalid on any other limit. If this field is not set, it defaults to 0, indicating that there is no free tier for this service. Used by group-based quotas only. */
-  freeTier?: string | undefined;
+  freeTier?: bigint | undefined;
   /** Optional. This is only informational, the logic to allocate the quota to the correct metric (such as in `metric_rules`) should identify which quota metrics to allocate to. */
   trafficSource?: QuotaLimitTrafficSourceEnum | (string & {}) | undefined;
   /** Duration of this limit in textual notation. Must be "100s" or "1d". Used by group-based quotas only. */
@@ -1625,7 +1626,7 @@ export const createServicesConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<CreateServicesConfigsRequest>,
-  output: __S(1069, __c33, 13) as any as S.Schema<Service>,
+  output: __S(1070, __c33, 14) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1708,7 +1709,7 @@ export const getConfigServices: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetConfigServicesRequest>,
-  output: __S(1069, __c33, 13) as any as S.Schema<Service>,
+  output: __S(1070, __c33, 14) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1803,7 +1804,7 @@ export const getServicesConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetServicesConfigsRequest>,
-  output: __S(1069, __c33, 13) as any as S.Schema<Service>,
+  output: __S(1070, __c33, 14) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden, ServiceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2405,7 +2406,7 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListServicesConfigsRequest" });
     case 1:
-      return S.Array(__S(1069, __c33, 13));
+      return S.Array(__S(1070, __c33, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2675,7 +2676,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1069, __c33, 13),
+          __S(1070, __c33, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             serviceName: S.String.pipe(T.Label()),
@@ -2941,7 +2942,7 @@ function __c31(j: number): any {
         S.Struct({
           elementCountLimit: S.optional(S.Number),
           flowControlByteLimit: S.optional(S.Number),
-          requestByteThreshold: S.optional(S.String),
+          requestByteThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           elementCountThreshold: S.optional(S.Number),
           flowControlLimitExceededBehavior: S.optional(S.String),
           requestByteLimit: S.optional(S.Number),
@@ -3044,58 +3045,60 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "Backend" });
     case 18:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          nonagenticMetricCosts: S.optional(__S(982, __c30, 22)),
-          agenticMetricCosts: S.optional(__S(982, __c30, 22)),
-          metricCosts: S.optional(__S(982, __c30, 22)),
+          nonagenticMetricCosts: S.optional(__S(1010, __c31, 18)),
+          agenticMetricCosts: S.optional(__S(1010, __c31, 18)),
+          metricCosts: S.optional(__S(1010, __c31, 18)),
           selector: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricRule" });
-    case 19:
-      return S.Array(__S(1010, __c31, 18));
     case 20:
+      return S.Array(__S(1011, __c31, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(982, __c30, 22)),
+          values: S.optional(__S(1010, __c31, 18)),
           metric: S.optional(S.String),
-          maxLimit: S.optional(S.String),
+          maxLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           unit: S.optional(S.String),
           displayName: S.optional(S.String),
-          defaultLimit: S.optional(S.String),
+          defaultLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          freeTier: S.optional(S.String),
+          freeTier: S.optional(S.BigInt.pipe(T.BigIntString())),
           trafficSource: S.optional(S.String),
           duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaLimit" });
-    case 21:
-      return S.Array(__S(1012, __c31, 20));
     case 22:
+      return S.Array(__S(1013, __c31, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          metricRules: S.optional(__S(1011, __c31, 19)),
-          limits: S.optional(__S(1013, __c31, 21)),
+          metricRules: S.optional(__S(1012, __c31, 20)),
+          limits: S.optional(__S(1014, __c31, 22)),
         }),
       ).annotate({ identifier: "Quota" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           sourceFiles: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "SourceInfo" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          subpages: S.optional(S.suspend(() => __S(1017, __c31, 25))),
+          subpages: S.optional(S.suspend(() => __S(1018, __c31, 26))),
           content: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Page" });
-    case 25:
-      return S.Array(__S(1016, __c31, 24));
     case 26:
+      return S.Array(__S(1017, __c31, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           deprecationDescription: S.optional(S.String),
@@ -3104,42 +3107,42 @@ function __c31(j: number): any {
           selector: S.optional(S.String),
         }),
       ).annotate({ identifier: "DocumentationRule" });
-    case 27:
-      return S.Array(__S(1018, __c31, 26));
     case 28:
+      return S.Array(__S(1019, __c31, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           summary: S.optional(S.String),
-          pages: S.optional(__S(1017, __c31, 25)),
+          pages: S.optional(__S(1018, __c31, 26)),
           overview: S.optional(S.String),
           additionalIamInfo: S.optional(S.String),
           serviceRootUrl: S.optional(S.String),
-          sectionOverrides: S.optional(__S(1017, __c31, 25)),
+          sectionOverrides: S.optional(__S(1018, __c31, 26)),
           documentationRootUrl: S.optional(S.String),
-          rules: S.optional(__S(1019, __c31, 27)),
+          rules: S.optional(__S(1020, __c31, 28)),
         }),
       ).annotate({ identifier: "Documentation" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           metrics: S.optional(__S(928, __c29, 0)),
           monitoredResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "MonitoringDestination" });
-    case 30:
-      return S.Array(__S(1021, __c31, 29));
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          consumerDestinations: S.optional(__S(1022, __c31, 30)),
-          producerDestinations: S.optional(__S(1022, __c31, 30)),
-        }),
-      ).annotate({ identifier: "Monitoring" });
+      return S.Array(__S(1022, __c31, 30));
   }
 }
 function __c32(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          consumerDestinations: S.optional(__S(1023, __c31, 31)),
+          producerDestinations: S.optional(__S(1023, __c31, 31)),
+        }),
+      ).annotate({ identifier: "Monitoring" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
@@ -3148,25 +3151,25 @@ function __c32(j: number): any {
           labels: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({ identifier: "LogDescriptor" });
-    case 1:
-      return S.Array(__S(1024, __c32, 0));
     case 2:
+      return S.Array(__S(1025, __c32, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           isErrorType: S.optional(S.Boolean),
           selector: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomErrorRule" });
-    case 3:
-      return S.Array(__S(1026, __c32, 2));
     case 4:
+      return S.Array(__S(1027, __c32, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(1027, __c32, 3)),
+          rules: S.optional(__S(1028, __c32, 4)),
           types: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "CustomError" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           launchStage: S.optional(S.String),
@@ -3175,12 +3178,12 @@ function __c32(j: number): any {
           timeSeriesResourceHierarchyLevel: S.optional(__S(984, __c30, 24)),
         }),
       ).annotate({ identifier: "MetricDescriptorMetadata" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           launchStage: S.optional(S.String),
-          metadata: S.optional(__S(1029, __c32, 5)),
+          metadata: S.optional(__S(1030, __c32, 6)),
           monitoredResourceTypes: S.optional(__S(928, __c29, 0)),
           labels: S.optional(__S(961, __c30, 1)),
           valueType: S.optional(S.String),
@@ -3191,16 +3194,16 @@ function __c32(j: number): any {
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricDescriptor" });
-    case 7:
-      return S.Array(__S(1030, __c32, 6));
     case 8:
+      return S.Array(__S(1031, __c32, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomHttpPattern" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           delete: S.optional(S.String),
@@ -3208,23 +3211,23 @@ function __c32(j: number): any {
           patch: S.optional(S.String),
           get: S.optional(S.String),
           body: S.optional(S.String),
-          custom: S.optional(__S(1032, __c32, 8)),
+          custom: S.optional(__S(1033, __c32, 9)),
           responseBody: S.optional(S.String),
           put: S.optional(S.String),
-          additionalBindings: S.optional(S.suspend(() => __S(1034, __c32, 10))),
+          additionalBindings: S.optional(S.suspend(() => __S(1035, __c32, 11))),
           selector: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpRule" });
-    case 10:
-      return S.Array(__S(1033, __c32, 9));
     case 11:
+      return S.Array(__S(1034, __c32, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           fullyDecodeReservedExpansion: S.optional(S.Boolean),
-          rules: S.optional(__S(1034, __c32, 10)),
+          rules: S.optional(__S(1035, __c32, 11)),
         }),
       ).annotate({ identifier: "Http" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           selector: S.optional(S.String),
@@ -3232,25 +3235,25 @@ function __c32(j: number): any {
           resourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldPolicy" });
-    case 13:
-      return S.Array(__S(1036, __c32, 12));
     case 14:
+      return S.Array(__S(1037, __c32, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           selector: S.optional(S.String),
-          requestPolicies: S.optional(__S(1037, __c32, 13)),
+          requestPolicies: S.optional(__S(1038, __c32, 14)),
         }),
       ).annotate({ identifier: "MethodPolicy" });
-    case 15:
-      return S.Array(__S(1038, __c32, 14));
     case 16:
+      return S.Array(__S(1039, __c32, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           environment: S.optional(S.String),
-          methodPolicies: S.optional(__S(1039, __c32, 15)),
+          methodPolicies: S.optional(__S(1040, __c32, 16)),
         }),
       ).annotate({ identifier: "Control" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           selector: S.optional(S.String),
@@ -3258,33 +3261,33 @@ function __c32(j: number): any {
           allowUnregisteredCalls: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UsageRule" });
-    case 18:
-      return S.Array(__S(1041, __c32, 17));
     case 19:
+      return S.Array(__S(1042, __c32, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           requirements: S.optional(__S(928, __c29, 0)),
-          rules: S.optional(__S(1042, __c32, 18)),
+          rules: S.optional(__S(1043, __c32, 19)),
           producerNotificationChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "Usage" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           monitoredResource: S.optional(S.String),
           logs: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "LoggingDestination" });
-    case 21:
-      return S.Array(__S(1044, __c32, 20));
     case 22:
+      return S.Array(__S(1045, __c32, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          producerDestinations: S.optional(__S(1045, __c32, 21)),
-          consumerDestinations: S.optional(__S(1045, __c32, 21)),
+          producerDestinations: S.optional(__S(1046, __c32, 22)),
+          consumerDestinations: S.optional(__S(1046, __c32, 22)),
         }),
       ).annotate({ identifier: "Logging" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           selector: S.optional(S.String),
@@ -3294,15 +3297,15 @@ function __c32(j: number): any {
           provided: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "ContextRule" });
-    case 24:
-      return S.Array(__S(1047, __c32, 23));
     case 25:
+      return S.Array(__S(1048, __c32, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(1048, __c32, 24)),
+          rules: S.optional(__S(1049, __c32, 25)),
         }),
       ).annotate({ identifier: "Context" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String),
@@ -3311,12 +3314,12 @@ function __c32(j: number): any {
           cookie: S.optional(S.String),
         }),
       ).annotate({ identifier: "JwtLocation" });
-    case 27:
-      return S.Array(__S(1050, __c32, 26));
     case 28:
+      return S.Array(__S(1051, __c32, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          jwtLocations: S.optional(__S(1051, __c32, 27)),
+          jwtLocations: S.optional(__S(1052, __c32, 28)),
           jwksUri: S.optional(S.String),
           authorizationUrl: S.optional(S.String),
           audiences: S.optional(S.String),
@@ -3324,65 +3327,65 @@ function __c32(j: number): any {
           issuer: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthProvider" });
-    case 29:
-      return S.Array(__S(1052, __c32, 28));
     case 30:
+      return S.Array(__S(1053, __c32, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           canonicalScopes: S.optional(S.String),
         }),
       ).annotate({ identifier: "OAuthRequirements" });
-    case 31:
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           audiences: S.optional(S.String),
           providerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthRequirement" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1055, __c32, 31));
     case 1:
+      return S.Array(__S(1056, __c33, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          oauth: S.optional(__S(1054, __c32, 30)),
+          oauth: S.optional(__S(1055, __c32, 31)),
           allowWithoutCredential: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          requirements: S.optional(__S(1056, __c33, 0)),
+          requirements: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "AuthenticationRule" });
-    case 2:
-      return S.Array(__S(1057, __c33, 1));
     case 3:
+      return S.Array(__S(1058, __c33, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          providers: S.optional(__S(1053, __c32, 29)),
-          rules: S.optional(__S(1058, __c33, 2)),
+          providers: S.optional(__S(1054, __c32, 30)),
+          rules: S.optional(__S(1059, __c33, 3)),
         }),
       ).annotate({ identifier: "Authentication" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           config: S.optional(__S(800, __c25, 0)),
           selector: S.optional(S.String),
         }),
       ).annotate({ identifier: "AspectRule" });
-    case 5:
-      return S.Array(__S(1060, __c33, 4));
     case 6:
+      return S.Array(__S(1061, __c33, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          rules: S.optional(__S(1061, __c33, 5)),
+          rules: S.optional(__S(1062, __c33, 6)),
           spec: S.optional(__S(800, __c25, 0)),
         }),
       ).annotate({ identifier: "Aspect" });
-    case 7:
-      return S.Array(__S(1062, __c33, 6));
     case 8:
+      return S.Array(__S(1063, __c33, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -3390,24 +3393,24 @@ function __c33(j: number): any {
           httpHeader: S.optional(S.String),
         }),
       ).annotate({ identifier: "SystemParameter" });
-    case 9:
-      return S.Array(__S(1064, __c33, 8));
     case 10:
+      return S.Array(__S(1065, __c33, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           selector: S.optional(S.String),
-          parameters: S.optional(__S(1065, __c33, 9)),
+          parameters: S.optional(__S(1066, __c33, 10)),
         }),
       ).annotate({ identifier: "SystemParameterRule" });
-    case 11:
-      return S.Array(__S(1066, __c33, 10));
     case 12:
+      return S.Array(__S(1067, __c33, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(1067, __c33, 11)),
+          rules: S.optional(__S(1068, __c33, 12)),
         }),
       ).annotate({ identifier: "SystemParameters" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           monitoredResources: S.optional(__S(963, __c30, 3)),
@@ -3419,25 +3422,25 @@ function __c33(j: number): any {
           publishing: S.optional(__S(1001, __c31, 9)),
           enums: S.optional(__S(1005, __c31, 13)),
           backend: S.optional(__S(1009, __c31, 17)),
-          quota: S.optional(__S(1014, __c31, 22)),
-          sourceInfo: S.optional(__S(1015, __c31, 23)),
-          documentation: S.optional(__S(1020, __c31, 28)),
-          monitoring: S.optional(__S(1023, __c31, 31)),
-          logs: S.optional(__S(1025, __c32, 1)),
-          customError: S.optional(__S(1028, __c32, 4)),
-          metrics: S.optional(__S(1031, __c32, 7)),
-          http: S.optional(__S(1035, __c32, 11)),
-          control: S.optional(__S(1040, __c32, 16)),
+          quota: S.optional(__S(1015, __c31, 23)),
+          sourceInfo: S.optional(__S(1016, __c31, 24)),
+          documentation: S.optional(__S(1021, __c31, 29)),
+          monitoring: S.optional(__S(1024, __c32, 0)),
+          logs: S.optional(__S(1026, __c32, 2)),
+          customError: S.optional(__S(1029, __c32, 5)),
+          metrics: S.optional(__S(1032, __c32, 8)),
+          http: S.optional(__S(1036, __c32, 12)),
+          control: S.optional(__S(1041, __c32, 17)),
           configVersion: S.optional(S.Number),
           title: S.optional(S.String),
           name: S.optional(S.String),
-          usage: S.optional(__S(1043, __c32, 19)),
-          logging: S.optional(__S(1046, __c32, 22)),
-          context: S.optional(__S(1049, __c32, 25)),
-          authentication: S.optional(__S(1059, __c33, 3)),
-          aspects: S.optional(__S(1063, __c33, 7)),
+          usage: S.optional(__S(1044, __c32, 20)),
+          logging: S.optional(__S(1047, __c32, 23)),
+          context: S.optional(__S(1050, __c32, 26)),
+          authentication: S.optional(__S(1060, __c33, 4)),
+          aspects: S.optional(__S(1064, __c33, 8)),
           types: S.optional(__S(981, __c30, 21)),
-          systemParameters: S.optional(__S(1068, __c33, 12)),
+          systemParameters: S.optional(__S(1069, __c33, 13)),
           producerProjectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Service" });

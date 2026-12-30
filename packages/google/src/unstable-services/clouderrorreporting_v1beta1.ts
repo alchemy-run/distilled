@@ -318,13 +318,13 @@ export interface TimedCount {
   /** End of the time period to which `count` refers (excluded). */
   endTime?: string | undefined;
   /** Approximate number of occurrences in the given time period. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type TimedCountList = Array<TimedCount>;
 /** Data extracted for a specific group based on certain filter criteria, such as a given time period and/or service filter. */
 export interface ErrorGroupStats {
   /** Approximate number of affected users in the given group that match the filter criteria. Users are distinguished by data in the ErrorContext of the individual error events, such as their login name or their remote IP address in case of HTTP requests. The number of affected users can be zero even if the number of errors is non-zero if no data was provided from which the affected user could be deduced. Users are counted based on data in the request context that was provided in the error report. If more users are implicitly affected, such as due to a crash of the whole service, this is not reflected here. */
-  affectedUsersCount?: string | undefined;
+  affectedUsersCount?: bigint | undefined;
   /** The total number of services with a non-zero error count for the given filter criteria. */
   numAffectedServices?: number | undefined;
   /** An arbitrary event that is chosen as representative for the whole group. The representative event is intended to be used as a quick preview for the whole group. Events in the group are usually sufficiently similar to each other such that showing an arbitrary representative provides insight into the characteristics of the group as a whole. */
@@ -338,7 +338,7 @@ export interface ErrorGroupStats {
   /** Approximate number of occurrences over time. Timed counts returned by ListGroups are guaranteed to be: - Inside the requested time interval - Non-overlapping, and - Ordered by ascending time. */
   timedCounts?: TimedCountList | undefined;
   /** Approximate total number of events in the given group that match the filter criteria. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Approximate last occurrence that was ever seen for this group and which matches the given filter criteria, ignoring the time_range that was specified in the request. */
   lastSeenTime?: string | undefined;
 }
@@ -1031,7 +1031,7 @@ function __c16(j: number): any {
         S.Struct({
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TimedCount" });
     case 3:
@@ -1039,14 +1039,14 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          affectedUsersCount: S.optional(S.String),
+          affectedUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           numAffectedServices: S.optional(S.Number),
           representative: S.optional(__S(104, __c13, 0)),
           firstSeenTime: S.optional(S.String),
           group: S.optional(__S(74, __c9, 2)),
           affectedServices: S.optional(__S(129, __c16, 1)),
           timedCounts: S.optional(__S(131, __c16, 3)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastSeenTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorGroupStats" });

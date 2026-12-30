@@ -308,7 +308,7 @@ export interface GcsRepositorySnapshotMetadata {
   /** Output only. The crc32c checksum of the repository snapshot, big-endian base64 encoded. */
   crc32cChecksum?: string | undefined;
   /** Output only. The generation number of the Cloud Storage object. See https://cloud.google.com/storage/docs/metadata#generation-number. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Output only. The Google Cloud Storage URI of the repository snapshot. */
   repositorySnapshotUri?: string | undefined;
 }
@@ -1422,7 +1422,7 @@ export interface FilesystemEntryMetadata {
   /** Output only. Represents the time of the last modification of the entry. */
   updateTime?: string | undefined;
   /** Output only. Provides the size of the entry in bytes. For directories, this will be 0. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 /** Represents a single entry in a directory. */
 export interface DirectoryEntry {
@@ -1858,13 +1858,13 @@ export interface BigQueryUnitTestAction {
   /** Output only. Job ID for the actual results. */
   actualResultsJobId?: string | undefined;
   /** Output only. Total bytes billed for this action. Combined total for actual and expected jobs. */
-  totalBilledBytes?: string | undefined;
+  totalBilledBytes?: bigint | undefined;
   /** Output only. SQL script for the expected results. */
   expectedResultsSqlScript?: string | undefined;
   /** Output only. Job ID for the expected results. */
   expectedResultsJobId?: string | undefined;
   /** Output only. Total bytes processed for this action. Combined total for actual and expected jobs. */
-  totalProcessedBytes?: string | undefined;
+  totalProcessedBytes?: bigint | undefined;
 }
 /** Error table information, used to write error data into a BigQuery table. */
 export type ActionErrorTable = ErrorTable;
@@ -6119,7 +6119,7 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FilesystemEntryMetadata" });
     case 1:
@@ -6496,10 +6496,10 @@ function __c94(j: number): any {
         S.Struct({
           actualResultsSqlScript: S.optional(S.String),
           actualResultsJobId: S.optional(S.String),
-          totalBilledBytes: S.optional(S.String),
+          totalBilledBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           expectedResultsSqlScript: S.optional(S.String),
           expectedResultsJobId: S.optional(S.String),
-          totalProcessedBytes: S.optional(S.String),
+          totalProcessedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BigQueryUnitTestAction" });
     case 4:
@@ -7069,7 +7069,7 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           crc32cChecksum: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           repositorySnapshotUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsRepositorySnapshotMetadata" });

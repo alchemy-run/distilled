@@ -204,7 +204,7 @@ export interface GroupContentDetails {
   /** The type of resources that the group contains. Valid values for this property are: * `youtube#channel` * `youtube#playlist` * `youtube#video` * `youtubePartner#asset` */
   itemType?: string | undefined;
   /** The number of items in the group. */
-  itemCount?: string | undefined;
+  itemCount?: bigint | undefined;
 }
 /** A group snippet. */
 export interface GroupSnippet {
@@ -694,7 +694,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           itemType: S.optional(S.String),
-          itemCount: S.optional(S.String),
+          itemCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GroupContentDetails" });
     case 1:

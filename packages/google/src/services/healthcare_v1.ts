@@ -901,7 +901,7 @@ export type TimePartitioningTypeEnum =
 /** Configuration for FHIR BigQuery time-partitioned tables. */
 export interface TimePartitioning {
   /** Number of milliseconds for which to keep the storage for a partition. */
-  expirationMs?: string | undefined;
+  expirationMs?: bigint | undefined;
   /** Type of partitioning. */
   type?: TimePartitioningTypeEnum | (string & {}) | undefined;
 }
@@ -913,7 +913,7 @@ export interface SchemaConfig {
   /** Specifies the output schema type. Schema type is required. */
   schemaType?: SchemaConfigSchemaTypeEnum | (string & {}) | undefined;
   /** The depth for all recursive structures in the output analytics schema. For example, `concept` in the CodeSystem resource is a recursive structure; when the depth is 2, the CodeSystem table will have a column called `concept.concept` but not `concept.concept.concept`. If not specified or set to 0, the server will use the default value 2. The maximum depth allowed is 5. */
-  recursiveStructureDepth?: string | undefined;
+  recursiveStructureDepth?: bigint | undefined;
 }
 /** The configuration for exporting to BigQuery. */
 export interface GoogleCloudHealthcareV1FhirBigQueryDestination {
@@ -1646,15 +1646,15 @@ export interface GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStoresRequest
 /** DicomStoreMetrics contains metrics describing a DICOM store. */
 export interface DicomStoreMetrics {
   /** Number of series in the store. */
-  seriesCount?: string | undefined;
+  seriesCount?: bigint | undefined;
   /** Number of instances in the store. */
-  instanceCount?: string | undefined;
+  instanceCount?: bigint | undefined;
   /** Total structured storage bytes for all instances in the store. */
-  structuredStorageSizeBytes?: string | undefined;
+  structuredStorageSizeBytes?: bigint | undefined;
   /** Number of studies in the store. */
-  studyCount?: string | undefined;
+  studyCount?: bigint | undefined;
   /** Total blob storage bytes for all instances in the store. */
-  blobStorageSizeBytes?: string | undefined;
+  blobStorageSizeBytes?: bigint | undefined;
   /** Resource name of the DICOM store, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}`. */
   name?: string | undefined;
 }
@@ -1673,13 +1673,13 @@ export interface GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStoresRequest {
 /** Count of resources and total storage size by type for a given FHIR store. */
 export interface FhirStoreMetric {
   /** The total count of FHIR resources in the store of this resource type. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The FHIR resource type this metric applies to. */
   resourceType?: string | undefined;
   /** The total amount of versioned storage used by versioned FHIR resources of this resource type in the store. */
-  versionedStorageSizeBytes?: string | undefined;
+  versionedStorageSizeBytes?: bigint | undefined;
   /** The total amount of structured storage used by FHIR resources of this resource type in the store. */
-  structuredStorageSizeBytes?: string | undefined;
+  structuredStorageSizeBytes?: bigint | undefined;
 }
 export type FhirStoreMetricList = Array<FhirStoreMetric>;
 /** List of metrics for a given FHIR store. */
@@ -1708,9 +1708,9 @@ export interface Hl7V2StoreMetric {
   /** The Hl7v2 message type this metric applies to, such as `ADT` or `ORU`. */
   messageType?: string | undefined;
   /** The total count of HL7v2 messages in the store for the given message type. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The total amount of structured storage used by HL7v2 messages of this message type in the store. */
-  structuredStorageSizeBytes?: string | undefined;
+  structuredStorageSizeBytes?: bigint | undefined;
 }
 export type Hl7V2StoreMetricList = Array<Hl7V2StoreMetric>;
 /** List of metrics for a given HL7v2 store. */
@@ -1967,11 +1967,11 @@ export interface SeriesMetrics {
   /** The series resource path. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}/dicomWeb/studies/{study_uid}/series/{series_uid}`. */
   series?: string | undefined;
   /** Total structured storage bytes for all instances in the series. */
-  structuredStorageSizeBytes?: string | undefined;
+  structuredStorageSizeBytes?: bigint | undefined;
   /** Number of instances in the series. */
-  instanceCount?: string | undefined;
+  instanceCount?: bigint | undefined;
   /** Total blob storage bytes for all instances in the series. */
-  blobStorageSizeBytes?: string | undefined;
+  blobStorageSizeBytes?: bigint | undefined;
 }
 export interface GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1990,7 +1990,7 @@ export interface GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudi
 /** StructuredStorageInfo contains details about the data stored in Structured Storage for the referenced resource. */
 export interface StructuredStorageInfo {
   /** Size in bytes of data stored in structured storage. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type BlobStorageInfoStorageClassEnum =
   | "BLOB_STORAGE_CLASS_UNSPECIFIED"
@@ -2005,7 +2005,7 @@ export interface BlobStorageInfo {
   /** The time at which the storage class was updated. This is used to compute early deletion fees of the resource. */
   storageClassUpdateTime?: string | undefined;
   /** Size in bytes of data stored in Blob Storage. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 /** StorageInfo encapsulates all the storage info of a resource. */
 export interface StorageInfo {
@@ -2027,13 +2027,13 @@ export interface StudyMetrics {
   /** The study resource path. For example, `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/dicomStores/{dicom_store_id}/dicomWeb/studies/{study_uid}`. */
   study?: string | undefined;
   /** Number of instances in the study. */
-  instanceCount?: string | undefined;
+  instanceCount?: bigint | undefined;
   /** Number of series in the study. */
-  seriesCount?: string | undefined;
+  seriesCount?: bigint | undefined;
   /** Total blob storage bytes for all instances in the study. */
-  blobStorageSizeBytes?: string | undefined;
+  blobStorageSizeBytes?: bigint | undefined;
   /** Total structured storage bytes for all instances in the study. */
-  structuredStorageSizeBytes?: string | undefined;
+  structuredStorageSizeBytes?: bigint | undefined;
 }
 export interface GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2594,9 +2594,10 @@ export type RollbackFhirResourcesRequestChangeTypeEnum =
   | "CREATE"
   | "UPDATE"
   | "DELETE";
+export type LongList = Array<bigint>;
 export interface RollbackFhirResourceFilteringFields {
   /** Optional. A list of operation IDs to roll back. */
-  operationIds?: StringList | undefined;
+  operationIds?: LongList | undefined;
   /** Optional. A filter expression that matches data in the `Resource.meta` element. Supports all filters in [AIP-160](https://google.aip.dev/160) except the "has" (`:`) operator. Supports the following custom functions: * `tag("") = ""` for tag filtering. * `extension_value_ts("") = ` for filtering extensions with a timestamp, where `` is a Unix timestamp. Supports the `>`, `<`, `<=`, `>=`, and `!=` comparison operators. */
   metadataFilter?: string | undefined;
 }
@@ -2633,7 +2634,7 @@ export type RollbackHl7V2MessagesRequestChangeTypeEnum =
 /** Filtering fields for an HL7v2 rollback. Currently only supports a list of operation ids to roll back. */
 export interface RollbackHL7MessagesFilteringFields {
   /** Optional. A list of operation IDs to roll back. */
-  operationIds?: StringList | undefined;
+  operationIds?: LongList | undefined;
 }
 /** Point in time recovery rollback request. */
 export interface RollbackHl7V2MessagesRequest {
@@ -2888,11 +2889,11 @@ export const activateProjectsLocationsDatasetsConsentStoresConsents: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3585,
-    __c112,
+    3617,
+    __c113,
     1,
   ) as any as S.Schema<ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<Consent>,
+  output: __S(3746, __c117, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2915,11 +2916,11 @@ export const analyzeEntitiesProjectsLocationsServicesNlp: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4097,
-    __c128,
+    4129,
+    __c129,
     1,
   ) as any as S.Schema<AnalyzeEntitiesProjectsLocationsServicesNlpRequest>,
-  output: __S(4108, __c128, 12) as any as S.Schema<AnalyzeEntitiesResponse>,
+  output: __S(4140, __c129, 12) as any as S.Schema<AnalyzeEntitiesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2942,11 +2943,11 @@ export const applyAdminConsentsProjectsLocationsDatasetsFhirStores: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4482,
-    __c140,
+    4514,
+    __c141,
     2,
   ) as any as S.Schema<ApplyAdminConsentsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2969,11 +2970,11 @@ export const applyConsentsProjectsLocationsDatasetsFhirStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4963,
-    __c155,
+    4995,
+    __c156,
     3,
   ) as any as S.Schema<ApplyConsentsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2996,11 +2997,11 @@ export const archiveProjectsLocationsDatasetsConsentStoresUserDataMappings: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5344,
-    __c167,
+    5376,
+    __c168,
     0,
   ) as any as S.Schema<ArchiveProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<ArchiveUserDataMappingResponse>,
+  output: __S(5408, __c169, 0) as any as S.Schema<ArchiveUserDataMappingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3021,11 +3022,11 @@ export const binary_vreadProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5728,
-    __c179,
+    5760,
+    __c180,
     0,
   ) as any as S.Schema<Binary_vreadProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3048,7 +3049,7 @@ export const bulkDeleteProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<BulkDeleteProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3073,7 +3074,7 @@ export const bulkExportGroupProjectsLocationsDatasetsFhirStores: API.OperationMe
     __c14,
     0,
   ) as any as S.Schema<BulkExportGroupProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3098,7 +3099,7 @@ export const bulkExportProjectsLocationsDatasetsFhirStoresFhir: API.OperationMet
     __c25,
     0,
   ) as any as S.Schema<BulkExportProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3120,8 +3121,8 @@ export const cancelProjectsLocationsDatasetsOperations: API.OperationMethod<
   CancelProjectsLocationsDatasetsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<CancelProjectsLocationsDatasetsOperationsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CancelProjectsLocationsDatasetsOperationsRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3142,11 +3143,11 @@ export const capabilitiesProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c49,
+    1600,
+    __c50,
     0,
   ) as any as S.Schema<CapabilitiesProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3169,11 +3170,11 @@ export const checkDataAccessProjectsLocationsDatasetsConsentStores: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1985,
-    __c62,
+    2017,
+    __c63,
     1,
   ) as any as S.Schema<CheckDataAccessProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(1986, __c62, 2) as any as S.Schema<CheckDataAccessResponse>,
+  output: __S(2018, __c63, 2) as any as S.Schema<CheckDataAccessResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3196,11 +3197,11 @@ export const conditionalDeleteProjectsLocationsDatasetsFhirStoresFhir: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2304,
-    __c72,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3223,11 +3224,11 @@ export const conditionalPatchProjectsLocationsDatasetsFhirStoresFhir: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2336,
-    __c73,
+    2368,
+    __c74,
     0,
   ) as any as S.Schema<ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3250,11 +3251,11 @@ export const conditionalUpdateProjectsLocationsDatasetsFhirStoresFhir: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2368,
-    __c74,
+    2400,
+    __c75,
     0,
   ) as any as S.Schema<ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3275,11 +3276,11 @@ export const consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhir: 
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2400,
-    __c75,
+    2432,
+    __c76,
     0,
   ) as any as S.Schema<Consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3302,11 +3303,11 @@ export const createBinaryProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c76,
+    2464,
+    __c77,
     0,
   ) as any as S.Schema<CreateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3328,8 +3329,8 @@ export const createProjectsLocationsDatasets: API.OperationMethod<
   CreateProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<CreateProjectsLocationsDatasetsRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(2496, __c78, 0) as any as S.Schema<CreateProjectsLocationsDatasetsRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3352,11 +3353,11 @@ export const createProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2528,
-    __c79,
+    2560,
+    __c80,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<ConsentStore>,
+  output: __S(2592, __c81, 0) as any as S.Schema<ConsentStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3379,11 +3380,11 @@ export const createProjectsLocationsDatasetsConsentStoresAttributeDefinitions: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2592,
-    __c81,
+    2624,
+    __c82,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<AttributeDefinition>,
+  output: __S(2656, __c83, 0) as any as S.Schema<AttributeDefinition>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3406,11 +3407,11 @@ export const createProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2656,
-    __c83,
+    2688,
+    __c84,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<ConsentArtifact>,
+  output: __S(2723, __c85, 3) as any as S.Schema<ConsentArtifact>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3433,11 +3434,11 @@ export const createProjectsLocationsDatasetsConsentStoresConsents: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<Consent>,
+  output: __S(3746, __c117, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3460,11 +3461,11 @@ export const createProjectsLocationsDatasetsConsentStoresUserDataMappings: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<UserDataMapping>,
+  output: __S(2816, __c88, 0) as any as S.Schema<UserDataMapping>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3486,8 +3487,8 @@ export const createProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   CreateProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<CreateProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(2947, __c92, 3) as any as S.Schema<DicomStore>,
+  input: __S(2848, __c89, 0) as any as S.Schema<CreateProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(2979, __c93, 3) as any as S.Schema<DicomStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3509,8 +3510,8 @@ export const createProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   CreateProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<CreateProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(3081, __c96, 9) as any as S.Schema<FhirStore>,
+  input: __S(3008, __c94, 0) as any as S.Schema<CreateProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(3113, __c97, 9) as any as S.Schema<FhirStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3533,11 +3534,11 @@ export const createProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3104,
-    __c97,
+    3136,
+    __c98,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3559,8 +3560,8 @@ export const createProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   CreateProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<CreateProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(3187, __c99, 19) as any as S.Schema<Hl7V2Store>,
+  input: __S(3168, __c99, 0) as any as S.Schema<CreateProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(3219, __c100, 19) as any as S.Schema<Hl7V2Store>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3583,11 +3584,11 @@ export const createProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3200,
-    __c100,
+    3232,
+    __c101,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(3238, __c101, 6) as any as S.Schema<Message>,
+  output: __S(3270, __c102, 6) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3609,8 +3610,8 @@ export const deidentifyProjectsLocationsDatasets: API.OperationMethod<
   DeidentifyProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3297, __c103, 1) as any as S.Schema<DeidentifyProjectsLocationsDatasetsRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(3329, __c104, 1) as any as S.Schema<DeidentifyProjectsLocationsDatasetsRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3633,11 +3634,11 @@ export const deidentifyProjectsLocationsDatasetsDicomStores: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3329,
-    __c104,
+    3361,
+    __c105,
     1,
   ) as any as S.Schema<DeidentifyProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3660,11 +3661,11 @@ export const deidentifyProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3395,
-    __c106,
+    3427,
+    __c107,
     3,
   ) as any as S.Schema<DeidentifyProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3687,11 +3688,11 @@ export const deleteFhirOperationProjectsLocationsDatasetsFhirStoresOperations: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3424,
-    __c107,
+    3456,
+    __c108,
     0,
   ) as any as S.Schema<DeleteFhirOperationProjectsLocationsDatasetsFhirStoresOperationsRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3713,8 +3714,8 @@ export const deleteProjectsLocationsDatasets: API.OperationMethod<
   DeleteProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  input: __S(3488, __c109, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3737,11 +3738,11 @@ export const deleteProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3488,
-    __c109,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3764,11 +3765,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresAttributeDefinitions: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3520,
-    __c110,
+    3552,
+    __c111,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3791,11 +3792,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3552,
-    __c111,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3818,11 +3819,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresConsents: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3776,
-    __c118,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3845,11 +3846,11 @@ export const deleteProjectsLocationsDatasetsConsentStoresUserDataMappings: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3808,
-    __c119,
+    3840,
+    __c120,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3871,8 +3872,8 @@ export const deleteProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   DeleteProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  input: __S(3872, __c121, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3895,11 +3896,11 @@ export const deleteProjectsLocationsDatasetsDicomStoresStudies: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3872,
-    __c121,
+    3904,
+    __c122,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3922,11 +3923,11 @@ export const deleteProjectsLocationsDatasetsDicomStoresStudiesSeries: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3904,
-    __c122,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3949,11 +3950,11 @@ export const deleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3936,
-    __c123,
+    3968,
+    __c124,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3975,8 +3976,8 @@ export const deleteProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   DeleteProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  input: __S(4000, __c125, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3999,11 +4000,11 @@ export const deleteProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4000,
-    __c125,
+    4032,
+    __c126,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4025,8 +4026,8 @@ export const deleteProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   DeleteProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  input: __S(4064, __c127, 0) as any as S.Schema<DeleteProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4049,11 +4050,11 @@ export const deleteProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4064,
-    __c127,
+    4096,
+    __c128,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4076,11 +4077,11 @@ export const deleteRevisionProjectsLocationsDatasetsConsentStoresConsents: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4160,
-    __c130,
+    4192,
+    __c131,
     0,
   ) as any as S.Schema<DeleteRevisionProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4103,11 +4104,11 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4193,
-    __c131,
+    4225,
+    __c132,
     1,
   ) as any as S.Schema<EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(4196, __c131, 4) as any as S.Schema<EvaluateUserConsentsResponse>,
+  output: __S(4228, __c132, 4) as any as S.Schema<EvaluateUserConsentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4130,11 +4131,11 @@ export const executeBundleProjectsLocationsDatasetsFhirStoresFhir: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4224,
-    __c132,
+    4256,
+    __c133,
     0,
   ) as any as S.Schema<ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4155,11 +4156,11 @@ export const explainDataAccessProjectsLocationsDatasetsFhirStores: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4256,
-    __c133,
+    4288,
+    __c134,
     0,
   ) as any as S.Schema<ExplainDataAccessProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4263, __c133, 7) as any as S.Schema<ExplainDataAccessResponse>,
+  output: __S(4295, __c134, 7) as any as S.Schema<ExplainDataAccessResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4181,8 +4182,8 @@ export const exportProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   ExportProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4290, __c134, 2) as any as S.Schema<ExportProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(4322, __c135, 2) as any as S.Schema<ExportProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4204,8 +4205,8 @@ export const exportProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   ExportProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4321, __c135, 1) as any as S.Schema<ExportProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(4353, __c136, 1) as any as S.Schema<ExportProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4227,8 +4228,8 @@ export const exportProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   ExportProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4354, __c136, 2) as any as S.Schema<ExportProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(4386, __c137, 2) as any as S.Schema<ExportProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4249,11 +4250,11 @@ export const getBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4384,
-    __c137,
+    4416,
+    __c138,
     0,
   ) as any as S.Schema<GetBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesBulkdataRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4274,11 +4275,11 @@ export const getDICOMStoreMetricsProjectsLocationsDatasetsDicomStores: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4416,
-    __c138,
+    4448,
+    __c139,
     0,
   ) as any as S.Schema<GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<DicomStoreMetrics>,
+  output: __S(4449, __c139, 1) as any as S.Schema<DicomStoreMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4299,11 +4300,11 @@ export const getFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperations
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4448,
-    __c139,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<GetFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperationsRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4324,11 +4325,11 @@ export const getFHIRStoreMetricsProjectsLocationsDatasetsFhirStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4611, __c144, 3) as any as S.Schema<FhirStoreMetrics>,
+  output: __S(4643, __c145, 3) as any as S.Schema<FhirStoreMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4349,11 +4350,11 @@ export const getFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4640,
-    __c145,
+    4672,
+    __c146,
     0,
   ) as any as S.Schema<GetFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4374,11 +4375,11 @@ export const getHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2Stores: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4672,
-    __c146,
+    4704,
+    __c147,
     0,
   ) as any as S.Schema<GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(4675, __c146, 3) as any as S.Schema<Hl7V2StoreMetrics>,
+  output: __S(4707, __c147, 3) as any as S.Schema<Hl7V2StoreMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4395,8 +4396,8 @@ export const getIamPolicyProjectsLocationsDatasets: API.OperationMethod<
   GetIamPolicyProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  input: __S(4736, __c148, 0) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsRequest>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4417,11 +4418,11 @@ export const getIamPolicyProjectsLocationsDatasetsConsentStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4768,
-    __c149,
+    4800,
+    __c150,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4442,11 +4443,11 @@ export const getIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4800,
-    __c150,
+    4832,
+    __c151,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4467,11 +4468,11 @@ export const getIamPolicyProjectsLocationsDatasetsDicomStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4832,
-    __c151,
+    4864,
+    __c152,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4492,11 +4493,11 @@ export const getIamPolicyProjectsLocationsDatasetsFhirStores: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4864,
-    __c152,
+    4896,
+    __c153,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4517,11 +4518,11 @@ export const getIamPolicyProjectsLocationsDatasetsHl7V2Stores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4896,
-    __c153,
+    4928,
+    __c154,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4542,11 +4543,11 @@ export const getInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4928,
-    __c154,
+    4960,
+    __c155,
     0,
   ) as any as S.Schema<GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4567,11 +4568,11 @@ export const getMetadataProjectsLocationsDatasetsDicomStoresStudies: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4992,
-    __c156,
+    5024,
+    __c157,
     0,
   ) as any as S.Schema<GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4592,11 +4593,11 @@ export const getMetadataProjectsLocationsDatasetsDicomStoresStudiesSeries: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5024,
-    __c157,
+    5056,
+    __c158,
     0,
   ) as any as S.Schema<GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4617,11 +4618,11 @@ export const getMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5056,
-    __c158,
+    5088,
+    __c159,
     0,
   ) as any as S.Schema<GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4638,8 +4639,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<Location>,
+  input: __S(5120, __c160, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4656,8 +4657,8 @@ export const getProjectsLocationsDatasets: API.OperationMethod<
   GetProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<GetProjectsLocationsDatasetsRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<Dataset>,
+  input: __S(5184, __c162, 0) as any as S.Schema<GetProjectsLocationsDatasetsRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<Dataset>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4674,8 +4675,8 @@ export const getProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GetProjectsLocationsDatasetsConsentStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<ConsentStore>,
+  input: __S(5216, __c163, 0) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<ConsentStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4696,11 +4697,11 @@ export const getProjectsLocationsDatasetsConsentStoresAttributeDefinitions: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5216,
-    __c163,
+    5248,
+    __c164,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<AttributeDefinition>,
+  output: __S(2656, __c83, 0) as any as S.Schema<AttributeDefinition>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4721,11 +4722,11 @@ export const getProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5248,
-    __c164,
+    5280,
+    __c165,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<ConsentArtifact>,
+  output: __S(2723, __c85, 3) as any as S.Schema<ConsentArtifact>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4746,11 +4747,11 @@ export const getProjectsLocationsDatasetsConsentStoresConsents: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5280,
-    __c165,
+    5312,
+    __c166,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<Consent>,
+  output: __S(3746, __c117, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4771,11 +4772,11 @@ export const getProjectsLocationsDatasetsConsentStoresUserDataMappings: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5312,
-    __c166,
+    5344,
+    __c167,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<UserDataMapping>,
+  output: __S(2816, __c88, 0) as any as S.Schema<UserDataMapping>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4792,8 +4793,8 @@ export const getProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   GetProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(2947, __c92, 3) as any as S.Schema<DicomStore>,
+  input: __S(5440, __c170, 0) as any as S.Schema<GetProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(2979, __c93, 3) as any as S.Schema<DicomStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4810,8 +4811,8 @@ export const getProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GetProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<GetProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(3081, __c96, 9) as any as S.Schema<FhirStore>,
+  input: __S(5472, __c171, 0) as any as S.Schema<GetProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(3113, __c97, 9) as any as S.Schema<FhirStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4828,8 +4829,8 @@ export const getProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GetProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(3187, __c99, 19) as any as S.Schema<Hl7V2Store>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(3219, __c100, 19) as any as S.Schema<Hl7V2Store>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4850,11 +4851,11 @@ export const getProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5504,
-    __c172,
+    5536,
+    __c173,
     0,
   ) as any as S.Schema<GetProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(3238, __c101, 6) as any as S.Schema<Message>,
+  output: __S(3270, __c102, 6) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4871,8 +4872,8 @@ export const getProjectsLocationsDatasetsOperations: API.OperationMethod<
   GetProjectsLocationsDatasetsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetProjectsLocationsDatasetsOperationsRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(5568, __c174, 0) as any as S.Schema<GetProjectsLocationsDatasetsOperationsRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4893,11 +4894,11 @@ export const getRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5568,
-    __c174,
+    5600,
+    __c175,
     0,
   ) as any as S.Schema<GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4918,11 +4919,11 @@ export const getRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstanc
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5600,
-    __c175,
+    5632,
+    __c176,
     0,
   ) as any as S.Schema<GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFramesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4943,11 +4944,11 @@ export const getSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudies
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5632,
-    __c176,
+    5664,
+    __c177,
     0,
   ) as any as S.Schema<GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesRequest>,
-  output: __S(5633, __c176, 1) as any as S.Schema<SeriesMetrics>,
+  output: __S(5665, __c177, 1) as any as S.Schema<SeriesMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4968,11 +4969,11 @@ export const getSeriesProjectsLocationsDatasetsDicomStoresStudiesSeries: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5664,
-    __c177,
+    5696,
+    __c178,
     0,
   ) as any as S.Schema<GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4993,11 +4994,11 @@ export const getStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5696,
-    __c178,
+    5728,
+    __c179,
     0,
   ) as any as S.Schema<GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesInstancesRequest>,
-  output: __S(5699, __c178, 3) as any as S.Schema<StorageInfo>,
+  output: __S(5731, __c179, 3) as any as S.Schema<StorageInfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5018,11 +5019,11 @@ export const getStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudies:
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesRequest>,
-  output: __S(5793, __c181, 1) as any as S.Schema<StudyMetrics>,
+  output: __S(5825, __c182, 1) as any as S.Schema<StudyMetrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5043,11 +5044,11 @@ export const getStudyProjectsLocationsDatasetsDicomStoresStudies: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5824,
-    __c182,
+    5856,
+    __c183,
     0,
   ) as any as S.Schema<GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5065,11 +5066,11 @@ export const historyProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5856,
-    __c183,
+    5888,
+    __c184,
     0,
   ) as any as S.Schema<HistoryProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5091,8 +5092,8 @@ export const importProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   ImportProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5889, __c184, 1) as any as S.Schema<ImportProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(5921, __c185, 1) as any as S.Schema<ImportProjectsLocationsDatasetsDicomStoresRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5114,8 +5115,8 @@ export const importProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   ImportProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5953, __c186, 1) as any as S.Schema<ImportProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(5985, __c187, 1) as any as S.Schema<ImportProjectsLocationsDatasetsFhirStoresRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5137,8 +5138,8 @@ export const importProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   ImportProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5985, __c187, 1) as any as S.Schema<ImportProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  input: __S(6017, __c188, 1) as any as S.Schema<ImportProjectsLocationsDatasetsHl7V2StoresRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5161,11 +5162,11 @@ export const ingestProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6016,
-    __c188,
+    6048,
+    __c189,
     0,
   ) as any as S.Schema<IngestProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(6017, __c188, 1) as any as S.Schema<IngestMessageResponse>,
+  output: __S(6049, __c189, 1) as any as S.Schema<IngestMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5183,8 +5184,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(6050, __c189, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(6082, __c190, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5203,8 +5204,8 @@ export const listProjectsLocationsDatasets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListDatasetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<ListProjectsLocationsDatasetsRequest>,
-  output: __S(6082, __c190, 2) as any as S.Schema<ListDatasetsResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<ListProjectsLocationsDatasetsRequest>,
+  output: __S(6114, __c191, 2) as any as S.Schema<ListDatasetsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5223,8 +5224,8 @@ export const listProjectsLocationsDatasetsConsentStores: API.PaginatedOperationM
   GcpOpContext,
   ListConsentStoresResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<ListProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(6114, __c191, 2) as any as S.Schema<ListConsentStoresResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<ListProjectsLocationsDatasetsConsentStoresRequest>,
+  output: __S(6146, __c192, 2) as any as S.Schema<ListConsentStoresResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5490,7 +5491,7 @@ export const patchProjectsLocationsDatasets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<PatchProjectsLocationsDatasetsRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<Dataset>,
+  output: __S(2529, __c79, 1) as any as S.Schema<Dataset>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5513,7 +5514,7 @@ export const patchProjectsLocationsDatasetsConsentStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<ConsentStore>,
+  output: __S(2592, __c81, 0) as any as S.Schema<ConsentStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5540,7 +5541,7 @@ export const patchProjectsLocationsDatasetsConsentStoresAttributeDefinitions: AP
     __c17,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<AttributeDefinition>,
+  output: __S(2656, __c83, 0) as any as S.Schema<AttributeDefinition>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5567,7 +5568,7 @@ export const patchProjectsLocationsDatasetsConsentStoresConsents: API.OperationM
     __c18,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<Consent>,
+  output: __S(3746, __c117, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5594,7 +5595,7 @@ export const patchProjectsLocationsDatasetsConsentStoresUserDataMappings: API.Op
     __c19,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<UserDataMapping>,
+  output: __S(2816, __c88, 0) as any as S.Schema<UserDataMapping>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5617,7 +5618,7 @@ export const patchProjectsLocationsDatasetsDicomStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<PatchProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(2947, __c92, 3) as any as S.Schema<DicomStore>,
+  output: __S(2979, __c93, 3) as any as S.Schema<DicomStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5640,7 +5641,7 @@ export const patchProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<PatchProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(3081, __c96, 9) as any as S.Schema<FhirStore>,
+  output: __S(3113, __c97, 9) as any as S.Schema<FhirStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5663,7 +5664,7 @@ export const patchProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<PatchProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5686,7 +5687,7 @@ export const patchProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<PatchProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(3187, __c99, 19) as any as S.Schema<Hl7V2Store>,
+  output: __S(3219, __c100, 19) as any as S.Schema<Hl7V2Store>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5713,7 +5714,7 @@ export const patchProjectsLocationsDatasetsHl7V2StoresMessages: API.OperationMet
     __c24,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDatasetsHl7V2StoresMessagesRequest>,
-  output: __S(3238, __c101, 6) as any as S.Schema<Message>,
+  output: __S(3270, __c102, 6) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5738,7 +5739,7 @@ export const patient_consent_enforcement_statusProjectsLocationsDatasetsFhirStor
     __c26,
     0,
   ) as any as S.Schema<Patient_consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5763,7 +5764,7 @@ export const patient_everythingProjectsLocationsDatasetsFhirStoresFhir: API.Oper
     __c27,
     0,
   ) as any as S.Schema<Patient_everythingProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5790,7 +5791,7 @@ export const purgeResourceProjectsLocationsDatasetsFhirStoresFhir: API.Operation
     __c28,
     0,
   ) as any as S.Schema<PurgeResourceProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5376, __c168, 0) as any as S.Schema<Empty>,
+  output: __S(5408, __c169, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5817,7 +5818,7 @@ export const queryAccessibleDataProjectsLocationsDatasetsConsentStores: API.Oper
     __c29,
     1,
   ) as any as S.Schema<QueryAccessibleDataProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5842,7 +5843,7 @@ export const readBinaryProjectsLocationsDatasetsFhirStoresFhir: API.OperationMet
     __c30,
     0,
   ) as any as S.Schema<ReadBinaryProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5860,7 +5861,7 @@ export const readProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ReadProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5887,7 +5888,7 @@ export const rejectProjectsLocationsDatasetsConsentStoresConsents: API.Operation
     __c32,
     0,
   ) as any as S.Schema<RejectProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<Consent>,
+  output: __S(3746, __c117, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5914,7 +5915,7 @@ export const revokeProjectsLocationsDatasetsConsentStoresConsents: API.Operation
     __c34,
     0,
   ) as any as S.Schema<RevokeProjectsLocationsDatasetsConsentStoresConsentsRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<Consent>,
+  output: __S(3746, __c117, 2) as any as S.Schema<Consent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5937,7 +5938,7 @@ export const rollbackProjectsLocationsDatasetsFhirStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1122, __c35, 2) as any as S.Schema<RollbackProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5960,11 +5961,11 @@ export const rollbackProjectsLocationsDatasetsHl7V2Stores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1154,
-    __c36,
+    1186,
+    __c37,
     2,
   ) as any as S.Schema<RollbackProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5985,11 +5986,11 @@ export const searchForInstancesProjectsLocationsDatasetsDicomStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1216,
-    __c38,
+    1248,
+    __c39,
     0,
   ) as any as S.Schema<SearchForInstancesProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6010,11 +6011,11 @@ export const searchForInstancesProjectsLocationsDatasetsDicomStoresStudies: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1248,
-    __c39,
+    1280,
+    __c40,
     0,
   ) as any as S.Schema<SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6035,11 +6036,11 @@ export const searchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeries
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1280,
-    __c40,
+    1312,
+    __c41,
     0,
   ) as any as S.Schema<SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6060,11 +6061,11 @@ export const searchForSeriesProjectsLocationsDatasetsDicomStores: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1312,
-    __c41,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6085,11 +6086,11 @@ export const searchForSeriesProjectsLocationsDatasetsDicomStoresStudies: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1344,
-    __c42,
+    1376,
+    __c43,
     0,
   ) as any as S.Schema<SearchForSeriesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6110,11 +6111,11 @@ export const searchForStudiesProjectsLocationsDatasetsDicomStores: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1376,
-    __c43,
+    1408,
+    __c44,
     0,
   ) as any as S.Schema<SearchForStudiesProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6137,11 +6138,11 @@ export const searchProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1408,
-    __c44,
+    1440,
+    __c45,
     0,
   ) as any as S.Schema<SearchProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6164,11 +6165,11 @@ export const searchTypeProjectsLocationsDatasetsFhirStoresFhir: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1440,
-    __c45,
+    1472,
+    __c46,
     0,
   ) as any as S.Schema<SearchTypeProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6191,11 +6192,11 @@ export const setBlobStorageSettingsProjectsLocationsDatasetsDicomStores: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1472,
-    __c46,
+    1504,
+    __c47,
     0,
   ) as any as S.Schema<SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6218,11 +6219,11 @@ export const setBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebS
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1536,
-    __c48,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebStudiesRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Operation>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6244,8 +6245,8 @@ export const setIamPolicyProjectsLocationsDatasets: API.OperationMethod<
   SetIamPolicyProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  input: __S(1632, __c51, 0) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsRequest>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6268,11 +6269,11 @@ export const setIamPolicyProjectsLocationsDatasetsConsentStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6295,11 +6296,11 @@ export const setIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1696,
-    __c53,
+    1728,
+    __c54,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsDataMapperWorkspacesRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6322,11 +6323,11 @@ export const setIamPolicyProjectsLocationsDatasetsDicomStores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6349,11 +6350,11 @@ export const setIamPolicyProjectsLocationsDatasetsFhirStores: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1760,
-    __c55,
+    1792,
+    __c56,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6376,11 +6377,11 @@ export const setIamPolicyProjectsLocationsDatasetsHl7V2Stores: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1792,
-    __c56,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(4742, __c148, 6) as any as S.Schema<Policy>,
+  output: __S(4774, __c149, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6403,11 +6404,11 @@ export const storeInstancesProjectsLocationsDatasetsDicomStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1824,
-    __c57,
+    1856,
+    __c58,
     0,
   ) as any as S.Schema<StoreInstancesProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6430,11 +6431,11 @@ export const storeInstancesProjectsLocationsDatasetsDicomStoresStudies: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1856,
-    __c58,
+    1888,
+    __c59,
     0,
   ) as any as S.Schema<StoreInstancesProjectsLocationsDatasetsDicomStoresStudiesRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6456,8 +6457,8 @@ export const testIamPermissionsProjectsLocationsDatasets: API.OperationMethod<
   TestIamPermissionsProjectsLocationsDatasetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsRequest>,
+  output: __S(1952, __c61, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6480,11 +6481,11 @@ export const testIamPermissionsProjectsLocationsDatasetsConsentStores: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1952,
-    __c61,
+    1984,
+    __c62,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsConsentStoresRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1952, __c61, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6507,11 +6508,11 @@ export const testIamPermissionsProjectsLocationsDatasetsDataMapperWorkspaces: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2048,
-    __c64,
+    2080,
+    __c65,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsDataMapperWorkspacesRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1952, __c61, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6534,11 +6535,11 @@ export const testIamPermissionsProjectsLocationsDatasetsDicomStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2080,
-    __c65,
+    2112,
+    __c66,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsDicomStoresRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1952, __c61, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6561,11 +6562,11 @@ export const testIamPermissionsProjectsLocationsDatasetsFhirStores: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2112,
-    __c66,
+    2144,
+    __c67,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsFhirStoresRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1952, __c61, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6588,11 +6589,11 @@ export const testIamPermissionsProjectsLocationsDatasetsHl7V2Stores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2144,
-    __c67,
+    2176,
+    __c68,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsDatasetsHl7V2StoresRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1952, __c61, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6615,11 +6616,11 @@ export const updateBinaryProjectsLocationsDatasetsFhirStoresFhir: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2176,
-    __c68,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<UpdateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6642,11 +6643,11 @@ export const updateProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<UpdateProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6669,11 +6670,11 @@ export const validateResourceProjectsLocationsDatasetsFhirStoresFhir: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2240,
-    __c70,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6691,11 +6692,11 @@ export const vreadProjectsLocationsDatasetsFhirStoresFhir: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2272,
-    __c71,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<VreadProjectsLocationsDatasetsFhirStoresFhirRequest>,
-  output: __S(5760, __c180, 0) as any as S.Schema<HttpBody>,
+  output: __S(5792, __c181, 0) as any as S.Schema<HttpBody>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6777,7 +6778,7 @@ function __c3(j: number): any {
         identifier: "ListProjectsLocationsDatasetsConsentStoresAttributeDefinitionsRequest",
       });
     case 1:
-      return S.Array(__S(2624, __c82, 0));
+      return S.Array(__S(2656, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6808,7 +6809,7 @@ function __c4(j: number): any {
         identifier: "ListProjectsLocationsDatasetsConsentStoresConsentArtifactsRequest",
       });
     case 1:
-      return S.Array(__S(2691, __c84, 3));
+      return S.Array(__S(2723, __c85, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6848,7 +6849,7 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3714, __c116, 2));
+      return S.Array(__S(3746, __c117, 2));
   }
 }
 function __c7(j: number): any {
@@ -6872,7 +6873,7 @@ function __c7(j: number): any {
         identifier: "ListProjectsLocationsDatasetsConsentStoresUserDataMappingsRequest",
       });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6901,7 +6902,7 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsDicomStoresRequest" });
     case 1:
-      return S.Array(__S(2947, __c92, 3));
+      return S.Array(__S(2979, __c93, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6930,7 +6931,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsFhirStoresRequest" });
     case 1:
-      return S.Array(__S(3081, __c96, 9));
+      return S.Array(__S(3113, __c97, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6959,7 +6960,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsHl7V2StoresRequest" });
     case 1:
-      return S.Array(__S(3187, __c99, 19));
+      return S.Array(__S(3219, __c100, 19));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6990,7 +6991,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
     case 1:
-      return S.Array(__S(3238, __c101, 6));
+      return S.Array(__S(3270, __c102, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7020,13 +7021,13 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsOperationsRequest" });
     case 1:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(385, __c12, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3744, __c117, 0)),
+          unreachable: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -7086,7 +7087,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2497, __c78, 1),
+          __S(2529, __c79, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7107,7 +7108,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2560, __c80, 0),
+          __S(2592, __c81, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7128,7 +7129,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7151,7 +7152,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3714, __c116, 2),
+          __S(3746, __c117, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7172,7 +7173,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2784, __c87, 0),
+          __S(2816, __c88, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7195,7 +7196,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2947, __c92, 3),
+          __S(2979, __c93, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7216,7 +7217,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3081, __c96, 9),
+          __S(3113, __c97, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7237,7 +7238,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7257,7 +7258,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3187, __c99, 19),
+          __S(3219, __c100, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7278,7 +7279,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3238, __c101, 6),
+          __S(3270, __c102, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7383,9 +7384,9 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceAttributes: S.optional(__S(3616, __c113, 0)),
+          resourceAttributes: S.optional(__S(3648, __c114, 0)),
           gcsDestination: S.optional(__S(32, __c1, 0)),
-          requestAttributes: S.optional(__S(3616, __c113, 0)),
+          requestAttributes: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "QueryAccessibleDataRequest" });
     case 1:
@@ -7497,7 +7498,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: S.optional(__S(3744, __c117, 0)),
+          operationIds: S.optional(__S(1152, __c36, 0)),
           metadataFilter: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackFhirResourceFilteringFields" });
@@ -7511,7 +7512,7 @@ function __c35(j: number): any {
           inputGcsObject: S.optional(S.String),
           changeType: S.optional(S.String),
           filteringFields: S.optional(__S(1120, __c35, 0)),
-          type: S.optional(__S(3744, __c117, 0)),
+          type: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "RollbackFhirResourcesRequest" });
     case 2:
@@ -7535,9 +7536,15 @@ function __c35(j: number): any {
 function __c36(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: S.optional(__S(3744, __c117, 0)),
+          operationIds: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "RollbackHL7MessagesFilteringFields" });
     case 1:
@@ -7549,13 +7556,13 @@ function __c36(j: number): any {
           changeType: S.optional(S.String),
           inputGcsObject: S.optional(S.String),
           excludeRollbacks: S.optional(S.Boolean),
-          filteringFields: S.optional(__S(1152, __c36, 0)),
+          filteringFields: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "RollbackHl7V2MessagesRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(1153, __c36, 1),
+          __S(1185, __c37, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -7570,14 +7577,14 @@ function __c36(j: number): any {
       ).annotate({ identifier: "RollbackProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(5376, __c168, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(5408, __c169, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7588,7 +7595,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsDatasetsOperationsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7606,7 +7613,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "SearchForInstancesProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7626,7 +7633,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7646,7 +7653,7 @@ function __c40(j: number): any {
       });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7664,7 +7671,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "SearchForSeriesProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7684,7 +7691,7 @@ function __c42(j: number): any {
       });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7702,12 +7709,12 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SearchForStudiesProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -7723,12 +7730,12 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SearchProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -7744,12 +7751,12 @@ function __c45(j: number): any {
       ).annotate({ identifier: "SearchTypeProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1504, __c47, 0),
+          __S(1536, __c48, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7766,23 +7773,23 @@ function __c46(j: number): any {
       });
   }
 }
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          blobStorageSettings: S.optional(__S(5920, __c185, 0)),
-          filterConfig: S.optional(__S(3360, __c105, 0)),
-        }),
-      ).annotate({ identifier: "SetBlobStorageSettingsRequest" });
-  }
-}
 function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          blobStorageSettings: S.optional(__S(5952, __c186, 0)),
+          filterConfig: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "SetBlobStorageSettingsRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1504, __c47, 0),
+          __S(1536, __c48, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7800,7 +7807,7 @@ function __c48(j: number): any {
       });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7817,12 +7824,12 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CapabilitiesProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7837,23 +7844,23 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(4742, __c148, 6)),
+          policy: S.optional(__S(4774, __c149, 6)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7868,12 +7875,12 @@ function __c52(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7890,12 +7897,12 @@ function __c53(j: number): any {
       });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7910,12 +7917,12 @@ function __c54(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7930,12 +7937,12 @@ function __c55(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1632, __c51, 0),
+          __S(1664, __c52, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -7950,12 +7957,12 @@ function __c56(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             dicomWebPath: S.String.pipe(T.Label()),
@@ -7971,12 +7978,12 @@ function __c57(j: number): any {
       ).annotate({ identifier: "StoreInstancesProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -7994,12 +8001,12 @@ function __c58(j: number): any {
       });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8014,22 +8021,22 @@ function __c59(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsRequest" });
   }
 }
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          permissions: S.optional(__S(3744, __c117, 0)),
-        }),
-      ).annotate({ identifier: "TestIamPermissionsRequest" });
-  }
-}
 function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(3776, __c118, 0)),
+        }),
+      ).annotate({ identifier: "TestIamPermissionsRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8044,13 +8051,13 @@ function __c61(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consentList: S.optional(__S(2016, __c63, 0)),
-          requestAttributes: S.optional(__S(3616, __c113, 0)),
+          consentList: S.optional(__S(2048, __c64, 0)),
+          requestAttributes: S.optional(__S(3648, __c114, 0)),
           responseView: S.optional(S.String),
           dataId: S.optional(S.String),
         }),
@@ -8058,7 +8065,7 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
@@ -8075,17 +8082,17 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           consented: S.optional(S.Boolean),
-          consentDetails: S.optional(__S(2018, __c63, 2)),
+          consentDetails: S.optional(__S(2050, __c64, 2)),
         }),
       ).annotate({ identifier: "CheckDataAccessResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(3744, __c117, 0)),
+          consents: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "ConsentList" });
     case 1:
@@ -8095,15 +8102,15 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ConsentEvaluation" });
     case 2:
-      return S.Record(S.String, __S(2017, __c63, 1));
+      return S.Record(S.String, __S(2049, __c64, 1));
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8120,12 +8127,12 @@ function __c64(j: number): any {
       });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8140,12 +8147,12 @@ function __c65(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8160,12 +8167,12 @@ function __c66(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1920, __c60, 0),
+          __S(1952, __c61, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -8180,12 +8187,12 @@ function __c67(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8200,12 +8207,12 @@ function __c68(j: number): any {
       ).annotate({ identifier: "UpdateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8220,12 +8227,12 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8242,7 +8249,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ValidateResourceProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8259,7 +8266,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "VreadProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8277,12 +8284,12 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8298,12 +8305,12 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ConditionalPatchProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             type: S.String.pipe(T.Label()),
@@ -8319,7 +8326,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8338,12 +8345,12 @@ function __c75(j: number): any {
       });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8358,12 +8365,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateBinaryProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2497, __c78, 1),
+          __S(2529, __c79, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8379,7 +8386,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8394,17 +8401,17 @@ function __c78(j: number): any {
           satisfiesPzi: S.optional(S.Boolean),
           satisfiesPzs: S.optional(S.Boolean),
           timeZone: S.optional(S.String),
-          encryptionSpec: S.optional(__S(2496, __c78, 0)),
+          encryptionSpec: S.optional(__S(2528, __c79, 0)),
         }),
       ).annotate({ identifier: "Dataset" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2560, __c80, 0),
+          __S(2592, __c81, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             consentStoreId: S.optional(S.String.pipe(T.Query())),
@@ -8420,25 +8427,25 @@ function __c79(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           enableConsentCreateOnUpdate: S.optional(S.Boolean),
-          labels: S.optional(__S(3616, __c113, 0)),
+          labels: S.optional(__S(3648, __c114, 0)),
           defaultConsentTtl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsentStore" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2624, __c82, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             attributeDefinitionId: S.optional(S.String.pipe(T.Query())),
@@ -8456,14 +8463,14 @@ function __c81(j: number): any {
       });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consentDefaultValues: S.optional(__S(3744, __c117, 0)),
+          consentDefaultValues: S.optional(__S(3776, __c118, 0)),
           dataMappingDefaultValue: S.optional(S.String),
-          allowedValues: S.optional(__S(3744, __c117, 0)),
+          allowedValues: S.optional(__S(3776, __c118, 0)),
           description: S.optional(S.String),
           name: S.optional(S.String),
           category: S.optional(S.String),
@@ -8471,12 +8478,12 @@ function __c82(j: number): any {
       ).annotate({ identifier: "AttributeDefinition" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2691, __c84, 3),
+          __S(2723, __c85, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8493,7 +8500,7 @@ function __c83(j: number): any {
       });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8503,37 +8510,37 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "Image" });
     case 1:
-      return S.Array(__S(2688, __c84, 0));
+      return S.Array(__S(2720, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           userId: S.optional(S.String),
-          metadata: S.optional(__S(3616, __c113, 0)),
+          metadata: S.optional(__S(3648, __c114, 0)),
           signatureTime: S.optional(S.String),
-          image: S.optional(__S(2688, __c84, 0)),
+          image: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "Signature" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consentContentScreenshots: S.optional(__S(2689, __c84, 1)),
-          witnessSignature: S.optional(__S(2690, __c84, 2)),
-          userSignature: S.optional(__S(2690, __c84, 2)),
+          consentContentScreenshots: S.optional(__S(2721, __c85, 1)),
+          witnessSignature: S.optional(__S(2722, __c85, 2)),
+          userSignature: S.optional(__S(2722, __c85, 2)),
           consentContentVersion: S.optional(S.String),
           name: S.optional(S.String),
-          metadata: S.optional(__S(3616, __c113, 0)),
-          guardianSignature: S.optional(__S(2690, __c84, 2)),
+          metadata: S.optional(__S(3648, __c114, 0)),
+          guardianSignature: S.optional(__S(2722, __c85, 2)),
           userId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsentArtifact" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3714, __c116, 2),
+          __S(3746, __c117, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8548,12 +8555,12 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2784, __c87, 0),
+          __S(2816, __c88, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8570,7 +8577,7 @@ function __c86(j: number): any {
       });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8578,19 +8585,19 @@ function __c87(j: number): any {
           userId: S.optional(S.String),
           archiveTime: S.optional(S.String),
           dataId: S.optional(S.String),
-          resourceAttributes: S.optional(__S(3649, __c114, 1)),
+          resourceAttributes: S.optional(__S(3681, __c115, 1)),
           archived: S.optional(S.Boolean),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserDataMapping" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2947, __c92, 3),
+          __S(2979, __c93, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8606,7 +8613,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8617,14 +8624,14 @@ function __c89(j: number): any {
       ).annotate({ identifier: "NotificationConfig" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          schemaJson: S.optional(__S(5376, __c168, 0)),
+          schemaJson: S.optional(__S(5408, __c169, 0)),
           includeSourceStore: S.optional(S.Boolean),
-          schemaFlattened: S.optional(__S(5376, __c168, 0)),
+          schemaFlattened: S.optional(__S(5408, __c169, 0)),
           tableUri: S.optional(S.String),
           force: S.optional(S.Boolean),
           writeDisposition: S.optional(S.String),
@@ -8632,7 +8639,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GoogleCloudHealthcareV1DicomBigQueryDestination" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8642,36 +8649,36 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DicomNotificationConfig" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(2944, __c92, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bigqueryDestination: S.optional(__S(2880, __c90, 0)),
+          bigqueryDestination: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudHealthcareV1DicomStreamConfig" });
     case 2:
-      return S.Array(__S(2945, __c92, 1));
+      return S.Array(__S(2977, __c93, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notificationConfigs: S.optional(__S(2944, __c92, 0)),
-          labels: S.optional(__S(3616, __c113, 0)),
-          notificationConfig: S.optional(__S(2848, __c89, 0)),
+          notificationConfigs: S.optional(__S(2976, __c93, 0)),
+          labels: S.optional(__S(3648, __c114, 0)),
+          notificationConfig: S.optional(__S(2880, __c90, 0)),
           name: S.optional(S.String),
-          streamConfigs: S.optional(__S(2946, __c92, 2)),
+          streamConfigs: S.optional(__S(2978, __c93, 2)),
         }),
       ).annotate({ identifier: "DicomStore" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3081, __c96, 9),
+          __S(3113, __c97, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8687,22 +8694,22 @@ function __c93(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          paths: S.optional(__S(3744, __c117, 0)),
+          paths: S.optional(__S(3776, __c118, 0)),
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldMetadata" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3040, __c95, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           defaultKeepExtensions: S.optional(S.Boolean),
-          fieldMetadataList: S.optional(__S(3009, __c94, 1)),
+          fieldMetadataList: S.optional(__S(3041, __c95, 1)),
         }),
       ).annotate({ identifier: "FhirConfig" });
     case 3:
@@ -8715,7 +8722,7 @@ function __c94(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kmsWrapped: S.optional(__S(3011, __c94, 3)),
+          kmsWrapped: S.optional(__S(3043, __c95, 3)),
           cryptoKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "CryptoHashConfig" });
@@ -8728,22 +8735,22 @@ function __c94(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          cryptoHashConfig: S.optional(__S(3012, __c94, 4)),
-          replaceWithInfoTypeConfig: S.optional(__S(5376, __c168, 0)),
-          infoTypes: S.optional(__S(3744, __c117, 0)),
-          characterMaskConfig: S.optional(__S(3013, __c94, 5)),
-          dateShiftConfig: S.optional(__S(3012, __c94, 4)),
-          redactConfig: S.optional(__S(5376, __c168, 0)),
+          cryptoHashConfig: S.optional(__S(3044, __c95, 4)),
+          replaceWithInfoTypeConfig: S.optional(__S(5408, __c169, 0)),
+          infoTypes: S.optional(__S(3776, __c118, 0)),
+          characterMaskConfig: S.optional(__S(3045, __c95, 5)),
+          dateShiftConfig: S.optional(__S(3044, __c95, 4)),
+          redactConfig: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "InfoTypeTransformation" });
     case 7:
-      return S.Array(__S(3014, __c94, 6));
+      return S.Array(__S(3046, __c95, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          additionalTransformations: S.optional(__S(3015, __c94, 7)),
-          transformations: S.optional(__S(3015, __c94, 7)),
-          excludeInfoTypes: S.optional(__S(3744, __c117, 0)),
+          additionalTransformations: S.optional(__S(3047, __c95, 7)),
+          transformations: S.optional(__S(3047, __c95, 7)),
+          excludeInfoTypes: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "TextConfig" });
     case 9:
@@ -8752,29 +8759,29 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pattern: S.optional(S.String),
-          groupIndexes: S.optional(__S(3017, __c94, 9)),
+          groupIndexes: S.optional(__S(3049, __c95, 9)),
         }),
       ).annotate({ identifier: "CustomRegex" });
     case 11:
-      return S.Array(__S(3018, __c94, 10));
+      return S.Array(__S(3050, __c95, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          customRegexes: S.optional(__S(3019, __c94, 11)),
+          customRegexes: S.optional(__S(3051, __c95, 11)),
           textRedactionMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(3744, __c117, 0)),
+          tags: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "TagFilterList" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          keepList: S.optional(__S(3021, __c94, 13)),
-          removeList: S.optional(__S(3021, __c94, 13)),
+          keepList: S.optional(__S(3053, __c95, 13)),
+          removeList: S.optional(__S(3053, __c95, 13)),
           filterProfile: S.optional(S.String),
           skipIdRedaction: S.optional(S.Boolean),
         }),
@@ -8783,29 +8790,29 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           useRegionalDataProcessing: S.optional(S.Boolean),
-          fhir: S.optional(__S(3010, __c94, 2)),
-          text: S.optional(__S(3016, __c94, 8)),
-          image: S.optional(__S(3020, __c94, 12)),
-          dicom: S.optional(__S(3022, __c94, 14)),
+          fhir: S.optional(__S(3042, __c95, 2)),
+          text: S.optional(__S(3048, __c95, 8)),
+          image: S.optional(__S(3052, __c95, 12)),
+          dicom: S.optional(__S(3054, __c95, 14)),
         }),
       ).annotate({ identifier: "DeidentifyConfig" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expirationMs: S.optional(S.String),
+          expirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimePartitioning" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lastUpdatedPartitionConfig: S.optional(__S(3040, __c95, 0)),
+          lastUpdatedPartitionConfig: S.optional(__S(3072, __c96, 0)),
           schemaType: S.optional(S.String),
-          recursiveStructureDepth: S.optional(S.String),
+          recursiveStructureDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SchemaConfig" });
     case 2:
@@ -8814,30 +8821,30 @@ function __c95(j: number): any {
           datasetUri: S.optional(S.String),
           writeDisposition: S.optional(S.String),
           force: S.optional(S.Boolean),
-          schemaConfig: S.optional(__S(3041, __c95, 1)),
+          schemaConfig: S.optional(__S(3073, __c96, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudHealthcareV1FhirBigQueryDestination" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(3023, __c94, 15)),
+          config: S.optional(__S(3055, __c95, 15)),
           store: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeidentifiedStoreDestination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deidentifiedStoreDestination: S.optional(__S(3072, __c96, 0)),
-          resourceTypes: S.optional(__S(3744, __c117, 0)),
-          bigqueryDestination: S.optional(__S(3042, __c95, 2)),
+          deidentifiedStoreDestination: S.optional(__S(3104, __c97, 0)),
+          resourceTypes: S.optional(__S(3776, __c118, 0)),
+          bigqueryDestination: S.optional(__S(3074, __c96, 2)),
         }),
       ).annotate({ identifier: "StreamConfig" });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8847,7 +8854,7 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "FhirNotificationConfig" });
     case 4:
-      return S.Array(__S(3075, __c96, 3));
+      return S.Array(__S(3107, __c97, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -8856,7 +8863,7 @@ function __c96(j: number): any {
           disableProfileValidation: S.optional(S.Boolean),
           disableRequiredFieldValidation: S.optional(S.Boolean),
           disableReferenceTypeValidation: S.optional(S.Boolean),
-          enabledImplementationGuides: S.optional(__S(3744, __c117, 0)),
+          enabledImplementationGuides: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "ValidationConfig" });
     case 6:
@@ -8875,39 +8882,39 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessEnforced: S.optional(S.Boolean),
-          enforcedAdminConsents: S.optional(__S(3744, __c117, 0)),
-          accessDeterminationLogConfig: S.optional(__S(3078, __c96, 6)),
-          consentHeaderHandling: S.optional(__S(3079, __c96, 7)),
+          enforcedAdminConsents: S.optional(__S(3776, __c118, 0)),
+          accessDeterminationLogConfig: S.optional(__S(3110, __c97, 6)),
+          consentHeaderHandling: S.optional(__S(3111, __c97, 7)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsentConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          streamConfigs: S.optional(__S(3074, __c96, 2)),
+          streamConfigs: S.optional(__S(3106, __c97, 2)),
           version: S.optional(S.String),
           disableReferentialIntegrity: S.optional(S.Boolean),
-          notificationConfigs: S.optional(__S(3076, __c96, 4)),
+          notificationConfigs: S.optional(__S(3108, __c97, 4)),
           enableUpdateCreate: S.optional(S.Boolean),
           disableResourceVersioning: S.optional(S.Boolean),
-          validationConfig: S.optional(__S(3077, __c96, 5)),
+          validationConfig: S.optional(__S(3109, __c97, 5)),
           complexDataTypeReferenceParsing: S.optional(S.String),
-          labels: S.optional(__S(3616, __c113, 0)),
-          notificationConfig: S.optional(__S(2848, __c89, 0)),
+          labels: S.optional(__S(3648, __c114, 0)),
+          notificationConfig: S.optional(__S(2880, __c90, 0)),
           name: S.optional(S.String),
           bulkExportGcsDestination: S.optional(__S(32, __c1, 0)),
           defaultSearchHandlingStrict: S.optional(S.Boolean),
-          consentConfig: S.optional(__S(3080, __c96, 8)),
+          consentConfig: S.optional(__S(3112, __c97, 8)),
         }),
       ).annotate({ identifier: "FhirStore" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             type: S.String.pipe(T.Label()),
@@ -8923,12 +8930,12 @@ function __c97(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3187, __c99, 19),
+          __S(3219, __c100, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             hl7V2StoreId: S.optional(S.String.pipe(T.Query())),
@@ -8944,7 +8951,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8957,17 +8964,17 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "Field" });
     case 1:
-      return S.Array(__S(3168, __c99, 0));
+      return S.Array(__S(3200, __c100, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           primitive: S.optional(S.String),
           name: S.optional(S.String),
-          fields: S.optional(__S(3169, __c99, 1)),
+          fields: S.optional(__S(3201, __c100, 1)),
         }),
       ).annotate({ identifier: "Type" });
     case 3:
-      return S.Array(__S(3170, __c99, 2));
+      return S.Array(__S(3202, __c100, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -8976,16 +8983,16 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "VersionSource" });
     case 5:
-      return S.Array(__S(3172, __c99, 4));
+      return S.Array(__S(3204, __c100, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(__S(3171, __c99, 3)),
-          version: S.optional(__S(3173, __c99, 5)),
+          type: S.optional(__S(3203, __c100, 3)),
+          version: S.optional(__S(3205, __c100, 5)),
         }),
       ).annotate({ identifier: "Hl7TypesConfig" });
     case 7:
-      return S.Array(__S(3174, __c99, 6));
+      return S.Array(__S(3206, __c100, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -8997,40 +9004,40 @@ function __c99(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          segment: S.optional(__S(3176, __c99, 8)),
-          group: S.optional(S.suspend(() => __S(3179, __c99, 11))),
+          segment: S.optional(__S(3208, __c100, 8)),
+          group: S.optional(S.suspend(() => __S(3211, __c100, 11))),
         }),
       ).annotate({ identifier: "GroupOrSegment" });
     case 10:
-      return S.Array(__S(3177, __c99, 9));
+      return S.Array(__S(3209, __c100, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           minOccurs: S.optional(S.Number),
           maxOccurs: S.optional(S.Number),
-          members: S.optional(__S(3178, __c99, 10)),
+          members: S.optional(__S(3210, __c100, 10)),
           name: S.optional(S.String),
           choice: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SchemaGroup" });
     case 12:
-      return S.Record(S.String, __S(3179, __c99, 11));
+      return S.Record(S.String, __S(3211, __c100, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          messageSchemaConfigs: S.optional(__S(3180, __c99, 12)),
-          version: S.optional(__S(3173, __c99, 5)),
+          messageSchemaConfigs: S.optional(__S(3212, __c100, 12)),
+          version: S.optional(__S(3205, __c100, 5)),
         }),
       ).annotate({ identifier: "Hl7SchemaConfig" });
     case 14:
-      return S.Array(__S(3181, __c99, 13));
+      return S.Array(__S(3213, __c100, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          types: S.optional(__S(3175, __c99, 7)),
+          types: S.optional(__S(3207, __c100, 7)),
           ignoreMinOccurs: S.optional(S.Boolean),
           schematizedParsingType: S.optional(S.String),
-          schemas: S.optional(__S(3182, __c99, 14)),
+          schemas: S.optional(__S(3214, __c100, 14)),
           unexpectedSegmentHandling: S.optional(S.String),
         }),
       ).annotate({ identifier: "SchemaPackage" });
@@ -9040,7 +9047,7 @@ function __c99(j: number): any {
           allowNullHeader: S.optional(S.Boolean),
           version: S.optional(S.String),
           segmentTerminator: S.optional(S.String),
-          schema: S.optional(__S(3183, __c99, 15)),
+          schema: S.optional(__S(3215, __c100, 15)),
         }),
       ).annotate({ identifier: "ParserConfig" });
     case 17:
@@ -9051,25 +9058,25 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "Hl7V2NotificationConfig" });
     case 18:
-      return S.Array(__S(3185, __c99, 17));
+      return S.Array(__S(3217, __c100, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          parserConfig: S.optional(__S(3184, __c99, 16)),
+          parserConfig: S.optional(__S(3216, __c100, 16)),
           rejectDuplicateMessage: S.optional(S.Boolean),
-          notificationConfigs: S.optional(__S(3186, __c99, 18)),
+          notificationConfigs: S.optional(__S(3218, __c100, 18)),
           name: S.optional(S.String),
-          labels: S.optional(__S(3616, __c113, 0)),
+          labels: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "Hl7V2Store" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3296, __c103, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9084,7 +9091,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9101,33 +9108,33 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "PatientId" });
     case 2:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           segmentId: S.optional(S.String),
-          fields: S.optional(__S(3616, __c113, 0)),
+          fields: S.optional(__S(3648, __c114, 0)),
           setId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Segment" });
     case 4:
-      return S.Array(__S(3235, __c101, 3));
+      return S.Array(__S(3267, __c102, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(3236, __c101, 4)),
+          segments: S.optional(__S(3268, __c102, 4)),
         }),
       ).annotate({ identifier: "ParsedData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
-          schematizedData: S.optional(__S(3232, __c101, 0)),
-          patientIds: S.optional(__S(3234, __c101, 2)),
+          schematizedData: S.optional(__S(3264, __c102, 0)),
+          patientIds: S.optional(__S(3266, __c102, 2)),
           messageType: S.optional(S.String),
-          labels: S.optional(__S(3616, __c113, 0)),
+          labels: S.optional(__S(3648, __c114, 0)),
           sendTime: S.optional(S.String),
-          parsedData: S.optional(__S(3237, __c101, 5)),
+          parsedData: S.optional(__S(3269, __c102, 5)),
           sendFacility: S.optional(S.String),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -9135,30 +9142,30 @@ function __c101(j: number): any {
       ).annotate({ identifier: "Message" });
   }
 }
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(__S(3238, __c101, 6)),
-        }),
-      ).annotate({ identifier: "CreateMessageRequest" });
-  }
-}
 function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(__S(3270, __c102, 6)),
+        }),
+      ).annotate({ identifier: "CreateMessageRequest" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           gcsConfigUri: S.optional(S.String),
-          config: S.optional(__S(3023, __c94, 15)),
+          config: S.optional(__S(3055, __c95, 15)),
           destinationDataset: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeidentifyDatasetRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3296, __c103, 0),
+          __S(3328, __c104, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sourceDataset: S.String.pipe(T.Label()),
@@ -9173,21 +9180,21 @@ function __c103(j: number): any {
       ).annotate({ identifier: "DeidentifyProjectsLocationsDatasetsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filterConfig: S.optional(__S(3360, __c105, 0)),
+          filterConfig: S.optional(__S(3392, __c106, 0)),
           destinationStore: S.optional(S.String),
           gcsConfigUri: S.optional(S.String),
-          config: S.optional(__S(3023, __c94, 15)),
+          config: S.optional(__S(3055, __c95, 15)),
         }),
       ).annotate({ identifier: "DeidentifyDicomStoreRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3328, __c104, 0),
+          __S(3360, __c105, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sourceStore: S.String.pipe(T.Label()),
@@ -9202,7 +9209,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "DeidentifyProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9212,26 +9219,26 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DicomFilterConfig" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(3744, __c117, 0)),
+          resources: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(3392, __c106, 0)),
+          resources: S.optional(__S(3424, __c107, 0)),
         }),
       ).annotate({ identifier: "FhirFilter" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           gcsConfigUri: S.optional(S.String),
-          config: S.optional(__S(3023, __c94, 15)),
-          resourceFilter: S.optional(__S(3393, __c106, 1)),
+          config: S.optional(__S(3055, __c95, 15)),
+          resourceFilter: S.optional(__S(3425, __c107, 1)),
           skipModifiedResources: S.optional(S.Boolean),
           destinationStore: S.optional(S.String),
         }),
@@ -9239,7 +9246,7 @@ function __c106(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(3394, __c106, 2),
+          __S(3426, __c107, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sourceStore: S.String.pipe(T.Label()),
@@ -9254,7 +9261,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeidentifyProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9273,7 +9280,7 @@ function __c107(j: number): any {
       });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9290,7 +9297,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9307,7 +9314,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9326,7 +9333,7 @@ function __c110(j: number): any {
       });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9345,7 +9352,7 @@ function __c111(j: number): any {
       });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9358,7 +9365,7 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3584, __c112, 0),
+          __S(3616, __c113, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9373,26 +9380,26 @@ function __c112(j: number): any {
       ).annotate({ identifier: "ActivateProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           attributeDefinitionId: S.optional(S.String),
-          values: S.optional(__S(3744, __c117, 0)),
+          values: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "Attribute" });
     case 1:
-      return S.Array(__S(3648, __c114, 0));
+      return S.Array(__S(3680, __c115, 0));
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9405,17 +9412,17 @@ function __c115(j: number): any {
       ).annotate({ identifier: "Expr" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceAttributes: S.optional(__S(3649, __c114, 1)),
-          authorizationRule: S.optional(__S(3680, __c115, 0)),
+          resourceAttributes: S.optional(__S(3681, __c115, 1)),
+          authorizationRule: S.optional(__S(3712, __c116, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudHealthcareV1ConsentPolicy" });
     case 1:
-      return S.Array(__S(3712, __c116, 0));
+      return S.Array(__S(3744, __c117, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9425,21 +9432,21 @@ function __c116(j: number): any {
           name: S.optional(S.String),
           consentArtifact: S.optional(S.String),
           revisionId: S.optional(S.String),
-          policies: S.optional(__S(3713, __c116, 1)),
+          policies: S.optional(__S(3745, __c117, 1)),
           expireTime: S.optional(S.String),
-          metadata: S.optional(__S(3616, __c113, 0)),
+          metadata: S.optional(__S(3648, __c114, 0)),
           userId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Consent" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9456,7 +9463,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9475,7 +9482,7 @@ function __c119(j: number): any {
       });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9492,7 +9499,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9510,7 +9517,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9528,7 +9535,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9548,7 +9555,7 @@ function __c123(j: number): any {
       });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9565,7 +9572,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9582,7 +9589,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9599,7 +9606,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9616,20 +9623,20 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           alternativeOutputFormat: S.optional(S.String),
-          licensedVocabularies: S.optional(__S(4128, __c129, 0)),
+          licensedVocabularies: S.optional(__S(4160, __c130, 0)),
           documentContent: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnalyzeEntitiesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4096, __c128, 0),
+          __S(4128, __c129, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             nlpService: S.String.pipe(T.Label()),
@@ -9651,17 +9658,17 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "EntityMentionRelationship" });
     case 3:
-      return S.Array(__S(4098, __c128, 2));
+      return S.Array(__S(4130, __c129, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           entityId: S.optional(S.String),
           preferredTerm: S.optional(S.String),
-          vocabularyCodes: S.optional(__S(3744, __c117, 0)),
+          vocabularyCodes: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "Entity" });
     case 5:
-      return S.Array(__S(4100, __c128, 4));
+      return S.Array(__S(4132, __c129, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9683,40 +9690,40 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "LinkedEntity" });
     case 9:
-      return S.Array(__S(4104, __c128, 8));
+      return S.Array(__S(4136, __c129, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           confidence: S.optional(S.Number),
-          certaintyAssessment: S.optional(__S(4102, __c128, 6)),
-          text: S.optional(__S(4103, __c128, 7)),
-          linkedEntities: S.optional(__S(4105, __c128, 9)),
+          certaintyAssessment: S.optional(__S(4134, __c129, 6)),
+          text: S.optional(__S(4135, __c129, 7)),
+          linkedEntities: S.optional(__S(4137, __c129, 9)),
           mentionId: S.optional(S.String),
-          subject: S.optional(__S(4102, __c128, 6)),
+          subject: S.optional(__S(4134, __c129, 6)),
           type: S.optional(S.String),
-          temporalAssessment: S.optional(__S(4102, __c128, 6)),
+          temporalAssessment: S.optional(__S(4134, __c129, 6)),
         }),
       ).annotate({ identifier: "EntityMention" });
     case 11:
-      return S.Array(__S(4106, __c128, 10));
+      return S.Array(__S(4138, __c129, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           fhirBundle: S.optional(S.String),
-          relationships: S.optional(__S(4099, __c128, 3)),
-          entities: S.optional(__S(4101, __c128, 5)),
-          entityMentions: S.optional(__S(4107, __c128, 11)),
+          relationships: S.optional(__S(4131, __c129, 3)),
+          entities: S.optional(__S(4133, __c129, 5)),
+          entityMentions: S.optional(__S(4139, __c129, 11)),
         }),
       ).annotate({ identifier: "AnalyzeEntitiesResponse" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9735,24 +9742,24 @@ function __c130(j: number): any {
       });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestAttributes: S.optional(__S(3616, __c113, 0)),
-          resourceAttributes: S.optional(__S(3616, __c113, 0)),
+          requestAttributes: S.optional(__S(3648, __c114, 0)),
+          resourceAttributes: S.optional(__S(3648, __c114, 0)),
           userId: S.optional(S.String),
           responseView: S.optional(S.String),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
-          consentList: S.optional(__S(2016, __c63, 0)),
+          consentList: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "EvaluateUserConsentsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4192, __c131, 0),
+          __S(4224, __c132, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             consentStore: S.String.pipe(T.Label()),
@@ -9772,26 +9779,26 @@ function __c131(j: number): any {
         S.Struct({
           dataId: S.optional(S.String),
           consented: S.optional(S.Boolean),
-          consentDetails: S.optional(__S(2018, __c63, 2)),
+          consentDetails: S.optional(__S(2050, __c64, 2)),
         }),
       ).annotate({ identifier: "Result" });
     case 3:
-      return S.Array(__S(4194, __c131, 2));
+      return S.Array(__S(4226, __c132, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          results: S.optional(__S(4195, __c131, 3)),
+          results: S.optional(__S(4227, __c132, 3)),
         }),
       ).annotate({ identifier: "EvaluateUserConsentsResponse" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5760, __c180, 0),
+          __S(5792, __c181, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9806,7 +9813,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9831,42 +9838,42 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "ConsentAccessorScope" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           patientConsentOwner: S.optional(S.String),
-          cascadeOrigins: S.optional(__S(3744, __c117, 0)),
+          cascadeOrigins: S.optional(__S(3776, __c118, 0)),
           consentResource: S.optional(S.String),
-          matchingAccessorScopes: S.optional(__S(4258, __c133, 2)),
+          matchingAccessorScopes: S.optional(__S(4290, __c134, 2)),
           type: S.optional(S.String),
-          variants: S.optional(__S(4128, __c129, 0)),
+          variants: S.optional(__S(4160, __c130, 0)),
           enforcementTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExplainDataAccessConsentInfo" });
     case 4:
-      return S.Array(__S(4259, __c133, 3));
+      return S.Array(__S(4291, __c134, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          accessorScope: S.optional(__S(4257, __c133, 1)),
-          enforcingConsents: S.optional(__S(4260, __c133, 4)),
-          exceptions: S.optional(S.suspend(() => __S(4262, __c133, 6))),
+          accessorScope: S.optional(__S(4289, __c134, 1)),
+          enforcingConsents: S.optional(__S(4292, __c134, 4)),
+          exceptions: S.optional(S.suspend(() => __S(4294, __c134, 6))),
           decision: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExplainDataAccessConsentScope" });
     case 6:
-      return S.Array(__S(4261, __c133, 5));
+      return S.Array(__S(4293, __c134, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(S.String),
-          consentScopes: S.optional(__S(4262, __c133, 6)),
+          consentScopes: S.optional(__S(4294, __c134, 6)),
         }),
       ).annotate({ identifier: "ExplainDataAccessResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9878,15 +9885,15 @@ function __c134(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bigqueryDestination: S.optional(__S(2880, __c90, 0)),
-          gcsDestination: S.optional(__S(4288, __c134, 0)),
-          filterConfig: S.optional(__S(3360, __c105, 0)),
+          bigqueryDestination: S.optional(__S(2912, __c91, 0)),
+          gcsDestination: S.optional(__S(4320, __c135, 0)),
+          filterConfig: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ExportDicomDataRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4289, __c134, 1),
+          __S(4321, __c135, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9901,13 +9908,13 @@ function __c134(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _since: S.optional(S.String),
-          bigqueryDestination: S.optional(__S(3042, __c95, 2)),
+          bigqueryDestination: S.optional(__S(3074, __c96, 2)),
           _type: S.optional(S.String),
           gcsDestination: S.optional(__S(32, __c1, 0)),
         }),
@@ -9915,7 +9922,7 @@ function __c135(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4320, __c135, 0),
+          __S(4352, __c136, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9930,7 +9937,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9944,16 +9951,16 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
-          gcsDestination: S.optional(__S(4352, __c136, 0)),
+          gcsDestination: S.optional(__S(4384, __c137, 0)),
           endTime: S.optional(S.String),
-          pubsubDestination: S.optional(__S(2912, __c91, 0)),
+          pubsubDestination: S.optional(__S(2944, __c92, 0)),
           filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportMessagesRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4353, __c136, 1),
+          __S(4385, __c137, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9968,7 +9975,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9989,7 +9996,7 @@ function __c137(j: number): any {
       });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10007,17 +10014,17 @@ function __c138(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seriesCount: S.optional(S.String),
-          instanceCount: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
-          studyCount: S.optional(S.String),
-          blobStorageSizeBytes: S.optional(S.String),
+          seriesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          instanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blobStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DicomStoreMetrics" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10036,25 +10043,25 @@ function __c139(j: number): any {
       });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(3744, __c117, 0)),
+          names: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "AdminConsents" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          newConsentsList: S.optional(__S(4480, __c140, 0)),
+          newConsentsList: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "ApplyAdminConsentsRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4481, __c140, 1),
+          __S(4513, __c141, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10069,41 +10076,41 @@ function __c140(j: number): any {
       ).annotate({ identifier: "ApplyAdminConsentsProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           code: S.optional(S.Number),
-          details: S.optional(__S(4576, __c143, 0)),
+          details: S.optional(__S(4608, __c144, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(4544, __c142, 0)),
+          response: S.optional(__S(4576, __c143, 0)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
-          error: S.optional(__S(4512, __c141, 0)),
-          metadata: S.optional(__S(4544, __c142, 0)),
+          error: S.optional(__S(4544, __c142, 0)),
+          metadata: S.optional(__S(4576, __c143, 0)),
         }),
       ).annotate({ identifier: "Operation" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
   }
 }
 function __c143(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4544, __c142, 0));
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4576, __c143, 0));
+  }
+}
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10121,24 +10128,24 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceType: S.optional(S.String),
-          versionedStorageSizeBytes: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
+          versionedStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FhirStoreMetric" });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          metrics: S.optional(__S(4610, __c144, 2)),
+          metrics: S.optional(__S(4642, __c145, 2)),
         }),
       ).annotate({ identifier: "FhirStoreMetrics" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10159,7 +10166,7 @@ function __c145(j: number): any {
       });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10178,22 +10185,22 @@ function __c146(j: number): any {
       return S.suspend(() =>
         S.Struct({
           messageType: S.optional(S.String),
-          count: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Hl7V2StoreMetric" });
     case 2:
-      return S.Array(__S(4673, __c146, 1));
+      return S.Array(__S(4705, __c147, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          metrics: S.optional(__S(4674, __c146, 2)),
+          metrics: S.optional(__S(4706, __c147, 2)),
         }),
       ).annotate({ identifier: "Hl7V2StoreMetrics" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10211,48 +10218,48 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           role: S.optional(S.String),
-          condition: S.optional(__S(3680, __c115, 0)),
-          members: S.optional(__S(3744, __c117, 0)),
+          condition: S.optional(__S(3712, __c116, 0)),
+          members: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 1:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(4768, __c149, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(3744, __c117, 0)),
+          exemptedMembers: S.optional(__S(3776, __c118, 0)),
           logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 3:
-      return S.Array(__S(4738, __c148, 2));
+      return S.Array(__S(4770, __c149, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(4739, __c148, 3)),
+          auditLogConfigs: S.optional(__S(4771, __c149, 3)),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 5:
-      return S.Array(__S(4740, __c148, 4));
+      return S.Array(__S(4772, __c149, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(4737, __c148, 1)),
+          bindings: S.optional(__S(4769, __c149, 1)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(4741, __c148, 5)),
+          auditConfigs: S.optional(__S(4773, __c149, 5)),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10270,7 +10277,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsConsentStoresRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10290,7 +10297,7 @@ function __c150(j: number): any {
       });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10308,7 +10315,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10326,7 +10333,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10344,7 +10351,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsDatasetsHl7V2StoresRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10364,7 +10371,7 @@ function __c154(j: number): any {
       });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10376,21 +10383,21 @@ function __c155(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          patientIds: S.optional(__S(3744, __c117, 0)),
+          patientIds: S.optional(__S(3776, __c118, 0)),
         }),
       ).annotate({ identifier: "PatientScope" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          timeRange: S.optional(__S(4960, __c155, 0)),
-          patientScope: S.optional(__S(4961, __c155, 1)),
+          timeRange: S.optional(__S(4992, __c156, 0)),
+          patientScope: S.optional(__S(4993, __c156, 1)),
         }),
       ).annotate({ identifier: "ApplyConsentsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(4962, __c155, 2),
+          __S(4994, __c156, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10405,7 +10412,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ApplyConsentsProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10423,7 +10430,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetMetadataProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10443,7 +10450,7 @@ function __c157(j: number): any {
       });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10463,7 +10470,7 @@ function __c158(j: number): any {
       });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10480,7 +10487,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10488,27 +10495,10 @@ function __c160(j: number): any {
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
-          labels: S.optional(__S(3616, __c113, 0)),
-          metadata: S.optional(__S(4544, __c142, 0)),
+          labels: S.optional(__S(3648, __c114, 0)),
+          metadata: S.optional(__S(4576, __c143, 0)),
         }),
       ).annotate({ identifier: "Location" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsRequest" });
   }
 }
 function __c162(j: number): any {
@@ -10525,10 +10515,27 @@ function __c162(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsConsentStoresRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsRequest" });
   }
 }
 function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsConsentStoresRequest" });
+  }
+}
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10547,7 +10554,7 @@ function __c163(j: number): any {
       });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10566,7 +10573,7 @@ function __c164(j: number): any {
       });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10583,7 +10590,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsConsentStoresConsentsRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10602,14 +10609,14 @@ function __c166(j: number): any {
       });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(5376, __c168, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(5408, __c169, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10622,29 +10629,12 @@ function __c167(j: number): any {
       });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "ArchiveUserDataMappingRequest",
       });
-  }
-}
-function __c169(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
 function __c170(j: number): any {
@@ -10661,7 +10651,7 @@ function __c170(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsFhirStoresRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
 function __c171(j: number): any {
@@ -10678,10 +10668,27 @@ function __c171(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsDatasetsHl7V2StoresRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
 function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsDatasetsHl7V2StoresRequest" });
+  }
+}
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10699,7 +10706,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsHl7V2StoresMessagesRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10716,7 +10723,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDatasetsOperationsRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10737,7 +10744,7 @@ function __c174(j: number): any {
       });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10759,7 +10766,7 @@ function __c175(j: number): any {
       });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10781,14 +10788,14 @@ function __c176(j: number): any {
       return S.suspend(() =>
         S.Struct({
           series: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
-          instanceCount: S.optional(S.String),
-          blobStorageSizeBytes: S.optional(S.String),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          instanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blobStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SeriesMetrics" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10808,7 +10815,7 @@ function __c177(j: number): any {
       });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10829,7 +10836,7 @@ function __c178(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StructuredStorageInfo" });
     case 2:
@@ -10837,20 +10844,20 @@ function __c178(j: number): any {
         S.Struct({
           storageClass: S.optional(S.String),
           storageClassUpdateTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BlobStorageInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          structuredStorageInfo: S.optional(__S(5697, __c178, 1)),
+          structuredStorageInfo: S.optional(__S(5729, __c179, 1)),
           referencedResource: S.optional(S.String),
-          blobStorageInfo: S.optional(__S(5698, __c178, 2)),
+          blobStorageInfo: S.optional(__S(5730, __c179, 2)),
         }),
       ).annotate({ identifier: "StorageInfo" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10867,19 +10874,19 @@ function __c179(j: number): any {
       ).annotate({ identifier: "Binary_vreadProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
           contentType: S.optional(S.String),
-          extensions: S.optional(__S(4576, __c143, 0)),
+          extensions: S.optional(__S(4608, __c144, 0)),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10900,15 +10907,15 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           study: S.optional(S.String),
-          instanceCount: S.optional(S.String),
-          seriesCount: S.optional(S.String),
-          blobStorageSizeBytes: S.optional(S.String),
-          structuredStorageSizeBytes: S.optional(S.String),
+          instanceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          seriesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blobStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          structuredStorageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StudyMetrics" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10926,7 +10933,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetStudyProjectsLocationsDatasetsDicomStoresStudiesRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10947,19 +10954,19 @@ function __c183(j: number): any {
       ).annotate({ identifier: "HistoryProjectsLocationsDatasetsFhirStoresFhirRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           gcsSource: S.optional(__S(64, __c2, 0)),
-          blobStorageSettings: S.optional(__S(5920, __c185, 0)),
+          blobStorageSettings: S.optional(__S(5952, __c186, 0)),
         }),
       ).annotate({ identifier: "ImportDicomDataRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5888, __c184, 0),
+          __S(5920, __c185, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10974,7 +10981,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsDatasetsDicomStoresRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10984,7 +10991,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "BlobStorageSettings" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10993,32 +11000,6 @@ function __c186(j: number): any {
           contentStructure: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportResourcesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(5952, __c186, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+name}:import",
-            baseUrl: "https://healthcare.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ImportProjectsLocationsDatasetsFhirStoresRequest" });
-  }
-}
-function __c187(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          gcsSource: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ImportMessagesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
@@ -11034,15 +11015,41 @@ function __c187(j: number): any {
             baseUrl: "https://healthcare.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "ImportProjectsLocationsDatasetsHl7V2StoresRequest" });
+      ).annotate({ identifier: "ImportProjectsLocationsDatasetsFhirStoresRequest" });
   }
 }
 function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          gcsSource: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "ImportMessagesRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(6016, __c188, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+name}:import",
+            baseUrl: "https://healthcare.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ImportProjectsLocationsDatasetsHl7V2StoresRequest" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3296, __c103, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11058,13 +11065,13 @@ function __c188(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(3238, __c101, 6)),
+          message: S.optional(__S(3270, __c102, 6)),
           hl7Ack: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestMessageResponse" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11073,7 +11080,7 @@ function __c189(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(3744, __c117, 0).pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(3776, __c118, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -11084,17 +11091,17 @@ function __c189(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(5120, __c160, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(6049, __c189, 1)),
+          locations: S.optional(__S(6081, __c190, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11112,17 +11119,17 @@ function __c190(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsRequest" });
     case 1:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          datasets: S.optional(__S(6081, __c190, 1)),
+          datasets: S.optional(__S(6113, __c191, 1)),
         }),
       ).annotate({ identifier: "ListDatasetsResponse" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11141,12 +11148,12 @@ function __c191(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetsConsentStoresRequest" });
     case 1:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          consentStores: S.optional(__S(6113, __c191, 1)),
+          consentStores: S.optional(__S(6145, __c192, 1)),
         }),
       ).annotate({ identifier: "ListConsentStoresResponse" });
   }

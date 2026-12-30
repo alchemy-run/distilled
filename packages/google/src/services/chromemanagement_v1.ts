@@ -195,9 +195,9 @@ export interface CountActiveDevicesCustomersReportsRequest {
 /** Response containing the number of active devices. */
 export interface GoogleChromeManagementV1CountActiveDevicesResponse {
   /** Number of active devices in the 7 days leading up to the date specified in the request. */
-  sevenDaysCount?: string | undefined;
+  sevenDaysCount?: bigint | undefined;
   /** Number of active devices in the 30 days leading up to the date specified in the request. */
-  thirtyDaysCount?: string | undefined;
+  thirtyDaysCount?: bigint | undefined;
 }
 export interface CountChromeAppRequestsCustomersAppsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -228,7 +228,7 @@ export interface GoogleChromeManagementV1ChromeAppRequest {
   /** Output only. A link to an image that can be used as an icon for the product. The link is temporary and may stop working after some time. Don't store it; request the data again for a current link. */
   iconUri?: string | undefined;
   /** Output only. Total count of requests for this app. */
-  requestCount?: string | undefined;
+  requestCount?: bigint | undefined;
 }
 export type GoogleChromeManagementV1ChromeAppRequestList =
   Array<GoogleChromeManagementV1ChromeAppRequest>;
@@ -252,11 +252,11 @@ export interface CountChromeBrowsersNeedingAttentionCustomersReportsRequest {
 /** Response containing counts for browsers that need attention. */
 export interface GoogleChromeManagementV1CountChromeBrowsersNeedingAttentionResponse {
   /** Number of browsers that are pending an OS update */
-  pendingBrowserUpdateCount?: string | undefined;
+  pendingBrowserUpdateCount?: bigint | undefined;
   /** Number of browsers that have been recently enrolled */
-  recentlyEnrolledCount?: string | undefined;
+  recentlyEnrolledCount?: bigint | undefined;
   /** Number of browsers that haven't had any recent activity */
-  noRecentActivityCount?: string | undefined;
+  noRecentActivityCount?: bigint | undefined;
 }
 export interface CountChromeCrashEventsCustomersReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -282,7 +282,7 @@ export interface GoogleTypeDate {
 /** The `count` of the Chrome crash events at the `date`. */
 export interface GoogleChromeManagementV1CountChromeCrashEventsResponseCrashEventCount {
   /** Total count of crash events. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Date of the crash event. */
   date?: GoogleTypeDate | undefined;
   /** Browser version this is counting. */
@@ -330,9 +330,9 @@ export interface GoogleChromeManagementV1DeviceAueCountReport {
   /** Enum value of month corresponding to the auto update expiration date in UTC time zone. If the device is already expired, this field is empty. */
   aueMonth?: GoogleChromeManagementV1DeviceAueCountReportAueMonthEnum | undefined;
   /** Int value of year corresponding to the Auto Update Expiration date in UTC time zone. If the device is already expired, this field is empty. */
-  aueYear?: string | undefined;
+  aueYear?: bigint | undefined;
   /** Count of devices of this model. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Public model name of the devices. */
   model?: string | undefined;
 }
@@ -356,15 +356,15 @@ export interface CountChromeDevicesThatNeedAttentionCustomersReportsRequest {
 /** Response containing counts for devices that need attention. */
 export interface GoogleChromeManagementV1CountChromeDevicesThatNeedAttentionResponse {
   /** Number of devices that are pending an OS update. */
-  pendingUpdate?: string | undefined;
+  pendingUpdate?: bigint | undefined;
   /** Number of devices whose OS version is not compliant. */
-  osVersionNotCompliantCount?: string | undefined;
+  osVersionNotCompliantCount?: bigint | undefined;
   /** Number of devices that are unable to apply a policy due to an OS version mismatch. */
-  unsupportedPolicyCount?: string | undefined;
+  unsupportedPolicyCount?: bigint | undefined;
   /** Number of ChromeOS devices have not synced policies in the past 28 days. */
-  noRecentPolicySyncCount?: string | undefined;
+  noRecentPolicySyncCount?: bigint | undefined;
   /** Number of ChromeOS devices that have not seen any user activity in the past 28 days. */
-  noRecentUserActivityCount?: string | undefined;
+  noRecentUserActivityCount?: bigint | undefined;
 }
 export interface CountChromeHardwareFleetDevicesCustomersReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -379,7 +379,7 @@ export interface CountChromeHardwareFleetDevicesCustomersReportsRequest {
 /** Report for CountChromeDevicesPerHardwareSpecResponse, contains the count of devices with a unique hardware specification. */
 export interface GoogleChromeManagementV1DeviceHardwareCountReport {
   /** Count of devices with a unique hardware specification. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Public name of the hardware specification. */
   bucket?: string | undefined;
 }
@@ -432,7 +432,7 @@ export interface GoogleChromeManagementV1BrowserVersion {
   /** Output only. The full version of the installed browser. */
   version?: string | undefined;
   /** Output only. Count grouped by device_system and major version */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Output only. Version of the system-specified operating system. */
   deviceOsVersion?: string | undefined;
   /** Output only. The device operating system. */
@@ -487,11 +487,11 @@ export interface CountDevicesPerBootTypeCustomersReportsRequest {
 /** Response containing the number of devices with the given boot type. */
 export interface GoogleChromeManagementV1CountDevicesPerBootTypeResponse {
   /** Number of devices with unreported boot type. */
-  unreportedBootTypeCount?: string | undefined;
+  unreportedBootTypeCount?: bigint | undefined;
   /** Number of devices with dev boot type. */
-  devBootTypeCount?: string | undefined;
+  devBootTypeCount?: bigint | undefined;
   /** Number of devices with verified boot type. */
-  verifiedBootTypeCount?: string | undefined;
+  verifiedBootTypeCount?: bigint | undefined;
 }
 export interface CountDevicesPerReleaseChannelCustomersReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -508,21 +508,21 @@ export interface CountDevicesPerReleaseChannelCustomersReportsRequest {
 /** Response containing the number of devices with the given channel. */
 export interface GoogleChromeManagementV1CountDevicesPerReleaseChannelResponse {
   /** Number of devices with stable release channel. */
-  stableChannelCount?: string | undefined;
+  stableChannelCount?: bigint | undefined;
   /** Number of devices with unsupported release channel. */
-  unsupportedChannelCount?: string | undefined;
+  unsupportedChannelCount?: bigint | undefined;
   /** Number of devices with dev release channel. */
-  devChannelCount?: string | undefined;
+  devChannelCount?: bigint | undefined;
   /** Number of devices with beta release channel. */
-  betaChannelCount?: string | undefined;
+  betaChannelCount?: bigint | undefined;
   /** Number of devices with ltc release channel. */
-  ltcChannelCount?: string | undefined;
+  ltcChannelCount?: bigint | undefined;
   /** Number of devices with lts release channel. */
-  ltsChannelCount?: string | undefined;
+  ltsChannelCount?: bigint | undefined;
   /** Number of devices with an unreported release channel. */
-  unreportedChannelCount?: string | undefined;
+  unreportedChannelCount?: bigint | undefined;
   /** Number of devices with canary release channel. */
-  canaryChannelCount?: string | undefined;
+  canaryChannelCount?: bigint | undefined;
 }
 export interface CountInstalledAppsCustomersReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -608,11 +608,11 @@ export interface GoogleChromeManagementV1InstalledApp {
   /** Output only. Homepage uri of the installed app. */
   homepageUri?: string | undefined;
   /** Output only. Count of browser devices with this app installed. */
-  browserDeviceCount?: string | undefined;
+  browserDeviceCount?: bigint | undefined;
   /** Output only. Type of the app. */
   appType?: GoogleChromeManagementV1InstalledAppAppTypeEnum | undefined;
   /** Output only. Count of Chrome Profiles with this app installed. */
-  profileCount?: string | undefined;
+  profileCount?: bigint | undefined;
   /** Output only. Permissions of the installed app. */
   permissions?: StringList | undefined;
   /** Output only. How the app was installed. */
@@ -620,7 +620,7 @@ export interface GoogleChromeManagementV1InstalledApp {
   /** Output only. Source of the installed app. */
   appSource?: GoogleChromeManagementV1InstalledAppAppSourceEnum | undefined;
   /** Output only. Count of ChromeOS users with this app installed. */
-  osUserCount?: string | undefined;
+  osUserCount?: bigint | undefined;
   /** Output only. Description of the installed app. */
   description?: string | undefined;
   /** Output only. If available, the risk assessment data about this extension. */
@@ -663,22 +663,22 @@ export interface GoogleChromeManagementV1PrinterReport {
   /** Printer model. */
   printerModel?: string | undefined;
   /** Number of users that have sent print jobs to the printer. */
-  userCount?: string | undefined;
+  userCount?: bigint | undefined;
   /** Printer name. */
   printer?: string | undefined;
   /** Number of chrome devices that have been used to send print jobs to the specified printer. */
-  deviceCount?: string | undefined;
+  deviceCount?: bigint | undefined;
   /** Printer API ID. */
   printerId?: string | undefined;
   /** Number of print jobs sent to the printer. */
-  jobCount?: string | undefined;
+  jobCount?: bigint | undefined;
 }
 export type GoogleChromeManagementV1PrinterReportList =
   Array<GoogleChromeManagementV1PrinterReport>;
 /** Response containing a summary printing report for each printer from the specified organizational unit for the requested time interval. */
 export interface GoogleChromeManagementV1CountPrintJobsByPrinterResponse {
   /** Total number of printers matching request. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** Pagination token for requesting the next page. */
   nextPageToken?: string | undefined;
   /** List of PrinterReports matching request. */
@@ -703,15 +703,15 @@ export interface CountPrintJobsByUserCustomersReportsRequest {
 /** Report for CountPrintJobsByUser, contains printing statistics for a user. Contains the number of printers, the number of devices used to initiate print jobs, and the number of print jobs initiated. */
 export interface GoogleChromeManagementV1UserPrintReport {
   /** Number of printers used by the user. */
-  printerCount?: string | undefined;
+  printerCount?: bigint | undefined;
   /** The primary e-mail address of the user. */
   userEmail?: string | undefined;
   /** Number of chrome devices that have been used to initiate print jobs by the user. */
-  deviceCount?: string | undefined;
+  deviceCount?: bigint | undefined;
   /** The unique Directory API ID of the user. */
   userId?: string | undefined;
   /** Number of print jobs initiated by the user. */
-  jobCount?: string | undefined;
+  jobCount?: bigint | undefined;
 }
 export type GoogleChromeManagementV1UserPrintReportList =
   Array<GoogleChromeManagementV1UserPrintReport>;
@@ -720,7 +720,7 @@ export interface GoogleChromeManagementV1CountPrintJobsByUserResponse {
   /** List of UserPrintReports matching request. */
   userPrintReports?: GoogleChromeManagementV1UserPrintReportList | undefined;
   /** Total number of users matching request. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** Pagination token for requesting the next page. */
   nextPageToken?: string | undefined;
 }
@@ -1274,7 +1274,7 @@ export type GoogleChromeManagementV1PrintJobList = Array<GoogleChromeManagementV
 /** Response containing a list of print jobs. */
 export interface GoogleChromeManagementV1EnumeratePrintJobsResponse {
   /** Total number of print jobs matching request. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** A token, which can be used in a subsequent request to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** List of requested print jobs. */
@@ -1488,7 +1488,7 @@ export interface GoogleChromeManagementV1FindSaasUsageBrowsersResponse {
   /** The list of SaaS usage browser reports. */
   saasUsageBrowsers?: GoogleChromeManagementV1SaasUsageBrowserList | undefined;
   /** Total number of SaaS usage browser reports that match the request. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
 }
 export interface FindSaasUsageCustomersReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1507,7 +1507,7 @@ export interface FindSaasUsageCustomersReportsRequest {
 /** Provides information about content transfer events, if available. */
 export interface GoogleChromeManagementV1SaasUsageReportContentTransferDetails {
   /** Output only. Total number of content transfers associated with the application. */
-  contentTransferCount?: string | undefined;
+  contentTransferCount?: bigint | undefined;
 }
 /** Represents a single SaaS report entry. */
 export interface GoogleChromeManagementV1SaasUsageReport {
@@ -1530,17 +1530,17 @@ export interface GoogleChromeManagementV1SaasUsageReport {
   /** Output only. A list of encryption protocols used to access the application. */
   encryptionProtocols?: StringList | undefined;
   /** Output only. Total number of visits to the application. */
-  visitsCount?: string | undefined;
+  visitsCount?: bigint | undefined;
   /** Output only. The headquarters location of the organization. */
   headquarters?: string | undefined;
   /** Output only. Number of distinct browsers that visited the application. */
-  distinctBrowsersCount?: string | undefined;
+  distinctBrowsersCount?: bigint | undefined;
   /** Output only. The year the organization was founded. */
   foundedYear?: number | undefined;
   /** Output only. The category of the application. */
   category?: string | undefined;
   /** Output only. Number of distinct users who visited the application. */
-  distinctUsersCount?: string | undefined;
+  distinctUsersCount?: bigint | undefined;
   /** Output only. The organization that develops the application. */
   organization?: string | undefined;
 }
@@ -1553,7 +1553,7 @@ export interface GoogleChromeManagementV1FindSaasUsageReportsResponse {
   /** The list of SaaS usage reports. */
   saasReports?: GoogleChromeManagementV1SaasUsageReportList | undefined;
   /** Total number of SaaS usage reports that match the request. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
 }
 export interface FindSaasUsageProfilesCustomersReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1602,7 +1602,7 @@ export type GoogleChromeManagementV1SaasUsageProfileReportList =
 /** Response to `FindSaasUsageProfiles` method. */
 export interface GoogleChromeManagementV1FindSaasUsageProfilesResponse {
   /** Total number of SaaS usage profile reports that match the request. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** The list of SaaS usage profile reports. */
   profileReports?: GoogleChromeManagementV1SaasUsageProfileReportList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
@@ -1663,7 +1663,7 @@ export interface GoogleChromeManagementV1ChromeAppInfo {
   /** Output only. Whether the app or extension is built and maintained by Google. Version-specific field that will only be set when the requested app version is found. */
   googleOwned?: boolean | undefined;
   /** Output only. The version of this extension's manifest. */
-  manifestVersion?: string | undefined;
+  manifestVersion?: bigint | undefined;
   /** Output only. The minimum number of users using this app. */
   minUserCount?: number | undefined;
   /** Output only. Contains risk assessment data for the Chrome extension. */
@@ -1717,7 +1717,7 @@ export interface GoogleChromeManagementV1AppDetails {
   /** Output only. The URI pointing to the privacy policy of the app, if it was provided by the developer. Version-specific field that will only be set when the requested app version is found. */
   privacyPolicyUri?: string | undefined;
   /** Output only. Number of reviews received. Chrome Web Store review information will always be for the latest version of an app. */
-  reviewNumber?: string | undefined;
+  reviewNumber?: bigint | undefined;
   /** Output only. The publisher of the item. */
   publisher?: string | undefined;
   /** Output only. Information about a partial service error if applicable. */
@@ -2036,7 +2036,7 @@ export interface GoogleChromeManagementVersionsV1Profile {
   /** Output only. The list of extensions installed for this profile. */
   extensions?: GoogleChromeManagementVersionsV1ExtensionList | undefined;
   /** Output only. The number of safe browsing warnings that were clicked through on this profile. */
-  safeBrowsingWarningsClickThroughs?: string | undefined;
+  safeBrowsingWarningsClickThroughs?: bigint | undefined;
   /** Output only. The name given to this profile. */
   profileName?: string | undefined;
   /** Output only. The list of extensions with applied extension policies. */
@@ -2044,7 +2044,7 @@ export interface GoogleChromeManagementVersionsV1Profile {
   /** Output only. The time when the last request to fetch policies succeeded for this profile. */
   lastPolicyFetchTime?: string | undefined;
   /** Output only. The number of safe browsing warnings that were shown on this profile. */
-  safeBrowsingWarnings?: string | undefined;
+  safeBrowsingWarnings?: bigint | undefined;
   /** Output only. The time when the last report was received from this profile. */
   lastStatusReportTime?: string | undefined;
   /** Output only. The list of Chrome browser policies applied to this profile. */
@@ -2125,7 +2125,7 @@ export interface GoogleChromeManagementVersionsV1ChromeBrowser {
   /** Output only. The history of identifiers reported to this device. */
   deviceIdentifiersHistory?: GoogleChromeManagementVersionsV1DeviceIdentifiersHistory | undefined;
   /** Output only. The number of distinct extensions installed on all the Chrome browsers of this device. */
-  extensionCount?: string | undefined;
+  extensionCount?: bigint | undefined;
   /** Output only. The time the device last tried to register. */
   lastRegistrationTime?: string | undefined;
   /** Output only. The time the device last sent a status report. */
@@ -2159,7 +2159,7 @@ export interface GoogleChromeManagementVersionsV1ChromeBrowser {
   /** Output only. List of all browser versions installed on this device. */
   browserVersions?: StringList | undefined;
   /** Output only. The number of distinct policies set on all the Chrome browsers of this device. */
-  policyCount?: string | undefined;
+  policyCount?: bigint | undefined;
   /** Optional. Asset identifier as annotated by the administrator or specified during enrollment. */
   annotatedAssetId?: string | undefined;
   /** Output only. Device Os platform. */
@@ -2372,9 +2372,9 @@ export interface GoogleChromeManagementVersionsV1ChromeBrowserProfile {
   /** Output only. Chrome client side profile ID. */
   profileId?: string | undefined;
   /** Output only. Number of extensions installed on the profile. */
-  extensionCount?: string | undefined;
+  extensionCount?: bigint | undefined;
   /** Output only. Number of policies applied on the profile. */
-  policyCount?: string | undefined;
+  policyCount?: bigint | undefined;
   /** Output only. OS version of the device on which the profile exists. */
   osVersion?: string | undefined;
   /** Output only. Channel of the browser on which the profile exists. */
@@ -2401,9 +2401,9 @@ export interface GetCustomersTelemetryDevicesRequest {
 /** Information for disk volumes */
 export interface GoogleChromeManagementV1StorageInfoDiskVolume {
   /** Free storage space in bytes. */
-  storageFreeBytes?: string | undefined;
+  storageFreeBytes?: bigint | undefined;
   /** Total storage space in bytes. */
-  storageTotalBytes?: string | undefined;
+  storageTotalBytes?: bigint | undefined;
   /** Disk volume id. */
   volumeId?: string | undefined;
 }
@@ -2412,11 +2412,11 @@ export type GoogleChromeManagementV1StorageInfoDiskVolumeList =
 /** Status data for storage. * This field is telemetry information and this will change over time as the device is utilized. * Data for this field is controlled via policy: [ReportDeviceStorageStatus](https://chromeenterprise.google/policies/#ReportDeviceStorageStatus) * Data Collection Frequency: Only at Upload * Default Data Reporting Frequency: 3 hours - Policy Controlled: Yes * Cache: If the device is offline, the collected data is stored locally, and will be reported when the device is next online: No * Reported for affiliated users only: N/A * Granular permission needed: TELEMETRY_API_STORAGE_INFO */
 export interface GoogleChromeManagementV1StorageInfo {
   /** The total space for user data storage in the device in bytes. */
-  totalDiskBytes?: string | undefined;
+  totalDiskBytes?: bigint | undefined;
   /** Information for disk volumes */
   volume?: GoogleChromeManagementV1StorageInfoDiskVolumeList | undefined;
   /** The available space for user data storage in the device in bytes. */
-  availableDiskBytes?: string | undefined;
+  availableDiskBytes?: bigint | undefined;
 }
 export type GoogleChromeManagementV1OsUpdateStatusUpdateStateEnum =
   | "UPDATE_STATE_UNSPECIFIED"
@@ -2473,18 +2473,18 @@ export interface GoogleChromeManagementV1TotalMemoryEncryptionInfo {
     | GoogleChromeManagementV1TotalMemoryEncryptionInfoEncryptionStateEnum
     | undefined;
   /** The maximum number of keys that can be used for encryption. */
-  maxKeys?: string | undefined;
+  maxKeys?: bigint | undefined;
   /** The length of the encryption keys. */
-  keyLength?: string | undefined;
+  keyLength?: bigint | undefined;
 }
 /** Memory information of a device. * This field has both telemetry and device information: - `totalRamBytes` - Device information - `availableRamBytes` - Telemetry information - `totalMemoryEncryption` - Device information * Data for this field is controlled via policy: [ReportDeviceMemoryInfo](https://chromeenterprise.google/policies/#ReportDeviceMemoryInfo) * Data Collection Frequency: - `totalRamBytes` - Only at upload - `availableRamBytes` - Every 10 minutes - `totalMemoryEncryption` - at device startup * Default Data Reporting Frequency: - `totalRamBytes` - 3 hours - `availableRamBytes` - 3 hours - `totalMemoryEncryption` - at device startup - Policy Controlled: Yes * Cache: If the device is offline, the collected data is stored locally, and will be reported when the device is next online: only for `totalMemoryEncryption` * Reported for affiliated users only: N/A * Granular permission needed: TELEMETRY_API_MEMORY_INFO */
 export interface GoogleChromeManagementV1MemoryInfo {
   /** Output only. Amount of available RAM in bytes. */
-  availableRamBytes?: string | undefined;
+  availableRamBytes?: bigint | undefined;
   /** Output only. Total memory encryption info for the device. */
   totalMemoryEncryption?: GoogleChromeManagementV1TotalMemoryEncryptionInfo | undefined;
   /** Output only. Total RAM in bytes. */
-  totalRamBytes?: string | undefined;
+  totalRamBytes?: bigint | undefined;
 }
 export type GoogleChromeManagementV1HttpsLatencyRoutineDataProblemEnum =
   | "HTTPS_LATENCY_PROBLEM_UNSPECIFIED"
@@ -2517,7 +2517,7 @@ export interface GoogleChromeManagementV1BatteryInfo {
   /** Output only. Technology of the battery. Example: Li-ion */
   technology?: string | undefined;
   /** Output only. Design capacity (mAmpere-hours). */
-  designCapacity?: string | undefined;
+  designCapacity?: bigint | undefined;
   /** Output only. Designed minimum output voltage (mV) */
   designMinVoltage?: number | undefined;
   /** Output only. The date the battery was manufactured. */
@@ -2555,17 +2555,17 @@ export interface GoogleChromeManagementV1NetworkStatusReport {
   /** Output only. Network connection guid. */
   guid?: string | undefined;
   /** Output only. Wifi link quality. Value ranges from [0, 70]. 0 indicates no signal and 70 indicates a strong signal. */
-  wifiLinkQuality?: string | undefined;
+  wifiLinkQuality?: bigint | undefined;
   /** Output only. Transmission bit rate measured in Megabits per second. */
-  transmissionBitRateMbps?: string | undefined;
+  transmissionBitRateMbps?: bigint | undefined;
   /** Output only. Whether the network was detected as metered. */
   metered?: boolean | undefined;
   /** Output only. Receiving bit rate measured in Megabits per second. */
-  receivingBitRateMbps?: string | undefined;
+  receivingBitRateMbps?: bigint | undefined;
   /** Output only. Frequency the report is sampled. */
   sampleFrequency?: string | undefined;
   /** Output only. The maximum downstream bandwidth in Kilobits per second (Kbps), if reported by the network interface or connection. */
-  linkDownSpeedKbps?: string | undefined;
+  linkDownSpeedKbps?: bigint | undefined;
   /** Output only. Gateway IP address. */
   gatewayIpAddress?: string | undefined;
   /** Output only. Transmission power measured in decibels. */
@@ -2626,7 +2626,7 @@ export interface GoogleChromeManagementV1NetworkBandwidthReport {
   /** Output only. Timestamp of when the report was collected. */
   reportTime?: string | undefined;
   /** Output only. Download speed in kilobits per second. */
-  downloadSpeedKbps?: string | undefined;
+  downloadSpeedKbps?: bigint | undefined;
 }
 export type GoogleChromeManagementV1NetworkBandwidthReportList =
   Array<GoogleChromeManagementV1NetworkBandwidthReport>;
@@ -2637,7 +2637,7 @@ export interface GoogleChromeManagementV1MemoryStatusReport {
   /** Output only. Frequency the report is sampled. */
   sampleFrequency?: string | undefined;
   /** Output only. Amount of free RAM in bytes (unreliable due to Garbage Collection). */
-  systemRamFreeBytes?: string | undefined;
+  systemRamFreeBytes?: bigint | undefined;
   /** Output only. Number of page faults during this collection */
   pageFaults?: number | undefined;
 }
@@ -2661,13 +2661,13 @@ export type GoogleChromeManagementV1CpuInfoList = Array<GoogleChromeManagementV1
 /** Runtime counters retrieved from CPU. Currently the runtime counters telemetry is only supported by Intel vPro PSR on Gen 14+. */
 export interface GoogleChromeManagementV1RuntimeCountersReport {
   /** Number of times that the device has entered into the hibernation state. Currently obtained via the PSR, count from S0->S4. */
-  enterHibernationCount?: string | undefined;
+  enterHibernationCount?: bigint | undefined;
   /** Timestamp when the report was collected. */
   reportTime?: string | undefined;
   /** Number of times that the device has entered into the power-off state. Currently obtained via the PSR, count from S0->S5. */
-  enterPoweroffCount?: string | undefined;
+  enterPoweroffCount?: bigint | undefined;
   /** Number of times that the device has entered into the sleep state. Currently obtained via the PSR, count from S0->S3. */
-  enterSleepCount?: string | undefined;
+  enterSleepCount?: bigint | undefined;
   /** Total lifetime runtime. Currently always S0 runtime from Intel vPro PSR. */
   uptimeRuntimeDuration?: string | undefined;
 }
@@ -2680,13 +2680,13 @@ export interface GoogleChromeManagementV1DiskInfo {
   /** Output only. Time spent reading from disk since last boot. */
   readTimeThisSession?: string | undefined;
   /** Output only. Number of bytes written since last boot. */
-  bytesWrittenThisSession?: string | undefined;
+  bytesWrittenThisSession?: bigint | undefined;
   /** Output only. Disk model. */
   model?: string | undefined;
   /** Output only. Time spent discarding since last boot. Discarding is writing to clear blocks which are no longer in use. Supported on kernels 4.18+. */
   discardTimeThisSession?: string | undefined;
   /** Output only. Disk size. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. Disk health. */
   health?: string | undefined;
   /** Output only. Disk manufacturer. */
@@ -2698,7 +2698,7 @@ export interface GoogleChromeManagementV1DiskInfo {
   /** Output only. Counts the time the disk and queue were busy, so unlike the fields above, parallel requests are not counted multiple times. */
   ioTimeThisSession?: string | undefined;
   /** Output only. Number of bytes read since last boot. */
-  bytesReadThisSession?: string | undefined;
+  bytesReadThisSession?: bigint | undefined;
   /** Output only. Disk type: eMMC / NVMe / ATA / SCSI. */
   type?: string | undefined;
 }
@@ -2745,7 +2745,7 @@ export interface GoogleChromeManagementV1DisplayInfo {
   /** Output only. Resolution width in pixels. */
   resolutionWidth?: number | undefined;
   /** Output only. Represents the graphics card device id. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
   /** Output only. Display device name. */
   displayName?: string | undefined;
   /** Output only. EDID version. */
@@ -2816,13 +2816,13 @@ export interface GoogleChromeManagementV1BatterySampleReport {
   /** Output only. Battery charge percentage. */
   chargeRate?: number | undefined;
   /** Output only. Battery current (mA). */
-  current?: string | undefined;
+  current?: bigint | undefined;
   /** Output only. Battery voltage (millivolt). */
-  voltage?: string | undefined;
+  voltage?: bigint | undefined;
   /** Output only. The battery discharge rate measured in mW. Positive if the battery is being discharged, negative if it's being charged. */
   dischargeRate?: number | undefined;
   /** Output only. Battery remaining capacity (mAmpere-hours). */
-  remainingCapacity?: string | undefined;
+  remainingCapacity?: bigint | undefined;
 }
 export type GoogleChromeManagementV1BatterySampleReportList =
   Array<GoogleChromeManagementV1BatterySampleReport>;
@@ -2839,7 +2839,7 @@ export interface GoogleChromeManagementV1BatteryStatusReport {
   /** Output only. Sampling data for the battery sorted in a decreasing order of report_time. */
   sample?: GoogleChromeManagementV1BatterySampleReportList | undefined;
   /** Output only. Full charge capacity (mAmpere-hours). */
-  fullChargeCapacity?: string | undefined;
+  fullChargeCapacity?: bigint | undefined;
 }
 export type GoogleChromeManagementV1BatteryStatusReportList =
   Array<GoogleChromeManagementV1BatteryStatusReport>;
@@ -2864,7 +2864,7 @@ export interface GoogleChromeManagementV1TouchScreenInfo {
 /** Information of a graphics adapter (GPU). */
 export interface GoogleChromeManagementV1GraphicsAdapterInfo {
   /** Output only. Represents the graphics card device id. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
   /** Output only. Version of the GPU driver. */
   driverVersion?: string | undefined;
   /** Output only. Adapter name. Example: Mesa DRI Intel(R) UHD Graphics 620 (Kabylake GT2). */
@@ -3115,11 +3115,11 @@ export interface GetSubscriptionInfoCustomersRequest {
 /** Resource counts for a specific license type. */
 export interface GoogleChromeManagementVersionsV1LicenseCounts {
   /** Output only. Total number of licenses purchased. */
-  totalPurchasedCount?: string | undefined;
+  totalPurchasedCount?: bigint | undefined;
   /** Output only. Total number of licenses available for assignment. */
-  unassignedCount?: string | undefined;
+  unassignedCount?: bigint | undefined;
   /** Output only. Total number of licenses currently assigned to users or devices. */
-  assignedCount?: string | undefined;
+  assignedCount?: bigint | undefined;
 }
 /** Information for annually recurring subscriptions/licenses. */
 export interface GoogleChromeManagementVersionsV1AnnualSubscriptionInfo {
@@ -3131,9 +3131,9 @@ export interface GoogleChromeManagementVersionsV1AnnualSubscriptionInfo {
 /** Information for perpetual licenses. */
 export interface GoogleChromeManagementVersionsV1PerpetualLicenseInfo {
   /** Output only. Number of perpetual upgrades that were purchased but are no longer available for enrollment. These are perpetual upgrades that were enrolled to a device that has since been retired, and the upgrade cannot be transferred or re-used on a different device. Retired licenses are a subset of the Assigned total. */
-  retiredCount?: string | undefined;
+  retiredCount?: bigint | undefined;
   /** Output only. Number of standalone perpetual upgrades that were previously enrolled and later unenrolled for RMA, warranty, or repair reasons, and are only available to be reused on a same model device. Conditionally available licenses are a subset of the Assigned total. */
-  conditionallyAvailableCount?: string | undefined;
+  conditionallyAvailableCount?: bigint | undefined;
   /** Output only. License counts for the perpetual SKU. */
   counts?: GoogleChromeManagementVersionsV1LicenseCounts | undefined;
 }
@@ -3236,7 +3236,7 @@ export interface GoogleChromeManagementVersionsV1ListChromeBrowserProfilesRespon
   /** The list of profiles returned. */
   chromeBrowserProfiles?: GoogleChromeManagementVersionsV1ChromeBrowserProfileList | undefined;
   /** Total size represents an estimated number of resources returned. Not guaranteed to be accurate above 10k profiles. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
 }
 export interface ListCustomersProfilesCommandsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3259,7 +3259,7 @@ export interface GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommand
     | GoogleChromeManagementVersionsV1ChromeBrowserProfileCommandList
     | undefined;
   /** Total size represents an estimated number of resources returned. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
 }
 export interface ListCustomersTelemetryDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3480,7 +3480,7 @@ export interface GoogleChromeManagementV1TelemetryExternalDisplayData {
   /** The EDID version. */
   edidVersion?: string | undefined;
   /** The refresh rate. */
-  refreshRate?: string | undefined;
+  refreshRate?: bigint | undefined;
   /** The vertical resolution. */
   resolutionVertical?: number | undefined;
 }
@@ -3810,7 +3810,7 @@ export type GoogleChromeManagementVersionsV1ContentTransfersSummaryMetricEnum =
 /** Summary of content transfers for a given metric. */
 export interface GoogleChromeManagementVersionsV1ContentTransfersSummary {
   /** The count of the content transfers metric. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The type of content transfers metric. */
   metric?: GoogleChromeManagementVersionsV1ContentTransfersSummaryMetricEnum | undefined;
 }
@@ -3905,7 +3905,7 @@ export interface GoogleChromeManagementVersionsV1UrlVisitsSummary {
   /** The type of URL visits metric. */
   metric?: GoogleChromeManagementVersionsV1UrlVisitsSummaryMetricEnum | undefined;
   /** The count of the URL visits metric. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 /** A URL visits summary for a given breakdown dimension. */
 export interface GoogleChromeManagementVersionsV1UrlVisitsBreakdown {
@@ -5864,9 +5864,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pendingBrowserUpdateCount: S.optional(S.String),
-          recentlyEnrolledCount: S.optional(S.String),
-          noRecentActivityCount: S.optional(S.String),
+          pendingBrowserUpdateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recentlyEnrolledCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          noRecentActivityCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleChromeManagementV1CountChromeBrowsersNeedingAttentionResponse",
@@ -5894,7 +5894,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           date: S.optional(__S(64, __c2, 0)),
           browserVersion: S.optional(S.String),
         }),
@@ -5948,8 +5948,8 @@ function __c3(j: number): any {
         S.Struct({
           expired: S.optional(S.Boolean),
           aueMonth: S.optional(S.String),
-          aueYear: S.optional(S.String),
-          count: S.optional(S.String),
+          aueYear: S.optional(S.BigInt.pipe(T.BigIntString())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           model: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1DeviceAueCountReport" });
@@ -5985,11 +5985,11 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pendingUpdate: S.optional(S.String),
-          osVersionNotCompliantCount: S.optional(S.String),
-          unsupportedPolicyCount: S.optional(S.String),
-          noRecentPolicySyncCount: S.optional(S.String),
-          noRecentUserActivityCount: S.optional(S.String),
+          pendingUpdate: S.optional(S.BigInt.pipe(T.BigIntString())),
+          osVersionNotCompliantCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unsupportedPolicyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          noRecentPolicySyncCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          noRecentUserActivityCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleChromeManagementV1CountChromeDevicesThatNeedAttentionResponse",
@@ -6016,7 +6016,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1DeviceHardwareCountReport" });
@@ -6069,7 +6069,7 @@ function __c7(j: number): any {
         S.Struct({
           channel: S.optional(S.String),
           version: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           deviceOsVersion: S.optional(S.String),
           system: S.optional(S.String),
         }),
@@ -6128,9 +6128,9 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreportedBootTypeCount: S.optional(S.String),
-          devBootTypeCount: S.optional(S.String),
-          verifiedBootTypeCount: S.optional(S.String),
+          unreportedBootTypeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          devBootTypeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          verifiedBootTypeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1CountDevicesPerBootTypeResponse" });
   }
@@ -6156,14 +6156,14 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stableChannelCount: S.optional(S.String),
-          unsupportedChannelCount: S.optional(S.String),
-          devChannelCount: S.optional(S.String),
-          betaChannelCount: S.optional(S.String),
-          ltcChannelCount: S.optional(S.String),
-          ltsChannelCount: S.optional(S.String),
-          unreportedChannelCount: S.optional(S.String),
-          canaryChannelCount: S.optional(S.String),
+          stableChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unsupportedChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          devChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          betaChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ltcChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ltsChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unreportedChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          canaryChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1CountDevicesPerReleaseChannelResponse" });
   }
@@ -6192,13 +6192,13 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           homepageUri: S.optional(S.String),
-          browserDeviceCount: S.optional(S.String),
+          browserDeviceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           appType: S.optional(S.String),
-          profileCount: S.optional(S.String),
+          profileCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           permissions: S.optional(__S(384, __c12, 0)),
           appInstallType: S.optional(S.String),
           appSource: S.optional(S.String),
-          osUserCount: S.optional(S.String),
+          osUserCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           riskAssessment: S.optional(__S(419, __c13, 3)),
           disabled: S.optional(S.Boolean),
@@ -6277,11 +6277,11 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           printerModel: S.optional(S.String),
-          userCount: S.optional(S.String),
+          userCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           printer: S.optional(S.String),
-          deviceCount: S.optional(S.String),
+          deviceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           printerId: S.optional(S.String),
-          jobCount: S.optional(S.String),
+          jobCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1PrinterReport" });
     case 2:
@@ -6289,7 +6289,7 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
           printerReports: S.optional(__S(450, __c14, 2)),
         }),
@@ -6319,11 +6319,11 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          printerCount: S.optional(S.String),
+          printerCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           userEmail: S.optional(S.String),
-          deviceCount: S.optional(S.String),
+          deviceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           userId: S.optional(S.String),
-          jobCount: S.optional(S.String),
+          jobCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1UserPrintReport" });
     case 2:
@@ -6332,7 +6332,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userPrintReports: S.optional(__S(482, __c15, 2)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1CountPrintJobsByUserResponse" });
@@ -6811,7 +6811,7 @@ function __c33(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
           printJobs: S.optional(__S(1058, __c33, 2)),
         }),
@@ -7017,7 +7017,7 @@ function __c38(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           saasUsageBrowsers: S.optional(__S(1218, __c38, 2)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1FindSaasUsageBrowsersResponse" });
   }
@@ -7044,7 +7044,7 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contentTransferCount: S.optional(S.String),
+          contentTransferCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1SaasUsageReportContentTransferDetails" });
     case 2:
@@ -7058,12 +7058,12 @@ function __c39(j: number): any {
           contentTransferDetails: S.optional(__S(1249, __c39, 1)),
           domains: S.optional(__S(384, __c12, 0)),
           encryptionProtocols: S.optional(__S(384, __c12, 0)),
-          visitsCount: S.optional(S.String),
+          visitsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           headquarters: S.optional(S.String),
-          distinctBrowsersCount: S.optional(S.String),
+          distinctBrowsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           foundedYear: S.optional(S.Number),
           category: S.optional(S.String),
-          distinctUsersCount: S.optional(S.String),
+          distinctUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           organization: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1SaasUsageReport" });
@@ -7074,7 +7074,7 @@ function __c39(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           saasReports: S.optional(__S(1251, __c39, 3)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1FindSaasUsageReportsResponse" });
   }
@@ -7116,7 +7116,7 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           profileReports: S.optional(__S(1282, __c40, 2)),
           nextPageToken: S.optional(S.String),
         }),
@@ -7183,7 +7183,7 @@ function __c42(j: number): any {
           siteAccess: S.optional(__S(1348, __c42, 4)),
           isKioskOnly: S.optional(S.Boolean),
           googleOwned: S.optional(S.Boolean),
-          manifestVersion: S.optional(S.String),
+          manifestVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           minUserCount: S.optional(S.Number),
           riskAssessment: S.optional(__S(419, __c13, 3)),
           permissions: S.optional(__S(1350, __c42, 6)),
@@ -7206,7 +7206,7 @@ function __c42(j: number): any {
           iconUri: S.optional(S.String),
           chromeAppInfo: S.optional(__S(1351, __c42, 7)),
           privacyPolicyUri: S.optional(S.String),
-          reviewNumber: S.optional(S.String),
+          reviewNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           publisher: S.optional(S.String),
           serviceError: S.optional(__S(1377, __c43, 1)),
           appId: S.optional(S.String),
@@ -7515,11 +7515,11 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           extensions: S.optional(__S(1647, __c51, 15)),
-          safeBrowsingWarningsClickThroughs: S.optional(S.String),
+          safeBrowsingWarningsClickThroughs: S.optional(S.BigInt.pipe(T.BigIntString())),
           profileName: S.optional(S.String),
           extensionPolicies: S.optional(__S(1641, __c51, 9)),
           lastPolicyFetchTime: S.optional(S.String),
-          safeBrowsingWarnings: S.optional(S.String),
+          safeBrowsingWarnings: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastStatusReportTime: S.optional(S.String),
           userPolicies: S.optional(__S(1639, __c51, 7)),
           safeBrowsingWarningsResetTime: S.optional(S.String),
@@ -7553,7 +7553,7 @@ function __c51(j: number): any {
           osVersion: S.optional(S.String),
           serialNumber: S.optional(S.String),
           deviceIdentifiersHistory: S.optional(__S(1637, __c51, 5)),
-          extensionCount: S.optional(S.String),
+          extensionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastRegistrationTime: S.optional(S.String),
           lastStatusReportTime: S.optional(S.String),
           annotatedNotes: S.optional(S.String),
@@ -7570,7 +7570,7 @@ function __c51(j: number): any {
           virtualDeviceId: S.optional(S.String),
           attestationCredential: S.optional(__S(1600, __c50, 0)),
           browserVersions: S.optional(__S(384, __c12, 0)),
-          policyCount: S.optional(S.String),
+          policyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           annotatedAssetId: S.optional(S.String),
           osPlatform: S.optional(S.String),
           lastActivityTime: S.optional(S.String),
@@ -7729,8 +7729,8 @@ function __c55(j: number): any {
           attestationCredential: S.optional(__S(1600, __c50, 0)),
           displayName: S.optional(S.String),
           profileId: S.optional(S.String),
-          extensionCount: S.optional(S.String),
-          policyCount: S.optional(S.String),
+          extensionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          policyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           osVersion: S.optional(S.String),
           browserChannel: S.optional(S.String),
           supportsFcmNotifications: S.optional(S.Boolean),
@@ -7825,7 +7825,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reportTime: S.optional(S.String),
-          downloadSpeedKbps: S.optional(S.String),
+          downloadSpeedKbps: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1NetworkBandwidthReport" });
     case 1:
@@ -7880,8 +7880,8 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          storageFreeBytes: S.optional(S.String),
-          storageTotalBytes: S.optional(S.String),
+          storageFreeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          storageTotalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           volumeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1StorageInfoDiskVolume" });
@@ -7890,9 +7890,9 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalDiskBytes: S.optional(S.String),
+          totalDiskBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           volume: S.optional(__S(1985, __c62, 1)),
-          availableDiskBytes: S.optional(S.String),
+          availableDiskBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1StorageInfo" });
     case 3:
@@ -7923,16 +7923,16 @@ function __c62(j: number): any {
         S.Struct({
           encryptionAlgorithm: S.optional(S.String),
           encryptionState: S.optional(S.String),
-          maxKeys: S.optional(S.String),
-          keyLength: S.optional(S.String),
+          maxKeys: S.optional(S.BigInt.pipe(T.BigIntString())),
+          keyLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1TotalMemoryEncryptionInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          availableRamBytes: S.optional(S.String),
+          availableRamBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           totalMemoryEncryption: S.optional(__S(1991, __c62, 7)),
-          totalRamBytes: S.optional(S.String),
+          totalRamBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1MemoryInfo" });
     case 9:
@@ -7950,7 +7950,7 @@ function __c62(j: number): any {
           manufacturer: S.optional(S.String),
           serialNumber: S.optional(S.String),
           technology: S.optional(S.String),
-          designCapacity: S.optional(S.String),
+          designCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
           designMinVoltage: S.optional(S.Number),
           manufactureDate: S.optional(__S(64, __c2, 0)),
         }),
@@ -7967,12 +7967,12 @@ function __c62(j: number): any {
           wifiPowerManagementEnabled: S.optional(S.Boolean),
           reportTime: S.optional(S.String),
           guid: S.optional(S.String),
-          wifiLinkQuality: S.optional(S.String),
-          transmissionBitRateMbps: S.optional(S.String),
+          wifiLinkQuality: S.optional(S.BigInt.pipe(T.BigIntString())),
+          transmissionBitRateMbps: S.optional(S.BigInt.pipe(T.BigIntString())),
           metered: S.optional(S.Boolean),
-          receivingBitRateMbps: S.optional(S.String),
+          receivingBitRateMbps: S.optional(S.BigInt.pipe(T.BigIntString())),
           sampleFrequency: S.optional(S.String),
-          linkDownSpeedKbps: S.optional(S.String),
+          linkDownSpeedKbps: S.optional(S.BigInt.pipe(T.BigIntString())),
           gatewayIpAddress: S.optional(S.String),
           transmissionPowerDbm: S.optional(S.Number),
           lanIpAddress: S.optional(S.String),
@@ -8015,7 +8015,7 @@ function __c62(j: number): any {
         S.Struct({
           reportTime: S.optional(S.String),
           sampleFrequency: S.optional(S.String),
-          systemRamFreeBytes: S.optional(S.String),
+          systemRamFreeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageFaults: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1MemoryStatusReport" });
@@ -8036,10 +8036,10 @@ function __c62(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          enterHibernationCount: S.optional(S.String),
+          enterHibernationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           reportTime: S.optional(S.String),
-          enterPoweroffCount: S.optional(S.String),
-          enterSleepCount: S.optional(S.String),
+          enterPoweroffCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          enterSleepCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           uptimeRuntimeDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1RuntimeCountersReport" });
@@ -8050,16 +8050,16 @@ function __c62(j: number): any {
         S.Struct({
           volumeIds: S.optional(__S(384, __c12, 0)),
           readTimeThisSession: S.optional(S.String),
-          bytesWrittenThisSession: S.optional(S.String),
+          bytesWrittenThisSession: S.optional(S.BigInt.pipe(T.BigIntString())),
           model: S.optional(S.String),
           discardTimeThisSession: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           health: S.optional(S.String),
           manufacturer: S.optional(S.String),
           writeTimeThisSession: S.optional(S.String),
           serialNumber: S.optional(S.String),
           ioTimeThisSession: S.optional(S.String),
-          bytesReadThisSession: S.optional(S.String),
+          bytesReadThisSession: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1DiskInfo" });
@@ -8105,7 +8105,7 @@ function __c63(j: number): any {
           serialNumber: S.optional(S.Number),
           resolutionHeight: S.optional(S.Number),
           resolutionWidth: S.optional(S.Number),
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           edidVersion: S.optional(S.String),
           isInternal: S.optional(S.Boolean),
@@ -8129,10 +8129,10 @@ function __c63(j: number): any {
           temperature: S.optional(S.Number),
           status: S.optional(S.String),
           chargeRate: S.optional(S.Number),
-          current: S.optional(S.String),
-          voltage: S.optional(S.String),
+          current: S.optional(S.BigInt.pipe(T.BigIntString())),
+          voltage: S.optional(S.BigInt.pipe(T.BigIntString())),
           dischargeRate: S.optional(S.Number),
-          remainingCapacity: S.optional(S.String),
+          remainingCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1BatterySampleReport" });
     case 7:
@@ -8145,7 +8145,7 @@ function __c63(j: number): any {
           cycleCount: S.optional(S.Number),
           batteryHealth: S.optional(S.String),
           sample: S.optional(__S(2023, __c63, 7)),
-          fullChargeCapacity: S.optional(S.String),
+          fullChargeCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1BatteryStatusReport" });
     case 9:
@@ -8170,7 +8170,7 @@ function __c63(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           driverVersion: S.optional(S.String),
           adapter: S.optional(S.String),
         }),
@@ -8340,9 +8340,9 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalPurchasedCount: S.optional(S.String),
-          unassignedCount: S.optional(S.String),
-          assignedCount: S.optional(S.String),
+          totalPurchasedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          unassignedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assignedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementVersionsV1LicenseCounts" });
     case 2:
@@ -8355,8 +8355,8 @@ function __c67(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          retiredCount: S.optional(S.String),
-          conditionallyAvailableCount: S.optional(S.String),
+          retiredCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conditionallyAvailableCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           counts: S.optional(__S(2145, __c67, 1)),
         }),
       ).annotate({ identifier: "GoogleChromeManagementVersionsV1PerpetualLicenseInfo" });
@@ -8484,7 +8484,7 @@ function __c71(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           chromeBrowserProfiles: S.optional(__S(2273, __c71, 1)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleChromeManagementVersionsV1ListChromeBrowserProfilesResponse",
@@ -8515,7 +8515,7 @@ function __c72(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           chromeBrowserProfileCommands: S.optional(__S(2305, __c72, 1)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse",
@@ -8657,7 +8657,7 @@ function __c76(j: number): any {
           serialNumber: S.optional(S.Number),
           resolutionHorizontal: S.optional(S.Number),
           edidVersion: S.optional(S.String),
-          refreshRate: S.optional(S.String),
+          refreshRate: S.optional(S.BigInt.pipe(T.BigIntString())),
           resolutionVertical: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1TelemetryExternalDisplayData" });
@@ -8979,7 +8979,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           metric: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChromeManagementVersionsV1ContentTransfersSummary" });
@@ -9089,7 +9089,7 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metric: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementVersionsV1UrlVisitsSummary" });
   }
@@ -9240,8 +9240,8 @@ function __c95(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sevenDaysCount: S.optional(S.String),
-          thirtyDaysCount: S.optional(S.String),
+          sevenDaysCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          thirtyDaysCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1CountActiveDevicesResponse" });
   }
@@ -9274,7 +9274,7 @@ function __c96(j: number): any {
           appId: S.optional(S.String),
           displayName: S.optional(S.String),
           iconUri: S.optional(S.String),
-          requestCount: S.optional(S.String),
+          requestCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleChromeManagementV1ChromeAppRequest" });
     case 2:

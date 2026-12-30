@@ -218,10 +218,11 @@ export interface Operation {
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
 }
+export type LongList = Array<bigint>;
 /** Used to specify integer faceting options. */
 export interface IntegerFacetingOptions {
   /** Buckets for given integer values should be in strictly ascending order. For example, if values supplied are (1,5,10,100), the following facet buckets will be formed {<1, [1,5), [5-10), [10-100), >=100}. */
-  integerBuckets?: StringList | undefined;
+  integerBuckets?: LongList | undefined;
 }
 /** Specifies operators to return facet results for. There will be one FacetResult for every source_name/object_type/operator_name combination. */
 export interface FacetOptions {
@@ -282,7 +283,7 @@ export interface Cloudsearch_Date {
 export interface Value {
   dateValue?: Cloudsearch_Date | undefined;
   doubleValue?: number | undefined;
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
   booleanValue?: boolean | undefined;
   stringValue?: string | undefined;
   timestampValue?: string | undefined;
@@ -571,7 +572,9 @@ export interface TimestampValues {
   values?: StringList | undefined;
 }
 /** List of integer values. */
-export type IntegerValues = TimestampValues;
+export interface IntegerValues {
+  values?: LongList | undefined;
+}
 /** List of html values. */
 export interface HtmlValues {
   /** The maximum allowable length for html values is 2048 characters. */
@@ -606,7 +609,7 @@ export interface TextValues {
 export interface NamedProperty {
   timestampValues?: TimestampValues | undefined;
   booleanValue?: boolean | undefined;
-  integerValues?: TimestampValues | undefined;
+  integerValues?: IntegerValues | undefined;
   htmlValues?: HtmlValues | undefined;
   objectValues?: ObjectValues | undefined;
   /** The name of the property. This name should correspond to the name of the property that was registered for object definition in the schema. The maximum allowable length for this property is 256 characters. */
@@ -736,9 +739,9 @@ export interface ItemCountByStatus {
   /** Status of the items. */
   statusCode?: ItemCountByStatusStatusCodeEnum | undefined;
   /** Number of items matching the status code for which billing is done. This excludes virtual container items from the total count. This count would not be applicable for items with ERROR or NEW_ITEM status code. */
-  indexedItemsCount?: string | undefined;
+  indexedItemsCount?: bigint | undefined;
   /** Number of items matching the status code. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type ItemCountByStatusList = Array<ItemCountByStatus>;
 /** Aggregation of items by status code as of the specified date. */
@@ -753,7 +756,7 @@ export interface GetCustomerIndexStatsResponse {
   /** Summary of indexed item counts, one for each day in the requested range. */
   stats?: CustomerIndexStatsList | undefined;
   /** Average item count for the given date range for which billing is done. */
-  averageIndexedItemCount?: string | undefined;
+  averageIndexedItemCount?: bigint | undefined;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -780,7 +783,7 @@ export interface GetQueryStatsRequest {
 export interface QueryCountByStatus {
   /** This represents the http status code. */
   statusCode?: number | undefined;
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type QueryCountByStatusList = Array<QueryCountByStatus>;
 export interface CustomerQueryStats {
@@ -791,7 +794,7 @@ export interface CustomerQueryStats {
 export type CustomerQueryStatsList = Array<CustomerQueryStats>;
 export interface GetCustomerQueryStatsResponse {
   /** Total successful query count (status code 200) for the given date range. */
-  totalQueryCount?: string | undefined;
+  totalQueryCount?: bigint | undefined;
   stats?: CustomerQueryStatsList | undefined;
 }
 export interface GetSchemaIndexingDatasourcesRequest {
@@ -833,11 +836,11 @@ export interface IntegerPropertyOptions {
   /** If set, describes how the integer should be used as a search operator. */
   operatorOptions?: IntegerOperatorOptions | undefined;
   /** The minimum value of the property. The minimum and maximum values for the property are used to rank results according to the ordered ranking. Indexing requests with values less than the minimum are accepted and ranked with the same weight as items indexed with the minimum value. */
-  minimumValue?: string | undefined;
+  minimumValue?: bigint | undefined;
   /** Used to specify the ordered ranking for the integer. Can only be used if isRepeatable is false. */
   orderedRanking?: IntegerPropertyOptionsOrderedRankingEnum | (string & {}) | undefined;
   /** The maximum value of the property. The minimum and maximum values for the property are used to rank results according to the ordered ranking. Indexing requests with values greater than the maximum are accepted and ranked with the same weight as items indexed with the maximum value. */
-  maximumValue?: string | undefined;
+  maximumValue?: bigint | undefined;
 }
 /** Used to provide a search operator for html properties. This is optional. Search operators let users restrict the query to specific fields relevant to the type of item being searched. */
 export interface HtmlOperatorOptions {
@@ -1037,7 +1040,7 @@ export interface GetSearchapplicationStatsRequest {
 /** Search application stats for a customer for the given date. */
 export interface CustomerSearchApplicationStats {
   /** The count of search applications for the date. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The date for which search application stats were calculated. */
   date?: Cloudsearch_Date | undefined;
 }
@@ -1045,7 +1048,7 @@ export type CustomerSearchApplicationStatsList = Array<CustomerSearchApplication
 /** Response format for search application stats for a customer. */
 export interface GetCustomerSearchApplicationStatsResponse {
   /** Average search application count for the given date range. */
-  averageSearchApplicationCount?: string | undefined;
+  averageSearchApplicationCount?: bigint | undefined;
   /** Search application stats by date. */
   stats?: CustomerSearchApplicationStatsList | undefined;
 }
@@ -1069,7 +1072,7 @@ export interface CustomerSessionStats {
   /** The date for which session stats were calculated. Stats are calculated on the following day, close to midnight PST, and then returned. */
   date?: Cloudsearch_Date | undefined;
   /** The count of search sessions on the day */
-  searchSessionsCount?: string | undefined;
+  searchSessionsCount?: bigint | undefined;
 }
 export type CustomerSessionStatsList = Array<CustomerSessionStats>;
 export interface GetCustomerSessionStatsResponse {
@@ -1121,7 +1124,7 @@ export interface GetDataSourceIndexStatsResponse {
   /** Summary of indexed item counts, one for each day in the requested range. */
   stats?: DataSourceIndexStatsList | undefined;
   /** Average item count for the given date range for which billing is done. */
-  averageIndexedItemCount?: string | undefined;
+  averageIndexedItemCount?: bigint | undefined;
 }
 export interface GetStatsQuerySearchapplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1147,7 +1150,7 @@ export type SearchApplicationQueryStatsList = Array<CustomerQueryStats>;
 /** Response format for getting query stats for a search application between given dates. */
 export interface GetSearchApplicationQueryStatsResponse {
   /** Total successful query count (status code 200) for the given date range. */
-  totalQueryCount?: string | undefined;
+  totalQueryCount?: bigint | undefined;
   /** Query stats per date for a search application. */
   stats?: SearchApplicationQueryStatsList | undefined;
 }
@@ -1194,13 +1197,13 @@ export interface GetStatsUserSearchapplicationsRequest {
 }
 export interface SearchApplicationUserStats {
   /** The count of unique active users in the past thirty days */
-  thirtyDaysActiveUsersCount?: string | undefined;
+  thirtyDaysActiveUsersCount?: bigint | undefined;
   /** The count of unique active users in the past seven days */
-  sevenDaysActiveUsersCount?: string | undefined;
+  sevenDaysActiveUsersCount?: bigint | undefined;
   /** The date for which session stats were calculated. Stats calculated on the next day close to midnight are returned. */
   date?: Cloudsearch_Date | undefined;
   /** The count of unique active users in the past one day */
-  oneDayActiveUsersCount?: string | undefined;
+  oneDayActiveUsersCount?: bigint | undefined;
 }
 export type SearchApplicationUserStatsList = Array<SearchApplicationUserStats>;
 export interface GetSearchApplicationUserStatsResponse {
@@ -1226,11 +1229,11 @@ export interface CustomerUserStats {
   /** The date for which session stats were calculated. Stats calculated on the next day close to midnight are returned. */
   date?: Cloudsearch_Date | undefined;
   /** The count of unique active users in the past thirty days */
-  thirtyDaysActiveUsersCount?: string | undefined;
+  thirtyDaysActiveUsersCount?: bigint | undefined;
   /** The count of unique active users in the past seven days */
-  sevenDaysActiveUsersCount?: string | undefined;
+  sevenDaysActiveUsersCount?: bigint | undefined;
   /** The count of unique active users in the past one day */
-  oneDayActiveUsersCount?: string | undefined;
+  oneDayActiveUsersCount?: bigint | undefined;
 }
 export type CustomerUserStatsList = Array<CustomerUserStats>;
 export interface GetCustomerUserStatsResponse {
@@ -1737,9 +1740,9 @@ export interface SourceResultCount {
   /** Whether there are more search results for this source. */
   hasMoreResults?: boolean | undefined;
   /** The estimated result count for this source. */
-  resultCountEstimate?: string | undefined;
+  resultCountEstimate?: bigint | undefined;
   /** The exact result count for this source. */
-  resultCountExact?: string | undefined;
+  resultCountExact?: bigint | undefined;
   /** The source the result count information is associated with. */
   source?: Source | undefined;
 }
@@ -1756,7 +1759,7 @@ export type QueryInterpretationReasonEnum =
 export type QueryInterpretationInterpretationTypeEnum = "NONE" | "BLEND" | "REPLACE";
 export interface QueryInterpretation {
   /** The estimated number of results returned by the interpreted query. */
-  interpretedQueryEstimatedResultCount?: string | undefined;
+  interpretedQueryEstimatedResultCount?: bigint | undefined;
   /** The actual number of results returned by the interpreted query. */
   interpretedQueryActualResultCount?: number | undefined;
   /** The interpretation of the query used in search. For example, queries with natural language intent like "email from john" will be interpreted as "from:john source:mail". This field will not be filled when the reason is NOT_ENOUGH_RESULTS_FOUND_FOR_USER_QUERY. */
@@ -1909,13 +1912,13 @@ export interface SearchResponse {
   /** Suggested spelling for the query. */
   spellResults?: SpellResultList | undefined;
   /** The estimated result count for this query. */
-  resultCountEstimate?: string | undefined;
+  resultCountEstimate?: bigint | undefined;
   /** Error information about the response. */
   errorInfo?: ErrorInfo | undefined;
   /** Expanded result count information. */
   resultCounts?: ResultCounts | undefined;
   /** The exact result count for this query. */
-  resultCountExact?: string | undefined;
+  resultCountExact?: bigint | undefined;
   /** Query interpretation result for user query. Empty if query interpretation is disabled. */
   queryInterpretation?: QueryInterpretation | undefined;
   /** Results from a search query. */
@@ -2141,7 +2144,7 @@ export const deleteIndexingDatasourcesItems: API.OperationMethod<
   DeleteIndexingDatasourcesItemsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<DeleteIndexingDatasourcesItemsRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<DeleteIndexingDatasourcesItemsRequest>,
   output: __S(2019, __c63, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -2165,7 +2168,7 @@ export const deleteQueueItemsIndexingDatasourcesItems: API.OperationMethod<
   DeleteQueueItemsIndexingDatasourcesItemsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2305, __c72, 1) as any as S.Schema<DeleteQueueItemsIndexingDatasourcesItemsRequest>,
+  input: __S(2337, __c73, 1) as any as S.Schema<DeleteQueueItemsIndexingDatasourcesItemsRequest>,
   output: __S(2019, __c63, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -2430,7 +2433,7 @@ export const getSettingsSearchapplications: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetSettingsSearchapplicationsRequest>,
-  output: __S(2246, __c70, 6) as any as S.Schema<SearchApplication>,
+  output: __S(2278, __c71, 6) as any as S.Schema<SearchApplication>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3334,7 +3337,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hash: S.optional(S.String),
-          object: S.optional(__S(235, __c7, 11)),
+          object: S.optional(__S(236, __c7, 12)),
         }),
       ).annotate({ identifier: "ItemStructuredData" });
     case 8:
@@ -3409,50 +3412,56 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "TimestampValues" });
     case 3:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(235, __c7, 11)));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(227, __c7, 3)),
+          values: S.optional(__S(2112, __c66, 0)),
+        }),
+      ).annotate({ identifier: "IntegerValues" });
+    case 4:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(236, __c7, 12)));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(228, __c7, 4)),
         }),
       ).annotate({ identifier: "ObjectValues" });
-    case 5:
-      return S.Array(S.Number);
     case 6:
+      return S.Array(S.Number);
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(229, __c7, 5)),
+          values: S.optional(__S(230, __c7, 6)),
         }),
       ).annotate({ identifier: "DoubleValues" });
-    case 7:
-      return S.Array(__S(2080, __c65, 0));
     case 8:
+      return S.Array(__S(2080, __c65, 0));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(231, __c7, 7)),
+          values: S.optional(__S(232, __c7, 8)),
         }),
       ).annotate({ identifier: "DateValues" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           timestampValues: S.optional(__S(226, __c7, 2)),
           booleanValue: S.optional(S.Boolean),
-          integerValues: S.optional(__S(226, __c7, 2)),
+          integerValues: S.optional(__S(227, __c7, 3)),
           htmlValues: S.optional(__S(226, __c7, 2)),
-          objectValues: S.optional(__S(228, __c7, 4)),
+          objectValues: S.optional(__S(229, __c7, 5)),
           name: S.optional(S.String),
-          doubleValues: S.optional(__S(230, __c7, 6)),
+          doubleValues: S.optional(__S(231, __c7, 7)),
           enumValues: S.optional(__S(226, __c7, 2)),
-          dateValues: S.optional(__S(232, __c7, 8)),
+          dateValues: S.optional(__S(233, __c7, 9)),
           textValues: S.optional(__S(226, __c7, 2)),
         }),
       ).annotate({ identifier: "NamedProperty" });
-    case 10:
-      return S.Array(__S(233, __c7, 9));
     case 11:
+      return S.Array(__S(234, __c7, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(234, __c7, 10)),
+          properties: S.optional(__S(235, __c7, 11)),
         }),
       ).annotate({ identifier: "StructuredDataObject" });
   }
@@ -3500,7 +3509,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stats: S.optional(__S(290, __c9, 2)),
-          averageIndexedItemCount: S.optional(S.String),
+          averageIndexedItemCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetCustomerIndexStatsResponse" });
   }
@@ -3511,8 +3520,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.String),
-          indexedItemsCount: S.optional(S.String),
-          count: S.optional(S.String),
+          indexedItemsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ItemCountByStatus" });
     case 1:
@@ -3564,7 +3573,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.Number),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QueryCountByStatus" });
     case 1:
@@ -3581,7 +3590,7 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          totalQueryCount: S.optional(S.String),
+          totalQueryCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           stats: S.optional(__S(419, __c13, 3)),
         }),
       ).annotate({ identifier: "GetCustomerQueryStatsResponse" });
@@ -3632,11 +3641,11 @@ function __c15(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          integerFacetingOptions: S.optional(__S(2112, __c66, 0)),
+          integerFacetingOptions: S.optional(__S(2144, __c67, 0)),
           operatorOptions: S.optional(__S(482, __c15, 2)),
-          minimumValue: S.optional(S.String),
+          minimumValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           orderedRanking: S.optional(S.String),
-          maximumValue: S.optional(S.String),
+          maximumValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IntegerPropertyOptions" });
     case 4:
@@ -3825,7 +3834,7 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           date: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "CustomerSearchApplicationStats" });
@@ -3834,7 +3843,7 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          averageSearchApplicationCount: S.optional(S.String),
+          averageSearchApplicationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           stats: S.optional(__S(514, __c16, 2)),
         }),
       ).annotate({ identifier: "GetCustomerSearchApplicationStatsResponse" });
@@ -3868,7 +3877,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.optional(__S(2080, __c65, 0)),
-          searchSessionsCount: S.optional(S.String),
+          searchSessionsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CustomerSessionStats" });
     case 1:
@@ -3951,7 +3960,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stats: S.optional(__S(674, __c21, 2)),
-          averageIndexedItemCount: S.optional(S.String),
+          averageIndexedItemCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetDataSourceIndexStatsResponse" });
   }
@@ -4026,10 +4035,10 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          thirtyDaysActiveUsersCount: S.optional(S.String),
-          sevenDaysActiveUsersCount: S.optional(S.String),
+          thirtyDaysActiveUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sevenDaysActiveUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           date: S.optional(__S(2080, __c65, 0)),
-          oneDayActiveUsersCount: S.optional(S.String),
+          oneDayActiveUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SearchApplicationUserStats" });
     case 2:
@@ -4066,9 +4075,9 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.optional(__S(2080, __c65, 0)),
-          thirtyDaysActiveUsersCount: S.optional(S.String),
-          sevenDaysActiveUsersCount: S.optional(S.String),
-          oneDayActiveUsersCount: S.optional(S.String),
+          thirtyDaysActiveUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sevenDaysActiveUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          oneDayActiveUsersCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CustomerUserStats" });
     case 2:
@@ -4095,7 +4104,7 @@ function __c26(j: number): any {
           mode: S.optional(S.String),
           connectorName: S.optional(S.String),
           item: S.optional(__S(207, __c6, 15)),
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           indexItemOptions: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "IndexItemRequest" });
@@ -4340,7 +4349,7 @@ function __c36(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(2144, __c67, 0)),
+          source: S.optional(__S(2176, __c68, 0)),
           shortName: S.optional(S.String),
           operators: S.optional(__S(1154, __c36, 2)),
           displayName: S.optional(S.String),
@@ -4403,7 +4412,7 @@ function __c38(j: number): any {
         ),
       ).annotate({ identifier: "ListSettingsSearchapplicationsRequest" });
     case 1:
-      return S.Array(__S(2246, __c70, 6));
+      return S.Array(__S(2278, __c71, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4440,7 +4449,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2246, __c70, 6),
+          __S(2278, __c71, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4464,7 +4473,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number),
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           connectorName: S.optional(S.String),
           queue: S.optional(S.String),
           statusCodes: S.optional(__S(1312, __c41, 0)),
@@ -4511,7 +4520,7 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           item: S.optional(__S(1344, __c42, 0)),
           connectorName: S.optional(S.String),
         }),
@@ -4578,7 +4587,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           searchApplicationId: S.optional(S.String),
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           countryCode: S.optional(S.String),
           clientDisplayLanguageCode: S.optional(S.String),
           languageCode: S.optional(S.String),
@@ -4593,7 +4602,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "ResetSearchApplicationRequest" });
     case 1:
@@ -4621,7 +4630,7 @@ function __c46(j: number): any {
         S.Struct({
           viewUrl: S.optional(S.String),
           pageToken: S.optional(S.String),
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "SearchItemsByViewUrlRequest" });
     case 1:
@@ -4667,10 +4676,10 @@ function __c47(j: number): any {
           queryInterpretationOptions: S.optional(__S(1504, __c47, 0)),
           pageSize: S.optional(S.Number),
           contextAttributes: S.optional(__S(225, __c7, 1)),
-          facetOptions: S.optional(__S(2209, __c69, 1)),
-          dataSourceRestrictions: S.optional(__S(2184, __c68, 8)),
+          facetOptions: S.optional(__S(2241, __c70, 1)),
+          dataSourceRestrictions: S.optional(__S(2216, __c69, 8)),
           start: S.optional(S.Number),
-          sortOptions: S.optional(__S(2210, __c69, 2)),
+          sortOptions: S.optional(__S(2242, __c70, 2)),
         }),
       ).annotate({ identifier: "SearchRequest" });
     case 2:
@@ -4691,9 +4700,9 @@ function __c47(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(2180, __c68, 4)),
+          filter: S.optional(__S(2212, __c69, 4)),
           percentage: S.optional(S.Number),
-          value: S.optional(__S(2178, __c68, 2)),
+          value: S.optional(__S(2210, __c69, 2)),
           count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FacetBucket" });
@@ -4730,7 +4739,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errorMessage: S.optional(S.String),
-          source: S.optional(__S(2144, __c67, 0)),
+          source: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ErrorMessage" });
     case 11:
@@ -4745,9 +4754,9 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hasMoreResults: S.optional(S.Boolean),
-          resultCountEstimate: S.optional(S.String),
-          resultCountExact: S.optional(S.String),
-          source: S.optional(__S(2144, __c67, 0)),
+          resultCountEstimate: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resultCountExact: S.optional(S.BigInt.pipe(T.BigIntString())),
+          source: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "SourceResultCount" });
     case 14:
@@ -4761,7 +4770,7 @@ function __c47(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          interpretedQueryEstimatedResultCount: S.optional(S.String),
+          interpretedQueryEstimatedResultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           interpretedQueryActualResultCount: S.optional(S.Number),
           interpretedQuery: S.optional(S.String),
           reason: S.optional(S.String),
@@ -4795,7 +4804,7 @@ function __c47(j: number): any {
         S.Struct({
           operatorName: S.optional(S.String),
           label: S.optional(S.String),
-          property: S.optional(__S(233, __c7, 9)),
+          property: S.optional(__S(234, __c7, 10)),
         }),
       ).annotate({ identifier: "ResultDisplayField" });
     case 22:
@@ -4818,7 +4827,7 @@ function __c47(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(2144, __c67, 0)),
+          source: S.optional(__S(2176, __c68, 0)),
           thumbnailUrl: S.optional(S.String),
           updateTime: S.optional(S.String),
           displayOptions: S.optional(__S(1529, __c47, 25)),
@@ -4826,7 +4835,7 @@ function __c47(j: number): any {
           mimeType: S.optional(S.String),
           owner: S.optional(__S(1544, __c48, 8)),
           createTime: S.optional(S.String),
-          fields: S.optional(__S(234, __c7, 10)),
+          fields: S.optional(__S(235, __c7, 11)),
         }),
       ).annotate({ identifier: "Metadata" });
     case 27:
@@ -4850,10 +4859,10 @@ function __c47(j: number): any {
           hasMoreResults: S.optional(S.Boolean),
           facetResults: S.optional(__S(1510, __c47, 6)),
           spellResults: S.optional(__S(1513, __c47, 9)),
-          resultCountEstimate: S.optional(S.String),
+          resultCountEstimate: S.optional(S.BigInt.pipe(T.BigIntString())),
           errorInfo: S.optional(__S(1516, __c47, 12)),
           resultCounts: S.optional(__S(1519, __c47, 15)),
-          resultCountExact: S.optional(S.String),
+          resultCountExact: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryInterpretation: S.optional(__S(1520, __c47, 16)),
           results: S.optional(__S(1532, __c47, 28)),
           structuredResults: S.optional(__S(1533, __c47, 29)),
@@ -4927,7 +4936,7 @@ function __c49(j: number): any {
         S.Struct({
           requestOptions: S.optional(__S(1408, __c44, 0)),
           query: S.optional(S.String),
-          dataSourceRestrictions: S.optional(__S(2184, __c68, 8)),
+          dataSourceRestrictions: S.optional(__S(2216, __c69, 8)),
         }),
       ).annotate({ identifier: "SuggestRequest" });
     case 1:
@@ -4956,7 +4965,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           suggestedQuery: S.optional(S.String),
-          source: S.optional(__S(2144, __c67, 0)),
+          source: S.optional(__S(2176, __c68, 0)),
           querySuggestion: S.optional(__S(1570, __c49, 2)),
           peopleSuggestion: S.optional(__S(1545, __c48, 9)),
         }),
@@ -4977,7 +4986,7 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectorName: S.optional(S.String),
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           queue: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnreserveItemsRequest" });
@@ -5025,7 +5034,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           validateOnly: S.optional(S.Boolean),
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           schema: S.optional(__S(508, __c15, 28)),
         }),
       ).annotate({ identifier: "UpdateSchemaRequest" });
@@ -5103,7 +5112,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           source: S.optional(__S(1953, __c61, 1)),
           updateMask: S.optional(S.String),
         }),
@@ -5131,7 +5140,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2246, __c70, 6),
+          __S(2278, __c71, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5152,7 +5161,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           connectorName: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartUploadItemRequest" });
@@ -5283,7 +5292,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2246, __c70, 6),
+          __S(2278, __c71, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5312,14 +5321,20 @@ function __c65(j: number): any {
 function __c66(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          integerBuckets: S.optional(__S(1984, __c62, 0)),
+          integerBuckets: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "IntegerFacetingOptions" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5330,15 +5345,15 @@ function __c67(j: number): any {
       ).annotate({ identifier: "Source" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2180, __c68, 4)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2212, __c69, 4)));
     case 1:
       return S.suspend(() =>
         S.Struct({
           logicOperator: S.optional(S.String),
-          subFilters: S.optional(__S(2176, __c68, 0)),
+          subFilters: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "CompositeFilter" });
     case 2:
@@ -5346,7 +5361,7 @@ function __c68(j: number): any {
         S.Struct({
           dateValue: S.optional(__S(2080, __c65, 0)),
           doubleValue: S.optional(S.Number),
-          integerValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           booleanValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
           timestampValue: S.optional(S.String),
@@ -5356,50 +5371,50 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operatorName: S.optional(S.String),
-          value: S.optional(__S(2178, __c68, 2)),
+          value: S.optional(__S(2210, __c69, 2)),
         }),
       ).annotate({ identifier: "ValueFilter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          compositeFilter: S.optional(__S(2177, __c68, 1)),
-          valueFilter: S.optional(__S(2179, __c68, 3)),
+          compositeFilter: S.optional(__S(2209, __c69, 1)),
+          valueFilter: S.optional(__S(2211, __c69, 3)),
         }),
       ).annotate({ identifier: "Filter" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           objectType: S.optional(S.String),
-          filter: S.optional(__S(2180, __c68, 4)),
+          filter: S.optional(__S(2212, __c69, 4)),
         }),
       ).annotate({ identifier: "FilterOptions" });
     case 6:
-      return S.Array(__S(2181, __c68, 5));
+      return S.Array(__S(2213, __c69, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(2144, __c67, 0)),
-          filterOptions: S.optional(__S(2182, __c68, 6)),
+          source: S.optional(__S(2176, __c68, 0)),
+          filterOptions: S.optional(__S(2214, __c69, 6)),
         }),
       ).annotate({ identifier: "DataSourceRestriction" });
     case 8:
-      return S.Array(__S(2183, __c68, 7));
+      return S.Array(__S(2215, __c69, 7));
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sourceName: S.optional(S.String),
           numFacetBuckets: S.optional(S.Number),
-          integerFacetingOptions: S.optional(__S(2112, __c66, 0)),
+          integerFacetingOptions: S.optional(__S(2144, __c67, 0)),
           objectType: S.optional(S.String),
           operatorName: S.optional(S.String),
         }),
       ).annotate({ identifier: "FacetOptions" });
     case 1:
-      return S.Array(__S(2208, __c69, 0));
+      return S.Array(__S(2240, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5409,7 +5424,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "SortOptions" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5441,32 +5456,32 @@ function __c70(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          scoringConfig: S.optional(__S(2242, __c70, 2)),
-          source: S.optional(__S(2144, __c67, 0)),
-          crowdingConfig: S.optional(__S(2243, __c70, 3)),
+          scoringConfig: S.optional(__S(2274, __c71, 2)),
+          source: S.optional(__S(2176, __c68, 0)),
+          crowdingConfig: S.optional(__S(2275, __c71, 3)),
         }),
       ).annotate({ identifier: "SourceConfig" });
     case 5:
-      return S.Array(__S(2244, __c70, 4));
+      return S.Array(__S(2276, __c71, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           enableAuditLog: S.optional(S.Boolean),
-          defaultFacetOptions: S.optional(__S(2209, __c69, 1)),
+          defaultFacetOptions: S.optional(__S(2241, __c70, 1)),
           displayName: S.optional(S.String),
-          scoringConfig: S.optional(__S(2240, __c70, 0)),
-          dataSourceRestrictions: S.optional(__S(2184, __c68, 8)),
-          queryInterpretationConfig: S.optional(__S(2241, __c70, 1)),
+          scoringConfig: S.optional(__S(2272, __c71, 0)),
+          dataSourceRestrictions: S.optional(__S(2216, __c69, 8)),
+          queryInterpretationConfig: S.optional(__S(2273, __c71, 1)),
           name: S.optional(S.String),
           operationIds: S.optional(__S(1984, __c62, 0)),
-          defaultSortOptions: S.optional(__S(2210, __c69, 2)),
+          defaultSortOptions: S.optional(__S(2242, __c70, 2)),
           returnResultThumbnailUrls: S.optional(S.Boolean),
-          sourceConfig: S.optional(__S(2245, __c70, 5)),
+          sourceConfig: S.optional(__S(2277, __c71, 5)),
         }),
       ).annotate({ identifier: "SearchApplication" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5487,12 +5502,12 @@ function __c71(j: number): any {
       ).annotate({ identifier: "DeleteIndexingDatasourcesItemsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          debugOptions: S.optional(__S(2336, __c73, 0)),
+          debugOptions: S.optional(__S(2368, __c74, 0)),
           queue: S.optional(S.String),
           connectorName: S.optional(S.String),
         }),
@@ -5500,7 +5515,7 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2304, __c72, 0),
+          __S(2336, __c73, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5515,7 +5530,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "DeleteQueueItemsIndexingDatasourcesItemsRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -382,7 +382,7 @@ export interface Connection {
   /** Cloud SQL properties. */
   cloudSql?: CloudSqlProperties | undefined;
   /** Output only. The last update timestamp of the connection. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** Optional. Salesforce DataCloud properties. This field is intended for use only by Salesforce partner projects. This field contains properties for your Salesforce DataCloud connection. */
   salesforceDataCloud?: SalesforceDataCloudProperties | undefined;
   /** Output only. The resource name of the connection in the form of: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
@@ -406,7 +406,7 @@ export interface Connection {
   /** Optional. Model Context Protocol (MCP) properties. */
   mcp?: McpProperties | undefined;
   /** Output only. The creation timestamp of the connection. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Output only. True, if credential is configured for this connection. */
   hasCredential?: boolean | undefined;
 }
@@ -1041,7 +1041,7 @@ function __c5(j: number): any {
         S.Struct({
           kmsKeyName: S.optional(S.String),
           cloudSql: S.optional(__S(161, __c5, 1)),
-          lastModifiedTime: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           salesforceDataCloud: S.optional(__S(163, __c5, 3)),
           name: S.optional(S.String),
           cloudSpanner: S.optional(__S(164, __c5, 4)),
@@ -1053,7 +1053,7 @@ function __c5(j: number): any {
           cloudResource: S.optional(__S(181, __c5, 21)),
           aws: S.optional(__S(183, __c5, 23)),
           mcp: S.optional(__S(185, __c5, 25)),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           hasCredential: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Connection" });

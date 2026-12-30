@@ -68,12 +68,12 @@ export interface PromptTruncationOptionsAutoStrategy {}
 /** Truncates the prompt by retaining only the last `num_messages` messages in the thread. */
 export interface PromptTruncationOptionsLastMessagesStrategy {
   /** The number of most recent messages to retain in the prompt. If these messages exceed `max_prompt_tokens`, older messages will be further truncated to fit the limit. */
-  numMessages?: string | undefined;
+  numMessages?: bigint | undefined;
 }
 /** Defines the options for truncating thread messages within a prompt. */
 export interface PromptTruncationOptions {
   /** The maximum number of tokens allowed in the prompt. If the prompt exceeds this limit, the thread messages will be truncated. Default max_prompt_tokens: 7000 */
-  maxPromptTokens?: string | undefined;
+  maxPromptTokens?: bigint | undefined;
   /** Specifies the truncation strategy to use when the prompt exceeds the token limit. */
   autoStrategy?: PromptTruncationOptionsAutoStrategy | undefined;
   /** Retains only the last `num_messages` messages in the thread. If these messages exceed `max_prompt_tokens`, older messages will be further truncated to fit the limit. */
@@ -82,7 +82,7 @@ export interface PromptTruncationOptions {
 /** Defines the options for completion generation. */
 export interface CompletionOptions {
   /** The limit on the number of tokens used for single completion generation. Must be greater than zero. This maximum allowed parameter value may depend on the model being used. */
-  maxTokens?: string | undefined;
+  maxTokens?: bigint | undefined;
   /** Affects creativity and randomness of responses. Should be a double number between 0 (inclusive) and 1 (inclusive). Lower values produce more straightforward responses while higher values lead to increased creativity and randomness. Default temperature: 0.3 */
   temperature?: number | undefined;
 }
@@ -112,7 +112,7 @@ export interface SearchIndexTool {
   /** A list of search index IDs that this tool will query. Currently, only a single index ID is supported. */
   searchIndexIds?: StringList | undefined;
   /** The maximum number of results to return from the search. Fewer results may be returned if necessary to fit within the prompt's token limit. This ensures that the combined prompt and search results do not exceed the token constraints. */
-  maxNumResults?: string | undefined;
+  maxNumResults?: bigint | undefined;
   /** Options for rephrasing user queries. Used to rewrite the last user message for search, incorporating context from the previous conversation. */
   rephraserOptions?: RephraserOptions | undefined;
   /** Defines the strategy for triggering search. Controls whether search results are always included or returned only when the model explicitly calls the tool. */
@@ -229,7 +229,7 @@ export type RunStateRunStatus =
   | "TOOL_CALLS"
   | (string & {});
 export interface Error {
-  code: string;
+  code: bigint;
   message: string;
 }
 /** Enum representing the status of a message. */
@@ -246,14 +246,14 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy: ExpirationConfigExpirationPolicy;
-  ttlDays: string;
+  ttlDays: bigint;
 }
 /** Defines a chunking strategy where chunks are created with a fixed maximum chunk size and an overlap between consecutive chunks. */
 export interface StaticChunkingStrategy {
   /** The maximum number of tokens allowed in a single chunk. Constraints: must be within the range [100, 2048]. Default value: 800 */
-  maxChunkSizeTokens: string;
+  maxChunkSizeTokens: bigint;
   /** The number of tokens that should overlap between consecutive chunks. This allows for some context from the previous chunk to be included in the next chunk. Constraints: must be less than or equal to half of `max_chunk_size_tokens`. Default value: 400 */
-  chunkOverlapTokens: string;
+  chunkOverlapTokens: bigint;
 }
 /** Defines a general strategy for chunking text into smaller segments. Currently, only StaticChunkingStrategy is supported. */
 export interface ChunkingStrategy {
@@ -262,9 +262,9 @@ export interface ChunkingStrategy {
 /** Configuration for the NgramTokenizer, which splits text into overlapping character sequences (n-grams) of specified lengths. Example: Input text: `hello` min_gram = 2, max_gram = 3 Generated tokens: * For n = 2 (2-character n-grams): `he`, `el`, `ll`, `lo` * For n = 3 (3-character n-grams): `hel`, `ell`, `llo` Final tokens: `[he, el, ll, lo, hel, ell, llo]` */
 export interface NgramTokenizer {
   /** Minimum length of characters in a gram. Defaults to 3 */
-  minGram?: string | undefined;
+  minGram?: bigint | undefined;
   /** Maximum length of characters in a gram. Defaults to 4 */
-  maxGram?: string | undefined;
+  maxGram?: bigint | undefined;
 }
 /** A standard tokenizer that splits text on word boundaries and removes punctuation. It follows the Unicode Text Segmentation rules as specified in Unicode Standard Annex #29. Example: Input text: `Hello, world! How are you?` Output tokens: `[Hello, world, How, are, you]` */
 export type StandardTokenizer = PromptTruncationOptionsAutoStrategy;
@@ -316,7 +316,7 @@ export interface MeanCombinationStrategy {
 /** https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf */
 export interface ReciprocalRankFusionCombinationStrategy {
   /** The parameter k for RRFscore. Default is 60 */
-  k?: string | undefined;
+  k?: bigint | undefined;
 }
 /** Combination strategy for merging rankings from different indices */
 export interface CombinationStrategy {
@@ -471,11 +471,11 @@ export interface RunState {
 /** Represents the content usage during a run, such as the number of [tokens](/docs/foundation-models/concepts/yandexgpt/tokens) used by the completion model. */
 export interface ContentUsage {
   /** The number of tokens used in the prompt. */
-  promptTokens: string;
+  promptTokens: bigint;
   /** The number of tokens used in the completion response. */
-  completionTokens: string;
+  completionTokens: bigint;
   /** The total number of tokens used (prompt + completion). */
-  totalTokens: string;
+  totalTokens: bigint;
 }
 export interface CreateRunResponse {
   /** Unique identifier of the run. */
@@ -567,7 +567,7 @@ export interface ListRunsRequest {
   /** Folder ID from which to list runs. */
   folderId?: string | undefined;
   /** Maximum number of threads to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -800,13 +800,15 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          numMessages: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          numMessages: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PromptTruncationOptionsLastMessagesStrategy" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          maxPromptTokens: S.optional(S.String),
+          maxPromptTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoStrategy: S.optional(__S(96, __c3, 0)),
           lastMessagesStrategy: S.optional(__S(38, __c1, 6)),
         }),
@@ -814,7 +816,7 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          maxTokens: S.optional(S.String),
+          maxTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
           temperature: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CompletionOptions" });
@@ -844,7 +846,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           searchIndexIds: S.optional(__S(41, __c1, 9)).pipe(S.withDecodingDefaultKey([])),
-          maxNumResults: S.optional(S.String),
+          maxNumResults: S.optional(S.BigInt.pipe(T.BigIntString())),
           rephraserOptions: S.optional(__S(42, __c1, 10)),
           callStrategy: S.optional(__S(44, __c1, 12)),
         }),
@@ -928,7 +930,7 @@ function __c1(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          code: S.String.pipe(S.withDecodingDefaultKey("0")),
+          code: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           message: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Error" });
@@ -938,14 +940,14 @@ function __c1(j: number): any {
           expirationPolicy: S.String.pipe(
             S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
           ),
-          ttlDays: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttlDays: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          maxChunkSizeTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
-          chunkOverlapTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxChunkSizeTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          chunkOverlapTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StaticChunkingStrategy" });
     case 29:
@@ -957,8 +959,8 @@ function __c1(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          minGram: S.optional(S.String),
-          maxGram: S.optional(S.String),
+          minGram: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxGram: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NgramTokenizer" });
     case 31:
@@ -997,7 +999,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          k: S.optional(S.String),
+          k: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReciprocalRankFusionCombinationStrategy" });
     case 4:
@@ -1132,9 +1134,9 @@ function __c2(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          promptTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
-          completionTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
-          totalTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          promptTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          completionTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          totalTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ContentUsage" });
     case 21:
@@ -1204,7 +1206,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -511,7 +511,7 @@ export interface DeleteProjectsLocationsPreviewsRequest {
 /** A request to delete a state file passed to a 'DeleteStatefile' call. */
 export interface DeleteStatefileRequest {
   /** Required. Lock ID of the lock file to verify that the user who is deleting the state file previously locked the Deployment. */
-  lockId?: string | undefined;
+  lockId?: bigint | undefined;
 }
 export interface DeleteStateProjectsLocationsDeploymentsRequest extends DeleteStatefileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -551,7 +551,7 @@ export interface LockInfo {
   /** Time that the lock was taken. */
   createTime?: string | undefined;
   /** Unique ID for the lock to be overridden with generation ID in the backend. */
-  lockId?: string | undefined;
+  lockId?: bigint | undefined;
   /** Actuation engine operation, provided by the caller. */
   operation?: string | undefined;
   /** Extra information to store with the lock, provided by the caller. */
@@ -963,7 +963,7 @@ export interface TerraformVersion {
 /** A request to import a state file passed to a 'ImportStatefile' call. */
 export interface ImportStatefileRequest {
   /** Required. Lock ID of the lock file to verify that the user who is importing the state file previously locked the Deployment. */
-  lockId?: string | undefined;
+  lockId?: bigint | undefined;
 }
 export interface ImportStateProjectsLocationsDeploymentsRequest extends ImportStatefileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1312,7 +1312,7 @@ export interface TestIamPermissionsResponse {
 /** A request to unlock a state file passed to a 'UnlockDeployment' call. */
 export interface UnlockDeploymentRequest {
   /** Required. Lock ID of the lock file to be unlocked. */
-  lockId?: string | undefined;
+  lockId?: bigint | undefined;
 }
 export interface UnlockProjectsLocationsDeploymentsRequest extends UnlockDeploymentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2400,7 +2400,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lockId: S.optional(S.String),
+          lockId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DeleteStatefileRequest" });
   }
@@ -2453,7 +2453,7 @@ function __c5(j: number): any {
           who: S.optional(S.String),
           version: S.optional(S.String),
           createTime: S.optional(S.String),
-          lockId: S.optional(S.String),
+          lockId: S.optional(S.BigInt.pipe(T.BigIntString())),
           operation: S.optional(S.String),
           info: S.optional(S.String),
         }),

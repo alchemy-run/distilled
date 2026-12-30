@@ -224,7 +224,7 @@ export interface PolicyControllerPolicyControllerDeploymentConfig {
   /** Pod anti-affinity enablement. Deprecated: use `pod_affinity` instead. */
   podAntiAffinity?: boolean | undefined;
   /** Pod replica count. */
-  replicaCount?: string | undefined;
+  replicaCount?: bigint | undefined;
   /** Pod tolerations of node taints. */
   podTolerations?: PolicyControllerTolerationList | undefined;
   /** Container resource requirements. */
@@ -254,11 +254,11 @@ export type PolicyControllerHubConfigInstallSpecEnum =
 /** Configuration for Policy Controller */
 export interface PolicyControllerHubConfig {
   /** The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used. */
-  constraintViolationLimit?: string | undefined;
+  constraintViolationLimit?: bigint | undefined;
   /** Specifies the desired policy content on the cluster */
   policyContent?: PolicyControllerPolicyContentSpec | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** Enables the ability to mutate resources using Policy Controller. */
   mutationEnabled?: boolean | undefined;
   /** Map of deployment configs to deployments ("admission", "audit", "mutation"). */
@@ -508,7 +508,7 @@ export interface ConfigManagementGitConfig {
   /** Optional. URL for the HTTPS proxy to be used when communicating with the Git repo. Defines an HTTPS_PROXY environment variable and only accepts `https` or unadorned URLs. For example, `https://proxy.internal.business.co:443` or `proxy.internal.business.co:443`. If using an unadorned URL, make sure the communication between your proxy server and Git host is secure. Rejects `http://` URLs. Only specify when secret_type is `cookiefile`, `token`, or `none`. */
   httpsProxy?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
   /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
   gcpServiceAccountEmail?: string | undefined;
   /** Optional. The path within the Git repository that represents the top level of the repo to sync. Default: the root directory of the repository. */
@@ -529,7 +529,7 @@ export interface ConfigManagementOciConfig {
   /** Optional. The absolute path of the directory that contains the local resources. Default: the root directory of the image. */
   policyDir?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
   /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
   gcpServiceAccountEmail?: string | undefined;
 }
@@ -569,7 +569,7 @@ export interface ConfigManagementPolicyController {
   /** Enable or disable mutation in policy controller. If true, mutation CRDs, webhook and controller deployment will be deployed to the cluster. */
   mutationEnabled?: boolean | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** Enables the installation of Policy Controller. If false, the rest of PolicyController fields take no effect. */
   enabled?: boolean | undefined;
   /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
@@ -2071,7 +2071,7 @@ function __c11(j: number): any {
         S.Struct({
           podAffinity: S.optional(S.String),
           podAntiAffinity: S.optional(S.Boolean),
-          replicaCount: S.optional(S.String),
+          replicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           podTolerations: S.optional(__S(360, __c11, 8)),
           containerResources: S.optional(__S(362, __c11, 10)),
         }),
@@ -2089,9 +2089,9 @@ function __c11(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          constraintViolationLimit: S.optional(S.String),
+          constraintViolationLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           policyContent: S.optional(__S(358, __c11, 6)),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           mutationEnabled: S.optional(S.Boolean),
           deploymentConfigs: S.optional(__S(364, __c11, 12)),
           monitoring: S.optional(__S(366, __c11, 14)),
@@ -2281,7 +2281,7 @@ function __c12(j: number): any {
         S.Struct({
           secretType: S.optional(S.String),
           httpsProxy: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           gcpServiceAccountEmail: S.optional(S.String),
           policyDir: S.optional(S.String),
           syncRev: S.optional(S.String),
@@ -2295,7 +2295,7 @@ function __c12(j: number): any {
           secretType: S.optional(S.String),
           syncRepo: S.optional(S.String),
           policyDir: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           gcpServiceAccountEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigManagementOciConfig" });
@@ -2316,7 +2316,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mutationEnabled: S.optional(S.Boolean),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           enabled: S.optional(S.Boolean),
           referentialRulesEnabled: S.optional(S.Boolean),
           templateLibraryInstalled: S.optional(S.Boolean),

@@ -75,7 +75,7 @@ export interface EntryInfo {
   name: string;
   type: FileType;
   path: string;
-  size: string;
+  size: bigint;
   mode: number;
   permissions: string;
   owner: string;
@@ -346,7 +346,7 @@ function __c2(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           type: S.String.pipe(S.withDecodingDefaultKey("FILE_TYPE_UNSPECIFIED")),
           path: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           mode: S.Number.pipe(S.withDecodingDefaultKey(0)),
           permissions: S.String.pipe(S.withDecodingDefaultKey("")),
           owner: S.String.pipe(S.withDecodingDefaultKey("")),

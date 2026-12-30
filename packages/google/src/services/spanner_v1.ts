@@ -585,7 +585,7 @@ export interface CommitProjectsInstancesDatabasesSessionsRequest extends CommitR
 /** Additional statistics about a commit. */
 export interface CommitStats {
   /** The total number of mutations for the transaction. Knowing the `mutation_count` value can help you maximize the number of mutations in a transaction and minimize the number of API round trips. You can also monitor this value to prevent transactions from exceeding the system [limit](https://cloud.google.com/spanner/quotas#limits_for_creating_reading_updating_and_deleting_data). If the number of mutations exceeds the limit, the server returns [INVALID_ARGUMENT](https://cloud.google.com/spanner/docs/reference/rest/v1/Code#ENUM_VALUES.INVALID_ARGUMENT). */
-  mutationCount?: string | undefined;
+  mutationCount?: bigint | undefined;
 }
 export type CommitResponseReadLockModeEnum =
   | "READ_LOCK_MODE_UNSPECIFIED"
@@ -687,7 +687,7 @@ export interface InstanceConfig {
   /** Base configuration name, e.g. projects//instanceConfigs/nam3, based on which this configuration is created. Only set for user-managed configurations. `base_config` must refer to a configuration of type `GOOGLE_MANAGED` in the same project as this configuration. */
   baseConfig?: string | undefined;
   /** Output only. The storage limit in bytes per processing unit. */
-  storageLimitPerProcessingUnit?: string | undefined;
+  storageLimitPerProcessingUnit?: bigint | undefined;
   /** A unique identifier for the instance configuration. Values are of the form `projects//instanceConfigs/a-z*`. User instance configuration must start with `custom-`. */
   name?: string | undefined;
   /** The name of this instance configuration as it appears in UIs. */
@@ -909,7 +909,7 @@ export type BackupMinimumRestorableEditionEnum =
 /** A backup of a Cloud Spanner database. */
 export interface Backup {
   /** Output only. Size of the backup in bytes. For a backup in an incremental backup chain, this is the sum of the `exclusive_size_bytes` of itself and all older backups in the chain. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. The current state of the backup. */
   state?: BackupStateEnum | (string & {}) | undefined;
   /** The backup will contain an externally consistent copy of the database at the timestamp specified by `version_time`. If `version_time` is not specified, the system will set `version_time` to the `create_time` of the backup. */
@@ -923,11 +923,11 @@ export interface Backup {
   /** Output only. The encryption information for the backup, whether it is protected by one or more KMS keys. The information includes all Cloud KMS key versions used to encrypt the backup. The `encryption_status` field inside of each `EncryptionInfo` is not populated. At least one of the key versions must be available for the backup to be restored. If a key version is revoked in the middle of a restore, the restore behavior is undefined. */
   encryptionInformation?: EncryptionInfoList | undefined;
   /** Output only. For a backup in an incremental backup chain, this is the storage space needed to keep the data that has changed since the previous backup. For all other backups, this is always the size of the backup. This value may change if backups on the same chain get deleted or expired. This field can be used to calculate the total storage space used by a set of backups. For example, the total space used by all backups of a database can be computed by summing up this field. */
-  exclusiveSizeBytes?: string | undefined;
+  exclusiveSizeBytes?: bigint | undefined;
   /** Output only. The names of the restored databases that reference the backup. The database names are of the form `projects/{project}/instances/{instance}/databases/{database}`. Referencing databases may exist in different instances. The existence of any referencing database prevents the backup from being deleted. When a restored database from the backup enters the `READY` state, the reference to the backup is removed. */
   referencingDatabases?: StringList | undefined;
   /** Output only. The number of bytes that will be freed by deleting this backup. This value will be zero if, for example, this backup is part of an incremental backup chain and younger backups in the chain require that we keep its data. For backups not in an incremental backup chain, this is always the size of the backup. This value may change if backups on the same chain get created, deleted or expired. */
-  freeableSizeBytes?: string | undefined;
+  freeableSizeBytes?: bigint | undefined;
   /** Output only. The encryption information for the backup. */
   encryptionInfo?: EncryptionInfo | undefined;
   /** Required for the CreateBackup operation. The expiration time of the backup, with microseconds granularity that must be at least 6 hours and at most 366 days from the time the CreateBackup request is processed. Once the `expire_time` has passed, the backup is eligible to be automatically deleted by Cloud Spanner to free the resources used by the backup. */
@@ -1261,7 +1261,7 @@ export interface TransactionSelector {
 /** The request for ExecuteBatchDml. */
 export interface ExecuteBatchDmlRequest {
   /** Required. A per-transaction sequence number used to identify this request. This field makes each request idempotent such that if the request is received multiple times, at most one succeeds. The sequence number must be monotonically increasing within the transaction. If a request arrives for the first time with an out-of-order sequence number, the transaction might be aborted. Replays of previously handled requests yield the same response as the first execution. */
-  seqno?: string | undefined;
+  seqno?: bigint | undefined;
   /** Required. The list of statements to execute in this batch. Statements are executed serially, such that the effects of statement `i` are visible to statement `i+1`. Each statement must be a DML statement. Execution stops at the first failed statement; the remaining statements are not executed. Callers must provide at least one statement. */
   statements?: StatementList | undefined;
   /** Common options for this request. */
@@ -1337,13 +1337,13 @@ export interface QueryPlan {
 /** Additional statistics about a ResultSet or PartialResultSet. */
 export interface ResultSetStats {
   /** Partitioned DML doesn't offer exactly-once semantics, so it returns a lower bound of the rows modified. */
-  rowCountLowerBound?: string | undefined;
+  rowCountLowerBound?: bigint | undefined;
   /** Aggregated statistics from the execution of the query. Only present when the query is profiled. For example, a query could return the statistics as follows: { "rows_returned": "3", "elapsed_time": "1.22 secs", "cpu_time": "1.19 secs" } */
   queryStats?: DocumentMap | undefined;
   /** QueryPlan for the query associated with this result. */
   queryPlan?: QueryPlan | undefined;
   /** Standard DML returns an exact count of rows that were modified. */
-  rowCountExact?: string | undefined;
+  rowCountExact?: bigint | undefined;
 }
 /** Metadata about a ResultSet or PartialResultSet. */
 export interface ResultSetMetadata {
@@ -1431,7 +1431,7 @@ export interface ExecuteSqlRequest {
   /** If this request is resuming a previously interrupted SQL statement execution, `resume_token` should be copied from the last PartialResultSet yielded before the interruption. Doing this enables the new SQL statement execution to resume where the last one left off. The rest of the request parameters must exactly match the request that yielded this token. */
   resumeToken?: string | undefined;
   /** A per-transaction sequence number used to identify this request. This field makes each request idempotent such that if the request is received multiple times, at most one succeeds. The sequence number must be monotonically increasing within the transaction. If a request arrives for the first time with an out-of-order sequence number, the transaction can be aborted. Replays of previously handled requests yield the same response as the first execution. Required for DML statements. Ignored for queries. */
-  seqno?: string | undefined;
+  seqno?: bigint | undefined;
   /** If present, results are restricted to the specified partition previously created using `PartitionQuery`. There must be an exact match for the values of fields common to this message and the `PartitionQueryRequest` message used to create this `partition_token`. */
   partitionToken?: string | undefined;
   /** Query optimizer configuration to use for the given query. */
@@ -1806,7 +1806,7 @@ export interface KeyRangeInfo {
   /** The name of the metric. e.g. "latency". */
   metric?: LocalizedString | undefined;
   /** The number of keys this range covers. */
-  keysCount?: string | undefined;
+  keysCount?: bigint | undefined;
 }
 export type KeyRangeInfoList = Array<KeyRangeInfo>;
 /** A message representing a list of specific information for multiple key ranges. */
@@ -2311,9 +2311,9 @@ export interface MoveProjectsInstancesRequest extends MoveInstanceRequest {
 /** Options for a `PartitionQueryRequest` and `PartitionReadRequest`. */
 export interface PartitionOptions {
   /** **Note:** This hint is currently ignored by `PartitionQuery` and `PartitionRead` requests. The desired maximum number of partitions to return. For example, this might be set to the number of workers available. The default for this option is currently 10,000. The maximum value is currently 200,000. This is only a hint. The actual number of partitions returned can be smaller or larger than this maximum count request. */
-  maxPartitions?: string | undefined;
+  maxPartitions?: bigint | undefined;
   /** **Note:** This hint is currently ignored by `PartitionQuery` and `PartitionRead` requests. The desired data size for each partition generated. The default for this option is currently 1 GiB. This is only a hint. The actual size of each partition can be smaller or larger than this size request. */
-  partitionSizeBytes?: string | undefined;
+  partitionSizeBytes?: bigint | undefined;
 }
 /** The request for PartitionQuery */
 export interface PartitionQueryRequest {
@@ -2455,7 +2455,7 @@ export interface ReadRequest {
   /** Directed read options for this request. */
   directedReadOptions?: DirectedReadOptions | undefined;
   /** If greater than zero, only the first `limit` rows are yielded. If `limit` is zero, the default is no limit. A limit can't be specified if `partition_token` is set. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** Required. The name of the table in the database to be read. */
   table?: string | undefined;
   /** Common options for this request. */
@@ -5506,7 +5506,7 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mutationCount: S.optional(S.String),
+          mutationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CommitStats" });
     case 3:
@@ -5617,7 +5617,7 @@ function __c30(j: number): any {
           state: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
           baseConfig: S.optional(S.String),
-          storageLimitPerProcessingUnit: S.optional(S.String),
+          storageLimitPerProcessingUnit: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           etag: S.optional(S.String),
@@ -5808,16 +5808,16 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           versionTime: S.optional(S.String),
           oldestVersionTime: S.optional(S.String),
           databaseDialect: S.optional(S.String),
           createTime: S.optional(S.String),
           encryptionInformation: S.optional(__S(1121, __c35, 1)),
-          exclusiveSizeBytes: S.optional(S.String),
+          exclusiveSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           referencingDatabases: S.optional(__S(96, __c3, 0)),
-          freeableSizeBytes: S.optional(S.String),
+          freeableSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionInfo: S.optional(__S(1120, __c35, 0)),
           expireTime: S.optional(S.String),
           instancePartitions: S.optional(__S(1153, __c36, 1)),
@@ -6249,7 +6249,7 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          seqno: S.optional(S.String),
+          seqno: S.optional(S.BigInt.pipe(T.BigIntString())),
           statements: S.optional(__S(1857, __c58, 1)),
           requestOptions: S.optional(__S(129, __c4, 1)),
           transaction: S.optional(__S(1952, __c61, 0)),
@@ -6395,10 +6395,10 @@ function __c63(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          rowCountLowerBound: S.optional(S.String),
+          rowCountLowerBound: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryStats: S.optional(__S(32, __c1, 0)),
           queryPlan: S.optional(__S(2024, __c63, 8)),
-          rowCountExact: S.optional(S.String),
+          rowCountExact: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ResultSetStats" });
     case 10:
@@ -6462,7 +6462,7 @@ function __c66(j: number): any {
           dataBoostEnabled: S.optional(S.Boolean),
           directedReadOptions: S.optional(__S(2148, __c67, 4)),
           resumeToken: S.optional(S.String),
-          seqno: S.optional(S.String),
+          seqno: S.optional(S.BigInt.pipe(T.BigIntString())),
           partitionToken: S.optional(S.String),
           queryOptions: S.optional(__S(2112, __c66, 0)),
           paramTypes: S.optional(__S(1920, __c60, 0)),
@@ -7028,7 +7028,7 @@ function __c94(j: number): any {
           contextValues: S.optional(__S(3017, __c94, 9)),
           info: S.optional(__S(3008, __c94, 0)),
           metric: S.optional(__S(3008, __c94, 0)),
-          keysCount: S.optional(S.String),
+          keysCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "KeyRangeInfo" });
     case 11:
@@ -7782,8 +7782,8 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxPartitions: S.optional(S.String),
-          partitionSizeBytes: S.optional(S.String),
+          maxPartitions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          partitionSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PartitionOptions" });
     case 1:
@@ -8062,7 +8062,7 @@ function __c136(j: number): any {
           resumeToken: S.optional(S.String),
           columns: S.optional(__S(96, __c3, 0)),
           directedReadOptions: S.optional(__S(2148, __c67, 4)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           table: S.optional(S.String),
           requestOptions: S.optional(__S(129, __c4, 1)),
           lockHint: S.optional(S.String),

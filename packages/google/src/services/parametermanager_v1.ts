@@ -162,7 +162,7 @@ export interface ParameterVersionPayload {
   /** Required. bytes data for storing payload. */
   data?: string | undefined;
   /** Optional. The integrity checksum of the payload. If provided, the server will verify that the checksum matches the payload. If not provided, the server will generate the checksum. */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
 }
 /** Message describing ParameterVersion resource */
 export interface ParameterVersion {
@@ -1580,7 +1580,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
-          dataCrc32c: S.optional(S.String),
+          dataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ParameterVersionPayload" });
   }

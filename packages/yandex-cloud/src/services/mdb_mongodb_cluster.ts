@@ -52,13 +52,13 @@ export interface HostSpec {
   /** Is host hidden in replSet */
   hidden?: boolean | undefined;
   /** The number of seconds "behind" the primary that this replica set member should "lag" */
-  secondaryDelaySecs?: string | undefined;
+  secondaryDelaySecs?: bigint | undefined;
   /** Priority of host for the election in replSet */
   priority?: number | undefined;
   /** Host tags */
   tags?: StringMap | undefined;
   /** Votes of host for the election in replSet */
-  votes?: string | undefined;
+  votes?: bigint | undefined;
 }
 export type HostSpecList = Array<HostSpec>;
 export interface AddHostsRequest {
@@ -180,7 +180,7 @@ export interface MongodConfig3_6StorageJournal {
   /** Whether the journal is enabled or disabled. Possible values: * true (default) - the journal is enabled. * false - the journal is disabled. */
   enabled?: boolean | undefined;
   /** Commit interval between journal operations, in milliseconds. Default: 100. */
-  commitInterval?: string | undefined;
+  commitInterval?: bigint | undefined;
 }
 export interface MongodConfig3_6Storage {
   /** Configuration of the WiredTiger storage engine. */
@@ -198,11 +198,11 @@ export interface MongodConfig3_6OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig3_6OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export interface MongodConfig3_6Network {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
 }
 /** Configuration of a mongod daemon. Supported options are a limited subset of all options described in the [MongoDB documentation](https://docs.mongodb.com/v3.6/reference/configuration-options/). */
 export interface MongodConfig3_6 {
@@ -217,17 +217,17 @@ export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory etc.). All available presets are listed in the [documentation](/docs/managed-mongodb/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage environment for the host. Possible values: * network-hdd - network HDD drive, * network-ssd - network SSD drive, * local-ssd - local SSD storage. */
   diskTypeId?: string | undefined;
 }
 export interface DiskSizeAutoscaling {
   /** Amount of used storage for automatic disk scaling in the maintenance window, 0 means disabled, in percent. */
-  plannedUsageThreshold?: string | undefined;
+  plannedUsageThreshold?: bigint | undefined;
   /** Amount of used storage for immediately automatic disk scaling, 0 means disabled, in percent. */
-  emergencyUsageThreshold?: string | undefined;
+  emergencyUsageThreshold?: bigint | undefined;
   /** Limit on how large the storage for database instances can automatically grow, in bytes. */
-  diskSizeLimit?: string | undefined;
+  diskSizeLimit?: bigint | undefined;
 }
 export interface MongodbSpec3_6Mongod {
   /** Configuration for mongod 3.6 hosts. */
@@ -258,11 +258,11 @@ export interface MongoCfgConfig3_6OperationProfiling {
   /** Operation profiling level. For details, see [MongoDB documentation](https://docs.mongodb.com/v3.6/tutorial/manage-the-database-profiler/). */
   mode?: MongoCfgConfig3_6OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v3.6/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export interface MongoCfgConfig3_6Network {
   /** The maximum number of incoming connections. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
 }
 export interface MongoCfgConfig3_6 {
   /** `storage` section of mongocfg configuration. */
@@ -334,7 +334,7 @@ export interface MongodConfig4_0StorageWiredTiger {
 }
 export interface MongodConfig4_0StorageJournal {
   /** Commit interval between journal operations, in milliseconds. Default: 100. */
-  commitInterval?: string | undefined;
+  commitInterval?: bigint | undefined;
 }
 export interface MongodConfig4_0Storage {
   /** Configuration of the WiredTiger storage engine. */
@@ -352,7 +352,7 @@ export interface MongodConfig4_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig4_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongodConfig4_0Network = MongodConfig3_6Network;
 /** Configuration of a mongod daemon. Supported options are a limited subset of all options described in the [MongoDB documentation](https://docs.mongodb.com/v4.0/reference/configuration-options/). */
@@ -387,11 +387,11 @@ export interface MongoCfgConfig4_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig4_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export interface MongoCfgConfig4_0Network {
   /** The maximum number of simultaneous connections that mongocfg will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
 }
 export interface MongoCfgConfig4_0 {
   /** `storage` section of mongocfg configuration. */
@@ -411,7 +411,7 @@ export interface MongodbSpec4_0MongoCfg {
 }
 export interface MongosConfig4_0Network {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
 }
 export interface MongosConfig4_0 {
   /** Network settings for mongos. */
@@ -488,7 +488,7 @@ export interface MongodConfig4_2OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig4_2OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -507,7 +507,7 @@ export interface MongodConfig4_2NetworkCompression {
 }
 export interface MongodConfig4_2Network {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig4_2NetworkCompression | undefined;
 }
@@ -549,7 +549,7 @@ export interface MongoCfgConfig4_2OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig4_2OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.2/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig4_2Network = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig4_2 {
@@ -583,7 +583,7 @@ export interface MongosConfig4_2NetworkCompression {
 }
 export interface MongosConfig4_2Network {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig4_2NetworkCompression | undefined;
 }
@@ -660,7 +660,7 @@ export interface MongodConfig4_4OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig4_4OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -679,7 +679,7 @@ export interface MongodConfig4_4NetworkCompression {
 }
 export interface MongodConfig4_4Network {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig4_4NetworkCompression | undefined;
 }
@@ -718,7 +718,7 @@ export interface MongoCfgConfig4_4OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig4_4OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.4/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig4_4Network = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig4_4 {
@@ -752,7 +752,7 @@ export interface MongosConfig4_4NetworkCompression {
 }
 export interface MongosConfig4_4Network {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig4_4NetworkCompression | undefined;
 }
@@ -829,7 +829,7 @@ export interface MongodConfig5_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig5_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -848,7 +848,7 @@ export interface MongodConfig5_0NetworkCompression {
 }
 export interface MongodConfig5_0Network {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig5_0NetworkCompression | undefined;
 }
@@ -856,7 +856,7 @@ export interface MongodConfig5_0SetParameter {
   /** Enables or disables the mechanism that controls the rate at which the primary applies its writes with the goal of keeping the secondary members [majority committed](https://www.mongodb.com/docs/v4.2/reference/command/replSetGetStatus/#replSetGetStatus.optimes.lastCommittedOpTime) lag under a configurable maximum value. */
   enableFlowControl?: boolean | undefined;
   /** The minimum time window in seconds for which the storage engine keeps the snapshot history. */
-  minSnapshotHistoryWindowInSeconds?: string | undefined;
+  minSnapshotHistoryWindowInSeconds?: bigint | undefined;
 }
 /** Configuration of a mongod daemon. Supported options are a limited subset of all options described in the [MongoDB documentation](https://docs.mongodb.com/v5.0/reference/configuration-options/). */
 export interface MongodConfig5_0 {
@@ -892,7 +892,7 @@ export interface MongoCfgConfig5_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig5_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v5.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig5_0Network = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig5_0 {
@@ -926,7 +926,7 @@ export interface MongosConfig5_0NetworkCompression {
 }
 export interface MongosConfig5_0Network {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig5_0NetworkCompression | undefined;
 }
@@ -1003,7 +1003,7 @@ export interface MongodConfig6_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig6_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -1022,7 +1022,7 @@ export interface MongodConfig6_0NetworkCompression {
 }
 export interface MongodConfig6_0Network {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig6_0NetworkCompression | undefined;
 }
@@ -1061,7 +1061,7 @@ export interface MongoCfgConfig6_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig6_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v6.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig6_0Network = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig6_0 {
@@ -1095,7 +1095,7 @@ export interface MongosConfig6_0NetworkCompression {
 }
 export interface MongosConfig6_0Network {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig6_0NetworkCompression | undefined;
 }
@@ -1174,7 +1174,7 @@ export interface MongodConfig4_4_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig4_4_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -1193,7 +1193,7 @@ export interface MongodConfig4_4_enterpriseNetworkCompression {
 }
 export interface MongodConfig4_4_enterpriseNetwork {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig4_4_enterpriseNetworkCompression | undefined;
 }
@@ -1201,7 +1201,7 @@ export interface MongodConfig4_4_enterpriseSecurityKMIP {
   /** KMIP server name */
   serverName?: string | undefined;
   /** KMIP server port */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** KMIP Server CA */
   serverCa?: string | undefined;
   /** KMIP client certificate + private key (unencrypted) */
@@ -1263,7 +1263,7 @@ export interface MongoCfgConfig4_4_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig4_4_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.4/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig4_4_enterpriseNetwork = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig4_4_enterprise {
@@ -1297,7 +1297,7 @@ export interface MongosConfig4_4_enterpriseNetworkCompression {
 }
 export interface MongosConfig4_4_enterpriseNetwork {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig4_4_enterpriseNetworkCompression | undefined;
 }
@@ -1376,7 +1376,7 @@ export interface MongodConfig5_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig5_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -1395,7 +1395,7 @@ export interface MongodConfig5_0_enterpriseNetworkCompression {
 }
 export interface MongodConfig5_0_enterpriseNetwork {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig5_0_enterpriseNetworkCompression | undefined;
 }
@@ -1413,7 +1413,7 @@ export interface MongodConfig5_0_enterpriseSetParameter {
   /** Enables or disables the mechanism that controls the rate at which the primary applies its writes with the goal of keeping the secondary members [majority committed](https://www.mongodb.com/docs/v4.2/reference/command/replSetGetStatus/#replSetGetStatus.optimes.lastCommittedOpTime) lag under a configurable maximum value. */
   enableFlowControl?: boolean | undefined;
   /** The minimum time window in seconds for which the storage engine keeps the snapshot history. */
-  minSnapshotHistoryWindowInSeconds?: string | undefined;
+  minSnapshotHistoryWindowInSeconds?: bigint | undefined;
 }
 /** Configuration of a mongod daemon. Supported options are a limited subset of all options described in the [MongoDB documentation](https://docs.mongodb.com/v5.0/reference/configuration-options/). */
 export interface MongodConfig5_0_enterprise {
@@ -1453,7 +1453,7 @@ export interface MongoCfgConfig5_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig5_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v5.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig5_0_enterpriseNetwork = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig5_0_enterprise {
@@ -1487,7 +1487,7 @@ export interface MongosConfig5_0_enterpriseNetworkCompression {
 }
 export interface MongosConfig5_0_enterpriseNetwork {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig5_0_enterpriseNetworkCompression | undefined;
 }
@@ -1566,7 +1566,7 @@ export interface MongodConfig6_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfig6_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
 }
@@ -1585,7 +1585,7 @@ export interface MongodConfig6_0_enterpriseNetworkCompression {
 }
 export interface MongodConfig6_0_enterpriseNetwork {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfig6_0_enterpriseNetworkCompression | undefined;
 }
@@ -1631,7 +1631,7 @@ export interface MongoCfgConfig6_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfig6_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v6.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
 }
 export type MongoCfgConfig6_0_enterpriseNetwork = MongoCfgConfig4_0Network;
 export interface MongoCfgConfig6_0_enterprise {
@@ -1665,7 +1665,7 @@ export interface MongosConfig6_0_enterpriseNetworkCompression {
 }
 export interface MongosConfig6_0_enterpriseNetwork {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfig6_0_enterpriseNetworkCompression | undefined;
 }
@@ -1768,7 +1768,7 @@ export interface MongodConfigOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongodConfigOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
   /** Filter for operations to profile or log, specified as a JSON object string. */
@@ -1789,7 +1789,7 @@ export interface MongodConfigNetworkCompression {
 }
 export interface MongodConfigNetwork {
   /** The maximum number of simultaneous connections that mongod will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongodConfigNetworkCompression | undefined;
 }
@@ -1805,7 +1805,7 @@ export interface MongodConfigSetParameterMirrorReads {
   /** The sampling rate used to mirror a subset of operations that support mirroring. */
   samplingRate?: number | undefined;
   /** The maximum time in milliseconds for the mirrored reads. */
-  maxTimeMs?: string | undefined;
+  maxTimeMs?: bigint | undefined;
 }
 export interface MongodConfigSetParameter {
   /** Enables the auditing of authorization successes. See the [MongoDB documentation](https://www.mongodb.com/docs/manual/reference/parameters/#mongodb-parameter-param.auditAuthorizationSuccess). */
@@ -1813,23 +1813,23 @@ export interface MongodConfigSetParameter {
   /** Enables or disables the mechanism that controls the rate at which the primary applies its writes with the goal of keeping the secondary members [majority committed](https://www.mongodb.com/docs/manual/reference/command/replSetGetStatus/#replSetGetStatus.optimes.lastCommittedOpTime) lag under a configurable maximum value. */
   enableFlowControl?: boolean | undefined;
   /** The minimum time window in seconds for which the storage engine keeps the snapshot history. */
-  minSnapshotHistoryWindowInSeconds?: string | undefined;
+  minSnapshotHistoryWindowInSeconds?: bigint | undefined;
   /** The target maximum majority committed lag when running with flow control */
-  flowControlTargetLagSeconds?: string | undefined;
+  flowControlTargetLagSeconds?: bigint | undefined;
   /** The amount of time to wait to log a warning once the flow control mechanism detects the majority commit point has not moved. */
-  flowControlWarnThresholdSeconds?: string | undefined;
+  flowControlWarnThresholdSeconds?: bigint | undefined;
   /** Time in milliseconds to wait between batches of insertions during cloning step of the migration process. */
-  migrateCloneInsertionBatchDelayMs?: string | undefined;
+  migrateCloneInsertionBatchDelayMs?: bigint | undefined;
   /** The maximum number of documents to insert in a single batch during the cloning step of the migration process. */
-  migrateCloneInsertionBatchSize?: string | undefined;
+  migrateCloneInsertionBatchSize?: bigint | undefined;
   /** Minimum delay before a migrated chunk is deleted from the source shard. Default: 900 for MongoDB 8.0 and earlier, 3600 for MongoDB 9.0 and later. */
-  orphanCleanupDelaySecs?: string | undefined;
+  orphanCleanupDelaySecs?: bigint | undefined;
   /** Specifies the maximum batch size used for updating the persisted chunk cache. */
-  persistedChunkCacheUpdateMaxBatchSize?: string | undefined;
+  persistedChunkCacheUpdateMaxBatchSize?: bigint | undefined;
   /** The amount of time in milliseconds to wait before the next batch of deletion during the cleanup stage of chunk migration (or the cleanupOrphaned command). */
-  rangeDeleterBatchDelayMs?: string | undefined;
+  rangeDeleterBatchDelayMs?: bigint | undefined;
   /** The maximum number of documents in each batch to delete during the cleanup stage of chunk migration (or the cleanupOrphaned command). */
-  rangeDeleterBatchSize?: string | undefined;
+  rangeDeleterBatchSize?: bigint | undefined;
   /** Specifies the settings for mirrored reads for the mongod instance */
   mirrorReads?: MongodConfigSetParameterMirrorReads | undefined;
   /** Enables redacting any message accompanying a given log event before logging. This prevents the mongod or mongos from writing potentially sensitive data stored on the database to the diagnostic log. https://mongo-db.ru/reference/configuration-options/index.html#mongodb-setting-security.redactClientLogData */
@@ -1839,13 +1839,13 @@ export interface MongodConfigSetParameter {
 }
 export interface MongodConfigOplog {
   /** Oplog maxsize in percents. */
-  maxSizePercent?: string | undefined;
+  maxSizePercent?: bigint | undefined;
   /** The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour. */
   minRetentionHours?: number | undefined;
 }
 export interface MongodConfigChangeStreamOptionsPreAndPostImages {
   /** The number of seconds after which pre- and post-images expire. */
-  expireAfterSeconds?: string | undefined;
+  expireAfterSeconds?: bigint | undefined;
 }
 export interface MongodConfigChangeStreamOptions {
   /** Retention settings for pre- and post-images. */
@@ -1900,7 +1900,7 @@ export interface MongoCfgConfigOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
   mode?: MongoCfgConfigOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-operationProfiling.slowOpThresholdMs). */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** Filter for operations to profile or log, specified as a JSON object string. */
   filter?: string | undefined;
 }
@@ -1957,7 +1957,7 @@ export interface MongosConfigNetworkCompression {
 }
 export interface MongosConfigNetwork {
   /** The maximum number of simultaneous connections that mongos will accept. */
-  maxIncomingConnections?: string | undefined;
+  maxIncomingConnections?: bigint | undefined;
   /** Compression settings */
   compression?: MongosConfigNetworkCompression | undefined;
 }
@@ -1967,36 +1967,36 @@ export interface MongosConfigSetParameter {
   /** Specifies whether mongos supports hedged reads for those read operations whose read preference have enabled the hedged read option. Deprecated: hedged reads are deprecated in MongoDB 8.0 and removed in later versions. The parameter has no effect in MongoDB 9.0 and later. */
   readHedgingMode?: string | undefined;
   /** Maximum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance. */
-  shardingTaskExecutorPoolMaxSize?: string | undefined;
+  shardingTaskExecutorPoolMaxSize?: bigint | undefined;
   /** Maximum number of simultaneous initiating connections (including pending connections in setup/refresh state) each TaskExecutor connection pool can have to a mongod instance. */
-  shardingTaskExecutorPoolMaxConnecting?: string | undefined;
+  shardingTaskExecutorPoolMaxConnecting?: bigint | undefined;
   /** Minimum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance. */
-  shardingTaskExecutorPoolMinSize?: string | undefined;
+  shardingTaskExecutorPoolMinSize?: bigint | undefined;
   /** On a mongos instance, this parameter sets the policy that determines the minimum size limit of its connection pools to nodes within replica sets. */
   shardingTaskExecutorPoolReplicaSetMatching?: string | undefined;
   /** Maximum time that mongos goes without communication to a host before mongos drops all connections to the host. */
-  shardingTaskExecutorPoolHostTimeoutMs?: string | undefined;
+  shardingTaskExecutorPoolHostTimeoutMs?: bigint | undefined;
   /** Maximum time the mongos waits before attempting to heartbeat an idle connection in the pool. */
-  shardingTaskExecutorPoolRefreshRequirementMs?: string | undefined;
+  shardingTaskExecutorPoolRefreshRequirementMs?: bigint | undefined;
   /** Maximum time the mongos waits for a heartbeat before timing out the heartbeat. */
-  shardingTaskExecutorPoolRefreshTimeoutMs?: string | undefined;
+  shardingTaskExecutorPoolRefreshTimeoutMs?: bigint | undefined;
   /** Configures a mongos instance to prewarm its connection pool on startup. */
   warmMinConnectionsInShardingTaskExecutorPoolOnStartup?: boolean | undefined;
   /** Sets the timeout threshold in milliseconds for a mongos to wait for ShardingTaskExecutorPoolMinSize connections to be established per shard host when using the warmMinConnectionsInShardingTaskExecutorPoolOnStartup parameter. */
-  warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs?: string | undefined;
+  warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs?: bigint | undefined;
   /** Optional override for ShardingTaskExecutorPoolMaxSize to set the maximum number of outbound connections each TaskExecutor connection pool can open to a configuration server. */
-  shardingTaskExecutorPoolMaxSizeForConfigServers?: string | undefined;
+  shardingTaskExecutorPoolMaxSizeForConfigServers?: bigint | undefined;
   /** Optional override for ShardingTaskExecutorPoolMinSize to set the minimum number of outbound connections each TaskExecutor connection pool can open to a configuration server. */
-  shardingTaskExecutorPoolMinSizeForConfigServers?: string | undefined;
+  shardingTaskExecutorPoolMinSizeForConfigServers?: bigint | undefined;
   /** Enables redacting any message accompanying a given log event before logging. This prevents the mongod or mongos from writing potentially sensitive data stored on the database to the diagnostic log. https://mongo-db.ru/reference/configuration-options/index.html#mongodb-setting-security.redactClientLogData */
   redactClientLogData?: boolean | undefined;
   /** The interval in milliseconds at which mongos monitors replica set members. The default is 10000. Changing this setting requires a restart. */
-  heartbeatFrequencyMs?: string | undefined;
+  heartbeatFrequencyMs?: bigint | undefined;
 }
 export type MongosConfigAuditLog = MongoCfgConfigAuditLog;
 export interface MongosConfigOperationProfiling {
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are written to the diagnostic (slow query) log. mongos has no profiler, so only the diagnostic log is affected. */
-  slowOpThreshold?: string | undefined;
+  slowOpThreshold?: bigint | undefined;
   /** The fraction of slow operations that should be logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
   slowOpSampleRate?: number | undefined;
   /** Filter for operations to log, specified as a JSON object string. */
@@ -2004,13 +2004,13 @@ export interface MongosConfigOperationProfiling {
 }
 export interface MongosConfigBalancerConfigSecondaryThrottleWriteConcern {
   /** Number of replica set members that must acknowledge each document migration. Set either nodes or majority. */
-  nodes?: string | undefined;
+  nodes?: bigint | undefined;
   /** Set to true to require majority acknowledgement instead of a numeric node count. */
   majority?: boolean | undefined;
   /** Require acknowledgement after writing to the on-disk journal. */
   journal?: boolean | undefined;
   /** Write concern timeout in milliseconds. Zero means no timeout. */
-  timeoutMs?: string | undefined;
+  timeoutMs?: bigint | undefined;
 }
 export interface MongosConfigBalancerConfigSecondaryThrottle {
   /** Whether to wait for replication during migration. Cannot be false with write_concern. */
@@ -2028,7 +2028,7 @@ export interface MongosConfigBalancerConfig {
 }
 export interface MongosConfigReplication {
   /** The latency window in milliseconds within which mongos selects replica set members for secondary reads. */
-  localPingThresholdMs?: string | undefined;
+  localPingThresholdMs?: bigint | undefined;
 }
 export interface MongosConfig {
   /** Network settings for mongos. */
@@ -2038,7 +2038,7 @@ export interface MongosConfig {
   /** `AuditLog` section of mongos configuration. */
   auditLog?: MongoCfgConfigAuditLog | undefined;
   /** `ChunkSize` parameter of mongos configuration. */
-  chunkSize?: string | undefined;
+  chunkSize?: bigint | undefined;
   /** `OperationProfiling` section of mongos configuration. */
   operationProfiling?: MongosConfigOperationProfiling | undefined;
   /** Cluster-wide balancer settings applied through mongos. The service manages the balancing window; change enabled status through SetBalancerStatus. */
@@ -2083,7 +2083,7 @@ export interface AutoCompactConfig {
   /** Enable autocompact. */
   enabled?: boolean | undefined;
   /** Minimum estimated amount of space to be freed by compact operation to run. */
-  targetFreeSpace?: string | undefined;
+  targetFreeSpace?: bigint | undefined;
   /** Minimum percentage of bloat of collection to be compacted. */
   bloatPercent?: number | undefined;
   /** Type of compaction. Either switch primary to run compaction on all hosts or ignore primary host. */
@@ -2121,7 +2121,7 @@ export interface ConfigSpec {
   /** Time to start the daily backup, in the UTC timezone. */
   backupWindowStart?: TimeOfDay | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Performance Diagnosics configuration */
   performanceDiagnostics?: PerformanceDiagnosticsConfig | undefined;
   /** Access policy to DB */
@@ -2184,7 +2184,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** A maintenance window settings. */
 export interface MaintenanceWindow {
@@ -2213,7 +2213,7 @@ export interface BackupRetentionPolicySpec {
   /** CronTab schedule. */
   cron?: CronTab | undefined;
   /** Retention duration. */
-  retainForDays?: string | undefined;
+  retainForDays?: bigint | undefined;
   /** Human-readable description. */
   description?: string | undefined;
 }
@@ -3146,7 +3146,7 @@ export interface ClusterConfig {
   /** Time to start the daily backup, in the UTC timezone. */
   backupWindowStart?: TimeOfDay | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Performance Diagnostic */
   performanceDiagnostics?: PerformanceDiagnosticsConfig | undefined;
   /** Access policy to DB */
@@ -3240,7 +3240,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -3270,7 +3270,7 @@ export interface ListBackupsRequest {
   /** ID of the StoreDoc cluster. To get the StoreDoc cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -3290,11 +3290,11 @@ export interface Backup {
   /** Shard names used as a source for backup. */
   sourceShardNames: StringList;
   /** Size of backup in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupType;
   /** Size of the journal associated with backup, in bytes */
-  journalSize: string;
+  journalSize: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -3307,7 +3307,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list StoreDoc clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -3367,7 +3367,7 @@ export interface ListHostsRequest {
   /** ID of the StoreDoc cluster. To get the StoreDoc cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -3386,13 +3386,13 @@ export interface HostHostParameters {
   /** Whether the host is hidden in the replica set. */
   hidden: boolean;
   /** Replica delay (in seconds) relative to the primary host. */
-  secondaryDelaySecs: string;
+  secondaryDelaySecs: bigint;
   /** Replica priority used by the replica set when electing a new primary. */
   priority: number;
   /** Replica tags used to control read preference and write concern. */
   tags: StringMap;
   /** Host votes. Controls host participation in elections. */
-  votes: string;
+  votes: bigint;
 }
 export interface Host {
   /** Name of the StoreDoc host. The host name is assigned by MDB at creation time, and cannot be changed. 1-63 characters long. The name is unique across all MDB hosts that exist on the platform, as it defines the FQDN of the host. */
@@ -3446,7 +3446,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Always return `next_page_token`, even if current page is empty. */
@@ -3473,7 +3473,7 @@ export interface ListOperationsRequest {
   /** ID of the StoreDoc Cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -3509,7 +3509,7 @@ export interface ListShardsRequest {
   /** ID of the StoreDoc cluster to list databases in. To get the cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterShardsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterShardsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -3668,7 +3668,7 @@ export interface RestartHostsResponse {
 }
 export interface RestoreClusterRequestRecoveryTargetSpec {
   /** Timestamp of the recovery target */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
 }
 export interface RestoreClusterRequestPartialRestoreSpec {
   /** List of StoreDoc namespaces restore to */
@@ -3946,7 +3946,7 @@ export interface UpdateHostSpec {
   /** Determines if the host is a hidden replica set member. Such members cannot become primary in a replica set, and they are invisible to client applications. However, hidden members can participate in elections of the primary host. For more information, see the [MongoDB documentation](https://www.mongodb.com/docs/manual/core/replica-set-hidden-member/). */
   hidden?: boolean | undefined;
   /** The time, in seconds, by which the given replica set member lags behind the primary host. */
-  secondaryDelaySecs?: string | undefined;
+  secondaryDelaySecs?: bigint | undefined;
   /** Priority of the host to be elected as the primary in the replica set. The minimum value is `0` if the Managed Service for StoreDoc cluster contains three or more secondary hosts. Otherwise, the minimum value is `1`. */
   priority?: number | undefined;
   /** Determines whether the host should get a public IP address after the update. */
@@ -3956,7 +3956,7 @@ export interface UpdateHostSpec {
   /** Host tag list that contains key-value pairs for the given replica set member. For more information about how to specify the tags and what values to choose, see the [MongoDB documentation](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.tags). */
   tags?: StringMap | undefined;
   /** The replica set member votes determine whether a member participate in an election. */
-  votes?: string | undefined;
+  votes?: bigint | undefined;
 }
 export type UpdateHostSpecList = Array<UpdateHostSpec>;
 export interface UpdateHostsRequest {
@@ -4671,10 +4671,10 @@ function __c2(j: number): any {
           type: S.optional(S.String),
           shardName: S.optional(S.String),
           hidden: S.optional(S.Boolean),
-          secondaryDelaySecs: S.optional(S.String),
+          secondaryDelaySecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           priority: S.optional(S.Number),
           tags: S.optional(__S(96, __c3, 0)),
-          votes: S.optional(S.String),
+          votes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HostSpec" });
     case 1:
@@ -4712,7 +4712,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4763,7 +4763,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4783,9 +4783,9 @@ function __c8(j: number): any {
           sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           sourceShardNames: __S(960, __c30, 0).pipe(S.withDecodingDefaultKey([])),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_TYPE_UNSPECIFIED")),
-          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          journalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -4805,7 +4805,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4834,7 +4834,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4858,10 +4858,10 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hidden: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
-          secondaryDelaySecs: S.String.pipe(S.withDecodingDefaultKey("0")),
+          secondaryDelaySecs: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           priority: S.Number.pipe(S.withDecodingDefaultKey(0)),
           tags: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
-          votes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          votes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HostHostParameters" });
     case 4:
@@ -4902,7 +4902,7 @@ function __c11(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -4940,7 +4940,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4968,7 +4968,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5103,7 +5103,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RestoreClusterRequestRecoveryTargetSpec" });
     case 1:
@@ -5334,7 +5334,7 @@ function __c28(j: number): any {
         S.Struct({
           policyName: S.optional(S.String),
           cron: S.optional(__S(902, __c28, 6)),
-          retainForDays: S.optional(S.String),
+          retainForDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupRetentionPolicySpec" });
@@ -5579,7 +5579,7 @@ function __c29(j: number): any {
             __S(944, __c29, 16).pipe(T.Body("mongodbSpec_6_0_enterprise")),
           ),
           backupWindowStart: S.optional(__S(1060, __c33, 4)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           performanceDiagnostics: S.optional(__S(1061, __c33, 5)),
           access: S.optional(__S(1062, __c33, 6)),
           mongodb: S.optional(__S(949, __c29, 21)),
@@ -5601,7 +5601,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
@@ -5634,7 +5634,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          commitInterval: S.optional(S.String),
+          commitInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfig3_6StorageJournal" });
     case 4:
@@ -5648,13 +5648,13 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
-          slowOpThreshold: S.optional(S.String),
+          slowOpThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfig3_6OperationProfiling" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maxIncomingConnections: S.optional(S.String),
+          maxIncomingConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfig3_6Network" });
     case 7:
@@ -5668,9 +5668,9 @@ function __c32(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          emergencyUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 9:
@@ -5702,7 +5702,7 @@ function __c32(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          commitInterval: S.optional(S.String),
+          commitInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfig4_0StorageJournal" });
     case 14:
@@ -5745,7 +5745,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
-          slowOpThreshold: S.optional(S.String),
+          slowOpThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           slowOpSampleRate: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MongodConfig4_2OperationProfiling" });
@@ -5760,7 +5760,7 @@ function __c32(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          maxIncomingConnections: S.optional(S.String),
+          maxIncomingConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
           compression: S.optional(__S(1045, __c32, 21)),
         }),
       ).annotate({ identifier: "MongodConfig4_2Network" });
@@ -5789,7 +5789,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableFlowControl: S.optional(S.Boolean),
-          minSnapshotHistoryWindowInSeconds: S.optional(S.String),
+          minSnapshotHistoryWindowInSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfig5_0SetParameter" });
     case 27:
@@ -5805,7 +5805,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           serverCa: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientCertificate: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           keyIdentifier: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -5858,7 +5858,7 @@ function __c33(j: number): any {
         S.Struct({
           auditAuthorizationSuccess: S.optional(S.Boolean),
           enableFlowControl: S.optional(S.Boolean),
-          minSnapshotHistoryWindowInSeconds: S.optional(S.String),
+          minSnapshotHistoryWindowInSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfig5_0_enterpriseSetParameter" });
     case 3:
@@ -5921,7 +5921,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
-          slowOpThreshold: S.optional(S.String),
+          slowOpThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           slowOpSampleRate: S.optional(S.Number),
           filter: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
@@ -5930,7 +5930,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           samplingRate: S.optional(S.Number),
-          maxTimeMs: S.optional(S.String),
+          maxTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfigSetParameterMirrorReads" });
     case 12:
@@ -5938,15 +5938,15 @@ function __c33(j: number): any {
         S.Struct({
           auditAuthorizationSuccess: S.optional(S.Boolean),
           enableFlowControl: S.optional(S.Boolean),
-          minSnapshotHistoryWindowInSeconds: S.optional(S.String),
-          flowControlTargetLagSeconds: S.optional(S.String),
-          flowControlWarnThresholdSeconds: S.optional(S.String),
-          migrateCloneInsertionBatchDelayMs: S.optional(S.String),
-          migrateCloneInsertionBatchSize: S.optional(S.String),
-          orphanCleanupDelaySecs: S.optional(S.String),
-          persistedChunkCacheUpdateMaxBatchSize: S.optional(S.String),
-          rangeDeleterBatchDelayMs: S.optional(S.String),
-          rangeDeleterBatchSize: S.optional(S.String),
+          minSnapshotHistoryWindowInSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          flowControlTargetLagSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          flowControlWarnThresholdSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          migrateCloneInsertionBatchDelayMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          migrateCloneInsertionBatchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          orphanCleanupDelaySecs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          persistedChunkCacheUpdateMaxBatchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rangeDeleterBatchDelayMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rangeDeleterBatchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           mirrorReads: S.optional(__S(1067, __c33, 11)),
           redactClientLogData: S.optional(S.Boolean),
           allowDiskUseByDefault: S.optional(S.Boolean),
@@ -5955,14 +5955,14 @@ function __c33(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          maxSizePercent: S.optional(S.String),
+          maxSizePercent: S.optional(S.BigInt.pipe(T.BigIntString())),
           minRetentionHours: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MongodConfigOplog" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          expireAfterSeconds: S.optional(S.String),
+          expireAfterSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongodConfigChangeStreamOptionsPreAndPostImages" });
     case 15:
@@ -6001,7 +6001,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
-          slowOpThreshold: S.optional(S.String),
+          slowOpThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           filter: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MongoCfgConfigOperationProfiling" });
@@ -6030,25 +6030,31 @@ function __c33(j: number): any {
         S.Struct({
           auditAuthorizationSuccess: S.optional(S.Boolean),
           readHedgingMode: S.optional(S.String),
-          shardingTaskExecutorPoolMaxSize: S.optional(S.String),
-          shardingTaskExecutorPoolMaxConnecting: S.optional(S.String),
-          shardingTaskExecutorPoolMinSize: S.optional(S.String),
+          shardingTaskExecutorPoolMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardingTaskExecutorPoolMaxConnecting: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardingTaskExecutorPoolMinSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           shardingTaskExecutorPoolReplicaSetMatching: S.optional(S.String),
-          shardingTaskExecutorPoolHostTimeoutMs: S.optional(S.String),
-          shardingTaskExecutorPoolRefreshRequirementMs: S.optional(S.String),
-          shardingTaskExecutorPoolRefreshTimeoutMs: S.optional(S.String),
+          shardingTaskExecutorPoolHostTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardingTaskExecutorPoolRefreshRequirementMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardingTaskExecutorPoolRefreshTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           warmMinConnectionsInShardingTaskExecutorPoolOnStartup: S.optional(S.Boolean),
-          warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs: S.optional(S.String),
-          shardingTaskExecutorPoolMaxSizeForConfigServers: S.optional(S.String),
-          shardingTaskExecutorPoolMinSizeForConfigServers: S.optional(S.String),
+          warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
+          shardingTaskExecutorPoolMaxSizeForConfigServers: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
+          shardingTaskExecutorPoolMinSizeForConfigServers: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
           redactClientLogData: S.optional(S.Boolean),
-          heartbeatFrequencyMs: S.optional(S.String),
+          heartbeatFrequencyMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongosConfigSetParameter" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          slowOpThreshold: S.optional(S.String),
+          slowOpThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           slowOpSampleRate: S.optional(S.Number),
           filter: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
@@ -6056,10 +6062,10 @@ function __c33(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          nodes: S.optional(S.String),
+          nodes: S.optional(S.BigInt.pipe(T.BigIntString())),
           majority: S.optional(S.Boolean),
           journal: S.optional(S.Boolean),
-          timeoutMs: S.optional(S.String),
+          timeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongosConfigBalancerConfigSecondaryThrottleWriteConcern" });
     case 25:
@@ -6080,7 +6086,7 @@ function __c33(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          localPingThresholdMs: S.optional(S.String),
+          localPingThresholdMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MongosConfigReplication" });
     case 28:
@@ -6089,7 +6095,7 @@ function __c33(j: number): any {
           net: S.optional(__S(1046, __c32, 22)),
           setParameter: S.optional(__S(1078, __c33, 22)),
           auditLog: S.optional(__S(1054, __c32, 30)),
-          chunkSize: S.optional(S.String),
+          chunkSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           operationProfiling: S.optional(__S(1079, __c33, 23)),
           balancerConfig: S.optional(__S(1082, __c33, 26)),
           replication: S.optional(__S(1083, __c33, 27)),
@@ -6099,7 +6105,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          targetFreeSpace: S.optional(S.String),
+          targetFreeSpace: S.optional(S.BigInt.pipe(T.BigIntString())),
           bloatPercent: S.optional(S.Number),
           compactionType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("COMPACTION_TYPE_UNSPECIFIED"),
@@ -6123,7 +6129,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 1:
@@ -6166,12 +6172,12 @@ function __c35(j: number): any {
         S.Struct({
           hostName: S.optional(S.String),
           hidden: S.optional(S.Boolean),
-          secondaryDelaySecs: S.optional(S.String),
+          secondaryDelaySecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           priority: S.optional(S.Number),
           assignPublicIp: S.optional(S.Boolean),
           updateMask: S.optional(S.String),
           tags: S.optional(__S(96, __c3, 0)),
-          votes: S.optional(S.String),
+          votes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UpdateHostSpec" });
     case 1:
@@ -6608,7 +6614,7 @@ function __c42(j: number): any {
             __S(1339, __c41, 27).pipe(T.Body("mongodb_6_0_enterprise")),
           ),
           backupWindowStart: S.optional(__S(1060, __c33, 4)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           performanceDiagnostics: S.optional(__S(1061, __c33, 5)),
           access: S.optional(__S(1062, __c33, 6)),
           mongodbConfig: S.optional(__S(1347, __c42, 3)),

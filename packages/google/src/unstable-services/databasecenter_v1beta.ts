@@ -315,7 +315,7 @@ export interface AggregateFleetResponse {
   /** Represents a row grouped by the fields in the input. */
   rows?: AggregateFleetRowList | undefined;
   /** Output only. The total number of rows in the entire list. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
@@ -643,9 +643,9 @@ export type QueryMetricsMetricsWindowEnum =
 /** QueryMetrics contains the metrics related to the query execution. */
 export interface QueryMetrics {
   /** The average number of rows processed by the query across all runs. */
-  rowsProcessed?: string | undefined;
+  rowsProcessed?: bigint | undefined;
   /** The number of times the query was executed. */
-  executionCount?: string | undefined;
+  executionCount?: bigint | undefined;
   /** The window over which the metrics are aggregated. */
   metricsWindow?: QueryMetricsMetricsWindowEnum | undefined;
   /** The total CPU time consumed by the query across all runs. */
@@ -656,9 +656,9 @@ export interface QueryMetrics {
 /** Metadata about inefficient query signal info for a database resource. */
 export interface InefficientQueryInfo {
   /** Cost of additional disk usage in bytes */
-  storageCostBytes?: string | undefined;
+  storageCostBytes?: bigint | undefined;
   /** Count of queries to be impacted if index is applied */
-  impactedQueriesCount?: string | undefined;
+  impactedQueriesCount?: bigint | undefined;
   /** SQL statement of the index. Based on the ddl type, this will be either CREATE INDEX or DROP INDEX. */
   sqlIndexStatement?: string | undefined;
   /** Name of the table where index is required */
@@ -1059,13 +1059,13 @@ export interface MaintenanceInfo {
 /** MachineConfig describes the configuration of a machine specific to a Database Resource. */
 export interface MachineConfig {
   /** Optional. Max slots for BigQuery Reservations. Max slots are in increments of 50. */
-  maxReservationSlotCount?: string | undefined;
+  maxReservationSlotCount?: bigint | undefined;
   /** Optional. Baseline slots for BigQuery Reservations. Baseline slots are in increments of 50. */
-  baselineSlotCount?: string | undefined;
+  baselineSlotCount?: bigint | undefined;
   /** Optional. The number of Shards (if applicable). */
   shardCount?: number | undefined;
   /** Memory size in bytes. */
-  memorySizeBytes?: string | undefined;
+  memorySizeBytes?: bigint | undefined;
   /** Optional. The number of vCPUs (if applicable). */
   vcpuCount?: number | undefined;
 }
@@ -1537,7 +1537,7 @@ export interface TypedValue {
   /** The value of the metric as double. */
   doubleValue?: number | undefined;
   /** The value of the metric as int. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
 }
 /** MetricData represents the metric data for a database resource. */
 export interface MetricData {
@@ -1630,7 +1630,7 @@ export interface QueryDatabaseResourceGroupsResponse {
   /** List of database resource groups that pass the filter. */
   resourceGroups?: DatabaseResourceGroupList | undefined;
   /** Output only. The total number of resource groups in the entire list. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Unordered list. List of unreachable regions from where data could not be retrieved. */
@@ -2006,7 +2006,7 @@ function __c2(j: number): any {
           resourceTotalCount: S.optional(S.Number),
           unreachable: S.optional(__S(128, __c4, 0)),
           rows: S.optional(__S(68, __c2, 4)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregateFleetResponse" });
@@ -2181,8 +2181,8 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rowsProcessed: S.optional(S.String),
-          executionCount: S.optional(S.String),
+          rowsProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           metricsWindow: S.optional(S.String),
           totalCpuTime: S.optional(S.String),
           avgCpuTime: S.optional(S.String),
@@ -2225,8 +2225,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          storageCostBytes: S.optional(S.String),
-          impactedQueriesCount: S.optional(S.String),
+          storageCostBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impactedQueriesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           sqlIndexStatement: S.optional(S.String),
           table: S.optional(S.String),
           database: S.optional(S.String),
@@ -2335,7 +2335,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceGroups: S.optional(__S(423, __c13, 7)),
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(128, __c4, 0)),
         }),
@@ -2403,10 +2403,10 @@ function __c14(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          maxReservationSlotCount: S.optional(S.String),
-          baselineSlotCount: S.optional(S.String),
+          maxReservationSlotCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          baselineSlotCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           shardCount: S.optional(S.Number),
-          memorySizeBytes: S.optional(S.String),
+          memorySizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           vcpuCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MachineConfig" });
@@ -2588,7 +2588,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           doubleValue: S.optional(S.Number),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TypedValue" });
     case 4:
