@@ -1,0 +1,12 @@
+{
+  "description": "`POST /sandboxes/{sandboxId}/exec` runs a command, so sending it again can run the command twice. Clowder answers 502 `Command failed to execute: ...` when the call to the cluster fails or times out after the command was sent (`exec` in packages/api/src/routers/sandboxes.ts, clowder-run/clowder@e48f046, 2026-12-30), and the default retry policy re-sends a 502. Send it once.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.clowder.api#SandboxesExec/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}
