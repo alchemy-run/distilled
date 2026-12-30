@@ -80,12 +80,9 @@ await Effect.runPromise(
 - `SHOPIFY_ACCESS_TOKEN` (required) — sent as `X-Shopify-Access-Token`. Always
   typed as `Redacted.Redacted<string>`.
 - `SHOPIFY_SHOP` — `<shop>.myshopify.com` or `<shop>`. Builds
-  `https://<shop>.myshopify.com/admin/api/<apiVersion>/graphql.json`.
+  `https://<shop>.myshopify.com/admin/api/2026-10/graphql.json`.
 - `SHOPIFY_API_BASE_URL` (optional) — origin override (host + optional port, no
   path) for proxies or local test servers.
-- `SHOPIFY_API_VERSION` (optional) — defaults to `"2026-10"`. Generated types
-  match `2026-10`; overriding `apiVersion` targets that endpoint version without
-  changing the compile-time schema types.
 
 For multi-shop processes, provide `CredentialsFromToken` per effect:
 
@@ -96,7 +93,6 @@ import { CredentialsFromToken } from "@distilled.cloud/shopify";
 const shopLayer = CredentialsFromToken({
   shop: "example-store.myshopify.com",
   accessToken: Redacted.make(process.env.SHOPIFY_ACCESS_TOKEN!),
-  apiVersion: "2026-10",
 });
 ```
 
@@ -203,6 +199,28 @@ const upsertSwatch = Query.fn((handle: string, label: string, hex: string) =>
 
 `Query.items` and `Query.pages` follow `pageInfo.endCursor` until `hasNextPage`
 is `false`, failing with `GraphQLPaginationError` if a cursor fails to advance.
+
+### Idempotency keys
+
+Mutations that take an idempotency key, such as `refundCreate` and
+`inventoryAdjustQuantities`, send a new UUID each time they run. If you retry
+one yourself, pass the same `idempotencyKey` on every attempt, so Shopify runs
+it once:
+
+```ts
+import type { InventorySetQuantitiesInput } from "@distilled.cloud/shopify";
+
+const setStock = Query.fn((input: InventorySetQuantitiesInput, idempotencyKey: string) =>
+  Shopify.inventorySetQuantities({ input, idempotencyKey }).pipe(
+    Query.map((payload) => ({
+      userErrors: payload.userErrors.pipe(
+        Query.map((err) => ({ code: err.code, field: err.field, message: err.message })),
+      ),
+    })),
+    Query.flatMap(unwrapUserErrors("inventorySetQuantities")),
+  ),
+);
+```
 
 ## Errors, throttling, and retries
 

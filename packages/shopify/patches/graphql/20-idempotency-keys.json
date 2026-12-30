@@ -1,0 +1,228 @@
+{
+  "description": "Idempotency keys, optional for the caller: core fills a missing one with a new UUID. 16 mutations require the key in the @idempotent(key: String!) field directive as of 2026-07; the schema says so only in their descriptions, and https://shopify.dev/docs/api/usage/idempotent-requests describes the directive. The client exposes it as an idempotencyKey argument. appUsageRecordCreate, orderCreateMandatePayment and subscriptionBillingAttemptCreate take the key as a normal input.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryActivate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryAdjustQuantities/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryMoveQuantities/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventorySetOnHandQuantities/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventorySetQuantities/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryShipmentAddItems/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryShipmentCreate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryShipmentCreateInTransit/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryShipmentReceive/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryTransferCreate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryTransferCreateAsReadyToShip/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryTransferDuplicate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inventoryTransferSetItems/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/locationActivate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/locationDeactivate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/refundCreate/args/idempotencyKey",
+      "value": {
+        "type": "String!",
+        "description": "Shopify runs repeated requests with the same key once.",
+        "directive": {
+          "name": "idempotent",
+          "arg": "key"
+        },
+        "idempotencyToken": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/appUsageRecordCreate/args/idempotencyKey/idempotencyToken",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/orderCreateMandatePayment/args/idempotencyKey/idempotencyToken",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/SubscriptionBillingAttemptInput/inputFields/idempotencyKey/idempotencyToken",
+      "value": true
+    }
+  ]
+}

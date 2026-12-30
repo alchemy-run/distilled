@@ -583,7 +583,7 @@ describe("GraphQL Query SDK generator", () => {
     expect(() => graphqlTypeString({ kind: "NON_NULL" })).toThrow("Incomplete GraphQL NON_NULL");
   });
 
-  test("emits composite roots for unions with __typename and typed field directives", () => {
+  test("emits union roots by __typename and optional idempotency keys", () => {
     const withUnionAndDirective = {
       ...fixture,
       types: fixture.types.map((type) =>
@@ -598,20 +598,24 @@ describe("GraphQL Query SDK generator", () => {
     const model = convertGraphQLClient(withUnionAndDirective);
     applyOperation(model, {
       op: "add",
-      path: "/types/Mutation/fields/projectCreate/directives",
-      value: [{ name: "idempotent", args: { key: { type: "String!" } } }],
+      path: "/types/Mutation/fields/projectCreate/args/idempotencyKey",
+      value: {
+        type: "String!",
+        directive: { name: "idempotent", arg: "key" },
+        idempotencyToken: true,
+      },
     });
     validateGraphQLModel(model);
     const output = generateGraphQLClient(model, options);
     expect(output).toContain(
-      'export type SearchResult = ({ readonly __typename: "Project" } & Project) | ({ readonly __typename: "User" } & User);',
+      'export interface SearchResult {\n  readonly __typename: "Project" | "User";\n}',
     );
     expect(output).toContain('root("query", "search", SearchResult');
     expect(output).not.toContain('rootLeaf("query", "search"');
+    expect(output).toContain("readonly idempotencyKey?: string | undefined");
     expect(output).toContain(
-      "readonly $directives: { readonly idempotent: { readonly key: string } }",
+      'argOptions: { directiveArgs: { idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" } }, idempotencyTokens: [["idempotencyKey"]] }',
     );
-    expect(output).toContain('directives: [{ name: "idempotent", argTypes: { key: "String!" } }]');
     expect(() => stripTypeScriptTypes(output)).not.toThrow();
   });
 });

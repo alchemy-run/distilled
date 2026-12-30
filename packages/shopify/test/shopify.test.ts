@@ -5,7 +5,6 @@ import {
   Credentials,
   CredentialsFromEnv,
   CredentialsFromToken,
-  DEFAULT_API_VERSION,
   GraphQLLive,
   GraphQLParseError,
   GraphQLTransportError,
@@ -112,13 +111,12 @@ const failWith = async <A, E>(
 };
 
 describe("credentials", () => {
-  test("check validates and normalizes shop, apiBaseUrl, apiVersion, and token", async () => {
+  test("check validates and normalizes shop, apiBaseUrl, and token", async () => {
     const bare = await Effect.runPromise(
       check({ shop: "example-store", accessToken: Redacted.make(" shpat_123 ") }),
     );
     expect(bare.shop).toBe("example-store.myshopify.com");
     expect(bare.apiBaseUrl).toBe("https://example-store.myshopify.com");
-    expect(bare.apiVersion).toBe(DEFAULT_API_VERSION);
     expect(Redacted.value(bare.accessToken)).toBe("shpat_123");
     expect(graphqlUrl(bare)).toBe(
       "https://example-store.myshopify.com/admin/api/2026-10/graphql.json",
@@ -127,12 +125,10 @@ describe("credentials", () => {
     const upper = await Effect.runPromise(
       check({
         shop: "  EXAMPLE-Store.myshopify.com. ",
-        apiVersion: "unstable",
         accessToken: Redacted.make("shpat_456"),
       }),
     );
     expect(upper.shop).toBe("example-store.myshopify.com");
-    expect(upper.apiVersion).toBe("unstable");
 
     const localOrigin = await Effect.runPromise(
       check({
@@ -143,14 +139,12 @@ describe("credentials", () => {
     expect(localOrigin.apiBaseUrl).toBe("http://127.0.0.1:8787");
     expect(graphqlUrl(localOrigin)).toBe("http://127.0.0.1:8787/admin/api/2026-10/graphql.json");
 
-    // Reject invalid shops, non-quarterly API versions, paths in apiBaseUrl, empty tokens, missing target.
+    // Reject invalid shops, paths in apiBaseUrl, empty tokens, missing target.
     for (const bad of [
       { shop: "", accessToken: Redacted.make("shpat_a") },
       { shop: "https://example-store.myshopify.com", accessToken: Redacted.make("shpat_a") },
       { shop: "example-store.example.com", accessToken: Redacted.make("shpat_a") },
       { shop: "-bad.myshopify.com", accessToken: Redacted.make("shpat_a") },
-      { shop: "example-store", apiVersion: "2026-02", accessToken: Redacted.make("shpat_a") },
-      { shop: "example-store", apiVersion: "v2", accessToken: Redacted.make("shpat_a") },
       {
         apiBaseUrl: "https://example-store.myshopify.com/admin/api/2026-10",
         accessToken: Redacted.make("shpat_a"),
@@ -165,11 +159,10 @@ describe("credentials", () => {
     }
   });
 
-  test("CredentialsFromEnv reads SHOPIFY_ACCESS_TOKEN, SHOPIFY_SHOP, and optional version", async () => {
+  test("CredentialsFromEnv reads SHOPIFY_ACCESS_TOKEN and SHOPIFY_SHOP", async () => {
     const provider = ConfigProvider.fromUnknown({
       SHOPIFY_ACCESS_TOKEN: "shpat_env_placeholder",
       SHOPIFY_SHOP: "my-demo-shop.myshopify.com",
-      SHOPIFY_API_VERSION: "2026-10",
     });
     const config = await Effect.runPromise(
       Effect.gen(function* () {
@@ -179,7 +172,6 @@ describe("credentials", () => {
     );
     expect(config.shop).toBe("my-demo-shop.myshopify.com");
     expect(config.apiBaseUrl).toBe("https://my-demo-shop.myshopify.com");
-    expect(config.apiVersion).toBe("2026-10");
     expect(Redacted.value(config.accessToken)).toBe("shpat_env_placeholder");
 
     const missing = await Effect.runPromise(

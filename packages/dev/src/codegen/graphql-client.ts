@@ -14,10 +14,18 @@ export interface GraphQLArgument {
    * Set by the name rule for `String` / `ID` inputs, or by patch.
    */
   readonly sensitive?: true;
-}
-export interface GraphQLFieldDirective {
-  readonly name: string;
-  readonly args: Record<string, GraphQLArgument>;
+  /**
+   * Root fields only: the client sends the argument as
+   * `@<name>(<arg>: ...)` on the field. Set by patch.
+   */
+  readonly directive?: { readonly name: string; readonly arg: string };
+  /**
+   * The key the API recognizes a repeated mutation by: optional for the
+   * caller, and core fills a missing one with a new UUID. On a mutation's
+   * argument, or on a field of an input that mutations take directly.
+   * Set by patch.
+   */
+  readonly idempotencyToken?: true;
 }
 export interface GraphQLField {
   readonly type: string;
@@ -27,8 +35,6 @@ export interface GraphQLField {
   readonly deprecated?: string | true;
   /** The value is a secret: typed `Redacted<…>` and wrapped at runtime. Set by patch. */
   readonly sensitive?: true;
-  /** Field directives supported or required on this field. Set by patch. */
-  readonly directives?: readonly GraphQLFieldDirective[];
 }
 export interface GraphQLType {
   readonly kind: string;
@@ -195,7 +201,13 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
     checkType(input.type, coordinate);
     if (input.sensitive && model.types[peelRef(input.type).name]?.kind !== "SCALAR")
       throw new Error(`${coordinate}: only scalar inputs can be sensitive`);
+    if (input.idempotencyToken && !["String", "String!"].includes(input.type))
+      throw new Error(`${coordinate}: an idempotency key must be a String`);
   };
+  const hasToken = (ref: string): boolean =>
+    Object.values(model.types[ref.replace(/[[\]!]/g, "")]?.inputFields ?? {}).some(
+      (field) => field.idempotencyToken,
+    );
   for (const name of [model.queryType, model.mutationType, model.subscriptionType]) {
     if (name && !model.types[name]) throw new Error(`Unknown GraphQL root ${name}`);
   }
@@ -204,20 +216,27 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
     for (const [fieldName, field] of Object.entries(type.fields ?? {})) {
       const coordinate = `${name}.${fieldName}`;
       checkType(field.type, coordinate);
-      for (const [argName, arg] of Object.entries(field.args))
-        checkInput(arg, `${coordinate}(${argName})`);
-      for (const directive of field.directives ?? []) {
-        if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(directive.name))
-          throw new Error(`${coordinate}: invalid GraphQL directive name ${directive.name}`);
-        for (const [argName, arg] of Object.entries(directive.args))
-          checkInput(arg, `${coordinate}@${directive.name}(${argName})`);
+      for (const [argName, arg] of Object.entries(field.args)) {
+        const at = `${coordinate}(${argName})`;
+        checkInput(arg, at);
+        if (arg.directive && name !== model.queryType && name !== model.mutationType)
+          throw new Error(`${at}: only a root field's argument can be sent in a directive`);
+        if (arg.idempotencyToken && name !== model.mutationType)
+          throw new Error(`${at}: only a mutation's argument can be an idempotency key`);
+        if (hasToken(arg.type) && (name !== model.mutationType || arg.type.startsWith("[")))
+          throw new Error(`${at}: an input with an idempotency key must be a mutation's argument`);
       }
       for (const error of field.errors) checkError(error, coordinate);
       if (field.sensitive && model.types[peelRef(field.type).name]?.kind !== "SCALAR")
         throw new Error(`${coordinate}: only scalar fields can be sensitive`);
     }
-    for (const [fieldName, field] of Object.entries(type.inputFields ?? {}))
-      checkInput(field, `${name}.${fieldName}`);
+    for (const [fieldName, field] of Object.entries(type.inputFields ?? {})) {
+      const at = `${name}.${fieldName}`;
+      checkInput(field, at);
+      if (field.directive) throw new Error(`${at}: an input field can't be sent in a directive`);
+      if (hasToken(field.type))
+        throw new Error(`${at}: an input with an idempotency key must be a mutation's argument`);
+    }
     for (const member of [...(type.possibleTypes ?? []), ...(type.interfaces ?? [])])
       checkType(member, name);
     if (type.schema !== undefined && type.kind !== "SCALAR")
@@ -225,6 +244,8 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
   }
 };
 
+const isRequired = (input: GraphQLArgument): boolean =>
+  input.type.endsWith("!") && !input.idempotencyToken;
 const literal = (value: unknown): string => JSON.stringify(value);
 const union = (values: readonly string[]): string => (values.length ? values.join(" | ") : "never");
 const documentation = (description?: string): string =>
@@ -298,8 +319,6 @@ export const generateGraphQLClient = (
     if (type.kind === "SCALAR") return type.scalar ?? "unknown";
     if (type.kind === "ENUM")
       return (type.enumValues ?? []).map((value) => JSON.stringify(value)).join(" | ") || "string";
-    if (type.kind === "UNION")
-      return (type.possibleTypes ?? []).filter(Boolean).join(" | ") || "unknown";
     return name;
   };
   /** Relay `edges { node }` → node type name, else undefined. */
@@ -374,8 +393,8 @@ export const generateGraphQLClient = (
     field: GraphQLField,
   ): { readonly ts: string; readonly required: boolean } => {
     const entries = Object.entries(field.args);
-    const required = entries.filter(([, arg]) => arg.type.endsWith("!"));
-    const optional = entries.filter(([, arg]) => !arg.type.endsWith("!"));
+    const required = entries.filter(([, arg]) => isRequired(arg));
+    const optional = entries.filter(([, arg]) => !isRequired(arg));
     return {
       ts: [
         ...required.map(
@@ -468,32 +487,28 @@ export const generateGraphQLClient = (
       : "globalErrors";
     return { type, specs };
   };
-  const directiveFieldTs = (
-    directives: readonly GraphQLFieldDirective[] | undefined,
-  ): { readonly ts: string; readonly required: boolean } | undefined => {
-    if (!directives || directives.length === 0) return undefined;
-    let anyRequired = false;
-    const entries = directives.map((directive) => {
-      const argEntries = Object.entries(directive.args);
-      if (argEntries.length === 0) {
-        return `readonly ${directive.name}?: boolean | undefined`;
-      }
-      const req = argEntries.filter(([, arg]) => arg.type.endsWith("!"));
-      const opt = argEntries.filter(([, arg]) => !arg.type.endsWith("!"));
-      const directiveRequired = req.length > 0;
-      if (directiveRequired) anyRequired = true;
-      const body = [
-        ...req.map(([argName, arg]) => `readonly ${argName}: ${tsArg(arg.type, arg.sensitive)}`),
-        ...opt.map(
-          ([argName, arg]) => `readonly ${argName}?: ${tsArg(arg.type, arg.sensitive)} | undefined`,
-        ),
-      ].join("; ");
-      return `readonly ${directive.name}${directiveRequired ? "" : "?"}: { ${body} }${directiveRequired ? "" : " | undefined"}`;
-    });
-    return {
-      ts: `readonly $directives${anyRequired ? "" : "?"}: { ${entries.join("; ")} }${anyRequired ? "" : " | undefined"}`,
-      required: anyRequired,
-    };
+  /** The `argOptions` of a root field, or undefined when its arguments need none. */
+  const rootArgOptions = (field: GraphQLField): string | undefined => {
+    const args = Object.entries(field.args);
+    const directiveArgs = args.flatMap(([argName, { directive, type }]) =>
+      directive
+        ? [
+            `${argName}: { directive: ${literal(directive.name)}, arg: ${literal(directive.arg)}, type: ${literal(type)} }`,
+          ]
+        : [],
+    );
+    const tokens = args.flatMap(([argName, arg]) =>
+      arg.idempotencyToken
+        ? [[argName]]
+        : Object.entries(model.types[peelRef(arg.type).name]?.inputFields ?? {}).flatMap(
+            ([fieldName, input]) => (input.idempotencyToken ? [[argName, fieldName]] : []),
+          ),
+    );
+    const options = [
+      ...(directiveArgs.length ? [`directiveArgs: { ${directiveArgs.join(", ")} }`] : []),
+      ...(tokens.length ? [`idempotencyTokens: ${literal(tokens)}`] : []),
+    ];
+    return options.length ? `{ ${options.join(", ")} }` : undefined;
   };
   const rootFn = (kind: "query" | "mutation", fieldName: string, field: GraphQLField): string => {
     const errors = rootErrors(field);
@@ -501,41 +516,27 @@ export const generateGraphQLClient = (
     const node = !list ? connectionNode(name) : undefined;
     const resultTs = tsOutput(field.type, field.sensitive);
     const argEntries = Object.entries(field.args);
+    const wireArgs = argEntries.filter(([, arg]) => !arg.directive);
     const argTypes =
-      argEntries.length > 0
-        ? `{ ${argEntries.map(([argName, arg]) => `${argName}: ${JSON.stringify(arg.type)}`).join(", ")} }`
+      wireArgs.length > 0
+        ? `{ ${wireArgs.map(([argName, arg]) => `${argName}: ${JSON.stringify(arg.type)}`).join(", ")} }`
         : undefined;
     const argFields = argFieldsOf(field);
-    const directivesField = directiveFieldTs(field.directives);
-    const allArgParts = [argFields.ts, directivesField?.ts].filter(Boolean).join("; ");
-    const hasAnyArgs = argEntries.length > 0 || directivesField !== undefined;
-    const hasRequiredArgs = argFields.required || (directivesField?.required ?? false);
-    const sig = !hasAnyArgs
-      ? ""
-      : hasRequiredArgs
-        ? `args: { ${allArgParts} }`
-        : `args?: { ${allArgParts} }`;
-    const argsExpr = !hasAnyArgs ? ", undefined" : ", args";
+    const sig =
+      argEntries.length === 0
+        ? ""
+        : argFields.required
+          ? `args: { ${argFields.ts} }`
+          : `args?: { ${argFields.ts} }`;
+    const argsExpr = argEntries.length === 0 ? ", undefined" : ", args";
     const argTypesExpr = argTypes ? `, ${argTypes}` : ", undefined";
     const check = scalarCheck(field.type);
-    const directiveSpecs =
-      field.directives && field.directives.length > 0
-        ? `[${field.directives
-            .map((directive) => {
-              const dArgs = Object.entries(directive.args);
-              const dArgTypes =
-                dArgs.length > 0
-                  ? `, argTypes: { ${dArgs.map(([argName, arg]) => `${argName}: ${JSON.stringify(arg.type)}`).join(", ")} }`
-                  : "";
-              return `{ name: ${JSON.stringify(directive.name)}${dArgTypes} }`;
-            })
-            .join(", ")}]`
-        : undefined;
+    const argOptions = rootArgOptions(field);
     const options = [
       ...(field.sensitive ? ["sensitive: true"] : []),
       `type: ${JSON.stringify(field.type)}`,
       ...(check ? [`check: ${JSON.stringify(check)}`] : []),
-      ...(directiveSpecs ? [`directives: ${directiveSpecs}`] : []),
+      ...(argOptions ? [`argOptions: ${argOptions}`] : []),
     ];
     const rest = `${argsExpr}${argTypesExpr}, ${errors.specs}, { ${options.join(", ")} }`;
     const result = `Query<${resultTs}, ${errors.type}>`;
@@ -663,7 +664,7 @@ export const generateGraphQLClient = (
     const type = model.types[name]!;
     const fields = Object.entries(type.inputFields ?? {}).map(
       ([fieldName, field]) =>
-        `  readonly ${fieldName}${field.type.endsWith("!") ? "" : "?"}: ${tsArg(field.type, field.sensitive)}${field.type.endsWith("!") ? "" : " | undefined"};`,
+        `  readonly ${fieldName}${isRequired(field) ? "" : "?"}: ${tsArg(field.type, field.sensitive)}${isRequired(field) ? "" : " | undefined"};`,
     );
     lines.push(documentation(type.description) + `export interface ${name} {`, ...fields, "}", "");
   }
@@ -672,7 +673,7 @@ export const generateGraphQLClient = (
     const type = model.types[name]!;
     lines.push(
       documentation(type.description) +
-        `export type ${name} = ${(type.possibleTypes ?? []).map((member) => `({ readonly __typename: ${literal(member)} } & ${member})`).join(" | ") || "unknown"};`,
+        `export interface ${name} {\n  readonly __typename: ${union((type.possibleTypes ?? []).map(literal))};\n}`,
       "",
     );
   }

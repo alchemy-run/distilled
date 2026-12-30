@@ -371,21 +371,30 @@ const fieldsOf = (typeRef: TypeRef): Record<string, FieldMeta> => {
 const isScalarTypeRef = (type: TypeRef): boolean =>
   type.tag === "scalar" || (type.tag === "list" && isScalarTypeRef(type.of));
 
-export interface DirectiveMeta {
-  readonly name: string;
-  readonly argTypes?: ArgMeta;
+/** An argument GraphQL takes in a field directive: `@<directive>(<arg>: ...)`. */
+export interface DirectiveArg {
+  readonly directive: string;
+  readonly arg: string;
+  readonly type: string;
 }
 
-export interface SelDirective {
-  readonly name: string;
-  readonly args: Record<string, string> | undefined;
+/** How a root field sends its arguments, beyond their GraphQL types. */
+export interface RootArgOptions {
+  /** Arguments sent in a directive on the field, by the name the caller uses. */
+  readonly directiveArgs?: Readonly<Record<string, DirectiveArg>>;
+  /**
+   * Paths of the idempotency keys in the arguments. A key the caller leaves
+   * out is a new UUID each time the document runs.
+   */
+  readonly idempotencyTokens?: ReadonlyArray<ReadonlyArray<string>>;
 }
 
 export interface SelNode {
   field: string;
   alias: string | undefined;
   args: Record<string, string> | undefined;
-  directives?: ReadonlyArray<SelDirective>;
+  /** Directive name -> its arguments' variables. */
+  directives?: Record<string, Record<string, string>>;
   children: Map<string, SelNode>;
   isScalar: boolean;
   isList: boolean;
@@ -600,8 +609,7 @@ type RootExpr = {
   /** The root field's GraphQL type, for example `[Project!]!`. */
   readonly wireType?: string;
   readonly check?: ScalarCheck;
-  /** Field directives supported or required on this root field. */
-  readonly directives?: ReadonlyArray<DirectiveMeta>;
+  readonly argOptions?: RootArgOptions;
 };
 
 type PropExpr = {
@@ -815,8 +823,7 @@ export interface RootOptions {
   /** The root field's GraphQL type, for example `[Project!]!`. */
   readonly type?: string;
   readonly check?: ScalarCheck;
-  /** Field directives supported or required on this root field. */
-  readonly directives?: ReadonlyArray<DirectiveMeta>;
+  readonly argOptions?: RootArgOptions;
 }
 
 const rootExpr = (
@@ -840,7 +847,7 @@ const rootExpr = (
   ...(options.sensitive ? { sensitive: true } : {}),
   ...(options.type ? { wireType: options.type } : {}),
   ...(options.check ? { check: options.check } : {}),
-  ...(options.directives?.length ? { directives: options.directives } : {}),
+  ...(options.argOptions ? { argOptions: options.argOptions } : {}),
 });
 
 export const root = <Value, Error = never>(
@@ -952,87 +959,48 @@ interface RootErrors {
   readonly errors: ReadonlyArray<ErrorSpec>;
 }
 
+const bindVar = (forest: Forest, type: string, value: unknown): string => {
+  const name = `v${forest.varI++}`;
+  forest.vars.set(name, { type, value });
+  return name;
+};
+
 const bindArgsOrThrow = (
   forest: Forest,
   field: string,
   args: Record<string, unknown> | undefined,
   argTypes: ArgMeta | undefined,
-): Record<string, string> | undefined => {
-  if (args === undefined) return undefined;
-  const bound: Record<string, string> = {};
-  let hasArgs = false;
-  for (const [name, value] of Object.entries(args)) {
+  directiveArgs: RootArgOptions["directiveArgs"],
+): Pick<SelNode, "args" | "directives"> => {
+  let bound: Record<string, string> | undefined;
+  let directives: Record<string, Record<string, string>> | undefined;
+  for (const [name, value] of Object.entries(args ?? {})) {
     if (value === undefined) continue;
+    if (directiveArgs !== undefined && Object.hasOwn(directiveArgs, name)) {
+      const { directive, arg, type } = directiveArgs[name]!;
+      directives ??= {};
+      (directives[directive] ??= {})[arg] = bindVar(forest, type, value);
+      continue;
+    }
     const type =
       argTypes !== undefined && Object.hasOwn(argTypes, name) ? argTypes[name] : undefined;
     if (type === undefined) throw new GqlError(`${field} takes no argument "${name}"`);
-    forest.vars.set(`v${forest.varI}`, { type, value });
-    bound[name] = `v${forest.varI++}`;
-    hasArgs = true;
+    (bound ??= {})[name] = bindVar(forest, type, value);
   }
-  return hasArgs ? bound : undefined;
+  return { args: bound, ...(directives !== undefined ? { directives } : {}) };
 };
 
-const bindDirectivesOrThrow = (
-  forest: Forest,
-  field: string,
-  rawDirectives: unknown,
-  directiveSpecs: ReadonlyArray<DirectiveMeta> | undefined,
-): ReadonlyArray<SelDirective> | undefined => {
-  if (
-    rawDirectives === undefined &&
-    (directiveSpecs === undefined || directiveSpecs.length === 0)
-  ) {
-    return undefined;
+/** `args` with a new UUID at `path` when the caller left it out. */
+const withIdempotencyToken = (
+  args: Record<string, unknown> | undefined,
+  [name, ...rest]: ReadonlyArray<string>,
+): Record<string, unknown> | undefined => {
+  if (name === undefined) return args;
+  const value = args?.[name];
+  if (rest.length > 0) {
+    return isRecord(value) ? { ...args, [name]: withIdempotencyToken(value, rest) } : args;
   }
-  if (rawDirectives !== undefined && !isRecord(rawDirectives)) {
-    throw new GqlError(`${field}: $directives must be an object`);
-  }
-  const provided = isRecord(rawDirectives) ? rawDirectives : {};
-  const specs = directiveSpecs ?? [];
-  const byName = new Map(specs.map((d) => [d.name, d]));
-  for (const name of Object.keys(provided)) {
-    if (!byName.has(name)) throw new GqlError(`${field} takes no directive "@${name}"`);
-  }
-  const out: SelDirective[] = [];
-  for (const spec of specs) {
-    const val = provided[spec.name];
-    const requiredArgs = Object.entries(spec.argTypes ?? {}).filter(([, t]) => t.endsWith("!"));
-    if (val === undefined) {
-      if (requiredArgs.length > 0) {
-        throw new GqlError(`${field} requires directive "@${spec.name}"`);
-      }
-      continue;
-    }
-    if (val === false) {
-      if (requiredArgs.length > 0) {
-        throw new GqlError(`${field} requires directive "@${spec.name}"`);
-      }
-      continue;
-    }
-    if (val === true) {
-      if (requiredArgs.length > 0) {
-        throw new GqlError(
-          `${field} directive "@${spec.name}" requires argument "${requiredArgs[0]![0]}"`,
-        );
-      }
-      out.push({ name: spec.name, args: undefined });
-      continue;
-    }
-    if (!isRecord(val)) {
-      throw new GqlError(`${field} directive "@${spec.name}" value must be an object or boolean`);
-    }
-    for (const [argName] of requiredArgs) {
-      if (val[argName] === undefined) {
-        throw new GqlError(`${field} directive "@${spec.name}" requires argument "${argName}"`);
-      }
-    }
-    out.push({
-      name: spec.name,
-      args: bindArgsOrThrow(forest, `${field} @${spec.name}`, val, spec.argTypes),
-    });
-  }
-  return out.length > 0 ? out : undefined;
+  return value === undefined ? { ...args, [name]: globalThis.crypto.randomUUID() } : args;
 };
 
 const ensureChildOrThrow = (
@@ -1042,7 +1010,7 @@ const ensureChildOrThrow = (
   options: {
     args?: Record<string, unknown>;
     argTypes?: ArgMeta;
-    directives?: ReadonlyArray<DirectiveMeta>;
+    argOptions?: RootArgOptions;
     isScalar?: boolean;
     isList?: boolean;
     sensitive?: boolean;
@@ -1050,15 +1018,8 @@ const ensureChildOrThrow = (
     check?: ScalarCheck;
   },
 ): SelNode => {
-  const rawArgs = unwrapRedactedDeep(options.args) as Record<string, unknown> | undefined;
-  let fieldArgs: Record<string, unknown> | undefined = rawArgs;
-  let rawDirectives: unknown;
-  if (rawArgs !== undefined && Object.hasOwn(rawArgs, "$directives")) {
-    const { $directives, ...rest } = rawArgs;
-    rawDirectives = $directives;
-    fieldArgs = Object.keys(rest).length > 0 ? rest : undefined;
-  }
-  const key = rawArgs === undefined ? field : `${field}:${stableStringifyOrThrow(rawArgs)}`;
+  const args = unwrapRedactedDeep(options.args) as Record<string, unknown> | undefined;
+  const key = args === undefined ? field : `${field}:${stableStringifyOrThrow(args)}`;
   const existing = parent.children.get(key);
   if (existing) return existing;
   const taken = new Set([...parent.children.values()].map((c) => c.alias ?? c.field));
@@ -1068,13 +1029,17 @@ const ensureChildOrThrow = (
       alias = `${field}_${forest.aliasI++}`;
     } while (taken.has(alias));
   }
-  const boundArgs = bindArgsOrThrow(forest, field, fieldArgs, options.argTypes);
-  const boundDirectives = bindDirectivesOrThrow(forest, field, rawDirectives, options.directives);
+  const sentArgs = (options.argOptions?.idempotencyTokens ?? []).reduce(withIdempotencyToken, args);
   const sel: SelNode = {
     field,
     alias,
-    args: boundArgs,
-    ...(boundDirectives !== undefined ? { directives: boundDirectives } : {}),
+    ...bindArgsOrThrow(
+      forest,
+      field,
+      sentArgs,
+      options.argTypes,
+      options.argOptions?.directiveArgs,
+    ),
     children: new Map(),
     isScalar: options.isScalar ?? false,
     isList: options.isList ?? false,
@@ -1114,7 +1079,7 @@ const paintAbsOrThrow = (forest: Forest, expr: Expr): Path => {
       const node = ensureChildOrThrow(forest, forest.roots, expr.field, {
         args: expr.args,
         argTypes: expr.argTypes,
-        directives: expr.directives,
+        argOptions: expr.argOptions,
         // Leaf roots (`projectDelete: Boolean!`) take no sub-selection.
         isScalar: isScalarTypeRef(expr.type),
         isList: expr.type.tag === "list" && !expr.connection,
@@ -1330,17 +1295,11 @@ const printChildren = (node: SelNode, indent: number): string => {
         .join(", ");
       head += `(${printed})`;
     }
-    if (child.directives && child.directives.length > 0) {
-      for (const directive of child.directives) {
-        if (directive.args && Object.keys(directive.args).length > 0) {
-          const printed = Object.entries(directive.args)
-            .map(([argName, varName]) => `${argName}: $${varName}`)
-            .join(", ");
-          head += ` @${directive.name}(${printed})`;
-        } else {
-          head += ` @${directive.name}`;
-        }
-      }
+    for (const [directive, args] of Object.entries(child.directives ?? {})) {
+      const printed = Object.entries(args)
+        .map(([argName, varName]) => `${argName}: $${varName}`)
+        .join(", ");
+      head += ` @${directive}(${printed})`;
     }
     if (child.isScalar) lines.push(`${pad}${head}`);
     else {

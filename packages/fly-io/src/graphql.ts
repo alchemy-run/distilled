@@ -844,7 +844,9 @@ export interface ValidateWireGuardPeersInput {
 }
 
 /** Objects that change apps */
-export type AppChangeActor = Build | Release | Secret;
+export interface AppChangeActor {
+  readonly __typename: "Build" | "Release" | "Secret";
+}
 
 export interface AccessToken {
   readonly createdAt: string;
@@ -1169,7 +1171,7 @@ export interface AppCertificateValidationError {
 }
 
 export interface AppChange {
-  readonly actor: Build | Release | Secret | null;
+  readonly actor: AppChangeActor | null;
   readonly actorType: string;
   readonly app: App;
   readonly createdAt: string;

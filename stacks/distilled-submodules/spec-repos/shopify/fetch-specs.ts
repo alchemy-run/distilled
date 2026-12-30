@@ -3,26 +3,17 @@
  * Fetches the Shopify Admin GraphQL API schema (2026-10) to ../specs/schema.json.
  *
  * Uses Shopify's official unauthenticated introspection proxy at
- * https://shopify.dev/admin-graphql-direct-proxy/<apiVersion>.
+ * https://shopify.dev/admin-graphql-direct-proxy/2026-10.
  *
  * Usage:
  *   node fetch-specs.ts
- *
- * Optional env:
- *   SHOPIFY_API_VERSION  API version to introspect (default: "2026-10")
  */
 
 import { mkdirSync } from "fs";
 import { rename, writeFile } from "fs/promises";
 
-const API_VERSION_RE = /^(?:\d{4}-(?:01|04|07|10)|unstable)$/;
-const API_VERSION = (process.env.SHOPIFY_API_VERSION ?? "2026-10").trim();
-if (!API_VERSION_RE.test(API_VERSION)) {
-  throw new Error(
-    `Invalid SHOPIFY_API_VERSION "${API_VERSION}". Expected quarterly "YYYY-{01,04,07,10}" or "unstable".`,
-  );
-}
-const SCHEMA_URL = `https://shopify.dev/admin-graphql-direct-proxy/${encodeURIComponent(API_VERSION)}`;
+const API_VERSION = "2026-10";
+const SCHEMA_URL = `https://shopify.dev/admin-graphql-direct-proxy/${API_VERSION}`;
 const SPECS_DIR = "../specs";
 const OUTPUT_PATH = `${SPECS_DIR}/schema.json`;
 const TEMP_PATH = `${OUTPUT_PATH}.tmp`;

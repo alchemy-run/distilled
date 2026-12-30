@@ -1120,7 +1120,7 @@ describe("caller callbacks and response shape", () => {
   });
 });
 
-describe("field directives and pagination safety", () => {
+describe("idempotency keys and pagination safety", () => {
   const ItemMeta: TypeMeta = {
     name: "Item",
     fields: { id: scalarField("id") },
@@ -1144,52 +1144,69 @@ describe("field directives and pagination safety", () => {
     },
   };
 
-  test("emits field directives as bound variables and rejects missing required directives", async () => {
+  test("sends an idempotency key in a directive or an input, and fills a missing one per run", async () => {
     const seen: CompiledOperation[] = [];
     const transport = Layer.succeed(GqlTransport, {
       execute: (req) => {
         seen.push(req);
-        return Effect.succeed({
-          data: {
-            adjust: { order: { id: "o1" } },
-            adjust_0: { order: { id: "o2" } },
-          },
-        });
+        return Effect.succeed({ data: { adjust: { order: { id: "o1" } } } });
       },
     });
-    const adjust = (args: {
-      readonly qty: number;
-      readonly $directives?: { readonly idempotent?: { readonly key?: string } };
-    }) =>
+    const adjust = (args?: { readonly qty?: number; readonly idempotencyKey?: string }) =>
       root<{ order: { id: string } }>(
         "mutation",
         "adjust",
         CreateOrderPayloadMeta,
         args,
-        { qty: "Int!" },
+        { qty: "Int" },
         [],
-        { directives: [{ name: "idempotent", argTypes: { key: "String!" } }] },
+        {
+          argOptions: {
+            directiveArgs: {
+              idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+            },
+            idempotencyTokens: [["idempotencyKey"]],
+          },
+        },
       );
+    const run = <A, E>(effect: Effect.Effect<A, E, GqlTransport>) =>
+      Effect.runPromise(effect.pipe(Effect.provide(transport)));
 
-    const out = await Effect.runPromise(
-      Query.fn(() => ({
-        first: adjust({ qty: 1, $directives: { idempotent: { key: "k-1" } } }).order.id,
-        second: adjust({ qty: 1, $directives: { idempotent: { key: "k-2" } } }).order.id,
-      }))().pipe(Effect.provide(transport)),
-    );
-    expect(out).toEqual({ first: "o1", second: "o2" });
-    expect(seen).toHaveLength(1);
+    await run(Query.fn(() => adjust({ qty: 1, idempotencyKey: "k-1" }).order.id)());
     expect(seen[0]!.document).toContain("adjust(qty: $v0) @idempotent(key: $v1)");
-    expect(seen[0]!.document).toContain("adjust_0: adjust(qty: $v2) @idempotent(key: $v3)");
-    expect(seen[0]!.variables).toEqual({ v0: 1, v1: "k-1", v2: 1, v3: "k-2" });
+    expect(seen[0]!.variables).toEqual({ v0: 1, v1: "k-1" });
 
-    const missing = await Effect.runPromise(
-      Effect.flip(Query.fn(() => adjust({ qty: 1 }).order.id)().pipe(Effect.provide(transport))),
-    );
-    expect(missing).toMatchObject({
-      _tag: "GqlError",
-      message: 'adjust requires directive "@idempotent"',
+    const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+    const call = Query.fn(() => {
+      const payload = adjust();
+      return { a: payload.order.id, b: payload.order.id };
+    })();
+    await run(call);
+    await run(call);
+    const [, first, second] = seen;
+    expect(first!.document).toContain("adjust @idempotent(key: $v0)");
+    expect(first!.variables).toEqual({ v0: expect.stringMatching(uuid) });
+    expect(second!.variables.v0).toMatch(uuid);
+    expect(second!.variables.v0).not.toBe(first!.variables.v0);
+
+    const charge = (input: { readonly amount: number; readonly idempotencyKey?: string }) =>
+      root<{ order: { id: string } }>(
+        "mutation",
+        "adjust",
+        CreateOrderPayloadMeta,
+        { input },
+        { input: "ChargeInput!" },
+        [],
+        { argOptions: { idempotencyTokens: [["input", "idempotencyKey"]] } },
+      );
+    const input = { amount: 5 };
+    await run(Query.fn(() => charge(input).order.id)());
+    expect(seen[3]!.variables).toEqual({
+      v0: { amount: 5, idempotencyKey: expect.stringMatching(uuid) },
     });
+    expect(input).toEqual({ amount: 5 });
+    await run(Query.fn(() => charge({ amount: 5, idempotencyKey: "k-2" }).order.id)());
+    expect(seen[4]!.variables).toEqual({ v0: { amount: 5, idempotencyKey: "k-2" } });
   });
 
   test("Query.pages rejects mutation-rooted selections and backward pagination before sending any request", async () => {

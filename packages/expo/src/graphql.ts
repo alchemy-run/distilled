@@ -3722,44 +3722,68 @@ export interface WorkflowsInsightsTimespanInput {
   readonly start: string;
 }
 
-export type AccountUsageMetadata = AccountUsageEASBuildMetadata;
+export interface AccountUsageMetadata {
+  readonly __typename: "AccountUsageEASBuildMetadata";
+}
 
-export type ChannelBuildOrEmbeddedUpdate = Build | EmbeddedUpdate;
+export interface ChannelBuildOrEmbeddedUpdate {
+  readonly __typename: "Build" | "EmbeddedUpdate";
+}
 
-export type ConcurrencyConsumer = Build | JobRun;
+export interface ConcurrencyConsumer {
+  readonly __typename: "Build" | "JobRun";
+}
 
-export type DeviceRunSessionRemoteConfig =
-  | AgentDeviceRunSessionRemoteConfig
-  | AppiumRunSessionRemoteConfig
-  | ArgentRunSessionRemoteConfig
-  | ServeSimRunSessionRemoteConfig
-  | WebPreviewOnlyRunSessionRemoteConfig;
+export interface DeviceRunSessionRemoteConfig {
+  readonly __typename:
+    | "AgentDeviceRunSessionRemoteConfig"
+    | "AppiumRunSessionRemoteConfig"
+    | "ArgentRunSessionRemoteConfig"
+    | "ServeSimRunSessionRemoteConfig"
+    | "WebPreviewOnlyRunSessionRemoteConfig";
+}
 
-export type FcmSnippet = FcmSnippetLegacy | FcmSnippetV1;
+export interface FcmSnippet {
+  readonly __typename: "FcmSnippetLegacy" | "FcmSnippetV1";
+}
 
-export type NotificationMetadata =
-  | BuildLimitThresholdExceededMetadata
-  | BuildPlanCreditThresholdExceededMetadata
-  | TestNotificationMetadata;
+export interface NotificationMetadata {
+  readonly __typename:
+    | "BuildLimitThresholdExceededMetadata"
+    | "BuildPlanCreditThresholdExceededMetadata"
+    | "TestNotificationMetadata";
+}
 
 /** Union type representing either account-level or app-level notification preferences */
-export type NotificationPreferenceItem = AccountNotificationPreference | AppNotificationPreference;
+export interface NotificationPreferenceItem {
+  readonly __typename: "AccountNotificationPreference" | "AppNotificationPreference";
+}
 
-export type PlanEnablement = Concurrencies | EASTotalPlanEnablement;
+export interface PlanEnablement {
+  readonly __typename: "Concurrencies" | "EASTotalPlanEnablement";
+}
 
-export type StartPostHogConnectionResult = PostHogOrganizationConnection | PostHogPendingConnection;
+export interface StartPostHogConnectionResult {
+  readonly __typename: "PostHogOrganizationConnection" | "PostHogPendingConnection";
+}
 
-export type UpdatesTimelineItem = EmbeddedUpdate | UpdateGroup;
+export interface UpdatesTimelineItem {
+  readonly __typename: "EmbeddedUpdate" | "UpdateGroup";
+}
 
-export type WorkflowJobSkipReason =
-  | WorkflowJobSkipReasonIfConditionNotMet
-  | WorkflowJobSkipReasonUnsuccessfulDependencies;
+export interface WorkflowJobSkipReason {
+  readonly __typename:
+    | "WorkflowJobSkipReasonIfConditionNotMet"
+    | "WorkflowJobSkipReasonUnsuccessfulDependencies";
+}
 
-export type WorkflowRunCancelReason =
-  | WorkflowRunCancelReasonConcurrencyGroup
-  | WorkflowRunCancelReasonConcurrencyGroupQueueFull
-  | WorkflowRunCancelReasonConcurrencyGroupReplaced
-  | WorkflowRunCancelReasonWorkflowCall;
+export interface WorkflowRunCancelReason {
+  readonly __typename:
+    | "WorkflowRunCancelReasonConcurrencyGroup"
+    | "WorkflowRunCancelReasonConcurrencyGroupQueueFull"
+    | "WorkflowRunCancelReasonConcurrencyGroupReplaced"
+    | "WorkflowRunCancelReasonWorkflowCall";
+}
 
 export interface AcceptUserInvitationResult {
   readonly success: boolean;
@@ -3856,7 +3880,7 @@ export interface Account {
     AccountBillingPeriodUsage | null,
     { readonly date: string }
   >;
-  readonly concurrencyConsumers: ReadonlyArray<Build | JobRun>;
+  readonly concurrencyConsumers: ReadonlyArray<ConcurrencyConsumer>;
   readonly convexTeamConnections: ReadonlyArray<ConvexTeamConnection>;
   readonly createdAt: string;
   readonly credentialsProtectionEnabled: boolean;
@@ -3886,7 +3910,7 @@ export interface Account {
   readonly onboardingStats: AccountOnboardingStats;
   readonly owner: User | null;
   readonly ownerUserActor: UserActor | null;
-  readonly pendingConcurrencyConsumers: ReadonlyArray<Build | JobRun>;
+  readonly pendingConcurrencyConsumers: ReadonlyArray<ConcurrencyConsumer>;
   readonly pendingSentryInstallation: PendingSentryInstallation | null;
   readonly posthogOrganizationConnection: PostHogOrganizationConnection | null;
   readonly profileImageUrl: string;
@@ -3915,9 +3939,7 @@ export interface Account {
   readonly users: ReadonlyArray<UserPermission>;
   readonly userSpecifiedAccountUsage: "COMPANY" | "PERSONAL" | null;
   readonly vexoAccountConnection: VexoAccountConnection | null;
-  readonly viewerNotificationPreferences: ReadonlyArray<
-    AccountNotificationPreference | AppNotificationPreference
-  >;
+  readonly viewerNotificationPreferences: ReadonlyArray<NotificationPreferenceItem>;
   readonly viewerUserPermission: UserPermission;
   readonly viewerUserPermission2: ViewerUserPermission;
 }
@@ -4552,7 +4574,7 @@ export interface AndroidFcm {
   readonly createdAt: string;
   readonly credential: unknown;
   readonly id: string;
-  readonly snippet: FcmSnippetLegacy | FcmSnippetV1;
+  readonly snippet: FcmSnippet;
   readonly updatedAt: string;
   readonly version: "LEGACY" | "V1";
 }
@@ -4686,13 +4708,11 @@ export interface App {
   readonly updateGroups: ReadonlyArray<ReadonlyArray<Update>>;
   readonly updates: ReadonlyArray<Update>;
   readonly updatesPaginated: ReadonlyArray<Update>;
-  readonly updatesTimeline: ReadonlyArray<EmbeddedUpdate | UpdateGroup>;
+  readonly updatesTimeline: ReadonlyArray<UpdatesTimelineItem>;
   readonly usageMetrics: AppUsageMetrics;
   readonly username: string;
   readonly vexoApp: VexoApp | null;
-  readonly viewerNotificationPreferences: ReadonlyArray<
-    AccountNotificationPreference | AppNotificationPreference
-  >;
+  readonly viewerNotificationPreferences: ReadonlyArray<NotificationPreferenceItem>;
   readonly webhooks: ReadonlyArray<Webhook>;
   readonly workerCustomDomain: WorkerCustomDomain | null;
   readonly workerDeployment: FieldWithArgs<
@@ -7015,7 +7035,7 @@ export interface BuildSubmissionsConnection {
 
 export interface ChannelBuildOrEmbeddedUpdateEdge {
   readonly cursor: string;
-  readonly node: Build | EmbeddedUpdate;
+  readonly node: ChannelBuildOrEmbeddedUpdate;
 }
 
 export interface ChannelBuildsAndEmbeddedUpdatesConnection {
@@ -7473,13 +7493,7 @@ export interface DeviceRunSession {
   readonly packageVersion: string | null;
   readonly platform: "ANDROID" | "IOS";
   readonly publicPreview: boolean;
-  readonly remoteConfig:
-    | AgentDeviceRunSessionRemoteConfig
-    | AppiumRunSessionRemoteConfig
-    | ArgentRunSessionRemoteConfig
-    | ServeSimRunSessionRemoteConfig
-    | WebPreviewOnlyRunSessionRemoteConfig
-    | null;
+  readonly remoteConfig: DeviceRunSessionRemoteConfig | null;
   readonly startedAt: string | null;
   readonly status: "ERRORED" | "IN_PROGRESS" | "NEW" | "QUEUED" | "STARTING" | "STOPPED";
   readonly tags: ReadonlyArray<string>;
@@ -7723,7 +7737,7 @@ export interface EnvironmentVariableWithSecret {
 export interface EstimatedOverageAndCost {
   readonly id: string;
   readonly limit: number;
-  readonly metadata: AccountUsageEASBuildMetadata | null;
+  readonly metadata: AccountUsageMetadata | null;
   readonly metricType: "BANDWIDTH" | "BUILD" | "EVENT" | "MINUTE" | "REQUEST" | "UPDATE" | "USER";
   readonly service: "BUILDS" | "JOBS" | "MCP" | "OBSERVE" | "SIMULATOR" | "UPDATES";
   readonly serviceMetric:
@@ -8599,11 +8613,7 @@ export interface Notification {
     | "TEST";
   readonly id: string;
   readonly isRead: boolean;
-  readonly metadata:
-    | BuildLimitThresholdExceededMetadata
-    | BuildPlanCreditThresholdExceededMetadata
-    | TestNotificationMetadata
-    | null;
+  readonly metadata: NotificationMetadata | null;
   readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
   readonly updatedAt: string;
   readonly websiteMessage: string;
@@ -8627,11 +8637,11 @@ export interface NotificationPreference {
 
 export interface NotificationPreferenceMutation {
   readonly setAccountNotificationPreference: FieldWithArgs<
-    AccountNotificationPreference | AppNotificationPreference,
+    NotificationPreferenceItem,
     { readonly input: AccountNotificationPreferenceInput }
   >;
   readonly setAppNotificationPreference: FieldWithArgs<
-    AccountNotificationPreference | AppNotificationPreference,
+    NotificationPreferenceItem,
     { readonly input: AppNotificationPreferenceInput }
   >;
 }
@@ -8790,7 +8800,7 @@ export interface PostHogOrganizationConnectionMutation {
   >;
   readonly deletePostHogOrganizationConnection: FieldWithArgs<string, { readonly id: string }>;
   readonly startPostHogConnection: FieldWithArgs<
-    PostHogOrganizationConnection | PostHogPendingConnection,
+    StartPostHogConnectionResult,
     { readonly input: CreatePostHogAccountRequestInput }
   >;
 }
@@ -9411,7 +9421,7 @@ export interface SubscriptionDetails {
   readonly nextInvoiceAmountDueCents: number | null;
   readonly paymentFailedAt: string | null;
   readonly planEnablement: FieldWithArgs<
-    Concurrencies | EASTotalPlanEnablement | null,
+    PlanEnablement | null,
     {
       readonly serviceMetric:
         | "ASSETS_REQUESTS"
@@ -9686,7 +9696,7 @@ export interface UpdateChannel {
   readonly appId: string;
   readonly branchMapping: string;
   readonly buildCount: number;
-  readonly buildsAndEmbeddedUpdatesPaginated: ReadonlyArray<Build | EmbeddedUpdate>;
+  readonly buildsAndEmbeddedUpdatesPaginated: ReadonlyArray<ChannelBuildOrEmbeddedUpdate>;
   readonly createdAt: string;
   readonly embeddedUpdateCount: number;
   readonly id: string;
@@ -9839,7 +9849,7 @@ export interface UpdatesTimelineConnection {
 
 export interface UpdatesTimelineEdge {
   readonly cursor: string;
-  readonly node: EmbeddedUpdate | UpdateGroup;
+  readonly node: UpdatesTimelineItem;
 }
 
 export interface UploadSession {
@@ -10959,10 +10969,7 @@ export interface WorkflowJob {
   readonly outputs: unknown;
   readonly requiredJobKeys: ReadonlyArray<string>;
   readonly rolloutUpdateGroup: ReadonlyArray<Update>;
-  readonly skipReason:
-    | WorkflowJobSkipReasonIfConditionNotMet
-    | WorkflowJobSkipReasonUnsuccessfulDependencies
-    | null;
+  readonly skipReason: WorkflowJobSkipReason | null;
   readonly status:
     | "ACTION_REQUIRED"
     | "CANCELED"
@@ -11114,12 +11121,7 @@ export interface WorkflowRun {
   readonly actor: Actor | null;
   readonly app: App;
   readonly blockingWorkflowRun: WorkflowRun | null;
-  readonly cancelReason:
-    | WorkflowRunCancelReasonConcurrencyGroup
-    | WorkflowRunCancelReasonConcurrencyGroupQueueFull
-    | WorkflowRunCancelReasonConcurrencyGroupReplaced
-    | WorkflowRunCancelReasonWorkflowCall
-    | null;
+  readonly cancelReason: WorkflowRunCancelReason | null;
   readonly createdAt: string;
   readonly displayTitle: string | null;
   readonly durationSeconds: number | null;
@@ -15931,7 +15933,7 @@ const AccountFields: TypeMeta["fields"] = {
     { date: "DateTime!" },
     "AccountBillingPeriodUsage",
   ),
-  concurrencyConsumers: objectField(
+  concurrencyConsumers: listField(
     "concurrencyConsumers",
     ConcurrencyConsumer,
     { limit: "Int!" },
@@ -16056,7 +16058,7 @@ const AccountFields: TypeMeta["fields"] = {
   ),
   owner: objectField("owner", User, undefined, "User"),
   ownerUserActor: objectField("ownerUserActor", UserActor, undefined, "UserActor"),
-  pendingConcurrencyConsumers: objectField(
+  pendingConcurrencyConsumers: listField(
     "pendingConcurrencyConsumers",
     ConcurrencyConsumer,
     { limit: "Int!" },
@@ -16133,7 +16135,7 @@ const AccountFields: TypeMeta["fields"] = {
     undefined,
     "VexoAccountConnection",
   ),
-  viewerNotificationPreferences: objectField(
+  viewerNotificationPreferences: listField(
     "viewerNotificationPreferences",
     NotificationPreferenceItem,
     undefined,
@@ -17260,7 +17262,7 @@ const AppFields: TypeMeta["fields"] = {
   usageMetrics: objectField("usageMetrics", AppUsageMetrics, undefined, "AppUsageMetrics!"),
   username: scalarField("username", { type: "String!" }),
   vexoApp: objectField("vexoApp", VexoApp, undefined, "VexoApp"),
-  viewerNotificationPreferences: objectField(
+  viewerNotificationPreferences: listField(
     "viewerNotificationPreferences",
     NotificationPreferenceItem,
     undefined,

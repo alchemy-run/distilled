@@ -21732,7 +21732,7 @@ export interface SubscriptionAtomicManualDiscountInput {
 /** The input fields required to complete a subscription billing attempt. */
 export interface SubscriptionBillingAttemptInput {
   readonly actor?: "CUSTOMER" | "MERCHANT" | "PARTNER" | null | undefined;
-  readonly idempotencyKey: string;
+  readonly idempotencyKey?: string | undefined;
   readonly originTime?: string | null | undefined;
   readonly billingCycleSelector?: SubscriptionBillingCycleSelector | null | undefined;
   readonly paymentProcessingPolicy?:
@@ -22998,206 +22998,221 @@ export interface WeightInput {
 
 /** The information about the price that's charged to a shop every plan period.
 The concrete type can be `AppRecurringPricing` for recurring billing or `AppUsagePricing` for usage-based billing. */
-export type AppPricingDetails =
-  | ({ readonly __typename: "AppRecurringPricing" } & AppRecurringPricing)
-  | ({ readonly __typename: "AppUsagePricing" } & AppUsagePricing);
+export interface AppPricingDetails {
+  readonly __typename: "AppRecurringPricing" | "AppUsagePricing";
+}
 
 /** The value of the discount. */
-export type AppSubscriptionDiscountValue =
-  | ({ readonly __typename: "AppSubscriptionDiscountAmount" } & AppSubscriptionDiscountAmount)
-  | ({
-      readonly __typename: "AppSubscriptionDiscountPercentage";
-    } & AppSubscriptionDiscountPercentage);
+export interface AppSubscriptionDiscountValue {
+  readonly __typename: "AppSubscriptionDiscountAmount" | "AppSubscriptionDiscountPercentage";
+}
 
 /** Reason code for cash management. */
-export type CashManagementReasonCode =
-  | ({ readonly __typename: "CashManagementCustomReasonCode" } & CashManagementCustomReasonCode)
-  | ({ readonly __typename: "CashManagementDefaultReasonCode" } & CashManagementDefaultReasonCode)
-  | ({ readonly __typename: "CashManagementSystemReasonCode" } & CashManagementSystemReasonCode);
+export interface CashManagementReasonCode {
+  readonly __typename:
+    | "CashManagementCustomReasonCode"
+    | "CashManagementDefaultReasonCode"
+    | "CashManagementSystemReasonCode";
+}
 
 /** A group of fonts. */
-export type CheckoutAndAccountsConfigurationBrandingFontGroup =
-  | ({
-      readonly __typename: "CheckoutAndAccountsConfigurationBrandingCustomFontGroup";
-    } & CheckoutAndAccountsConfigurationBrandingCustomFontGroup)
-  | ({
-      readonly __typename: "CheckoutAndAccountsConfigurationBrandingShopifyFontGroup";
-    } & CheckoutAndAccountsConfigurationBrandingShopifyFontGroup);
+export interface CheckoutAndAccountsConfigurationBrandingFontGroup {
+  readonly __typename:
+    | "CheckoutAndAccountsConfigurationBrandingCustomFontGroup"
+    | "CheckoutAndAccountsConfigurationBrandingShopifyFontGroup";
+}
 
 /** The image value. */
-export type CheckoutAndAccountsConfigurationBrandingImageValue = {
+export interface CheckoutAndAccountsConfigurationBrandingImageValue {
   readonly __typename: "CheckoutAndAccountsConfigurationBrandingImage";
-} & CheckoutAndAccountsConfigurationBrandingImage;
+}
 
 /** Specifies object for the condition of the rule. */
-export type CollectionRuleConditionObject =
-  | ({ readonly __typename: "CollectionRuleCategoryCondition" } & CollectionRuleCategoryCondition)
-  | ({ readonly __typename: "CollectionRuleMetafieldCondition" } & CollectionRuleMetafieldCondition)
-  | ({
-      readonly __typename: "CollectionRuleProductCategoryCondition";
-    } & CollectionRuleProductCategoryCondition)
-  | ({ readonly __typename: "CollectionRuleTextCondition" } & CollectionRuleTextCondition);
+export interface CollectionRuleConditionObject {
+  readonly __typename:
+    | "CollectionRuleCategoryCondition"
+    | "CollectionRuleMetafieldCondition"
+    | "CollectionRuleProductCategoryCondition"
+    | "CollectionRuleTextCondition";
+}
 
 /** Specifies object with additional rule attributes. */
-export type CollectionRuleConditionsRuleObject = {
+export interface CollectionRuleConditionsRuleObject {
   readonly __typename: "CollectionRuleMetafieldCondition";
-} & CollectionRuleMetafieldCondition;
+}
 
 /** The main embed of a comment event. */
-export type CommentEventEmbed =
-  | ({ readonly __typename: "Customer" } & Customer)
-  | ({ readonly __typename: "DraftOrder" } & DraftOrder)
-  | ({ readonly __typename: "InventoryTransfer" } & InventoryTransfer)
-  | ({ readonly __typename: "Order" } & Order)
-  | ({ readonly __typename: "Product" } & Product)
-  | ({ readonly __typename: "ProductVariant" } & ProductVariant);
+export interface CommentEventEmbed {
+  readonly __typename:
+    | "Customer"
+    | "DraftOrder"
+    | "InventoryTransfer"
+    | "Order"
+    | "Product"
+    | "ProductVariant";
+}
 
 /** All possible instruments for CustomerPaymentMethods. */
-export type CustomerPaymentInstrument =
-  | ({ readonly __typename: "BankAccount" } & BankAccount)
-  | ({ readonly __typename: "CustomerCreditCard" } & CustomerCreditCard)
-  | ({ readonly __typename: "CustomerPaypalBillingAgreement" } & CustomerPaypalBillingAgreement)
-  | ({ readonly __typename: "CustomerShopPayAgreement" } & CustomerShopPayAgreement);
+export interface CustomerPaymentInstrument {
+  readonly __typename:
+    | "BankAccount"
+    | "CustomerCreditCard"
+    | "CustomerPaypalBillingAgreement"
+    | "CustomerShopPayAgreement";
+}
 
 /** The value (weight or price) that the condition field is compared to. */
-export type DeliveryConditionCriteria =
-  | ({ readonly __typename: "MoneyV2" } & MoneyV2)
-  | ({ readonly __typename: "Weight" } & Weight);
+export interface DeliveryConditionCriteria {
+  readonly __typename: "MoneyV2" | "Weight";
+}
 
 /** The object that the participant references. */
-export type DeliveryPromiseParticipantOwner = {
+export interface DeliveryPromiseParticipantOwner {
   readonly __typename: "ProductVariant";
-} & ProductVariant;
+}
 
 /** A rate provided by a merchant-defined rate or a participant. */
-export type DeliveryRateProvider =
-  | ({ readonly __typename: "DeliveryParticipant" } & DeliveryParticipant)
-  | ({ readonly __typename: "DeliveryRateDefinition" } & DeliveryRateDefinition);
+export interface DeliveryRateProvider {
+  readonly __typename: "DeliveryParticipant" | "DeliveryRateDefinition";
+}
 
 /** Configuration of the deposit. */
-export type DepositConfiguration = { readonly __typename: "DepositPercentage" } & DepositPercentage;
+export interface DepositConfiguration {
+  readonly __typename: "DepositPercentage";
+}
 
 /** A discount offers promotional value and can be applied by entering a code or automatically when conditions are met. Discounts can provide fixed amounts, percentage reductions, free shipping, or Buy X Get Y (BXGY) benefits on specific products or the entire order. For more complex scenarios, developers can use Function-backed discounts to create custom discount configurations. */
-export type Discount =
-  | ({ readonly __typename: "DiscountAutomaticApp" } & DiscountAutomaticApp)
-  | ({ readonly __typename: "DiscountAutomaticBasic" } & DiscountAutomaticBasic)
-  | ({ readonly __typename: "DiscountAutomaticBxgy" } & DiscountAutomaticBxgy)
-  | ({ readonly __typename: "DiscountAutomaticFreeShipping" } & DiscountAutomaticFreeShipping)
-  | ({ readonly __typename: "DiscountCodeApp" } & DiscountCodeApp)
-  | ({ readonly __typename: "DiscountCodeBasic" } & DiscountCodeBasic)
-  | ({ readonly __typename: "DiscountCodeBxgy" } & DiscountCodeBxgy)
-  | ({ readonly __typename: "DiscountCodeFreeShipping" } & DiscountCodeFreeShipping);
+export interface Discount {
+  readonly __typename:
+    | "DiscountAutomaticApp"
+    | "DiscountAutomaticBasic"
+    | "DiscountAutomaticBxgy"
+    | "DiscountAutomaticFreeShipping"
+    | "DiscountCodeApp"
+    | "DiscountCodeBasic"
+    | "DiscountCodeBxgy"
+    | "DiscountCodeFreeShipping";
+}
 
 /** The types of automatic discounts applied in the cart and at checkout when an order meets specific criteria.
 
 Includes [`DiscountAutomaticApp`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticApp) for custom logic using the [Discount Function API](https://shopify.dev/docs/api/functions/latest/discount), [`DiscountAutomaticBasic`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticBasic) for percentage or fixed amount reductions, [`DiscountAutomaticBxgy`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticBxgy) for Buy X Get Y promotions, and [`DiscountAutomaticFreeShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountAutomaticFreeShipping) for delivery incentives. */
-export type DiscountAutomatic =
-  | ({ readonly __typename: "DiscountAutomaticApp" } & DiscountAutomaticApp)
-  | ({ readonly __typename: "DiscountAutomaticBasic" } & DiscountAutomaticBasic)
-  | ({ readonly __typename: "DiscountAutomaticBxgy" } & DiscountAutomaticBxgy)
-  | ({ readonly __typename: "DiscountAutomaticFreeShipping" } & DiscountAutomaticFreeShipping);
+export interface DiscountAutomatic {
+  readonly __typename:
+    | "DiscountAutomaticApp"
+    | "DiscountAutomaticBasic"
+    | "DiscountAutomaticBxgy"
+    | "DiscountAutomaticFreeShipping";
+}
 
 /** The type of discount associated with the discount code. For example, the discount code might offer a basic discount of a fixed percentage, or a fixed amount, on specific products or the order. Alternatively, the discount might offer the customer free shipping on their order. A third option is a Buy X, Get Y (BXGY) discount, which offers a customer discounts on select products if they add a specific product to their order. */
-export type DiscountCode =
-  | ({ readonly __typename: "DiscountCodeApp" } & DiscountCodeApp)
-  | ({ readonly __typename: "DiscountCodeBasic" } & DiscountCodeBasic)
-  | ({ readonly __typename: "DiscountCodeBxgy" } & DiscountCodeBxgy)
-  | ({ readonly __typename: "DiscountCodeFreeShipping" } & DiscountCodeFreeShipping);
+export interface DiscountCode {
+  readonly __typename:
+    | "DiscountCodeApp"
+    | "DiscountCodeBasic"
+    | "DiscountCodeBxgy"
+    | "DiscountCodeFreeShipping";
+}
 
 /** The type used to define which buyers can use the discount. */
-export type DiscountContext =
-  | ({ readonly __typename: "DiscountBuyerSelectionAll" } & DiscountBuyerSelectionAll)
-  | ({ readonly __typename: "DiscountContextUnknown" } & DiscountContextUnknown)
-  | ({ readonly __typename: "DiscountCustomerSegments" } & DiscountCustomerSegments)
-  | ({ readonly __typename: "DiscountCustomers" } & DiscountCustomers)
-  | ({ readonly __typename: "DiscountMarkets" } & DiscountMarkets);
+export interface DiscountContext {
+  readonly __typename:
+    | "DiscountBuyerSelectionAll"
+    | "DiscountContextUnknown"
+    | "DiscountCustomerSegments"
+    | "DiscountCustomers"
+    | "DiscountMarkets";
+}
 
 /** The prerequisite for the discount to be applicable. For example, the discount might require a customer to buy a minimum quantity of select items. Alternatively, the discount might require a customer to spend a minimum amount on select items. */
-export type DiscountCustomerBuysValue =
-  | ({ readonly __typename: "DiscountPurchaseAmount" } & DiscountPurchaseAmount)
-  | ({ readonly __typename: "DiscountQuantity" } & DiscountQuantity);
+export interface DiscountCustomerBuysValue {
+  readonly __typename: "DiscountPurchaseAmount" | "DiscountQuantity";
+}
 
 /** The type of the discount value and how it will be applied. For example, it might be a percentage discount on a fixed number of items. Alternatively, it might be a fixed amount evenly distributed across all items or on each individual item. A third example is a percentage discount on all items. */
-export type DiscountCustomerGetsValue =
-  | ({ readonly __typename: "DiscountAmount" } & DiscountAmount)
-  | ({ readonly __typename: "DiscountOnQuantity" } & DiscountOnQuantity)
-  | ({ readonly __typename: "DiscountPercentage" } & DiscountPercentage);
+export interface DiscountCustomerGetsValue {
+  readonly __typename: "DiscountAmount" | "DiscountOnQuantity" | "DiscountPercentage";
+}
 
 /** The type used for targeting a set of customers who are eligible for the discount. For example, the discount might be available to all customers or it might only be available to a specific set of customers. You can define the set of customers by targeting a list of customer segments, or by targeting a list of specific customers. */
-export type DiscountCustomerSelection =
-  | ({ readonly __typename: "DiscountCustomerAll" } & DiscountCustomerAll)
-  | ({ readonly __typename: "DiscountCustomerSegments" } & DiscountCustomerSegments)
-  | ({ readonly __typename: "DiscountCustomerSelectionUnknown" } & DiscountCustomerSelectionUnknown)
-  | ({ readonly __typename: "DiscountCustomers" } & DiscountCustomers);
+export interface DiscountCustomerSelection {
+  readonly __typename:
+    | "DiscountCustomerAll"
+    | "DiscountCustomerSegments"
+    | "DiscountCustomerSelectionUnknown"
+    | "DiscountCustomers";
+}
 
 /** The type of discount that will be applied. Currently, only a percentage discount is supported. */
-export type DiscountEffect =
-  | ({ readonly __typename: "DiscountAmount" } & DiscountAmount)
-  | ({ readonly __typename: "DiscountPercentage" } & DiscountPercentage);
+export interface DiscountEffect {
+  readonly __typename: "DiscountAmount" | "DiscountPercentage";
+}
 
 /** The type used to target the items required for discount eligibility, or the items to which the application of a discount might apply. For example, for a customer to be eligible for a discount, they're required to add an item from a specified collection to their order. Alternatively, a customer might be required to add a specific product or product variant. When using this type to target which items the discount will apply to, the discount might apply to all items on the order, or to specific products and product variants, or items in a given collection. */
-export type DiscountItems =
-  | ({ readonly __typename: "AllDiscountItems" } & AllDiscountItems)
-  | ({ readonly __typename: "DiscountCollections" } & DiscountCollections)
-  | ({ readonly __typename: "DiscountProducts" } & DiscountProducts);
+export interface DiscountItems {
+  readonly __typename: "AllDiscountItems" | "DiscountCollections" | "DiscountProducts";
+}
 
 /** The type of minimum requirement that must be met for the discount to be applied. For example, a customer must spend a minimum subtotal to be eligible for the discount. Alternatively, a customer must purchase a minimum quantity of items to be eligible for the discount. */
-export type DiscountMinimumRequirement =
-  | ({ readonly __typename: "DiscountMinimumQuantity" } & DiscountMinimumQuantity)
-  | ({ readonly __typename: "DiscountMinimumSubtotal" } & DiscountMinimumSubtotal);
+export interface DiscountMinimumRequirement {
+  readonly __typename: "DiscountMinimumQuantity" | "DiscountMinimumSubtotal";
+}
 
 /** The type used to target the eligible countries of an order's shipping destination for which the discount applies. For example, the discount might be applicable when shipping to all countries, or only to a set of countries. */
-export type DiscountShippingDestinationSelection =
-  | ({ readonly __typename: "DiscountCountries" } & DiscountCountries)
-  | ({ readonly __typename: "DiscountCountryAll" } & DiscountCountryAll);
+export interface DiscountShippingDestinationSelection {
+  readonly __typename: "DiscountCountries" | "DiscountCountryAll";
+}
 
 /** The element of the draft being discounted. */
-export type DraftOrderPlatformDiscountAllocationTarget =
-  | ({ readonly __typename: "CalculatedDraftOrderLineItem" } & CalculatedDraftOrderLineItem)
-  | ({ readonly __typename: "DraftOrderLineItem" } & DraftOrderLineItem)
-  | ({ readonly __typename: "ShippingLine" } & ShippingLine);
+export interface DraftOrderPlatformDiscountAllocationTarget {
+  readonly __typename: "CalculatedDraftOrderLineItem" | "DraftOrderLineItem" | "ShippingLine";
+}
 
 /** The resource referenced by the metafield value. */
-export type MetafieldReference =
-  | ({ readonly __typename: "Article" } & Article)
-  | ({ readonly __typename: "Collection" } & Collection)
-  | ({ readonly __typename: "Company" } & Company)
-  | ({ readonly __typename: "Customer" } & Customer)
-  | ({ readonly __typename: "GenericFile" } & GenericFile)
-  | ({ readonly __typename: "MediaImage" } & MediaImage)
-  | ({ readonly __typename: "Metaobject" } & Metaobject)
-  | ({ readonly __typename: "Model3d" } & Model3d)
-  | ({ readonly __typename: "Order" } & Order)
-  | ({ readonly __typename: "Page" } & Page)
-  | ({ readonly __typename: "Product" } & Product)
-  | ({ readonly __typename: "ProductVariant" } & ProductVariant)
-  | ({ readonly __typename: "TaxonomyValue" } & TaxonomyValue)
-  | ({ readonly __typename: "Video" } & Video);
+export interface MetafieldReference {
+  readonly __typename:
+    | "Article"
+    | "Collection"
+    | "Company"
+    | "Customer"
+    | "GenericFile"
+    | "MediaImage"
+    | "Metaobject"
+    | "Model3d"
+    | "Order"
+    | "Page"
+    | "Product"
+    | "ProductVariant"
+    | "TaxonomyValue"
+    | "Video";
+}
 
 /** Types of resources that may use metafields to reference other resources. */
-export type MetafieldReferencer =
-  | ({ readonly __typename: "AppInstallation" } & AppInstallation)
-  | ({ readonly __typename: "Article" } & Article)
-  | ({ readonly __typename: "Blog" } & Blog)
-  | ({ readonly __typename: "Collection" } & Collection)
-  | ({ readonly __typename: "Company" } & Company)
-  | ({ readonly __typename: "CompanyLocation" } & CompanyLocation)
-  | ({ readonly __typename: "Customer" } & Customer)
-  | ({ readonly __typename: "DeliveryCustomization" } & DeliveryCustomization)
-  | ({ readonly __typename: "DiscountAutomaticNode" } & DiscountAutomaticNode)
-  | ({ readonly __typename: "DiscountCodeNode" } & DiscountCodeNode)
-  | ({ readonly __typename: "DiscountNode" } & DiscountNode)
-  | ({ readonly __typename: "DraftOrder" } & DraftOrder)
-  | ({ readonly __typename: "FulfillmentOrder" } & FulfillmentOrder)
-  | ({ readonly __typename: "Location" } & Location)
-  | ({ readonly __typename: "Market" } & Market)
-  | ({ readonly __typename: "Metaobject" } & Metaobject)
-  | ({ readonly __typename: "Order" } & Order)
-  | ({ readonly __typename: "Page" } & Page)
-  | ({ readonly __typename: "PaymentCustomization" } & PaymentCustomization)
-  | ({ readonly __typename: "Product" } & Product)
-  | ({ readonly __typename: "ProductVariant" } & ProductVariant)
-  | ({ readonly __typename: "Shop" } & Shop);
+export interface MetafieldReferencer {
+  readonly __typename:
+    | "AppInstallation"
+    | "Article"
+    | "Blog"
+    | "Collection"
+    | "Company"
+    | "CompanyLocation"
+    | "Customer"
+    | "DeliveryCustomization"
+    | "DiscountAutomaticNode"
+    | "DiscountCodeNode"
+    | "DiscountNode"
+    | "DraftOrder"
+    | "FulfillmentOrder"
+    | "Location"
+    | "Market"
+    | "Metaobject"
+    | "Order"
+    | "Page"
+    | "PaymentCustomization"
+    | "Product"
+    | "ProductVariant"
+    | "Shop";
+}
 
 /** You can use the `MobilePlatformApplication` resource to enable
 [shared web credentials](https://developer.apple.com/documentation/security/shared_web_credentials) for Shopify iOS apps,
@@ -23215,259 +23230,224 @@ see the [associated domains setup](https://developer.apple.com/documentation/sec
 For full configuration instructions on iOS universal links or Android App Links,
 see the respective [iOS universal link](https://developer.apple.com/documentation/uikit/core_app/allowing_apps_and_websites_to_link_to_your_content)
 or [Android app link](https://developer.android.com/training/app-links) technical documentation. */
-export type MobilePlatformApplication =
-  | ({ readonly __typename: "AndroidApplication" } & AndroidApplication)
-  | ({ readonly __typename: "AppleApplication" } & AppleApplication);
+export interface MobilePlatformApplication {
+  readonly __typename: "AndroidApplication" | "AppleApplication";
+}
 
 /** Represents the body of a theme file. */
-export type OnlineStoreThemeFileBody =
-  | ({ readonly __typename: "OnlineStoreThemeFileBodyBase64" } & OnlineStoreThemeFileBodyBase64)
-  | ({ readonly __typename: "OnlineStoreThemeFileBodyText" } & OnlineStoreThemeFileBodyText)
-  | ({ readonly __typename: "OnlineStoreThemeFileBodyUrl" } & OnlineStoreThemeFileBodyUrl);
+export interface OnlineStoreThemeFileBody {
+  readonly __typename:
+    | "OnlineStoreThemeFileBodyBase64"
+    | "OnlineStoreThemeFileBodyText"
+    | "OnlineStoreThemeFileBodyUrl";
+}
 
 /** A change that an order edit stages. The change is applied to the order when you commit the edit with the [`orderEditCommit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderEditCommit) mutation. */
-export type OrderStagedChange =
-  | ({ readonly __typename: "OrderStagedChangeAddCustomItem" } & OrderStagedChangeAddCustomItem)
-  | ({
-      readonly __typename: "OrderStagedChangeAddLineItemDiscount";
-    } & OrderStagedChangeAddLineItemDiscount)
-  | ({ readonly __typename: "OrderStagedChangeAddShippingLine" } & OrderStagedChangeAddShippingLine)
-  | ({ readonly __typename: "OrderStagedChangeAddVariant" } & OrderStagedChangeAddVariant)
-  | ({ readonly __typename: "OrderStagedChangeDecrementItem" } & OrderStagedChangeDecrementItem)
-  | ({ readonly __typename: "OrderStagedChangeIncrementItem" } & OrderStagedChangeIncrementItem)
-  | ({ readonly __typename: "OrderStagedChangeRemoveDiscount" } & OrderStagedChangeRemoveDiscount)
-  | ({
-      readonly __typename: "OrderStagedChangeRemoveShippingLine";
-    } & OrderStagedChangeRemoveShippingLine);
+export interface OrderStagedChange {
+  readonly __typename:
+    | "OrderStagedChangeAddCustomItem"
+    | "OrderStagedChangeAddLineItemDiscount"
+    | "OrderStagedChangeAddShippingLine"
+    | "OrderStagedChangeAddVariant"
+    | "OrderStagedChangeDecrementItem"
+    | "OrderStagedChangeIncrementItem"
+    | "OrderStagedChangeRemoveDiscount"
+    | "OrderStagedChangeRemoveShippingLine";
+}
 
 /** Payment details related to a transaction. */
-export type PaymentDetails =
-  | ({ readonly __typename: "CardPaymentDetails" } & CardPaymentDetails)
-  | ({
-      readonly __typename: "LocalPaymentMethodsPaymentDetails";
-    } & LocalPaymentMethodsPaymentDetails)
-  | ({ readonly __typename: "PaypalWalletPaymentDetails" } & PaypalWalletPaymentDetails)
-  | ({
-      readonly __typename: "ShopPayInstallmentsPaymentDetails";
-    } & ShopPayInstallmentsPaymentDetails);
+export interface PaymentDetails {
+  readonly __typename:
+    | "CardPaymentDetails"
+    | "LocalPaymentMethodsPaymentDetails"
+    | "PaypalWalletPaymentDetails"
+    | "ShopPayInstallmentsPaymentDetails";
+}
 
 /** All possible instrument outputs for Payment Mandates. */
-export type PaymentInstrument =
-  | ({ readonly __typename: "BankAccount" } & BankAccount)
-  | ({ readonly __typename: "VaultCreditCard" } & VaultCreditCard)
-  | ({ readonly __typename: "VaultPaypalBillingAgreement" } & VaultPaypalBillingAgreement);
+export interface PaymentInstrument {
+  readonly __typename: "BankAccount" | "VaultCreditCard" | "VaultPaypalBillingAgreement";
+}
 
 /** The type of value given to a customer when a discount is applied to an order. For example, the application of the discount might give the customer a percentage off a specified item. Alternatively, the application of the discount might give the customer a monetary value in a given currency off an order. */
-export type PricingValue =
-  | ({ readonly __typename: "MoneyV2" } & MoneyV2)
-  | ({ readonly __typename: "PricingPercentageValue" } & PricingPercentageValue);
+export interface PricingValue {
+  readonly __typename: "MoneyV2" | "PricingPercentageValue";
+}
 
 /** The possible types of publication operations. */
-export type PublicationOperation =
-  | ({ readonly __typename: "AddAllProductsOperation" } & AddAllProductsOperation)
-  | ({ readonly __typename: "CatalogCsvOperation" } & CatalogCsvOperation)
-  | ({ readonly __typename: "PublicationResourceOperation" } & PublicationResourceOperation);
+export interface PublicationOperation {
+  readonly __typename:
+    | "AddAllProductsOperation"
+    | "CatalogCsvOperation"
+    | "PublicationResourceOperation";
+}
 
 /** Represents information about the purchasing entity for the order or draft order. */
-export type PurchasingEntity =
-  | ({ readonly __typename: "Customer" } & Customer)
-  | ({ readonly __typename: "PurchasingCompany" } & PurchasingCompany);
+export interface PurchasingEntity {
+  readonly __typename: "Customer" | "PurchasingCompany";
+}
 
 /** The financial transfer details for the return outcome. */
-export type ReturnOutcomeFinancialTransfer =
-  | ({ readonly __typename: "InvoiceReturnOutcome" } & InvoiceReturnOutcome)
-  | ({ readonly __typename: "RefundReturnOutcome" } & RefundReturnOutcome);
+export interface ReturnOutcomeFinancialTransfer {
+  readonly __typename: "InvoiceReturnOutcome" | "RefundReturnOutcome";
+}
 
 /** The delivery method and artifacts associated with a reverse delivery. */
-export type ReverseDeliveryDeliverable = {
+export interface ReverseDeliveryDeliverable {
   readonly __typename: "ReverseDeliveryShippingDeliverable";
-} & ReverseDeliveryShippingDeliverable;
+}
 
 /** Represents the billing frequency associated to the selling plan (for example, bill every week, or bill every
 three months). The selling plan billing policy and associated records (selling plan groups, selling plans, pricing
 policies, and delivery policy) are deleted 48 hours after a merchant uninstalls their subscriptions app.
 We recommend backing up these records if you need to restore them later. */
-export type SellingPlanBillingPolicy =
-  | ({ readonly __typename: "SellingPlanFixedBillingPolicy" } & SellingPlanFixedBillingPolicy)
-  | ({
-      readonly __typename: "SellingPlanRecurringBillingPolicy";
-    } & SellingPlanRecurringBillingPolicy);
+export interface SellingPlanBillingPolicy {
+  readonly __typename: "SellingPlanFixedBillingPolicy" | "SellingPlanRecurringBillingPolicy";
+}
 
 /** The portion of the price to be charged at checkout. */
-export type SellingPlanCheckoutChargeValue =
-  | ({ readonly __typename: "MoneyV2" } & MoneyV2)
-  | ({
-      readonly __typename: "SellingPlanCheckoutChargePercentageValue";
-    } & SellingPlanCheckoutChargePercentageValue);
+export interface SellingPlanCheckoutChargeValue {
+  readonly __typename: "MoneyV2" | "SellingPlanCheckoutChargePercentageValue";
+}
 
 /** Represents the delivery frequency associated to the selling plan (for example, deliver every month, or deliver
 every other week). The selling plan delivery policy and associated records (selling plan groups, selling plans,
 pricing policies, and billing policy) are deleted 48 hours after a merchant uninstalls their subscriptions app.
 We recommend backing up these records if you need to restore them later. */
-export type SellingPlanDeliveryPolicy =
-  | ({ readonly __typename: "SellingPlanFixedDeliveryPolicy" } & SellingPlanFixedDeliveryPolicy)
-  | ({
-      readonly __typename: "SellingPlanRecurringDeliveryPolicy";
-    } & SellingPlanRecurringDeliveryPolicy);
+export interface SellingPlanDeliveryPolicy {
+  readonly __typename: "SellingPlanFixedDeliveryPolicy" | "SellingPlanRecurringDeliveryPolicy";
+}
 
 /** Represents the type of pricing associated to the selling plan (for example, a $10 or 20% discount that is set
 for a limited period or that is fixed for the duration of the subscription). Selling plan pricing policies and
 associated records (selling plan groups, selling plans, billing policy, and delivery policy) are deleted 48
 hours after a merchant uninstalls their subscriptions app. We recommend backing up these records if you need
 to restore them later. */
-export type SellingPlanPricingPolicy =
-  | ({ readonly __typename: "SellingPlanFixedPricingPolicy" } & SellingPlanFixedPricingPolicy)
-  | ({
-      readonly __typename: "SellingPlanRecurringPricingPolicy";
-    } & SellingPlanRecurringPricingPolicy);
+export interface SellingPlanPricingPolicy {
+  readonly __typename: "SellingPlanFixedPricingPolicy" | "SellingPlanRecurringPricingPolicy";
+}
 
 /** Represents a selling plan pricing policy adjustment value type. */
-export type SellingPlanPricingPolicyAdjustmentValue =
-  | ({ readonly __typename: "MoneyV2" } & MoneyV2)
-  | ({
-      readonly __typename: "SellingPlanPricingPolicyPercentageValue";
-    } & SellingPlanPricingPolicyPercentageValue);
+export interface SellingPlanPricingPolicyAdjustmentValue {
+  readonly __typename: "MoneyV2" | "SellingPlanPricingPolicyPercentageValue";
+}
 
 /** The origin of a store credit account transaction. */
-export type StoreCreditAccountTransactionOrigin = {
+export interface StoreCreditAccountTransactionOrigin {
   readonly __typename: "OrderTransaction";
-} & OrderTransaction;
+}
 
 /** The action required to continue processing the billing attempt. */
-export type SubscriptionBillingAttemptAction = {
+export interface SubscriptionBillingAttemptAction {
   readonly __typename: "SubscriptionBillingAttemptPaymentChallenge";
-} & SubscriptionBillingAttemptPaymentChallenge;
+}
 
 /** Possible error types for a subscription billing attempt. */
-export type SubscriptionBillingAttemptError =
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptGeneralError";
-    } & SubscriptionBillingAttemptGeneralError)
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptInventoryError";
-    } & SubscriptionBillingAttemptInventoryError)
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptPaymentError";
-    } & SubscriptionBillingAttemptPaymentError)
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptUnexpectedError";
-    } & SubscriptionBillingAttemptUnexpectedError);
+export interface SubscriptionBillingAttemptError {
+  readonly __typename:
+    | "SubscriptionBillingAttemptGeneralError"
+    | "SubscriptionBillingAttemptInventoryError"
+    | "SubscriptionBillingAttemptPaymentError"
+    | "SubscriptionBillingAttemptUnexpectedError";
+}
 
 /** The state of a subscription billing attempt with state-specific data. */
-export type SubscriptionBillingAttemptState =
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptActionRequiredState";
-    } & SubscriptionBillingAttemptActionRequiredState)
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptFailedState";
-    } & SubscriptionBillingAttemptFailedState)
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptPendingState";
-    } & SubscriptionBillingAttemptPendingState)
-  | ({
-      readonly __typename: "SubscriptionBillingAttemptSuccessState";
-    } & SubscriptionBillingAttemptSuccessState);
+export interface SubscriptionBillingAttemptState {
+  readonly __typename:
+    | "SubscriptionBillingAttemptActionRequiredState"
+    | "SubscriptionBillingAttemptFailedState"
+    | "SubscriptionBillingAttemptPendingState"
+    | "SubscriptionBillingAttemptSuccessState";
+}
 
 /** The committed result of a subscription contract calculation. */
-export type SubscriptionCommittedContract =
-  | ({
-      readonly __typename: "SubscriptionBillingCycleEditedContract";
-    } & SubscriptionBillingCycleEditedContract)
-  | ({ readonly __typename: "SubscriptionContract" } & SubscriptionContract);
+export interface SubscriptionCommittedContract {
+  readonly __typename: "SubscriptionBillingCycleEditedContract" | "SubscriptionContract";
+}
 
 /** The result of a subscription contract calculation, returned by the [`subscriptionContractCalculation`](https://shopify.dev/docs/api/admin-graphql/latest/queries/subscriptionContractCalculation) query. Because calculations run asynchronously, the concrete type reflects the calculation's current state: `SubscriptionContractCalculationPending` while it's still processing, `SubscriptionContractCalculationSuccess` once it's ready to commit, or `SubscriptionContractCalculationFailure` if it failed, whose `errors` field describes what went wrong. Poll the query until the type is no longer pending. */
-export type SubscriptionContractCalculation =
-  | ({
-      readonly __typename: "SubscriptionContractCalculationFailure";
-    } & SubscriptionContractCalculationFailure)
-  | ({
-      readonly __typename: "SubscriptionContractCalculationPending";
-    } & SubscriptionContractCalculationPending)
-  | ({
-      readonly __typename: "SubscriptionContractCalculationSuccess";
-    } & SubscriptionContractCalculationSuccess);
+export interface SubscriptionContractCalculation {
+  readonly __typename:
+    | "SubscriptionContractCalculationFailure"
+    | "SubscriptionContractCalculationPending"
+    | "SubscriptionContractCalculationSuccess";
+}
 
 /** An available delivery option for a subscription contract calculation. */
-export type SubscriptionContractCalculationDeliveryOption =
-  | ({
-      readonly __typename: "SubscriptionContractCalculationLocalDeliveryOption";
-    } & SubscriptionContractCalculationLocalDeliveryOption)
-  | ({
-      readonly __typename: "SubscriptionContractCalculationPickupOption";
-    } & SubscriptionContractCalculationPickupOption)
-  | ({
-      readonly __typename: "SubscriptionContractCalculationShippingOption";
-    } & SubscriptionContractCalculationShippingOption);
+export interface SubscriptionContractCalculationDeliveryOption {
+  readonly __typename:
+    | "SubscriptionContractCalculationLocalDeliveryOption"
+    | "SubscriptionContractCalculationPickupOption"
+    | "SubscriptionContractCalculationShippingOption";
+}
 
 /** Describes the delivery method to use to get the physical goods to the customer. */
-export type SubscriptionDeliveryMethod =
-  | ({
-      readonly __typename: "SubscriptionDeliveryMethodLocalDelivery";
-    } & SubscriptionDeliveryMethodLocalDelivery)
-  | ({ readonly __typename: "SubscriptionDeliveryMethodPickup" } & SubscriptionDeliveryMethodPickup)
-  | ({
-      readonly __typename: "SubscriptionDeliveryMethodShipping";
-    } & SubscriptionDeliveryMethodShipping);
+export interface SubscriptionDeliveryMethod {
+  readonly __typename:
+    | "SubscriptionDeliveryMethodLocalDelivery"
+    | "SubscriptionDeliveryMethodPickup"
+    | "SubscriptionDeliveryMethodShipping";
+}
 
 /** The delivery option for a subscription contract. */
-export type SubscriptionDeliveryOption =
-  | ({ readonly __typename: "SubscriptionLocalDeliveryOption" } & SubscriptionLocalDeliveryOption)
-  | ({ readonly __typename: "SubscriptionPickupOption" } & SubscriptionPickupOption)
-  | ({ readonly __typename: "SubscriptionShippingOption" } & SubscriptionShippingOption);
+export interface SubscriptionDeliveryOption {
+  readonly __typename:
+    | "SubscriptionLocalDeliveryOption"
+    | "SubscriptionPickupOption"
+    | "SubscriptionShippingOption";
+}
 
 /** The result of the query to fetch delivery options for the subscription contract. */
-export type SubscriptionDeliveryOptionResult =
-  | ({
-      readonly __typename: "SubscriptionDeliveryOptionResultFailure";
-    } & SubscriptionDeliveryOptionResultFailure)
-  | ({
-      readonly __typename: "SubscriptionDeliveryOptionResultSuccess";
-    } & SubscriptionDeliveryOptionResultSuccess);
+export interface SubscriptionDeliveryOptionResult {
+  readonly __typename:
+    | "SubscriptionDeliveryOptionResultFailure"
+    | "SubscriptionDeliveryOptionResultSuccess";
+}
 
 /** Subscription draft discount types. */
-export type SubscriptionDiscount =
-  | ({ readonly __typename: "SubscriptionAppliedCodeDiscount" } & SubscriptionAppliedCodeDiscount)
-  | ({ readonly __typename: "SubscriptionManualDiscount" } & SubscriptionManualDiscount);
+export interface SubscriptionDiscount {
+  readonly __typename: "SubscriptionAppliedCodeDiscount" | "SubscriptionManualDiscount";
+}
 
 /** The value of the discount and how it will be applied. */
-export type SubscriptionDiscountValue =
-  | ({
-      readonly __typename: "SubscriptionDiscountFixedAmountValue";
-    } & SubscriptionDiscountFixedAmountValue)
-  | ({
-      readonly __typename: "SubscriptionDiscountPercentageValue";
-    } & SubscriptionDiscountPercentageValue);
+export interface SubscriptionDiscountValue {
+  readonly __typename:
+    | "SubscriptionDiscountFixedAmountValue"
+    | "SubscriptionDiscountPercentageValue";
+}
 
 /** A subscription contract line grouped by bundle parent: either a standalone line or a bundle parent line and its components. */
-export type SubscriptionGroupedLine =
-  | ({ readonly __typename: "SubscriptionLine" } & SubscriptionLine)
-  | ({ readonly __typename: "SubscriptionParentLine" } & SubscriptionParentLine);
+export interface SubscriptionGroupedLine {
+  readonly __typename: "SubscriptionLine" | "SubscriptionParentLine";
+}
 
 /** The result of the query to fetch shipping options for the subscription contract. */
-export type SubscriptionShippingOptionResult =
-  | ({
-      readonly __typename: "SubscriptionShippingOptionResultFailure";
-    } & SubscriptionShippingOptionResultFailure)
-  | ({
-      readonly __typename: "SubscriptionShippingOptionResultSuccess";
-    } & SubscriptionShippingOptionResultSuccess);
+export interface SubscriptionShippingOptionResult {
+  readonly __typename:
+    | "SubscriptionShippingOptionResultFailure"
+    | "SubscriptionShippingOptionResultSuccess";
+}
 
 /** A product taxonomy attribute interface. */
-export type TaxonomyCategoryAttribute =
-  | ({ readonly __typename: "TaxonomyAttribute" } & TaxonomyAttribute)
-  | ({ readonly __typename: "TaxonomyChoiceListAttribute" } & TaxonomyChoiceListAttribute)
-  | ({ readonly __typename: "TaxonomyMeasurementAttribute" } & TaxonomyMeasurementAttribute);
+export interface TaxonomyCategoryAttribute {
+  readonly __typename:
+    | "TaxonomyAttribute"
+    | "TaxonomyChoiceListAttribute"
+    | "TaxonomyMeasurementAttribute";
+}
 
 /** Information about the payment instrument used for this transaction. */
-export type TenderTransactionDetails = {
+export interface TenderTransactionDetails {
   readonly __typename: "TenderTransactionCreditCardDetails";
-} & TenderTransactionCreditCardDetails;
+}
 
 /** An endpoint to which webhook subscriptions send webhooks events. */
-export type WebhookSubscriptionEndpoint =
-  | ({ readonly __typename: "WebhookEventBridgeEndpoint" } & WebhookEventBridgeEndpoint)
-  | ({ readonly __typename: "WebhookHttpEndpoint" } & WebhookHttpEndpoint)
-  | ({ readonly __typename: "WebhookPubSubEndpoint" } & WebhookPubSubEndpoint);
+export interface WebhookSubscriptionEndpoint {
+  readonly __typename:
+    | "WebhookEventBridgeEndpoint"
+    | "WebhookHttpEndpoint"
+    | "WebhookPubSubEndpoint";
+}
 
 /** An incomplete checkout where the customer added items and provided contact information but didn't complete the purchase. Tracks the customer's cart contents, pricing details, addresses, and timestamps to enable recovery campaigns and abandonment analytics.
 
@@ -24394,7 +24374,7 @@ This simplified object focuses on the essential pricing information merchants ne
 
 Details about subscription management and pricing strategies are available in the [app billing documentation](https://shopify.dev/docs/apps/launch/billing). */
 export interface AppPlanV2 {
-  readonly pricingDetails: AppRecurringPricing | AppUsagePricing;
+  readonly pricingDetails: AppPricingDetails;
 }
 
 /** Services and features purchased once by the store. */
@@ -24575,7 +24555,7 @@ export interface AppSubscriptionDiscount {
   readonly durationLimitInIntervals: number | null;
   readonly priceAfterDiscount: MoneyV2;
   readonly remainingDurationInIntervals: number | null;
-  readonly value: AppSubscriptionDiscountAmount | AppSubscriptionDiscountPercentage;
+  readonly value: AppSubscriptionDiscountValue;
 }
 
 /** The fixed amount value of a discount. */
@@ -24880,7 +24860,7 @@ export interface AutomaticDiscountApplication {
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
   readonly title: string;
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** Represents an object containing all information for channels available to a shop. */
@@ -25541,7 +25521,7 @@ export interface BusinessEntityAddress {
 /** Settings describing the behavior of checkout for a B2B buyer. */
 export interface BuyerExperienceConfiguration {
   readonly checkoutToDraft: boolean;
-  readonly deposit: DepositPercentage | null;
+  readonly deposit: DepositConfiguration | null;
   readonly editableShippingAddress: boolean;
   readonly paymentTermsTemplate: PaymentTermsTemplate | null;
   readonly payNowOnly: boolean;
@@ -25556,7 +25536,7 @@ export interface CalculatedAutomaticDiscountApplication {
   readonly id: string;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** An amount discounting the line that has been allocated by an associated discount application. */
@@ -25574,7 +25554,7 @@ export interface CalculatedDiscountApplication {
   readonly id: string;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** An auto-generated type for paginating through multiple CalculatedDiscountApplications. */
@@ -25600,7 +25580,7 @@ export interface CalculatedDiscountCodeApplication {
   readonly id: string;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** Calculated pricing, taxes, and discounts for a [`DraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder). Includes the complete financial breakdown with line items, discounts, shipping costs, tax calculations, and totals in both shop and presentment currencies.
@@ -25784,7 +25764,7 @@ export interface CalculatedDraftOrder {
     | "VEF"
     | "XXX";
   readonly customer: Customer | null;
-  readonly deposit: DepositPercentage | null;
+  readonly deposit: DepositConfiguration | null;
   readonly discountCodes: ReadonlyArray<string>;
   readonly lineItems: ReadonlyArray<CalculatedDraftOrderLineItem>;
   readonly lineItemsSubtotalPrice: MoneyBag;
@@ -26201,7 +26181,7 @@ export interface CalculatedDraftOrder {
     | "VED"
     | "VEF"
     | "XXX";
-  readonly purchasingEntity: Customer | PurchasingCompany | null;
+  readonly purchasingEntity: PurchasingEntity | null;
   readonly shippingLine: ShippingLine | null;
   readonly subtotalPrice: string;
   readonly subtotalPriceSet: MoneyBag;
@@ -26288,16 +26268,7 @@ export interface CalculatedLineItem {
   readonly restockable: boolean;
   readonly restocking: boolean;
   readonly sku: string | null;
-  readonly stagedChanges: ReadonlyArray<
-    | OrderStagedChangeAddCustomItem
-    | OrderStagedChangeAddLineItemDiscount
-    | OrderStagedChangeAddShippingLine
-    | OrderStagedChangeAddVariant
-    | OrderStagedChangeDecrementItem
-    | OrderStagedChangeIncrementItem
-    | OrderStagedChangeRemoveDiscount
-    | OrderStagedChangeRemoveShippingLine
-  >;
+  readonly stagedChanges: ReadonlyArray<OrderStagedChange>;
   readonly title: string;
   readonly uneditableSubtotalSet: MoneyBag;
   readonly variant: ProductVariant | null;
@@ -26326,7 +26297,7 @@ export interface CalculatedManualDiscountApplication {
   readonly id: string;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** An order during an active edit session with all proposed changes applied but not yet committed. When you begin editing an order with the [`orderEditBegin`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderEditBegin) mutation, the system creates a [`CalculatedOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CalculatedOrder) that shows how the [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) will look after your changes. The calculated order tracks the original order state and all staged modifications (added or removed [`LineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem) objects, quantity adjustments, discount changes, and [`ShippingLine`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShippingLine) updates). Use the calculated order to preview the financial impact of edits before committing them with the [`orderEditCommit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderEditCommit) mutation.
@@ -26343,16 +26314,7 @@ export interface CalculatedOrder {
   readonly notificationPreviewTitle: string;
   readonly originalOrder: Order;
   readonly shippingLines: ReadonlyArray<CalculatedShippingLine>;
-  readonly stagedChanges: ReadonlyArray<
-    | OrderStagedChangeAddCustomItem
-    | OrderStagedChangeAddLineItemDiscount
-    | OrderStagedChangeAddShippingLine
-    | OrderStagedChangeAddVariant
-    | OrderStagedChangeDecrementItem
-    | OrderStagedChangeIncrementItem
-    | OrderStagedChangeRemoveDiscount
-    | OrderStagedChangeRemoveShippingLine
-  >;
+  readonly stagedChanges: ReadonlyArray<OrderStagedChange>;
   readonly subtotalLineItemsQuantity: number;
   readonly subtotalPriceSet: MoneyBag | null;
   readonly taxLines: ReadonlyArray<TaxLine>;
@@ -26441,7 +26403,7 @@ export interface CalculatedScriptDiscountApplication {
   readonly id: string;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** A shipping line item involved in order editing that may be newly added or have new changes applied. */
@@ -26641,11 +26603,7 @@ export interface CashAdjustmentActivity {
   readonly giftCard: GiftCard | null;
   readonly note: string | null;
   readonly paymentSession: PointOfSaleDevicePaymentSession;
-  readonly reasonCode:
-    | CashManagementCustomReasonCode
-    | CashManagementDefaultReasonCode
-    | CashManagementSystemReasonCode
-    | null;
+  readonly reasonCode: CashManagementReasonCode | null;
   readonly staffMember: StaffMember;
   readonly time: string;
   readonly type: "ADJUSTMENT" | "CASH_PAYOUT" | "CLOSING_ADJUSTMENT";
@@ -26660,11 +26618,7 @@ export interface CashCountActivity {
   readonly createdAt: string;
   readonly note: string | null;
   readonly paymentSession: PointOfSaleDevicePaymentSession;
-  readonly reasonCode:
-    | CashManagementCustomReasonCode
-    | CashManagementDefaultReasonCode
-    | CashManagementSystemReasonCode
-    | null;
+  readonly reasonCode: CashManagementReasonCode | null;
   readonly staffMember: StaffMember;
   readonly time: string;
   readonly type: "OPENING" | "CLOSING" | "MID_SESSION";
@@ -26789,11 +26743,7 @@ export interface CashManagementDefaultReasonCode {
 /** An auto-generated type for paginating through multiple CashManagementReasonCodes. */
 export interface CashManagementReasonCodeConnection {
   readonly edges: ReadonlyArray<CashManagementReasonCodeEdge>;
-  readonly nodes: ReadonlyArray<
-    | CashManagementCustomReasonCode
-    | CashManagementDefaultReasonCode
-    | CashManagementSystemReasonCode
-  >;
+  readonly nodes: ReadonlyArray<CashManagementReasonCode>;
   readonly pageInfo: PageInfo;
 }
 
@@ -26826,10 +26776,7 @@ export interface CashManagementReasonCodeDeleteUserError {
 /** An auto-generated type which holds one CashManagementReasonCode and a cursor during pagination. */
 export interface CashManagementReasonCodeEdge {
   readonly cursor: string;
-  readonly node:
-    | CashManagementCustomReasonCode
-    | CashManagementDefaultReasonCode
-    | CashManagementSystemReasonCode;
+  readonly node: CashManagementReasonCode;
 }
 
 /** A summary of cash management data. */
@@ -27600,7 +27547,7 @@ export interface CheckoutAndAccountsConfigurationBrandingComponents {
   readonly choiceList: CheckoutAndAccountsConfigurationBrandingChoiceList | null;
   readonly control: CheckoutAndAccountsConfigurationBrandingControl | null;
   readonly divider: CheckoutAndAccountsConfigurationBrandingDividerStyle | null;
-  readonly favicon: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly favicon: CheckoutAndAccountsConfigurationBrandingImageValue | null;
   readonly footer: CheckoutAndAccountsConfigurationBrandingFooter | null;
   readonly header: CheckoutAndAccountsConfigurationBrandingHeader | null;
   readonly headingLevel1: CheckoutAndAccountsConfigurationBrandingHeadingLevel | null;
@@ -27721,7 +27668,7 @@ export interface CheckoutAndAccountsConfigurationBrandingCustomerAccountsHeader 
 
 /** The customer accounts store logo customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingCustomerAccountsLogo {
-  readonly image: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly image: CheckoutAndAccountsConfigurationBrandingImageValue | null;
   readonly maxWidth: number | null;
 }
 
@@ -27855,7 +27802,7 @@ export interface CheckoutAndAccountsConfigurationBrandingHeader {
 /** The header cart link customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingHeaderCartLink {
   readonly contentType: "ICON" | "IMAGE" | "TEXT" | null;
-  readonly image: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly image: CheckoutAndAccountsConfigurationBrandingImageValue | null;
 }
 
 /** The heading level customizations. */
@@ -27870,7 +27817,7 @@ export interface CheckoutAndAccountsConfigurationBrandingImage {
 
 /** The store logo customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingLogo {
-  readonly image: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly image: CheckoutAndAccountsConfigurationBrandingImageValue | null;
   readonly maxWidth: number | null;
   readonly visibility: "HIDDEN" | "VISIBLE" | null;
 }
@@ -27924,7 +27871,7 @@ export interface CheckoutAndAccountsConfigurationBrandingMerchandiseThumbnailBad
 
 /** The order summary customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingOrderSummary {
-  readonly backgroundImage: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly backgroundImage: CheckoutAndAccountsConfigurationBrandingImageValue | null;
   readonly colors: CheckoutAndAccountsConfigurationBrandingColors | null;
   readonly divider: CheckoutAndAccountsConfigurationBrandingContainerDivider | null;
   readonly section: CheckoutAndAccountsConfigurationBrandingOrderSummarySection | null;
@@ -28077,13 +28024,13 @@ export interface CheckoutAndAccountsConfigurationBrandingSignInHeader {
 
 /** The sign-in store logo customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingSignInLogo {
-  readonly image: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly image: CheckoutAndAccountsConfigurationBrandingImageValue | null;
   readonly maxWidth: number | null;
 }
 
 /** The sign-in-specific main customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingSignInMain {
-  readonly backgroundImage: CheckoutAndAccountsConfigurationBrandingImage | null;
+  readonly backgroundImage: CheckoutAndAccountsConfigurationBrandingImageValue | null;
   readonly colors: CheckoutAndAccountsConfigurationBrandingColors | null;
   readonly section: CheckoutAndAccountsConfigurationBrandingMainSection | null;
 }
@@ -28108,14 +28055,8 @@ export interface CheckoutAndAccountsConfigurationBrandingTextField {
 
 /** The typography customizations. */
 export interface CheckoutAndAccountsConfigurationBrandingTypography {
-  readonly primary:
-    | CheckoutAndAccountsConfigurationBrandingCustomFontGroup
-    | CheckoutAndAccountsConfigurationBrandingShopifyFontGroup
-    | null;
-  readonly secondary:
-    | CheckoutAndAccountsConfigurationBrandingCustomFontGroup
-    | CheckoutAndAccountsConfigurationBrandingShopifyFontGroup
-    | null;
+  readonly primary: CheckoutAndAccountsConfigurationBrandingFontGroup | null;
+  readonly secondary: CheckoutAndAccountsConfigurationBrandingFontGroup | null;
   readonly size: CheckoutAndAccountsConfigurationBrandingFontSize | null;
 }
 
@@ -29261,12 +29202,7 @@ export interface CollectionRule {
     | "PRODUCT_METAFIELD_DEFINITION"
     | "VARIANT_METAFIELD_DEFINITION";
   readonly condition: string;
-  readonly conditionObject:
-    | CollectionRuleCategoryCondition
-    | CollectionRuleMetafieldCondition
-    | CollectionRuleProductCategoryCondition
-    | CollectionRuleTextCondition
-    | null;
+  readonly conditionObject: CollectionRuleConditionObject | null;
   readonly relation:
     | "CONTAINS"
     | "ENDS_WITH"
@@ -29322,7 +29258,7 @@ export interface CollectionRuleConditions {
     | "NOT_CONTAINS"
     | "NOT_EQUALS"
     | "STARTS_WITH";
-  readonly ruleObject: CollectionRuleMetafieldCondition | null;
+  readonly ruleObject: CollectionRuleConditionsRuleObject | null;
   readonly ruleType:
     | "TAG"
     | "TITLE"
@@ -29871,14 +29807,7 @@ export interface CommentEvent {
   readonly createdAt: string;
   readonly criticalAlert: boolean;
   readonly edited: boolean;
-  readonly embed:
-    | Customer
-    | DraftOrder
-    | InventoryTransfer
-    | Order
-    | Product
-    | ProductVariant
-    | null;
+  readonly embed: CommentEventEmbed | null;
   readonly id: string;
   readonly message: string;
   readonly rawMessage: string;
@@ -33245,12 +33174,7 @@ export interface CustomerPaymentMethod {
   readonly createdAt: string;
   readonly customer: Customer | null;
   readonly id: string;
-  readonly instrument:
-    | BankAccount
-    | CustomerCreditCard
-    | CustomerPaypalBillingAgreement
-    | CustomerShopPayAgreement
-    | null;
+  readonly instrument: CustomerPaymentInstrument | null;
   readonly mandates: ReadonlyArray<PaymentMandateResource>;
   readonly revokedAt: string | null;
   readonly revokedReason:
@@ -34259,7 +34183,7 @@ export interface DeliveryCarrierServiceEdge {
 
 /** A condition that must pass for a delivery method definition to be applied to an order. */
 export interface DeliveryCondition {
-  readonly conditionCriteria: MoneyV2 | Weight;
+  readonly conditionCriteria: DeliveryConditionCriteria;
   readonly field: "TOTAL_WEIGHT" | "TOTAL_PRICE";
   readonly id: string;
   readonly operator: "GREATER_THAN_OR_EQUAL_TO" | "LESS_THAN_OR_EQUAL_TO";
@@ -35159,7 +35083,7 @@ export interface DeliveryMethodDefinition {
   readonly id: string;
   readonly methodConditions: ReadonlyArray<DeliveryCondition>;
   readonly name: string;
-  readonly rateProvider: DeliveryParticipant | DeliveryRateDefinition;
+  readonly rateProvider: DeliveryRateProvider;
 }
 
 /** An auto-generated type for paginating through multiple DeliveryMethodDefinitions. */
@@ -35489,7 +35413,7 @@ export interface DeliveryProfileUpdatePayload {
 export interface DeliveryPromiseParticipant {
   readonly createdAt: string;
   readonly id: string;
-  readonly owner: ProductVariant | null;
+  readonly owner: DeliveryPromiseParticipantOwner | null;
   readonly ownerType: "PRODUCTVARIANT";
 }
 
@@ -36095,7 +36019,7 @@ export interface DiscountApplication {
   readonly index: number;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** An auto-generated type for paginating through multiple DiscountApplications. */
@@ -36139,12 +36063,7 @@ export interface DiscountAutomaticApp {
   readonly appliesOnSubscription: boolean;
   readonly asyncUsageCount: number;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
   readonly discountClass: "PRODUCT" | "ORDER" | "SHIPPING";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
@@ -36194,18 +36113,13 @@ receive a discount.
 export interface DiscountAutomaticBasic {
   readonly asyncUsageCount: number;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
   readonly customerGets: DiscountCustomerGets;
   readonly discountClass: "PRODUCT" | "ORDER";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
   readonly endsAt: string | null;
-  readonly minimumRequirement: DiscountMinimumQuantity | DiscountMinimumSubtotal | null;
+  readonly minimumRequirement: DiscountMinimumRequirement | null;
   readonly recurringCycleLimit: number;
   readonly rollouts: ReadonlyArray<Rollout>;
   readonly shortSummary: string;
@@ -36258,12 +36172,7 @@ receive a discount.
 export interface DiscountAutomaticBxgy {
   readonly asyncUsageCount: number;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
   readonly customerBuys: DiscountCustomerBuys;
   readonly customerGets: DiscountCustomerGets;
@@ -36298,12 +36207,7 @@ export interface DiscountAutomaticBxgyUpdatePayload {
 /** An auto-generated type for paginating through multiple DiscountAutomatics. */
 export interface DiscountAutomaticConnection {
   readonly edges: ReadonlyArray<DiscountAutomaticEdge>;
-  readonly nodes: ReadonlyArray<
-    | DiscountAutomaticApp
-    | DiscountAutomaticBasic
-    | DiscountAutomaticBxgy
-    | DiscountAutomaticFreeShipping
-  >;
+  readonly nodes: ReadonlyArray<DiscountAutomatic>;
   readonly pageInfo: PageInfo;
 }
 
@@ -36322,11 +36226,7 @@ export interface DiscountAutomaticDeletePayload {
 /** An auto-generated type which holds one DiscountAutomatic and a cursor during pagination. */
 export interface DiscountAutomaticEdge {
   readonly cursor: string;
-  readonly node:
-    | DiscountAutomaticApp
-    | DiscountAutomaticBasic
-    | DiscountAutomaticBxgy
-    | DiscountAutomaticFreeShipping;
+  readonly node: DiscountAutomatic;
 }
 
 /** The `DiscountAutomaticFreeShipping` object lets you manage
@@ -36353,20 +36253,15 @@ export interface DiscountAutomaticFreeShipping {
   readonly appliesOnSubscription: boolean;
   readonly asyncUsageCount: number;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
-  readonly destinationSelection: DiscountCountries | DiscountCountryAll;
+  readonly destinationSelection: DiscountShippingDestinationSelection;
   readonly discountClass: "SHIPPING";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
   readonly endsAt: string | null;
   readonly hasTimelineComment: boolean;
   readonly maximumShippingPrice: MoneyV2 | null;
-  readonly minimumRequirement: DiscountMinimumQuantity | DiscountMinimumSubtotal | null;
+  readonly minimumRequirement: DiscountMinimumRequirement | null;
   readonly recurringCycleLimit: number;
   readonly rollouts: ReadonlyArray<Rollout>;
   readonly shortSummary: string;
@@ -36396,11 +36291,7 @@ export interface DiscountAutomaticFreeShippingUpdatePayload {
 Learn more about working with [Shopify's discount model](https://shopify.dev/docs/apps/build/discounts),
 including related queries, mutations, limitations, and considerations. */
 export interface DiscountAutomaticNode {
-  readonly automaticDiscount:
-    | DiscountAutomaticApp
-    | DiscountAutomaticBasic
-    | DiscountAutomaticBxgy
-    | DiscountAutomaticFreeShipping;
+  readonly automaticDiscount: DiscountAutomatic;
   readonly createdAt: string;
   readonly events: ReadonlyArray<Event>;
   readonly id: string;
@@ -36475,18 +36366,9 @@ export interface DiscountCodeApp {
   readonly codes: ReadonlyArray<DiscountRedeemCode>;
   readonly codesCount: Count | null;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
-  readonly customerSelection:
-    | DiscountCustomerAll
-    | DiscountCustomerSegments
-    | DiscountCustomerSelectionUnknown
-    | DiscountCustomers;
+  readonly customerSelection: DiscountCustomerSelection;
   readonly discountClass: "PRODUCT" | "ORDER" | "SHIPPING";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
   readonly discountId: string;
@@ -36527,7 +36409,7 @@ export interface DiscountCodeApplication {
   readonly index: number;
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** The `DiscountCodeBasic` object lets you manage
@@ -36553,24 +36435,15 @@ export interface DiscountCodeBasic {
   readonly codes: ReadonlyArray<DiscountRedeemCode>;
   readonly codesCount: Count | null;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
   readonly customerGets: DiscountCustomerGets;
-  readonly customerSelection:
-    | DiscountCustomerAll
-    | DiscountCustomerSegments
-    | DiscountCustomerSelectionUnknown
-    | DiscountCustomers;
+  readonly customerSelection: DiscountCustomerSelection;
   readonly discountClass: "PRODUCT" | "ORDER";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
   readonly endsAt: string | null;
   readonly hasTimelineComment: boolean;
-  readonly minimumRequirement: DiscountMinimumQuantity | DiscountMinimumSubtotal | null;
+  readonly minimumRequirement: DiscountMinimumRequirement | null;
   readonly recurringCycleLimit: number | null;
   readonly rollouts: ReadonlyArray<Rollout>;
   readonly shareableUrls: ReadonlyArray<DiscountShareableUrl>;
@@ -36639,20 +36512,11 @@ export interface DiscountCodeBxgy {
   readonly codes: ReadonlyArray<DiscountRedeemCode>;
   readonly codesCount: Count | null;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
   readonly customerBuys: DiscountCustomerBuys;
   readonly customerGets: DiscountCustomerGets;
-  readonly customerSelection:
-    | DiscountCustomerAll
-    | DiscountCustomerSegments
-    | DiscountCustomerSelectionUnknown
-    | DiscountCustomers;
+  readonly customerSelection: DiscountCustomerSelection;
   readonly discountClass: "PRODUCT" | "ORDER";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
   readonly endsAt: string | null;
@@ -36720,25 +36584,16 @@ export interface DiscountCodeFreeShipping {
   readonly codes: ReadonlyArray<DiscountRedeemCode>;
   readonly codesCount: Count | null;
   readonly combinesWith: DiscountCombinesWith;
-  readonly context:
-    | DiscountBuyerSelectionAll
-    | DiscountContextUnknown
-    | DiscountCustomerSegments
-    | DiscountCustomers
-    | DiscountMarkets;
+  readonly context: DiscountContext;
   readonly createdAt: string;
-  readonly customerSelection:
-    | DiscountCustomerAll
-    | DiscountCustomerSegments
-    | DiscountCustomerSelectionUnknown
-    | DiscountCustomers;
-  readonly destinationSelection: DiscountCountries | DiscountCountryAll;
+  readonly customerSelection: DiscountCustomerSelection;
+  readonly destinationSelection: DiscountShippingDestinationSelection;
   readonly discountClass: "SHIPPING";
   readonly discountClasses: ReadonlyArray<"PRODUCT" | "ORDER" | "SHIPPING">;
   readonly endsAt: string | null;
   readonly hasTimelineComment: boolean;
   readonly maximumShippingPrice: MoneyV2 | null;
-  readonly minimumRequirement: DiscountMinimumQuantity | DiscountMinimumSubtotal | null;
+  readonly minimumRequirement: DiscountMinimumRequirement | null;
   readonly recurringCycleLimit: number | null;
   readonly rollouts: ReadonlyArray<Rollout>;
   readonly shareableUrls: ReadonlyArray<DiscountShareableUrl>;
@@ -36770,11 +36625,7 @@ export interface DiscountCodeFreeShippingUpdatePayload {
 Learn more about working with [Shopify's discount model](https://shopify.dev/docs/apps/build/discounts),
 including related queries, mutations, limitations, and considerations. */
 export interface DiscountCodeNode {
-  readonly codeDiscount:
-    | DiscountCodeApp
-    | DiscountCodeBasic
-    | DiscountCodeBxgy
-    | DiscountCodeFreeShipping;
+  readonly codeDiscount: DiscountCode;
   readonly createdAt: string;
   readonly events: ReadonlyArray<Event>;
   readonly id: string;
@@ -37103,16 +36954,16 @@ export interface DiscountCustomerAll {
 export interface DiscountCustomerBuys {
   readonly isOneTimePurchase: boolean;
   readonly isSubscription: boolean;
-  readonly items: AllDiscountItems | DiscountCollections | DiscountProducts;
-  readonly value: DiscountPurchaseAmount | DiscountQuantity;
+  readonly items: DiscountItems;
+  readonly value: DiscountCustomerBuysValue;
 }
 
 /** The items in the order that qualify for the discount, their quantities, and the total value of the discount. */
 export interface DiscountCustomerGets {
   readonly appliesOnOneTimePurchase: boolean;
   readonly appliesOnSubscription: boolean;
-  readonly items: AllDiscountItems | DiscountCollections | DiscountProducts;
-  readonly value: DiscountAmount | DiscountOnQuantity | DiscountPercentage;
+  readonly items: DiscountItems;
+  readonly value: DiscountCustomerGetsValue;
 }
 
 /** Represents customer segments that are eligible to receive a specific discount, allowing merchants to target promotions to defined groups of customers. This enables personalized marketing campaigns based on customer behavior and characteristics.
@@ -37175,15 +37026,7 @@ Learn more about working with [Shopify's discount model](https://shopify.dev/doc
 including related mutations, limitations, and considerations. */
 export interface DiscountNode {
   readonly createdAt: string;
-  readonly discount:
-    | DiscountAutomaticApp
-    | DiscountAutomaticBasic
-    | DiscountAutomaticBxgy
-    | DiscountAutomaticFreeShipping
-    | DiscountCodeApp
-    | DiscountCodeBasic
-    | DiscountCodeBxgy
-    | DiscountCodeFreeShipping;
+  readonly discount: Discount;
   readonly events: ReadonlyArray<Event>;
   readonly id: string;
   readonly metafield: FieldWithArgs<
@@ -37213,7 +37056,7 @@ For example, a "Buy 4 candles, get 2 candles 50% off (mix and match)" promotion 
 
 The configuration combines quantity requirements with discount effects, allowing merchants to create sophisticated pricing rules that reward larger purchases and increase average order values. */
 export interface DiscountOnQuantity {
-  readonly effect: DiscountAmount | DiscountPercentage;
+  readonly effect: DiscountEffect;
   readonly quantity: DiscountQuantity;
 }
 
@@ -37607,7 +37450,7 @@ export interface DraftOrder {
   readonly customAttributes: ReadonlyArray<Attribute>;
   readonly customer: Customer | null;
   readonly defaultCursor: string;
-  readonly deposit: DepositPercentage | null;
+  readonly deposit: DepositConfiguration | null;
   readonly discountCodes: ReadonlyArray<string>;
   readonly email: string | null;
   readonly events: ReadonlyArray<Event>;
@@ -38044,7 +37887,7 @@ export interface DraftOrder {
     | "VED"
     | "VEF"
     | "XXX";
-  readonly purchasingEntity: Customer | PurchasingCompany | null;
+  readonly purchasingEntity: PurchasingEntity | null;
   readonly ready: boolean;
   readonly reserveInventoryUntil: string | null;
   readonly shippingAddress: MailingAddress | null;
@@ -38275,7 +38118,7 @@ export interface DraftOrderPlatformDiscountAllocation {
   readonly quantity: number | null;
   readonly reductionAmount: MoneyV2;
   readonly reductionAmountSet: MoneyBag;
-  readonly target: CalculatedDraftOrderLineItem | DraftOrderLineItem | ShippingLine | null;
+  readonly target: DraftOrderPlatformDiscountAllocationTarget | null;
 }
 
 /** A shipping rate is an additional cost added to the cost of the products that were ordered. */
@@ -44528,7 +44371,7 @@ export interface ManualDiscountApplication {
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
   readonly title: string;
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** A merchant-defined group of buyers identified by conditions such as their
@@ -46326,38 +46169,8 @@ export interface Metafield {
     | "ORDER"
     | "LOCATION"
     | "SHOP";
-  readonly reference:
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video
-    | null;
-  readonly references: ReadonlyArray<
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video
-  > | null;
+  readonly reference: MetafieldReference | null;
+  readonly references: ReadonlyArray<MetafieldReference> | null;
   readonly sizeInBytes: number;
   readonly translatable: boolean;
   readonly translations: ReadonlyArray<Translation>;
@@ -46746,45 +46559,14 @@ export interface MetafieldIdentifier {
 /** An auto-generated type for paginating through multiple MetafieldReferences. */
 export interface MetafieldReferenceConnection {
   readonly edges: ReadonlyArray<MetafieldReferenceEdge>;
-  readonly nodes: ReadonlyArray<
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video
-    | null
-  >;
+  readonly nodes: ReadonlyArray<MetafieldReference | null>;
   readonly pageInfo: PageInfo;
 }
 
 /** An auto-generated type which holds one MetafieldReference and a cursor during pagination. */
 export interface MetafieldReferenceEdge {
   readonly cursor: string;
-  readonly node:
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video
-    | null;
+  readonly node: MetafieldReference | null;
 }
 
 /** Defines a relation between two resources via a reference metafield.
@@ -46794,44 +46576,8 @@ export interface MetafieldRelation {
   readonly key: string;
   readonly name: string;
   readonly namespace: string;
-  readonly referencer:
-    | AppInstallation
-    | Article
-    | Blog
-    | Collection
-    | Company
-    | CompanyLocation
-    | Customer
-    | DeliveryCustomization
-    | DiscountAutomaticNode
-    | DiscountCodeNode
-    | DiscountNode
-    | DraftOrder
-    | FulfillmentOrder
-    | Location
-    | Market
-    | Metaobject
-    | Order
-    | Page
-    | PaymentCustomization
-    | Product
-    | ProductVariant
-    | Shop;
-  readonly target:
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video;
+  readonly referencer: MetafieldReferencer;
+  readonly target: MetafieldReference;
 }
 
 /** An auto-generated type for paginating through multiple MetafieldRelations. */
@@ -47065,38 +46811,8 @@ export interface MetaobjectField {
   readonly definition: MetaobjectFieldDefinition;
   readonly jsonValue: unknown | null;
   readonly key: string;
-  readonly reference:
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video
-    | null;
-  readonly references: ReadonlyArray<
-    | Article
-    | Collection
-    | Company
-    | Customer
-    | GenericFile
-    | MediaImage
-    | Metaobject
-    | Model3d
-    | Order
-    | Page
-    | Product
-    | ProductVariant
-    | TaxonomyValue
-    | Video
-  > | null;
+  readonly reference: MetafieldReference | null;
+  readonly references: ReadonlyArray<MetafieldReference> | null;
   readonly thumbnail: MetaobjectThumbnail | null;
   readonly type: string;
   readonly value: string | null;
@@ -47190,13 +46906,13 @@ export interface MetaobjectUserError {
 /** An auto-generated type for paginating through multiple MobilePlatformApplications. */
 export interface MobilePlatformApplicationConnection {
   readonly edges: ReadonlyArray<MobilePlatformApplicationEdge>;
-  readonly nodes: ReadonlyArray<AndroidApplication | AppleApplication>;
+  readonly nodes: ReadonlyArray<MobilePlatformApplication>;
   readonly pageInfo: PageInfo;
 }
 
 /** Return type for `mobilePlatformApplicationCreate` mutation. */
 export interface MobilePlatformApplicationCreatePayload {
-  readonly mobilePlatformApplication: AndroidApplication | AppleApplication | null;
+  readonly mobilePlatformApplication: MobilePlatformApplication | null;
   readonly userErrors: ReadonlyArray<MobilePlatformApplicationUserError>;
 }
 
@@ -47209,12 +46925,12 @@ export interface MobilePlatformApplicationDeletePayload {
 /** An auto-generated type which holds one MobilePlatformApplication and a cursor during pagination. */
 export interface MobilePlatformApplicationEdge {
   readonly cursor: string;
-  readonly node: AndroidApplication | AppleApplication;
+  readonly node: MobilePlatformApplication;
 }
 
 /** Return type for `mobilePlatformApplicationUpdate` mutation. */
 export interface MobilePlatformApplicationUpdatePayload {
-  readonly mobilePlatformApplication: AndroidApplication | AppleApplication | null;
+  readonly mobilePlatformApplication: MobilePlatformApplication | null;
   readonly userErrors: ReadonlyArray<MobilePlatformApplicationUserError>;
 }
 
@@ -47523,10 +47239,7 @@ export interface OnlineStoreThemeEdge {
 
 /** Represents a theme file. */
 export interface OnlineStoreThemeFile {
-  readonly body:
-    | OnlineStoreThemeFileBodyBase64
-    | OnlineStoreThemeFileBodyText
-    | OnlineStoreThemeFileBodyUrl;
+  readonly body: OnlineStoreThemeFileBody;
   readonly checksumMd5: string | null;
   readonly contentType: string;
   readonly createdAt: string;
@@ -48072,7 +47785,7 @@ export interface Order {
   readonly processedAt: string;
   readonly productNetwork: boolean;
   readonly publication: Publication | null;
-  readonly purchasingEntity: Customer | PurchasingCompany | null;
+  readonly purchasingEntity: PurchasingEntity | null;
   readonly referralCode: string | null;
   readonly referrerDisplayText: string | null;
   readonly referrerUrl: string | null;
@@ -48698,7 +48411,7 @@ export interface OrderStagedChangeAddLineItemDiscount {
   readonly createdAt: string;
   readonly description: string;
   readonly id: string;
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** A new [shipping line](https://shopify.dev/api/admin-graphql/latest/objects/shippingline)
@@ -48721,16 +48434,7 @@ export interface OrderStagedChangeAddVariant {
 /** An auto-generated type for paginating through multiple OrderStagedChanges. */
 export interface OrderStagedChangeConnection {
   readonly edges: ReadonlyArray<OrderStagedChangeEdge>;
-  readonly nodes: ReadonlyArray<
-    | OrderStagedChangeAddCustomItem
-    | OrderStagedChangeAddLineItemDiscount
-    | OrderStagedChangeAddShippingLine
-    | OrderStagedChangeAddVariant
-    | OrderStagedChangeDecrementItem
-    | OrderStagedChangeIncrementItem
-    | OrderStagedChangeRemoveDiscount
-    | OrderStagedChangeRemoveShippingLine
-  >;
+  readonly nodes: ReadonlyArray<OrderStagedChange>;
   readonly pageInfo: PageInfo;
 }
 
@@ -48745,15 +48449,7 @@ export interface OrderStagedChangeDecrementItem {
 /** An auto-generated type which holds one OrderStagedChange and a cursor during pagination. */
 export interface OrderStagedChangeEdge {
   readonly cursor: string;
-  readonly node:
-    | OrderStagedChangeAddCustomItem
-    | OrderStagedChangeAddLineItemDiscount
-    | OrderStagedChangeAddShippingLine
-    | OrderStagedChangeAddVariant
-    | OrderStagedChangeDecrementItem
-    | OrderStagedChangeIncrementItem
-    | OrderStagedChangeRemoveDiscount
-    | OrderStagedChangeRemoveShippingLine;
+  readonly node: OrderStagedChange;
 }
 
 /** An addition of items to an existing line item on the order. */
@@ -48878,12 +48574,7 @@ export interface OrderTransaction {
   readonly multiCapturable: boolean;
   readonly order: Order | null;
   readonly parentTransaction: OrderTransaction | null;
-  readonly paymentDetails:
-    | CardPaymentDetails
-    | LocalPaymentMethodsPaymentDetails
-    | PaypalWalletPaymentDetails
-    | ShopPayInstallmentsPaymentDetails
-    | null;
+  readonly paymentDetails: PaymentDetails | null;
   readonly paymentIcon: Image | null;
   readonly paymentId: string | null;
   readonly paymentMethod:
@@ -49299,7 +48990,7 @@ export interface PaymentInstrumentSendAddEmailPayload {
 the owner of the instrument gives to the merchant to debit it. */
 export interface PaymentMandate {
   readonly id: string;
-  readonly paymentInstrument: BankAccount | VaultCreditCard | VaultPaypalBillingAgreement;
+  readonly paymentInstrument: PaymentInstrument;
 }
 
 /** A payment mandate with resource information, representing the permission
@@ -51680,11 +51371,7 @@ export interface Publication {
     false
   >;
   readonly name: string;
-  readonly operation:
-    | AddAllProductsOperation
-    | CatalogCsvOperation
-    | PublicationResourceOperation
-    | null;
+  readonly operation: PublicationOperation | null;
   readonly productPublicationsV3: ReadonlyArray<ResourcePublication>;
   readonly products: ReadonlyArray<Product>;
   readonly supportsFuturePublishing: boolean;
@@ -52699,7 +52386,7 @@ A reverse delivery holds the items that the customer sends back, how they're sen
 (for example, with a shipping label), and the tracking information for the delivery. */
 export interface ReverseDelivery {
   readonly createdAt: string;
-  readonly deliverable: ReverseDeliveryShippingDeliverable | null;
+  readonly deliverable: ReverseDeliveryDeliverable | null;
   readonly id: string;
   readonly reverseDeliveryLineItems: ReadonlyArray<ReverseDeliveryLineItem>;
   readonly reverseFulfillmentOrder: ReverseFulfillmentOrder;
@@ -53141,7 +52828,7 @@ export interface ScriptDiscountApplication {
   readonly targetSelection: "ALL" | "ENTITLED" | "EXPLICIT";
   readonly targetType: "LINE_ITEM" | "SHIPPING_LINE";
   readonly title: string;
-  readonly value: MoneyV2 | PricingPercentageValue;
+  readonly value: PricingValue;
 }
 
 /** <div class="note"><h4>Theme app extensions</h4>
@@ -53454,10 +53141,10 @@ Each selling plan has billing, delivery, and pricing policies that control the p
 
 Learn more about [selling plans](https://shopify.dev/docs/apps/build/purchase-options/subscriptions/selling-plans/build-a-selling-plan). */
 export interface SellingPlan {
-  readonly billingPolicy: SellingPlanFixedBillingPolicy | SellingPlanRecurringBillingPolicy;
+  readonly billingPolicy: SellingPlanBillingPolicy;
   readonly category: "OTHER" | "PRE_ORDER" | "SUBSCRIPTION" | "TRY_BEFORE_YOU_BUY" | null;
   readonly createdAt: string;
-  readonly deliveryPolicy: SellingPlanFixedDeliveryPolicy | SellingPlanRecurringDeliveryPolicy;
+  readonly deliveryPolicy: SellingPlanDeliveryPolicy;
   readonly description: string | null;
   readonly id: string;
   readonly inventoryPolicy: SellingPlanInventoryPolicy | null;
@@ -53470,9 +53157,7 @@ export interface SellingPlan {
   readonly name: string;
   readonly options: ReadonlyArray<string>;
   readonly position: number | null;
-  readonly pricingPolicies: ReadonlyArray<
-    SellingPlanFixedPricingPolicy | SellingPlanRecurringPricingPolicy
-  >;
+  readonly pricingPolicies: ReadonlyArray<SellingPlanPricingPolicy>;
   readonly translations: ReadonlyArray<Translation>;
 }
 
@@ -53496,7 +53181,7 @@ export interface SellingPlanAnchor {
 /** The amount charged at checkout when the full amount isn't charged at checkout. */
 export interface SellingPlanCheckoutCharge {
   readonly type: "PERCENTAGE" | "PRICE";
-  readonly value: MoneyV2 | SellingPlanCheckoutChargePercentageValue;
+  readonly value: SellingPlanCheckoutChargeValue;
 }
 
 /** The percentage value of the price used for checkout charge. */
@@ -53547,7 +53232,7 @@ For example, a subscription with a $10 discount and two deliveries will have a $
 discount applied to each delivery. */
 export interface SellingPlanFixedPricingPolicy {
   readonly adjustmentType: "PERCENTAGE" | "FIXED_AMOUNT" | "PRICE";
-  readonly adjustmentValue: MoneyV2 | SellingPlanPricingPolicyPercentageValue;
+  readonly adjustmentValue: SellingPlanPricingPolicyAdjustmentValue;
   readonly createdAt: string;
 }
 
@@ -53719,7 +53404,7 @@ export interface SellingPlanInventoryPolicy {
 /** Represents selling plan pricing policy common fields. */
 export interface SellingPlanPricingPolicyBase {
   readonly adjustmentType: "PERCENTAGE" | "FIXED_AMOUNT" | "PRICE";
-  readonly adjustmentValue: MoneyV2 | SellingPlanPricingPolicyPercentageValue;
+  readonly adjustmentValue: SellingPlanPricingPolicyAdjustmentValue;
 }
 
 /** The percentage value of a selling plan pricing policy percentage type. */
@@ -53751,7 +53436,7 @@ export interface SellingPlanRecurringDeliveryPolicy {
 /** Represents a recurring selling plan pricing policy. It applies after the fixed pricing policy. By using the afterCycle parameter, you can specify the cycle when the recurring pricing policy comes into effect. Recurring pricing policies are not available for deferred purchase options. */
 export interface SellingPlanRecurringPricingPolicy {
   readonly adjustmentType: "PERCENTAGE" | "FIXED_AMOUNT" | "PRICE";
-  readonly adjustmentValue: MoneyV2 | SellingPlanPricingPolicyPercentageValue;
+  readonly adjustmentValue: SellingPlanPricingPolicyAdjustmentValue;
   readonly afterCycle: number | null;
   readonly createdAt: string;
 }
@@ -57057,7 +56742,7 @@ export interface StoreCreditAccountCreditTransaction {
     | "RECURRING_PAYMENT";
   readonly expiresAt: string | null;
   readonly id: string;
-  readonly origin: OrderTransaction | null;
+  readonly origin: StoreCreditAccountTransactionOrigin | null;
   readonly remainingAmount: MoneyV2;
 }
 
@@ -57103,7 +56788,7 @@ export interface StoreCreditAccountDebitRevertTransaction {
     | "TAX_FINALIZATION"
     | "RECURRING_PAYMENT";
   readonly id: string;
-  readonly origin: OrderTransaction | null;
+  readonly origin: StoreCreditAccountTransactionOrigin | null;
 }
 
 /** A debit transaction which decreases the store credit account balance. */
@@ -57122,7 +56807,7 @@ export interface StoreCreditAccountDebitTransaction {
     | "TAX_FINALIZATION"
     | "RECURRING_PAYMENT";
   readonly id: string;
-  readonly origin: OrderTransaction | null;
+  readonly origin: StoreCreditAccountTransactionOrigin | null;
 }
 
 /** An error that occurs during the execution of `StoreCreditAccountDebit`. */
@@ -57162,7 +56847,7 @@ export interface StoreCreditAccountExpirationTransaction {
     | "ORDER_CANCELLATION"
     | "TAX_FINALIZATION"
     | "RECURRING_PAYMENT";
-  readonly origin: OrderTransaction | null;
+  readonly origin: StoreCreditAccountTransactionOrigin | null;
 }
 
 /** Interface for a store credit account transaction. */
@@ -57180,7 +56865,7 @@ export interface StoreCreditAccountTransaction {
     | "ORDER_CANCELLATION"
     | "TAX_FINALIZATION"
     | "RECURRING_PAYMENT";
-  readonly origin: OrderTransaction | null;
+  readonly origin: StoreCreditAccountTransactionOrigin | null;
 }
 
 /** An auto-generated type for paginating through multiple StoreCreditAccountTransactions. */
@@ -57352,11 +57037,7 @@ export interface SubscriptionBillingAttempt {
   readonly processingError: SubscriptionBillingAttemptProcessingError | null;
   readonly ready: boolean;
   readonly respectInventoryPolicy: boolean;
-  readonly state:
-    | SubscriptionBillingAttemptActionRequiredState
-    | SubscriptionBillingAttemptFailedState
-    | SubscriptionBillingAttemptPendingState
-    | SubscriptionBillingAttemptSuccessState;
+  readonly state: SubscriptionBillingAttemptState;
   readonly subscriptionContract: SubscriptionContract;
   readonly transactions: ReadonlyArray<OrderTransaction>;
 }
@@ -57364,7 +57045,7 @@ export interface SubscriptionBillingAttempt {
 /** The billing attempt state that requires an action to resolve.
 Must complete the action required for the billing attempt to continue being processed. */
 export interface SubscriptionBillingAttemptActionRequiredState {
-  readonly action: SubscriptionBillingAttemptPaymentChallenge;
+  readonly action: SubscriptionBillingAttemptAction;
 }
 
 /** An auto-generated type for paginating through multiple SubscriptionBillingAttempts. */
@@ -57388,11 +57069,7 @@ export interface SubscriptionBillingAttemptEdge {
 
 /** The billing attempt failed due to an error. */
 export interface SubscriptionBillingAttemptFailedState {
-  readonly error:
-    | SubscriptionBillingAttemptGeneralError
-    | SubscriptionBillingAttemptInventoryError
-    | SubscriptionBillingAttemptPaymentError
-    | SubscriptionBillingAttemptUnexpectedError;
+  readonly error: SubscriptionBillingAttemptError;
 }
 
 /** An error that occurred during a subscription billing attempt that doesn't fit other categories. */
@@ -57816,11 +57493,7 @@ export interface SubscriptionBillingCycleContractDraftConcatenatePayload {
 
 /** Return type for `subscriptionBillingCycleContractEditCalculate` mutation. */
 export interface SubscriptionBillingCycleContractEditCalculatePayload {
-  readonly subscriptionContractCalculation:
-    | SubscriptionContractCalculationFailure
-    | SubscriptionContractCalculationPending
-    | SubscriptionContractCalculationSuccess
-    | null;
+  readonly subscriptionContractCalculation: SubscriptionContractCalculation | null;
   readonly userErrors: ReadonlyArray<SubscriptionBillingCycleContractEditCalculateUserError>;
 }
 
@@ -58026,14 +57699,10 @@ export interface SubscriptionBillingCycleEditedContract {
     { readonly showRevoked?: boolean | null | undefined },
     false
   >;
-  readonly deliveryMethod:
-    | SubscriptionDeliveryMethodLocalDelivery
-    | SubscriptionDeliveryMethodPickup
-    | SubscriptionDeliveryMethodShipping
-    | null;
+  readonly deliveryMethod: SubscriptionDeliveryMethod | null;
   readonly deliveryPrice: MoneyV2;
   readonly discounts: ReadonlyArray<SubscriptionManualDiscount>;
-  readonly groupedLines: ReadonlyArray<SubscriptionLine | SubscriptionParentLine> | null;
+  readonly groupedLines: ReadonlyArray<SubscriptionGroupedLine> | null;
   readonly latestCommittedProjectedOrderTotals: SubscriptionContractCalculationProjectedOrderTotals | null;
   readonly lineCount: number;
   readonly lines: ReadonlyArray<SubscriptionLine>;
@@ -58285,15 +57954,11 @@ export interface SubscriptionCalculatedContract {
     { readonly showRevoked?: boolean | null | undefined },
     false
   >;
-  readonly deliveryMethod:
-    | SubscriptionDeliveryMethodLocalDelivery
-    | SubscriptionDeliveryMethodPickup
-    | SubscriptionDeliveryMethodShipping
-    | null;
+  readonly deliveryMethod: SubscriptionDeliveryMethod | null;
   readonly deliveryPolicy: SubscriptionDeliveryPolicy;
   readonly deliveryPrice: MoneyV2;
   readonly discounts: ReadonlyArray<SubscriptionManualDiscount>;
-  readonly groupedLines: ReadonlyArray<SubscriptionLine | SubscriptionParentLine>;
+  readonly groupedLines: ReadonlyArray<SubscriptionGroupedLine>;
   readonly lines: ReadonlyArray<SubscriptionLine>;
   readonly note: string | null;
 }
@@ -58480,15 +58145,11 @@ export interface SubscriptionContract {
     { readonly showRevoked?: boolean | null | undefined },
     false
   >;
-  readonly deliveryMethod:
-    | SubscriptionDeliveryMethodLocalDelivery
-    | SubscriptionDeliveryMethodPickup
-    | SubscriptionDeliveryMethodShipping
-    | null;
+  readonly deliveryMethod: SubscriptionDeliveryMethod | null;
   readonly deliveryPolicy: SubscriptionDeliveryPolicy;
   readonly deliveryPrice: MoneyV2;
   readonly discounts: ReadonlyArray<SubscriptionManualDiscount>;
-  readonly groupedLines: ReadonlyArray<SubscriptionLine | SubscriptionParentLine> | null;
+  readonly groupedLines: ReadonlyArray<SubscriptionGroupedLine> | null;
   readonly id: string;
   readonly lastBillingAttemptErrorType:
     | "PAYMENT_ERROR"
@@ -58697,14 +58358,10 @@ export interface SubscriptionContractBase {
     { readonly showRevoked?: boolean | null | undefined },
     false
   >;
-  readonly deliveryMethod:
-    | SubscriptionDeliveryMethodLocalDelivery
-    | SubscriptionDeliveryMethodPickup
-    | SubscriptionDeliveryMethodShipping
-    | null;
+  readonly deliveryMethod: SubscriptionDeliveryMethod | null;
   readonly deliveryPrice: MoneyV2;
   readonly discounts: ReadonlyArray<SubscriptionManualDiscount>;
-  readonly groupedLines: ReadonlyArray<SubscriptionLine | SubscriptionParentLine> | null;
+  readonly groupedLines: ReadonlyArray<SubscriptionGroupedLine> | null;
   readonly lineCount: number;
   readonly lines: ReadonlyArray<SubscriptionLine>;
   readonly linesCount: Count | null;
@@ -58721,7 +58378,7 @@ export interface SubscriptionContractCalculationCadence {
 
 /** Return type for `subscriptionContractCalculationCommit` mutation. */
 export interface SubscriptionContractCalculationCommitPayload {
-  readonly contract: SubscriptionBillingCycleEditedContract | SubscriptionContract | null;
+  readonly contract: SubscriptionCommittedContract | null;
   readonly userErrors: ReadonlyArray<SubscriptionContractCalculationCommitUserError>;
 }
 
@@ -58827,11 +58484,7 @@ export interface SubscriptionContractCalculationShippingOption {
 /** A subscription contract calculation that has completed successfully. */
 export interface SubscriptionContractCalculationSuccess {
   readonly calculatedContract: SubscriptionCalculatedContract;
-  readonly deliveryOptions: ReadonlyArray<
-    | SubscriptionContractCalculationLocalDeliveryOption
-    | SubscriptionContractCalculationPickupOption
-    | SubscriptionContractCalculationShippingOption
-  >;
+  readonly deliveryOptions: ReadonlyArray<SubscriptionContractCalculationDeliveryOption>;
   readonly id: string;
   readonly projectedOrderTotals: SubscriptionContractCalculationProjectedOrderTotals | null;
   readonly warnings: ReadonlyArray<SubscriptionContractCalculationDiagnostic>;
@@ -58853,11 +58506,7 @@ export interface SubscriptionContractConnection {
 
 /** Return type for `subscriptionContractCreateCalculate` mutation. */
 export interface SubscriptionContractCreateCalculatePayload {
-  readonly subscriptionContractCalculation:
-    | SubscriptionContractCalculationFailure
-    | SubscriptionContractCalculationPending
-    | SubscriptionContractCalculationSuccess
-    | null;
+  readonly subscriptionContractCalculation: SubscriptionContractCalculation | null;
   readonly userErrors: ReadonlyArray<SubscriptionContractCreateCalculateUserError>;
 }
 
@@ -58920,11 +58569,7 @@ export interface SubscriptionContractStatusUpdateUserError {
 
 /** Return type for `subscriptionContractUpdateCalculate` mutation. */
 export interface SubscriptionContractUpdateCalculatePayload {
-  readonly subscriptionContractCalculation:
-    | SubscriptionContractCalculationFailure
-    | SubscriptionContractCalculationPending
-    | SubscriptionContractCalculationSuccess
-    | null;
+  readonly subscriptionContractCalculation: SubscriptionContractCalculation | null;
   readonly userErrors: ReadonlyArray<SubscriptionContractUpdateCalculateUserError>;
 }
 
@@ -58951,7 +58596,7 @@ export interface SubscriptionContractUserError {
 /** Represents a Subscription Line Pricing Cycle Adjustment. */
 export interface SubscriptionCyclePriceAdjustment {
   readonly adjustmentType: "PERCENTAGE" | "FIXED_AMOUNT" | "PRICE";
-  readonly adjustmentValue: MoneyV2 | SellingPlanPricingPolicyPercentageValue;
+  readonly adjustmentValue: SellingPlanPricingPolicyAdjustmentValue;
   readonly afterCycle: number;
   readonly computedPrice: MoneyV2;
 }
@@ -59009,9 +58654,7 @@ export interface SubscriptionDeliveryOptionResultFailure {
 
 /** The delivery option for a subscription contract. */
 export interface SubscriptionDeliveryOptionResultSuccess {
-  readonly deliveryOptions: ReadonlyArray<
-    SubscriptionLocalDeliveryOption | SubscriptionPickupOption | SubscriptionShippingOption
-  >;
+  readonly deliveryOptions: ReadonlyArray<SubscriptionDeliveryOption>;
 }
 
 /** Represents a Subscription Delivery Policy. */
@@ -59025,20 +58668,20 @@ export interface SubscriptionDeliveryPolicy {
 /** Represents what a particular discount reduces from a line price. */
 export interface SubscriptionDiscountAllocation {
   readonly amount: MoneyV2;
-  readonly discount: SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount;
+  readonly discount: SubscriptionDiscount;
 }
 
 /** An auto-generated type for paginating through multiple SubscriptionDiscounts. */
 export interface SubscriptionDiscountConnection {
   readonly edges: ReadonlyArray<SubscriptionDiscountEdge>;
-  readonly nodes: ReadonlyArray<SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount>;
+  readonly nodes: ReadonlyArray<SubscriptionDiscount>;
   readonly pageInfo: PageInfo;
 }
 
 /** An auto-generated type which holds one SubscriptionDiscount and a cursor during pagination. */
 export interface SubscriptionDiscountEdge {
   readonly cursor: string;
-  readonly node: SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount;
+  readonly node: SubscriptionDiscount;
 }
 
 /** Represents the subscription lines the discount applies on. */
@@ -59263,28 +58906,18 @@ export interface SubscriptionDraft {
     { readonly showRevoked?: boolean | null | undefined },
     false
   >;
-  readonly deliveryMethod:
-    | SubscriptionDeliveryMethodLocalDelivery
-    | SubscriptionDeliveryMethodPickup
-    | SubscriptionDeliveryMethodShipping
-    | null;
+  readonly deliveryMethod: SubscriptionDeliveryMethod | null;
   readonly deliveryOptions: FieldWithArgs<
-    SubscriptionDeliveryOptionResultFailure | SubscriptionDeliveryOptionResultSuccess | null,
+    SubscriptionDeliveryOptionResult | null,
     { readonly deliveryAddress?: MailingAddressInput | null | undefined },
     false
   >;
   readonly deliveryPolicy: SubscriptionDeliveryPolicy;
   readonly deliveryPrice: MoneyV2 | null;
-  readonly discounts: ReadonlyArray<SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount>;
-  readonly discountsAdded: ReadonlyArray<
-    SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount
-  >;
-  readonly discountsRemoved: ReadonlyArray<
-    SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount
-  >;
-  readonly discountsUpdated: ReadonlyArray<
-    SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount
-  >;
+  readonly discounts: ReadonlyArray<SubscriptionDiscount>;
+  readonly discountsAdded: ReadonlyArray<SubscriptionDiscount>;
+  readonly discountsRemoved: ReadonlyArray<SubscriptionDiscount>;
+  readonly discountsUpdated: ReadonlyArray<SubscriptionDiscount>;
   readonly id: string;
   readonly lines: ReadonlyArray<SubscriptionLine>;
   readonly linesAdded: ReadonlyArray<SubscriptionLine>;
@@ -59293,7 +58926,7 @@ export interface SubscriptionDraft {
   readonly note: string | null;
   readonly originalContract: SubscriptionContract | null;
   readonly shippingOptions: FieldWithArgs<
-    SubscriptionShippingOptionResultFailure | SubscriptionShippingOptionResultSuccess | null,
+    SubscriptionShippingOptionResult | null,
     { readonly deliveryAddress?: MailingAddressInput | null | undefined },
     false
   >;
@@ -59322,7 +58955,7 @@ export interface SubscriptionDraftDiscountCodeApplyPayload {
 
 /** Return type for `subscriptionDraftDiscountRemove` mutation. */
 export interface SubscriptionDraftDiscountRemovePayload {
-  readonly discountRemoved: SubscriptionAppliedCodeDiscount | SubscriptionManualDiscount | null;
+  readonly discountRemoved: SubscriptionDiscount | null;
   readonly draft: SubscriptionDraft | null;
   readonly userErrors: ReadonlyArray<SubscriptionDraftUserError>;
 }
@@ -59432,14 +59065,14 @@ export interface SubscriptionDraftUserError {
 /** An auto-generated type for paginating through multiple SubscriptionGroupedLines. */
 export interface SubscriptionGroupedLineConnection {
   readonly edges: ReadonlyArray<SubscriptionGroupedLineEdge>;
-  readonly nodes: ReadonlyArray<SubscriptionLine | SubscriptionParentLine>;
+  readonly nodes: ReadonlyArray<SubscriptionGroupedLine>;
   readonly pageInfo: PageInfo;
 }
 
 /** An auto-generated type which holds one SubscriptionGroupedLine and a cursor during pagination. */
 export interface SubscriptionGroupedLineEdge {
   readonly cursor: string;
-  readonly node: SubscriptionLine | SubscriptionParentLine;
+  readonly node: SubscriptionGroupedLine;
 }
 
 /** A product line item within a [`SubscriptionContract`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SubscriptionContract). Each line represents a specific product variant that the customer subscribes to, including its quantity, pricing, and whether shipping is required.
@@ -59516,7 +59149,7 @@ export interface SubscriptionManualDiscount {
   readonly title: string | null;
   readonly type: "MANUAL" | "CODE_DISCOUNT" | "AUTOMATIC_DISCOUNT";
   readonly usageCount: number;
-  readonly value: SubscriptionDiscountFixedAmountValue | SubscriptionDiscountPercentageValue;
+  readonly value: SubscriptionDiscountValue;
 }
 
 /** An auto-generated type for paginating through multiple SubscriptionManualDiscounts. */
@@ -59598,12 +59231,7 @@ export interface SuggestedOrderTransaction {
   readonly maximumRefundable: string | null;
   readonly maximumRefundableSet: MoneyBag | null;
   readonly parentTransaction: OrderTransaction | null;
-  readonly paymentDetails:
-    | CardPaymentDetails
-    | LocalPaymentMethodsPaymentDetails
-    | PaypalWalletPaymentDetails
-    | ShopPayInstallmentsPaymentDetails
-    | null;
+  readonly paymentDetails: PaymentDetails | null;
 }
 
 /** A refund amount that Shopify suggests based on the items, duties, and shipping costs that customers return. Provides a breakdown of all monetary values including subtotals, taxes, discounts, and the maximum refundable amount.
@@ -59639,7 +59267,7 @@ export interface SuggestedRefundMethod {
 /** Represents a return financial outcome suggested by Shopify based on the items being reimbursed. You can then use the suggested outcome object to generate an actual refund or invoice for the return. */
 export interface SuggestedReturnFinancialOutcome {
   readonly discountedSubtotal: MoneyBag;
-  readonly financialTransfer: InvoiceReturnOutcome | RefundReturnOutcome | null;
+  readonly financialTransfer: ReturnOutcomeFinancialTransfer | null;
   readonly maximumRefundable: MoneyBag;
   readonly refundDuties: ReadonlyArray<RefundDuty>;
   readonly shipping: ShippingRefund;
@@ -59752,9 +59380,7 @@ export interface TaxonomyAttribute {
 Categories include attributes specific to their product type and navigation properties like whether they're root, leaf, or archived categories. The taxonomy enables consistent product classification across Shopify and integrated marketplaces. */
 export interface TaxonomyCategory {
   readonly ancestorIds: ReadonlyArray<string>;
-  readonly attributes: ReadonlyArray<
-    TaxonomyAttribute | TaxonomyChoiceListAttribute | TaxonomyMeasurementAttribute
-  >;
+  readonly attributes: ReadonlyArray<TaxonomyCategoryAttribute>;
   readonly childrenIds: ReadonlyArray<string>;
   readonly fullName: string;
   readonly id: string;
@@ -59769,16 +59395,14 @@ export interface TaxonomyCategory {
 /** An auto-generated type for paginating through multiple TaxonomyCategoryAttributes. */
 export interface TaxonomyCategoryAttributeConnection {
   readonly edges: ReadonlyArray<TaxonomyCategoryAttributeEdge>;
-  readonly nodes: ReadonlyArray<
-    TaxonomyAttribute | TaxonomyChoiceListAttribute | TaxonomyMeasurementAttribute
-  >;
+  readonly nodes: ReadonlyArray<TaxonomyCategoryAttribute>;
   readonly pageInfo: PageInfo;
 }
 
 /** An auto-generated type which holds one TaxonomyCategoryAttribute and a cursor during pagination. */
 export interface TaxonomyCategoryAttributeEdge {
   readonly cursor: string;
-  readonly node: TaxonomyAttribute | TaxonomyChoiceListAttribute | TaxonomyMeasurementAttribute;
+  readonly node: TaxonomyCategoryAttribute;
 }
 
 /** An auto-generated type for paginating through multiple TaxonomyCategories. */
@@ -59839,7 +59463,7 @@ export interface TenderTransaction {
   readonly processedAt: string | null;
   readonly remoteReference: string | null;
   readonly test: boolean;
-  readonly transactionDetails: TenderTransactionCreditCardDetails | null;
+  readonly transactionDetails: TenderTransactionDetails | null;
   readonly user: StaffMember | null;
 }
 
@@ -60609,7 +60233,7 @@ export interface WebhookSubscription {
   readonly apiVersion: ApiVersion;
   readonly callbackUrl: string;
   readonly createdAt: string;
-  readonly endpoint: WebhookEventBridgeEndpoint | WebhookHttpEndpoint | WebhookPubSubEndpoint;
+  readonly endpoint: WebhookSubscriptionEndpoint;
   readonly filter: string | null;
   readonly format: "JSON" | "XML";
   readonly id: string;
@@ -101153,14 +100777,7 @@ export const Shopify = {
     ),
   automaticDiscount: (args: {
     readonly id: string;
-  }): Query<
-    | DiscountAutomaticApp
-    | DiscountAutomaticBasic
-    | DiscountAutomaticBxgy
-    | DiscountAutomaticFreeShipping
-    | null,
-    ShopifyGlobalError
-  > =>
+  }): Query<DiscountAutomatic | null, ShopifyGlobalError> =>
     root("query", "automaticDiscount", DiscountAutomatic, args, { id: "ID!" }, globalErrors, {
       type: "DiscountAutomatic",
     }),
@@ -101213,15 +100830,7 @@ export const Shopify = {
     readonly sortKey?: "CREATED_AT" | "ID" | null | undefined;
     readonly query?: string | null | undefined;
     readonly savedSearchId?: string | null | undefined;
-  }): Query<
-    ReadonlyArray<
-      | DiscountAutomaticApp
-      | DiscountAutomaticBasic
-      | DiscountAutomaticBxgy
-      | DiscountAutomaticFreeShipping
-    >,
-    ShopifyGlobalError
-  > =>
+  }): Query<ReadonlyArray<DiscountAutomatic>, ShopifyGlobalError> =>
     rootConnection(
       "query",
       "automaticDiscounts",
@@ -101444,14 +101053,7 @@ export const Shopify = {
     readonly last?: number | null | undefined;
     readonly before?: string | null | undefined;
     readonly reverse?: boolean | null | undefined;
-  }): Query<
-    ReadonlyArray<
-      | CashManagementCustomReasonCode
-      | CashManagementDefaultReasonCode
-      | CashManagementSystemReasonCode
-    >,
-    ShopifyGlobalError
-  > =>
+  }): Query<ReadonlyArray<CashManagementReasonCode>, ShopifyGlobalError> =>
     rootConnection(
       "query",
       "cashManagementReasonCodes",
@@ -104263,7 +103865,7 @@ export const Shopify = {
     ),
   mobilePlatformApplication: (args: {
     readonly id: string;
-  }): Query<AndroidApplication | AppleApplication | null, ShopifyGlobalError> =>
+  }): Query<MobilePlatformApplication | null, ShopifyGlobalError> =>
     root(
       "query",
       "mobilePlatformApplication",
@@ -104279,7 +103881,7 @@ export const Shopify = {
     readonly last?: number | null | undefined;
     readonly before?: string | null | undefined;
     readonly reverse?: boolean | null | undefined;
-  }): Query<ReadonlyArray<AndroidApplication | AppleApplication>, ShopifyGlobalError> =>
+  }): Query<ReadonlyArray<MobilePlatformApplication>, ShopifyGlobalError> =>
     rootConnection(
       "query",
       "mobilePlatformApplications",
@@ -105561,13 +105163,7 @@ export const Shopify = {
     }),
   subscriptionContractCalculation: (args: {
     readonly id: string;
-  }): Query<
-    | SubscriptionContractCalculationFailure
-    | SubscriptionContractCalculationPending
-    | SubscriptionContractCalculationSuccess
-    | null,
-    ShopifyGlobalError
-  > =>
+  }): Query<SubscriptionContractCalculation | null, ShopifyGlobalError> =>
     root(
       "query",
       "subscriptionContractCalculation",
@@ -106398,7 +105994,10 @@ export const Shopify = {
         idempotencyKey: "String",
       },
       globalErrors,
-      { type: "AppUsageRecordCreatePayload" },
+      {
+        type: "AppUsageRecordCreatePayload",
+        argOptions: { idempotencyTokens: [["idempotencyKey"]] },
+      },
     ),
   articleCreate: (args: {
     readonly article: ArticleCreateInput;
@@ -110411,7 +110010,7 @@ export const Shopify = {
     readonly locationId: string;
     readonly available?: number | null | undefined;
     readonly onHand?: number | null | undefined;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryActivatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110422,12 +110021,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryActivatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryAdjustQuantities: (args: {
     readonly input: InventoryAdjustQuantitiesInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryAdjustQuantitiesPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110438,7 +110042,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryAdjustQuantitiesPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryBulkToggleActivation: (args: {
@@ -110481,7 +110090,7 @@ export const Shopify = {
     ),
   inventoryMoveQuantities: (args: {
     readonly input: InventoryMoveQuantitiesInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryMoveQuantitiesPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110492,12 +110101,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryMoveQuantitiesPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventorySetOnHandQuantities: (args: {
     readonly input: InventorySetOnHandQuantitiesInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventorySetOnHandQuantitiesPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110508,12 +110122,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventorySetOnHandQuantitiesPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventorySetQuantities: (args: {
     readonly input: InventorySetQuantitiesInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventorySetQuantitiesPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110524,13 +110143,18 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventorySetQuantitiesPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryShipmentAddItems: (args: {
     readonly id: string;
     readonly lineItems: ReadonlyArray<InventoryShipmentLineItemInput>;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryShipmentAddItemsPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110541,12 +110165,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryShipmentAddItemsPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryShipmentCreate: (args: {
     readonly input: InventoryShipmentCreateInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryShipmentCreatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110557,12 +110186,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryShipmentCreatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryShipmentCreateInTransit: (args: {
     readonly input: InventoryShipmentCreateInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryShipmentCreateInTransitPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110573,7 +110207,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryShipmentCreateInTransitPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryShipmentDelete: (args: {
@@ -110606,7 +110245,7 @@ export const Shopify = {
     readonly lineItems?: ReadonlyArray<InventoryShipmentReceiveItemInput> | null | undefined;
     readonly dateReceived?: string | null | undefined;
     readonly bulkReceiveAction?: "ACCEPTED" | "REJECTED" | "CANCELED" | null | undefined;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryShipmentReceivePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110622,7 +110261,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryShipmentReceivePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryShipmentRemoveItems: (args: {
@@ -110691,7 +110335,7 @@ export const Shopify = {
     ),
   inventoryTransferCreate: (args: {
     readonly input: InventoryTransferCreateInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryTransferCreatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110702,12 +110346,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryTransferCreatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryTransferCreateAsReadyToShip: (args: {
     readonly input: InventoryTransferCreateAsReadyToShipInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryTransferCreateAsReadyToShipPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110718,7 +110367,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryTransferCreateAsReadyToShipPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryTransferDelete: (args: {
@@ -110735,7 +110389,7 @@ export const Shopify = {
     ),
   inventoryTransferDuplicate: (args: {
     readonly id: string;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryTransferDuplicatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110746,7 +110400,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryTransferDuplicatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   inventoryTransferEdit: (args: {
@@ -110788,7 +110447,7 @@ export const Shopify = {
     ),
   inventoryTransferSetItems: (args: {
     readonly input: InventoryTransferSetItemsInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<InventoryTransferSetItemsPayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110799,12 +110458,17 @@ export const Shopify = {
       globalErrors,
       {
         type: "InventoryTransferSetItemsPayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   locationActivate: (args: {
     readonly locationId: string;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<LocationActivatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110815,7 +110479,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "LocationActivatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   locationAdd: (args: {
@@ -110833,7 +110502,7 @@ export const Shopify = {
   locationDeactivate: (args: {
     readonly locationId: string;
     readonly destinationLocationId?: string | null | undefined;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<LocationDeactivatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -110844,7 +110513,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "LocationDeactivatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   locationDelete: (args: {
@@ -111518,9 +111192,9 @@ export const Shopify = {
     ),
   orderCreateMandatePayment: (args: {
     readonly id: string;
-    readonly idempotencyKey: string;
     readonly mandateId: string;
     readonly paymentScheduleId?: string | null | undefined;
+    readonly idempotencyKey?: string | undefined;
     readonly amount?: MoneyInput | null | undefined;
     readonly autoCapture?: boolean | null | undefined;
   }): Query<OrderCreateMandatePaymentPayload | null, ShopifyGlobalError> =>
@@ -111538,7 +111212,10 @@ export const Shopify = {
         autoCapture: "Boolean",
       },
       globalErrors,
-      { type: "OrderCreateMandatePaymentPayload" },
+      {
+        type: "OrderCreateMandatePaymentPayload",
+        argOptions: { idempotencyTokens: [["idempotencyKey"]] },
+      },
     ),
   orderCreateManualPayment: (args: {
     readonly id: string;
@@ -113070,7 +112747,7 @@ export const Shopify = {
     ),
   refundCreate: (args: {
     readonly input: RefundInput;
-    readonly $directives: { readonly idempotent: { readonly key: string } };
+    readonly idempotencyKey?: string | undefined;
   }): Query<RefundCreatePayload | null, ShopifyGlobalError> =>
     root(
       "mutation",
@@ -113081,7 +112758,12 @@ export const Shopify = {
       globalErrors,
       {
         type: "RefundCreatePayload",
-        directives: [{ name: "idempotent", argTypes: { key: "String!" } }],
+        argOptions: {
+          directiveArgs: {
+            idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+          },
+          idempotencyTokens: [["idempotencyKey"]],
+        },
       },
     ),
   removeFromReturn: (args: {
@@ -113962,7 +113644,10 @@ export const Shopify = {
         subscriptionBillingAttemptInput: "SubscriptionBillingAttemptInput!",
       },
       globalErrors,
-      { type: "SubscriptionBillingAttemptCreatePayload" },
+      {
+        type: "SubscriptionBillingAttemptCreatePayload",
+        argOptions: { idempotencyTokens: [["subscriptionBillingAttemptInput", "idempotencyKey"]] },
+      },
     ),
   subscriptionBillingCycleBulkCharge: (args: {
     readonly billingAttemptExpectedDateRange: SubscriptionBillingCyclesDateRangeSelector;

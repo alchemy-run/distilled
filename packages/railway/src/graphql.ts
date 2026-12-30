@@ -3102,13 +3102,21 @@ export interface customerTogglePayoutsToCreditsInput {
   readonly isWithdrawingToCredits: boolean;
 }
 
-export type NotificationDeliveryUpdate = NotificationDeliveryCreated | NotificationDeliveryResolved;
+export interface NotificationDeliveryUpdate {
+  readonly __typename: "NotificationDeliveryCreated" | "NotificationDeliveryResolved";
+}
 
-export type ObservabilityDashboardMonitorConfig = MonitorThresholdConfig;
+export interface ObservabilityDashboardMonitorConfig {
+  readonly __typename: "MonitorThresholdConfig";
+}
 
-export type PublicProjectInvitation = InviteCode | ProjectInvitation;
+export interface PublicProjectInvitation {
+  readonly __typename: "InviteCode" | "ProjectInvitation";
+}
 
-export type RailqlResult = RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult;
+export interface RailqlResult {
+  readonly __typename: "RailqlRowsResult" | "RailqlScalarResult" | "RailqlSeriesResult";
+}
 
 export interface AccessGroup {
   readonly createdAt: string;
@@ -4822,7 +4830,7 @@ export interface ObservabilityDashboardItemInstance {
 
 export interface ObservabilityDashboardMonitor {
   readonly alerts: ReadonlyArray<ObservabilityDashboardAlert>;
-  readonly config: MonitorThresholdConfig;
+  readonly config: ObservabilityDashboardMonitorConfig;
   readonly createdAt: string;
   readonly id: string;
   readonly updatedAt: string;
@@ -15612,10 +15620,16 @@ export const Railway = {
     ),
   projectInvitation: (args: {
     readonly code: Redacted.Redacted<string>;
-  }): Query<InviteCode | ProjectInvitation, RailwayGlobalError> =>
-    rootLeaf("query", "projectInvitation", false, args, { code: "String!" }, globalErrors, {
-      type: "PublicProjectInvitation!",
-    }),
+  }): Query<PublicProjectInvitation, RailwayGlobalError> =>
+    root(
+      "query",
+      "projectInvitation",
+      PublicProjectInvitation,
+      args,
+      { code: "String!" },
+      globalErrors,
+      { type: "PublicProjectInvitation!" },
+    ),
   projectInvitations: (args: {
     readonly id: string;
   }): Query<ReadonlyArray<ProjectInvitation>, RailwayGlobalError> =>
@@ -15800,11 +15814,11 @@ export const Railway = {
     readonly rows?: RailqlRowsInput | null | undefined;
     readonly stepSeconds?: number | null | undefined;
     readonly workspaceId?: string | null | undefined;
-  }): Query<RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult, RailwayGlobalError> =>
-    rootLeaf(
+  }): Query<RailqlResult, RailwayGlobalError> =>
+    root(
       "query",
       "railqlQuery",
-      false,
+      RailqlResult,
       args,
       {
         endDate: "DateTime",

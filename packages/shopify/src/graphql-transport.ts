@@ -1,6 +1,6 @@
 /**
  * Shopify Admin GraphQL {@link GqlTransport}:
- *   POST https://<shop>.myshopify.com/admin/api/<apiVersion>/graphql.json
+ *   POST https://<shop>.myshopify.com/admin/api/2026-10/graphql.json
  *   with `X-Shopify-Access-Token`.
  *
  * - Acquires {@link Credentials} and {@link HttpClient.HttpClient} at layer

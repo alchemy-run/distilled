@@ -48,7 +48,7 @@ export {
   Credentials,
   CredentialsFromEnv,
   CredentialsFromToken,
-  DEFAULT_API_VERSION,
+  API_VERSION,
   graphqlUrl,
   type Config,
   type CredentialsInput,

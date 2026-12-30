@@ -26,18 +26,15 @@ HTTP `200`).
   rather than top-level `errors`; use `unwrapUserErrors` / `ShopifyUserError`
   (`src/user-errors.ts`) to handle them explicitly.
 
-## Idempotent directives (`20-idempotent-directives.json`)
+## Idempotency keys (`20-idempotency-keys.json`)
 
-Declares Shopify's required `@idempotent(key: String!)` directive on the 16
-Admin GraphQL mutations that mandate an idempotency key starting in `2026-07`
-(`inventoryActivate`, `inventoryAdjustQuantities`, `inventoryMoveQuantities`,
-`inventorySetOnHandQuantities`, `inventorySetQuantities`,
-`inventoryShipmentAddItems`, `inventoryShipmentCreate`,
-`inventoryShipmentCreateInTransit`, `inventoryShipmentReceive`,
-`inventoryTransferCreate`, `inventoryTransferCreateAsReadyToShip`,
-`inventoryTransferDuplicate`, `inventoryTransferSetItems`, `locationActivate`,
-`locationDeactivate`, `refundCreate`). Callers supply stable keys via
-`$directives: { idempotent: { key } }`, bound as GraphQL variables.
+16 mutations (`refundCreate`, `inventoryAdjustQuantities`, ...) require an
+`@idempotent(key: String!)` directive as of `2026-07`. The patch adds the key as
+an `idempotencyKey` argument that the client sends in the directive.
+`appUsageRecordCreate`, `orderCreateMandatePayment` and
+`subscriptionBillingAttemptCreate` already take the key as an input. All 19 are
+marked `idempotencyToken`: callers can leave the key out, and core fills it with
+a new UUID each time the mutation runs.
 
 ## Sensitive fields (`90-sensitive-fields.json`)
 
