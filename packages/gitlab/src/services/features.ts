@@ -58,14 +58,14 @@ export type GetFeaturesResponse = GetFeaturesResponseBodyList;
 export interface GetFeaturesDefinitionsRequest {}
 export type GetFeaturesDefinitionsResponseBodyList = Array<APIEntitiesFeatureDefinition>;
 export type GetFeaturesDefinitionsResponse = GetFeaturesDefinitionsResponseBodyList;
-/** Value to set for the feature flag. Use `true` or `false` to enable or disable it, or an integer for the percentage of time it should be enabled. */
+/** Use `true` or `false` to enable or disable the flag, or an integer for a percentage rollout. Use `opt_out` or `remove_opt_out` with a specific actor to add or remove an opt-out. */
 export type UpdateFeatureRequestValue = string | number;
 /** Rollout strategy for a percentage `value`. Omit it to apply the percentage to time. Mutually exclusive with `feature_group`, `user`, `group`, `namespace`, `project`, `organization`, `repository`, `runner`, `endpoint`. */
 export type UpdateFeatureRequestKey = "percentage_of_actors" | "percentage_of_time";
 export interface UpdateFeatureRequest {
   /** Name of the feature flag. */
   name: string;
-  /** Value to set for the feature flag. Use `true` or `false` to enable or disable it, or an integer for the percentage of time it should be enabled. */
+  /** Use `true` or `false` to enable or disable the flag, or an integer for a percentage rollout. Use `opt_out` or `remove_opt_out` with a specific actor to add or remove an opt-out. */
   value: UpdateFeatureRequestValue;
   /** Rollout strategy for a percentage `value`. Omit it to apply the percentage to time. Mutually exclusive with `feature_group`, `user`, `group`, `namespace`, `project`, `organization`, `repository`, `runner`, `endpoint`. */
   key?: UpdateFeatureRequestKey | (string & {}) | null | undefined;
@@ -145,7 +145,7 @@ export const getFeaturesDefinitions: API.OperationMethod<
 }));
 
 export type UpdateFeatureError = GitLabOpError;
-/** Create or update a feature flag Creates or updates a feature flag value. If a feature with the given name doesn't exist yet, the operation creates one. The value can be a boolean or an integer to indicate percentage of time. A single call can enable or disable a feature for a `feature_group`, a `user`, a `group`, a `namespace`, a `project`, an `organization`, a `repository`, and a `runner`. Enabling a feature that is still in development has security and stability risks. */
+/** Create or update a feature flag Creates or updates a feature flag value. If a feature with the given name doesn't exist yet, the operation creates one. A single call can enable or disable a feature for a `feature_group`, a `user`, a `group`, a `namespace`, a `project`, an `organization`, a `repository`, and a `runner`. Enabling a feature that is still in development has security and stability risks. */
 export const updateFeature: API.OperationMethod<
   UpdateFeatureRequest,
   APIEntitiesFeature,

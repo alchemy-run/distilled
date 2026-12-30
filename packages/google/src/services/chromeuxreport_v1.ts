@@ -114,34 +114,24 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type StringList = Array<string>;
 export type QueryHistoryRequestFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP" | "TABLET";
+export type StringList = Array<string>;
 /** Request payload sent by a physical web client. This request includes all necessary context to load a particular user experience history record. */
 export interface QueryHistoryRequest {
-  /** The url pattern "origin" refers to a url pattern that is the origin of a website. Examples: "https://example.com", "https://cloud.google.com" */
-  origin?: string | undefined;
-  /** The metrics that should be included in the response. If none are specified then any metrics found will be returned. Allowed values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
-  metrics?: StringList | undefined;
-  /** The number of collection periods to return. If not specified, the default is 25. If present, must be in the range [1, 40]. */
-  collectionPeriodCount?: number | undefined;
   /** The url pattern "url" refers to a url pattern that is any arbitrary url. Examples: "https://example.com/", "https://cloud.google.com/why-google-cloud/" */
   url?: string | undefined;
+  /** The url pattern "origin" refers to a url pattern that is the origin of a website. Examples: "https://example.com", "https://cloud.google.com" */
+  origin?: string | undefined;
+  /** The number of collection periods to return. If not specified, the default is 25. If present, must be in the range [1, 40]. */
+  collectionPeriodCount?: number | undefined;
   /** The form factor is a query dimension that specifies the device class that the record's data should belong to. Note: If no form factor is specified, then a special record with aggregated data over all form factors will be returned. */
   formFactor?: QueryHistoryRequestFormFactorEnum | (string & {}) | undefined;
+  /** The metrics that should be included in the response. If none are specified then any metrics found will be returned. Allowed values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
+  metrics?: StringList | undefined;
 }
 export interface QueryHistoryRecordRecordsRequest extends QueryHistoryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-}
-export type HistoryKeyFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP" | "TABLET";
-/** Key defines all the dimensions that identify this record as unique. */
-export interface HistoryKey {
-  /** Url specifies a specific url that this record is for. This url should be normalized, following the normalization actions taken in the request to increase the chances of successful lookup. Note: When specifying a "url" only data for that specific url will be aggregated. */
-  url?: string | undefined;
-  /** The form factor is the device class that all users used to access the site for this record. If the form factor is unspecified, then aggregated data over all form factors will be returned. */
-  formFactor?: HistoryKeyFormFactorEnum | undefined;
-  /** Origin specifies the origin that this record is for. Note: When specifying an origin, data for loads under this origin over all pages are aggregated into origin level user experience data. */
-  origin?: string | undefined;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Chromeuxreport_Date {
@@ -154,12 +144,22 @@ export interface Chromeuxreport_Date {
 }
 /** The collection period is a date range which includes the `first` and `last` day. */
 export interface CollectionPeriod {
-  /** The first day in the collection period, inclusive. */
-  firstDate?: Chromeuxreport_Date | undefined;
   /** The last day in the collection period, inclusive. */
   lastDate?: Chromeuxreport_Date | undefined;
+  /** The first day in the collection period, inclusive. */
+  firstDate?: Chromeuxreport_Date | undefined;
 }
 export type CollectionPeriodList = Array<CollectionPeriod>;
+export type HistoryKeyFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP" | "TABLET";
+/** Key defines all the dimensions that identify this record as unique. */
+export interface HistoryKey {
+  /** Url specifies a specific url that this record is for. This url should be normalized, following the normalization actions taken in the request to increase the chances of successful lookup. Note: When specifying a "url" only data for that specific url will be aggregated. */
+  url?: string | undefined;
+  /** Origin specifies the origin that this record is for. Note: When specifying an origin, data for loads under this origin over all pages are aggregated into origin level user experience data. */
+  origin?: string | undefined;
+  /** The form factor is the device class that all users used to access the site for this record. If the form factor is unspecified, then aggregated data over all form factors will be returned. */
+  formFactor?: HistoryKeyFormFactorEnum | undefined;
+}
 export type DoubleList = Array<number>;
 /** For enum metrics, provides fraction timeseries which add up to approximately 1.0 per entry (k-th element into the repeated fractions field for any k <= len) across fraction_timeseries. */
 export interface FractionTimeseries {
@@ -175,12 +175,12 @@ export interface TimeseriesPercentiles {
 }
 /** A bin is a discrete portion of data spanning from start to end, or if no end is given, then from start to +inf. A bin's start and end values are given in the value type of the metric it represents. For example, "first contentful paint" is measured in milliseconds and exposed as ints, therefore its metric bins will use int32s for its start and end types. However, "cumulative layout shift" is measured in unitless decimals and is exposed as a decimal encoded as a string, therefore its metric bins will use strings for its value type. */
 export interface TimeseriesBin {
-  /** The proportion of users that experienced this bin's value for the given metric in a given collection period; the index for each of these entries corresponds to an entry in the CollectionPeriods field in the HistoryRecord message, which describes when the density was observed in the field. Thus, the length of this list of densities is equal to the length of the CollectionPeriods field in the HistoryRecord message. */
-  densities?: DoubleList | undefined;
-  /** End is the end of the data bin. If end is not populated, then the bin has no end and is valid from start to +inf. */
-  end?: unknown | undefined;
   /** Start is the beginning of the data bin. */
   start?: unknown | undefined;
+  /** End is the end of the data bin. If end is not populated, then the bin has no end and is valid from start to +inf. */
+  end?: unknown | undefined;
+  /** The proportion of users that experienced this bin's value for the given metric in a given collection period; the index for each of these entries corresponds to an entry in the CollectionPeriods field in the HistoryRecord message, which describes when the density was observed in the field. Thus, the length of this list of densities is equal to the length of the CollectionPeriods field in the HistoryRecord message. */
+  densities?: DoubleList | undefined;
 }
 export type TimeseriesBinList = Array<TimeseriesBin>;
 /** A `metric timeseries` is a set of user experience data for a single web performance metric, like "first contentful paint". It contains a summary histogram of real world Chrome usage as a series of `bins`, where each bin has density values for a particular time period. */
@@ -195,10 +195,10 @@ export interface MetricTimeseries {
 export type MetricTimeseriesMap = { [key: string]: MetricTimeseries | undefined };
 /** HistoryRecord is a timeseries of Chrome UX Report data. It contains user experience statistics for a single url pattern and a set of dimensions. */
 export interface HistoryRecord {
-  /** Key defines all of the unique querying parameters needed to look up a user experience history record. */
-  key?: HistoryKey | undefined;
   /** The collection periods indicate when each of the data points reflected in the time series data in metrics was collected. Note that all the time series share the same collection periods, and it is enforced in the CrUX pipeline that every time series has the same number of data points. */
   collectionPeriods?: CollectionPeriodList | undefined;
+  /** Key defines all of the unique querying parameters needed to look up a user experience history record. */
+  key?: HistoryKey | undefined;
   /** Metrics is the map of user experience time series data available for the record defined in the key field. Metrics are keyed on the metric name. Allowed key values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
   metrics?: MetricTimeseriesMap | undefined;
 }
@@ -221,65 +221,65 @@ export type QueryRequestFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP
 export interface QueryRequest {
   /** The effective connection type is a query dimension that specifies the effective network class that the record's data should belong to. This field uses the values ["offline", "slow-2G", "2G", "3G", "4G"] as specified in: https://wicg.github.io/netinfo/#effective-connection-types Note: If no effective connection type is specified, then a special record with aggregated data over all effective connection types will be returned. */
   effectiveConnectionType?: string | undefined;
-  /** The metrics that should be included in the response. If none are specified then any metrics found will be returned. Allowed values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
-  metrics?: StringList | undefined;
-  /** The form factor is a query dimension that specifies the device class that the record's data should belong to. Note: If no form factor is specified, then a special record with aggregated data over all form factors will be returned. */
-  formFactor?: QueryRequestFormFactorEnum | (string & {}) | undefined;
-  /** The url pattern "url" refers to a url pattern that is any arbitrary url. Examples: "https://example.com/", "https://cloud.google.com/why-google-cloud/" */
-  url?: string | undefined;
   /** The url pattern "origin" refers to a url pattern that is the origin of a website. Examples: "https://example.com", "https://cloud.google.com" */
   origin?: string | undefined;
+  /** The form factor is a query dimension that specifies the device class that the record's data should belong to. Note: If no form factor is specified, then a special record with aggregated data over all form factors will be returned. */
+  formFactor?: QueryRequestFormFactorEnum | (string & {}) | undefined;
+  /** The metrics that should be included in the response. If none are specified then any metrics found will be returned. Allowed values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
+  metrics?: StringList | undefined;
+  /** The url pattern "url" refers to a url pattern that is any arbitrary url. Examples: "https://example.com/", "https://cloud.google.com/why-google-cloud/" */
+  url?: string | undefined;
 }
 export interface QueryRecordRecordsRequest extends QueryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
+export type KeyFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP" | "TABLET";
+/** Key defines all the dimensions that identify this record as unique. */
+export interface Key {
+  /** Origin specifies the origin that this record is for. Note: When specifying an origin, data for loads under this origin over all pages are aggregated into origin level user experience data. */
+  origin?: string | undefined;
+  /** Url specifies a specific url that this record is for. Note: When specifying a "url" only data for that specific url will be aggregated. */
+  url?: string | undefined;
+  /** The form factor is the device class that all users used to access the site for this record. If the form factor is unspecified, then aggregated data over all form factors will be returned. */
+  formFactor?: KeyFormFactorEnum | undefined;
+  /** The effective connection type is the general connection class that all users experienced for this record. This field uses the values ["offline", "slow-2G", "2G", "3G", "4G"] as specified in: https://wicg.github.io/netinfo/#effective-connection-types If the effective connection type is unspecified, then aggregated data over all effective connection types will be returned. */
+  effectiveConnectionType?: string | undefined;
+}
+export type DoubleMap = { [key: string]: number | undefined };
 /** Percentiles contains synthetic values of a metric at a given statistical percentile. These are used for estimating a metric's value as experienced by a percentage of users out of the total number of users. */
 export interface Percentiles {
   /** 75% of users experienced the given metric at or below this value. */
   p75?: unknown | undefined;
 }
-export type DoubleMap = { [key: string]: number | undefined };
 /** A bin is a discrete portion of data spanning from start to end, or if no end is given, then from start to +inf. A bin's start and end values are given in the value type of the metric it represents. For example, "first contentful paint" is measured in milliseconds and exposed as ints, therefore its metric bins will use int32s for its start and end types. However, "cumulative layout shift" is measured in unitless decimals and is exposed as a decimal encoded as a string, therefore its metric bins will use strings for its value type. */
 export interface Bin {
+  /** End is the end of the data bin. If end is not populated, then the bin has no end and is valid from start to +inf. */
+  end?: unknown | undefined;
   /** Start is the beginning of the data bin. */
   start?: unknown | undefined;
   /** The proportion of users that experienced this bin's value for the given metric. */
   density?: unknown | undefined;
-  /** End is the end of the data bin. If end is not populated, then the bin has no end and is valid from start to +inf. */
-  end?: unknown | undefined;
 }
 export type BinList = Array<Bin>;
 /** A `metric` is a set of user experience data for a single web performance metric, like "first contentful paint". It contains a summary histogram of real world Chrome usage as a series of `bins`. */
 export interface Metric {
-  /** Commonly useful percentiles of the Metric. The value type for the percentiles will be the same as the value types given for the Histogram bins. */
-  percentiles?: Percentiles | undefined;
   /** For enum metrics, provides fractions which add up to approximately 1.0. */
   fractions?: DoubleMap | undefined;
+  /** Commonly useful percentiles of the Metric. The value type for the percentiles will be the same as the value types given for the Histogram bins. */
+  percentiles?: Percentiles | undefined;
   /** The histogram of user experiences for a metric. The histogram will have at least one bin and the densities of all bins will add up to ~1. */
   histogram?: BinList | undefined;
 }
 export type MetricMap = { [key: string]: Metric | undefined };
-export type KeyFormFactorEnum = "ALL_FORM_FACTORS" | "PHONE" | "DESKTOP" | "TABLET";
-/** Key defines all the dimensions that identify this record as unique. */
-export interface Key {
-  /** The effective connection type is the general connection class that all users experienced for this record. This field uses the values ["offline", "slow-2G", "2G", "3G", "4G"] as specified in: https://wicg.github.io/netinfo/#effective-connection-types If the effective connection type is unspecified, then aggregated data over all effective connection types will be returned. */
-  effectiveConnectionType?: string | undefined;
-  /** Url specifies a specific url that this record is for. Note: When specifying a "url" only data for that specific url will be aggregated. */
-  url?: string | undefined;
-  /** The form factor is the device class that all users used to access the site for this record. If the form factor is unspecified, then aggregated data over all form factors will be returned. */
-  formFactor?: KeyFormFactorEnum | undefined;
-  /** Origin specifies the origin that this record is for. Note: When specifying an origin, data for loads under this origin over all pages are aggregated into origin level user experience data. */
-  origin?: string | undefined;
-}
 /** Record is a single Chrome UX report data record. It contains use experience statistics for a single url pattern and set of dimensions. */
 export interface Chromeuxreport_Record {
-  /** Metrics is the map of user experience data available for the record defined in the key field. Metrics are keyed on the metric name. Allowed key values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
-  metrics?: MetricMap | undefined;
   /** The collection period indicates when the data reflected in this record was collected. */
   collectionPeriod?: CollectionPeriod | undefined;
   /** Key defines all of the unique querying parameters needed to look up a user experience record. */
   key?: Key | undefined;
+  /** Metrics is the map of user experience data available for the record defined in the key field. Metrics are keyed on the metric name. Allowed key values: ["first_contentful_paint", "first_input_delay", "largest_contentful_paint", "cumulative_layout_shift", "experimental_time_to_first_byte", "experimental_interaction_to_next_paint"] */
+  metrics?: MetricMap | undefined;
 }
 /** Response payload sent back to a physical web client. This response contains the record found based on the identiers present in a `QueryRequest`. The returned response will have a record, and sometimes details on normalization actions taken on the request that were necessary to make the request successful. */
 export interface QueryResponse {
@@ -335,11 +335,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          origin: S.optional(S.String),
-          metrics: S.optional(__S(16, __c1, 0)),
-          collectionPeriodCount: S.optional(S.Number),
           url: S.optional(S.String),
+          origin: S.optional(S.String),
+          collectionPeriodCount: S.optional(S.Number),
           formFactor: S.optional(S.String),
+          metrics: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryHistoryRequest" });
     case 1:
@@ -358,15 +358,15 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "QueryHistoryRecordRecordsRequest" });
     case 2:
+      return S.Array(__S(18, __c1, 2));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          formFactor: S.optional(S.String),
           origin: S.optional(S.String),
+          formFactor: S.optional(S.String),
         }),
       ).annotate({ identifier: "HistoryKey" });
-    case 3:
-      return S.Array(__S(18, __c1, 2));
     case 4:
       return S.Array(S.Number);
     case 5:
@@ -388,9 +388,9 @@ function __c0(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          densities: S.optional(__S(4, __c0, 4)),
-          end: S.optional(S.Unknown),
           start: S.optional(S.Unknown),
+          end: S.optional(S.Unknown),
+          densities: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "TimeseriesBin" });
     case 10:
@@ -408,8 +408,8 @@ function __c0(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(__S(2, __c0, 2)),
-          collectionPeriods: S.optional(__S(3, __c0, 3)),
+          collectionPeriods: S.optional(__S(2, __c0, 2)),
+          key: S.optional(__S(3, __c0, 3)),
           metrics: S.optional(__S(12, __c0, 12)),
         }),
       ).annotate({ identifier: "HistoryRecord" });
@@ -437,8 +437,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          firstDate: S.optional(__S(17, __c1, 1)),
           lastDate: S.optional(__S(17, __c1, 1)),
+          firstDate: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "CollectionPeriod" });
     case 3:
@@ -456,10 +456,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           effectiveConnectionType: S.optional(S.String),
-          metrics: S.optional(__S(16, __c1, 0)),
-          formFactor: S.optional(S.String),
-          url: S.optional(S.String),
           origin: S.optional(S.String),
+          formFactor: S.optional(S.String),
+          metrics: S.optional(__S(16, __c1, 0)),
+          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryRequest" });
     case 1:
@@ -480,46 +480,46 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          p75: S.optional(S.Unknown),
+          origin: S.optional(S.String),
+          url: S.optional(S.String),
+          formFactor: S.optional(S.String),
+          effectiveConnectionType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Percentiles" });
+      ).annotate({ identifier: "Key" });
     case 3:
       return S.Record(S.String, S.Number);
     case 4:
       return S.suspend(() =>
         S.Struct({
+          p75: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "Percentiles" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.optional(S.Unknown),
           start: S.optional(S.Unknown),
           density: S.optional(S.Unknown),
-          end: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Bin" });
-    case 5:
-      return S.Array(__S(36, __c2, 4));
     case 6:
+      return S.Array(__S(37, __c2, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          percentiles: S.optional(__S(34, __c2, 2)),
           fractions: S.optional(__S(35, __c2, 3)),
-          histogram: S.optional(__S(37, __c2, 5)),
+          percentiles: S.optional(__S(36, __c2, 4)),
+          histogram: S.optional(__S(38, __c2, 6)),
         }),
       ).annotate({ identifier: "Metric" });
-    case 7:
-      return S.Record(S.String, __S(38, __c2, 6));
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          effectiveConnectionType: S.optional(S.String),
-          url: S.optional(S.String),
-          formFactor: S.optional(S.String),
-          origin: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Key" });
+      return S.Record(S.String, __S(39, __c2, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(39, __c2, 7)),
           collectionPeriod: S.optional(__S(18, __c1, 2)),
-          key: S.optional(__S(40, __c2, 8)),
+          key: S.optional(__S(34, __c2, 2)),
+          metrics: S.optional(__S(40, __c2, 8)),
         }),
       ).annotate({ identifier: "Chromeuxreport_Record" });
     case 10:

@@ -94,7 +94,7 @@ export interface CreateLibsqlRequest {
   appName: string;
   dockerImage: string;
   environmentId: string;
-  description: string | null;
+  description?: string | null | undefined;
   databaseUser: string;
   databasePassword: Redacted.Redacted<string>;
   sqldNode: CreateLibsqlRequestSqldNode | (string & {});
@@ -839,7 +839,7 @@ function __c10(j: number): any {
           appName: S.String,
           dockerImage: S.String,
           environmentId: S.String,
-          description: S.NullOr(S.String),
+          description: S.optional(S.NullOr(S.String)),
           databaseUser: S.String,
           databasePassword: S.String.pipe(T.SensitiveValue({})),
           sqldNode: S.String,

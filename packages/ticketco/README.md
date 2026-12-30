@@ -6,7 +6,7 @@ OpenAPI 3.0 documents of TicketCo's
 is one Swagger UI page that switches between one document per component;
 the spec mirror saves every document the page lists.
 
-Each component is its own module, imported from its own subpath (183
+Each component is its own module, imported from its own subpath (187
 operations in 29 modules): `arenas_v2`, `authentications_v1`,
 `authorizations_v1`, `bookings_v1`, `brandings_v1`, `configurations_v1`,
 `core_v1`, `discounts_v1`, `distributions_v1`, `eligibility_v1`,

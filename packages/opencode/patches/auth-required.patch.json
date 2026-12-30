@@ -207,10 +207,6 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalLocationScratch/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalMachineAdd/traits/smithy.api#auth"
     },
     {
@@ -396,6 +392,18 @@
     {
       "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalSessionLog/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionSideCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionSideList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionSideMetadata/traits/smithy.api#auth"
     },
     {
       "op": "remove",

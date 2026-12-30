@@ -338,6 +338,8 @@ export interface CreateSettingsSmartTieredCacheResponse {
   modifiedOn?: string | null | undefined;
   /** Value of the Smart Tiered Cache zone setting. */
   value: SmartTieredCacheValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface DeleteOriginCloudRegionRequest {
   /** Identifier. */
@@ -376,6 +378,8 @@ export interface DeleteSettingsSmartTieredCacheResponse {
   id: DeleteSettingsSmartTieredCacheResponseId;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface DeleteSettingsVariantRequest {
   /** Identifier. */
@@ -388,6 +392,8 @@ export interface DeleteSettingsVariantResponse {
   id: DeleteSettingsVariantResponseId;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** Cloud vendor hosting the origin. Must be one of the supported vendors. */
 export type EditOriginCloudRegionV1RequestVendor = "aws" | "azure" | "gcp" | "oci";
@@ -1031,7 +1037,7 @@ export const createSettingsSmartTieredCache: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<CreateSettingsSmartTieredCacheRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<CreateSettingsSmartTieredCacheResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateSettingsSmartTieredCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1051,8 +1057,8 @@ export const deleteOriginCloudRegion: API.OperationMethod<
   DeleteOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteOriginCloudRegionRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<DeleteOriginCloudRegionResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteOriginCloudRegionRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<DeleteOriginCloudRegionResponse>,
   errors: [OriginCloudRegionNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1069,7 +1075,7 @@ export const deleteOriginCloudRegionV1: API.OperationMethod<
   DeleteOriginCloudRegionV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteOriginCloudRegionV1Request>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteOriginCloudRegionV1Request>,
   output: __S(8, __c2, 0) as any as S.Schema<DeleteOriginCloudRegionV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1087,8 +1093,8 @@ export const deleteSettingsSmartTieredCache: API.OperationMethod<
   DeleteSettingsSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteSettingsSmartTieredCacheRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteSettingsSmartTieredCacheResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteSettingsSmartTieredCacheRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DeleteSettingsSmartTieredCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1105,8 +1111,8 @@ export const deleteSettingsVariant: API.OperationMethod<
   DeleteSettingsVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteSettingsVariantRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteSettingsVariantResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<DeleteSettingsVariantRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DeleteSettingsVariantResponse>,
   errors: [VariantsNotConfigured, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1123,8 +1129,8 @@ export const editOriginCloudRegionV1: API.OperationMethod<
   EditOriginCloudRegionV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<EditOriginCloudRegionV1Request>,
-  output: __S(41, __c10, 1) as any as S.Schema<EditOriginCloudRegionV1Response>,
+  input: __S(40, __c10, 0) as any as S.Schema<EditOriginCloudRegionV1Request>,
+  output: __S(45, __c11, 1) as any as S.Schema<EditOriginCloudRegionV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1144,8 +1150,8 @@ export const editSettingsRegionalTieredCache: API.OperationMethod<
   EditSettingsRegionalTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<EditSettingsRegionalTieredCacheRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<EditSettingsRegionalTieredCacheResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<EditSettingsRegionalTieredCacheRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<EditSettingsRegionalTieredCacheResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1163,7 +1169,7 @@ export const editSettingsReserve: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(52, __c13, 0) as any as S.Schema<EditSettingsReserveRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<EditSettingsReserveResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<EditSettingsReserveResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1181,7 +1187,7 @@ export const editSettingsSmartTieredCache: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c14, 0) as any as S.Schema<EditSettingsSmartTieredCacheRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<EditSettingsSmartTieredCacheResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<EditSettingsSmartTieredCacheResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1275,7 +1281,7 @@ export const getSettingsRegionalTieredCache: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c22, 0) as any as S.Schema<GetSettingsRegionalTieredCacheRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<GetSettingsRegionalTieredCacheResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetSettingsRegionalTieredCacheResponse>,
   errors: [SettingUnavailableForPlan, Forbidden, Unauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1293,7 +1299,7 @@ export const getSettingsReserve: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(92, __c23, 0) as any as S.Schema<GetSettingsReserveRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<GetSettingsReserveResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetSettingsReserveResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1329,7 +1335,7 @@ export const getSettingsSmartTieredCache: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(100, __c25, 0) as any as S.Schema<GetSettingsSmartTieredCacheRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<GetSettingsSmartTieredCacheResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetSettingsSmartTieredCacheResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1448,7 +1454,7 @@ export const listOriginCloudRegionsV1: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c32, 0) as any as S.Schema<ListOriginCloudRegionsV1Request>,
-  output: __S(41, __c10, 1) as any as S.Schema<ListOriginCloudRegionsV1Response>,
+  output: __S(45, __c11, 1) as any as S.Schema<ListOriginCloudRegionsV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1612,17 +1618,22 @@ function __c3(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingsSmartTieredCacheRequest" });
-    case 1:
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.String,
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingsSmartTieredCacheResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1647,7 +1658,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteOriginCloudRegionResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1666,7 +1677,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteOriginCloudRegionV1Request" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1684,18 +1695,19 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteSettingsSmartTieredCacheRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSettingsSmartTieredCacheResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1707,7 +1719,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteSettingsVariantRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1728,7 +1740,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "EditOriginCloudRegionV1Request" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(4, __c1, 0));
@@ -1738,12 +1750,12 @@ function __c10(j: number): any {
           editable: S.Boolean,
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(40, __c10, 0),
+          value: __S(44, __c11, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditOriginCloudRegionV1Response" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1760,19 +1772,6 @@ function __c11(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSettingsRegionalTieredCacheRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.String,
-          editable: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditSettingsRegionalTieredCacheResponse" });
   }
 }
 function __c13(j: number): any {

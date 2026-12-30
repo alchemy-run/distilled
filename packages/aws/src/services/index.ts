@@ -236,6 +236,7 @@ export * as KinesisVideoSignaling from "./kinesis-video-signaling.ts";
 export * as KinesisVideoWebrtcStorage from "./kinesis-video-webrtc-storage.ts";
 export * as KinesisVideo from "./kinesis-video.ts";
 export * as Kinesis from "./kinesis.ts";
+export * as KiroAdmin from "./kiro-admin.ts";
 export * as Kms from "./kms.ts";
 export * as Lakeformation from "./lakeformation.ts";
 export * as LambdaCore from "./lambda-core.ts";

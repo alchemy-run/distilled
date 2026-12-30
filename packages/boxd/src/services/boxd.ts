@@ -53,7 +53,7 @@ export interface AgentEventsRequest {
   vmId?: string | undefined;
   sessionId?: string | undefined;
   /** Start after this event; 0: from the session's first event. */
-  afterSeq?: string | undefined;
+  afterSeq?: bigint | undefined;
   /** Keep the stream open and carry new events as they happen. */
   follow?: boolean | undefined;
 }
@@ -122,10 +122,10 @@ export interface AgentPlan {
 }
 /** Tokens the turn has used so far, as the agent reports them; sent at least once per turn, before it finishes. */
 export interface AgentUsage {
-  inputTokens: string;
-  outputTokens: string;
-  cacheReadTokens: string;
-  cacheWriteTokens: string;
+  inputTokens: bigint;
+  outputTokens: bigint;
+  cacheReadTokens: bigint;
+  cacheWriteTokens: bigint;
 }
 export type AgentFinishReason =
   | "AGENT_FINISH_REASON_UNSPECIFIED"
@@ -145,10 +145,10 @@ export interface AgentTurnFinished {
 }
 /** What happened in a session, in order. A session's events are numbered 1, 2, 3... (`seq`), so a client that reconnects asks for `after_seq` = the last one it saw and misses nothing. Their kinds are typed and look the same for every agent. New kinds may be added later: a client skips the ones it doesn't know. */
 export interface AgentEvent {
-  seq: string;
+  seq: bigint;
   /** The turn it belongs to. */
-  turn: string;
-  timeMs: string;
+  turn: bigint;
+  timeMs: bigint;
   turnStarted?: AgentTurnStarted | undefined;
   userMessage?: AgentUserMessage | undefined;
   messageDelta?: AgentMessageDelta | undefined;
@@ -220,7 +220,7 @@ export interface AgentLogin {
   /** the organization it's kept in */
   orgId: string;
   /** the last sign-in or refresh; 0 when signed out */
-  updatedAtMs: string;
+  updatedAtMs: bigint;
   /** Claude Code: Remote Control is on, so your private machines in this organization show up in the Claude apps (SetAgentLoginRemoteControl). */
   remoteControl: boolean;
 }
@@ -357,7 +357,7 @@ export interface CopyPathResponse {}
 export interface CreateApiKeyRequest {
   name?: string | undefined;
   /** 0 = no expiry */
-  expiresInSecs?: string | undefined;
+  expiresInSecs?: bigint | undefined;
   /** Org (by name) the key is fenced to; "" = your own org. Every key is scoped to exactly one org -- a key never grants account-wide access. */
   org?: string | undefined;
   /** "member" (default): acts as you within the org. "org": userless service credential -- the org's SHARED fleet only; requires org admin. */
@@ -368,7 +368,7 @@ export interface CreateApiKeyResponse {
   /** raw key, shown once -- never stored */
   apiKey: Redacted.Redacted<string>;
   /** 0 = no expiry */
-  expiresAt: string;
+  expiresAt: bigint;
 }
 export interface CreateBillingPortalSessionRequest {
   /** optional override */
@@ -401,12 +401,12 @@ export interface CreateCheckpointResponse {
 export interface CreateDiskRequest {
   name?: string | undefined;
   /** disk size in bytes */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export interface CreateDiskResponse {
   diskId: string;
   name: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   status: string;
 }
 export type StringList = Array<string>;
@@ -414,13 +414,13 @@ export interface CreateMachineTokenRequest {
   /** at least one, at most 100 */
   machines?: StringList | undefined;
   /** 0 = 1 hour; at most 24 hours */
-  expiresInSecs?: string | undefined;
+  expiresInSecs?: bigint | undefined;
 }
 export interface CreateMachineTokenResponse {
   /** starts with "bxdm_"; use it as a bearer token, shown once */
   token: Redacted.Redacted<string>;
   /** unix seconds */
-  expiresAt: string;
+  expiresAt: bigint;
   /** the token's id, for RevokeToken */
   jti: string;
   /** the machines it acts on, in request order */
@@ -469,7 +469,7 @@ export interface CreateSnapshotResponse {
   snapshotId: string;
   name: string;
   /** the version being captured */
-  version: string;
+  version: bigint;
   /** "pending" until the artifact lands on the origin */
   status: string;
   /** How many of the source machine's automations this version captured . Every machine created from it is born with them paused, as a fork is, so nothing runs twice; `run restart <id>` inside that machine starts one there. 0 when the source has none running. */
@@ -485,7 +485,7 @@ export interface CreateStagedSnapshotResponse {
   snapshotId: string;
   name: string;
   /** the version being captured */
-  version: string;
+  version: bigint;
   /** "pending" until the artifact lands on the origin */
   status: string;
   /** How many of the source machine's automations this version captured . Every machine created from it is born with them paused, as a fork is, so nothing runs twice; `run restart <id>` inside that machine starts one there. 0 when the source has none running. */
@@ -503,7 +503,7 @@ export interface TeamMemberInfo {
   displayName: string;
   githubUsername: string;
   /** unix epoch milliseconds */
-  addedAt: string;
+  addedAt: bigint;
 }
 export type TeamMemberInfoList = Array<TeamMemberInfo>;
 export interface CreateTeamResponse {
@@ -513,7 +513,7 @@ export interface CreateTeamResponse {
   /** "" if the creating user no longer exists */
   createdByUserId: string;
   /** unix epoch milliseconds */
-  createdAt: string;
+  createdAt: bigint;
   /** caller has team-admin authority */
   isAdmin: boolean;
   members: TeamMemberInfoList;
@@ -521,11 +521,11 @@ export interface CreateTeamResponse {
   defaultSnapshotId: string;
 }
 export interface CreateTokenRequest {
-  expiresInSecs?: string | undefined;
+  expiresInSecs?: bigint | undefined;
 }
 export interface CreateTokenResponse {
   token: Redacted.Redacted<string>;
-  expiresAt: string;
+  expiresAt: bigint;
 }
 export interface EnvVar {
   key?: string | undefined;
@@ -564,9 +564,9 @@ export interface VmConfig {
   /** 0 = the org's default; else one of the size classes below */
   vcpu?: number | undefined;
   /** 0 = the org's default; else one of the size classes below */
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
   /** must be 0 (or exactly the fixed 100 GiB); per-machine disk sizing is refused */
-  diskBytes?: string | undefined;
+  diskBytes?: bigint | undefined;
   srf?: SrfConfig | undefined;
   network?: NetworkConfig | undefined;
   volumes?: VolumeMountList | undefined;
@@ -633,7 +633,7 @@ export interface CreateVmRequest {
   /** Create the machine from a machine spec: one resolved description of what it boots from, its size, labels, networks, isolation, egress, env and the integrations it needs. The machine keeps the spec (GetVmResponse `spec` and `created_spec`). A spec can't be combined with the fields it covers: `image_ref`, `team`, `labels`, `networks`, `isolated`, `env` and `config.vcpu`/`config.memory_bytes`; a create that sets one of them is refused, naming it. A spec whose base is a snapshot restores that snapshot, as CreateVmFromSnapshot does. */
   spec?: MachineSpec | undefined;
   /** Delete-after timer the machine is born with, written together with the machine itself, so it never exists without the timer: permanently delete it `delete_after_secs` seconds of wall-clock time after it is created, or at the next match of `delete_after_cron` (UTC, e.g. "0 18 * * *"). Same rules and errors as SetDeleteAfter: one or the other, not both. Unset, zero or empty: no timer. Refused for a machine created for someone else (`spec.assign_to`): it is theirs to manage. Change or clear the timer later with SetDeleteAfter. The response's `machine` shows it (`delete_at_ms`, `delete_after_cron`). A server from before these fields ignores them and answers without `machine`: a client that gets no `machine` back sets the timer with SetDeleteAfter itself. */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   deleteAfterCron?: string | undefined;
   /** The guest OS: "" or "linux" (every machine so far), or "windows" (plans/2026-11-10-windows-guests.md): a firmware boot of the cluster's Windows image, which the operator registers. Needs a license with Windows guests (else PERMISSION_DENIED with a sentence to show), and in this release no `image_ref`, `config.volumes`, `spec` or team default snapshot (INVALID_ARGUMENT/FAILED_PRECONDITION). A Windows machine has no takeoff: no exec, cp or SSH through the proxy yet; RDP and the guest's own sshd through port forwards. It hibernates, and its snapshot is its disk alone (running, hibernated or stopped; a running one's crash-consistent), which CreateVmFromSnapshot boots as a new Windows machine (the snapshot decides the OS: leave `os` out of a restore). Its fork (ForkVm) is a copy of its disk too, generalized (its own SID) and booted cold as a new Windows machine, `starting` until Windows is up; its checkpoint is its disk alone, restored in place by a cold boot. The response's `machine.os` says what it boots. A server from before this field ignores it and creates a Linux machine: a client checks `machine.os` in the answer. */
   os?: string | undefined;
@@ -645,7 +645,7 @@ export interface VmSource {
   /** The source VM's name (fork) or the snapshot's name (snapshot). */
   name: string;
   /** The snapshot version. 0 for a fork. */
-  version: string;
+  version: bigint;
   /** The source VM's id (fork) or the snapshot's id (snapshot). PROVENANCE, NOT A LIVE REFERENCE. A fork's parent may since have been destroyed and a snapshot may since have been deleted, so this id is not guaranteed to resolve -- treat a lookup miss as normal, not as an error. Empty when the id is genuinely unrecoverable: a machine restored from a snapshot before the id was persisted (migration 0077) reports its name and version with an empty id, because `source_snapshot`'s "<name>:<version>" string cannot be resolved back to a row safely (snapshot names are unique per owner and can be re-created). */
   id: string;
 }
@@ -681,8 +681,8 @@ export interface MachinePackage {
   /** Why it failed without an exit code (a timeout, an interrupted run, the machine stopping), why a pending one won't run (a fork), why it was skipped, or where a done one ran (the snapshot it was restored from). Empty otherwise. */
   reason: string;
   /** Unix milliseconds; 0 until it started / finished. */
-  startedAtMs: string;
-  finishedAtMs: string;
+  startedAtMs: bigint;
+  finishedAtMs: bigint;
 }
 export type MachinePackageList = Array<MachinePackage>;
 /** VM name or id */
@@ -695,7 +695,7 @@ export interface GetVmResponse {
   status: string;
   restartPolicy: string;
   /** The machine's fixed disk ALLOCATION, always the platform constant (100 GiB) -- per-machine disk sizing is not offered. This is not a usage figure: it does not move as the machine fills its disk, and it is the same on every machine. There is no "disk used" field on this API yet. */
-  diskBytes: string;
+  diskBytes: bigint;
   /** 0 = disabled/unset; always concrete on the wire */
   autoSuspendTimeoutSecs: number;
   /** per-VM SSH port on the proxy IP (0 = not yet allocated) */
@@ -711,16 +711,16 @@ export interface GetVmResponse {
   source: string;
   /** --- Sizing. The machine's EFFECTIVE vCPU/RAM, resolved exactly like the spawn path (`Repository::vm_resources`): the VM's own override if it has one, else its billing org's quota, else the platform default. Never the raw nullable column, which reads 0 for a VM sized purely by its org. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Wall-clock unix SECONDS the VM was created. 0 = unknown: the row predates migration 0076 and was deliberately not backfilled with a fabricated time. */
-  createdAt: string;
+  createdAt: bigint;
   /** Wall-clock unix MILLISECONDS the VM entered `hibernated`. 0 = not hibernated (or hibernated before the column was recorded). */
-  hibernatedAtMs: string;
+  hibernatedAtMs: bigint;
   /** Idle seconds before the VM is auto-destroyed. 0 = disabled/unset. */
   autoDestroyTimeoutSecs: number;
   /** Last boot duration in MILLISECONDS (0 = never booted / not recorded) and the wall-clock unix MILLISECONDS of the last client connection to the VM (0 = never connected). */
-  bootTimeMs: string;
-  lastConnectedMs: string;
+  bootTimeMs: bigint;
+  lastConnectedMs: bigint;
   /** Ids for the orgs named by `org` / `billing_org` above, so a caller can round-trip to an org-addressed call without a name->id lookup. Same emptiness rules as the names they sit beside. */
   orgId: string;
   billingOrgId: string;
@@ -737,7 +737,7 @@ export interface GetVmResponse {
   /** Bot protection: an HTTPS request to `<vm>.<domain>` or `www.<vm>.<domain>` must pass a Cloudflare Turnstile challenge first. True for both protecting modes; `bot_protection_mode` says which. */
   botProtection: boolean;
   /** Delete-after timer: wall-clock unix MILLISECONDS at which the control plane destroys this machine, whatever state it is in. 0 = no timer. Set/replaced/cleared with SetDeleteAfter. Independent of `auto_destroy_timeout_secs`, which counts from each (re)start. */
-  deleteAtMs: string;
+  deleteAtMs: bigint;
   /** When the timer was set with a cron expression (SetDeleteAfter `delete_after_cron`), that expression; `delete_at_ms` is its next match. Empty for a duration or no timer. */
   deleteAfterCron: string;
   /** The idle clock behind auto-suspend and auto-hibernate ignores connections the machine opened itself; only inbound connections keep it awake. See VmConfig.idle_ignore_outbound for the default. */
@@ -776,7 +776,7 @@ export interface CreateVmResponse {
   url: string;
   image: string;
   status: string;
-  bootTimeMs: string;
+  bootTimeMs: bigint;
   /** How many automations the machine was born with paused: set when it was created from a snapshot, including a team's default one. A snapshot carries its source's automations, like a fork, but the new machine does not run them, so the same schedule or webhook is not handled twice; `run restart <id>` inside it starts one there. 0 for a plain create, or a snapshot that captured none. */
   pausedAutomations: number;
   /** The new machine, as GetVm returns it, delete-after timer included, so a create needs no GetVm after it. Unset when the server could not read the machine back in time (rare) or the caller may not read it (a machine created for someone else), and from servers older than this field: call GetVm then. */
@@ -798,10 +798,10 @@ export interface CreateVmFromSnapshotRequest {
   /** A machine spec merged on top of the snapshot's own spec (see MachineSpec). Its base, if set, must be this snapshot. Can't be combined with `labels` or `isolated`; put them in the spec. */
   spec?: MachineSpec | undefined;
   /** Delete-after timer the machine is born with. A snapshot carries no timer, so unset means none. See CreateVmRequest.delete_after_secs. */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   deleteAfterCron?: string | undefined;
   /** The version to create from; unset = the snapshot's current one. One of the versions ListSnapshotVersions shows as "ready" and "local": NOT_FOUND for a version the snapshot does not keep, FAILED_PRECONDITION for one still being saved or not on local disk. `snapshot` may name it instead, as "<name>@<version>" ("base@4"): the whole string is tried as a name first, so a snapshot whose own name ends that way still resolves. */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export interface CreateVmFromSnapshotResponse {
   vmId: string;
@@ -810,7 +810,7 @@ export interface CreateVmFromSnapshotResponse {
   url: string;
   image: string;
   status: string;
-  bootTimeMs: string;
+  bootTimeMs: bigint;
   /** How many automations the machine was born with paused: set when it was created from a snapshot, including a team's default one. A snapshot carries its source's automations, like a fork, but the new machine does not run them, so the same schedule or webhook is not handled twice; `run restart <id>` inside it starts one there. 0 for a plain create, or a snapshot that captured none. */
   pausedAutomations: number;
   /** The new machine, as GetVm returns it, delete-after timer included, so a create needs no GetVm after it. Unset when the server could not read the machine back in time (rare) or the caller may not read it (a machine created for someone else), and from servers older than this field: call GetVm then. */
@@ -893,7 +893,7 @@ export interface DownloadFileStreamRequest {
 }
 /** One frame of a `DownloadFileStream`. `total_size` is set on the FIRST frame only (0 thereafter); `data` carries file bytes in order on every frame, including the first. The stream ending is completion -- the client checks the concatenated length against `total_size`. */
 export interface DownloadFileChunk {
-  totalSize: string;
+  totalSize: bigint;
   data: string;
 }
 export type DownloadFileChunkList = Array<DownloadFileChunk>;
@@ -954,7 +954,7 @@ export interface ForkVmRequest {
   /** Machine labels. The fork inherits the source's labels; these are merged over them key by key. Same rules as CreateVmRequest.labels. */
   labels?: StringMap | undefined;
   /** Delete-after timer for the fork. Both unset: the fork inherits its source's timer, re-armed from the moment of the fork. Either set: this timer instead, written together with the fork (see CreateVmRequest.delete_after_secs); zero and empty give the fork no timer. Same rules and errors as SetDeleteAfter. A server from before these fields ignores them and answers without `machine`. */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   deleteAfterCron?: string | undefined;
 }
 export interface ForkVmResponse {
@@ -965,7 +965,7 @@ export interface ForkVmResponse {
   image: string;
   status: string;
   forkedFrom: string;
-  bootTimeMs: string;
+  bootTimeMs: bigint;
   /** How many of the source's automations the fork inherited paused. A fork carries its source's automations but does not run them, so the same schedule or webhook is not handled twice; `run restart <id>` inside the fork starts one there. 0 when the source has none. */
   pausedAutomations: number;
   /** The fork, as GetVm returns it. Same as CreateVmResponse.machine. */
@@ -995,11 +995,11 @@ export interface FsEntry {
   type: FsEntryType;
   /** What the entry resolves to after following symlinks: the same as `type` for anything but a symlink, UNSPECIFIED when a symlink dangles or loops. */
   targetType: FsEntryType;
-  size: string;
+  size: bigint;
   /** permission bits, e.g. 0o644 */
   mode: number;
   /** Modification time in nanoseconds since the Unix epoch. Too large for a JavaScript number, so JavaScript code generators read it as a string. */
-  mtimeNs: string;
+  mtimeNs: bigint;
   uid: number;
   gid: number;
   /** what a symlink points to, as stored; empty otherwise */
@@ -1027,9 +1027,9 @@ export interface FsReadRequest {
   vmId?: string | undefined;
   path?: string | undefined;
   /** first byte to read */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** bytes to read from `offset`; unset reads to the end */
-  length?: string | undefined;
+  length?: bigint | undefined;
 }
 export interface FsReadChunk {
   /** first chunk only */
@@ -1038,7 +1038,7 @@ export interface FsReadChunk {
   /** last chunk: everything was sent */
   eof: boolean;
   /** on the last chunk: total bytes sent */
-  bytesRead: string;
+  bytesRead: bigint;
 }
 export type FsReadChunkList = Array<FsReadChunk>;
 export interface FsReadStream {
@@ -1092,7 +1092,7 @@ export interface GetAgentLoginResponse {
   /** the organization it's kept in */
   orgId: string;
   /** the last sign-in or refresh; 0 when signed out */
-  updatedAtMs: string;
+  updatedAtMs: bigint;
   /** Claude Code: Remote Control is on, so your private machines in this organization show up in the Claude apps (SetAgentLoginRemoteControl). */
   remoteControl: boolean;
 }
@@ -1119,12 +1119,12 @@ export interface GetAgentSessionResponse {
   cwd: string;
   state: AgentSessionState;
   /** The turn running now, or the last one; 0 before the first. */
-  turn: string;
+  turn: bigint;
   /** Messages waiting for the running turn to end, each its own turn. */
   queued: number;
   /** The latest event's `seq`; 0 before the first. */
-  lastSeq: string;
-  createdAtMs: string;
+  lastSeq: bigint;
+  createdAtMs: bigint;
   /** For a failed session: what went wrong and what to do about it. */
   error: string;
   /** The reasoning effort it was started with; empty: the agent's default. */
@@ -1140,9 +1140,9 @@ export interface GetBackupScheduleResponse {
   scheduleValue: string;
   retentionSecs: number;
   /** unix ms */
-  nextBackupAt: string;
+  nextBackupAt: bigint;
   /** unix ms; 0 = never */
-  lastBackupAt: string;
+  lastBackupAt: bigint;
 }
 export interface GetBillingRequest {}
 /** Current billing state for the caller, mirrored from users.{stripe_*, subscription_status, past_due_since}. Empty stripe_*\/past_due_since when the user has never upgraded. */
@@ -1150,21 +1150,21 @@ export interface BillingInfo {
   /** Field 2 removed (shape). Old clients decode it as "" -- benign. */
   subscriptionStatus: string;
   /** Fields 4/5 removed (stripe_customer_id, stripe_subscription_id) -- payment processor identifiers, inert without our secret key and useless to a client: CreateBillingPortalSession is the sanctioned way to reach Stripe. Operators still see them via boxd-admin, which reads the replica directly. Old clients decode them as "" -- benign. */
-  pastDueSince: string;
+  pastDueSince: bigint;
   /** effective quota */
   maxVms: number;
   /** The size a machine created WITHOUT an explicit size gets in the home org: the org's stored default, else its operator-set quota, else the platform 2 vCPU / 8 GiB. Kept as the effective default (not the ceiling) so scripts that keyed on the removed shape label still read what a default machine is. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Credit-billing balance in micro-units (1e-6) of `currency` -- e.g. 5_000_000 = U+20AC5.00 for a EUR org, $5.00 for a USD org. 0 for stripe orgs (not meaningful there). Renamed from `balance_micro_eur` (2026-09-07, same field number, wire-compatible) when USD billing landed. */
-  balanceMicro: string;
+  balanceMicro: bigint;
   /** 'stripe' (Stripe subscription, the pre-credits default) | 'credits' (pay-as-you-go balance, no subscription). */
   billingMode: string;
   /** The org's billing currency, lower-case ISO 4217 ('eur' | 'usd'). Every micro-unit amount in this message is denominated in it. */
   currency: string;
   /** The largest machine an explicit request in the home org may ask for: the operator-set quota, else the platform 8 vCPU / 32 GiB. 0 from servers that predate the field -- fall back to vcpu/memory_bytes. */
   ceilingVcpu: number;
-  ceilingMemoryBytes: string;
+  ceilingMemoryBytes: bigint;
 }
 export interface GetBillingResponse {
   billing?: BillingInfo | undefined;
@@ -1207,22 +1207,22 @@ export interface GetOrgBillingResponse {
   maxVms: number;
   /** The size a machine created in this org WITHOUT an explicit size gets: the org's stored default, else its operator-set quota, else the platform 2 vCPU / 8 GiB. Not the ceiling -- see ceiling_vcpu / ceiling_memory_bytes. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Non-destroyed VMs billed to the org -- shared + private org-billed (the count enforced against max_vms). */
   vmCount: number;
   /** Per-VM billing line items (admin only; empty for plain members). This is management/billing visibility, never access: an admin sees that a private org-billed VM exists and who owns it, but cannot reach it. */
   vms: OrgBilledVmList;
   /** Credit balance in micro-units (1e-6) of `currency`. 0 for stripe orgs (credit billing never touched them) -- render only when billing_mode='credits'. Visible to every org member: the balance is operating state, unlike the per-VM lines above, which stay admin-only. Renamed from `balance_micro_eur` (2026-09-07, same number). */
-  balanceMicro: string;
+  balanceMicro: bigint;
   /** 'stripe' (subscription) | 'credits' (usage-based). */
   billingMode: string;
   /** Usage accrued but not yet charged, micro-units of `currency` -- priced with the sweeper's own integrals and the org's currency's rates over buckets after its watermark, so the balance and the usage numbers can never look like they disagree. Display-only approximation; absent on stripe orgs and when the pricing read fails (render nothing rather than a wrong number). Renamed from `accruing_micro_eur` (2026-09-07). */
-  accruingMicro?: string | undefined;
+  accruingMicro?: bigint | undefined;
   /** The org's billing currency, lower-case ISO 4217 ('eur' | 'usd'). */
   currency: string;
   /** The largest machine an explicit request in this org may ask for: the operator-set quota, else the platform 8 vCPU / 32 GiB. 0 from servers that predate the field -- fall back to vcpu/memory_bytes. */
   ceilingVcpu: number;
-  ceilingMemoryBytes: string;
+  ceilingMemoryBytes: bigint;
   /** The org is on a custom plan managed by boxd and is never charged, so its balance means nothing to its members and can run negative. Render no balance for it, as the console does. False from servers that predate the field. */
   comped: boolean;
 }
@@ -1274,7 +1274,7 @@ export interface GetOrgMachineDefaultsRequest {
 }
 export interface GrantedMachineSize {
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
 }
 export type GrantedMachineSizeList = Array<GrantedMachineSize>;
 export interface GetOrgMachineDefaultsResponse {
@@ -1282,10 +1282,10 @@ export interface GetOrgMachineDefaultsResponse {
   set: boolean;
   /** effective default (= ceiling when unset) */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** the org quota -- for gating size options */
   ceilingVcpu: number;
-  ceilingMemoryBytes: string;
+  ceilingMemoryBytes: bigint;
   /** Sizes an operator granted to this org on top of the cluster's list. The org may name them whatever its ceiling. Smallest memory first; empty for almost every org. */
   grantedSizes: GrantedMachineSizeList;
   /** The org's default region for new machines and disks; "" = none set (clients then use the closest of the org's regions). */
@@ -1305,7 +1305,7 @@ export interface GetOrgMachineLimitResponse {
   /** the caller is the org's owner, who may ask for more */
   isOwner: boolean;
   /** The open request for a higher limit, if any: when it was made (unix seconds; 0 = none open) and the limit it asks for (0 when none is open, or for a request that named no number). */
-  requestedAt: string;
+  requestedAt: bigint;
   requestedMaxVms: number;
 }
 export interface GetOrgMembersRequest {
@@ -1336,9 +1336,9 @@ export interface OrgInviteInfo {
   email: string;
   acceptUrl: string;
   /** unix epoch seconds */
-  createdAt: string;
+  createdAt: bigint;
   /** unix epoch seconds */
-  expiresAt: string;
+  expiresAt: bigint;
   /** "admin" | "member" -- role the invitee lands with */
   role: string;
   /** What happened to the invite email, latest first: "sent" (handed to the mail provider), "failed" (the send was refused), "not_configured" (this cluster sends no email), then the provider's delivery reports: "delivered", "delivery_delayed", "bounced", "complained", "opened", "clicked". "" = unknown (the invite predates this field). Whatever it says, accept_url works: share it yourself if the email didn't arrive. */
@@ -1386,25 +1386,25 @@ export interface GetOrgUsageRequest {
   /** Org name or id; "" = your default org (for an API key: the key's org). */
   org?: string | undefined;
   /** Window start, unix seconds, inclusive. 0 = the 28 days before `until`. */
-  since?: string | undefined;
+  since?: bigint | undefined;
   /** Window end, unix seconds, exclusive. 0 = now; later than now is clamped. The window may span at most 366 days. */
-  until?: string | undefined;
+  until?: bigint | undefined;
 }
 /** --- Usage and cost --- Costs are priced at the org's CURRENT rates over the window, from the same per-machine meter the balance is charged from, so they track billing activity closely but are an estimate: billing activity (ListBillingActivity) is what was actually charged. Every money field is micro-units (1e-6) of `currency`. A window is unix seconds, [since, until). Usage is metered in 15-minute buckets, and a bucket counts when it starts inside the window. No window is the calendar month an org is invoiced for, so label totals with the window they cover. Rates the costs were priced at, micro-units of `currency` per unit-hour. */
 export interface UsageRates {
   /** per vCPU-hour of CPU time used */
-  vcpuHourMicro: string;
+  vcpuHourMicro: bigint;
   /** per GiB-hour of resident RAM (running or standby) */
-  ramGibHourMicro: string;
+  ramGibHourMicro: bigint;
   /** per GiB-hour of used disk (every state) */
-  diskGibHourMicro: string;
+  diskGibHourMicro: bigint;
 }
 /** Seconds a machine spent in each state over the window. */
 export interface StateSeconds {
-  running: string;
-  standby: string;
-  hibernated: string;
-  stopped: string;
+  running: bigint;
+  standby: bigint;
+  hibernated: bigint;
+  stopped: bigint;
 }
 /** One machine's usage over a window. */
 export interface VmUsage {
@@ -1421,14 +1421,14 @@ export interface VmUsage {
   status: string;
   /** Size now (or when last seen, if deleted). */
   vcpu: number;
-  memoryBytes: string;
-  diskBytes: string;
+  memoryBytes: bigint;
+  diskBytes: bigint;
   seconds?: StateSeconds | undefined;
   /** What the cost is computed from, in the rates' units: vCPU-hours of CPU time used (a 2 vCPU machine busy 10% of an hour is 0.2), GiB-hours of resident RAM while running or in standby, GiB-hours of used disk in every state. cost_micro is these times `rates`, rounded up per component. */
   vcpuHours: number;
   ramGibHours: number;
   diskGibHours: number;
-  costMicro: string;
+  costMicro: bigint;
   /** All of this machine's usage in the window has been metered: the figures above won't grow. Metering lags by up to ~25 minutes, so a machine read right after it is deleted is not complete yet; one that still exists never is in a window that runs to now. Store a cost once this is true. */
   complete: boolean;
 }
@@ -1438,13 +1438,13 @@ export interface GetOrgUsageResponse {
   /** display name */
   org: string;
   /** the window resolved, unix seconds [start, end) */
-  periodStart: string;
-  periodEnd: string;
+  periodStart: bigint;
+  periodEnd: bigint;
   /** lower-case ISO 4217 ('eur' | 'usd') */
   currency: string;
   rates?: UsageRates | undefined;
   /** sum of the machines' cost_micro */
-  totalCostMicro: string;
+  totalCostMicro: bigint;
   /** Every machine that used anything in the window, most expensive first, including machines deleted since. */
   vms: VmUsageList;
   /** Every machine above is complete, so the total won't grow. */
@@ -1461,20 +1461,20 @@ export interface SnapshotInfo {
   snapshotId: string;
   name: string;
   /** current (latest ready) version; 0 = none yet */
-  version: string;
+  version: bigint;
   /** "pending" | "ready" | "failed" */
   status: string;
   /** Fields 5/6 removed (ready_replicas, desired_replicas) -- internal artifact-replication state. `status` already answers the only question a caller has: is it usable yet. Old clients decode them as 0. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** epoch MILLISECONDS; moves with every new version */
-  updatedAt: string;
+  updatedAt: bigint;
   vcpu: number;
-  memoryBytes: string;
-  useCount: string;
+  memoryBytes: bigint;
+  useCount: bigint;
   /** Wall-clock unix epoch MILLISECONDS the snapshot was first captured (`updated_at` above moves with every new version; this one does not). */
-  createdAt: string;
+  createdAt: bigint;
   /** Highest version whose save failed (0 = none), and why. A save of version N failed iff failed_version >= N; `version` stays on the last ready one, and `status` is "failed" only when there is no ready version at all. */
-  failedVersion: string;
+  failedVersion: bigint;
   failureReason: string;
   /** Where the snapshot's bytes are. "local": on a worker's disk. "archiving": being copied to object storage. "archived": in object storage only. "unarchiving": being restored to a worker's disk. Machines can't be created from it unless it is local; `archived` is true for the other three. UnarchiveSnapshot brings an archived one back, and so does creating a machine from it: that create fails with FAILED_PRECONDITION and starts the restore, to be tried again once the storage is "local". An archived snapshot can be saved over: the new version is saved to local disk and the snapshot is local once it is ready. While it is "archiving" or "unarchiving" a save is refused. */
   archived: boolean;
@@ -1497,7 +1497,7 @@ export interface GetTeamResponse {
   /** "" if the creating user no longer exists */
   createdByUserId: string;
   /** unix epoch milliseconds */
-  createdAt: string;
+  createdAt: bigint;
   /** caller has team-admin authority */
   isAdmin: boolean;
   members: TeamMemberInfoList;
@@ -1516,7 +1516,7 @@ export interface GetVmResponse2 {
   status: string;
   restartPolicy: string;
   /** The machine's fixed disk ALLOCATION, always the platform constant (100 GiB) -- per-machine disk sizing is not offered. This is not a usage figure: it does not move as the machine fills its disk, and it is the same on every machine. There is no "disk used" field on this API yet. */
-  diskBytes: string;
+  diskBytes: bigint;
   /** 0 = disabled/unset; always concrete on the wire */
   autoSuspendTimeoutSecs: number;
   /** per-VM SSH port on the proxy IP (0 = not yet allocated) */
@@ -1532,16 +1532,16 @@ export interface GetVmResponse2 {
   source: string;
   /** --- Sizing. The machine's EFFECTIVE vCPU/RAM, resolved exactly like the spawn path (`Repository::vm_resources`): the VM's own override if it has one, else its billing org's quota, else the platform default. Never the raw nullable column, which reads 0 for a VM sized purely by its org. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Wall-clock unix SECONDS the VM was created. 0 = unknown: the row predates migration 0076 and was deliberately not backfilled with a fabricated time. */
-  createdAt: string;
+  createdAt: bigint;
   /** Wall-clock unix MILLISECONDS the VM entered `hibernated`. 0 = not hibernated (or hibernated before the column was recorded). */
-  hibernatedAtMs: string;
+  hibernatedAtMs: bigint;
   /** Idle seconds before the VM is auto-destroyed. 0 = disabled/unset. */
   autoDestroyTimeoutSecs: number;
   /** Last boot duration in MILLISECONDS (0 = never booted / not recorded) and the wall-clock unix MILLISECONDS of the last client connection to the VM (0 = never connected). */
-  bootTimeMs: string;
-  lastConnectedMs: string;
+  bootTimeMs: bigint;
+  lastConnectedMs: bigint;
   /** Ids for the orgs named by `org` / `billing_org` above, so a caller can round-trip to an org-addressed call without a name->id lookup. Same emptiness rules as the names they sit beside. */
   orgId: string;
   billingOrgId: string;
@@ -1558,7 +1558,7 @@ export interface GetVmResponse2 {
   /** Bot protection: an HTTPS request to `<vm>.<domain>` or `www.<vm>.<domain>` must pass a Cloudflare Turnstile challenge first. True for both protecting modes; `bot_protection_mode` says which. */
   botProtection: boolean;
   /** Delete-after timer: wall-clock unix MILLISECONDS at which the control plane destroys this machine, whatever state it is in. 0 = no timer. Set/replaced/cleared with SetDeleteAfter. Independent of `auto_destroy_timeout_secs`, which counts from each (re)start. */
-  deleteAtMs: string;
+  deleteAtMs: bigint;
   /** When the timer was set with a cron expression (SetDeleteAfter `delete_after_cron`), that expression; `delete_at_ms` is its next match. Empty for a duration or no timer. */
   deleteAfterCron: string;
   /** The idle clock behind auto-suspend and auto-hibernate ignores connections the machine opened itself; only inbound connections keep it awake. See VmConfig.idle_ignore_outbound for the default. */
@@ -1594,15 +1594,15 @@ export interface GetVmUsageRequest {
   /** Machine name or id. A machine that no longer exists is found in the usage history of `org`, by its id or a name it had; when several deleted machines had that name the call fails listing their ids. */
   vmId?: string | undefined;
   /** Window start, unix seconds, inclusive. 0 = since the machine was created (at most 366 days back). */
-  since?: string | undefined;
+  since?: bigint | undefined;
   /** Window end, unix seconds, exclusive. 0 = now (for a deleted machine: when it was last metered). */
-  until?: string | undefined;
+  until?: bigint | undefined;
   /** Org (name or id) whose usage history is searched when no existing machine matches; "" = your default org (for an API key: the key's org). Ignored for a machine that exists. */
   org?: string | undefined;
 }
 export interface GetVmUsageResponse {
-  periodStart: string;
-  periodEnd: string;
+  periodStart: bigint;
+  periodEnd: bigint;
   currency: string;
   rates?: UsageRates | undefined;
   /** All-zero seconds and cost when the machine used nothing in the window. */
@@ -1619,11 +1619,11 @@ export interface InterruptAgentRequest {
   /** Also drop the messages waiting for the next turns. Without it, the next waiting message starts its turn once the interrupted one has ended. */
   clearQueue?: boolean | undefined;
   /** Only this turn: stopped if it is the one running, taken out of the queue if its message is still waiting (it then ends as interrupted without having run), and left alone if it is neither (it has ended). 0: the running turn, whichever it is. Not together with `clear_queue`. */
-  turn?: string | undefined;
+  turn?: bigint | undefined;
 }
 export interface InterruptAgentResponse {
   /** The turn that was interrupted, or with `turn` taken out of the queue; 0 when none was. */
-  turn: string;
+  turn: bigint;
 }
 export interface InviteOrgMemberRequest {
   /** name or id; "" = your home org */
@@ -1636,9 +1636,9 @@ export interface InviteOrgMemberResponse {
   token: Redacted.Redacted<string>;
   acceptUrl: string;
   /** unix epoch seconds */
-  expiresAt: string;
+  expiresAt: bigint;
   /** unix epoch seconds */
-  createdAt: string;
+  createdAt: bigint;
   /** Whether accept_url was also emailed to the invitee: "sent", "failed" (the send was refused; share accept_url yourself) or "not_configured" (this cluster sends no email). "" = a server that predates this field. */
   emailStatus: string;
 }
@@ -1658,7 +1658,7 @@ export interface ListAgentRunsRequest {
   /** Only this session's runs. */
   sessionId?: string | undefined;
   /** Only runs that ended at or after this time (ms since the epoch). 0: all that's kept (30 days). */
-  sinceMs?: string | undefined;
+  sinceMs?: bigint | undefined;
   /** At most this many. 0: 50; at most 500. */
   limit?: number | undefined;
   /** `next_page_token` from the previous page. */
@@ -1673,14 +1673,14 @@ export interface AgentRun {
   harness: string;
   harnessVersion: string;
   model: string;
-  turn: string;
+  turn: bigint;
   /** `message` (a message started it), `queued` (it waited for the turn before it) or `by_agent` (the agent started it, as Claude Code does to report a background command's end). */
   startedBy: string;
   reason: AgentFinishReason;
   /** For FAILED and some INTERRUPTED: what went wrong, its first 500 characters. */
   error: string;
-  startedAtMs: string;
-  endedAtMs: string;
+  startedAtMs: bigint;
+  endedAtMs: bigint;
   /** Model calls (Claude Code) or tool calls (Codex, Antigravity) in the turn. */
   steps: number;
   usage?: AgentUsage | undefined;
@@ -1710,12 +1710,12 @@ export interface AgentSession {
   cwd: string;
   state: AgentSessionState;
   /** The turn running now, or the last one; 0 before the first. */
-  turn: string;
+  turn: bigint;
   /** Messages waiting for the running turn to end, each its own turn. */
   queued: number;
   /** The latest event's `seq`; 0 before the first. */
-  lastSeq: string;
-  createdAtMs: string;
+  lastSeq: bigint;
+  createdAtMs: bigint;
   /** For a failed session: what went wrong and what to do about it. */
   error: string;
   /** The reasoning effort it was started with; empty: the agent's default. */
@@ -1730,11 +1730,11 @@ export interface ApiKeyInfo {
   id: string;
   name: string;
   keyPrefix: string;
-  createdAt: string;
+  createdAt: bigint;
   /** 0 = never */
-  lastUsedAt: string;
+  lastUsedAt: bigint;
   /** 0 = no expiry */
-  expiresAt: string;
+  expiresAt: bigint;
   /** org name the key is fenced to */
   org: string;
   /** "member" | "org" */
@@ -1756,15 +1756,15 @@ export interface BackupInfo {
   /** "pending" | "ready" | "dedup" | "failed" */
   status: string;
   /** 0 for pending/dedup/failed */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** sha256, hex; empty for pending/dedup/failed */
   checksum: string;
   /** set iff status == "dedup" */
   pointsToBackupId: string;
   /** unix ms */
-  createdAt: string;
+  createdAt: bigint;
   /** unix ms */
-  expiresAt: string;
+  expiresAt: bigint;
 }
 export type BackupInfoList = Array<BackupInfo>;
 export interface ListBackupsResponse {
@@ -1779,8 +1779,8 @@ export interface ListBillingActivityRequest {
   /** as GetOrgUsageRequest.org */
   org?: string | undefined;
   /** Optional window, unix seconds [since, until); both 0 = the whole history. In daily granularity, any UTC day overlapping [since, until) is included so mid-day windows never hide usage; non-usage entries use [since, until) as given. In 15m granularity, [since, until) bounds each bucket's start. */
-  since?: string | undefined;
-  until?: string | undefined;
+  since?: bigint | undefined;
+  until?: bigint | undefined;
   /** The previous response's next_page_token, unchanged; "" = the newest page. */
   pageToken?: string | undefined;
   /** Entries per page; 0 = 500, at most 1000. */
@@ -1793,9 +1793,9 @@ export interface BillingActivityEntry {
   /** 'usage_charge' | 'topup' | 'grant' | 'signup' | 'promo' | 'adjustment' | 'operator_credit'. New kinds may appear; show an unknown one as-is. In daily granularity, a 'usage_charge' entry summarizes one UTC day (entry_id 'usage-day:<org>:<YYYY-MM-DD>', created_at = that day's UTC midnight). Today's daily entry is NOT final until the UTC day finishes: the same entry_id returns with a larger amount_micro and charges count on each read until charged_through passes the end of that UTC day. Clients that poll must replace entries by entry_id rather than adding amounts. In 15m granularity, each 'usage_charge' entry is one 15-minute bucket (entry_id 'usage:<org>:<bucket>', created_at = the bucket's start). */
   kind: string;
   /** signed: credits positive, charges negative */
-  amountMicro: string;
+  amountMicro: bigint;
   /** unix seconds (UTC midnight for daily usage; bucket start for 15m usage) */
-  createdAt: string;
+  createdAt: bigint;
   /** Number of 15-minute charges summed in this entry (0 for non-usage entries, 1 for a 15-minute usage entry, >= 1 for a daily usage entry). */
   charges: number;
 }
@@ -1803,7 +1803,7 @@ export type BillingActivityEntryList = Array<BillingActivityEntry>;
 export interface ListBillingActivityResponse {
   currency: string;
   /** the org's balance now */
-  balanceMicro: string;
+  balanceMicro: bigint;
   /** newest first */
   entries: BillingActivityEntryList;
   /** Pass as page_token for the next (older) page; "" = this was the last. */
@@ -1811,7 +1811,7 @@ export interface ListBillingActivityResponse {
   /** The org is on a custom plan managed by boxd and is never charged, so render no balance (as GetOrgBillingResponse.comped). */
   comped: boolean;
   /** End of the last charged 15-minute bucket, unix seconds (0 if not metered yet). In daily granularity, a day whose end is past charged_through may still grow; in 15m granularity, very recent buckets may lag briefly. */
-  chargedThrough: string;
+  chargedThrough: bigint;
 }
 export interface ListCheckpointsRequest {
   /** VM name or id (owned by the caller) */
@@ -1822,9 +1822,9 @@ export interface CheckpointInfo {
   name: string;
   /** "pending" | "ready" | "failed" */
   status: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** unix ms */
-  createdAt: string;
+  createdAt: bigint;
   createdBy: string;
   /** Restorable right now: `status == "ready"` AND the checkpoint's worker is still the VM's worker (a still-`pending`/`failed` checkpoint, or a `ready` one stranded on a since-migrated/dead worker, both list as unavailable). This is a read-only mirror of `restore()`'s own gate, not an independently-tracked flag -- poll `status` for `"ready"` (or just this field; they can't disagree) before calling restore. */
   available: boolean;
@@ -1851,13 +1851,13 @@ export interface DirEntry {
   name: string;
   isDir: boolean;
   /** Meaningless for a directory (always 0) -- the guest's own subtree size isn't cheap to compute recursively, so this only ever reflects a regular file's byte size. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** ls-style, e.g. "-rw-r--r--" or "drwxr-xr-x" */
   permissions: string;
   /** unix seconds, mtime */
-  modifiedAt: string;
+  modifiedAt: bigint;
   /** "Added" is approximated with ctime (last inode/metadata change) -- Linux has no reliably-available true birth/creation time across filesystems, and ctime is the closest existing stand-in most file managers fall back to. It also bumps on rename/chmod/chown, not just creation. */
-  addedAt: string;
+  addedAt: bigint;
 }
 export type DirEntryList = Array<DirEntry>;
 export interface ListDirResponse {
@@ -1880,19 +1880,19 @@ export type DiskAttachmentList = Array<DiskAttachment>;
 export interface DiskInfo {
   diskId: string;
   name: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   status: string;
   /** Field 5 removed (worker_id) -- which host holds the disk is placement detail; exposing it leaked fleet size, the node naming scheme, and which of a customer's machines are co-located. Old clients decode it as "". */
   attachments: DiskAttachmentList;
   /** Wall-clock unix epoch MILLISECONDS the disk was created. */
-  createdAt: string;
+  createdAt: bigint;
   /** The region the disk lives in; "" when boxd runs in one place. */
   region: string;
 }
 export type DiskInfoList = Array<DiskInfo>;
 export interface RegionCount {
   region: string;
-  count: string;
+  count: bigint;
 }
 export type RegionCountList = Array<RegionCount>;
 export interface ListDisksResponse {
@@ -2055,19 +2055,19 @@ export interface ListSnapshotVersionsRequest {
 }
 /** One version of a snapshot. */
 export interface SnapshotVersionInfo {
-  version: string;
+  version: bigint;
   /** The version a create that names none uses. The newest ordinary save, unless SetSnapshotCurrentVersion chose another. */
   current: boolean;
   /** "ready", or "saving" for a save still in flight. */
   status: string;
   /** Where its bytes are, as SnapshotInfo.storage: a machine can be created from it only while "local". */
   storage: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** when it was saved; epoch MILLISECONDS */
-  createdAt: string;
+  createdAt: bigint;
   /** The size of a machine created from it. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** The guest OS of the machine it was saved from: "linux" or "windows". */
   os: string;
   /** Ready, and above the current version: saved staged (CreateStagedSnapshot), or set aside when an older version was made current. A machine is created from it only by naming it; SetSnapshotCurrentVersion makes it current. */
@@ -2092,7 +2092,7 @@ export interface TeamInfo {
   /** "" if the creating user no longer exists */
   createdByUserId: string;
   /** unix epoch milliseconds */
-  createdAt: string;
+  createdAt: bigint;
   /** caller has team-admin authority */
   isAdmin: boolean;
   members: TeamMemberInfoList;
@@ -2106,8 +2106,8 @@ export interface ListTeamsResponse {
 export interface ListTokensRequest {}
 export interface TokenInfo {
   jti: string;
-  createdAt: string;
-  expiresAt: string;
+  createdAt: bigint;
+  expiresAt: bigint;
 }
 export type TokenInfoList = Array<TokenInfo>;
 export interface ListTokensResponse {
@@ -2227,7 +2227,7 @@ export interface RequestOrgMachineLimitRequest {
 }
 export interface RequestOrgMachineLimitResponse {
   /** unix seconds */
-  requestedAt: string;
+  requestedAt: bigint;
   requestedMaxVms: number;
 }
 export interface RequestOrgRegionRequest {
@@ -2254,12 +2254,12 @@ export interface ResizeVmRequest {
   /** names a size class (0 = derive from memory_bytes) */
   vcpu?: number | undefined;
   /** names a size class (0 = derive from vcpu) */
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
 }
 export interface ResizeVmResponse {
   /** the size now persisted */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** the machine was running and was rebooted to apply it */
   rebooted: boolean;
 }
@@ -2279,7 +2279,7 @@ export interface ResumeVmRequest {
   vmId?: string | undefined;
 }
 export interface ResumeVmResponse {
-  resumeUs: string;
+  resumeUs: bigint;
 }
 export interface RevokeOrgInviteRequest {
   token?: Redacted.Redacted<string> | undefined;
@@ -2308,7 +2308,7 @@ export interface SendToAgentRequest {
 }
 export interface SendToAgentResponse {
   /** The turn the message started or joined, or the one it will start. */
-  turn: string;
+  turn: bigint;
   delivery: AgentDelivery;
 }
 export interface SetAgentLoginRemoteControlRequest {
@@ -2325,7 +2325,7 @@ export interface SetAgentLoginRemoteControlResponse {
   /** the organization it's kept in */
   orgId: string;
   /** the last sign-in or refresh; 0 when signed out */
-  updatedAtMs: string;
+  updatedAtMs: bigint;
   /** Claude Code: Remote Control is on, so your private machines in this organization show up in the Claude apps (SetAgentLoginRemoteControl). */
   remoteControl: boolean;
 }
@@ -2366,13 +2366,13 @@ export interface SetDeleteAfterRequest {
   /** VM name or id */
   vmId?: string | undefined;
   /** 0 = not a duration */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   /** empty = not a cron expression */
   deleteAfterCron?: string | undefined;
 }
 export interface SetDeleteAfterResponse {
   /** the new deadline, wall-clock unix ms; 0 = cleared */
-  deleteAtMs: string;
+  deleteAtMs: bigint;
 }
 export interface SetIdleIgnoreOutboundRequest {
   /** name or id */
@@ -2443,7 +2443,7 @@ export interface SetOrgMachineDefaultsRequest {
   orgId?: string | undefined;
   /** Both absent (or 0) clears the org default (default machines size at the org quota). Otherwise names a size class, like a create or resize: one dimension snaps to its class (vcpu 1 = 1 vCPU / 4 GiB); must be within the org quota ceiling and at or above the boot floor (512 MiB, 1 vCPU). */
   vcpu?: number | undefined;
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
   /** The org's default region for new machines and disks: one of its enabled regions, or "" to clear it. Absent leaves it as it is. */
   region?: string | undefined;
 }
@@ -2543,14 +2543,14 @@ export interface SetSnapshotCurrentVersionRequest {
   /** org context (name or id); empty = active/anchor */
   org?: string | undefined;
   /** The version to make current, when `snapshot` names none. Naming two different ones is INVALID_ARGUMENT, and so is naming none. */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export interface SetSnapshotCurrentVersionResponse {
   snapshotId: string;
   name: string;
   /** the current version now */
-  version: string;
-  previousVersion: string;
+  version: bigint;
+  previousVersion: bigint;
   /** false when it was the current version already */
   changed: boolean;
 }
@@ -2626,7 +2626,7 @@ export interface StartAgentLoginResponse {
   /** DEVICE_CODE: pass it to CompleteAgentLogin */
   handle: string;
   /** DEVICE_CODE: when `user_code` stops working */
-  expiresAtMs: string;
+  expiresAtMs: bigint;
   /** DEVICE_CODE: how often to ask */
   intervalSecs: number;
 }
@@ -2659,12 +2659,12 @@ export interface StartAgentSessionResponse {
   cwd: string;
   state: AgentSessionState;
   /** The turn running now, or the last one; 0 before the first. */
-  turn: string;
+  turn: bigint;
   /** Messages waiting for the running turn to end, each its own turn. */
   queued: number;
   /** The latest event's `seq`; 0 before the first. */
-  lastSeq: string;
-  createdAtMs: string;
+  lastSeq: bigint;
+  createdAtMs: bigint;
   /** For a failed session: what went wrong and what to do about it. */
   error: string;
   /** The reasoning effort it was started with; empty: the agent's default. */
@@ -2698,7 +2698,7 @@ export interface SuspendVmRequest {
   vmId?: string | undefined;
 }
 export interface SuspendVmResponse {
-  suspendUs: string;
+  suspendUs: bigint;
 }
 export interface TriggerBackupRequest {
   /** VM name or id */
@@ -2805,7 +2805,7 @@ export interface UploadFileRequest {
 }
 export interface UploadFileResponse {
   /** Bytes the server confirmed it wrote (verified via stat after upload). Older servers that don't perform verification leave this as 0; CLIs should fall back to the local file size in that case. */
-  bytesWritten: string;
+  bytesWritten: bigint;
 }
 export interface WakeVmRequest {
   vmId?: string | undefined;
@@ -5643,7 +5643,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          expiresInSecs: S.optional(S.String),
+          expiresInSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           org: S.optional(S.String),
           kind: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateApiKey", code: 200 })),
@@ -5653,7 +5653,7 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String,
           apiKey: S.String.pipe(T.SensitiveValue({})),
-          expiresAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "CreateApiKeyResponse" });
   }
@@ -5751,7 +5751,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestedAt: S.String,
+          requestedAt: S.BigInt.pipe(T.BigIntString()),
           requestedMaxVms: S.Number,
         }),
       ).annotate({ identifier: "RequestOrgMachineLimitResponse" });
@@ -5802,14 +5802,14 @@ function __c15(j: number): any {
         S.Struct({
           vmId: S.optional(S.String),
           vcpu: S.optional(S.Number),
-          memoryBytes: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ResizeVm", code: 200 })),
       ).annotate({ identifier: "ResizeVmRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           rebooted: S.Boolean,
         }),
       ).annotate({ identifier: "ResizeVmResponse" });
@@ -5872,7 +5872,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resumeUs: S.String,
+          resumeUs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ResumeVmResponse" });
   }
@@ -5914,7 +5914,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
           delivery: S.String,
         }),
       ).annotate({ identifier: "SendToAgentResponse" });
@@ -6023,14 +6023,14 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
-          deleteAfterSecs: S.optional(S.String),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetDeleteAfter", code: 200 })),
       ).annotate({ identifier: "SetDeleteAfterRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deleteAtMs: S.String,
+          deleteAtMs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "SetDeleteAfterResponse" });
   }
@@ -6139,7 +6139,7 @@ function __c36(j: number): any {
         S.Struct({
           orgId: S.optional(S.String),
           vcpu: S.optional(S.Number),
-          memoryBytes: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           region: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetOrgMachineDefaults", code: 200 }),
@@ -6303,7 +6303,7 @@ function __c46(j: number): any {
         S.Struct({
           snapshot: S.optional(S.String),
           org: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6317,8 +6317,8 @@ function __c46(j: number): any {
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          version: S.String,
-          previousVersion: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
+          previousVersion: S.BigInt.pipe(T.BigIntString()),
           changed: S.Boolean,
         }),
       ).annotate({ identifier: "SetSnapshotCurrentVersionResponse" });
@@ -6384,7 +6384,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateDisk", code: 200 })),
       ).annotate({ identifier: "CreateDiskRequest" });
     case 1:
@@ -6392,7 +6392,7 @@ function __c51(j: number): any {
         S.Struct({
           diskId: S.String,
           name: S.String,
-          sizeBytes: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
         }),
       ).annotate({ identifier: "CreateDiskResponse" });
@@ -6461,7 +6461,7 @@ function __c55(j: number): any {
           url: S.String,
           userCode: S.String,
           handle: S.String,
-          expiresAtMs: S.String,
+          expiresAtMs: S.BigInt.pipe(T.BigIntString()),
           intervalSecs: S.Number,
         }),
       ).annotate({ identifier: "StartAgentLoginResponse" });
@@ -6546,7 +6546,7 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          suspendUs: S.String,
+          suspendUs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "SuspendVmResponse" });
   }
@@ -6557,7 +6557,7 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           machines: S.optional(__S(1008, __c63, 0)),
-          expiresInSecs: S.optional(S.String),
+          expiresInSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateMachineToken", code: 200 }),
         ),
@@ -6566,7 +6566,7 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
-          expiresAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
           jti: S.String,
           machineIds: __S(1008, __c63, 0),
         }),
@@ -6722,7 +6722,7 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bytesWritten: S.String,
+          bytesWritten: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "UploadFileResponse" });
   }
@@ -6833,7 +6833,7 @@ function __c77(j: number): any {
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
           pausedAutomations: S.Number,
         }),
@@ -6847,7 +6847,7 @@ function __c78(j: number): any {
         S.Struct({
           vmId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          afterSeq: S.optional(S.String),
+          afterSeq: S.optional(S.BigInt.pipe(T.BigIntString())),
           follow: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/AgentEvents", code: 200 })),
       ).annotate({ identifier: "AgentEventsRequest" });
@@ -6913,9 +6913,9 @@ function __c78(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          seq: S.String,
-          turn: S.String,
-          timeMs: S.String,
+          seq: S.BigInt.pipe(T.BigIntString()),
+          turn: S.BigInt.pipe(T.BigIntString()),
+          timeMs: S.BigInt.pipe(T.BigIntString()),
           turnStarted: S.optional(__S(48, __c3, 0)),
           userMessage: S.optional(__S(1249, __c78, 1)),
           messageDelta: S.optional(__S(1250, __c78, 2)),
@@ -6944,10 +6944,10 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputTokens: S.String,
-          outputTokens: S.String,
-          cacheReadTokens: S.String,
-          cacheWriteTokens: S.String,
+          inputTokens: S.BigInt.pipe(T.BigIntString()),
+          outputTokens: S.BigInt.pipe(T.BigIntString()),
+          cacheReadTokens: S.BigInt.pipe(T.BigIntString()),
+          cacheWriteTokens: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AgentUsage" });
   }
@@ -6985,7 +6985,7 @@ function __c82(j: number): any {
           role: S.String,
           displayName: S.String,
           githubUsername: S.String,
-          addedAt: S.String,
+          addedAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "TeamMemberInfo" });
     case 1:
@@ -6997,7 +6997,7 @@ function __c82(j: number): any {
           orgId: S.String,
           name: S.String,
           createdByUserId: S.String,
-          createdAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           isAdmin: S.Boolean,
           members: __S(1313, __c82, 1),
           defaultSnapshotId: S.String,
@@ -7010,14 +7010,14 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expiresInSecs: S.optional(S.String),
+          expiresInSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateToken", code: 200 })),
       ).annotate({ identifier: "CreateTokenRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
-          expiresAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "CreateTokenResponse" });
   }
@@ -7049,7 +7049,7 @@ function __c84(j: number): any {
           team: S.optional(S.String),
           labels: S.optional(__S(1424, __c89, 0)),
           spec: S.optional(__S(1441, __c90, 1)),
-          deleteAfterSecs: S.optional(S.String),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
           os: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateVm", code: 200 })),
@@ -7067,7 +7067,7 @@ function __c85(j: number): any {
           url: S.String,
           image: S.String,
           status: S.String,
-          bootTimeMs: S.String,
+          bootTimeMs: S.BigInt.pipe(T.BigIntString()),
           pausedAutomations: S.Number,
           machine: S.optional(__S(1413, __c88, 5)),
         }),
@@ -7115,8 +7115,8 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vcpu: S.optional(S.Number),
-          memoryBytes: S.optional(S.String),
-          diskBytes: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           srf: S.optional(__S(1376, __c86, 0)),
           network: S.optional(__S(1379, __c86, 3)),
           volumes: S.optional(__S(1381, __c86, 5)),
@@ -7138,7 +7138,7 @@ function __c88(j: number): any {
         S.Struct({
           kind: S.String,
           name: S.String,
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           id: S.String,
         }),
       ).annotate({ identifier: "VmSource" });
@@ -7164,8 +7164,8 @@ function __c88(j: number): any {
           exitCode: S.optional(S.Number),
           outputTail: S.String,
           reason: S.String,
-          startedAtMs: S.String,
-          finishedAtMs: S.String,
+          startedAtMs: S.BigInt.pipe(T.BigIntString()),
+          finishedAtMs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "MachinePackage" });
     case 4:
@@ -7179,7 +7179,7 @@ function __c88(j: number): any {
           publicIp: S.String,
           status: S.String,
           restartPolicy: S.String,
-          diskBytes: S.String,
+          diskBytes: S.BigInt.pipe(T.BigIntString()),
           autoSuspendTimeoutSecs: S.Number,
           sshPort: S.Number,
           org: S.String,
@@ -7188,12 +7188,12 @@ function __c88(j: number): any {
           autoHibernateTimeoutSecs: S.Number,
           source: S.String,
           vcpu: S.Number,
-          memoryBytes: S.String,
-          createdAt: S.String,
-          hibernatedAtMs: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          hibernatedAtMs: S.BigInt.pipe(T.BigIntString()),
           autoDestroyTimeoutSecs: S.Number,
-          bootTimeMs: S.String,
-          lastConnectedMs: S.String,
+          bootTimeMs: S.BigInt.pipe(T.BigIntString()),
+          lastConnectedMs: S.BigInt.pipe(T.BigIntString()),
           orgId: S.String,
           billingOrgId: S.String,
           sourceInfo: S.optional(__S(1408, __c88, 0)),
@@ -7202,7 +7202,7 @@ function __c88(j: number): any {
           customDomains: __S(1392, __c87, 0),
           egressAllow: __S(1008, __c63, 0),
           botProtection: S.Boolean,
-          deleteAtMs: S.String,
+          deleteAtMs: S.BigInt.pipe(T.BigIntString()),
           deleteAfterCron: S.String,
           idleIgnoreOutbound: S.Boolean,
           botProtectionMode: S.String,
@@ -7271,9 +7271,9 @@ function __c91(j: number): any {
           isolated: S.optional(S.Boolean),
           labels: S.optional(__S(1424, __c89, 0)),
           spec: S.optional(__S(1441, __c90, 1)),
-          deleteAfterSecs: S.optional(S.String),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateVmFromSnapshot", code: 200 }),
         ),
@@ -7451,7 +7451,7 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.String,
+          totalSize: S.BigInt.pipe(T.BigIntString()),
           data: S.String,
         }),
       ).annotate({ identifier: "DownloadFileChunk" });
@@ -7548,7 +7548,7 @@ function __c111(j: number): any {
           networks: S.optional(__S(1008, __c63, 0)),
           isolated: S.optional(S.Boolean),
           labels: S.optional(__S(1424, __c89, 0)),
-          deleteAfterSecs: S.optional(S.String),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ForkVm", code: 200 })),
       ).annotate({ identifier: "ForkVmRequest" });
@@ -7562,7 +7562,7 @@ function __c111(j: number): any {
           image: S.String,
           status: S.String,
           forkedFrom: S.String,
-          bootTimeMs: S.String,
+          bootTimeMs: S.BigInt.pipe(T.BigIntString()),
           pausedAutomations: S.Number,
           machine: S.optional(__S(1413, __c88, 5)),
         }),
@@ -7605,9 +7605,9 @@ function __c113(j: number): any {
           path: S.String,
           type: S.String,
           targetType: S.String,
-          size: S.String,
+          size: S.BigInt.pipe(T.BigIntString()),
           mode: S.Number,
-          mtimeNs: S.String,
+          mtimeNs: S.BigInt.pipe(T.BigIntString()),
           uid: S.Number,
           gid: S.Number,
           symlinkTarget: S.String,
@@ -7634,8 +7634,8 @@ function __c115(j: number): any {
         S.Struct({
           vmId: S.optional(S.String),
           path: S.optional(S.String),
-          offset: S.optional(S.String),
-          length: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/FsRead", code: 200 })),
       ).annotate({ identifier: "FsReadRequest" });
     case 1:
@@ -7644,7 +7644,7 @@ function __c115(j: number): any {
           entry: S.optional(__S(1808, __c113, 0)),
           data: S.String,
           eof: S.Boolean,
-          bytesRead: S.String,
+          bytesRead: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "FsReadChunk" });
     case 2:
@@ -7751,10 +7751,10 @@ function __c122(j: number): any {
           model: S.String,
           cwd: S.String,
           state: S.String,
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
           queued: S.Number,
-          lastSeq: S.String,
-          createdAtMs: S.String,
+          lastSeq: S.BigInt.pipe(T.BigIntString()),
+          createdAtMs: S.BigInt.pipe(T.BigIntString()),
           error: S.String,
           effort: S.String,
         }),
@@ -7789,8 +7789,8 @@ function __c124(j: number): any {
           scheduleKind: S.String,
           scheduleValue: S.String,
           retentionSecs: S.Number,
-          nextBackupAt: S.String,
-          lastBackupAt: S.String,
+          nextBackupAt: S.BigInt.pipe(T.BigIntString()),
+          lastBackupAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "GetBackupScheduleResponse" });
   }
@@ -7817,15 +7817,15 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subscriptionStatus: S.String,
-          pastDueSince: S.String,
+          pastDueSince: S.BigInt.pipe(T.BigIntString()),
           maxVms: S.Number,
           vcpu: S.Number,
-          memoryBytes: S.String,
-          balanceMicro: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          balanceMicro: S.BigInt.pipe(T.BigIntString()),
           billingMode: S.String,
           currency: S.String,
           ceilingVcpu: S.Number,
-          ceilingMemoryBytes: S.String,
+          ceilingMemoryBytes: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "BillingInfo" });
   }
@@ -7899,15 +7899,15 @@ function __c130(j: number): any {
           isAdmin: S.Boolean,
           maxVms: S.Number,
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           vmCount: S.Number,
           vms: __S(2082, __c130, 2),
-          balanceMicro: S.String,
+          balanceMicro: S.BigInt.pipe(T.BigIntString()),
           billingMode: S.String,
-          accruingMicro: S.optional(S.String),
+          accruingMicro: S.optional(S.BigInt.pipe(T.BigIntString())),
           currency: S.String,
           ceilingVcpu: S.Number,
-          ceilingMemoryBytes: S.String,
+          ceilingMemoryBytes: S.BigInt.pipe(T.BigIntString()),
           comped: S.Boolean,
         }),
       ).annotate({ identifier: "GetOrgBillingResponse" });
@@ -8006,7 +8006,7 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "GrantedMachineSize" });
     case 2:
@@ -8016,9 +8016,9 @@ function __c135(j: number): any {
         S.Struct({
           set: S.Boolean,
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           ceilingVcpu: S.Number,
-          ceilingMemoryBytes: S.String,
+          ceilingMemoryBytes: S.BigInt.pipe(T.BigIntString()),
           grantedSizes: __S(2162, __c135, 2),
           region: S.String,
         }),
@@ -8043,7 +8043,7 @@ function __c136(j: number): any {
           maxVms: S.Number,
           vmCount: S.Number,
           isOwner: S.Boolean,
-          requestedAt: S.String,
+          requestedAt: S.BigInt.pipe(T.BigIntString()),
           requestedMaxVms: S.Number,
         }),
       ).annotate({ identifier: "GetOrgMachineLimitResponse" });
@@ -8106,8 +8106,8 @@ function __c138(j: number): any {
           token: S.String.pipe(T.SensitiveValue({})),
           email: S.String,
           acceptUrl: S.String,
-          createdAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
           role: S.String,
           emailStatus: S.String,
         }),
@@ -8191,8 +8191,8 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String),
-          since: S.optional(S.String),
-          until: S.optional(S.String),
+          since: S.optional(S.BigInt.pipe(T.BigIntString())),
+          until: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/GetOrgUsage", code: 200 })),
       ).annotate({ identifier: "GetOrgUsageRequest" });
     case 1:
@@ -8202,11 +8202,11 @@ function __c142(j: number): any {
         S.Struct({
           orgId: S.String,
           org: S.String,
-          periodStart: S.String,
-          periodEnd: S.String,
+          periodStart: S.BigInt.pipe(T.BigIntString()),
+          periodEnd: S.BigInt.pipe(T.BigIntString()),
           currency: S.String,
           rates: S.optional(__S(2288, __c143, 0)),
-          totalCostMicro: S.String,
+          totalCostMicro: S.BigInt.pipe(T.BigIntString()),
           vms: __S(2273, __c142, 1),
           complete: S.Boolean,
         }),
@@ -8218,18 +8218,18 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vcpuHourMicro: S.String,
-          ramGibHourMicro: S.String,
-          diskGibHourMicro: S.String,
+          vcpuHourMicro: S.BigInt.pipe(T.BigIntString()),
+          ramGibHourMicro: S.BigInt.pipe(T.BigIntString()),
+          diskGibHourMicro: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "UsageRates" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          running: S.String,
-          standby: S.String,
-          hibernated: S.String,
-          stopped: S.String,
+          running: S.BigInt.pipe(T.BigIntString()),
+          standby: S.BigInt.pipe(T.BigIntString()),
+          hibernated: S.BigInt.pipe(T.BigIntString()),
+          stopped: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "StateSeconds" });
     case 2:
@@ -8242,13 +8242,13 @@ function __c143(j: number): any {
           sharing: S.String,
           status: S.String,
           vcpu: S.Number,
-          memoryBytes: S.String,
-          diskBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          diskBytes: S.BigInt.pipe(T.BigIntString()),
           seconds: S.optional(__S(2289, __c143, 1)),
           vcpuHours: S.Number,
           ramGibHours: S.Number,
           diskGibHours: S.Number,
-          costMicro: S.String,
+          costMicro: S.BigInt.pipe(T.BigIntString()),
           complete: S.Boolean,
         }),
       ).annotate({ identifier: "VmUsage" });
@@ -8278,15 +8278,15 @@ function __c145(j: number): any {
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
-          sizeBytes: S.String,
-          updatedAt: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          updatedAt: S.BigInt.pipe(T.BigIntString()),
           vcpu: S.Number,
-          memoryBytes: S.String,
-          useCount: S.String,
-          createdAt: S.String,
-          failedVersion: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          useCount: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          failedVersion: S.BigInt.pipe(T.BigIntString()),
           failureReason: S.String,
           archived: S.Boolean,
           storage: S.String,
@@ -8322,16 +8322,16 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
-          since: S.optional(S.String),
-          until: S.optional(S.String),
+          since: S.optional(S.BigInt.pipe(T.BigIntString())),
+          until: S.optional(S.BigInt.pipe(T.BigIntString())),
           org: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/GetVmUsage", code: 200 })),
       ).annotate({ identifier: "GetVmUsageRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          periodStart: S.String,
-          periodEnd: S.String,
+          periodStart: S.BigInt.pipe(T.BigIntString()),
+          periodEnd: S.BigInt.pipe(T.BigIntString()),
           currency: S.String,
           rates: S.optional(__S(2288, __c143, 0)),
           usage: S.optional(__S(2290, __c143, 2)),
@@ -8382,7 +8382,7 @@ function __c151(j: number): any {
           signedIn: S.Boolean,
           account: S.String,
           orgId: S.String,
-          updatedAtMs: S.String,
+          updatedAtMs: S.BigInt.pipe(T.BigIntString()),
           remoteControl: S.Boolean,
         }),
       ).annotate({ identifier: "AgentLogin" });
@@ -8396,13 +8396,13 @@ function __c152(j: number): any {
           vmId: S.optional(S.String),
           sessionId: S.optional(S.String),
           clearQueue: S.optional(S.Boolean),
-          turn: S.optional(S.String),
+          turn: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/InterruptAgent", code: 200 })),
       ).annotate({ identifier: "InterruptAgentRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "InterruptAgentResponse" });
   }
@@ -8422,8 +8422,8 @@ function __c153(j: number): any {
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           acceptUrl: S.String,
-          expiresAt: S.String,
-          createdAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           emailStatus: S.String,
         }),
       ).annotate({ identifier: "InviteOrgMemberResponse" });
@@ -8449,7 +8449,7 @@ function __c155(j: number): any {
           org: S.optional(S.String),
           vmId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          sinceMs: S.optional(S.String),
+          sinceMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           limit: S.optional(S.Number),
           pageToken: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListAgentRuns", code: 200 })),
@@ -8463,12 +8463,12 @@ function __c155(j: number): any {
           harness: S.String,
           harnessVersion: S.String,
           model: S.String,
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
           startedBy: S.String,
           reason: S.String,
           error: S.String,
-          startedAtMs: S.String,
-          endedAtMs: S.String,
+          startedAtMs: S.BigInt.pipe(T.BigIntString()),
+          endedAtMs: S.BigInt.pipe(T.BigIntString()),
           steps: S.Number,
           usage: S.optional(__S(1264, __c79, 0)),
           effort: S.String,
@@ -8520,9 +8520,9 @@ function __c157(j: number): any {
           id: S.String,
           name: S.String,
           keyPrefix: S.String,
-          createdAt: S.String,
-          lastUsedAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          lastUsedAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
           org: S.String,
           kind: S.String,
           createdBy: S.String,
@@ -8552,11 +8552,11 @@ function __c158(j: number): any {
         S.Struct({
           backupId: S.String,
           status: S.String,
-          sizeBytes: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
           checksum: S.String,
           pointsToBackupId: S.String,
-          createdAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "BackupInfo" });
     case 2:
@@ -8575,8 +8575,8 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String),
-          since: S.optional(S.String),
-          until: S.optional(S.String),
+          since: S.optional(S.BigInt.pipe(T.BigIntString())),
+          until: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
           granularity: S.optional(S.String),
@@ -8589,8 +8589,8 @@ function __c159(j: number): any {
         S.Struct({
           entryId: S.String,
           kind: S.String,
-          amountMicro: S.String,
-          createdAt: S.String,
+          amountMicro: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           charges: S.Number,
         }),
       ).annotate({ identifier: "BillingActivityEntry" });
@@ -8600,11 +8600,11 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          balanceMicro: S.String,
+          balanceMicro: S.BigInt.pipe(T.BigIntString()),
           entries: __S(2546, __c159, 2),
           nextPageToken: S.String,
           comped: S.Boolean,
-          chargedThrough: S.String,
+          chargedThrough: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ListBillingActivityResponse" });
   }
@@ -8623,8 +8623,8 @@ function __c160(j: number): any {
           checkpointId: S.String,
           name: S.String,
           status: S.String,
-          sizeBytes: S.String,
-          createdAt: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           createdBy: S.String,
           available: S.Boolean,
         }),
@@ -8809,10 +8809,10 @@ function __c163(j: number): any {
         S.Struct({
           name: S.String,
           isDir: S.Boolean,
-          sizeBytes: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
           permissions: S.String,
-          modifiedAt: S.String,
-          addedAt: S.String,
+          modifiedAt: S.BigInt.pipe(T.BigIntString()),
+          addedAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "DirEntry" });
     case 2:
@@ -8850,10 +8850,10 @@ function __c164(j: number): any {
         S.Struct({
           diskId: S.String,
           name: S.String,
-          sizeBytes: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
           attachments: __S(2626, __c164, 2),
-          createdAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           region: S.String,
         }),
       ).annotate({ identifier: "DiskInfo" });
@@ -8874,7 +8874,7 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           region: S.String,
-          count: S.String,
+          count: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "RegionCount" });
     case 1:
@@ -9126,14 +9126,14 @@ function __c175(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           current: S.Boolean,
           status: S.String,
           storage: S.String,
-          sizeBytes: S.String,
-          createdAt: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           os: S.String,
           staged: S.Boolean,
         }),
@@ -9180,8 +9180,8 @@ function __c177(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jti: S.String,
-          createdAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "TokenInfo" });
     case 2:

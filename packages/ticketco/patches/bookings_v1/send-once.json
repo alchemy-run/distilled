@@ -1,0 +1,12 @@
+{
+  "description": "TicketCo's spec says of the profile invitation prepare call: \"This endpoint does not recover an existing pending invitation: a repeated call or a lost response can leave the buyer without a link. Do not retry an uncertain create.\" (Bookings V1, https://ticketco.events/docs/api/index.html, 2026-12-29). The default policy would send it again after a 5xx or a lost response, so it is sent once.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.ticketco.bookings_v1#PostBookingsV1AccountIdReservationUuidProfileInvitationPrepare/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

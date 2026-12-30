@@ -80,7 +80,7 @@ const Live = Daytona.CredentialsFromEnv.pipe(Layer.provideMerge(FetchHttpClient.
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
-Each service is its own subpath (`@distilled.cloud/daytona/v2/sandboxes`, `.../snapshots`, `.../files`, `.../git`, ...). `@distilled.cloud/daytona/v2` holds the shared runtime: credentials, errors, retry and the hand-written `Toolbox`, `Events` and `Webhooks` modules.
+Each service is its own subpath (`@distilled.cloud/daytona/v2/sandboxes`, `.../snapshots`, `.../files`, `.../git`, ...). `@distilled.cloud/daytona/v2` holds the shared runtime: credentials, errors, retry and the hand-written `Toolbox`, `Pty`, `Events` and `Webhooks` modules.
 
 ### Auth
 
@@ -112,14 +112,13 @@ const files = Files.listFiles({ path: "/home/daytona" }).pipe(
 
 ### Streams, sockets and bulk transfer
 
-These need the same credentials, scoped to a sandbox. The WebSocket ones also need a `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global `WebSocket`) and a `Scope`.
+These need the same credentials, scoped to a sandbox. `Pty.connect` and `Events.connect` are layers: the WebSocket is open for the program you provide them to. They also need a `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global `WebSocket`).
 
 ```ts
-import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as Daytona from "@distilled.cloud/daytona/v2";
 
-const { Toolbox, Events } = Daytona;
+const { Toolbox, Pty, Events } = Daytona;
 
 // Follow a process's logs as SSE until `eof`; resume with `lastEventId`.
 yield* Toolbox.streamProcessLogs({ id: process.id }).pipe(
@@ -133,7 +132,12 @@ const changes = Toolbox.watchFiles({ path: "/home/daytona", recursive: true });
 // `withSandboxToken` the sandbox access token goes as `?daytona_token=`, which
 // any WebSocket can send; an API key or platform token never goes in the URL
 // (`auth: "header"` sends it as `Authorization`, on Node or Bun only).
-const pty = yield* Toolbox.attachPty({ id: process.id }).pipe(
+yield* Effect.gen(function* () {
+  yield* Pty.write({ data: "ls\n" });
+  yield* Pty.resize({ cols: 120, rows: 40 });
+  yield* Pty.output().pipe(Stream.runForEach((bytes) => Console.log(bytes)));
+}).pipe(
+  Effect.provide(Pty.connect({ id: process.id })),
   Effect.provide(
     Daytona.withSandboxToken({
       sandboxId: sandbox.id,
@@ -141,8 +145,6 @@ const pty = yield* Toolbox.attachPty({ id: process.id }).pipe(
     }),
   ),
 );
-yield* pty.write("ls\n");
-yield* pty.resize(120, 40);
 
 // Bulk transfer: per-file results, partial failures kept.
 yield* Toolbox.uploadFiles({ files: [{ path: "/tmp/a.txt", content: "hello" }] });
@@ -150,14 +152,14 @@ const results = yield* Toolbox.downloadFiles({ paths: ["/tmp/a.txt", "/tmp/missi
 // [{ path: "/tmp/a.txt", data: Uint8Array }, { path: "/tmp/missing", error, code: "FILE_NOT_FOUND" }]
 
 // Sandbox state events over one WebSocket, stale versions dropped, pings answered.
-const events = yield* Events.connectSandboxEvents({ initialSubscriptions: [{ id: sandbox.id }] });
-yield* events.events.pipe(
+yield* Events.sandboxEvents().pipe(
   Stream.takeUntil((f) => f.type === "event" && f.status === "running"),
   Stream.runDrain,
+  Effect.provide(Events.connect({ initialSubscriptions: [{ id: sandbox.id }] })),
 );
 ```
 
-The REST services leave out the routes REST can't carry: `GET /processes/{id}/attach` (WebSocket `101`), `GET /files/watch` (SSE), `POST /files/bulk-upload` and `POST /files/bulk-download` (multipart), and `Processes.getProcessLogs` reads JSON pages only (no `follow`). Use the `Toolbox` helpers above for those.
+The REST services leave out the routes REST can't carry: `GET /processes/{id}/attach` (WebSocket `101`), `GET /files/watch` (SSE), `POST /files/bulk-upload` and `POST /files/bulk-download` (multipart), and `Processes.getProcessLogs` reads JSON pages only (no `follow`). Use `Toolbox` and `Pty` above for those.
 
 Failures are typed: `ToolboxStreamError` (with the HTTP `status` and envelope `code`), `ToolboxSocketError` (with the `closeCode`; `1008` is an invalid or expired attach cursor), `BulkTransferFailed`, and `SandboxEventsError` (with the protocol's close codes, such as `4401`: mint a new ticket).
 

@@ -60,6 +60,7 @@ export interface AsyncTextToSpeechRequest {
   PronunciationDict?: PronunciationDictList | undefined;
   AlignmentMode?: number | undefined;
   LanguageCode?: string | undefined;
+  TextNormMode?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2086,6 +2087,7 @@ export interface TextToSpeechRequest {
   Language?: string | undefined;
   PronunciationDict?: PronunciationDictList | undefined;
   AlignmentMode?: number | undefined;
+  TextNormMode?: number | undefined;
   ExtraParams?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2123,6 +2125,7 @@ export interface TextToSpeechSSERequest {
   Language?: string | undefined;
   PronunciationDict?: PronunciationDictList | undefined;
   AlignmentMode?: number | undefined;
+  TextNormMode?: number | undefined;
   ExtraParams?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -3992,6 +3995,7 @@ function __c0(j: number): any {
           PronunciationDict: S.optional(__S(35, __c1, 3)),
           AlignmentMode: S.optional(S.Number),
           LanguageCode: S.optional(S.String),
+          TextNormMode: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "AsyncTextToSpeech" })),
       ).annotate({ identifier: "AsyncTextToSpeechRequest" });
@@ -7174,6 +7178,7 @@ function __c119(j: number): any {
           Language: S.optional(S.String),
           PronunciationDict: S.optional(__S(35, __c1, 3)),
           AlignmentMode: S.optional(S.Number),
+          TextNormMode: S.optional(S.Number),
           ExtraParams: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "TextToSpeech" })),
@@ -7264,6 +7269,7 @@ function __c121(j: number): any {
           Language: S.optional(S.String),
           PronunciationDict: S.optional(__S(35, __c1, 3)),
           AlignmentMode: S.optional(S.Number),
+          TextNormMode: S.optional(S.Number),
           ExtraParams: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "TextToSpeechSSE" })),

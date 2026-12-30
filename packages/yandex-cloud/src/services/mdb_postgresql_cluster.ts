@@ -869,6 +869,7 @@ export type PostgresqlHostConfig14LogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -1074,6 +1075,7 @@ export type PostgresqlHostConfig14_1CLogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -1279,6 +1281,7 @@ export type PostgresqlHostConfig15LogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -1484,6 +1487,7 @@ export type PostgresqlHostConfig15_1CLogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -5083,6 +5087,7 @@ export type PostgresqlConfig14LogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -5534,6 +5539,7 @@ export type PostgresqlConfig14_1CLogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -5987,6 +5993,7 @@ export type PostgresqlConfig15LogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -6443,6 +6450,7 @@ export type PostgresqlConfig15_1CLogLevel =
   | "LOG_LEVEL_DEBUG3"
   | "LOG_LEVEL_DEBUG2"
   | "LOG_LEVEL_DEBUG1"
+  | "LOG_LEVEL_INFO"
   | "LOG_LEVEL_LOG"
   | "LOG_LEVEL_NOTICE"
   | "LOG_LEVEL_WARNING"
@@ -10681,6 +10689,39 @@ export interface ClusterConnectionManager {
   /** A Connection Manager setting for connections created by MDB integration. ID of the folder where connection secrets are created. Optional. Defaults to the cluster's folder if not specified. */
   secretsFolderId?: string | undefined;
 }
+export type PortType =
+  | "PORT_TYPE_UNSPECIFIED"
+  | "MASTER"
+  | "ALL_REPLICAS"
+  | "CASCADE_REPLICAS"
+  | "ALL_REPLICAS_LAG"
+  | (string & {});
+export interface RoundRobinBalancingPolicy {}
+export type LeastconnBalancingPolicy = RoundRobinBalancingPolicy;
+export type LocalizedRoundRobinBalancingPolicy = RoundRobinBalancingPolicy;
+/** Port configuration */
+export interface PortConfig {
+  /** Output only. Port number assigned by the service. */
+  port?: string | undefined;
+  /** Port type. */
+  portType?: PortType | undefined;
+  /** Maximum allowed replication lag, in seconds (not applicable to master ports). A value of 0 disables the replication lag check. */
+  maxLag?: string | undefined;
+  /** Round-robin load balancing policy. */
+  roundRobinBalancingPolicy?: RoundRobinBalancingPolicy | undefined;
+  /** Least connections load balancing policy. */
+  leastconnBalancingPolicy?: RoundRobinBalancingPolicy | undefined;
+  /** Localized round-robin load balancing policy. */
+  localizedRoundRobinBalancingPolicy?: RoundRobinBalancingPolicy | undefined;
+}
+export type PortConfigList = Array<PortConfig>;
+/** Configuration of PostgreSQL load balancer */
+export interface BalancerConfig {
+  /** Enable or disable the load balancer */
+  enabled?: boolean | undefined;
+  /** Port configuration */
+  portConfig?: PortConfigList | undefined;
+}
 /** Cluster-wide configuration of managed pg_repack. */
 export interface ManagedRepack {
   /** Enables/disables managed pg_repack for the cluster. */
@@ -10743,6 +10784,8 @@ export interface ConfigSpec {
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
   /** Cluster-wide Connection Manager integration configuration */
   connectionManager?: ClusterConnectionManager | undefined;
+  /** Configuration of PostgreSQL load balancer. */
+  balancerConfig?: BalancerConfig | undefined;
   /** Configuration of managed pg_repack. */
   managedRepack?: ManagedRepack | undefined;
   /** TLS mode for client connections to Odyssey. */
@@ -10898,7 +10941,7 @@ export interface UserSpec {
   userConnectionManager?: UserConnectionManager | undefined;
 }
 export type UserSpecList = Array<UserSpec>;
-export interface AnytimeMaintenanceWindow {}
+export type AnytimeMaintenanceWindow = RoundRobinBalancingPolicy;
 export type WeeklyMaintenanceWindowWeekDay =
   | "WEEK_DAY_UNSPECIFIED"
   | "MON"
@@ -10919,7 +10962,7 @@ export interface WeeklyMaintenanceWindow {
 /** A maintenance window settings. */
 export interface MaintenanceWindow {
   /** Maintenance operation can be scheduled anytime. */
-  anytime?: AnytimeMaintenanceWindow | undefined;
+  anytime?: RoundRobinBalancingPolicy | undefined;
   /** Maintenance operation can be scheduled on a weekly basis. */
   weeklyMaintenanceWindow?: WeeklyMaintenanceWindow | undefined;
 }
@@ -10948,7 +10991,7 @@ export interface BackupRetentionPolicySpec {
   description?: string | undefined;
 }
 export type BackupRetentionPolicySpecList = Array<BackupRetentionPolicySpec>;
-export type AnytimeMaintenanceWindow2 = AnytimeMaintenanceWindow;
+export type AnytimeMaintenanceWindow2 = RoundRobinBalancingPolicy;
 /** Represents a day of week. */
 export type DayOfWeek =
   | "DAY_OF_WEEK_UNSPECIFIED"
@@ -10978,7 +11021,7 @@ export interface WeeklyMaintenanceSchedule {
 /** Maintenance windows shared by all managed database services. */
 export interface MaintenanceWindows {
   /** Maintenance operations can be scheduled anytime. */
-  anytime?: AnytimeMaintenanceWindow | undefined;
+  anytime?: RoundRobinBalancingPolicy | undefined;
   /** Maintenance operations can be scheduled during the specified weekly slots. */
   weeklyMaintenanceSchedule?: WeeklyMaintenanceSchedule | undefined;
 }
@@ -11193,9 +11236,9 @@ export interface PostgresqlConfigSet17 {
 export interface PostgresqlConfigSet17_1C {
   /** Effective settings for a PostgreSQL 17 1C cluster (a combination of settings defined in [user_config] and [default_config]). */
   effectiveConfig?: PostgresqlConfig17_1C | undefined;
-  /** User-defined settings for a PostgreSQL 17 cluster. */
+  /** User-defined settings for a PostgreSQL 17 1C cluster. */
   userConfig?: PostgresqlConfig17_1C | undefined;
-  /** Default configuration for a PostgreSQL 17 cluster. */
+  /** Default configuration for a PostgreSQL 17 1C cluster. */
   defaultConfig?: PostgresqlConfig17_1C | undefined;
 }
 export interface PostgresqlConfigSet18 {
@@ -11209,9 +11252,9 @@ export interface PostgresqlConfigSet18 {
 export interface PostgresqlConfigSet18_1C {
   /** Effective settings for a PostgreSQL 18 1C cluster (a combination of settings defined in [user_config] and [default_config]). */
   effectiveConfig?: PostgresqlConfig18_1C | undefined;
-  /** User-defined settings for a PostgreSQL 18 cluster. */
+  /** User-defined settings for a PostgreSQL 18 1C cluster. */
   userConfig?: PostgresqlConfig18_1C | undefined;
-  /** Default configuration for a PostgreSQL 18 cluster. */
+  /** Default configuration for a PostgreSQL 18 1C cluster. */
   defaultConfig?: PostgresqlConfig18_1C | undefined;
 }
 export interface PostgresqlConfigSet19 {
@@ -11283,6 +11326,8 @@ export interface ClusterConfig {
   fullVersion: string;
   /** Cluster-wide Connection Manager integration configuration */
   connectionManager?: ClusterConnectionManager | undefined;
+  /** Configuration of PostgreSQL load balancer. */
+  balancerConfig?: BalancerConfig | undefined;
   /** Configuration of managed pg_repack. */
   managedRepack?: ManagedRepack | undefined;
   /** TLS mode for client connections to Odyssey. */
@@ -12037,7 +12082,7 @@ export const deleteCluster: API.OperationMethod<
   DeleteClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeleteClusterRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeleteClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -12055,7 +12100,7 @@ export const deleteHosts: API.OperationMethod<
   DeleteHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteHostsRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -12073,8 +12118,8 @@ export const getCluster: API.OperationMethod<
   GetClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetClusterRequest>,
-  output: __S(852, __c26, 20) as any as S.Schema<GetClusterResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetClusterRequest>,
+  output: __S(884, __c27, 20) as any as S.Schema<GetClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -12093,8 +12138,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c27, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(865, __c27, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(896, __c28, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(897, __c28, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -12121,8 +12166,8 @@ export const listBackups: API.PaginatedOperationMethod<
   Backup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c30, 0) as any as S.Schema<ListBackupsRequest>,
-    output: __S(963, __c30, 3) as any as S.Schema<ListBackupsResponse>,
+    input: __S(992, __c31, 0) as any as S.Schema<ListBackupsRequest>,
+    output: __S(995, __c31, 3) as any as S.Schema<ListBackupsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -12149,8 +12194,8 @@ export const listClusters: API.PaginatedOperationMethod<
   Cluster
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c31, 0) as any as S.Schema<ListClustersRequest>,
-    output: __S(994, __c31, 2) as any as S.Schema<ListClustersResponse>,
+    input: __S(1024, __c32, 0) as any as S.Schema<ListClustersRequest>,
+    output: __S(1026, __c32, 2) as any as S.Schema<ListClustersResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -12177,8 +12222,8 @@ export const listHosts: API.PaginatedOperationMethod<
   Host
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c32, 0) as any as S.Schema<ListHostsRequest>,
-    output: __S(1029, __c32, 5) as any as S.Schema<ListHostsResponse>,
+    input: __S(1056, __c33, 0) as any as S.Schema<ListHostsRequest>,
+    output: __S(1061, __c33, 5) as any as S.Schema<ListHostsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -12403,7 +12448,7 @@ export const updateCluster: API.OperationMethod<
   UpdateClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<UpdateClusterRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<UpdateClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -12421,7 +12466,7 @@ export const updateHosts: API.OperationMethod<
   UpdateHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(706, __c22, 2) as any as S.Schema<UpdateHostsRequest>,
+  input: __S(738, __c23, 2) as any as S.Schema<UpdateHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -13134,9 +13179,9 @@ function __c9(j: number): any {
           securityGroupIds: S.optional(__S(544, __c17, 0)),
           deletionProtection: S.optional(S.Boolean),
           hostGroupIds: S.optional(__S(544, __c17, 0)),
-          maintenanceWindow: S.optional(__S(634, __c19, 26)),
+          maintenanceWindow: S.optional(__S(637, __c19, 29)),
           diskEncryptionKeyId: S.optional(S.String),
-          maintenanceWindows: S.optional(__S(638, __c19, 30)),
+          maintenanceWindows: S.optional(__S(641, __c20, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -13154,7 +13199,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(896, __c28, 0)),
+          accessBindings: S.optional(__S(928, __c29, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -13224,7 +13269,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(929, __c29, 1)),
+          accessBinding: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
@@ -13367,10 +13412,10 @@ function __c15(j: number): any {
           securityGroupIds: S.optional(__S(544, __c17, 0)),
           deletionProtection: S.optional(S.Boolean),
           hostGroupIds: S.optional(__S(544, __c17, 0)),
-          maintenanceWindow: S.optional(__S(634, __c19, 26)),
+          maintenanceWindow: S.optional(__S(637, __c19, 29)),
           retentionPolicies: S.optional(__S(493, __c15, 13)),
           diskEncryptionKeyId: S.optional(S.String),
-          maintenanceWindows: S.optional(__S(638, __c19, 30)),
+          maintenanceWindows: S.optional(__S(641, __c20, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -13419,14 +13464,15 @@ function __c16(j: number): any {
             __S(624, __c19, 16).pipe(T.Body("postgresqlConfig_19_1c")),
           ),
           poolerConfig: S.optional(__S(625, __c19, 17)),
-          resources: S.optional(__S(640, __c20, 0)),
+          resources: S.optional(__S(672, __c21, 0)),
           backupWindowStart: S.optional(__S(626, __c19, 18)),
           backupRetainPeriodDays: S.optional(S.String),
           access: S.optional(__S(627, __c19, 19)),
           performanceDiagnostics: S.optional(__S(628, __c19, 20)),
           diskSizeAutoscaling: S.optional(__S(629, __c19, 21)),
           connectionManager: S.optional(__S(630, __c19, 22)),
-          managedRepack: S.optional(__S(631, __c19, 23)),
+          balancerConfig: S.optional(__S(634, __c19, 26)),
+          managedRepack: S.optional(__S(635, __c19, 27)),
           clientTlsMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigSpec" });
@@ -16704,28 +16750,48 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ClusterConnectionManager" });
     case 23:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "RoundRobinBalancingPolicy" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.optional(S.String),
+          portType: S.optional(S.String).pipe(S.withDecodingDefaultKey("PORT_TYPE_UNSPECIFIED")),
+          maxLag: S.optional(S.String),
+          roundRobinBalancingPolicy: S.optional(__S(631, __c19, 23)),
+          leastconnBalancingPolicy: S.optional(__S(631, __c19, 23)),
+          localizedRoundRobinBalancingPolicy: S.optional(__S(631, __c19, 23)),
+        }),
+      ).annotate({ identifier: "PortConfig" });
+    case 25:
+      return S.Array(__S(632, __c19, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          portConfig: S.optional(__S(633, __c19, 25)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "BalancerConfig" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ManagedRepack" });
-    case 24:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AnytimeMaintenanceWindow" });
-    case 25:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
           hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
-    case 26:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          anytime: S.optional(__S(632, __c19, 24)),
-          weeklyMaintenanceWindow: S.optional(__S(633, __c19, 25)),
+          anytime: S.optional(__S(631, __c19, 23)),
+          weeklyMaintenanceWindow: S.optional(__S(636, __c19, 28)),
         }),
       ).annotate({ identifier: "MaintenanceWindow" });
-    case 27:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
@@ -16734,24 +16800,28 @@ function __c19(j: number): any {
           allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
-    case 28:
-      return S.Array(__S(635, __c19, 27));
-    case 29:
+    case 31:
+      return S.Array(__S(638, __c19, 30));
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(636, __c19, 28)).pipe(S.withDecodingDefaultKey([])),
+          slots: S.optional(__S(639, __c19, 31)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
-    case 30:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          anytime: S.optional(__S(632, __c19, 24)),
-          weeklyMaintenanceSchedule: S.optional(__S(637, __c19, 29)),
+          anytime: S.optional(__S(631, __c19, 23)),
+          weeklyMaintenanceSchedule: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "MaintenanceWindows" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16763,7 +16833,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "Resources" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16774,11 +16844,11 @@ function __c21(j: number): any {
           labels: S.optional(__S(576, __c18, 0)),
           configSpec: S.optional(__S(512, __c16, 0)),
           name: S.optional(S.String),
-          maintenanceWindow: S.optional(__S(634, __c19, 26)),
+          maintenanceWindow: S.optional(__S(637, __c19, 29)),
           securityGroupIds: S.optional(__S(544, __c17, 0)),
           deletionProtection: S.optional(S.Boolean),
           networkId: S.optional(S.String),
-          maintenanceWindows: S.optional(__S(638, __c19, 30)),
+          maintenanceWindows: S.optional(__S(641, __c20, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -16790,7 +16860,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateClusterRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16805,12 +16875,12 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "UpdateHostSpec" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(736, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          updateHostSpecs: S.optional(__S(705, __c22, 1)),
+          updateHostSpecs: S.optional(__S(737, __c23, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16822,7 +16892,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "UpdateHostsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16839,7 +16909,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteClusterRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16857,7 +16927,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteHostsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16874,7 +16944,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetClusterRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16885,7 +16955,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17018,38 +17088,38 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.String.pipe(S.withDecodingDefaultKey("")),
-          postgresqlConfig11: S.optional(__S(834, __c26, 2).pipe(T.Body("postgresqlConfig_11"))),
-          postgresqlConfig12: S.optional(__S(835, __c26, 3).pipe(T.Body("postgresqlConfig_12"))),
-          postgresqlConfig13: S.optional(__S(836, __c26, 4).pipe(T.Body("postgresqlConfig_13"))),
+          postgresqlConfig11: S.optional(__S(866, __c27, 2).pipe(T.Body("postgresqlConfig_11"))),
+          postgresqlConfig12: S.optional(__S(867, __c27, 3).pipe(T.Body("postgresqlConfig_12"))),
+          postgresqlConfig13: S.optional(__S(868, __c27, 4).pipe(T.Body("postgresqlConfig_13"))),
           postgresqlConfig131c: S.optional(
-            __S(837, __c26, 5).pipe(T.Body("postgresqlConfig_13_1c")),
+            __S(869, __c27, 5).pipe(T.Body("postgresqlConfig_13_1c")),
           ),
-          postgresqlConfig14: S.optional(__S(838, __c26, 6).pipe(T.Body("postgresqlConfig_14"))),
+          postgresqlConfig14: S.optional(__S(870, __c27, 6).pipe(T.Body("postgresqlConfig_14"))),
           postgresqlConfig141c: S.optional(
-            __S(839, __c26, 7).pipe(T.Body("postgresqlConfig_14_1c")),
+            __S(871, __c27, 7).pipe(T.Body("postgresqlConfig_14_1c")),
           ),
-          postgresqlConfig15: S.optional(__S(840, __c26, 8).pipe(T.Body("postgresqlConfig_15"))),
+          postgresqlConfig15: S.optional(__S(872, __c27, 8).pipe(T.Body("postgresqlConfig_15"))),
           postgresqlConfig151c: S.optional(
-            __S(841, __c26, 9).pipe(T.Body("postgresqlConfig_15_1c")),
+            __S(873, __c27, 9).pipe(T.Body("postgresqlConfig_15_1c")),
           ),
-          postgresqlConfig16: S.optional(__S(842, __c26, 10).pipe(T.Body("postgresqlConfig_16"))),
+          postgresqlConfig16: S.optional(__S(874, __c27, 10).pipe(T.Body("postgresqlConfig_16"))),
           postgresqlConfig161c: S.optional(
-            __S(843, __c26, 11).pipe(T.Body("postgresqlConfig_16_1c")),
+            __S(875, __c27, 11).pipe(T.Body("postgresqlConfig_16_1c")),
           ),
-          postgresqlConfig17: S.optional(__S(844, __c26, 12).pipe(T.Body("postgresqlConfig_17"))),
+          postgresqlConfig17: S.optional(__S(876, __c27, 12).pipe(T.Body("postgresqlConfig_17"))),
           postgresqlConfig171c: S.optional(
-            __S(845, __c26, 13).pipe(T.Body("postgresqlConfig_17_1c")),
+            __S(877, __c27, 13).pipe(T.Body("postgresqlConfig_17_1c")),
           ),
-          postgresqlConfig18: S.optional(__S(846, __c26, 14).pipe(T.Body("postgresqlConfig_18"))),
+          postgresqlConfig18: S.optional(__S(878, __c27, 14).pipe(T.Body("postgresqlConfig_18"))),
           postgresqlConfig181c: S.optional(
-            __S(847, __c26, 15).pipe(T.Body("postgresqlConfig_18_1c")),
+            __S(879, __c27, 15).pipe(T.Body("postgresqlConfig_18_1c")),
           ),
-          postgresqlConfig19: S.optional(__S(848, __c26, 16).pipe(T.Body("postgresqlConfig_19"))),
+          postgresqlConfig19: S.optional(__S(880, __c27, 16).pipe(T.Body("postgresqlConfig_19"))),
           postgresqlConfig191c: S.optional(
-            __S(849, __c26, 17).pipe(T.Body("postgresqlConfig_19_1c")),
+            __S(881, __c27, 17).pipe(T.Body("postgresqlConfig_19_1c")),
           ),
           poolerConfig: S.optional(__S(625, __c19, 17)),
-          resources: S.optional(__S(640, __c20, 0)),
+          resources: S.optional(__S(672, __c21, 0)),
           backupWindowStart: S.optional(__S(626, __c19, 18)),
           backupRetainPeriodDays: S.optional(S.String),
           access: S.optional(__S(627, __c19, 19)),
@@ -17057,7 +17127,8 @@ function __c26(j: number): any {
           diskSizeAutoscaling: S.optional(__S(629, __c19, 21)),
           fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(630, __c19, 22)),
-          managedRepack: S.optional(__S(631, __c19, 23)),
+          balancerConfig: S.optional(__S(634, __c19, 26)),
+          managedRepack: S.optional(__S(635, __c19, 27)),
           clientTlsMode: S.String.pipe(S.withDecodingDefaultKey("CLIENT_TLS_MODE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ClusterConfig" });
@@ -17078,24 +17149,24 @@ function __c26(j: number): any {
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           labels: __S(576, __c18, 0).pipe(S.withDecodingDefaultKey({})),
           environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
-          monitoring: __S(833, __c26, 1).pipe(S.withDecodingDefaultKey([])),
-          config: S.optional(__S(850, __c26, 18)),
+          monitoring: __S(865, __c27, 1).pipe(S.withDecodingDefaultKey([])),
+          config: S.optional(__S(882, __c27, 18)),
           networkId: S.String.pipe(S.withDecodingDefaultKey("")),
           health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
-          maintenanceWindow: S.optional(__S(634, __c19, 26)),
-          plannedOperation: S.optional(__S(851, __c26, 19)),
+          maintenanceWindow: S.optional(__S(637, __c19, 29)),
+          plannedOperation: S.optional(__S(883, __c27, 19)),
           securityGroupIds: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey([])),
           deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           hostGroupIds: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey([])),
           diskEncryptionKeyId: S.optional(S.String),
-          maintenanceWindows: S.optional(__S(638, __c19, 30)),
+          maintenanceWindows: S.optional(__S(641, __c20, 1)),
           isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17115,19 +17186,19 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(896, __c28, 0).pipe(S.withDecodingDefaultKey([])),
+          accessBindings: __S(928, __c29, 0).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(961, __c30, 1));
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17140,13 +17211,13 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          subject: S.optional(__S(928, __c29, 0)),
+          subject: S.optional(__S(960, __c30, 0)),
           celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17182,17 +17253,17 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
-      return S.Array(__S(961, __c30, 1));
+      return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(962, __c30, 2).pipe(S.withDecodingDefaultKey([])),
+          backups: __S(994, __c31, 2).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17211,17 +17282,17 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "ListClustersRequest" });
     case 1:
-      return S.Array(__S(852, __c26, 20));
+      return S.Array(__S(884, __c27, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(993, __c31, 1).pipe(S.withDecodingDefaultKey([])),
+          clusters: __S(1025, __c32, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17246,17 +17317,17 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "Service" });
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
-          resources: S.optional(__S(640, __c20, 0)),
+          resources: S.optional(__S(672, __c21, 0)),
           role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
           health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
-          services: __S(1026, __c32, 2).pipe(S.withDecodingDefaultKey([])),
+          services: __S(1058, __c33, 2).pipe(S.withDecodingDefaultKey([])),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           replicationSource: S.String.pipe(S.withDecodingDefaultKey("")),
           priority: S.optional(S.String),
@@ -17267,11 +17338,11 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "Host" });
     case 4:
-      return S.Array(__S(1027, __c32, 3));
+      return S.Array(__S(1059, __c33, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(1028, __c32, 4).pipe(S.withDecodingDefaultKey([])),
+          hosts: __S(1060, __c33, 4).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });

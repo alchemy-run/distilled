@@ -275,7 +275,7 @@ export interface MountFile {
   /** SHA-256 checksum of the file. */
   sha256Hex?: string | undefined;
   /** Size of the file in bytes -- ignored in MountBuild(). */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Unix file permission bits `st_mode`. */
   mode?: number | undefined;
 }
@@ -314,8 +314,8 @@ export type FileDescriptor =
   | (string & {});
 export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
-  len: string;
-  pos: string;
+  len: bigint;
+  pos: bigint;
   progressType: ProgressType;
   description: string;
 }
@@ -327,7 +327,7 @@ export interface TaskLogs {
   taskProgress?: TaskProgress | undefined;
   functionCallId: string;
   inputId: string;
-  timestampNs: string;
+  timestampNs: bigint;
   containerId: string;
   containerName: string;
 }
@@ -935,7 +935,7 @@ function __c12(j: number): any {
         S.Struct({
           filename: S.optional(S.String),
           sha256Hex: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MountFile" });
@@ -975,8 +975,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          len: S.String,
-          pos: S.String,
+          len: S.BigInt.pipe(T.BigIntString()),
+          pos: S.BigInt.pipe(T.BigIntString()),
           progressType: S.String,
           description: S.String,
         }),
@@ -991,7 +991,7 @@ function __c13(j: number): any {
           taskProgress: S.optional(__S(209, __c13, 1)),
           functionCallId: S.String,
           inputId: S.String,
-          timestampNs: S.String,
+          timestampNs: S.BigInt.pipe(T.BigIntString()),
           containerId: S.String,
           containerName: S.String,
         }),

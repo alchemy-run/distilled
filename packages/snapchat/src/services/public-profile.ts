@@ -550,8 +550,103 @@ export interface GetDiscoverableProfileRequest {
   min_spotlight_views?: string | undefined;
   query?: string | undefined;
 }
-export type GetDiscoverableProfileResponseBodyMap = { [key: string]: unknown | undefined };
-export type GetDiscoverableProfileResponse = GetDiscoverableProfileResponseBodyMap;
+/** Object containing URLs to various logos. */
+export interface GetDiscoverableProfileResponsePublicProfilesItemPublicProfileLogoUrls {
+  original_logo_url?: string | undefined;
+  discover_feed_logo_url?: string | undefined;
+  mega_profile_logo_url?: string | undefined;
+  manage_profile_logo_url?: string | undefined;
+}
+/** Profile metadata object */
+export interface GetDiscoverableProfileResponsePublicProfilesItemPublicProfile {
+  id?: string | undefined;
+  /** Display name of the creator. */
+  display_name?: string | undefined;
+  /** an optional description set by the creator on their profile */
+  description?: string | undefined;
+  /** an optional category set by the creator on their profile */
+  category?: string | undefined;
+  /** The subcategory the creator selected on their profile. */
+  subcategory?: string | undefined;
+  /** an optional website url provided by the creator on their profile */
+  website?: string | undefined;
+  /** Object containing URLs to various logos. */
+  logo_urls?: GetDiscoverableProfileResponsePublicProfilesItemPublicProfileLogoUrls | undefined;
+  locality?: string | undefined;
+  administrative_district_level_1?: string | undefined;
+  country?: string | undefined;
+  /** Snapchat username of the creator. */
+  snap_user_name?: string | undefined;
+  profile_tier?: string | undefined;
+  internal_profile_category?: string | undefined;
+  /** Number of subscribers the creator has. */
+  subscriber_count?: string | undefined;
+  /** [deprecated]. */
+  share_authorized_data_with_api_partners?: boolean | undefined;
+  /** Country code of the creator. */
+  l_90_country_code?: string | undefined;
+  /** UUID of the request. */
+  request_id?: unknown | undefined;
+  /** Status of the request. */
+  request_status?: unknown | undefined;
+  /** Array of public profile objects containing details of the creators. */
+  public_profiles?: unknown | undefined;
+  /** String to indicate the request status */
+  sub_request_status?: unknown | undefined;
+  /** true, if creator has opted to share their content's metrics */
+  share_insights?: unknown | undefined;
+  /** true, if creator has opted to share their expired story snaps */
+  share_expired_stories?: unknown | undefined;
+  /** an optional email provided by the creator on their profile */
+  email?: unknown | undefined;
+}
+export interface GetDiscoverableProfileResponsePublicProfilesItem {
+  /** String to indicate the request status */
+  sub_request_status?: string | undefined;
+  /** Profile metadata object */
+  public_profile?: GetDiscoverableProfileResponsePublicProfilesItemPublicProfile | undefined;
+  /** Error reason string if sub_request_status is ERROR or Partial */
+  sub_request_error_reason?: unknown | undefined;
+}
+/** Array of public profile objects containing details of the creators. */
+export type GetDiscoverableProfileResponsePublicProfilesList =
+  Array<GetDiscoverableProfileResponsePublicProfilesItem>;
+export interface GetDiscoverableProfileResponse {
+  /** UUID of the request. */
+  request_id?: string | undefined;
+  /** Status of the request. */
+  request_status?: string | undefined;
+  /** Array of public profile objects containing details of the creators. */
+  public_profiles?: GetDiscoverableProfileResponsePublicProfilesList | undefined;
+  /** String to indicate the request status */
+  sub_request_status?: unknown | undefined;
+  /** Display name of the creator. */
+  display_name?: unknown | undefined;
+  /** The subcategory the creator selected on their profile. */
+  subcategory?: unknown | undefined;
+  /** Object containing URLs to various logos. */
+  logo_urls?: unknown | undefined;
+  /** Country code of the creator. */
+  l_90_country_code?: unknown | undefined;
+  /** Snapchat username of the creator. */
+  snap_user_name?: unknown | undefined;
+  /** Number of subscribers the creator has. */
+  subscriber_count?: unknown | undefined;
+  /** [deprecated]. */
+  share_authorized_data_with_api_partners?: unknown | undefined;
+  /** true, if creator has opted to share their content's metrics */
+  share_insights?: unknown | undefined;
+  /** true, if creator has opted to share their expired story snaps */
+  share_expired_stories?: unknown | undefined;
+  /** an optional description set by the creator on their profile */
+  description?: unknown | undefined;
+  /** an optional category set by the creator on their profile */
+  category?: unknown | undefined;
+  /** an optional email provided by the creator on their profile */
+  email?: unknown | undefined;
+  /** an optional website url provided by the creator on their profile */
+  website?: unknown | undefined;
+}
 export interface GetDiscoverableProfileBySnapIdRequest {
   snap_id: string;
 }
@@ -1738,16 +1833,12 @@ export interface SearchForProfilesRequest {
   category?: string | undefined;
   /** The profile tier; one of TIER_PUBLIC or TIER_PUBLIC_OFFICIAL */
   tier?: string | undefined;
-  /** Boolean whether to include standard tier public profiles */
+  /** Boolean whether to include standard tier public profiles. When true, only exact Snap user name matches are returned */
   include_standard?: string | undefined;
 }
 /** Object containing URLs to various logos. */
-export interface SearchForProfilesResponsePublicProfilesItemPublicProfileLogoUrls {
-  original_logo_url?: string | undefined;
-  discover_feed_logo_url?: string | undefined;
-  mega_profile_logo_url?: string | undefined;
-  manage_profile_logo_url?: string | undefined;
-}
+export type SearchForProfilesResponsePublicProfilesItemPublicProfileLogoUrls =
+  GetDiscoverableProfileResponsePublicProfilesItemPublicProfileLogoUrls;
 /** Profile metadata object */
 export interface SearchForProfilesResponsePublicProfilesItemPublicProfile {
   id?: string | undefined;
@@ -1764,7 +1855,7 @@ export interface SearchForProfilesResponsePublicProfilesItemPublicProfile {
   /** an optional website url provided by the creator on their profile */
   website?: string | undefined;
   /** Object containing URLs to various logos. */
-  logo_urls?: SearchForProfilesResponsePublicProfilesItemPublicProfileLogoUrls | undefined;
+  logo_urls?: GetDiscoverableProfileResponsePublicProfilesItemPublicProfileLogoUrls | undefined;
   address_line_1?: string | undefined;
   locality?: string | undefined;
   administrative_district_level_1?: string | undefined;
@@ -1916,8 +2007,8 @@ export const claimMediaBySnapReference: API.OperationMethod<
   ClaimMediaBySnapReferenceError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ClaimMediaBySnapReferenceRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<ClaimMediaBySnapReferenceResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ClaimMediaBySnapReferenceRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<ClaimMediaBySnapReferenceResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2115,7 +2206,7 @@ export const getDiscoverableProfile: API.OperationMethod<
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetDiscoverableProfileRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetDiscoverableProfileResponse>,
+  output: __S(148, __c9, 4) as any as S.Schema<GetDiscoverableProfileResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2240,8 +2331,8 @@ export const getProfileIdByAuthToken: API.OperationMethod<
   GetProfileIdByAuthTokenError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetProfileIdByAuthTokenRequest>,
-  output: __S(322, __c20, 2) as any as S.Schema<GetProfileIdByAuthTokenResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetProfileIdByAuthTokenRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<GetProfileIdByAuthTokenResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2258,8 +2349,8 @@ export const getProfilesByOrganizationId: API.OperationMethod<
   GetProfilesByOrganizationIdError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetProfilesByOrganizationIdRequest>,
-  output: __S(340, __c21, 4) as any as S.Schema<GetProfilesByOrganizationIdResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetProfilesByOrganizationIdRequest>,
+  output: __S(324, __c20, 4) as any as S.Schema<GetProfilesByOrganizationIdResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2276,8 +2367,8 @@ export const getProfileStats: API.OperationMethod<
   GetProfileStatsError,
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetProfileStatsRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetProfileStatsResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetProfileStatsRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<GetProfileStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2313,7 +2404,7 @@ export const getSavedStoryStats: API.OperationMethod<
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<GetSavedStoryStatsRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetSavedStoryStatsResponse>,
+  output: __S(353, __c22, 1) as any as S.Schema<GetSavedStoryStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2421,7 +2512,7 @@ export const getSpotlightStats: API.OperationMethod<
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<GetSpotlightStatsRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetSpotlightStatsResponse>,
+  output: __S(353, __c22, 1) as any as S.Schema<GetSpotlightStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2457,7 +2548,7 @@ export const getStoryStats: API.OperationMethod<
   SnapchatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c34, 0) as any as S.Schema<GetStoryStatsRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetStoryStatsResponse>,
+  output: __S(353, __c22, 1) as any as S.Schema<GetStoryStatsResponse>,
   errors: [],
   serviceErrors: SnapchatServiceErrors,
   protocol: SnapchatPublicProfileProtocol,
@@ -2557,7 +2648,7 @@ export const listGroupConversationMessages: API.OperationMethod<
 }));
 
 export type ListPermissionsGrantedByCreatorError = SnapchatOpError;
-/** List permissions granted by Creator This endpoint may not return the permissions that currently apply to a partnership, and can return an empty result for an approved partnership. Use List Creator partnerships instead. This endpoint allows you to list the permissions granted by a Creator that has agreed to a collaboration, this is a Creator with the role_status: APPROVED. */
+/** List permissions granted by Creator > Warning: This endpoint may not return the permissions that currently apply to a partnership, and can return an empty result for an approved partnership. Use List Creator partnerships instead. This endpoint allows you to list the permissions granted by a Creator that has agreed to a collaboration, this is a Creator with the role_status: APPROVED. */
 export const listPermissionsGrantedByCreator: API.OperationMethod<
   ListPermissionsGrantedByCreatorRequest,
   ListPermissionsGrantedByCreatorResponse,
@@ -2665,7 +2756,7 @@ export const postStory: API.OperationMethod<
 }));
 
 export type SearchForProfilesError = SnapchatOpError;
-/** Search For Profiles This endpoint returns a list of public profiles that match the search criteria. */
+/** Search For Profiles This endpoint returns a list of public profiles that match the search criteria. > Caution: query is a text search, not an exact username lookup. By default the endpoint returns the profiles that rank highest for the query, so if the profile you want is not found, the response can contain a different profile with a similar name instead of an empty result. To look up a specific Creator, set include_standard=true, which returns only profiles whose Snap user name exactly matches query and also includes standard tier profiles. Either way, confirm that snap_user_name in the response equals the username you searched for before you use the profile. */
 export const searchForProfiles: API.OperationMethod<
   SearchForProfilesRequest,
   SearchForProfilesResponse,
@@ -2683,7 +2774,7 @@ export const searchForProfiles: API.OperationMethod<
 }));
 
 export type SendGroupConversationMessageError = SnapchatOpError;
-/** Send Collaboration Message A brand profile can send a message to a creator to invite them for collaboration. Prerequisite: A Conversation Id is required to send a message. Call Get Conversation Id before sending a message. */
+/** Send Collaboration Message A brand profile can send a message to a creator to invite them for collaboration. > Note: Prerequisite: A Conversation Id is required to send a message. Call Get Conversation Id before sending a message. */
 export const sendGroupConversationMessage: API.OperationMethod<
   SendGroupConversationMessageRequest,
   SendGroupConversationMessageResponse,
@@ -2997,15 +3088,80 @@ function __c9(j: number): any {
           T.Http({ method: "GET", uri: "/public/v1/public_profiles/{profile_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetDiscoverableProfileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          display_name: S.optional(S.String),
+          description: S.optional(S.String),
+          category: S.optional(S.String),
+          subcategory: S.optional(S.String),
+          website: S.optional(S.String),
+          logo_urls: S.optional(__S(160, __c10, 0)),
+          locality: S.optional(S.String),
+          administrative_district_level_1: S.optional(S.String),
+          country: S.optional(S.String),
+          snap_user_name: S.optional(S.String),
+          profile_tier: S.optional(S.String),
+          internal_profile_category: S.optional(S.String),
+          subscriber_count: S.optional(S.String),
+          share_authorized_data_with_api_partners: S.optional(S.Boolean),
+          l_90_country_code: S.optional(S.String),
+          request_id: S.optional(S.Unknown),
+          request_status: S.optional(S.Unknown),
+          public_profiles: S.optional(S.Unknown),
+          sub_request_status: S.optional(S.Unknown),
+          share_insights: S.optional(S.Unknown),
+          share_expired_stories: S.optional(S.Unknown),
+          email: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetDiscoverableProfileResponsePublicProfilesItemPublicProfile" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sub_request_status: S.optional(S.String),
+          public_profile: S.optional(__S(145, __c9, 1)),
+          sub_request_error_reason: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetDiscoverableProfileResponsePublicProfilesItem" });
+    case 3:
+      return S.Array(__S(146, __c9, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          request_id: S.optional(S.String),
+          request_status: S.optional(S.String),
+          public_profiles: S.optional(__S(147, __c9, 3)),
+          sub_request_status: S.optional(S.Unknown),
+          display_name: S.optional(S.Unknown),
+          subcategory: S.optional(S.Unknown),
+          logo_urls: S.optional(S.Unknown),
+          l_90_country_code: S.optional(S.Unknown),
+          snap_user_name: S.optional(S.Unknown),
+          subscriber_count: S.optional(S.Unknown),
+          share_authorized_data_with_api_partners: S.optional(S.Unknown),
+          share_insights: S.optional(S.Unknown),
+          share_expired_stories: S.optional(S.Unknown),
+          description: S.optional(S.Unknown),
+          category: S.optional(S.Unknown),
+          email: S.optional(S.Unknown),
+          website: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetDiscoverableProfileResponse" });
   }
 }
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() => __S(160, __c10, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetDiscoverableProfileResponse",
+      return S.suspend(() =>
+        S.Struct({
+          original_logo_url: S.optional(S.String),
+          discover_feed_logo_url: S.optional(S.String),
+          mega_profile_logo_url: S.optional(S.String),
+          manage_profile_logo_url: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GetDiscoverableProfileResponsePublicProfilesItemPublicProfileLogoUrls",
       });
   }
 }
@@ -3221,7 +3377,7 @@ function __c17(j: number): any {
           description: S.optional(S.String),
           category: S.optional(S.String),
           subcategory: S.optional(S.String),
-          logo_urls: S.optional(__S(288, __c18, 0)),
+          logo_urls: S.optional(__S(160, __c10, 0)),
           l_90_country_code: S.optional(S.String),
           snap_user_name: S.optional(S.String),
           share_authorized_data_with_api_partners: S.optional(S.Boolean),
@@ -3272,19 +3428,6 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          original_logo_url: S.optional(S.String),
-          discover_feed_logo_url: S.optional(S.String),
-          mega_profile_logo_url: S.optional(S.String),
-          manage_profile_logo_url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProfileResponsePublicProfilesItemPublicProfileLogoUrls" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3305,7 +3448,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ClaimMediaBySnapReferenceResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3321,7 +3464,7 @@ function __c20(j: number): any {
           display_name: S.optional(S.String),
           category: S.optional(S.String),
           subcategory: S.optional(S.String),
-          logo_urls: S.optional(__S(288, __c18, 0)),
+          logo_urls: S.optional(__S(160, __c10, 0)),
           snap_user_name: S.optional(S.String),
           profile_type: S.optional(S.String),
           profile_tier: S.optional(S.String),
@@ -3349,7 +3492,7 @@ function __c20(j: number): any {
         S.Struct({
           request_id: S.optional(S.String),
           request_status: S.optional(S.String),
-          public_profile: S.optional(__S(321, __c20, 1)),
+          public_profile: S.optional(__S(305, __c19, 1)),
           public_profiles: S.optional(S.Unknown),
           paging: S.optional(S.Unknown),
           debug_message: S.optional(S.Unknown),
@@ -3359,7 +3502,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetProfileIdByAuthTokenResponse" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3382,7 +3525,7 @@ function __c21(j: number): any {
           organization_id: S.optional(S.String),
           display_name: S.optional(S.String),
           description: S.optional(S.String),
-          logo_urls: S.optional(__S(288, __c18, 0)),
+          logo_urls: S.optional(__S(160, __c10, 0)),
           locality: S.optional(S.String),
           administrative_district_level_1: S.optional(S.String),
           country: S.optional(S.String),
@@ -3413,18 +3556,18 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sub_request_status: S.optional(S.String),
-          public_profile: S.optional(__S(337, __c21, 1)),
+          public_profile: S.optional(__S(321, __c20, 1)),
           sub_request_error_reason: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GetProfilesByOrganizationIdResponsePublicProfilesItem" });
     case 3:
-      return S.Array(__S(338, __c21, 2));
+      return S.Array(__S(322, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           request_id: S.optional(S.String),
           request_status: S.optional(S.String),
-          public_profiles: S.optional(__S(339, __c21, 3)),
+          public_profiles: S.optional(__S(323, __c20, 3)),
           paging: S.optional(__S(80, __c5, 0)),
           debug_message: S.optional(S.Unknown),
           display_message: S.optional(S.Unknown),
@@ -3433,7 +3576,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetProfilesByOrganizationIdResponse" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3443,6 +3586,16 @@ function __c22(j: number): any {
           T.Http({ method: "GET", uri: "/v1/public_profiles/{profile_id}/stats", code: 200 }),
         ),
       ).annotate({ identifier: "GetProfileStatsRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() => __S(352, __c22, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetProfileStatsResponse",
+      });
   }
 }
 function __c23(j: number): any {
@@ -4338,7 +4491,7 @@ function __c48(j: number): any {
           subcategory: S.optional(S.String),
           email: S.optional(S.String),
           website: S.optional(S.String),
-          logo_urls: S.optional(__S(288, __c18, 0)),
+          logo_urls: S.optional(__S(160, __c10, 0)),
           address_line_1: S.optional(S.String),
           locality: S.optional(S.String),
           administrative_district_level_1: S.optional(S.String),

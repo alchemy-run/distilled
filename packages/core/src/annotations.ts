@@ -52,3 +52,30 @@ export const resolveNode = (ast: AST.AST): AST.AST => {
   }
   return ast;
 };
+
+/**
+ * Whether `test` holds for `root` or a type a value of it can reach:
+ * members, map values, list elements and union arms.
+ */
+export const someBelow = (root: AST.AST, test: (ast: AST.AST) => boolean): boolean => {
+  const seen = new Set<AST.AST>();
+  const visit = (n: AST.AST): boolean => {
+    if (test(n)) return true;
+    const node = resolveNode(n);
+    if (seen.has(node)) return false;
+    seen.add(node);
+    switch (node._tag) {
+      case "Union":
+        return node.types.some(visit);
+      case "Arrays":
+        return [...(node.elements ?? []), ...(node.rest ?? [])].some(visit);
+      case "Objects":
+        return [...(node.propertySignatures ?? []), ...(node.indexSignatures ?? [])].some((m) =>
+          visit(m.type),
+        );
+      default:
+        return false;
+    }
+  };
+  return visit(root);
+};

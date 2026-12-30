@@ -509,6 +509,7 @@ const pascal = (segment: string): string =>
  *   POST /v2/post/publish/content/init/        -> initContentPublish
  *   POST /v2/post/publish/status/fetch/        -> fetchPublishStatus
  *   POST /v2/post/publish/cancel/              -> cancelPublish
+ *   GET  /v2/post/publish/collab/post_list/    -> listCollabPosts
  *   GET  /v2/discovery/cml/trending_list/      -> getTrendingMusicList
  *   GET  /v2/user/info/                        -> getUserInfo
  *   POST /v2/video/list/                       -> listVideos
@@ -527,6 +528,15 @@ const operationIdFor = (method: string, urlPath: string): string => {
   // OAuth endpoints
   if (key === "oauth/token") return "createOAuthToken";
   if (key === "oauth/revoke") return "revokeOAuthToken";
+
+  // Collab endpoints, named after their documentation pages
+  if (key === "post/publish/collab/initiation_eligibility") return "checkCollabEligibility";
+  if (key === "post/publish/check_username") return "checkInviteeUsername";
+  if (key === "collab/invitation/status/get") return "getCollabInvitationStatus";
+  if (key === "post/publish/collab/post_list") return "listCollabPosts";
+  if (key === "post/publish/collab/post_list/leave") return "leaveCollaboration";
+  if (key === "post/publish/collab/invitation") return "listPendingCollabInvitations";
+  if (key === "post/publish/collab/invitation/respond") return "respondToCollabInvitation";
 
   // Content Posting endpoints
   if (segs[0] === "post" && segs[1] === "publish") {

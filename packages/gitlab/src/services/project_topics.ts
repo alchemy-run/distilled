@@ -142,7 +142,7 @@ export const deleteTopic: API.OperationMethod<
 }));
 
 export type GetTopicError = GitLabOpError;
-/** Retrieve a topic Retrieves a specified project topic. */
+/** Retrieve a topic Retrieves a specified project topic. If the `project_topics_require_authentication` setting is enabled, this endpoint requires authentication. */
 export const getTopic: API.OperationMethod<
   GetTopicRequest,
   APIEntitiesProjectsTopic,
@@ -160,7 +160,7 @@ export const getTopic: API.OperationMethod<
 }));
 
 export type GetTopicsError = GitLabOpError;
-/** List all topics Lists all project topics sorted by the number of associated projects. */
+/** List all topics Lists all project topics sorted by the number of associated projects. If the `project_topics_require_authentication` setting is enabled, this endpoint requires authentication. */
 export const getTopics: API.PaginatedOperationMethod<
   GetTopicsRequest,
   GetTopicsResponse,

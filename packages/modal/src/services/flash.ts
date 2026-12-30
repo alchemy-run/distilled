@@ -26,6 +26,7 @@ const TELEMETRY = {
 
 export interface FlashContainerDeregisterRequest {
   serviceName?: string | undefined;
+  isFinalDeregistration?: boolean | undefined;
 }
 export interface FlashContainerDeregisterResponse {}
 export interface FlashSetTargetSlotsMetricsRequest {
@@ -53,9 +54,11 @@ export interface RegisterFlashContainerRequest {
   weight?: number | undefined;
   host?: string | undefined;
   port?: number | undefined;
+  isInitialRegistration?: boolean | undefined;
 }
 export interface RegisterFlashContainerResponse {
   url: string;
+  spannerRegisterSuccess: boolean;
 }
 export type FlashContainerDeregisterError = ModalOpError;
 /** Modal Flash (experimental) */
@@ -133,6 +136,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceName: S.optional(S.String),
+          isFinalDeregistration: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -210,6 +214,7 @@ function __c4(j: number): any {
           weight: S.optional(S.Number),
           host: S.optional(S.String),
           port: S.optional(S.Number),
+          isInitialRegistration: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -222,6 +227,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String,
+          spannerRegisterSuccess: S.Boolean,
         }),
       ).annotate({ identifier: "RegisterFlashContainerResponse" });
   }

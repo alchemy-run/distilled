@@ -1,0 +1,65 @@
+{
+  "description": "Two fields openapi.json gets wrong in the origin settings. GET /zones/{zone_id}/settings/origin_tls_compliance_modes answers with `id: \"origin_tls_cmpl\"`; the spec allows only `origin_tls_compliance_modes`. GET /zones/{zone_id}/settings/origin_h2_max_streams answers with `editable`, which the spec's response leaves out. Both seen live on 3 Free zones on 2026-12-29: `{\"editable\":true,\"id\":\"origin_tls_cmpl\",\"value\":[]}` and `{\"editable\":true,\"id\":\"origin_h2_max_streams\",\"value\":100}`. The PATCH, PUT and DELETE responses use the same schemas and were not called.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#GetOriginTlsComplianceModeResponseId/members/ORIGIN_TLS_CMPL",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "origin_tls_cmpl"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#EditOriginTlsComplianceModeResponseId/members/ORIGIN_TLS_CMPL",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "origin_tls_cmpl"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#UpdateOriginTlsComplianceModeResponseId/members/ORIGIN_TLS_CMPL",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "origin_tls_cmpl"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#DeleteOriginTlsComplianceModeResponseId/members/ORIGIN_TLS_CMPL",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "origin_tls_cmpl"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#GetOriginH2MaxStreamResponse/members/editable",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether the setting is editable."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#EditOriginH2MaxStreamResponse/members/editable",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether the setting is editable."
+        }
+      }
+    }
+  ]
+}

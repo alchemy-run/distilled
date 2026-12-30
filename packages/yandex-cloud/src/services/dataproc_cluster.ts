@@ -61,7 +61,7 @@ export type InitializationActionList = Array<InitializationAction>;
 export interface HadoopConfig {
   /** Set of services used in the cluster (if empty, the default set is used). */
   services?: HadoopConfigServiceList | undefined;
-  /** Properties set for all hosts in `*-site.xml` configurations. The key should indicate the service and the property. For example, use the key 'hdfs:dfs.replication' to set the `dfs.replication` property in the file `/etc/hadoop/conf/hdfs-site.xml`. */
+  /** Properties set for all hosts in `*-site.xml` configurations. The key should indicate the service and the property. For example, use the key 'hdfs:dfs.replication' to set the `dfs.replication` property in the file `/etc/hadoop/conf/hdfs-site.xml`. Logs are delivered to Monium in the cluster folder. Set `dataproc:disable_logging` to `true` to disable delivery. Set `dataproc:logging_min_level` to `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, or `FATAL` to choose the minimum severity to deliver. The default is `TRACE`. */
   properties?: StringMap | undefined;
   /** List of public SSH keys to access to cluster hosts. */
   sshPublicKeys?: StringList | undefined;
@@ -150,7 +150,7 @@ export interface CreateClusterRequest {
   securityGroupIds?: StringList | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
-  /** ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service */
+  /** Deprecated. Accepted for compatibility with existing clients and ignored. */
   logGroupId?: string | undefined;
   /** Environment of the cluster */
   environment?: ClusterEnvironment | undefined;
@@ -278,7 +278,7 @@ export interface GetClusterResponse {
   hostGroupIds: StringList;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection: boolean;
-  /** ID of the cloud logging log group to write logs. If not set, default log group for the folder will be used. To prevent logs from being sent to the cloud set cluster property dataproc:disable_cloud_logging = true */
+  /** Deprecated. Always empty. */
   logGroupId: string;
   /** Environment of the cluster */
   environment: ClusterEnvironment;
@@ -361,7 +361,7 @@ export interface Cluster {
   hostGroupIds: StringList;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection: boolean;
-  /** ID of the cloud logging log group to write logs. If not set, default log group for the folder will be used. To prevent logs from being sent to the cloud set cluster property dataproc:disable_cloud_logging = true */
+  /** Deprecated. Always empty. */
   logGroupId: string;
   /** Environment of the cluster */
   environment: ClusterEnvironment;
@@ -446,7 +446,9 @@ export interface ListUILinksRequest {
   clusterId: string;
 }
 export interface UILink {
+  /** Name of the web interface. */
   name: string;
+  /** URL of the web interface. */
   url: string;
 }
 export type UILinkList = Array<UILink>;
@@ -568,6 +570,7 @@ export interface UpdateAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+/** Configuration changes for an existing subcluster. (-- api-linter: yc::1704::file-separation=disabled --) */
 export interface UpdateSubclusterConfigSpec {
   /** ID of the subcluster to update. To get the subcluster ID make a [SubclusterService.List] request. */
   id?: string | undefined;
@@ -612,7 +615,7 @@ export interface UpdateClusterRequest {
   securityGroupIds?: StringList | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
-  /** ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service */
+  /** Deprecated. Accepted for compatibility with existing clients and ignored. */
   logGroupId?: string | undefined;
   /** ID of the new service account to be used by the Instance Groups service. */
   autoscalingServiceAccountId?: string | undefined;

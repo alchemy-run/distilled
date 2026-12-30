@@ -384,6 +384,8 @@ export interface RedisConfig {
   setMaxListpackValue?: string | undefined;
   /** Controls max value size in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist. */
   zsetMaxListpackValue?: string | undefined;
+  /** Prefer forkless RDB saves and full replication syncs when eligible (Valkey 9.2+). Disabled by default. Enabling reserves four additional bytes per key. Changing this setting requires a restart. */
+  preferForkless?: boolean | undefined;
 }
 export interface DiskSizeAutoscaling {
   /** Amount of used storage for automatic disk scaling in the maintenance window, 0 means disabled, in percent. */
@@ -434,9 +436,9 @@ export interface ShardAutoscalingThreshold {
 export interface ShardAutoscalingSettings {
   /** Whether shard autoscaling is enabled for the cluster. When enabled, at least one of the thresholds must have a non-zero [ShardAutoscalingThreshold.up_threshold]. */
   enabled?: boolean | undefined;
-  /** Minimum number of shards the cluster can scale down to. */
+  /** Minimum number of shards the cluster can scale down to. Zero means unspecified; the API requires a positive value when autoscaling is enabled. */
   minShards?: string | undefined;
-  /** Maximum number of shards the cluster can scale up to. Must be greater than or equal to [min_shards] and must not exceed the maximum number of shards allowed for the cluster. */
+  /** Maximum number of shards the cluster can scale up to. Must be greater than or equal to [min_shards] and must not exceed the maximum number of shards allowed for the cluster. Zero means unspecified; the API requires a positive value when autoscaling is enabled. */
   maxShards?: string | undefined;
   /** CPU utilization threshold. */
   cpuThreshold?: ShardAutoscalingThreshold | undefined;
@@ -871,7 +873,7 @@ export interface GetClusterResponse {
   status: ClusterStatus;
   /** Valkey cluster mode on/off. */
   sharded: boolean;
-  /** Maintenance window for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Planned maintenance operation to be started for the cluster within the nearest [maintenance_window]. */
   plannedOperation?: MaintenanceOperation | undefined;
@@ -1009,7 +1011,7 @@ export interface Cluster {
   status: ClusterStatus;
   /** Valkey cluster mode on/off. */
   sharded: boolean;
-  /** Maintenance window for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Planned maintenance operation to be started for the cluster within the nearest [maintenance_window]. */
   plannedOperation?: MaintenanceOperation | undefined;
@@ -3041,6 +3043,7 @@ function __c32(j: number): any {
           setMaxListpackEntries: S.optional(S.String),
           setMaxListpackValue: S.optional(S.String),
           zsetMaxListpackValue: S.optional(S.String),
+          preferForkless: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RedisConfig" });
     case 6:

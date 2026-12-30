@@ -28,6 +28,8 @@ export interface CreateIntegrationsJiraForgeUserDelegationRequest {
   account_id: string | null;
   /** Jira site (cloud) id the delegation is scoped to */
   cloud_id: string | null;
+  /** Forge app id (ARI) the delegation is scoped to. Must be a configured Forge app id. */
+  app_id?: string | null | undefined;
 }
 export interface APIEntitiesBasicSuccess {
   /** Whether the request succeeded. */
@@ -59,6 +61,7 @@ function __c0(j: number): any {
         S.Struct({
           account_id: S.NullOr(S.String),
           cloud_id: S.NullOr(S.String),
+          app_id: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",

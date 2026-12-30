@@ -8115,10 +8115,6 @@ export interface GitHubRepositoryMetadata {
 }
 
 export interface GitHubRepositoryMutation {
-  readonly configureEAS: FieldWithArgs<
-    BackgroundJobReceipt,
-    { readonly githubRepositoryId: string }
-  >;
   readonly createGitHubRepository: FieldWithArgs<
     GitHubRepository,
     { readonly githubRepositoryData: CreateGitHubRepositoryInput }
@@ -21556,12 +21552,6 @@ const GitHubRepositoryMetadataFields: TypeMeta["fields"] = {
 };
 
 const GitHubRepositoryMutationFields: TypeMeta["fields"] = {
-  configureEAS: objectField(
-    "configureEAS",
-    BackgroundJobReceipt,
-    { githubRepositoryId: "ID!" },
-    "BackgroundJobReceipt!",
-  ),
   createGitHubRepository: objectField(
     "createGitHubRepository",
     GitHubRepository,

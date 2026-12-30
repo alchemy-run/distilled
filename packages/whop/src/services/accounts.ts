@@ -2270,6 +2270,8 @@ export interface GetAccountPreferencesResponse {
   ads_triple_whale_integration: GetAccountPreferencesResponseAdsTripleWhaleIntegration;
   /** The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication. */
   affiliate_program: AccountAffiliateProgram;
+  /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. */
+  allow_disabled_card_brands_on_rebills: boolean;
   /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale. */
   apple_iap_fee_payer: GetAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
@@ -4117,6 +4119,8 @@ export interface UpdateAccountPreferencesRequest {
     | undefined;
   /** The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key. */
   affiliate_program?: UpdateAccountPreferencesRequestAffiliateProgram | undefined;
+  /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key. */
+  allow_disabled_card_brands_on_rebills?: boolean | undefined;
   /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key. */
   apple_iap_fee_payer?: UpdateAccountPreferencesRequestAppleIapFeePayer | (string & {}) | undefined;
   /** Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key. */
@@ -4379,6 +4383,8 @@ export interface UpdateAccountPreferencesResponse {
   ads_triple_whale_integration: UpdateAccountPreferencesResponseAdsTripleWhaleIntegration;
   /** The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication. */
   affiliate_program: AccountAffiliateProgram;
+  /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. */
+  allow_disabled_card_brands_on_rebills: boolean;
   /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale. */
   apple_iap_fee_payer: UpdateAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
@@ -4843,7 +4849,7 @@ export type UpdateAccountPreferencesError =
   | NotFound
   | Conflict
   | WhopOpError;
-/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
+/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
 export const updateAccountPreferences: API.OperationMethod<
   UpdateAccountPreferencesRequest,
   UpdateAccountPreferencesResponse,
@@ -5202,6 +5208,7 @@ function __c5(j: number): any {
           ads_scheduling_timezone: S.String,
           ads_triple_whale_integration: __S(165, __c5, 5),
           affiliate_program: __S(1058, __c33, 2),
+          allow_disabled_card_brands_on_rebills: S.Boolean,
           apple_iap_fee_payer: S.String,
           cancellation_emails: S.Boolean,
           card_application_image_account_id: S.NullOr(S.String),
@@ -5888,6 +5895,7 @@ function __c17(j: number): any {
           ads_scheduling_timezone: S.optional(S.String),
           ads_triple_whale_integration: S.optional(__S(548, __c17, 4)),
           affiliate_program: S.optional(__S(551, __c17, 7)),
+          allow_disabled_card_brands_on_rebills: S.optional(S.Boolean),
           apple_iap_fee_payer: S.optional(S.String),
           cancellation_emails: S.optional(S.Boolean),
           card_application_image: S.optional(S.NullOr(__S(552, __c17, 8))),

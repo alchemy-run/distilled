@@ -210,6 +210,14 @@ export type CiliumRoutingMode = "ROUTING_MODE_UNSPECIFIED" | "TUNNEL" | (string 
 export interface Cilium {
   routingMode?: CiliumRoutingMode | undefined;
 }
+/** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+export type NativeNetworking = AnytimeMaintenanceWindow;
+/** Managed Calico CNI. */
+export type Calico = AnytimeMaintenanceWindow;
+/** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+export type ManageNetworkRoutes = AnytimeMaintenanceWindow;
+/** Bring-your-own CNI - service does not manage VPC routes. */
+export type UnmanagedNetworking = AnytimeMaintenanceWindow;
 export interface WorkloadIdentityFederationSpec {
   /** Identifies whether Workload Identity Federation is enabled. */
   enabled?: boolean | undefined;
@@ -241,6 +249,14 @@ export interface CreateClusterRequest {
   /** KMS provider configuration. */
   kmsProvider?: KMSProvider | undefined;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederationSpec | undefined;
 }
 export type DocumentList = Array<unknown>;
@@ -465,6 +481,14 @@ export interface GetClusterResponse {
   /** Log group where cluster stores cluster system logs, like audit, events, or controlplane logs. */
   logGroupId: string;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   scheduledMaintenance?: ScheduledMaintenance | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederation | undefined;
 }
@@ -546,6 +570,14 @@ export interface Cluster {
   /** Log group where cluster stores cluster system logs, like audit, events, or controlplane logs. */
   logGroupId: string;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   scheduledMaintenance?: ScheduledMaintenance | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederation | undefined;
 }
@@ -1512,6 +1544,10 @@ function __c0(j: number): any {
           networkPolicy: S.optional(__S(131, __c4, 3)),
           kmsProvider: S.optional(__S(96, __c3, 0)),
           cilium: S.optional(__S(97, __c3, 1)),
+          nativeNetworking: S.optional(__S(161, __c5, 1)),
+          calico: S.optional(__S(161, __c5, 1)),
+          manageNetworkRoutes: S.optional(__S(161, __c5, 1)),
+          unmanagedNetworking: S.optional(__S(161, __c5, 1)),
           workloadIdentityFederation: S.optional(__S(69, __c2, 5)),
         }).pipe(
           T.Http({
@@ -1959,6 +1995,10 @@ function __c12(j: number): any {
           kmsProvider: S.optional(__S(96, __c3, 0)),
           logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
           cilium: S.optional(__S(97, __c3, 1)),
+          nativeNetworking: S.optional(__S(161, __c5, 1)),
+          calico: S.optional(__S(161, __c5, 1)),
+          manageNetworkRoutes: S.optional(__S(161, __c5, 1)),
+          unmanagedNetworking: S.optional(__S(161, __c5, 1)),
           scheduledMaintenance: S.optional(__S(393, __c12, 9)),
           workloadIdentityFederation: S.optional(__S(394, __c12, 10)),
         }),

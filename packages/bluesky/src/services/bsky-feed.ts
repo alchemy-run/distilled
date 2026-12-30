@@ -491,6 +491,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -535,6 +536,7 @@ export interface ActorProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;
@@ -821,7 +823,7 @@ export interface PostView {
   repostCount?: number | undefined;
   likeCount?: number | undefined;
   quoteCount?: number | undefined;
-  /** Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. Counts less than 100 are omitted. */
+  /** Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. */
   viewCount?: number | undefined;
   indexedAt: string;
   /** Present if the post has been edited. Timestamp when the version of the post in this view was indexed. indexedAt is unchanged by edits. */
@@ -1170,6 +1172,8 @@ export type SearchPostsV2RequestUrlsList = Array<string>;
 export type SearchPostsV2RequestEmbeddedAtUrisList = Array<string>;
 /** Include posts tagged with any of these hashtags. Do not include the hash (#) prefix. */
 export type SearchPostsV2RequestHashtagsList = Array<string>;
+/** Include posts whose declared topic matches any of these values. */
+export type SearchPostsV2RequestTopicsList = Array<string>;
 /** Exclude posts by any of these authors. Handles are resolved to DIDs before searching. */
 export type SearchPostsV2RequestExcludeAuthorsList = Array<string>;
 /** Exclude posts that mention any of these accounts. Handles are resolved to DIDs before searching. */
@@ -1207,6 +1211,8 @@ export interface SearchPostsV2Request {
   embeddedAtUris?: SearchPostsV2RequestEmbeddedAtUrisList | undefined;
   /** Include posts tagged with any of these hashtags. Do not include the hash (#) prefix. */
   hashtags?: SearchPostsV2RequestHashtagsList | undefined;
+  /** Include posts whose declared topic matches any of these values. */
+  topics?: SearchPostsV2RequestTopicsList | undefined;
   /** Exclude posts by any of these authors. Handles are resolved to DIDs before searching. */
   excludeAuthors?: SearchPostsV2RequestExcludeAuthorsList | undefined;
   /** Exclude posts that mention any of these accounts. Handles are resolved to DIDs before searching. */
@@ -1262,6 +1268,25 @@ export interface SearchPostsV2Response {
   /** Query languages detected for CJK, Thai, or Arabic text. Empty or omitted for other scripts. */
   detectedQueryLanguages?: SearchPostsV2ResponseDetectedQueryLanguagesList | undefined;
 }
+export interface SearchTopicsRequest {
+  /** Search query prefix. If omitted, returns active topics. */
+  q?: string | undefined;
+  limit?: number | undefined;
+  /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
+  atprotoProxy?: string | undefined;
+}
+export interface SearchTopicsTopicView {
+  /** The display value of the topic. */
+  value: string;
+  /** The total number of indexed posts that declared this topic. */
+  postCount: number;
+  /** The number of posts that declared this topic within the recent count window. */
+  postCountWindow: number;
+}
+export type SearchTopicsResponseTopicsList = Array<SearchTopicsTopicView>;
+export interface SearchTopicsResponse {
+  topics: SearchTopicsResponseTopicsList;
+}
 export interface Interaction {
   item?: string | undefined;
   event?: string | undefined;
@@ -1290,8 +1315,8 @@ export const describeFeedGenerator: API.OperationMethod<
   DescribeFeedGeneratorError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DescribeFeedGeneratorRequest>,
-  output: __S(612, __c19, 4) as any as S.Schema<DescribeFeedGeneratorResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<DescribeFeedGeneratorRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<DescribeFeedGeneratorResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1310,8 +1335,8 @@ export const getActorFeeds: API.PaginatedOperationMethod<
   GeneratorView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<GetActorFeedsRequest>,
-    output: __S(768, __c24, 0) as any as S.Schema<GetActorFeedsResponse>,
+    input: __S(672, __c21, 0) as any as S.Schema<GetActorFeedsRequest>,
+    output: __S(800, __c25, 0) as any as S.Schema<GetActorFeedsResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1339,8 +1364,8 @@ export const getActorLikes: API.PaginatedOperationMethod<
   FeedViewPost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c27, 0) as any as S.Schema<GetActorLikesRequest>,
-    output: __S(896, __c28, 0) as any as S.Schema<GetActorLikesResponse>,
+    input: __S(896, __c28, 0) as any as S.Schema<GetActorLikesRequest>,
+    output: __S(928, __c29, 0) as any as S.Schema<GetActorLikesResponse>,
     errors: [BlockedActor, BlockedByActor],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1368,8 +1393,8 @@ export const getAuthorFeed: API.PaginatedOperationMethod<
   FeedViewPost
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c32, 0) as any as S.Schema<GetAuthorFeedRequest>,
-    output: __S(896, __c28, 0) as any as S.Schema<GetAuthorFeedResponse>,
+    input: __S(1056, __c33, 0) as any as S.Schema<GetAuthorFeedRequest>,
+    output: __S(928, __c29, 0) as any as S.Schema<GetAuthorFeedResponse>,
     errors: [BlockedActor, BlockedByActor],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1398,7 +1423,7 @@ export const getFeed: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<GetFeedRequest>,
-    output: __S(896, __c28, 0) as any as S.Schema<GetFeedResponse>,
+    output: __S(928, __c29, 0) as any as S.Schema<GetFeedResponse>,
     errors: [UnknownFeed],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1662,7 +1687,7 @@ export const getSuggestedFeeds: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(448, __c14, 0) as any as S.Schema<GetSuggestedFeedsRequest>,
-    output: __S(768, __c24, 0) as any as S.Schema<GetSuggestedFeedsResponse>,
+    output: __S(800, __c25, 0) as any as S.Schema<GetSuggestedFeedsResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1767,6 +1792,24 @@ export const searchPostsV2: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type SearchTopicsError = BlueskyOpError;
+/** Find topic suggestions for a prefix search term. Expected use is for auto-completion during topic selection. */
+export const searchTopics: API.OperationMethod<
+  SearchTopicsRequest,
+  SearchTopicsResponse,
+  SearchTopicsError,
+  BlueskyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c18, 0) as any as S.Schema<SearchTopicsRequest>,
+  output: __S(579, __c18, 3) as any as S.Schema<SearchTopicsResponse>,
+  errors: [],
+  serviceErrors: BlueskyServiceErrors,
+  protocol: BlueskyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SearchTopics",
+}));
+
 export type SendInteractionsError = BlueskyOpError;
 /** Send information about interactions with feed items back to the feed generator that served them. */
 export const sendInteractions: API.OperationMethod<
@@ -1775,8 +1818,8 @@ export const sendInteractions: API.OperationMethod<
   SendInteractionsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(578, __c18, 2) as any as S.Schema<SendInteractionsRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<SendInteractionsResponse>,
+  input: __S(610, __c19, 2) as any as S.Schema<SendInteractionsRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<SendInteractionsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1811,7 +1854,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          view: __S(709, __c22, 5),
+          view: __S(741, __c23, 5),
           isOnline: S.Boolean,
           isValid: S.Boolean,
         }),
@@ -1830,7 +1873,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          feeds: __S(736, __c23, 0),
+          feeds: __S(768, __c24, 0),
         }),
       ).annotate({ identifier: "GetFeedGeneratorsResponse" });
   }
@@ -1889,7 +1932,7 @@ function __c5(j: number): any {
         S.Struct({
           indexedAt: S.String,
           createdAt: S.String,
-          actor: __S(672, __c21, 0),
+          actor: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "GetLikesLike" });
     case 2:
@@ -1926,7 +1969,7 @@ function __c7(j: number): any {
         S.Struct({
           cursor: S.optional(S.String),
           startCursor: S.optional(S.String),
-          feed: __S(994, __c31, 2),
+          feed: __S(1026, __c32, 2),
         }),
       ).annotate({ identifier: "GetListFeedResponse" });
   }
@@ -1951,7 +1994,7 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(962, __c30, 2));
+      return S.Array(__S(994, __c31, 2));
   }
 }
 function __c10(j: number): any {
@@ -1969,7 +2012,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           thread: S.Unknown,
-          threadgate: S.optional(__S(929, __c29, 1)),
+          threadgate: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({ identifier: "GetPostThreadResponse" });
   }
@@ -2029,7 +2072,7 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/xrpc/app.bsky.feed.getRepostedBy", code: 200 })),
       ).annotate({ identifier: "GetRepostedByRequest" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2112,6 +2155,7 @@ function __c17(j: number): any {
           urls: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           embeddedAtUris: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           hashtags: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          topics: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           excludeAuthors: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           excludeMentions: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           excludeDomains: S.optional(__S(96, __c3, 0).pipe(T.Query())),
@@ -2150,6 +2194,34 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          q: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
+        }).pipe(T.Http({ method: "GET", uri: "/xrpc/app.bsky.feed.searchTopics", code: 200 })),
+      ).annotate({ identifier: "SearchTopicsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          postCount: S.Number,
+          postCountWindow: S.Number,
+        }),
+      ).annotate({ identifier: "SearchTopicsTopicView" });
+    case 2:
+      return S.Array(__S(577, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          topics: __S(578, __c18, 2),
+        }),
+      ).annotate({ identifier: "SearchTopicsResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           item: S.optional(S.String),
           event: S.optional(S.String),
           viewContext: S.optional(S.String),
@@ -2159,13 +2231,13 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "Interaction" });
     case 1:
-      return S.Array(__S(576, __c18, 0));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
           feed: S.optional(S.String),
-          interactions: __S(577, __c18, 1),
+          interactions: __S(609, __c19, 1),
         }).pipe(T.Http({ method: "POST", uri: "/xrpc/app.bsky.feed.sendInteractions", code: 200 })),
       ).annotate({ identifier: "SendInteractionsRequest" });
     case 3:
@@ -2174,7 +2246,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2191,7 +2263,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "DescribeFeedGeneratorFeed" });
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2203,13 +2275,13 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           did: S.String,
-          feeds: __S(610, __c19, 2),
-          links: S.optional(__S(611, __c19, 3)),
+          feeds: __S(642, __c20, 2),
+          links: S.optional(__S(643, __c20, 3)),
         }),
       ).annotate({ identifier: "DescribeFeedGeneratorResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2222,7 +2294,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetActorFeedsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2233,19 +2305,20 @@ function __c21(j: number): any {
           pronouns: S.optional(S.String),
           description: S.optional(S.String),
           avatar: S.optional(S.String),
-          associated: S.optional(__S(835, __c26, 3)),
+          banner: S.optional(S.String),
+          associated: S.optional(__S(867, __c27, 3)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
-          viewer: S.optional(__S(852, __c26, 20)),
-          labels: S.optional(__S(802, __c25, 2)),
-          verification: S.optional(__S(838, __c26, 6)),
-          status: S.optional(__S(847, __c26, 15)),
+          viewer: S.optional(__S(884, __c27, 20)),
+          labels: S.optional(__S(834, __c26, 2)),
+          verification: S.optional(__S(870, __c27, 6)),
+          status: S.optional(__S(879, __c27, 15)),
           debug: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ActorProfileView" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2259,12 +2332,12 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          index: __S(704, __c22, 0),
-          features: __S(705, __c22, 1),
+          index: __S(736, __c23, 0),
+          features: __S(737, __c23, 1),
         }),
       ).annotate({ identifier: "RichtextFacet" });
     case 3:
-      return S.Array(__S(706, __c22, 2));
+      return S.Array(__S(738, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2278,39 +2351,39 @@ function __c22(j: number): any {
           uri: S.String,
           cid: S.String,
           did: S.String,
-          creator: __S(672, __c21, 0),
+          creator: __S(704, __c22, 0),
           displayName: S.String,
           description: S.optional(S.String),
-          descriptionFacets: S.optional(__S(707, __c22, 3)),
+          descriptionFacets: S.optional(__S(739, __c23, 3)),
           avatar: S.optional(S.String),
           likeCount: S.optional(S.Number),
           acceptsInteractions: S.optional(S.Boolean),
-          labels: S.optional(__S(802, __c25, 2)),
-          viewer: S.optional(__S(708, __c22, 4)),
+          labels: S.optional(__S(834, __c26, 2)),
+          viewer: S.optional(__S(740, __c23, 4)),
           contentMode: S.optional(S.String),
           indexedAt: S.String,
         }),
       ).annotate({ identifier: "GeneratorView" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(709, __c22, 5));
+      return S.Array(__S(741, __c23, 5));
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          feeds: __S(736, __c23, 0),
+          feeds: __S(768, __c24, 0),
         }),
       ).annotate({ identifier: "GetActorFeedsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2329,11 +2402,11 @@ function __c25(j: number): any {
           neg: S.optional(S.Boolean),
           cts: S.String,
           exp: S.optional(S.String),
-          sig: S.optional(__S(800, __c25, 0)),
+          sig: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "AtprotoLabelLabel" });
     case 2:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2351,14 +2424,14 @@ function __c25(j: number): any {
           purpose: S.String,
           avatar: S.optional(S.String),
           listItemCount: S.optional(S.Number),
-          labels: S.optional(__S(802, __c25, 2)),
-          viewer: S.optional(__S(803, __c25, 3)),
+          labels: S.optional(__S(834, __c26, 2)),
+          viewer: S.optional(__S(835, __c26, 3)),
           indexedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GraphListViewBasic" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2387,9 +2460,9 @@ function __c26(j: number): any {
           feedgens: S.optional(S.Number),
           starterPacks: S.optional(S.Number),
           labeler: S.optional(S.Boolean),
-          chat: S.optional(__S(832, __c26, 0)),
-          activitySubscription: S.optional(__S(833, __c26, 1)),
-          germ: S.optional(__S(834, __c26, 2)),
+          chat: S.optional(__S(864, __c27, 0)),
+          activitySubscription: S.optional(__S(865, __c27, 1)),
+          germ: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "ActorProfileAssociated" });
     case 4:
@@ -2404,11 +2477,11 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ActorVerificationView" });
     case 5:
-      return S.Array(__S(836, __c26, 4));
+      return S.Array(__S(868, __c27, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          verifications: __S(837, __c26, 5),
+          verifications: __S(869, __c27, 5),
           verifiedStatus: S.String,
           trustedVerifierStatus: S.String,
         }),
@@ -2424,10 +2497,10 @@ function __c26(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          backgroundRGB: S.optional(__S(839, __c26, 7)),
-          foregroundRGB: S.optional(__S(839, __c26, 7)),
-          accentRGB: S.optional(__S(839, __c26, 7)),
-          accentForegroundRGB: S.optional(__S(839, __c26, 7)),
+          backgroundRGB: S.optional(__S(871, __c27, 7)),
+          foregroundRGB: S.optional(__S(871, __c27, 7)),
+          accentRGB: S.optional(__S(871, __c27, 7)),
+          accentForegroundRGB: S.optional(__S(871, __c27, 7)),
         }),
       ).annotate({ identifier: "EmbedExternalViewExternalSourceTheme" });
     case 9:
@@ -2437,7 +2510,7 @@ function __c26(j: number): any {
           icon: S.optional(S.String),
           title: S.String,
           description: S.optional(S.String),
-          theme: S.optional(__S(840, __c26, 8)),
+          theme: S.optional(__S(872, __c27, 8)),
         }),
       ).annotate({ identifier: "EmbedExternalViewExternalSource" });
     case 10:
@@ -2449,9 +2522,9 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "AtprotoRepoStrongRef" });
     case 11:
-      return S.Array(__S(842, __c26, 10));
+      return S.Array(__S(874, __c27, 10));
     case 12:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(848, __c26, 16)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(880, __c27, 16)));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -2462,17 +2535,17 @@ function __c26(j: number): any {
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           readingTime: S.optional(S.Number),
-          labels: S.optional(__S(802, __c25, 2)),
-          source: S.optional(__S(841, __c26, 9)),
-          associatedRefs: S.optional(__S(843, __c26, 11)),
-          associatedProfiles: S.optional(__S(844, __c26, 12)),
+          labels: S.optional(__S(834, __c26, 2)),
+          source: S.optional(__S(873, __c27, 9)),
+          associatedRefs: S.optional(__S(875, __c27, 11)),
+          associatedProfiles: S.optional(__S(876, __c27, 12)),
         }),
       ).annotate({ identifier: "EmbedExternalViewExternal" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           $type: S.optional(S.String),
-          external: __S(845, __c26, 13),
+          external: __S(877, __c27, 13),
           data: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "EmbedExternalView" });
@@ -2483,8 +2556,8 @@ function __c26(j: number): any {
           cid: S.optional(S.String),
           status: S.String,
           record: S.Unknown,
-          embed: S.optional(__S(846, __c26, 14)),
-          labels: S.optional(__S(802, __c25, 2)),
+          embed: S.optional(__S(878, __c27, 14)),
+          labels: S.optional(__S(834, __c26, 2)),
           expiresAt: S.optional(S.String),
           isActive: S.optional(S.Boolean),
           isDisabled: S.optional(S.Boolean),
@@ -2499,22 +2572,23 @@ function __c26(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
-          associated: S.optional(__S(835, __c26, 3)),
-          viewer: S.optional(S.suspend(() => __S(852, __c26, 20))),
-          labels: S.optional(__S(802, __c25, 2)),
+          banner: S.optional(S.String),
+          associated: S.optional(__S(867, __c27, 3)),
+          viewer: S.optional(S.suspend(() => __S(884, __c27, 20))),
+          labels: S.optional(__S(834, __c26, 2)),
           createdAt: S.optional(S.String),
-          verification: S.optional(__S(838, __c26, 6)),
-          status: S.optional(__S(847, __c26, 15)),
+          verification: S.optional(__S(870, __c27, 6)),
+          status: S.optional(__S(879, __c27, 15)),
           debug: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ActorProfileViewBasic" });
     case 17:
-      return S.Array(__S(848, __c26, 16));
+      return S.Array(__S(880, __c27, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          followers: __S(849, __c26, 17),
+          followers: __S(881, __c27, 17),
         }),
       ).annotate({ identifier: "ActorKnownFollowers" });
     case 19:
@@ -2530,19 +2604,19 @@ function __c26(j: number): any {
           muted: S.optional(S.Boolean),
           mutedOnlyReposts: S.optional(S.Boolean),
           mutedOnlyQuoteposts: S.optional(S.Boolean),
-          mutedByList: S.optional(__S(804, __c25, 4)),
+          mutedByList: S.optional(__S(836, __c26, 4)),
           blockedBy: S.optional(S.Boolean),
           blocking: S.optional(S.String),
-          blockingByList: S.optional(__S(804, __c25, 4)),
+          blockingByList: S.optional(__S(836, __c26, 4)),
           following: S.optional(S.String),
           followedBy: S.optional(S.String),
-          knownFollowers: S.optional(__S(850, __c26, 18)),
-          activitySubscription: S.optional(__S(851, __c26, 19)),
+          knownFollowers: S.optional(__S(882, __c27, 18)),
+          activitySubscription: S.optional(__S(883, __c27, 19)),
         }),
       ).annotate({ identifier: "ActorViewerState" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2555,39 +2629,39 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetActorLikesRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          feed: __S(994, __c31, 2),
+          feed: __S(1026, __c32, 2),
         }),
       ).annotate({ identifier: "GetActorLikesResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(804, __c25, 4));
+      return S.Array(__S(836, __c26, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
           cid: S.optional(S.String),
           record: S.optional(S.Unknown),
-          lists: S.optional(__S(928, __c29, 0)),
+          lists: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "ThreadgateView" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          actors: __S(849, __c26, 17),
+          actors: __S(881, __c27, 17),
         }),
       ).annotate({ identifier: "KnownLikers" });
     case 1:
@@ -2600,7 +2674,7 @@ function __c30(j: number): any {
           replyDisabled: S.optional(S.Boolean),
           embeddingDisabled: S.optional(S.Boolean),
           pinned: S.optional(S.Boolean),
-          knownLikers: S.optional(__S(960, __c30, 0)),
+          knownLikers: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "ViewerState" });
     case 2:
@@ -2609,7 +2683,7 @@ function __c30(j: number): any {
           $type: S.optional(S.String),
           uri: S.String,
           cid: S.String,
-          author: __S(848, __c26, 16),
+          author: __S(880, __c27, 16),
           record: S.Unknown,
           embed: S.optional(S.Unknown),
           bookmarkCount: S.optional(S.Number),
@@ -2620,29 +2694,29 @@ function __c30(j: number): any {
           viewCount: S.optional(S.Number),
           indexedAt: S.String,
           editedAt: S.optional(S.String),
-          viewer: S.optional(__S(961, __c30, 1)),
-          labels: S.optional(__S(802, __c25, 2)),
-          threadgate: S.optional(__S(929, __c29, 1)),
+          viewer: S.optional(__S(993, __c31, 1)),
+          labels: S.optional(__S(834, __c26, 2)),
+          threadgate: S.optional(__S(961, __c30, 1)),
           debug: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "PostView" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           root: S.Unknown,
           parent: S.Unknown,
-          grandparentAuthor: S.optional(__S(848, __c26, 16)),
+          grandparentAuthor: S.optional(__S(880, __c27, 16)),
         }),
       ).annotate({ identifier: "ReplyRef" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          post: __S(962, __c30, 2),
-          reply: S.optional(__S(992, __c31, 0)),
+          post: __S(994, __c31, 2),
+          reply: S.optional(__S(1024, __c32, 0)),
           opThreadPostIndex: S.optional(S.Number),
           opThreadPostCount: S.optional(S.Number),
           reason: S.optional(S.Unknown),
@@ -2651,10 +2725,10 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "FeedViewPost" });
     case 2:
-      return S.Array(__S(993, __c31, 1));
+      return S.Array(__S(1025, __c32, 1));
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

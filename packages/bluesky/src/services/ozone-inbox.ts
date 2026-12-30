@@ -192,6 +192,10 @@ export interface AppealView {
   resolvedAt?: string | undefined;
   /** Decision on a resolved appeal. */
   outcome?: string | undefined;
+  /** The action linked when the appeal was filed, when known. */
+  appealedAction?: string | undefined;
+  /** The corrective action linked to an approved appeal, when known. */
+  resolutionAction?: string | undefined;
   appealableUntil?: string | undefined;
 }
 export type SubjectViewAvailableActionsList = Array<string>;
@@ -271,6 +275,8 @@ export interface ClaimPushNotificationsItem {
   reason: string;
   category: string;
   target: ClaimPushNotificationsItemTarget;
+  /** Original duration of an account suspension, when available. */
+  suspensionDurationHours?: number | undefined;
   createdAt: string;
 }
 export type ClaimPushNotificationsResponseNotificationsList = Array<ClaimPushNotificationsItem>;
@@ -1264,6 +1270,8 @@ function __c15(j: number): any {
           appealedAt: S.optional(S.String),
           resolvedAt: S.optional(S.String),
           outcome: S.optional(S.String),
+          appealedAction: S.optional(S.String),
+          resolutionAction: S.optional(S.String),
           appealableUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppealView" });
@@ -1316,6 +1324,7 @@ function __c16(j: number): any {
           reason: S.String,
           category: S.String,
           target: S.Unknown,
+          suspensionDurationHours: S.optional(S.Number),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ClaimPushNotificationsItem" });

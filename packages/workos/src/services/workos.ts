@@ -1602,6 +1602,8 @@ export interface AuditLogEventDto {
   version?: number | undefined;
 }
 export interface CreateAuditLogEventsControllerRequest {
+  /** A unique string to prevent duplicate requests. Each subsequent request matching this unique string will return the same response. We suggest using v4 UUIDs. */
+  idempotencyKey?: string | undefined;
   /** The unique ID of the Organization. */
   organization_id?: string | undefined;
   /** The audit log event to create. */
@@ -2022,6 +2024,8 @@ export type CreateDataIntegrationsControllerApiKeyConnectionRequestConnectionOwn
 export interface CreateDataIntegrationsControllerApiKeyConnectionRequest {
   /** The identifier of the integration. */
   slug: string;
+  /** Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If that connection was deleted, the key creates a new one. Requests without a key are not retry-safe. */
+  idempotencyKey?: string | undefined;
   /** A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers. */
   account_display_name?: string | null | undefined;
   /** A developer-attested provider account identifier, never inferred from a label or credential. Omit to preserve an existing identifier; null clears it. */
@@ -2112,6 +2116,8 @@ export type CreateDataIntegrationsControllerClientCredentialsConnectionRequestCo
 export interface CreateDataIntegrationsControllerClientCredentialsConnectionRequest {
   /** The identifier of the integration. */
   slug: string;
+  /** Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If that connection was deleted, the key creates a new one. Requests without a key are not retry-safe. */
+  idempotencyKey?: string | undefined;
   /** A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers. */
   account_display_name?: string | null | undefined;
   /** A developer-attested provider account identifier, never inferred from a label or credential. Omit to preserve an existing identifier; null clears it. */
@@ -2365,6 +2371,8 @@ export interface CreateDataIntegrationsOrganizationControllerOrganizationDataIns
   organization_id: string;
   /** The slug identifier of the provider (e.g., `github`, `slack`, `notion`). */
   slug: string;
+  /** Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If that connection was deleted, the key creates a new one. Requests without a key are not retry-safe. */
+  idempotencyKey?: string | undefined;
   /** A mutable, non-unique connection label; null clears it. Not an account identifier. */
   account_display_name?: string | null | undefined;
   /** A developer-attested account identifier; null clears it. */
@@ -2419,6 +2427,8 @@ export interface CreateDataIntegrationsUserManagementControllerUserDataInstallat
   slug: string;
   /** An [Organization](/reference/organization) identifier. Optional parameter if the connection is scoped to an organization. */
   organization_id?: string | undefined;
+  /** Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If that connection was deleted, the key creates a new one. Requests without a key are not retry-safe. */
+  idempotencyKey?: string | undefined;
   /** A mutable, non-unique connection label; null clears it. Not an account identifier. */
   account_display_name?: string | null | undefined;
   /** A developer-attested account identifier; null clears it. */
@@ -2752,7 +2762,7 @@ export interface CreatePortalSessionsControllerRequest {
   /** The ID of the user in your application the link is generated for. The link and any Admin Portal sessions started from it can later be revoked by this ID, for example when that user is deprovisioned from your application. */
   external_user_id?: string | undefined;
   /** The intent of the Admin Portal. - `sso` - Launch Admin Portal for creating SSO connections - `dsync` - Launch Admin Portal for creating Directory Sync connections - `audit_logs` - Launch Admin Portal for viewing Audit Logs - `log_streams` - Launch Admin Portal for creating Log Streams - `domain_verification` - Launch Admin Portal for Domain Verification - `certificate_renewal` - Launch Admin Portal for renewing SAML Certificates - `bring_your_own_key` - Launch Admin Portal for configuring Bring Your Own Key */
-  intent?: CreatePortalSessionsControllerRequestIntent | (string & {}) | undefined;
+  intent: CreatePortalSessionsControllerRequestIntent | (string & {});
   /** The email addresses of the IT contacts to grant access to the Admin Portal for the given organization. Accepts up to 20 emails. */
   it_contact_emails?: CreatePortalSessionsControllerRequestItContactEmailsList | undefined;
 }
@@ -8078,6 +8088,9 @@ export type RadarDetectionBotDetectionSignalSignal =
   | "anomalous_ip"
   | "excessive_domain_sign_ups"
   | "suspicious_browser_signals"
+  | "signals_missing"
+  | "signals_forged"
+  | "automated_browser"
   | "missing_device_fingerprint"
   | "suspicious_email_pattern"
   | "automated_client"
@@ -8097,6 +8110,9 @@ export type RadarDetectionEvidenceDetailsDecidedBy =
   | "anomalous_ip"
   | "excessive_domain_sign_ups"
   | "suspicious_browser_signals"
+  | "signals_missing"
+  | "signals_forged"
+  | "automated_browser"
   | "missing_device_fingerprint"
   | "suspicious_email_pattern"
   | "automated_client"
@@ -24548,6 +24564,9 @@ function __c304(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           organization_id: S.optional(S.String),
           event: S.optional(__S(9731, __c304, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/audit_logs/events", code: 200 })),
@@ -24926,6 +24945,9 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
           user_id: S.String,
@@ -24971,6 +24993,9 @@ function __c325(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
           user_id: S.String,
@@ -25120,6 +25145,9 @@ function __c329(j: number): any {
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           slug: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
           config: S.optional(__S(1760, __c55, 0)),
@@ -25152,6 +25180,9 @@ function __c330(j: number): any {
           user_id: S.String.pipe(T.Label()),
           slug: S.String.pipe(T.Label()),
           organization_id: S.optional(S.String.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
           config: S.optional(__S(1760, __c55, 0)),
@@ -25471,7 +25502,7 @@ function __c349(j: number): any {
           success_url: S.optional(S.String),
           organization: S.optional(S.String),
           external_user_id: S.optional(S.String),
-          intent: S.optional(S.String),
+          intent: S.String,
           it_contact_emails: S.optional(__S(11424, __c357, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/portal/generate_link", code: 200 })),
       ).annotate({ identifier: "CreatePortalSessionsControllerRequest" });

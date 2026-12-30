@@ -51,6 +51,33 @@ export type TrunkConnectionCapacity =
   | "CAPACITY_200_GBPS"
   | (string & {});
 export type StringMap = { [key: string]: string | undefined };
+export type TransceiverType =
+  | "TRANSCEIVER_TYPE_UNSPECIFIED"
+  | "TRANSCEIVER_TYPE_1000BASE_LX"
+  | "TRANSCEIVER_TYPE_10GBASE_LR"
+  | "TRANSCEIVER_TYPE_10GBASE_ER"
+  | "TRANSCEIVER_TYPE_100GBASE_LR4"
+  | "TRANSCEIVER_TYPE_100GBASE_ER4"
+  | (string & {});
+export interface TrunkConnectionTicketSpecSinglePortDirectJoint {
+  /** Type of transceiver that the trunkConnection is deployed on. */
+  transceiverType?: TransceiverType | undefined;
+}
+/** Structure for create and update requests that describes LAG allocation settings */
+export interface LagAllocationSettingsRequest {
+  /** Size of LAG. Must be from 1 to 10 inclusively. */
+  lagSize?: string | undefined;
+}
+export interface TrunkConnectionTicketSpecLagDirectJoint {
+  /** Type of transceiver that the trunkConnection is deployed on. */
+  transceiverType?: TransceiverType | undefined;
+  /** LAG allocation settings that the trunkConnection is deployed on. */
+  lagAllocationSettings?: LagAllocationSettingsRequest | undefined;
+}
+export interface TrunkConnectionTicketSpecPartnerJoint {
+  /** ID of the partner that the trunkConnection is deployed on. */
+  partnerId?: string | undefined;
+}
 export interface TrunkConnectionTicketSpec {
   /** Name of the future TrunkConnection. Must be unique within the folder. */
   name?: string | undefined;
@@ -66,6 +93,12 @@ export interface TrunkConnectionTicketSpec {
   labels?: StringMap | undefined;
   /** Deletion protection flag for the future TrunkConnection. */
   deletionProtection?: boolean | undefined;
+  /** Single-port joint config. */
+  singlePortDirectJoint?: TrunkConnectionTicketSpecSinglePortDirectJoint | undefined;
+  /** LAG joint config. */
+  lagDirectJoint?: TrunkConnectionTicketSpecLagDirectJoint | undefined;
+  /** Partner-managed joint config. */
+  partnerJoint?: TrunkConnectionTicketSpecPartnerJoint | undefined;
 }
 export interface CreateTrunkConnectionTicketRequest {
   /** ID of the folder where the future TrunkConnection should be placed. */
@@ -210,7 +243,7 @@ export const createTrunkConnectionTicket: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateTrunkConnectionTicketRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<CreateTrunkConnectionTicketResponse>,
+  output: __S(18, __c2, 2) as any as S.Schema<CreateTrunkConnectionTicketResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -227,8 +260,8 @@ export const getTrunkConnectionTicket: API.OperationMethod<
   GetTrunkConnectionTicketError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetTrunkConnectionTicketRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetTrunkConnectionTicketResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetTrunkConnectionTicketRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetTrunkConnectionTicketResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -247,8 +280,8 @@ export const listTrunkConnectionTickets: API.PaginatedOperationMethod<
   TrunkConnectionTicket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<ListTrunkConnectionTicketsRequest>,
-    output: __S(22, __c5, 2) as any as S.Schema<ListTrunkConnectionTicketsResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListTrunkConnectionTicketsRequest>,
+    output: __S(42, __c5, 2) as any as S.Schema<ListTrunkConnectionTicketsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -273,8 +306,8 @@ export const revokeTrunkConnectionTicket: API.OperationMethod<
   RevokeTrunkConnectionTicketError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<RevokeTrunkConnectionTicketRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<RevokeTrunkConnectionTicketResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<RevokeTrunkConnectionTicketRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<RevokeTrunkConnectionTicketResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -290,7 +323,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          spec: S.optional(__S(5, __c1, 1)),
+          spec: S.optional(__S(13, __c1, 5)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -309,13 +342,45 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          transceiverType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSCEIVER_TYPE_UNSPECIFIED"),
+          ),
+        }),
+      ).annotate({ identifier: "TrunkConnectionTicketSpecSinglePortDirectJoint" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          lagSize: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LagAllocationSettingsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          transceiverType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSCEIVER_TYPE_UNSPECIFIED"),
+          ),
+          lagAllocationSettings: S.optional(__S(10, __c1, 2)),
+        }),
+      ).annotate({ identifier: "TrunkConnectionTicketSpecLagDirectJoint" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          partnerId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TrunkConnectionTicketSpecPartnerJoint" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           capacity: S.optional(S.String).pipe(S.withDecodingDefaultKey("CAPACITY_UNSPECIFIED")),
           pointOfPresenceId: S.optional(S.String),
           userMessage: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          labels: S.optional(__S(4, __c1, 0)).pipe(S.withDecodingDefaultKey({})),
+          labels: S.optional(__S(8, __c1, 0)).pipe(S.withDecodingDefaultKey({})),
           deletionProtection: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          singlePortDirectJoint: S.optional(__S(9, __c1, 1)),
+          lagDirectJoint: S.optional(__S(11, __c1, 3)),
+          partnerJoint: S.optional(__S(12, __c1, 4)),
         }),
       ).annotate({ identifier: "TrunkConnectionTicketSpec" });
   }
@@ -329,7 +394,7 @@ function __c2(j: number): any {
         S.Struct({
           code: S.Number.pipe(S.withDecodingDefaultKey(0)),
           message: S.String.pipe(S.withDecodingDefaultKey("")),
-          details: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          details: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
@@ -342,7 +407,7 @@ function __c2(j: number): any {
           modifiedAt: S.optional(S.String),
           done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
-          error: S.optional(__S(9, __c2, 1)),
+          error: S.optional(__S(17, __c2, 1)),
           response: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateTrunkConnectionTicketResponse" });
@@ -376,7 +441,7 @@ function __c4(j: number): any {
           subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
           supportTicketId: S.String.pipe(S.withDecodingDefaultKey("")),
           trunkConnectionId: S.String.pipe(S.withDecodingDefaultKey("")),
-          spec: S.optional(__S(5, __c1, 1)),
+          spec: S.optional(__S(13, __c1, 5)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           expiredAt: S.optional(S.String),
@@ -403,11 +468,11 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListTrunkConnectionTicketsRequest" });
     case 1:
-      return S.Array(__S(16, __c4, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trunkConnectionTickets: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          trunkConnectionTickets: __S(41, __c5, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTrunkConnectionTicketsResponse" });

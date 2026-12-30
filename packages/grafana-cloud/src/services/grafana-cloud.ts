@@ -530,8 +530,6 @@ export interface FormattedApiInstance {
   regionMachineLearningApiUrl: string;
   regionLLMGatewayUrl: string;
   regionAssistantUrl: string;
-  /** Deprecated: use `regionAgentO11YUrl`, which holds the same URL. `regionSigilUrl` will be removed from this API. */
-  regionSigilUrl: string;
   regionAgentO11YUrl: string;
   links: FormattedApiInstanceLinksList;
   deleteProtection: boolean;
@@ -944,14 +942,15 @@ export type GetClosestStackRegionRequestProvider =
 export interface GetClosestStackRegionRequest {
   orgId?: number | undefined;
   provider?: GetClosestStackRegionRequestProvider | (string & {}) | undefined;
+  stackType?: string | undefined;
 }
-export type FormattedApiStackRegionCase0Provider =
+export type FormattedApiPublicStackRegionProvider =
   | "aws"
   | "azure"
   | "fedramp-palantir"
   | "gcp"
   | "metal";
-export interface FormattedApiStackRegionCase0 {
+export interface FormattedApiPublicStackRegion {
   id: number;
   status: string;
   visibility: string;
@@ -959,528 +958,12 @@ export interface FormattedApiStackRegionCase0 {
   name: string;
   publicName: string;
   description: string;
-  provider: FormattedApiStackRegionCase0Provider;
+  provider: FormattedApiPublicStackRegionProvider;
   createdAt: string;
   updatedAt: string | null;
   sortOrder: number;
   acceptingNewStacks: boolean;
 }
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0RegionsList = Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0RegionsList | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase1DomainNamesList;
-  endpointName: string;
-}
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2 {
-  alias: string;
-  endpointName?: string | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3Api =
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase0
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3ApiCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3Gateway =
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase0
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3GatewayCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3 {
-  api: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3Api;
-  gateway: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3Gateway;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4Mimir =
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase0
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4MimirCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4Graphite =
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase0
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4GraphiteCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4Otlp =
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase0
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4OtlpCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export interface FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4 {
-  mimir: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4Mimir;
-  graphite?: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4Graphite | undefined;
-  otlp?: FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4Otlp | undefined;
-}
-export type FormattedApiStackRegionCase1PdcPrivateConnectivityInfo =
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase0
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase3
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase4;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0RegionsList = Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0RegionsList | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3Api =
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase0
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3ApiCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3Gateway =
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase0
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3GatewayCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3 {
-  api: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3Api;
-  gateway: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3Gateway;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4Mimir =
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase0
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4MimirCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4Graphite =
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase0
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4GraphiteCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0RegionsList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0AvailabilityZonesList =
-  Array<string>;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0AvailabilityZoneIdsList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0 {
-  privateDNS: string;
-  serviceName: string;
-  regions?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0RegionsList
-    | undefined;
-  endpointName?: string | undefined;
-  serviceId?: string | undefined;
-  availabilityZones?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0AvailabilityZonesList
-    | undefined;
-  availabilityZoneIds?:
-    | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0AvailabilityZoneIdsList
-    | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase1DomainNamesList =
-  Array<string>;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase1 {
-  serviceAttachment: string;
-  domainNames: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase1DomainNamesList;
-  endpointName: string;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase2 =
-  FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4Otlp =
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase0
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4OtlpCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2;
-export interface FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4 {
-  mimir: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4Mimir;
-  graphite?: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4Graphite | undefined;
-  otlp?: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4Otlp | undefined;
-}
-export type FormattedApiStackRegionCase1OtlpPrivateConnectivityInfo =
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase0
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase1
-  | FormattedApiStackRegionCase1PdcPrivateConnectivityInfoCase2
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase3
-  | FormattedApiStackRegionCase1OtlpPrivateConnectivityInfoCase4;
-export type FormattedApiStackRegionCase1GeoLocationList = Array<number>;
-export type FormattedApiStackRegionCase1Provider =
-  | "aws"
-  | "azure"
-  | "fedramp-palantir"
-  | "gcp"
-  | "metal";
-export interface FormattedApiStackRegionCase1 {
-  stackStateServiceUrl: string;
-  syntheticMonitoringApiUrl: string;
-  insightsApiUrl: string;
-  integrationsApiUrl: string;
-  hostedExportersApiUrl: string;
-  machineLearningApiUrl: string;
-  llmGatewayUrl: string;
-  assistantUrl: string;
-  sigilUrl: string;
-  agentO11YUrl: string;
-  workflowEngineUrl: string;
-  mobileGatewayUrl: string;
-  slackServiceUrl: string;
-  sensitiveDataUrl: string;
-  incidentApiUrl: string;
-  oncallApiUrl: string;
-  faroEndpointUrl: string;
-  pdcClusterSlug: string;
-  pdcHostname: string;
-  pdcPrivateConnectivityInfo: FormattedApiStackRegionCase1PdcPrivateConnectivityInfo;
-  otlpHttpUrl: string | null;
-  otlpPrivateConnectivityInfo: FormattedApiStackRegionCase1OtlpPrivateConnectivityInfo;
-  authApiUrl: string;
-  authApiTokenSet: boolean;
-  hgClusterId: number;
-  hgClusterSlug: string;
-  hgClusterName: string;
-  hgClusterUrl: string;
-  hmPromClusterId: number;
-  hmPromClusterSlug: string;
-  hmPromClusterName: string;
-  hmPromClusterUrl: string;
-  hmGraphiteClusterId: number;
-  hmGraphiteClusterSlug: string;
-  hmGraphiteClusterName: string;
-  hmGraphiteClusterUrl: string;
-  hlClusterId: number;
-  hlClusterSlug: string;
-  hlClusterName: string;
-  hlClusterUrl: string;
-  amClusterId: number;
-  amClusterSlug: string;
-  amClusterName: string;
-  amClusterUrl: string;
-  htClusterId: number;
-  htClusterSlug: string;
-  htClusterName: string;
-  htClusterUrl: string;
-  hpClusterId: number;
-  hpClusterSlug: string;
-  hpClusterName: string;
-  hpClusterUrl: string;
-  agmClusterId: number;
-  agmClusterSlug: string;
-  agmClusterName: string;
-  agmClusterUrl: string;
-  assertsGraphClusterId: number;
-  assertsGraphClusterSlug: string;
-  assertsGraphClusterName: string;
-  assertsGraphClusterApiUrl?: string | null | undefined;
-  providerRegion: string;
-  isStub: boolean;
-  geoLocation?: FormattedApiStackRegionCase1GeoLocationList | undefined;
-  countryCode?: string | undefined;
-  complete: boolean;
-  readyForStacks: boolean;
-  labels?: unknown | undefined;
-  id: number;
-  status: string;
-  visibility: string;
-  slug: string;
-  name: string;
-  publicName: string;
-  description: string;
-  provider: FormattedApiStackRegionCase1Provider;
-  createdAt: string;
-  updatedAt: string | null;
-  sortOrder: number;
-  acceptingNewStacks: boolean;
-}
-export type FormattedApiStackRegion = FormattedApiStackRegionCase0 | FormattedApiStackRegionCase1;
-export type GetClosestStackRegionResponse = FormattedApiStackRegion;
 export interface GetInstanceRequest {
   instanceId: string;
   config?: boolean | undefined;
@@ -2397,18 +1880,44 @@ export interface ListAccessPoliciesRequest {
   realmType?: string | undefined;
   status?: string | undefined;
 }
-export type AccessPolicyListResponseItemsList = Array<AuthAccessPolicy>;
-export interface AccessPolicyListResponseMetadataPagination {
+export interface MarkedAccessPolicyListResponseItemsItemPartnerConnection {
+  partnerDisplayName: string;
+  stackId: number;
+  stackSlug: string | null;
+}
+export interface MarkedAccessPolicyListResponseItemsItem {
+  id?: string | undefined;
+  orgId?: string | undefined;
+  name: string;
+  /** Will be set to `name` if not provided. */
+  displayName?: string | undefined;
+  /** Source of the Access Policy (requires system token). */
+  source?: AuthAccessPolicySource | undefined;
+  scopes: AuthAccessPolicyScopesList;
+  realms: AuthAccessPolicyRealmsList;
+  createdAt?: string | undefined;
+  updatedAt?: string | undefined;
+  /** A set of criteria that is used to restrict access of the Access Policy and Tokens. Providing an empty object ("{}") results in the complete removal of the `conditions` object. */
+  conditions?: AuthAccessPolicyConditions | undefined;
+  /** A set of criteria that can be to the backend service via headers through the gateway, or used to make authentication decisions. */
+  attributes?: AuthAccessPolicyAttributes | undefined;
+  /** The status of the access policy. */
+  status?: AuthAccessPolicyStatus | undefined;
+  partnerConnection?: MarkedAccessPolicyListResponseItemsItemPartnerConnection | undefined;
+}
+export type MarkedAccessPolicyListResponseItemsList =
+  Array<MarkedAccessPolicyListResponseItemsItem>;
+export interface MarkedAccessPolicyListResponseMetadataPagination {
   pageCursor?: string | null | undefined;
   nextPage?: string | null | undefined;
   pageSize: number;
 }
-export interface AccessPolicyListResponseMetadata {
-  pagination: AccessPolicyListResponseMetadataPagination;
+export interface MarkedAccessPolicyListResponseMetadata {
+  pagination: MarkedAccessPolicyListResponseMetadataPagination;
 }
-export interface AccessPolicyListResponse {
-  items: AccessPolicyListResponseItemsList;
-  metadata: AccessPolicyListResponseMetadata;
+export interface MarkedAccessPolicyListResponse {
+  items: MarkedAccessPolicyListResponseItemsList;
+  metadata: MarkedAccessPolicyListResponseMetadata;
 }
 export type ListInstancePluginsRequestDirection = "asc" | "desc";
 export type ListInstancePluginsRequestOrderBy =
@@ -2864,8 +2373,9 @@ export interface ListStackRegionsRequest {
   providerRegion?: string | undefined;
   slug?: string | undefined;
   slugIn?: ListStackRegionsRequestSlugInList | undefined;
+  stackType?: string | undefined;
 }
-export type ListStackRegionsResponseItemsList = Array<FormattedApiStackRegion>;
+export type ListStackRegionsResponseItemsList = Array<FormattedApiPublicStackRegion>;
 export type ListStackRegionsResponseDirection = "asc" | "desc";
 export interface ListStackRegionsResponse {
   items: ListStackRegionsResponseItemsList;
@@ -2915,9 +2425,12 @@ export interface ListTokensRequest {
   pageSize?: number | undefined;
 }
 export type TokenListResponseItemsList = Array<AuthToken>;
+export type AccessPolicyListResponseMetadataPagination =
+  MarkedAccessPolicyListResponseMetadataPagination;
+export type AccessPolicyListResponseMetadata = MarkedAccessPolicyListResponseMetadata;
 export interface TokenListResponse {
   items: TokenListResponseItemsList;
-  metadata: AccessPolicyListResponseMetadata;
+  metadata: MarkedAccessPolicyListResponseMetadata;
 }
 export interface RenewMarketplaceLicenseRequest {
   token: Redacted.Redacted<string>;
@@ -3115,8 +2628,8 @@ export const checkOrgVisibility: API.OperationMethod<
   CheckOrgVisibilityError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<CheckOrgVisibilityRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<CheckOrgVisibilityResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<CheckOrgVisibilityRequest>,
+  output: __S(1760, __c55, 0) as any as S.Schema<CheckOrgVisibilityResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3132,8 +2645,8 @@ export const checkStackReadiness: API.OperationMethod<
   CheckStackReadinessError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<CheckStackReadinessRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<StackCheckReadinessV1>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CheckStackReadinessRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<StackCheckReadinessV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3149,8 +2662,8 @@ export const checkStackSlug: API.OperationMethod<
   CheckStackSlugError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<CheckStackSlugRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<StackCheckV1>,
+  input: __S(2176, __c68, 0) as any as S.Schema<CheckStackSlugRequest>,
+  output: __S(2177, __c68, 1) as any as S.Schema<StackCheckV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3167,8 +2680,8 @@ export const createAccessPolicy: API.OperationMethod<
   CreateAccessPolicyError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<CreateAccessPolicyRequest>,
-  output: __S(2248, __c70, 8) as any as S.Schema<AuthAccessPolicy>,
+  input: __S(2208, __c69, 0) as any as S.Schema<CreateAccessPolicyRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<AuthAccessPolicy>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3185,8 +2698,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(2400, __c75, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3312,7 +2825,7 @@ export const deleteAccessPolicy: API.OperationMethod<
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteAccessPolicyRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<DeleteAccessPolicyResponse>,
+  output: __S(1760, __c55, 0) as any as S.Schema<DeleteAccessPolicyResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3330,7 +2843,7 @@ export const deleteInstance: API.OperationMethod<
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
+  output: __S(2496, __c78, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3365,7 +2878,7 @@ export const deleteInstanceServiceAccount: API.OperationMethod<
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteInstanceServiceAccountRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<DeleteInstanceServiceAccountResponse>,
+  output: __S(1760, __c55, 0) as any as S.Schema<DeleteInstanceServiceAccountResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3383,7 +2896,7 @@ export const deleteInstanceServiceAccountToken: API.OperationMethod<
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenResponse>,
+  output: __S(1760, __c55, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3400,7 +2913,7 @@ export const deleteOrgMember: API.OperationMethod<
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<DeleteOrgMemberRequest>,
-  output: __S(1728, __c54, 0) as any as S.Schema<DeleteOrgMemberResponse>,
+  output: __S(1760, __c55, 0) as any as S.Schema<DeleteOrgMemberResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3471,7 +2984,7 @@ export const getAccessPolicy: API.OperationMethod<
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetAccessPolicyRequest>,
-  output: __S(2248, __c70, 8) as any as S.Schema<AuthAccessPolicy>,
+  output: __S(2304, __c72, 0) as any as S.Schema<AuthAccessPolicy>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3483,12 +2996,12 @@ export const getAccessPolicy: API.OperationMethod<
 export type GetClosestStackRegionError = Conflict | GrafanaCloudOpError;
 export const getClosestStackRegion: API.OperationMethod<
   GetClosestStackRegionRequest,
-  GetClosestStackRegionResponse,
+  FormattedApiPublicStackRegion,
   GetClosestStackRegionError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetClosestStackRegionRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<GetClosestStackRegionResponse>,
+  output: __S(768, __c24, 0) as any as S.Schema<FormattedApiPublicStackRegion>,
   errors: [Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3505,8 +3018,8 @@ export const getInstance: API.OperationMethod<
   GetInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetInstanceRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3522,7 +3035,7 @@ export const getInstancePlugin: API.OperationMethod<
   GetInstancePluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetInstancePluginRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetInstancePluginRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<FormattedApiInstancePlugin>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
@@ -3540,8 +3053,8 @@ export const getInstanceReadiness: API.OperationMethod<
   GetInstanceReadinessError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetInstanceReadinessRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<FormattedApiInstanceReadiness>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetInstanceReadinessRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<FormattedApiInstanceReadiness>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3558,8 +3071,8 @@ export const getInstanceServiceAccount: API.OperationMethod<
   GetInstanceServiceAccountError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetInstanceServiceAccountRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<ServiceAccountProfileDTO>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetInstanceServiceAccountRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<ServiceAccountProfileDTO>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3575,8 +3088,8 @@ export const getOrg: API.OperationMethod<
   GetOrgError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetOrgRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<FormattedApiOrgPublic>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetOrgRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<FormattedApiOrgPublic>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3593,8 +3106,8 @@ export const getOrgBilledUsage: API.OperationMethod<
   GetOrgBilledUsageError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetOrgBilledUsageRequest>,
-  output: __S(935, __c29, 7) as any as S.Schema<GetOrgBilledUsageResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetOrgBilledUsageRequest>,
+  output: __S(967, __c30, 7) as any as S.Schema<GetOrgBilledUsageResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3611,8 +3124,8 @@ export const getOrgBilledUsageHistory: API.OperationMethod<
   GetOrgBilledUsageHistoryError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetOrgBilledUsageHistoryRequest>,
-  output: __S(963, __c30, 3) as any as S.Schema<OrgBilledUsageHistory>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetOrgBilledUsageHistoryRequest>,
+  output: __S(995, __c31, 3) as any as S.Schema<OrgBilledUsageHistory>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3628,7 +3141,7 @@ export const getOrgMember: API.OperationMethod<
   GetOrgMemberError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetOrgMemberRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetOrgMemberRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<FormattedOrgMembership>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
@@ -3646,8 +3159,8 @@ export const getOrgSettings: API.OperationMethod<
   GetOrgSettingsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetOrgSettingsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<FormattedApiOrgSettings>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetOrgSettingsRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<FormattedApiOrgSettings>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3664,8 +3177,8 @@ export const getPlugin: API.OperationMethod<
   GetPluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetPluginRequest>,
-  output: __S(1128, __c35, 8) as any as S.Schema<FormattedApiPlugin>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetPluginRequest>,
+  output: __S(1160, __c36, 8) as any as S.Schema<FormattedApiPlugin>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3681,7 +3194,7 @@ export const getStack: API.OperationMethod<
   GetStackError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetStackRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetStackRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StackV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
@@ -3698,8 +3211,8 @@ export const getStackConnections: API.OperationMethod<
   GetStackConnectionsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetStackConnectionsRequest>,
-  output: __S(1192, __c37, 8) as any as S.Schema<StackConnectionsV1>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetStackConnectionsRequest>,
+  output: __S(1224, __c38, 8) as any as S.Schema<StackConnectionsV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3716,8 +3229,8 @@ export const getToken: API.OperationMethod<
   GetTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetTokenRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<AuthToken>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetTokenRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<AuthToken>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3730,14 +3243,14 @@ export type ListAccessPoliciesError = Forbidden | Conflict | GrafanaCloudOpError
 /** Get a list of access policies */
 export const listAccessPolicies: API.PaginatedOperationMethod<
   ListAccessPoliciesRequest,
-  AccessPolicyListResponse,
+  MarkedAccessPolicyListResponse,
   ListAccessPoliciesError,
   GrafanaCloudOpContext,
-  AuthAccessPolicy
+  MarkedAccessPolicyListResponseItemsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1280, __c40, 0) as any as S.Schema<ListAccessPoliciesRequest>,
-    output: __S(1282, __c40, 2) as any as S.Schema<AccessPolicyListResponse>,
+    input: __S(1312, __c41, 0) as any as S.Schema<ListAccessPoliciesRequest>,
+    output: __S(1316, __c41, 4) as any as S.Schema<MarkedAccessPolicyListResponse>,
     errors: [Forbidden, Conflict],
     serviceErrors: GrafanaCloudServiceErrors,
     protocol: GrafanaCloudProtocol,
@@ -3762,8 +3275,8 @@ export const listInstancePlugins: API.OperationMethod<
   ListInstancePluginsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<ListInstancePluginsRequest>,
-  output: __S(1346, __c42, 2) as any as S.Schema<ListInstancePluginsResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<ListInstancePluginsRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<ListInstancePluginsResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3782,8 +3295,8 @@ export const listInstances: API.PaginatedOperationMethod<
   FormattedApiInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1376, __c43, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(1409, __c44, 1) as any as S.Schema<ListInstancesResponse>,
+    input: __S(1408, __c44, 0) as any as S.Schema<ListInstancesRequest>,
+    output: __S(1441, __c45, 1) as any as S.Schema<ListInstancesResponse>,
     errors: [Forbidden, Conflict],
     serviceErrors: GrafanaCloudServiceErrors,
     protocol: GrafanaCloudProtocol,
@@ -3809,8 +3322,8 @@ export const listInstanceServiceAccountTokens: API.OperationMethod<
   ListInstanceServiceAccountTokensError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ListInstanceServiceAccountTokensRequest>,
-  output: __S(1475, __c46, 3) as any as S.Schema<ListInstanceServiceAccountTokensResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListInstanceServiceAccountTokensRequest>,
+  output: __S(1507, __c47, 3) as any as S.Schema<ListInstanceServiceAccountTokensResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3827,8 +3340,8 @@ export const listInstanceUsers: API.OperationMethod<
   ListInstanceUsersError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ListInstanceUsersRequest>,
-  output: __S(1507, __c47, 3) as any as S.Schema<InstanceUsersResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ListInstanceUsersRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<InstanceUsersResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3845,8 +3358,8 @@ export const listOrgInstances: API.OperationMethod<
   ListOrgInstancesError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<ListOrgInstancesRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<ListOrgInstancesResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<ListOrgInstancesRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<ListOrgInstancesResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3862,8 +3375,8 @@ export const listOrgMembers: API.OperationMethod<
   ListOrgMembersError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<ListOrgMembersRequest>,
-  output: __S(1571, __c49, 3) as any as S.Schema<OrgMemberListResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListOrgMembersRequest>,
+  output: __S(1603, __c50, 3) as any as S.Schema<OrgMemberListResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3879,8 +3392,8 @@ export const listOrgStackRegions: API.OperationMethod<
   ListOrgStackRegionsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<ListOrgStackRegionsRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<ListOrgStackRegionsResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<ListOrgStackRegionsRequest>,
+  output: __S(1635, __c51, 3) as any as S.Schema<ListOrgStackRegionsResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3896,8 +3409,8 @@ export const listStackRegions: API.OperationMethod<
   ListStackRegionsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ListStackRegionsRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListStackRegionsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ListStackRegionsRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<ListStackRegionsResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3915,8 +3428,8 @@ export const listStacks: API.PaginatedOperationMethod<
   StackV1
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1664, __c52, 0) as any as S.Schema<ListStacksRequest>,
-    output: __S(1666, __c52, 2) as any as S.Schema<PaginatedResponseStackV1>,
+    input: __S(1696, __c53, 0) as any as S.Schema<ListStacksRequest>,
+    output: __S(1698, __c53, 2) as any as S.Schema<PaginatedResponseStackV1>,
     errors: [],
     serviceErrors: GrafanaCloudServiceErrors,
     protocol: GrafanaCloudProtocol,
@@ -3944,8 +3457,8 @@ export const listTokens: API.PaginatedOperationMethod<
   AuthToken
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1760, __c55, 0) as any as S.Schema<ListTokensRequest>,
-    output: __S(1762, __c55, 2) as any as S.Schema<TokenListResponse>,
+    input: __S(1792, __c56, 0) as any as S.Schema<ListTokensRequest>,
+    output: __S(1794, __c56, 2) as any as S.Schema<TokenListResponse>,
     errors: [Forbidden, Conflict],
     serviceErrors: GrafanaCloudServiceErrors,
     protocol: GrafanaCloudProtocol,
@@ -3971,8 +3484,8 @@ export const renewMarketplaceLicense: API.OperationMethod<
   RenewMarketplaceLicenseError,
   GrafanaCloudPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<RenewMarketplaceLicenseRequest>,
-  output: __S(1793, __c56, 1) as any as S.Schema<MarketplaceLicenseRenewalResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<RenewMarketplaceLicenseRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<MarketplaceLicenseRenewalResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudPublicProtocol,
@@ -3989,8 +3502,8 @@ export const searchInstanceServiceAccounts: API.OperationMethod<
   SearchInstanceServiceAccountsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<SearchInstanceServiceAccountsRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<ServiceAccountSearchResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<SearchInstanceServiceAccountsRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<ServiceAccountSearchResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4007,8 +3520,8 @@ export const updateAccessPolicy: API.OperationMethod<
   UpdateAccessPolicyError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateAccessPolicyRequest>,
-  output: __S(2248, __c70, 8) as any as S.Schema<AuthAccessPolicy>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UpdateAccessPolicyRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<AuthAccessPolicy>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4025,8 +3538,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4042,7 +3555,7 @@ export const updateInstancePlugin: API.OperationMethod<
   UpdateInstancePluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateInstancePluginRequest>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UpdateInstancePluginRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<FormattedApiInstancePlugin>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
@@ -4059,7 +3572,7 @@ export const updateOrgMember: API.OperationMethod<
   UpdateOrgMemberError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<UpdateOrgMemberRequest>,
+  input: __S(1984, __c62, 0) as any as S.Schema<UpdateOrgMemberRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<FormattedOrgMembership>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
@@ -4077,8 +3590,8 @@ export const updateOrgSettings: API.OperationMethod<
   UpdateOrgSettingsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<UpdateOrgSettingsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<FormattedApiOrgSettings>,
+  input: __S(2016, __c63, 0) as any as S.Schema<UpdateOrgSettingsRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<FormattedApiOrgSettings>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4094,7 +3607,7 @@ export const updateStack: API.OperationMethod<
   UpdateStackError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UpdateStackRequest>,
+  input: __S(2048, __c64, 0) as any as S.Schema<UpdateStackRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StackV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
@@ -4112,8 +3625,8 @@ export const updateToken: API.OperationMethod<
   UpdateTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<UpdateTokenRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<AuthToken>,
+  input: __S(2080, __c65, 0) as any as S.Schema<UpdateTokenRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<AuthToken>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4163,7 +3676,7 @@ function __c2(j: number): any {
           latestVersion: S.String,
           createdAt: S.String,
           updatedAt: S.optional(S.String),
-          links: __S(2369, __c74, 1),
+          links: __S(2433, __c76, 1),
         }),
       ).annotate({ identifier: "FormattedApiInstancePlugin" });
   }
@@ -4308,7 +3821,7 @@ function __c9(j: number): any {
           subscriptions: S.Unknown,
           marketplaceSubscription: S.NullOr(__S(256, __c8, 0)),
           mfaEnabled: S.optional(S.Boolean),
-          extraPermissions: S.optional(__S(2208, __c69, 0)),
+          extraPermissions: S.optional(__S(2240, __c70, 0)),
           grafanaStaffAccess: S.optional(S.NullOr(__S(257, __c8, 1))),
         }),
       ).annotate({ identifier: "FormattedOrgMembership" });
@@ -4321,10 +3834,10 @@ function __c10(j: number): any {
         S.Struct({
           deleteProtection: S.optional(S.NullOr(S.Boolean)),
           description: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(2400, __c75, 0)),
+          labels: S.optional(__S(2464, __c77, 0)),
           name: S.String,
           org: S.String,
-          plugins: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          plugins: S.optional(S.NullOr(__S(2368, __c74, 0))),
           region: S.String,
           slug: S.String,
           stackType: S.optional(S.String),
@@ -4341,7 +3854,7 @@ function __c11(j: number): any {
           deleteProtection: S.Boolean,
           description: S.NullOr(S.String),
           id: S.Number,
-          labels: __S(2400, __c75, 0),
+          labels: __S(2464, __c77, 0),
           name: S.String,
           orgId: S.Number,
           orgSlug: S.String,
@@ -4523,7 +4036,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          scopes: S.optional(__S(2304, __c72, 0)),
+          scopes: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "AccessPoliciesConfigSetsItem" });
     case 5:
@@ -4557,15 +4070,33 @@ function __c23(j: number): any {
         S.Struct({
           orgId: S.optional(S.Number.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
+          stackType: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/stack-regions/closest", code: 200 })),
       ).annotate({ identifier: "GetClosestStackRegionRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetClosestStackRegionResponse",
-      });
   }
 }
 function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          status: S.String,
+          visibility: S.String,
+          slug: S.String,
+          name: S.String,
+          publicName: S.String,
+          description: S.String,
+          provider: S.String,
+          createdAt: S.String,
+          updatedAt: S.NullOr(S.String),
+          sortOrder: S.Number,
+          acceptingNewStacks: S.Boolean,
+        }),
+      ).annotate({ identifier: "FormattedApiPublicStackRegion" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4576,7 +4107,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetInstanceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4593,7 +4124,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetInstancePluginRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4603,7 +4134,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetInstanceReadinessRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4632,7 +4163,7 @@ function __c27(j: number): any {
           orgId: S.Number,
           requiredBy: S.optional(S.String),
           role: S.String,
-          teams: S.NullOr(__S(2304, __c72, 0)),
+          teams: S.NullOr(__S(2368, __c74, 0)),
           tokens: S.optional(S.Number),
           uid: S.optional(S.String),
           updatedAt: S.String,
@@ -4640,7 +4171,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "ServiceAccountProfileDTO" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4674,7 +4205,7 @@ function __c28(j: number): any {
           msaSignedAt: S.NullOr(S.String),
           msaSignedBy: S.NullOr(S.String),
           enterprisePlugins: S.Number,
-          licenseProducts: __S(2304, __c72, 0),
+          licenseProducts: __S(2368, __c74, 0),
           grafanaCloud: S.Number,
           privacy: S.String,
           reseller: S.String,
@@ -4721,13 +4252,13 @@ function __c28(j: number): any {
           maxTokenExpirationDays: S.Number,
           mfaRequired: S.optional(S.Boolean),
           mfaAdminRecoveryOnly: S.optional(S.Boolean),
-          links: __S(2369, __c74, 1),
+          links: __S(2433, __c76, 1),
           subscriptions: S.Unknown,
         }),
       ).annotate({ identifier: "FormattedApiOrgPublic" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4747,7 +4278,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "BilledUsageUsagesItemCreditsItem" });
     case 2:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(961, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4757,7 +4288,7 @@ function __c29(j: number): any {
           attributedCost: S.optional(S.Number),
           attributedUsage: S.optional(S.Number),
           browserUsage: S.optional(S.Number),
-          credits: S.optional(__S(930, __c29, 2)),
+          credits: S.optional(__S(962, __c30, 2)),
           dpm: S.optional(S.Number),
           grafanaUsage: S.optional(S.Number),
           id: S.Number,
@@ -4776,7 +4307,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "BilledUsageUsagesItem" });
     case 4:
-      return S.Array(__S(931, __c29, 3));
+      return S.Array(__S(963, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4793,15 +4324,15 @@ function __c29(j: number): any {
           dimensionName: S.String,
           includedUsage: S.Number,
           unit: S.String,
-          usages: __S(932, __c29, 4),
+          usages: __S(964, __c30, 4),
         }),
       ).annotate({ identifier: "BilledUsage" });
     case 6:
-      return S.Array(__S(933, __c29, 5));
+      return S.Array(__S(965, __c30, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          items: __S(934, __c29, 6),
+          items: __S(966, __c30, 6),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -4812,7 +4343,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetOrgBilledUsageResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4830,17 +4361,17 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "OrgBilledUsageHistoryItemsItem" });
     case 2:
-      return S.Array(__S(961, __c30, 1));
+      return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: __S(962, __c30, 2),
+          items: __S(994, __c31, 2),
         }),
       ).annotate({ identifier: "OrgBilledUsageHistory" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4853,7 +4384,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetOrgMemberRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4863,7 +4394,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetOrgSettingsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4873,12 +4404,12 @@ function __c33(j: number): any {
           maxTokenExpirationDays: S.optional(S.NullOr(S.Number)),
           mfaAdminRecoveryOnly: S.optional(S.NullOr(S.Boolean)),
           mfaRequired: S.optional(S.NullOr(S.Boolean)),
-          allowedInviteDomains: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          allowedInviteDomains: S.optional(S.NullOr(__S(2368, __c74, 0))),
         }),
       ).annotate({ identifier: "FormattedApiOrgSettings" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4916,7 +4447,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonInfoLinksItem" });
     case 4:
-      return S.Array(__S(1091, __c34, 3));
+      return S.Array(__S(1123, __c35, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4932,17 +4463,17 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonInfoScreenshotsItem" });
     case 7:
-      return S.Array(__S(1094, __c34, 6));
+      return S.Array(__S(1126, __c35, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(1089, __c34, 1)),
-          build: S.optional(__S(1090, __c34, 2)),
+          author: S.optional(__S(1121, __c35, 1)),
+          build: S.optional(__S(1122, __c35, 2)),
           description: S.optional(S.String),
-          keywords: __S(2304, __c72, 0),
-          links: S.optional(__S(1092, __c34, 4)),
-          logos: __S(1093, __c34, 5),
-          screenshots: S.optional(__S(1095, __c34, 7)),
+          keywords: __S(2368, __c74, 0),
+          links: S.optional(__S(1124, __c35, 4)),
+          logos: __S(1125, __c35, 5),
+          screenshots: S.optional(__S(1127, __c35, 7)),
           updated: S.String,
           version: S.String,
         }),
@@ -4959,12 +4490,12 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonDependenciesPluginsItem" });
     case 10:
-      return S.Array(__S(1097, __c34, 9));
+      return S.Array(__S(1129, __c35, 9));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            exposedComponents: S.optional(__S(2304, __c72, 0)),
+            exposedComponents: S.optional(__S(2368, __c74, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -4974,8 +4505,8 @@ function __c34(j: number): any {
         S.Struct({
           grafanaVersion: S.optional(S.String),
           grafanaDependency: S.String,
-          plugins: S.optional(__S(1098, __c34, 10)),
-          extensions: S.optional(__S(1099, __c34, 11)),
+          plugins: S.optional(__S(1130, __c35, 10)),
+          extensions: S.optional(__S(1131, __c35, 11)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonDependencies" });
     case 13:
@@ -5006,7 +4537,7 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonIncludesItem" });
     case 15:
-      return S.Array(__S(1102, __c34, 14));
+      return S.Array(__S(1134, __c35, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -5035,8 +4566,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          scopes: S.optional(__S(2304, __c72, 0)),
-          params: S.optional(__S(1107, __c34, 19)),
+          scopes: S.optional(__S(2368, __c74, 0)),
+          params: S.optional(__S(1139, __c35, 19)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemTokenAuth" });
     case 21:
@@ -5052,8 +4583,8 @@ function __c34(j: number): any {
         S.StructWithRest(
           S.Struct({
             url: S.optional(S.String),
-            scopes: S.optional(__S(2304, __c72, 0)),
-            params: S.optional(__S(1109, __c34, 21)),
+            scopes: S.optional(__S(2368, __c74, 0)),
+            params: S.optional(__S(1141, __c35, 21)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -5066,7 +4597,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemUrlParamsItem" });
     case 24:
-      return S.Array(__S(1111, __c34, 23));
+      return S.Array(__S(1143, __c35, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -5076,15 +4607,15 @@ function __c34(j: number): any {
           reqSignedIn: S.optional(S.Boolean),
           reqRole: S.optional(S.String),
           reqAction: S.optional(S.String),
-          headers: S.optional(__S(1105, __c34, 17)),
-          body: S.optional(__S(1106, __c34, 18)),
-          tokenAuth: S.optional(__S(1108, __c34, 20)),
-          jwtTokenAuth: S.optional(__S(1110, __c34, 22)),
-          urlParams: S.optional(__S(1112, __c34, 24)),
+          headers: S.optional(__S(1137, __c35, 17)),
+          body: S.optional(__S(1138, __c35, 18)),
+          tokenAuth: S.optional(__S(1140, __c35, 20)),
+          jwtTokenAuth: S.optional(__S(1142, __c35, 22)),
+          urlParams: S.optional(__S(1144, __c35, 24)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItem" });
     case 26:
-      return S.Array(__S(1113, __c34, 25));
+      return S.Array(__S(1145, __c35, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -5093,12 +4624,12 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonIamPermissionsItem" });
     case 28:
-      return S.Array(__S(1115, __c34, 27));
+      return S.Array(__S(1147, __c35, 27));
     case 29:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            permissions: S.optional(__S(1116, __c34, 28)),
+            permissions: S.optional(__S(1148, __c35, 28)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -5108,27 +4639,27 @@ function __c34(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           description: S.optional(S.String),
-          permissions: S.optional(__S(1116, __c34, 28)),
+          permissions: S.optional(__S(1148, __c35, 28)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRolesItemRole" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(1118, __c34, 30)),
-          grants: S.optional(__S(2304, __c72, 0)),
+          role: S.optional(__S(1150, __c35, 30)),
+          grants: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRolesItem" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1119, __c34, 31));
+      return S.Array(__S(1151, __c35, 31));
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            targets: __S(2304, __c72, 0),
+            targets: __S(2368, __c74, 0),
             title: S.String,
             description: S.optional(S.String),
           }),
@@ -5136,7 +4667,7 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonExtensionsAddedComponentsItem" });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1153, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -5149,16 +4680,16 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonExtensionsExposedComponentsItem" });
     case 4:
-      return S.Array(__S(1123, __c35, 3));
+      return S.Array(__S(1155, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            addedComponents: S.optional(__S(1122, __c35, 2)),
-            addedLinks: S.optional(__S(1122, __c35, 2)),
-            addedFunctions: S.optional(__S(1122, __c35, 2)),
-            exposedComponents: S.optional(__S(1124, __c35, 4)),
-            extensionPoints: S.optional(__S(1124, __c35, 4)),
+            addedComponents: S.optional(__S(1154, __c36, 2)),
+            addedLinks: S.optional(__S(1154, __c36, 2)),
+            addedFunctions: S.optional(__S(1154, __c36, 2)),
+            exposedComponents: S.optional(__S(1156, __c36, 4)),
+            extensionPoints: S.optional(__S(1156, __c36, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -5168,9 +4699,9 @@ function __c35(j: number): any {
         S.Struct({
           id: S.String,
           type: S.String,
-          info: __S(1096, __c34, 8),
+          info: __S(1128, __c35, 8),
           name: S.String,
-          dependencies: __S(1100, __c34, 12),
+          dependencies: __S(1132, __c35, 12),
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           alerting: S.optional(S.Boolean),
           annotations: S.optional(S.Boolean),
@@ -5180,10 +4711,10 @@ function __c35(j: number): any {
           builtIn: S.optional(S.Boolean),
           category: S.optional(S.String),
           docsPath: S.optional(S.String),
-          enterpriseFeatures: S.optional(__S(1101, __c34, 13)),
+          enterpriseFeatures: S.optional(__S(1133, __c35, 13)),
           executable: S.optional(S.String),
           hideFromList: S.optional(S.Boolean),
-          includes: S.optional(__S(1103, __c34, 15)),
+          includes: S.optional(__S(1135, __c35, 15)),
           logs: S.optional(S.Boolean),
           metrics: S.optional(S.Boolean),
           mixed: S.optional(S.Boolean),
@@ -5191,17 +4722,17 @@ function __c35(j: number): any {
           pascalName: S.optional(S.String),
           preload: S.optional(S.Boolean),
           suggestions: S.optional(S.Boolean),
-          queryOptions: S.optional(__S(1104, __c34, 16)),
-          routes: S.optional(__S(1114, __c34, 26)),
+          queryOptions: S.optional(__S(1136, __c35, 16)),
+          routes: S.optional(__S(1146, __c35, 26)),
           skipDataQuery: S.optional(S.Boolean),
           skipDefaultQuery: S.optional(S.Boolean),
           state: S.optional(S.String),
           streaming: S.optional(S.Boolean),
           tracing: S.optional(S.Boolean),
-          iam: S.optional(__S(1117, __c34, 29)),
-          roles: S.optional(__S(1120, __c35, 0)),
-          extensions: S.optional(__S(1125, __c35, 5)),
-          languages: S.optional(__S(2304, __c72, 0)),
+          iam: S.optional(__S(1149, __c35, 29)),
+          roles: S.optional(__S(1152, __c36, 0)),
+          extensions: S.optional(__S(1157, __c36, 5)),
+          languages: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJson" });
     case 7:
@@ -5247,20 +4778,20 @@ function __c35(j: number): any {
           datasourceQueryCount: S.optional(S.NullOr(S.Number)),
           signatureType: S.String,
           packages: S.Unknown,
-          links: __S(2369, __c74, 1),
+          links: __S(2433, __c76, 1),
           angularDetected: S.Boolean,
           licenseUrl: S.optional(S.String),
           documentationUrl: S.optional(S.String),
-          json: S.optional(__S(1126, __c35, 6)),
+          json: S.optional(__S(1158, __c36, 6)),
           category: S.optional(S.String),
-          managed: S.optional(__S(1127, __c35, 7)),
+          managed: S.optional(__S(1159, __c36, 7)),
           hasDocumentation: S.optional(S.Boolean),
           prices: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "FormattedApiPlugin" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5270,7 +4801,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetStackRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5289,12 +4820,12 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alias: S.optional(S.String),
-          availabilityZoneIds: S.optional(S.NullOr(__S(2304, __c72, 0))),
-          availabilityZones: S.optional(S.NullOr(__S(2304, __c72, 0))),
-          domainNames: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          availabilityZoneIds: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          availabilityZones: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          domainNames: S.optional(S.NullOr(__S(2368, __c74, 0))),
           endpointName: S.optional(S.String),
           privateDNS: S.optional(S.String),
-          regions: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          regions: S.optional(S.NullOr(__S(2368, __c74, 0))),
           serviceAttachment: S.optional(S.String),
           serviceName: S.optional(S.String),
         }),
@@ -5303,15 +4834,15 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           multiAZ: S.Boolean,
-          privateConnectivityInfo: S.optional(__S(1186, __c37, 2)),
+          privateConnectivityInfo: S.optional(__S(1218, __c38, 2)),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "StackConnectionOtlpV1" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          api: __S(1186, __c37, 2),
-          gateway: __S(1186, __c37, 2),
+          api: __S(1218, __c38, 2),
+          gateway: __S(1218, __c38, 2),
         }),
       ).annotate({ identifier: "StackConnectionPdcV1" });
     case 5:
@@ -5327,26 +4858,26 @@ function __c37(j: number): any {
         S.Struct({
           allowlistUrl: S.optional(S.String),
           id: S.Number,
-          privateConnectivityInfo: S.optional(__S(1186, __c37, 2)),
+          privateConnectivityInfo: S.optional(__S(1218, __c38, 2)),
           type: S.String,
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "StackConnectionTenantV1" });
     case 7:
-      return S.Array(__S(1190, __c37, 6));
+      return S.Array(__S(1222, __c38, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          appPlatform: S.optional(__S(1185, __c37, 1)),
-          otlp: S.optional(__S(1187, __c37, 3)),
-          pdc: S.optional(__S(1188, __c37, 4)),
-          services: S.optional(__S(1189, __c37, 5)),
-          tenants: S.NullOr(__S(1191, __c37, 7)),
+          appPlatform: S.optional(__S(1217, __c38, 1)),
+          otlp: S.optional(__S(1219, __c38, 3)),
+          pdc: S.optional(__S(1220, __c38, 4)),
+          services: S.optional(__S(1221, __c38, 5)),
+          tenants: S.NullOr(__S(1223, __c38, 7)),
         }),
       ).annotate({ identifier: "StackConnectionsV1" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5358,7 +4889,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetTokenRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5377,7 +4908,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "AuthToken" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5393,17 +4924,43 @@ function __c40(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/accesspolicies", code: 200 })),
       ).annotate({ identifier: "ListAccessPoliciesRequest" });
     case 1:
-      return S.Array(__S(2248, __c70, 8));
+      return S.suspend(() =>
+        S.Struct({
+          partnerDisplayName: S.String,
+          stackId: S.Number,
+          stackSlug: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "MarkedAccessPolicyListResponseItemsItemPartnerConnection" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1281, __c40, 1),
-          metadata: __S(1313, __c41, 1),
+          id: S.optional(S.String),
+          orgId: S.optional(S.String),
+          name: S.String,
+          displayName: S.optional(S.String),
+          source: S.optional(S.String),
+          scopes: __S(2240, __c70, 0),
+          realms: __S(2275, __c71, 3),
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+          conditions: S.optional(__S(2276, __c71, 4)),
+          attributes: S.optional(__S(2279, __c71, 7)),
+          status: S.optional(S.String),
+          partnerConnection: S.optional(__S(1313, __c41, 1)),
         }),
-      ).annotate({ identifier: "AccessPolicyListResponse" });
+      ).annotate({ identifier: "MarkedAccessPolicyListResponseItemsItem" });
+    case 3:
+      return S.Array(__S(1314, __c41, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1315, __c41, 3),
+          metadata: __S(1345, __c42, 1),
+        }),
+      ).annotate({ identifier: "MarkedAccessPolicyListResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5412,16 +4969,16 @@ function __c41(j: number): any {
           nextPage: S.optional(S.NullOr(S.String)),
           pageSize: S.Number,
         }),
-      ).annotate({ identifier: "AccessPolicyListResponseMetadataPagination" });
+      ).annotate({ identifier: "MarkedAccessPolicyListResponseMetadataPagination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(1312, __c41, 0),
+          pagination: __S(1344, __c42, 0),
         }),
-      ).annotate({ identifier: "AccessPolicyListResponseMetadata" });
+      ).annotate({ identifier: "MarkedAccessPolicyListResponseMetadata" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5436,7 +4993,7 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1345, __c42, 1),
+          items: __S(1377, __c43, 1),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -5447,13 +5004,13 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListInstancePluginsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(S.String.pipe(T.Query())),
-          clusterIdIn: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
+          clusterIdIn: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
           cursor: S.optional(S.Number.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           hosted: S.optional(S.Boolean.pipe(T.Query())),
@@ -5462,7 +5019,7 @@ function __c43(j: number): any {
           idMin: S.optional(S.Number.pipe(T.Query())),
           includeLabels: S.optional(S.Boolean.pipe(T.Query())),
           includePromCurrentActiveSeries: S.optional(S.Boolean.pipe(T.Query())),
-          labels: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          labels: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           nameIn: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -5476,28 +5033,28 @@ function __c43(j: number): any {
           planIn: S.optional(S.String.pipe(T.Query())),
           planNot: S.optional(S.String.pipe(T.Query())),
           region: S.optional(S.String.pipe(T.Query())),
-          regionIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          regionIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           slugIn: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           updatedOrCreatedAtMin: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
-          versionIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          versionIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
           versionNot: S.optional(S.String.pipe(T.Query())),
-          versionNotIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          versionNotIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/instances", code: 200 })),
       ).annotate({ identifier: "ListInstancesRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1408, __c44, 0),
+          items: __S(1440, __c45, 0),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -5508,13 +5065,13 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5543,14 +5100,14 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "TokenDTO" });
     case 2:
-      return S.Array(__S(1473, __c46, 1));
+      return S.Array(__S(1505, __c47, 1));
     case 3:
-      return S.suspend(() => __S(1474, __c46, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1506, __c47, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListInstanceServiceAccountTokensResponse",
       });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5576,16 +5133,16 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "InstanceUser" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1537, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: S.NullOr(__S(1506, __c47, 2)),
+          items: S.NullOr(__S(1538, __c48, 2)),
         }),
       ).annotate({ identifier: "InstanceUsersResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5594,22 +5151,22 @@ function __c48(j: number): any {
           cluster: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.Number.pipe(T.Query())),
-          idIn: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
+          idIn: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          nameIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          nameIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           plan: S.optional(S.String.pipe(T.Query())),
-          planIn: S.optional(__S(2208, __c69, 0).pipe(T.Query())),
+          planIn: S.optional(__S(2240, __c70, 0).pipe(T.Query())),
           planNot: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          slugIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          slugIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
-          urlIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          urlIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/orgs/{orgSlug}/instances", code: 200 })),
       ).annotate({ identifier: "ListOrgInstancesRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5658,12 +5215,12 @@ function __c49(j: number): any {
           subscriptions: S.Unknown,
           marketplaceSubscription: S.NullOr(__S(256, __c8, 0)),
           mfaEnabled: S.optional(S.Boolean),
-          extraPermissions: S.optional(__S(2208, __c69, 0)),
+          extraPermissions: S.optional(__S(2240, __c70, 0)),
           grafanaStaffAccess: S.optional(S.NullOr(__S(257, __c8, 1))),
         }),
       ).annotate({ identifier: "OrgMemberListResponseItemsItem" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5676,13 +5233,13 @@ function __c49(j: number): any {
           direction: S.optional(S.String),
           cursor: S.optional(S.Number),
           nextCursor: S.optional(S.Number),
-          items: __S(1570, __c49, 2),
-          links: __S(2369, __c74, 1),
+          items: __S(1602, __c50, 2),
+          links: __S(2433, __c76, 1),
         }),
       ).annotate({ identifier: "OrgMemberListResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5702,11 +5259,11 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiOrgStackRegion" });
     case 2:
-      return S.Array(__S(1601, __c50, 1));
+      return S.Array(__S(1633, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1602, __c50, 2),
+          items: __S(1634, __c51, 2),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -5717,7 +5274,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ListOrgStackRegionsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5725,22 +5282,23 @@ function __c51(j: number): any {
           countryCode: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.Number.pipe(T.Query())),
-          idIn: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
-          labels: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          idIn: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
+          labels: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           orgId: S.optional(S.Number.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
           providerRegion: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          slugIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
+          slugIn: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          stackType: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/stack-regions", code: 200 })),
       ).annotate({ identifier: "ListStackRegionsRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1633, __c51, 1),
+          items: __S(1665, __c52, 1),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -5751,7 +5309,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ListStackRegionsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5766,7 +5324,7 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.NullOr(__S(1665, __c52, 1)),
+          items: S.NullOr(__S(1697, __c53, 1)),
           page: S.Number,
           pageSize: S.Number,
           pages: S.Number,
@@ -5775,7 +5333,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "PaginatedResponseStackV1" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5785,13 +5343,13 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CheckOrgVisibilityRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CheckOrgVisibilityResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5813,17 +5371,17 @@ function __c55(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/tokens", code: 200 })),
       ).annotate({ identifier: "ListTokensRequest" });
     case 1:
-      return S.Array(__S(1248, __c39, 0));
+      return S.Array(__S(1280, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1761, __c55, 1),
-          metadata: __S(1313, __c41, 1),
+          items: __S(1793, __c56, 1),
+          metadata: __S(1345, __c42, 1),
         }),
       ).annotate({ identifier: "TokenListResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5839,7 +5397,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "MarketplaceLicenseRenewalResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5863,13 +5421,13 @@ function __c57(j: number): any {
         S.Struct({
           page: S.Number,
           perPage: S.Number,
-          serviceAccounts: __S(1825, __c57, 1),
+          serviceAccounts: __S(1857, __c58, 1),
           totalCount: S.Number,
         }),
       ).annotate({ identifier: "ServiceAccountSearchResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5877,17 +5435,17 @@ function __c58(j: number): any {
           id: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Query()),
           orgId: S.optional(S.Number.pipe(T.Query())),
-          attributes: S.optional(S.NullOr(__S(2274, __c71, 2))),
-          conditions: S.optional(S.NullOr(__S(2275, __c71, 3))),
+          attributes: S.optional(S.NullOr(__S(2338, __c73, 2))),
+          conditions: S.optional(S.NullOr(__S(2339, __c73, 3))),
           displayName: S.optional(S.String),
-          realms: S.optional(__S(2279, __c71, 7)),
-          scopes: S.optional(__S(2304, __c72, 0)),
+          realms: S.optional(__S(2343, __c73, 7)),
+          scopes: S.optional(__S(2368, __c74, 0)),
           status: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/accesspolicies/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAccessPolicyRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5899,7 +5457,7 @@ function __c59(j: number): any {
           graphite: S.optional(S.Boolean),
           issueLink: S.optional(S.String),
           k6OrgId: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(__S(2400, __c75, 0)),
+          labels: S.optional(__S(2464, __c77, 0)),
           logs: S.optional(S.Boolean),
           name: S.optional(S.String),
           plan: S.optional(S.String),
@@ -5913,7 +5471,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateInstanceRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5932,7 +5490,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateInstancePluginRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5950,14 +5508,14 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateOrgMemberRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugOrId: S.String.pipe(T.Label()),
           aiDataSharingOptOut: S.optional(S.NullOr(S.Boolean)),
-          allowedInviteDomains: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          allowedInviteDomains: S.optional(S.NullOr(__S(2368, __c74, 0))),
           disableTokenExpirationEmails: S.optional(S.NullOr(S.Boolean)),
           maxTokenExpirationDays: S.optional(S.NullOr(S.Number)),
           mfaAdminRecoveryOnly: S.optional(S.NullOr(S.Boolean)),
@@ -5966,7 +5524,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateOrgSettingsRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5974,7 +5532,7 @@ function __c63(j: number): any {
           idOrSlug: S.String.pipe(T.Label()),
           deleteProtection: S.optional(S.NullOr(S.Boolean)),
           description: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(2400, __c75, 0)),
+          labels: S.optional(__S(2464, __c77, 0)),
           name: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
@@ -5982,7 +5540,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateStackRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5996,7 +5554,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6006,7 +5564,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CheckStackReadinessRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6016,7 +5574,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "StackCheckReadinessV1" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6034,30 +5592,30 @@ function __c67(j: number): any {
       ).annotate({ identifier: "StackCheckV1" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           region: S.String.pipe(T.Query()),
           orgId: S.optional(S.Number.pipe(T.Query())),
-          attributes: S.optional(S.NullOr(__S(2274, __c71, 2))),
-          conditions: S.optional(S.NullOr(__S(2275, __c71, 3))),
+          attributes: S.optional(S.NullOr(__S(2338, __c73, 2))),
+          conditions: S.optional(S.NullOr(__S(2339, __c73, 3))),
           displayName: S.optional(S.String),
           name: S.String,
-          realms: __S(2279, __c71, 7),
-          scopes: __S(2304, __c72, 0),
+          realms: __S(2343, __c73, 7),
+          scopes: __S(2368, __c74, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/accesspolicies", code: 200 })),
       ).annotate({ identifier: "CreateAccessPolicyRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6066,21 +5624,21 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "AuthAccessPolicyRealmsItemLabelPoliciesItem" });
     case 1:
-      return S.Array(__S(2240, __c70, 0));
+      return S.Array(__S(2272, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           identifier: S.optional(S.String),
-          labelPolicies: S.optional(__S(2241, __c70, 1)),
+          labelPolicies: S.optional(__S(2273, __c71, 1)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyRealmsItem" });
     case 3:
-      return S.Array(__S(2242, __c70, 2));
+      return S.Array(__S(2274, __c71, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          allowedSubnets: S.optional(__S(2304, __c72, 0)),
+          allowedSubnets: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyConditions" });
     case 5:
@@ -6095,19 +5653,23 @@ function __c70(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          limitedHosts: S.optional(__S(2304, __c72, 0)),
+          limitedHosts: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyAttributesPdcConfiguration" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          lokiQueryPolicy: S.optional(__S(2245, __c70, 5)),
-          allowedScopes: S.optional(__S(2304, __c72, 0)),
-          pdcConfiguration: S.optional(__S(2246, __c70, 6)),
-          allowedAudiences: S.optional(__S(2304, __c72, 0)),
+          lokiQueryPolicy: S.optional(__S(2277, __c71, 5)),
+          allowedScopes: S.optional(__S(2368, __c74, 0)),
+          pdcConfiguration: S.optional(__S(2278, __c71, 6)),
+          allowedAudiences: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyAttributes" });
-    case 8:
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -6115,18 +5677,18 @@ function __c70(j: number): any {
           name: S.String,
           displayName: S.optional(S.String),
           source: S.optional(S.String),
-          scopes: __S(2208, __c69, 0),
-          realms: __S(2243, __c70, 3),
+          scopes: __S(2240, __c70, 0),
+          realms: __S(2275, __c71, 3),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          conditions: S.optional(__S(2244, __c70, 4)),
-          attributes: S.optional(__S(2247, __c70, 7)),
+          conditions: S.optional(__S(2276, __c71, 4)),
+          attributes: S.optional(__S(2279, __c71, 7)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthAccessPolicy" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6138,26 +5700,26 @@ function __c71(j: number): any {
           maxQueryLookback: S.optional(S.NullOr(S.String)),
           maxQueryTime: S.optional(S.NullOr(S.String)),
           minimumLabelsNumber: S.optional(S.NullOr(S.Number)),
-          requiredLabels: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          requiredLabels: S.optional(S.NullOr(__S(2368, __c74, 0))),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestAttributesLokiQueryPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          limitedHosts: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          limitedHosts: S.optional(S.NullOr(__S(2368, __c74, 0))),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestAttributesPdcConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lokiQueryPolicy: S.optional(__S(2272, __c71, 0)),
-          pdcConfiguration: S.optional(__S(2273, __c71, 1)),
+          lokiQueryPolicy: S.optional(__S(2336, __c73, 0)),
+          pdcConfiguration: S.optional(__S(2337, __c73, 1)),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          allowedSubnets: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          allowedSubnets: S.optional(S.NullOr(__S(2368, __c74, 0))),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestConditions" });
     case 4:
@@ -6167,26 +5729,26 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestRealmsItemLabelPoliciesItem" });
     case 5:
-      return S.Array(__S(2276, __c71, 4));
+      return S.Array(__S(2340, __c73, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String,
-          labelPolicies: S.optional(__S(2277, __c71, 5)),
+          labelPolicies: S.optional(__S(2341, __c73, 5)),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestRealmsItem" });
     case 7:
-      return S.Array(__S(2278, __c71, 6));
+      return S.Array(__S(2342, __c73, 6));
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6209,12 +5771,12 @@ function __c73(j: number): any {
           htCluster: S.optional(S.String),
           issueLink: S.optional(S.String),
           k6OrgId: S.optional(S.Number),
-          labels: S.optional(__S(2400, __c75, 0)),
+          labels: S.optional(__S(2464, __c77, 0)),
           logs: S.optional(S.Boolean),
           name: S.String,
           org: S.optional(S.String),
           plan: S.optional(S.String),
-          plugins: S.optional(__S(2304, __c72, 0)),
+          plugins: S.optional(__S(2368, __c74, 0)),
           prometheus: S.optional(S.Boolean),
           publicInstance: S.optional(S.Boolean),
           reasonType: S.optional(S.String),
@@ -6229,7 +5791,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreateInstanceRequest" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6239,16 +5801,16 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiInstanceLinksItem" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(2432, __c76, 0));
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6326,7 +5888,7 @@ function __c76(j: number): any {
           hpInstanceBillingUsage: S.Number,
           id: S.Number,
           incident: S.Number,
-          labels: S.optional(__S(2400, __c75, 0)),
+          labels: S.optional(__S(2464, __c77, 0)),
           machineLearning: S.Number,
           name: S.String,
           orgId: S.Number,
@@ -6373,9 +5935,8 @@ function __c76(j: number): any {
           regionMachineLearningApiUrl: S.String,
           regionLLMGatewayUrl: S.String,
           regionAssistantUrl: S.String,
-          regionSigilUrl: S.String,
           regionAgentO11YUrl: S.String,
-          links: __S(2369, __c74, 1),
+          links: __S(2433, __c76, 1),
           deleteProtection: S.Boolean,
         }),
       ).annotate({ identifier: "FormattedApiInstance" });

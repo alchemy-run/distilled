@@ -590,6 +590,19 @@ export interface GetExperimentSummarizeRequest {
   summarize_scores?: boolean | undefined;
   /** The experiment to compare against, if summarizing scores and metrics. If omitted, will fall back to the `base_exp_id` stored in the experiment metadata, and then to the most recent experiment run in the same project. Must pass `summarize_scores=true` for this id to be used */
   comparison_experiment_id?: string | undefined;
+  /** Whether to include standard_error and 95% confidence_interval on score and metric summaries (opt-in for SDK backward compatibility). */
+  include_confidence_intervals?: boolean | undefined;
+}
+/** Confidence interval for the mean score */
+export interface ConfidenceInterval {
+  /** Lower bound of the confidence interval */
+  low: number;
+  /** Upper bound of the confidence interval */
+  high: number;
+  /** Half-width (margin of error) of the confidence interval */
+  half_width: number;
+  /** Confidence level (e.g. 0.95 for a 95% confidence interval) */
+  level: number;
 }
 /** Summary of a score's performance */
 export interface ScoreSummary {
@@ -603,9 +616,13 @@ export interface ScoreSummary {
   improvements: number;
   /** Number of regressions in the score */
   regressions: number;
+  /** Standard error of the mean score */
+  standard_error?: number | undefined;
+  confidence_interval?: ConfidenceInterval | undefined;
 }
 /** Summary of the experiment's scores */
 export type SummarizeExperimentResponseScoresMap = { [key: string]: ScoreSummary | undefined };
+export type MetricSummaryConfidenceInterval = ConfidenceInterval;
 /** Summary of a metric's performance */
 export interface MetricSummary {
   /** Name of the metric */
@@ -620,6 +637,9 @@ export interface MetricSummary {
   improvements: number;
   /** Number of regressions in the metric */
   regressions: number;
+  /** Standard error of the mean metric */
+  standard_error?: number | undefined;
+  confidence_interval?: ConfidenceInterval | undefined;
 }
 /** Summary of the experiment's metrics */
 export type SummarizeExperimentResponseMetricsMap = { [key: string]: MetricSummary | undefined };
@@ -866,7 +886,7 @@ export const getExperimentSummarize: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetExperimentSummarizeRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<SummarizeExperimentResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<SummarizeExperimentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -902,6 +922,7 @@ function __c0(j: number): any {
           experiment_id: S.String.pipe(T.Label()),
           summarize_scores: S.optional(S.Boolean.pipe(T.Query())),
           comparison_experiment_id: S.optional(S.String.pipe(T.Query())),
+          include_confidence_intervals: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/experiment/{experiment_id}/summarize", code: 200 }),
         ),
@@ -909,16 +930,27 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          low: S.Number,
+          high: S.Number,
+          half_width: S.Number,
+          level: S.Number,
+        }),
+      ).annotate({ identifier: "ConfidenceInterval" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           score: S.Number,
           diff: S.optional(S.Number),
           improvements: S.Number,
           regressions: S.Number,
+          standard_error: S.optional(S.Number),
+          confidence_interval: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "ScoreSummary" });
-    case 2:
-      return S.Record(S.String, __S(1, __c0, 1));
     case 3:
+      return S.Record(S.String, __S(2, __c0, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -927,11 +959,13 @@ function __c0(j: number): any {
           diff: S.optional(S.Number),
           improvements: S.Number,
           regressions: S.Number,
+          standard_error: S.optional(S.Number),
+          confidence_interval: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "MetricSummary" });
-    case 4:
-      return S.Record(S.String, __S(3, __c0, 3));
     case 5:
+      return S.Record(S.String, __S(4, __c0, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           project_name: S.String,
@@ -939,8 +973,8 @@ function __c0(j: number): any {
           project_url: S.String,
           experiment_url: S.String,
           comparison_experiment_name: S.optional(S.NullOr(S.String)),
-          scores: S.optional(S.NullOr(__S(2, __c0, 2))),
-          metrics: S.optional(S.NullOr(__S(4, __c0, 4))),
+          scores: S.optional(S.NullOr(__S(3, __c0, 3))),
+          metrics: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "SummarizeExperimentResponse" });
   }

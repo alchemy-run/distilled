@@ -85,17 +85,21 @@ type Reply = Response | "transport";
 
 /**
  * Fake HttpClient replying from `script` by attempt number (0-based) and
- * recording the TestClock time of every attempt.
+ * recording the TestClock time and headers of every attempt.
  */
 const scripted = (script: (attempt: number) => Reply) => {
-  const attempts: Array<{ readonly at: number; readonly method: string }> = [];
+  const attempts: Array<{
+    readonly at: number;
+    readonly method: string;
+    readonly headers: Record<string, string>;
+  }> = [];
   const layer = Layer.succeed(
     HttpClient.HttpClient,
     HttpClient.make((request) =>
       Effect.gen(function* () {
         const at = yield* Clock.currentTimeMillis;
         const reply = script(attempts.length);
-        attempts.push({ at, method: request.method });
+        attempts.push({ at, method: request.method, headers: { ...request.headers } });
         if (reply === "transport") {
           return yield* Effect.fail(
             new HttpClientError.HttpClientError({
@@ -334,6 +338,64 @@ describe("makeDefault schedule", () => {
     await runVirtual(createThing({}), writes.layer);
     expect(writes.attempts.map((a) => a.method)).toEqual(["POST", "POST", "POST"]);
     expect(writes.times()).toEqual(reads.times());
+  });
+});
+
+describe("idempotency tokens", () => {
+  const createWithKey = API.make(() => ({
+    input: S.Struct({
+      idempotencyKey: S.optional(S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken())),
+    }).pipe(T.Http({ method: "POST", uri: "/orders" })),
+    output: Output,
+    serviceErrors: API_ERRORS,
+    protocol: TestProtocol,
+    retry: TestRetry,
+  })) as unknown as Call;
+
+  const keysOf = (http: ReturnType<typeof scripted>) =>
+    http.attempts.map((a) => a.headers["idempotency-key"]);
+
+  test("a create retried after 503 sends the same Idempotency-Key on every attempt", async () => {
+    const http = scripted(failTimes(2, () => status(503)));
+    const result = await runVirtual(createWithKey({}), http.layer);
+    expect(result._tag).toBe("Success");
+    expect(http.attempts).toHaveLength(3);
+    const keys = keysOf(http);
+    expect(keys[0]).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
+    expect(new Set(keys).size).toBe(1);
+  });
+
+  test("a create retried after a lost connection sends the same Idempotency-Key", async () => {
+    const http = scripted(failTimes(2, () => "transport"));
+    const result = await runVirtual(createWithKey({}), http.layer);
+    expect(result._tag).toBe("Success");
+    expect(http.attempts).toHaveLength(3);
+    expect(new Set(keysOf(http)).size).toBe(1);
+  });
+
+  test("a caller-supplied key is sent unchanged on every attempt", async () => {
+    const http = scripted(failTimes(1, () => status(500)));
+    const result = await runVirtual(createWithKey({ idempotencyKey: "caller-key" }), http.layer);
+    expect(result._tag).toBe("Success");
+    expect(keysOf(http)).toEqual(["caller-key", "caller-key"]);
+  });
+
+  test("separate calls get different keys", async () => {
+    const first = scripted(() => ok());
+    const second = scripted(() => ok());
+    await runVirtual(createWithKey({}), first.layer);
+    await runVirtual(createWithKey({}), second.layer);
+    expect(keysOf(first)[0]).toBeDefined();
+    expect(keysOf(first)[0]).not.toBe(keysOf(second)[0]);
+  });
+
+  test("the caller's input object is left unchanged", async () => {
+    const input: Record<string, unknown> = {};
+    const http = scripted(() => ok());
+    await runVirtual(createWithKey(input), http.layer);
+    expect(input).toEqual({});
   });
 });
 
