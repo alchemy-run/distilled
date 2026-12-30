@@ -865,8 +865,8 @@ export interface DeleteGrafanaIntegrationResponse {
   RequestId?: string | undefined;
 }
 export interface DeleteGrafanaNotificationChannelRequest {
-  ChannelIDs: StringList;
   InstanceId: string;
+  ChannelIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1805,6 +1805,8 @@ export interface IntegrationConfiguration {
   Category?: string | undefined;
   InstanceDesc?: string | undefined;
   GrafanaDashboardURL?: string | undefined;
+  MonitorName?: string | null | undefined;
+  MonitorType?: string | null | undefined;
 }
 export type IntegrationConfigurationList = Array<IntegrationConfiguration>;
 export interface DescribeExporterIntegrationsResponse {
@@ -1934,7 +1936,7 @@ export interface DescribeGrafanaNotificationChannelsRequest {
   Offset: number;
   Limit: number;
   ChannelName?: string | undefined;
-  ChannelIDs?: StringList | undefined;
+  ChannelIds?: StringList | undefined;
   ChannelState?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -10586,8 +10588,8 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ChannelIDs: __S(2704, __c169, 0),
           InstanceId: S.String,
+          ChannelIds: S.optional(__S(2704, __c169, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -12261,6 +12263,8 @@ function __c191(j: number): any {
           Category: S.optional(S.String),
           InstanceDesc: S.optional(S.String),
           GrafanaDashboardURL: S.optional(S.String),
+          MonitorName: S.optional(S.NullOr(S.String)),
+          MonitorType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "IntegrationConfiguration" });
     case 2:
@@ -12674,7 +12678,7 @@ function __c206(j: number): any {
           Offset: S.Number,
           Limit: S.Number,
           ChannelName: S.optional(S.String),
-          ChannelIDs: S.optional(__S(2704, __c169, 0)),
+          ChannelIds: S.optional(__S(2704, __c169, 0)),
           ChannelState: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(

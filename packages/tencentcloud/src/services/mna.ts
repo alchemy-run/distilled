@@ -645,6 +645,11 @@ export interface HardwareInfo {
   GroupId?: string | undefined;
   GroupName?: string | undefined;
   FlowTrunc?: number | undefined;
+  HardwareId?: string | undefined;
+  AccessScope?: number | undefined;
+  AllowedClusterIds?: StringList | undefined;
+  AccessClustersSource?: string | undefined;
+  AllowedRegions?: StringList | undefined;
 }
 export type HardwareInfoList = Array<HardwareInfo>;
 export interface GetHardwareListResponse {
@@ -2959,6 +2964,11 @@ function __c37(j: number): any {
           GroupId: S.optional(S.String),
           GroupName: S.optional(S.String),
           FlowTrunc: S.optional(S.Number),
+          HardwareId: S.optional(S.String),
+          AccessScope: S.optional(S.Number),
+          AllowedClusterIds: S.optional(__S(56, __c7, 0)),
+          AccessClustersSource: S.optional(S.String),
+          AllowedRegions: S.optional(__S(56, __c7, 0)),
         }),
       ).annotate({ identifier: "HardwareInfo" });
     case 2:

@@ -911,6 +911,7 @@ export interface CreateApiKeyRequest {
   ServiceId?: string | undefined;
   WorkloadId?: string | undefined;
   PublicKey?: string | undefined;
+  Scope?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -932,6 +933,7 @@ export interface CreateApiKeyResponse {
   HostKey?: string | undefined;
   User?: string | undefined;
   DashboardUrl?: string | undefined;
+  Scope?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateBenchmarkTaskRequest {
@@ -25593,6 +25595,7 @@ function __c331(j: number): any {
           ServiceId: S.optional(S.String),
           WorkloadId: S.optional(S.String),
           PublicKey: S.optional(S.String),
+          Scope: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "CreateApiKey" })),
       ).annotate({ identifier: "CreateApiKeyRequest" });
@@ -25616,6 +25619,7 @@ function __c331(j: number): any {
           HostKey: S.optional(S.String),
           User: S.optional(S.String),
           DashboardUrl: S.optional(S.String),
+          Scope: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateApiKeyResponse" });

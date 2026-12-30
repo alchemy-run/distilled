@@ -386,6 +386,7 @@ export interface DescribeEdgeAclRulesResponse {
   TotalCount?: number | undefined;
   Rules?: EdgeAclRuleRespList | undefined;
   AllTotalCount?: number | undefined;
+  OccupiedBitmap?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeNatAclRulesRequest {
@@ -440,6 +441,7 @@ export interface DescribeNatAclRulesResponse {
   Rules?: NatAclRuleRespList | undefined;
   TotalCount?: number | undefined;
   AllTotalCount?: number | undefined;
+  OccupiedBitmap?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeOrganMembersRequest {
@@ -455,6 +457,7 @@ export interface AccountGroupInfo {
   GroupId?: string | undefined;
   GroupName?: string | undefined;
 }
+export type MemberInfoList = Array<MemberInfo>;
 export interface OrganMemberItem {
   MemberId?: string | null | undefined;
   AppId?: string | null | undefined;
@@ -479,11 +482,18 @@ export interface OrganMemberItem {
   SgManaged?: number | undefined;
   IsCfwPostPay?: number | undefined;
   SgFreeClaimed?: number | undefined;
+  WafPayStatus?: number | undefined;
+  WafShareRole?: string | undefined;
+  WafSharer?: MemberInfo | undefined;
+  WafSharedUsers?: MemberInfoList | undefined;
+  WafShareTaskPending?: number | undefined;
+  WafPendingUsers?: MemberInfoList | undefined;
 }
 export type OrganMemberItemList = Array<OrganMemberItem>;
 export interface DescribeOrganMembersResponse {
   TotalCount?: number | undefined;
   Members?: OrganMemberItemList | undefined;
+  WafSharerCandidates?: MemberInfoList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeOrganSummaryRequest {
@@ -704,12 +714,12 @@ export interface DescribeRuleGroupsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
-export type MemberInfoList = Array<MemberInfo>;
 export interface ReceiveAccount {
   Uin?: string | undefined;
   Nickname?: string | undefined;
   ReceiverType?: number | undefined;
   Members?: MemberInfoList | undefined;
+  AppId?: string | undefined;
 }
 export type ReceiveAccountList = Array<ReceiveAccount>;
 export interface RuleGroupResp {
@@ -806,6 +816,7 @@ export interface DescribeSecurityGroupRulesResponse {
   Rules?: SecGroupRuleRespList | undefined;
   TotalCount?: number | undefined;
   AllTotalCount?: number | undefined;
+  OccupiedBitmap?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeStrategiesRequest {
@@ -866,6 +877,7 @@ export interface Account {
   OriginRuleNum?: number | undefined;
   TotalQuota?: number | undefined;
   MemberId?: string | undefined;
+  Member?: MemberInfo | undefined;
 }
 export type AccountList = Array<Account>;
 export interface AccountGroupQuotaDetail {
@@ -940,6 +952,7 @@ export interface DescribeVpcAclRulesResponse {
   Rules?: VpcAclRuleRespList | undefined;
   TotalCount?: number | undefined;
   AllTotalCount?: number | undefined;
+  OccupiedBitmap?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DispatchStrategyRequest {
@@ -1157,8 +1170,8 @@ export const createEdgeAclRule: API.OperationMethod<
   CreateEdgeAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<CreateEdgeAclRuleRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateEdgeAclRuleResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<CreateEdgeAclRuleRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<CreateEdgeAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1174,7 +1187,7 @@ export const createEdgeAclRuleGroup: API.OperationMethod<
   CreateEdgeAclRuleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<CreateEdgeAclRuleGroupRequest>,
+  input: __S(392, __c49, 0) as any as S.Schema<CreateEdgeAclRuleGroupRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<CreateEdgeAclRuleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1191,8 +1204,8 @@ export const createNatAclRule: API.OperationMethod<
   CreateNatAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<CreateNatAclRuleRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateNatAclRuleResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<CreateNatAclRuleRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<CreateNatAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1208,7 +1221,7 @@ export const createNatAclRuleGroup: API.OperationMethod<
   CreateNatAclRuleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<CreateNatAclRuleGroupRequest>,
+  input: __S(536, __c67, 0) as any as S.Schema<CreateNatAclRuleGroupRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<CreateNatAclRuleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1225,7 +1238,7 @@ export const createRuleGroup: API.OperationMethod<
   CreateRuleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<CreateRuleGroupRequest>,
+  input: __S(544, __c68, 0) as any as S.Schema<CreateRuleGroupRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<CreateRuleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1242,8 +1255,8 @@ export const createSecurityGroupRule: API.OperationMethod<
   CreateSecurityGroupRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<CreateSecurityGroupRuleRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateSecurityGroupRuleResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<CreateSecurityGroupRuleRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<CreateSecurityGroupRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1259,7 +1272,7 @@ export const createSecurityGroupRuleGroup: API.OperationMethod<
   CreateSecurityGroupRuleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<CreateSecurityGroupRuleGroupRequest>,
+  input: __S(576, __c72, 0) as any as S.Schema<CreateSecurityGroupRuleGroupRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<CreateSecurityGroupRuleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1294,7 +1307,7 @@ export const createVpcAclRule: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<CreateVpcAclRuleRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<CreateVpcAclRuleResponse>,
+  output: __S(296, __c37, 0) as any as S.Schema<CreateVpcAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1514,8 +1527,8 @@ export const describeOrganSummary: API.OperationMethod<
   DescribeOrganSummaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DescribeOrganSummaryRequest>,
-  output: __S(202, __c25, 2) as any as S.Schema<DescribeOrganSummaryResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DescribeOrganSummaryRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<DescribeOrganSummaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1531,8 +1544,8 @@ export const describePolicyRiskAccountProductStats: API.OperationMethod<
   DescribePolicyRiskAccountProductStatsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DescribePolicyRiskAccountProductStatsRequest>,
-  output: __S(213, __c26, 5) as any as S.Schema<DescribePolicyRiskAccountProductStatsResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DescribePolicyRiskAccountProductStatsRequest>,
+  output: __S(221, __c27, 5) as any as S.Schema<DescribePolicyRiskAccountProductStatsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1548,8 +1561,8 @@ export const describeRiskAnalysisDetails: API.OperationMethod<
   DescribeRiskAnalysisDetailsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DescribeRiskAnalysisDetailsRequest>,
-  output: __S(223, __c27, 7) as any as S.Schema<DescribeRiskAnalysisDetailsResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DescribeRiskAnalysisDetailsRequest>,
+  output: __S(231, __c28, 7) as any as S.Schema<DescribeRiskAnalysisDetailsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1565,8 +1578,8 @@ export const describeRiskCategoryStats: API.OperationMethod<
   DescribeRiskCategoryStatsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DescribeRiskCategoryStatsRequest>,
-  output: __S(235, __c29, 3) as any as S.Schema<DescribeRiskCategoryStatsResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DescribeRiskCategoryStatsRequest>,
+  output: __S(243, __c30, 3) as any as S.Schema<DescribeRiskCategoryStatsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1582,8 +1595,8 @@ export const describeRiskList: API.OperationMethod<
   DescribeRiskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DescribeRiskListRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<DescribeRiskListResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DescribeRiskListRequest>,
+  output: __S(251, __c31, 3) as any as S.Schema<DescribeRiskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1599,8 +1612,8 @@ export const describeRuleGroups: API.OperationMethod<
   DescribeRuleGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DescribeRuleGroupsRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<DescribeRuleGroupsResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DescribeRuleGroupsRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<DescribeRuleGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1616,8 +1629,8 @@ export const describeSecurityGroupRule: API.OperationMethod<
   DescribeSecurityGroupRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DescribeSecurityGroupRuleRequest>,
-  output: __S(298, __c37, 2) as any as S.Schema<DescribeSecurityGroupRuleResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DescribeSecurityGroupRuleRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<DescribeSecurityGroupRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1633,8 +1646,8 @@ export const describeSecurityGroupRules: API.OperationMethod<
   DescribeSecurityGroupRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<DescribeSecurityGroupRulesRequest>,
-  output: __S(307, __c38, 3) as any as S.Schema<DescribeSecurityGroupRulesResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<DescribeSecurityGroupRulesRequest>,
+  output: __S(315, __c39, 3) as any as S.Schema<DescribeSecurityGroupRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1650,8 +1663,8 @@ export const describeStrategies: API.OperationMethod<
   DescribeStrategiesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<DescribeStrategiesRequest>,
-  output: __S(314, __c39, 2) as any as S.Schema<DescribeStrategiesResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<DescribeStrategiesRequest>,
+  output: __S(322, __c40, 2) as any as S.Schema<DescribeStrategiesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1667,8 +1680,8 @@ export const describeStrategy: API.OperationMethod<
   DescribeStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<DescribeStrategyRequest>,
-  output: __S(329, __c41, 1) as any as S.Schema<DescribeStrategyResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<DescribeStrategyRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<DescribeStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1684,8 +1697,8 @@ export const describeStrategyAccounts: API.OperationMethod<
   DescribeStrategyAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<DescribeStrategyAccountsRequest>,
-  output: __S(341, __c42, 5) as any as S.Schema<DescribeStrategyAccountsResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<DescribeStrategyAccountsRequest>,
+  output: __S(349, __c43, 5) as any as S.Schema<DescribeStrategyAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1701,8 +1714,8 @@ export const describeStrategyDispatchStatus: API.OperationMethod<
   DescribeStrategyDispatchStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<DescribeStrategyDispatchStatusRequest>,
-  output: __S(345, __c43, 1) as any as S.Schema<DescribeStrategyDispatchStatusResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<DescribeStrategyDispatchStatusRequest>,
+  output: __S(353, __c44, 1) as any as S.Schema<DescribeStrategyDispatchStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1718,8 +1731,8 @@ export const describeVpcAclRules: API.OperationMethod<
   DescribeVpcAclRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DescribeVpcAclRulesRequest>,
-  output: __S(355, __c44, 3) as any as S.Schema<DescribeVpcAclRulesResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<DescribeVpcAclRulesRequest>,
+  output: __S(363, __c45, 3) as any as S.Schema<DescribeVpcAclRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1735,7 +1748,7 @@ export const dispatchStrategy: API.OperationMethod<
   DispatchStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<DispatchStrategyRequest>,
+  input: __S(368, __c46, 0) as any as S.Schema<DispatchStrategyRequest>,
   output: __S(144, __c18, 0) as any as S.Schema<DispatchStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1752,7 +1765,7 @@ export const ignorePolicyRisk: API.OperationMethod<
   IgnorePolicyRiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<IgnorePolicyRiskRequest>,
+  input: __S(376, __c47, 0) as any as S.Schema<IgnorePolicyRiskRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<IgnorePolicyRiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1769,7 +1782,7 @@ export const modifyAccountGroup: API.OperationMethod<
   ModifyAccountGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<ModifyAccountGroupRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<ModifyAccountGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyAccountGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1786,7 +1799,7 @@ export const modifyCfwManaged: API.OperationMethod<
   ModifyCfwManagedError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<ModifyCfwManagedRequest>,
+  input: __S(400, __c50, 0) as any as S.Schema<ModifyCfwManagedRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyCfwManagedResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1803,7 +1816,7 @@ export const modifyCfwShareRole: API.OperationMethod<
   ModifyCfwShareRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<ModifyCfwShareRoleRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<ModifyCfwShareRoleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyCfwShareRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1820,7 +1833,7 @@ export const modifyEdgeAclRule: API.OperationMethod<
   ModifyEdgeAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<ModifyEdgeAclRuleRequest>,
+  input: __S(416, __c52, 0) as any as S.Schema<ModifyEdgeAclRuleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyEdgeAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1837,7 +1850,7 @@ export const modifyEdgeAclRuleSequence: API.OperationMethod<
   ModifyEdgeAclRuleSequenceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<ModifyEdgeAclRuleSequenceRequest>,
+  input: __S(424, __c53, 0) as any as S.Schema<ModifyEdgeAclRuleSequenceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyEdgeAclRuleSequenceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1854,7 +1867,7 @@ export const modifyMemberGroup: API.OperationMethod<
   ModifyMemberGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<ModifyMemberGroupRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<ModifyMemberGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyMemberGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1871,7 +1884,7 @@ export const modifyNatAclRule: API.OperationMethod<
   ModifyNatAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<ModifyNatAclRuleRequest>,
+  input: __S(448, __c56, 0) as any as S.Schema<ModifyNatAclRuleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyNatAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1888,7 +1901,7 @@ export const modifyNatAclRuleSequence: API.OperationMethod<
   ModifyNatAclRuleSequenceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<ModifyNatAclRuleSequenceRequest>,
+  input: __S(456, __c57, 0) as any as S.Schema<ModifyNatAclRuleSequenceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyNatAclRuleSequenceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1905,7 +1918,7 @@ export const modifyRuleGroup: API.OperationMethod<
   ModifyRuleGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<ModifyRuleGroupRequest>,
+  input: __S(464, __c58, 0) as any as S.Schema<ModifyRuleGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyRuleGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1922,7 +1935,7 @@ export const modifySecurityGroupRule: API.OperationMethod<
   ModifySecurityGroupRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<ModifySecurityGroupRuleRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<ModifySecurityGroupRuleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifySecurityGroupRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1939,7 +1952,7 @@ export const modifyStrategy: API.OperationMethod<
   ModifyStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<ModifyStrategyRequest>,
+  input: __S(480, __c60, 0) as any as S.Schema<ModifyStrategyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1956,7 +1969,7 @@ export const modifyStrategySequence: API.OperationMethod<
   ModifyStrategySequenceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<ModifyStrategySequenceRequest>,
+  input: __S(512, __c64, 0) as any as S.Schema<ModifyStrategySequenceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyStrategySequenceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1973,7 +1986,7 @@ export const modifyVpcAclRule: API.OperationMethod<
   ModifyVpcAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<ModifyVpcAclRuleRequest>,
+  input: __S(520, __c65, 0) as any as S.Schema<ModifyVpcAclRuleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyVpcAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1990,7 +2003,7 @@ export const modifyVpcAclRuleSequence: API.OperationMethod<
   ModifyVpcAclRuleSequenceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<ModifyVpcAclRuleSequenceRequest>,
+  input: __S(528, __c66, 0) as any as S.Schema<ModifyVpcAclRuleSequenceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyVpcAclRuleSequenceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2364,6 +2377,7 @@ function __c21(j: number): any {
           TotalCount: S.optional(S.Number),
           Rules: S.optional(__S(170, __c21, 2)),
           AllTotalCount: S.optional(S.Number),
+          OccupiedBitmap: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEdgeAclRulesResponse" });
@@ -2445,6 +2459,7 @@ function __c23(j: number): any {
           Rules: S.optional(__S(186, __c23, 2)),
           TotalCount: S.optional(S.Number),
           AllTotalCount: S.optional(S.Number),
+          OccupiedBitmap: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeNatAclRulesResponse" });
@@ -2498,6 +2513,12 @@ function __c24(j: number): any {
           SgManaged: S.optional(S.Number),
           IsCfwPostPay: S.optional(S.Number),
           SgFreeClaimed: S.optional(S.Number),
+          WafPayStatus: S.optional(S.Number),
+          WafShareRole: S.optional(S.String),
+          WafSharer: S.optional(__S(176, __c22, 0)),
+          WafSharedUsers: S.optional(__S(200, __c25, 0)),
+          WafShareTaskPending: S.optional(S.Number),
+          WafPendingUsers: S.optional(__S(200, __c25, 0)),
         }),
       ).annotate({ identifier: "OrganMemberItem" });
     case 3:
@@ -2507,12 +2528,19 @@ function __c24(j: number): any {
         S.Struct({
           TotalCount: S.optional(S.Number),
           Members: S.optional(__S(195, __c24, 3)),
+          WafSharerCandidates: S.optional(__S(200, __c25, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeOrganMembersResponse" });
   }
 }
 function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(176, __c22, 0));
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2543,13 +2571,13 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Summary: S.optional(__S(201, __c25, 1)),
+          Summary: S.optional(__S(209, __c26, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeOrganSummaryResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2583,22 +2611,22 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "AccountProductDetailStats" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Member: S.optional(S.NullOr(__S(176, __c22, 0))),
           UntreatedRiskCount: S.optional(S.NullOr(S.Number)),
-          ProductStats: S.optional(S.NullOr(__S(210, __c26, 2))),
+          ProductStats: S.optional(S.NullOr(__S(218, __c27, 2))),
           RectifyRate: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountStatsGroup" });
     case 4:
-      return S.Array(__S(211, __c26, 3));
+      return S.Array(__S(219, __c27, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          AccountStats: S.optional(S.NullOr(__S(212, __c26, 4))),
+          AccountStats: S.optional(S.NullOr(__S(220, __c27, 4))),
           TotalCount: S.optional(S.Number),
           OverdueAccountCount: S.optional(S.Number),
           OverdueProductCount: S.optional(S.Number),
@@ -2607,7 +2635,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DescribePolicyRiskAccountProductStatsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2652,7 +2680,7 @@ function __c27(j: number): any {
           Cidr: S.optional(S.String),
           ParameterName: S.optional(S.String),
           ProtocolPortName: S.optional(S.String),
-          DnsParseCount: S.optional(__S(224, __c28, 0)),
+          DnsParseCount: S.optional(__S(232, __c29, 0)),
           Scope: S.optional(S.String),
           RulePartition: S.optional(S.Number),
           GroupId: S.optional(S.String),
@@ -2664,7 +2692,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "AnalysisSgRuleInfoResp" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(225, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2685,11 +2713,11 @@ function __c27(j: number): any {
           PolicyIndex: S.optional(S.Number),
           Protocol: S.optional(S.String),
           Port: S.optional(S.String),
-          ServiceTemplate: S.optional(__S(219, __c27, 3)),
+          ServiceTemplate: S.optional(__S(227, __c28, 3)),
           CidrBlock: S.optional(S.String),
           Ipv6CidrBlock: S.optional(S.String),
           SecurityGroupId: S.optional(S.String),
-          AddressTemplate: S.optional(__S(220, __c27, 4)),
+          AddressTemplate: S.optional(__S(228, __c28, 4)),
           Action: S.optional(S.String),
           PolicyDescription: S.optional(S.String),
           Version: S.optional(S.String),
@@ -2699,20 +2727,20 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "SecurityGroupRiskPolicy" });
     case 6:
-      return S.Array(__S(221, __c27, 5));
+      return S.Array(__S(229, __c28, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          EnterpriseSecurityGroupRule: S.optional(__S(218, __c27, 2)),
-          SecurityGroupPolicy: S.optional(__S(222, __c27, 6)),
+          EnterpriseSecurityGroupRule: S.optional(__S(226, __c28, 2)),
+          SecurityGroupPolicy: S.optional(__S(230, __c28, 6)),
           Status: S.optional(S.Number),
-          EnterpriseSecurityGroupRuleIPV6: S.optional(__S(218, __c27, 2)),
+          EnterpriseSecurityGroupRuleIPV6: S.optional(__S(226, __c28, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskAnalysisDetailsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2723,7 +2751,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "SgDnsParseCount" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2761,18 +2789,18 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "RiskCategoryItem" });
     case 2:
-      return S.Array(__S(233, __c29, 1));
+      return S.Array(__S(241, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          Data: S.optional(__S(234, __c29, 2)),
+          Data: S.optional(__S(242, __c30, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskCategoryStatsResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2810,18 +2838,18 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "PolicyRisk" });
     case 2:
-      return S.Array(__S(241, __c30, 1));
+      return S.Array(__S(249, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PolicyRiskLst: S.optional(__S(242, __c30, 2)),
+          PolicyRiskLst: S.optional(__S(250, __c31, 2)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRiskListResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2849,38 +2877,21 @@ function __c31(j: number): any {
           CreateName: S.optional(S.String),
           UpdateBy: S.optional(S.String),
           UpdateName: S.optional(S.String),
-          ReceiveAccount: S.optional(__S(258, __c32, 2)),
+          ReceiveAccount: S.optional(__S(265, __c33, 1)),
           ExecAreas: S.optional(__S(136, __c17, 0)),
           Direction: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RuleGroupResp" });
     case 2:
-      return S.Array(__S(249, __c31, 1));
+      return S.Array(__S(257, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RuleGroups: S.optional(__S(250, __c31, 2)),
+          RuleGroups: S.optional(__S(258, __c32, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRuleGroupsResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(176, __c22, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Uin: S.optional(S.String),
-          Nickname: S.optional(S.String),
-          ReceiverType: S.optional(S.Number),
-          Members: S.optional(__S(256, __c32, 0)),
-        }),
-      ).annotate({ identifier: "ReceiveAccount" });
-    case 2:
-      return S.Array(__S(257, __c32, 1));
   }
 }
 function __c33(j: number): any {
@@ -2888,20 +2899,36 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          GroupId: S.optional(S.String),
-          Rules: S.optional(__S(272, __c34, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "CreateEdgeAclRule" })),
-      ).annotate({ identifier: "CreateEdgeAclRuleRequest" });
+          Uin: S.optional(S.String),
+          Nickname: S.optional(S.String),
+          ReceiverType: S.optional(S.Number),
+          Members: S.optional(__S(200, __c25, 0)),
+          AppId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReceiveAccount" });
+    case 1:
+      return S.Array(__S(264, __c33, 0));
   }
 }
 function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(280, __c35, 0));
+      return S.suspend(() =>
+        S.Struct({
+          GroupId: S.optional(S.String),
+          Rules: S.optional(__S(280, __c35, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "CreateEdgeAclRule" })),
+      ).annotate({ identifier: "CreateEdgeAclRuleRequest" });
   }
 }
 function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(288, __c36, 0));
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2924,7 +2951,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "EdgeAclRuleInfo" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2935,7 +2962,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateEdgeAclRuleResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2971,13 +2998,13 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Rule: S.optional(__S(297, __c37, 1)),
+          Rule: S.optional(__S(305, __c38, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecurityGroupRuleResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3019,26 +3046,27 @@ function __c38(j: number): any {
           ParameterName: S.optional(S.String),
           ProtocolPortName: S.optional(S.String),
           Id: S.optional(S.Number),
-          DnsParseCount: S.optional(S.NullOr(__S(224, __c28, 0))),
+          DnsParseCount: S.optional(S.NullOr(__S(232, __c29, 0))),
           Scope: S.optional(S.String),
           IsNew: S.optional(S.Number),
           BelongMember: S.optional(S.NullOr(__S(176, __c22, 0))),
         }),
       ).annotate({ identifier: "SecGroupRuleResp" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(313, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Rules: S.optional(__S(306, __c38, 2)),
+          Rules: S.optional(__S(314, __c39, 2)),
           TotalCount: S.optional(S.Number),
           AllTotalCount: S.optional(S.Number),
+          OccupiedBitmap: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecurityGroupRulesResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3052,18 +3080,18 @@ function __c39(j: number): any {
         }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "DescribeStrategies" })),
       ).annotate({ identifier: "DescribeStrategiesRequest" });
     case 1:
-      return S.Array(__S(320, __c40, 0));
+      return S.Array(__S(328, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Strategies: S.optional(__S(313, __c39, 1)),
+          Strategies: S.optional(__S(321, __c40, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStrategiesResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3074,7 +3102,7 @@ function __c40(j: number): any {
           GroupName: S.optional(S.String),
           RuleCount: S.optional(S.Number),
           RuleStatus: S.optional(S.Number),
-          ReceiveAccount: S.optional(__S(258, __c32, 2)),
+          ReceiveAccount: S.optional(__S(265, __c33, 1)),
           Sequence: S.optional(S.Number),
           ErrMsg: S.optional(S.String),
           ErrorType: S.optional(S.String),
@@ -3089,7 +3117,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "StrategyResp" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3101,13 +3129,13 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Strategy: S.optional(__S(320, __c40, 0)),
+          Strategy: S.optional(__S(328, __c41, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStrategyResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3130,10 +3158,11 @@ function __c42(j: number): any {
           OriginRuleNum: S.optional(S.Number),
           TotalQuota: S.optional(S.Number),
           MemberId: S.optional(S.String),
+          Member: S.optional(__S(176, __c22, 0)),
         }),
       ).annotate({ identifier: "Account" });
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(345, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3145,22 +3174,22 @@ function __c42(j: number): any {
           DispatchRuleNum: S.optional(S.Number),
           OriginRuleNum: S.optional(S.Number),
           BottleneckUin: S.optional(S.String),
-          Members: S.optional(__S(338, __c42, 2)),
+          Members: S.optional(__S(346, __c43, 2)),
         }),
       ).annotate({ identifier: "AccountGroupQuotaDetail" });
     case 4:
-      return S.Array(__S(339, __c42, 3));
+      return S.Array(__S(347, __c43, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Accounts: S.optional(__S(338, __c42, 2)),
-          AccountGroups: S.optional(__S(340, __c42, 4)),
+          Accounts: S.optional(__S(346, __c43, 2)),
+          AccountGroups: S.optional(__S(348, __c43, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeStrategyAccountsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3190,7 +3219,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DescribeStrategyDispatchStatusResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3233,19 +3262,20 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "VpcAclRuleResp" });
     case 2:
-      return S.Array(__S(353, __c44, 1));
+      return S.Array(__S(361, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Rules: S.optional(__S(354, __c44, 2)),
+          Rules: S.optional(__S(362, __c45, 2)),
           TotalCount: S.optional(S.Number),
           AllTotalCount: S.optional(S.Number),
+          OccupiedBitmap: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVpcAclRulesResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3257,7 +3287,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DispatchStrategyRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3269,7 +3299,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "IgnorePolicyRiskRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3281,14 +3311,14 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ModifyAccountGroupRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupName: S.optional(S.String),
           Product: S.optional(S.String),
-          Rules: S.optional(__S(272, __c34, 0)),
+          Rules: S.optional(__S(280, __c35, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "fwm", version: "2025-06-11", action: "CreateEdgeAclRuleGroup" }),
@@ -3296,7 +3326,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateEdgeAclRuleGroupRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3308,7 +3338,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ModifyCfwManagedRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3321,26 +3351,26 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ModifyCfwShareRoleRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupId: S.optional(S.String),
-          Rule: S.optional(__S(280, __c35, 0)),
+          Rule: S.optional(__S(288, __c36, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "ModifyEdgeAclRule" })),
       ).annotate({ identifier: "ModifyEdgeAclRuleRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Direction: S.Number,
           GroupId: S.optional(S.String),
-          Sequences: S.optional(__S(425, __c53, 1)),
+          Sequences: S.optional(__S(433, __c54, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "fwm", version: "2025-06-11", action: "ModifyEdgeAclRuleSequence" }),
@@ -3348,7 +3378,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ModifyEdgeAclRuleSequenceRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3358,10 +3388,10 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "SequenceIndex" });
     case 1:
-      return S.Array(__S(424, __c53, 0));
+      return S.Array(__S(432, __c54, 0));
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3373,25 +3403,25 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ModifyMemberGroupRequest" });
   }
 }
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          GroupId: S.String,
-          Rule: __S(496, __c62, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "ModifyNatAclRule" })),
-      ).annotate({ identifier: "ModifyNatAclRuleRequest" });
-  }
-}
 function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupId: S.String,
-          Sequences: __S(425, __c53, 1),
+          Rule: __S(504, __c63, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "ModifyNatAclRule" })),
+      ).annotate({ identifier: "ModifyNatAclRuleRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          GroupId: S.String,
+          Sequences: __S(433, __c54, 1),
           Direction: S.Number,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3400,7 +3430,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ModifyNatAclRuleSequenceRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3412,13 +3442,13 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ModifyRuleGroupRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupId: S.optional(S.String),
-          Rule: S.optional(__S(560, __c70, 0)),
+          Rule: S.optional(__S(568, __c71, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "fwm", version: "2025-06-11", action: "ModifySecurityGroupRule" }),
@@ -3426,7 +3456,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ModifySecurityGroupRuleRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3441,25 +3471,25 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ModifyStrategyRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupId: S.String,
-          Rules: __S(488, __c61, 0),
+          Rules: __S(496, __c62, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "fwm", version: "2025-06-11", action: "CreateNatAclRule" })),
       ).annotate({ identifier: "CreateNatAclRuleRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(496, __c62, 0));
+      return S.Array(__S(504, __c63, 0));
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3482,12 +3512,12 @@ function __c62(j: number): any {
       ).annotate({ identifier: "NatAclRule" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Sequences: S.optional(__S(425, __c53, 1)),
+          Sequences: S.optional(__S(433, __c54, 1)),
           ExecArea: S.optional(S.String),
           Product: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3497,7 +3527,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "ModifyStrategySequenceRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3509,13 +3539,13 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ModifyVpcAclRuleRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupId: S.String,
-          Sequences: __S(425, __c53, 1),
+          Sequences: __S(433, __c54, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "fwm", version: "2025-06-11", action: "ModifyVpcAclRuleSequence" }),
@@ -3523,14 +3553,14 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ModifyVpcAclRuleSequenceRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupName: S.String,
           Product: S.String,
-          Rules: __S(488, __c61, 0),
+          Rules: __S(496, __c62, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "fwm", version: "2025-06-11", action: "CreateNatAclRuleGroup" }),
@@ -3538,7 +3568,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreateNatAclRuleGroupRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3550,13 +3580,13 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateRuleGroupRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupId: S.optional(S.String),
-          Rules: S.optional(__S(552, __c69, 0)),
+          Rules: S.optional(__S(560, __c70, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "fwm", version: "2025-06-11", action: "CreateSecurityGroupRule" }),
@@ -3564,13 +3594,13 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateSecurityGroupRuleRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(560, __c70, 0));
+      return S.Array(__S(568, __c71, 0));
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3594,14 +3624,14 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SecurityGroupRule" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GroupName: S.optional(S.String),
           Product: S.optional(S.String),
-          Rules: S.optional(__S(552, __c69, 0)),
+          Rules: S.optional(__S(560, __c70, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
