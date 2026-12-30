@@ -1327,7 +1327,7 @@ export interface ExportLabResourceUsageRequest {
   /** The name of the lab. */
   name: string;
   /** The blob storage absolute sas uri with write permission to the container which the usage data needs to be uploaded to. */
-  blobStorageAbsoluteSasUri?: string | undefined;
+  blobStorageAbsoluteSasUri?: Redacted.Redacted<string> | undefined;
   /** The start time of the usage. If not provided, usage will be reported since the beginning of data collection. */
   usageStartDate?: string | undefined;
 }
@@ -9615,7 +9615,7 @@ function __c72(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          blobStorageAbsoluteSasUri: S.optional(S.String),
+          blobStorageAbsoluteSasUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
           usageStartDate: S.optional(S.String),
         }).pipe(
           T.Http({

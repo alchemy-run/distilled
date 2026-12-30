@@ -6627,7 +6627,7 @@ export interface AzureFirewallsPacketCaptureOperationRequest {
   /** Number of packets to be captured. If the field is not provided, the default value is 1000. */
   numberOfPacketsToCapture?: number | undefined;
   /** Upload capture location */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
   /** Name of file to be uploaded to sasURL */
   fileName?: string | undefined;
   /** The protocol of a Network Rule resource. */
@@ -6949,7 +6949,7 @@ export interface CaptureAzureFirewallsPacketRequest {
   /** Number of packets to be captured. If the field is not provided, the default value is 1000. */
   numberOfPacketsToCapture?: number | undefined;
   /** Upload capture location */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
   /** Name of file to be uploaded to sasURL */
   fileName?: string | undefined;
   /** The protocol of a Network Rule resource. */
@@ -11741,7 +11741,7 @@ export interface DownloadVpnSitesConfigurationRequest {
   /** List of resource-ids of the vpn-sites for which config is to be downloaded. */
   vpnSites?: DownloadVpnSitesConfigurationRequestVpnSitesList | undefined;
   /** The sas-url to download the configurations for vpn-sites. */
-  outputBlobSasUrl: string;
+  outputBlobSasUrl: Redacted.Redacted<string>;
 }
 export interface DownloadVpnSitesConfigurationResponse {
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -20399,9 +20399,9 @@ export interface GetNetworkVirtualApplianceBootDiagnosticLogsRequest {
   /** The network virtual appliance instance id for which boot diagnostic logs is being requested */
   instanceId?: number | undefined;
   /** Specifies the sas-url to the storage blob into which serial console logs for the requested instance will be written */
-  serialConsoleStorageSasUrl?: string | undefined;
+  serialConsoleStorageSasUrl?: Redacted.Redacted<string> | undefined;
   /** Specifies the sas-url to the storage blob into which console screen shot for the requested instance will be written */
-  consoleScreenshotStorageSasUrl?: string | undefined;
+  consoleScreenshotStorageSasUrl?: Redacted.Redacted<string> | undefined;
 }
 export interface NetworkVirtualApplianceInstanceId {
   /** The network virtual appliance instance id for which boot diagnostic logs is being requested */
@@ -21259,12 +21259,12 @@ export interface GetP2sVpnGatewayP2sVpnConnectionHealthDetailedRequest {
     | GetP2sVpnGatewayP2sVpnConnectionHealthDetailedRequestVpnUserNamesFilterList
     | undefined;
   /** The sas-url to download the P2S Vpn connection health detail. */
-  outputBlobSasUrl?: string | undefined;
+  outputBlobSasUrl?: Redacted.Redacted<string> | undefined;
 }
 /** P2S Vpn connection detailed health written to sas url. */
 export interface P2SVpnConnectionHealth {
   /** Returned sas url of the blob to which the p2s vpn connection detailed health will be written. */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
   /** The Location header contains the URL where the status of the long running operation can be checked. */
   location?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
@@ -41879,7 +41879,7 @@ export interface StopVirtualNetworkGatewayConnectionPacketCaptureRequest {
   /** The name of the virtual network gateway connection. */
   virtualNetworkGatewayConnectionName: string;
   /** SAS url for packet capture on virtual network gateway. */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
 }
 export type StopVirtualNetworkGatewayConnectionPacketCaptureResponse = string;
 /** List of all the failover connections for this peering location */
@@ -41910,7 +41910,7 @@ export interface StopVirtualNetworkGatewayPacketCaptureRequest {
   /** The name of the virtual network gateway. */
   virtualNetworkGatewayName: string;
   /** SAS url for packet capture on virtual network gateway. */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
 }
 export type StopVirtualNetworkGatewayPacketCaptureResponse = string;
 /** List of site link connection names. */
@@ -41925,7 +41925,7 @@ export interface StopVpnConnectionPacketCaptureRequest {
   /** The name of the vpn connection. */
   vpnConnectionName: string;
   /** SAS url for packet capture on vpn connection. */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
   /** List of site link connection names. */
   linkConnectionNames?: StopVpnConnectionPacketCaptureRequestLinkConnectionNamesList | undefined;
 }
@@ -41938,7 +41938,7 @@ export interface StopVpnGatewayPacketCaptureRequest {
   /** The name of the gateway. */
   gatewayName: string;
   /** SAS url for packet capture on vpn gateway. */
-  sasUrl?: string | undefined;
+  sasUrl?: Redacted.Redacted<string> | undefined;
 }
 export type StopVpnGatewayPacketCaptureResponse = string;
 export interface SubnetsCreateOrUpdateRequest {
@@ -65683,7 +65683,7 @@ function __c18(j: number): any {
           azureFirewallName: S.String.pipe(T.Label()),
           durationInSeconds: S.optional(S.Number),
           numberOfPacketsToCapture: S.optional(S.Number),
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           fileName: S.optional(S.String),
           protocol: S.optional(S.String),
           flags: S.optional(__S(608, __c19, 0)),
@@ -66291,7 +66291,7 @@ function __c43(j: number): any {
           azureFirewallName: S.String.pipe(T.Label()),
           durationInSeconds: S.optional(S.Number),
           numberOfPacketsToCapture: S.optional(S.Number),
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           fileName: S.optional(S.String),
           protocol: S.optional(S.String),
           flags: S.optional(__S(608, __c19, 0)),
@@ -67199,7 +67199,7 @@ function __c85(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           virtualWANName: S.String.pipe(T.Label()),
           vpnSites: S.optional(__S(5920, __c185, 0)),
-          outputBlobSasUrl: S.String,
+          outputBlobSasUrl: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "POST",
@@ -74642,8 +74642,8 @@ function __c386(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           networkVirtualApplianceName: S.String.pipe(T.Label()),
           instanceId: S.optional(S.Number),
-          serialConsoleStorageSasUrl: S.optional(S.String),
-          consoleScreenshotStorageSasUrl: S.optional(S.String),
+          serialConsoleStorageSasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          consoleScreenshotStorageSasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -75513,7 +75513,7 @@ function __c418(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           gatewayName: S.String.pipe(T.Label()),
           vpnUserNamesFilter: S.optional(__S(5920, __c185, 0)),
-          outputBlobSasUrl: S.optional(S.String),
+          outputBlobSasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -75526,7 +75526,7 @@ function __c418(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -95298,7 +95298,7 @@ function __c1156(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           virtualNetworkGatewayConnectionName: S.String.pipe(T.Label()),
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -95362,7 +95362,7 @@ function __c1159(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           virtualNetworkGatewayName: S.String.pipe(T.Label()),
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -95383,7 +95383,7 @@ function __c1160(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           gatewayName: S.String.pipe(T.Label()),
           vpnConnectionName: S.String.pipe(T.Label()),
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           linkConnectionNames: S.optional(__S(5920, __c185, 0)),
         }).pipe(
           T.Http({
@@ -95404,7 +95404,7 @@ function __c1161(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           gatewayName: S.String.pipe(T.Label()),
-          sasUrl: S.optional(S.String),
+          sasUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
