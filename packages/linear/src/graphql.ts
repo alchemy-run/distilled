@@ -7,7 +7,6 @@ import {
   objectField,
   root,
   rootConnection,
-  rootLeaf,
   rootList,
   scalarField,
   type ErrorSpec,
@@ -5459,24 +5458,30 @@ export interface WorkspaceResourceSectionUpdateInput {
 }
 
 /** The content of one agent activity. Select __typename and use an inline fragment for the returned content type: thought reports progress, action describes work, response addresses the user, prompt comes from the user, error reports failure, and elicitation asks for input. Each variant also carries its AgentActivityType in type. */
-export type AgentActivityContent =
-  | AgentActivityThoughtContent
-  | AgentActivityActionContent
-  | AgentActivityResponseContent
-  | AgentActivityPromptContent
-  | AgentActivityErrorContent
-  | AgentActivityElicitationContent;
+export interface AgentActivityContent {
+  readonly __typename:
+    | "AgentActivityThoughtContent"
+    | "AgentActivityActionContent"
+    | "AgentActivityResponseContent"
+    | "AgentActivityPromptContent"
+    | "AgentActivityErrorContent"
+    | "AgentActivityElicitationContent";
+}
 
 /** Service-specific metadata for an external entity linked to Linear. */
-export type ExternalEntityInfoMetadata =
-  | ExternalEntityInfoGithubMetadata
-  | ExternalEntityInfoJiraMetadata
-  | ExternalEntitySlackMetadata;
+export interface ExternalEntityInfoMetadata {
+  readonly __typename:
+    | "ExternalEntityInfoGithubMetadata"
+    | "ExternalEntityInfoJiraMetadata"
+    | "ExternalEntitySlackMetadata";
+}
 
 /** The result of looking up a workspace invitation. Pending invitations return OrganizationInviteFullDetailsPayload; accepted or expired invitations return OrganizationAcceptedOrExpiredInviteDetailsPayload with only status. Select __typename and use inline fragments to read the fields available for that result. */
-export type OrganizationInviteDetailsPayload =
-  | OrganizationInviteFullDetailsPayload
-  | OrganizationAcceptedOrExpiredInviteDetailsPayload;
+export interface OrganizationInviteDetailsPayload {
+  readonly __typename:
+    | "OrganizationInviteFullDetailsPayload"
+    | "OrganizationAcceptedOrExpiredInviteDetailsPayload";
+}
 
 /** An access key for CI/CD integrations. Unlike personal API keys, access keys are not tied to a specific user's permissions but are scoped to an organization with specific capabilities and resource access (e.g., specific release pipelines). They support revocation with a grace period, allowing existing deployments to complete before the key becomes fully invalid. */
 export interface AccessKey {
@@ -5536,13 +5541,7 @@ export interface ActorBot {
 export interface AgentActivity {
   readonly agentSession: AgentSession;
   readonly archivedAt: string | null;
-  readonly content:
-    | AgentActivityThoughtContent
-    | AgentActivityActionContent
-    | AgentActivityResponseContent
-    | AgentActivityPromptContent
-    | AgentActivityErrorContent
-    | AgentActivityElicitationContent;
+  readonly content: AgentActivityContent;
   readonly createdAt: string;
   readonly ephemeral: boolean;
   readonly id: string;
@@ -6942,11 +6941,7 @@ export interface EventTrackingPayload {
 /** A reference from a Linear entity to a Jira issue or epic, GitHub issue, or Slack message. id belongs to the external service; metadata provides the identifiers or links needed to interpret it. This is a reference, not a full copy of the external record or a guarantee that it is still accessible. */
 export interface ExternalEntityInfo {
   readonly id: string;
-  readonly metadata:
-    | ExternalEntityInfoGithubMetadata
-    | ExternalEntityInfoJiraMetadata
-    | ExternalEntitySlackMetadata
-    | null;
+  readonly metadata: ExternalEntityInfoMetadata | null;
   readonly service: "jira" | "github" | "slack";
 }
 
@@ -23471,13 +23466,16 @@ export const Linear = {
     }),
   organizationInviteDetails: (args: {
     readonly id: string;
-  }): Query<
-    OrganizationInviteFullDetailsPayload | OrganizationAcceptedOrExpiredInviteDetailsPayload,
-    LinearGlobalError
-  > =>
-    rootLeaf("query", "organizationInviteDetails", false, args, { id: "String!" }, globalErrors, {
-      type: "OrganizationInviteDetailsPayload!",
-    }),
+  }): Query<OrganizationInviteDetailsPayload, LinearGlobalError> =>
+    root(
+      "query",
+      "organizationInviteDetails",
+      OrganizationInviteDetailsPayload,
+      args,
+      { id: "String!" },
+      globalErrors,
+      { type: "OrganizationInviteDetailsPayload!" },
+    ),
   organizationInvites: (args?: {
     readonly before?: string | null | undefined;
     readonly after?: string | null | undefined;

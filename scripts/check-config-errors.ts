@@ -59,6 +59,7 @@ const OTHER_TYPES: Record<string, { file: string; name: string; kind: "union" | 
   hashnode: { file: "credentials.ts", name: "Credentials", kind: "service" },
   linear: { file: "credentials.ts", name: "Credentials", kind: "service" },
   railway: { file: "credentials.ts", name: "Credentials", kind: "service" },
+  shopify: { file: "credentials.ts", name: "Credentials", kind: "service" },
 };
 
 /** Packages that are not SDKs: `gcp` and `microsoft-graph` only re-export `google` and `microsoft`. */

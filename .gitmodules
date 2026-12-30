@@ -863,3 +863,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-seqera.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/shopify/specs/spec-mirror-shopify"]
+	path = packages/shopify/specs/spec-mirror-shopify
+	url = https://github.com/distilled-mirror/spec-mirror-shopify.git
+	ignore = dirty
+	shallow = true
