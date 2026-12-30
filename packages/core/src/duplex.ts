@@ -32,13 +32,14 @@ import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schema from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
 import type * as Scope from "effect/Scope";
+import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { unwrapRedactedDeep } from "./plain-values.ts";
 import { mapKeys, matchTypedError } from "./protocol-http.ts";
 import { checkResponse } from "./response-validation.ts";
 import * as Lite from "./schema-lite-typed.ts";
 import { wrapSensitive } from "./sensitive.ts";
-import type { Frame } from "./websocket.ts";
+import { closeOf, type Frame } from "./websocket.ts";
 
 //#region Messages
 
@@ -127,6 +128,50 @@ export interface Transport<E> {
   /** Runs once, as soon as the connection ends. */
   readonly close?: Effect.Effect<void>;
 }
+
+//#endregion
+
+//#region Line transport
+
+const encoder = /*@__PURE__*/ new TextEncoder();
+
+/**
+ * One frame in each line, over a socket the caller opened: TCP, a unix socket,
+ * or a stream pair (`Socket.fromTransformStream`). It reads the socket until
+ * the ambient scope closes. A frame must not contain a newline; JSON has none.
+ */
+export const lineTransport = <E>(
+  socket: Socket.Socket,
+  options: { readonly onError: (error: Socket.SocketError) => E },
+): Effect.Effect<Transport<E>, E, Scope.Scope> =>
+  Effect.gen(function* () {
+    const { onError } = options;
+    const bytes = yield* Effect.mapError(Socket.readerBytes(socket), onError);
+    const writer = yield* socket.writer;
+    const pull = yield* Stream.fromPull(
+      Effect.succeed(
+        Effect.mapError(bytes, (error) =>
+          closeOf(error)?.code === 1000 ? Cause.Done() : onError(error),
+        ),
+      ),
+    ).pipe(
+      Stream.decodeText(),
+      Stream.splitLines,
+      Stream.filter((line) => line.trim() !== ""),
+      Stream.toPull,
+    );
+    return {
+      pull,
+      write: (frame) =>
+        Effect.mapError(
+          typeof frame === "string"
+            ? writer.write(`${frame}\n`)
+            : writer.writeAll([frame, encoder.encode("\n")]),
+          onError,
+        ),
+      close: Effect.ignore(writer.write(new Socket.CloseEvent(1000)), { log: "Debug" }),
+    };
+  });
 
 //#endregion
 
