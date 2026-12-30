@@ -282,6 +282,7 @@ export interface GetPaperResponseLinkedModelsItemResourceGroup {
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export interface GetPaperResponseLinkedModelsItemAgent {
   name: string;
+  avatarUrl: string;
 }
 export type GetPaperResponseLinkedModelsItemAuthorDataCase0Plan =
   | "team"
@@ -1079,6 +1080,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
+          avatarUrl: S.String,
         }),
       ).annotate({ identifier: "GetPaperResponseLinkedModelsItemAgent" });
     case 7:
