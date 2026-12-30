@@ -109,6 +109,7 @@ const astOf = (s: Lite | { readonly ast: Node }): Node => s.ast;
 
 export const String: Lite = /*@__PURE__*/ make(node({ _tag: "String" }));
 export const Number: Lite = /*@__PURE__*/ make(node({ _tag: "Number" }));
+export const BigInt: Lite = /*@__PURE__*/ make(node({ _tag: "BigInt" }));
 export const Boolean: Lite = /*@__PURE__*/ make(node({ _tag: "Boolean" }));
 export const Unknown: Lite = /*@__PURE__*/ make(node({ _tag: "Unknown" }));
 export const Any: Lite = /*@__PURE__*/ make(node({ _tag: "Any" }));
@@ -507,6 +508,7 @@ export type EffectSchemaApi = Pick<
   typeof import("effect/Schema"),
   | "Any"
   | "Array"
+  | "BigInt"
   | "Boolean"
   | "Literal"
   | "Null"
@@ -591,6 +593,9 @@ export const toEffect = (S: EffectSchemaApi, ast: Node): unknown => {
         break;
       case "Number":
         out = S.Number;
+        break;
+      case "BigInt":
+        out = S.BigInt;
         break;
       case "Boolean":
         out = S.Boolean;

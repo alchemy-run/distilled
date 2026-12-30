@@ -37,7 +37,7 @@ export type FileDescriptor =
 export interface ContainerExecGetOutputRequest {
   execId?: string | undefined;
   timeout?: number | undefined;
-  lastBatchIndex?: string | undefined;
+  lastBatchIndex?: bigint | undefined;
   fileDescriptor?: FileDescriptor | undefined;
   /** Old clients (up to 0.65.39) expect string output. Newer clients stream raw bytes */
   getRawBytes?: boolean | undefined;
@@ -52,7 +52,7 @@ export interface RuntimeOutputMessage {
 export type RuntimeOutputMessageList = Array<RuntimeOutputMessage>;
 export interface RuntimeOutputBatch {
   items: RuntimeOutputMessageList;
-  batchIndex: string;
+  batchIndex: bigint;
   /** if an exit code is given, this is the final message that will be sent. */
   exitCode?: number | undefined;
   stdout: RuntimeOutputMessageList;
@@ -66,7 +66,7 @@ export interface ContainerExecGetOutputStream {
 }
 export interface RuntimeInputMessage {
   message?: string | undefined;
-  messageIndex?: string | undefined;
+  messageIndex?: bigint | undefined;
   eof?: boolean | undefined;
 }
 export interface ContainerExecPutInputRequest {
@@ -114,8 +114,8 @@ export type TaskState =
   | (string & {});
 export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
-  len?: string | undefined;
-  pos?: string | undefined;
+  len?: bigint | undefined;
+  pos?: bigint | undefined;
   progressType?: ProgressType | undefined;
   description?: string | undefined;
 }
@@ -127,7 +127,7 @@ export interface TaskLogs {
   taskProgress?: TaskProgress | undefined;
   functionCallId?: string | undefined;
   inputId?: string | undefined;
-  timestampNs?: string | undefined;
+  timestampNs?: bigint | undefined;
   containerId?: string | undefined;
   containerName?: string | undefined;
 }
@@ -232,7 +232,7 @@ export interface ContainerFileRmRequest {
 export interface ContainerFileWatchRequest {
   path?: string | undefined;
   recursive?: boolean | undefined;
-  timeoutSecs?: string | undefined;
+  timeoutSecs?: bigint | undefined;
 }
 export interface ExecContainerFilesystemRequest {
   fileOpenRequest?: ContainerFileOpenRequest | undefined;
@@ -496,7 +496,7 @@ function __c2(j: number): any {
         S.Struct({
           execId: S.optional(S.String),
           timeout: S.optional(S.Number),
-          lastBatchIndex: S.optional(S.String),
+          lastBatchIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileDescriptor: S.optional(S.String),
           getRawBytes: S.optional(S.Boolean),
         }).pipe(
@@ -521,7 +521,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(34, __c2, 2),
-          batchIndex: S.String,
+          batchIndex: S.BigInt.pipe(T.BigIntString()),
           exitCode: S.optional(S.Number),
           stdout: __S(34, __c2, 2),
           stderr: __S(34, __c2, 2),
@@ -618,7 +618,7 @@ function __c3(j: number): any {
         S.Struct({
           path: S.optional(S.String),
           recursive: S.optional(S.Boolean),
-          timeoutSecs: S.optional(S.String),
+          timeoutSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ContainerFileWatchRequest" });
     case 11:
@@ -674,7 +674,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          messageIndex: S.optional(S.String),
+          messageIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           eof: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RuntimeInputMessage" });
@@ -765,8 +765,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          len: S.optional(S.String),
-          pos: S.optional(S.String),
+          len: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pos: S.optional(S.BigInt.pipe(T.BigIntString())),
           progressType: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -781,7 +781,7 @@ function __c10(j: number): any {
           taskProgress: S.optional(__S(160, __c10, 0)),
           functionCallId: S.optional(S.String),
           inputId: S.optional(S.String),
-          timestampNs: S.optional(S.String),
+          timestampNs: S.optional(S.BigInt.pipe(T.BigIntString())),
           containerId: S.optional(S.String),
           containerName: S.optional(S.String),
         }),

@@ -286,7 +286,8 @@ const fieldOf = (value: unknown, path: string): unknown => {
 };
 
 const transform = (rule: AttributeRule, raw: unknown): unknown => {
-  const value = rule.field === undefined ? raw : fieldOf(raw, rule.field);
+  const field = rule.field === undefined ? raw : fieldOf(raw, rule.field);
+  const value = typeof field === "bigint" ? String(field) : field;
   if (value === undefined || value === null || Redacted.isRedacted(value)) return undefined;
   switch (rule.transform) {
     case undefined:

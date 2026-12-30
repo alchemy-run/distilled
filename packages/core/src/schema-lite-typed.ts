@@ -33,6 +33,7 @@ export const Redacted = L.Redacted as unknown as typeof S.Redacted;
 export const String = L.String as unknown as typeof S.String;
 export const Number = L.Number as unknown as typeof S.Number;
 export const Int = L.Number as unknown as typeof S.Int;
+export const BigInt = L.BigInt as unknown as typeof S.BigInt;
 export const Boolean = L.Boolean as unknown as typeof S.Boolean;
 export const Date = L.Date as unknown as typeof S.Date;
 export const Duration = L.Duration as unknown as typeof S.Duration;
