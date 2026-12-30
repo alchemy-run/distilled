@@ -1061,7 +1061,7 @@
       "call": "Op.listRoles({})",
       "label": "grafana.listRoles",
       "env": {
-        "GRAFANA_ORG_ID": "bench-id",
+        "GRAFANA_ORG_ID": "1",
         "GRAFANA_TOKEN": "bench-secret",
         "GRAFANA_URL": "https://bench.example.com"
       },
