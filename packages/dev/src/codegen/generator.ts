@@ -543,6 +543,10 @@ export interface OperationEmit {
   readonly outputSchema: string;
   /** Declared error class names present in the model. */
   readonly errorNames: readonly string[];
+  /** No member of the input is required, so a caller may leave the input out. */
+  readonly inputOptional: boolean;
+  /** The output shape's members, by their model names. */
+  readonly outputMembers: Readonly<Record<string, unknown>> | undefined;
   readonly doc: string | undefined;
   /** The validated pagination trait, when the op paginates. */
   readonly pagination: unknown | undefined;
@@ -2235,6 +2239,10 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputTsType: tsRef(op.def.__output),
         outputSchema: ref(op.def.__output, indexOf.size),
         errorNames: errNames,
+        inputOptional: memberInfos(shapes[op.def.__input] ?? {}, op.def.__input).every(
+          (m) => !m.required,
+        ),
+        outputMembers: shapes[op.def.__output]?.members,
         doc: oneLine(op.def.traits?.["smithy.api#documentation"]),
         pagination: op.def.__pagination,
         telemetry: telemetryLines(op),

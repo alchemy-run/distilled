@@ -1,6 +1,7 @@
 /**
  * Destination tunnels: TCP out of a macOS instance's guest, dialed by the
- * client -- hand-written.
+ * client. The messages are generated from `manual-specs/tunnel.messages.json` and
+ * the patches in `patches/tunnel/`; the relay is hand-written.
  *
  * `{apiUrl}/tunnel` lets code in the guest reach destinations the client
  * dials, as `MacosClient.startTunnel` in Limrun's TypeScript SDK does
@@ -32,6 +33,7 @@
  * `net.Socket`, or it can answer in memory.
  */
 
+import * as Duplex from "@distilled.cloud/core/duplex";
 import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -43,7 +45,6 @@ import * as FiberSet from "effect/FiberSet";
 import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
-import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { LimrunParseError } from "./errors.ts";
@@ -53,17 +54,15 @@ import {
   type GuestSocketContext,
   type GuestSocketOpenError,
 } from "./guest-socket.ts";
+import * as Messages from "./services/tunnel.ts";
+import type { SelectorReport, TunnelFrame, TunnelOpen, TunnelReady } from "./services/tunnel.ts";
+import {
+  type DestinationTunnelError,
+  DestinationTunnelRefused,
+  TunnelConnection,
+} from "./tunnel-protocol.ts";
 
-/** The instance refused or ended the tunnel session with an `error` code. */
-export class DestinationTunnelRefused
-  extends /*@__PURE__*/ CoreSchema.TaggedError<DestinationTunnelRefused>()(
-    "DestinationTunnelRefused",
-    {
-      message: CoreSchema.String,
-      /** `unsupported_version`, `invalid_message`, `invalid_selector`, `already_active`, `unavailable` or `internal`. */
-      code: CoreSchema.String,
-    },
-  ) {}
+export { type DestinationTunnelError, DestinationTunnelRefused, type SelectorReport };
 
 /**
  * `dial` could not reach a destination, or a dialed connection failed. The
@@ -90,16 +89,7 @@ export type DestinationTunnelOpenError =
   | LimrunParseError
   | GuestSocketError;
 
-/** Why a running destination tunnel ended. */
-export type DestinationTunnelError = DestinationTunnelRefused | GuestSocketError | LimrunParseError;
-
-export type DestinationTransport =
-  | { readonly type: "tcp" }
-  | {
-      readonly type: "tls";
-      readonly serverName: string;
-      readonly alpnProtocols: ReadonlyArray<string>;
-    };
+export type DestinationTransport = TunnelOpen["transport"];
 
 /** A connection the guest opened, for `dial` to reach. */
 export interface DialTarget {
@@ -144,22 +134,6 @@ export interface DestinationTunnelRequest {
   readonly dialTimeout?: Duration.Input;
 }
 
-export const SelectorReport = Schema.Struct({
-  id: Schema.String,
-  kind: Schema.String,
-  value: Schema.String,
-  binds: Schema.optional(
-    Schema.Array(
-      Schema.Struct({
-        address: Schema.String,
-        status: Schema.String,
-        osCode: Schema.optional(Schema.String),
-      }),
-    ),
-  ),
-});
-export type SelectorReport = typeof SelectorReport.Type;
-
 /** A running tunnel, as the instance acknowledged it. */
 export interface DestinationTunnelStatus {
   readonly tunnelId: string;
@@ -174,53 +148,6 @@ export class DestinationTunnel
     DestinationTunnel,
     DestinationTunnelStatus & { readonly done: Effect.Effect<never, DestinationTunnelError> }
   >()("LimrunDestinationTunnel") {}
-
-const ConnectionId = Schema.Number;
-
-const ServerMessage = Schema.Union([
-  Schema.Struct({
-    type: Schema.Literal("ready"),
-    version: Schema.Number,
-    tunnelId: Schema.String,
-    selectors: Schema.Array(SelectorReport),
-    configHash: Schema.String,
-    name: Schema.optional(Schema.String),
-  }),
-  Schema.Struct({
-    type: Schema.Literal("open"),
-    connId: ConnectionId,
-    selectorId: Schema.String,
-    host: Schema.String,
-    port: Schema.Number,
-    transport: Schema.Union([
-      Schema.Struct({ type: Schema.Literal("tcp") }),
-      Schema.Struct({
-        type: Schema.Literal("tls"),
-        serverName: Schema.String,
-        alpnProtocols: Schema.Array(Schema.String),
-      }),
-    ]),
-    window: Schema.Number,
-  }),
-  Schema.Struct({ type: Schema.Literal("fin"), connId: ConnectionId }),
-  Schema.Struct({
-    type: Schema.Literal("reset"),
-    connId: ConnectionId,
-    reason: Schema.String,
-    osCode: Schema.optional(Schema.String),
-  }),
-  Schema.Struct({
-    type: Schema.Literal("windowUpdate"),
-    connId: ConnectionId,
-    increment: Schema.Number,
-  }),
-  Schema.Struct({ type: Schema.Literal("error"), code: Schema.String }),
-]);
-type ServerMessage = typeof ServerMessage.Type;
-type ReadyMessage = Extract<ServerMessage, { type: "ready" }>;
-type OpenMessage = Extract<ServerMessage, { type: "open" }>;
-
-const decodeServerMessage = Schema.decodeUnknownEffect(Schema.fromJsonString(ServerMessage));
 
 const PROTOCOL_VERSION = 1;
 const DEFAULT_WINDOW = 1024 * 1024;
@@ -258,7 +185,7 @@ const domainMatches = (pattern: string, host: string) => {
   return candidate.length > base.length + 1 && candidate.endsWith(`.${base}`);
 };
 
-const selectorAllows = (selectors: ReadonlyArray<SelectorReport>, open: OpenMessage) => {
+const selectorAllows = (selectors: ReadonlyArray<SelectorReport>, open: TunnelOpen) => {
   const selector = selectors.find((candidate) => candidate.id === open.selectorId);
   if (selector === undefined || open.port === 53) return false;
   if (selector.kind === "route") {
@@ -268,11 +195,63 @@ const selectorAllows = (selectors: ReadonlyArray<SelectorReport>, open: OpenMess
   return selector.kind === "domain" && domainMatches(selector.value, open.host);
 };
 
-const dataFrame = (id: number, payload: Uint8Array): Uint8Array => {
-  const frame = new Uint8Array(4 + payload.length);
-  new DataView(frame.buffer).setUint32(0, id, false);
-  frame.set(payload, 4);
-  return frame;
+const FRAME_TYPES: ReadonlySet<string> = /*@__PURE__*/ new Set<TunnelFrame["type"]>([
+  "ready",
+  "open",
+  "fin",
+  "reset",
+  "windowUpdate",
+  "error",
+]);
+
+/** Control messages are JSON text; `data` is a binary frame, after its connection's id. */
+const wire: Duplex.Wire<DestinationTunnelError> = {
+  encode: (message) => {
+    if (message._tag !== "Answer" && message.method === "data") {
+      const { connId, data } = message.payload as { connId: number; data: Uint8Array };
+      const frame = new Uint8Array(4 + data.length);
+      new DataView(frame.buffer).setUint32(0, connId, false);
+      frame.set(data, 4);
+      return Effect.succeed(frame);
+    }
+    return Effect.try({
+      try: () =>
+        JSON.stringify(
+          message._tag === "Answer"
+            ? {}
+            : { type: message.method, ...(message.payload as object | null) },
+        ),
+      catch: (cause) => new LimrunParseError({ body: undefined, cause }),
+    });
+  },
+  decode: (data) => {
+    const frame = (payload: unknown) => [
+      { _tag: "Notification" as const, method: "frame", payload },
+    ];
+    if (typeof data !== "string") {
+      return data.length <= 4
+        ? Effect.fail(
+            new LimrunParseError({ body: data.length, cause: "unexpected tunnel data frame" }),
+          )
+        : Effect.succeed(
+            frame({
+              type: "data",
+              connId: new DataView(data.buffer, data.byteOffset, 4).getUint32(0, false),
+              data: data.subarray(4),
+            }),
+          );
+    }
+    return Effect.try({
+      try: () => JSON.parse(data) as { readonly type?: string } | null,
+      catch: (cause) => new LimrunParseError({ body: data, cause }),
+    }).pipe(
+      Effect.flatMap((message) =>
+        FRAME_TYPES.has(message?.type ?? "")
+          ? Effect.succeed(frame(message))
+          : Effect.fail(new LimrunParseError({ body: data, cause: "not a tunnel message" })),
+      ),
+    );
+  },
 };
 
 const start = (
@@ -287,22 +266,32 @@ const start = (
     const socket = yield* openGuestSocket("/tunnel");
     const flowFibers = yield* FiberSet.make<void, never>();
     const flows = new Map<number, Flow>();
-    const ready = yield* Deferred.make<ReadyMessage, DestinationTunnelError>();
+    const ready = yield* Deferred.make<TunnelReady, DestinationTunnelError>();
     const ended = yield* Deferred.make<never, DestinationTunnelError>();
     let acknowledged: ReadonlyArray<SelectorReport> = [];
 
-    const send = (message: Readonly<Record<string, unknown>>) =>
-      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- a message is built in this function from constants, connection ids and the caller's `selectors`, `window` and `name`: strings, numbers and booleans by their types (`DestinationTunnelRequest`), which always serialize
-      socket.write(JSON.stringify(message));
+    const connection = yield* Duplex.open<DestinationTunnelError>({
+      events: Messages.EVENTS(),
+      wire,
+      transport: { pull: socket.pull, write: socket.write },
+      // The windows this side grants bound what waits here.
+      eventBuffer: Number.MAX_SAFE_INTEGER,
+      onInvalid: ({ body, cause }) => new LimrunParseError({ body, cause }),
+      onClosed: () =>
+        new GuestSocketError({ path: socket.path, message: "the destination tunnel is closed" }),
+      onOverflow: () =>
+        new GuestSocketError({ path: socket.path, message: "the destination tunnel fell behind" }),
+    });
+    const send = Effect.provideService(TunnelConnection, connection);
 
     const reset = (connId: number, reason: string, osCode?: string) =>
-      send({ type: "reset", connId, reason, ...(osCode === undefined ? {} : { osCode }) });
+      send(Messages.resetConnection({ connId, reason, osCode }));
 
     const sendWithCredit = (
       connId: number,
       flow: Flow,
       chunk: Uint8Array,
-    ): Effect.Effect<void, GuestSocketError> =>
+    ): Effect.Effect<void, DestinationTunnelError> =>
       Effect.gen(function* () {
         let rest = chunk;
         while (rest.length > 0) {
@@ -314,11 +303,11 @@ const start = (
           const portion = rest.subarray(0, flow.sendCredit);
           rest = rest.subarray(portion.length);
           flow.sendCredit -= portion.length;
-          yield* socket.write(dataFrame(connId, portion));
+          yield* send(Messages.sendData({ connId, data: portion }));
         }
       });
 
-    const runFlow = (open: OpenMessage, flow: Flow) =>
+    const runFlow = (open: TunnelOpen, flow: Flow) =>
       Effect.scoped(
         Effect.gen(function* () {
           const target: DialTarget = {
@@ -340,32 +329,32 @@ const start = (
                 ),
             }),
             Effect.tapError((failure) =>
-              send({
-                type: "openFail",
-                connId: open.connId,
-                reason: failure.reason,
-                ...(failure.osCode === undefined ? {} : { osCode: failure.osCode }),
-              }),
+              send(
+                Messages.refuseConnection({
+                  connId: open.connId,
+                  reason: failure.reason,
+                  osCode: failure.osCode,
+                }),
+              ),
             ),
           );
           flow.open = true;
-          yield* send({
-            type: "openOk",
-            connId: open.connId,
-            transport: {
-              type: open.transport.type,
-              ...(dialed.alpnProtocol === undefined ? {} : { alpnProtocol: dialed.alpnProtocol }),
-              ...(dialed.remoteAddress === undefined
-                ? {}
-                : { remoteAddress: dialed.remoteAddress }),
-            },
-            window,
-          });
+          yield* send(
+            Messages.acceptConnection({
+              connId: open.connId,
+              transport: {
+                type: open.transport.type,
+                alpnProtocol: dialed.alpnProtocol,
+                remoteAddress: dialed.remoteAddress,
+              },
+              window,
+            }),
+          );
 
           let delivered = 0;
           const outbound = dialed.read.pipe(
             Stream.runForEach((chunk) => sendWithCredit(open.connId, flow, chunk)),
-            Effect.andThen(send({ type: "fin", connId: open.connId })),
+            Effect.andThen(send(Messages.finishSending({ connId: open.connId }))),
           );
           const inbound = Stream.fromQueue(flow.inbound).pipe(
             Stream.runForEach((bytes) =>
@@ -375,7 +364,7 @@ const start = (
                 if (delivered >= Math.ceil(window / 2)) {
                   const increment = delivered;
                   delivered = 0;
-                  yield* send({ type: "windowUpdate", connId: open.connId, increment });
+                  yield* send(Messages.grantWindow({ connId: open.connId, increment }));
                 }
               }),
             ),
@@ -394,15 +383,13 @@ const start = (
         Effect.ensuring(Effect.sync(() => flows.delete(open.connId))),
       );
 
-    const onOpen = (open: OpenMessage) =>
+    const onOpen = (open: TunnelOpen) =>
       Effect.gen(function* () {
         if (flows.has(open.connId)) return yield* reset(open.connId, "protocol_error");
         if (!selectorAllows(acknowledged, open)) {
-          return yield* send({
-            type: "openFail",
-            connId: open.connId,
-            reason: "selector_not_allowed",
-          });
+          return yield* send(
+            Messages.refuseConnection({ connId: open.connId, reason: "selector_not_allowed" }),
+          );
         }
         const flow: Flow = {
           open: false,
@@ -417,7 +404,7 @@ const start = (
         });
       });
 
-    const onControl = (message: ServerMessage): Effect.Effect<void, DestinationTunnelError> =>
+    const onFrame = (message: TunnelFrame): Effect.Effect<void, DestinationTunnelError> =>
       Effect.gen(function* () {
         const isReady = yield* Deferred.isDone(ready);
         if (message.type === "error") {
@@ -446,6 +433,14 @@ const start = (
         switch (message.type) {
           case "open":
             return yield* onOpen(message);
+          case "data": {
+            const flow = flows.get(message.connId);
+            if (flow === undefined || !flow.open || flow.remoteEnded) {
+              return yield* reset(message.connId, "protocol_error");
+            }
+            yield* Queue.offer(flow.inbound, message.data);
+            return;
+          }
           case "fin": {
             const flow = flows.get(message.connId);
             if (flow === undefined || !flow.open || flow.remoteEnded) {
@@ -471,36 +466,9 @@ const start = (
         }
       });
 
-    const onData = (frame: Uint8Array) =>
-      Effect.gen(function* () {
-        if (!(yield* Deferred.isDone(ready)) || frame.length <= 4) {
-          return yield* Effect.fail(
-            new LimrunParseError({ body: frame.length, cause: "unexpected tunnel data frame" }),
-          );
-        }
-        const connId = new DataView(frame.buffer, frame.byteOffset, 4).getUint32(0, false);
-        const flow = flows.get(connId);
-        if (flow === undefined || !flow.open || flow.remoteEnded) {
-          return yield* reset(connId, "protocol_error");
-        }
-        yield* Queue.offer(flow.inbound, frame.subarray(4));
-      });
-
-    yield* Effect.gen(function* () {
-      while (true) {
-        const frames = yield* socket.pull;
-        for (const frame of frames) {
-          if (typeof frame === "string") {
-            const message = yield* decodeServerMessage(frame).pipe(
-              Effect.mapError((cause) => new LimrunParseError({ body: frame, cause })),
-            );
-            yield* onControl(message);
-          } else {
-            yield* onData(frame);
-          }
-        }
-      }
-    }).pipe(
+    yield* Messages.tunnelFrames().pipe(
+      Stream.runForEach(onFrame),
+      send,
       Effect.catch((error: DestinationTunnelError) =>
         Effect.gen(function* () {
           yield* FiberSet.clear(flowFibers);
@@ -511,15 +479,16 @@ const start = (
       Effect.forkScoped,
     );
 
-    yield* send({
-      type: "start",
-      version: PROTOCOL_VERSION,
-      selectors: request.selectors,
-      inspection: DISABLED_INSPECTION,
-      window,
-      ...(request.name === undefined ? {} : { name: request.name }),
-      ...(request.resetsInactivityTimeout === false ? { resetsInactivityTimeout: false } : {}),
-    });
+    yield* send(
+      Messages.startTunnel({
+        version: PROTOCOL_VERSION,
+        selectors: [...request.selectors],
+        inspection: DISABLED_INSPECTION,
+        window,
+        name: request.name,
+        resetsInactivityTimeout: request.resetsInactivityTimeout === false ? false : undefined,
+      }),
+    );
 
     const started = yield* Deferred.await(ready).pipe(
       Effect.timeoutOrElse({
