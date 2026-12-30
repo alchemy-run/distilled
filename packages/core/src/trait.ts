@@ -144,6 +144,22 @@ export const Header = (name?: string, options?: { readonly json?: boolean }) =>
 export const bodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/body");
 export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
 
+export const exactIntegerSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/exact-integer");
+export type ExactIntegerKind = "signed" | "unsigned";
+/**
+ * Opt a String schema into an exact 64-bit integer in core's REST protocol.
+ * The caller's value is a canonical decimal string, not a JS number or bigint.
+ * JSON encodes and decodes a numeric token, with no intermediate number
+ * conversion of the selected value. URI labels and query
+ * bindings send its decimal spelling. Other schemas keep normal JSON behavior.
+ *
+ * Requires native JSON.parse source tokens / JSON.rawJSON on the relevant
+ * JSON direction, but not for textual bindings. Not a streaming frame codec.
+ * Only canonical integer tokens in range are accepted (no fractions, exponents,
+ * leading zeros or negative zero).
+ */
+export const ExactInteger = (kind: ExactIntegerKind) => makeAnnotation(exactIntegerSymbol, kind);
+
 export const querySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/query");
 export const Query = (name?: string) => makeAnnotation(querySymbol, name ?? true);
 

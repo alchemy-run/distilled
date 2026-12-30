@@ -13,12 +13,25 @@ import * as Effect from "effect/Effect";
 import * as Headers from "effect/http/Headers";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Result from "effect/Result";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
 import { getAnn, getProps, resolveNode } from "./annotations.ts";
 import * as Category from "./category.ts";
 import { ConfigError } from "./config.ts";
-import { isEffectStream, isOpaqueValue } from "./plain-values.ts";
+import {
+  exactKind,
+  hasEncoding,
+  holdsExactInteger,
+  isNullable,
+  projectInteger,
+  rejectExact,
+  supportsExactJson,
+  type ExactIntegerFailure,
+  type ExactProjection,
+  type ExactWalk,
+} from "./exact-integer.ts";
+import { isEffectStream, isOpaqueValue, setOwnKey } from "./plain-values.ts";
 import { parseServerRetryHint } from "./retry-after.ts";
 import { decodingDefaultOf, hasDecodingDefault } from "./schema-lite-impl.ts";
 import * as Schema from "./schema-lite-typed.ts";
@@ -299,10 +312,13 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
 };
 
 /** A union's arms, resolved, with those of a union nested in it. */
-const unionArms = (node: AST.Union): ReadonlyArray<AST.AST> =>
+const unionArms = (node: AST.Union, preserveEncoding = false): ReadonlyArray<AST.AST> =>
   node.types.flatMap((type) => {
+    // A discriminator must not select an arm using an encoding that changes
+    // its public type. Keep such an arm visible to exact plan validation.
+    if (preserveEncoding && hasEncoding(type)) return [type];
     const arm = resolveNode(type);
-    return arm._tag === "Union" ? unionArms(arm as AST.Union) : [arm];
+    return arm._tag === "Union" ? unionArms(arm, preserveEncoding) : [arm];
   });
 
 /** The value `T.UnionCases` annotates. */
@@ -355,6 +371,94 @@ const factsOf = (ast: AST.AST): NodeFacts => {
   return facts;
 };
 
+/** A marked union must name its arm without guessing from key counts or values. */
+interface ExactDiscriminator {
+  readonly ts: string;
+  readonly wire: string;
+  readonly arms: ReadonlyMap<string, AST.AST>;
+}
+
+const discriminators = /*@__PURE__*/ new WeakMap<AST.Union, ExactDiscriminator | false>();
+const exactDiscriminator = (node: AST.Union): ExactDiscriminator | false => {
+  const cached = discriminators.get(node);
+  if (cached !== undefined) return cached;
+  const arms = unionArms(node, true);
+  if (arms.some((arm) => arm._tag !== "Objects" || hasEncoding(arm))) {
+    discriminators.set(node, false);
+    return false;
+  }
+  for (const [ts, wire, type] of factsOf(arms[0]!).members) {
+    if (hasEncoding(type)) continue;
+    const literal = resolveNode(type);
+    if (literal._tag !== "Literal" || typeof literal.literal !== "string") continue;
+    const byValue = new Map<string, AST.AST>();
+    for (const arm of arms) {
+      const member = factsOf(arm).members.find((m) => m[0] === ts && m[1] === wire);
+      if (member === undefined || hasEncoding(member[2])) break;
+      const tag = resolveNode(member[2]);
+      if (tag._tag !== "Literal" || typeof tag.literal !== "string" || byValue.has(tag.literal))
+        break;
+      byValue.set(tag.literal, arm);
+    }
+    if (byValue.size === arms.length) {
+      const found = { ts, wire, arms: byValue };
+      discriminators.set(node, found);
+      return found;
+    }
+  }
+  discriminators.set(node, false);
+  return false;
+};
+
+const exactSupport = /*@__PURE__*/ new WeakMap<AST.AST, boolean>();
+/** Check the marked paths once at plan construction, before any wire access.
+ * In particular, opaque union/dictionary heuristics must not make a number
+ * select the wrong schema. Unmarked subtrees use the existing mapping rules.
+ */
+export const supportsExactSchema = (root: AST.AST): boolean => {
+  const cached = exactSupport.get(root);
+  if (cached !== undefined) return cached;
+  const seen = new Set<AST.AST>();
+  const visit = (ast: AST.AST): boolean => {
+    if (!holdsExactInteger(ast) || seen.has(ast)) return true;
+    seen.add(ast);
+    const node = resolveNode(ast);
+    const kind = exactKind(ast);
+    if (
+      hasEncoding(ast) ||
+      getAnn(ast, stringEncodedSymbol) !== undefined ||
+      getAnn(ast, headerSymbol) !== undefined ||
+      getAnn(node, headerSymbol) !== undefined ||
+      hasDecodingDefault(ast)
+    )
+      return false;
+    if (kind !== undefined)
+      return (kind === "signed" || kind === "unsigned") && node._tag === "String";
+    if (getAnn(ast, unionCasesSymbol) !== undefined) return false;
+    switch (node._tag) {
+      case "Union":
+        // Validate original arms before the discriminator resolves wrappers.
+        return node.types.every(visit) && exactDiscriminator(node) !== false;
+      case "Arrays":
+        return node.rest.length <= 1 && node.elements.every(visit) && node.rest.every(visit);
+      case "Objects": {
+        const facts = factsOf(ast);
+        return (
+          facts.wireNames.size === facts.members.length &&
+          node.indexSignatures.length <= 1 &&
+          node.propertySignatures.every((p) => visit(p.type)) &&
+          node.indexSignatures.every((p) => visit(p.type))
+        );
+      }
+      default:
+        return false;
+    }
+  };
+  const result = visit(root);
+  exactSupport.set(root, result);
+  return result;
+};
+
 /**
  * Rename keys between TS names and wire names, per the schema (see
  * {@link walkKeys}). A decode with no fallback dictionary returns `value`
@@ -371,12 +475,41 @@ export const mapKeys = (
     ? value
     : walkKeys(ast, value, direction, fallback);
 
+/** Apply the exact projection with the same key mapper as ordinary values. */
+export const mapExactKeys = (
+  ast: AST.AST,
+  value: unknown,
+  direction: "encode" | "decode",
+  projection: ExactProjection,
+  fallback?: KeyDictionaryEntries,
+): Result.Result<unknown, ExactIntegerFailure> => {
+  if (!supportsExactSchema(ast)) return Result.fail("UnsupportedSchema");
+  const walk: ExactWalk = { projection };
+  const mapped = walkKeys(ast, value, direction, fallback, walk);
+  return walk.failure === undefined ? Result.succeed(mapped) : Result.fail(walk.failure);
+};
+
 const walkKeys = (
   ast: AST.AST,
   value: unknown,
   direction: "encode" | "decode",
   fallback?: KeyDictionaryEntries,
+  walk?: ExactWalk,
+  holder?: object,
+  key?: string,
 ): unknown => {
+  if (walk !== undefined) {
+    if (walk.failure !== undefined) return undefined;
+    if (!holdsExactInteger(ast)) walk = undefined;
+    else if (exactKind(ast) !== undefined) return projectInteger(ast, value, walk, holder, key);
+    else if (value === null && isNullable(ast)) return value;
+    else if (
+      value !== undefined &&
+      (value === null || typeof value !== "object" || isOpaqueValue(value))
+    ) {
+      return rejectExact(walk, "InvalidValue");
+    }
+  }
   if (value === null || value === undefined || typeof value !== "object" || isOpaqueValue(value)) {
     return value;
   }
@@ -465,7 +598,18 @@ const walkKeys = (
   // opaque `T.UnionCases` mechanism never produces a Union node and is
   // handled above.)
   if (node._tag === "Union") {
-    const arms = unionArms(node as AST.Union);
+    if (walk !== undefined) {
+      const discriminator = exactDiscriminator(node);
+      if (discriminator === false) return rejectExact(walk, "UnsupportedSchema");
+      if (Array.isArray(value)) return rejectExact(walk, "InvalidValue");
+      const name = direction === "encode" ? discriminator.ts : discriminator.wire;
+      const tag = Object.hasOwn(value, name) ? (value as Record<string, unknown>)[name] : undefined;
+      const arm = typeof tag === "string" ? discriminator.arms.get(tag) : undefined;
+      return arm === undefined
+        ? rejectExact(walk, "InvalidValue")
+        : walkKeys(arm, value, direction, dict, walk, holder, key);
+    }
+    const arms = unionArms(node);
     if (Array.isArray(value)) {
       const arr = arms.find((t) => t._tag === "Arrays");
       if (arr) return walkKeys(arr, value, direction, dict);
@@ -490,8 +634,15 @@ const walkKeys = (
   }
 
   if (node._tag === "Arrays") {
-    if (!Array.isArray(value)) return value;
-    const elem = (node as any).rest?.[0] as AST.AST | undefined;
+    if (!Array.isArray(value))
+      return walk === undefined ? value : rejectExact(walk, "InvalidValue");
+    const elem = node.rest[0];
+    if (walk !== undefined) {
+      return value.map((v, i) => {
+        const type = node.elements[i] ?? elem;
+        return type === undefined ? v : walkKeys(type, v, direction, dict, walk, value, String(i));
+      });
+    }
     return elem
       ? value.map((v) => walkKeys(elem, v, direction, dict))
       : dict
@@ -501,7 +652,7 @@ const walkKeys = (
 
   if (node._tag === "Objects" && !Array.isArray(value)) {
     const members = facts.members;
-    const isigs = (node as any).indexSignatures as readonly { type: AST.AST }[] | undefined;
+    const isigs = node.indexSignatures;
     if (members.length === 0 && !(isigs && isigs.length)) {
       // opaque object -- dictionary fallback or verbatim
       return dict ? mapKeysByDictionary(dict, value, direction) : value;
@@ -511,39 +662,78 @@ const walkKeys = (
     for (const [tsName, wire, type, stringEncoded] of members) {
       const from = direction === "encode" ? tsName : wire;
       const to = direction === "encode" ? wire : tsName;
-      const v = (value as Record<string, unknown>)[from];
+      const v =
+        walk !== undefined && !Object.hasOwn(value, from)
+          ? undefined
+          : (value as Record<string, unknown>)[from];
       if (v === undefined) {
         if (direction === "decode" && hasDecodingDefault(type)) {
-          out[to] = decodingDefaultOf(type.decodingDefault);
+          const defaultValue = decodingDefaultOf(type.decodingDefault);
+          if (walk === undefined) out[to] = defaultValue;
+          else setOwnKey(out, to, defaultValue);
         }
         continue;
       }
       // A `StringEncoded()` member nested in a body struct (e.g. Azure's
       // `hardwareProfile.dynamicMemoryEnabled`) stringifies here -- the
       // top-level pass in `buildRequest` only sees the outermost member.
-      out[to] =
+      const mapped =
         direction === "encode" && stringEncoded
           ? stringEncode(v)
-          : walkKeys(type, v, direction, dict);
+          : walkKeys(type, v, direction, dict, walk, value, from);
+      if (walk?.projection.kind === "json" && to === "toJSON" && typeof mapped === "function") {
+        return rejectExact(walk, "InvalidValue");
+      }
+      if (walk === undefined) out[to] = mapped;
+      else setOwnKey(out, to, mapped);
     }
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (consumed.has(k) || v === undefined) continue;
       const renamed = dict
         ? direction === "encode"
-          ? (dict[k] ?? k)
+          ? walk !== undefined && !Object.hasOwn(dict, k)
+            ? k
+            : (dict[k] ?? k)
           : (tsNameOf(dict, k) ?? k)
         : k;
 
-      out[typeof renamed === "string" ? renamed : renamed[0]] =
-        isigs && isigs.length
-          ? walkKeys(isigs[0]!.type, v, direction, dict)
-          : dict
-            ? mapKeysByDictionary(dict, v, direction)
-            : v;
+      const mappedKey = typeof renamed === "string" ? renamed : renamed[0];
+      if (
+        walk !== undefined &&
+        members.some(
+          ([ts, wire, type]) =>
+            mappedKey === (direction === "encode" ? wire : ts) && holdsExactInteger(type),
+        )
+      ) {
+        return rejectExact(walk, "InvalidValue");
+      }
+      if (
+        walk !== undefined &&
+        isigs.length &&
+        holdsExactInteger(isigs[0]!.type) &&
+        Object.hasOwn(out, mappedKey)
+      )
+        return rejectExact(walk, "InvalidValue");
+      const mapped = isigs.length
+        ? walkKeys(isigs[0]!.type, v, direction, dict, walk, value, k)
+        : dict
+          ? mapKeysByDictionary(dict, v, direction)
+          : v;
+      if (
+        walk?.projection.kind === "json" &&
+        mappedKey === "toJSON" &&
+        typeof mapped === "function"
+      ) {
+        return rejectExact(walk, "InvalidValue");
+      }
+      if (walk === undefined) out[mappedKey] = mapped;
+      else setOwnKey(out, mappedKey, mapped);
     }
     return out;
   }
 
+  // A marked subtree must not silently fall back to opaque/invalid content.
+  if (walk !== undefined) return rejectExact(walk, "InvalidValue");
   // Scalar-typed schema node holding object content (spec drift) --
   // dictionary fallback or verbatim.
   return dict ? mapKeysByDictionary(dict, value, direction) : value;
@@ -585,6 +775,8 @@ export interface BuildRequestOptions {
    */
   readonly unwrap?: (input: unknown) => unknown;
   readonly inputAst: AST.AST;
+  /** Used by restProtocol, which also handles the exact response contract. */
+  readonly exactIntegers?: boolean;
   /** Base URL the operation's URI template is appended to. */
   readonly baseUrl: string;
   /** Headers applied before member-bound headers (credentials etc.). */
@@ -698,6 +890,7 @@ interface MemberPlan {
   readonly queryParams: boolean;
   /** `mapKeys(type, value, "encode", rootDict)` returns the value unchanged. */
   readonly verbatim: boolean;
+  readonly exact: "json" | "text" | undefined;
   /** A binary raw body (see {@link binaryBodySymbol}). */
   readonly binary: boolean;
 }
@@ -710,9 +903,37 @@ interface RequestPlan {
   readonly known: ReadonlySet<string>;
   /** The schema declares a member that is sent in the body. */
   readonly hasBodyMembers: boolean;
+  readonly exact: boolean;
+  readonly exactJson: boolean;
 }
 
 const plans = /*@__PURE__*/ new WeakMap<AST.AST, RequestPlan>();
+
+const uniquePlaceholder = (uri: string, name: string, greedy: boolean): boolean => {
+  const token = greedy ? `{${name}+}` : `{${name}}`;
+  const first = uri.indexOf(token);
+  return first >= 0 && first === uri.lastIndexOf(token);
+};
+
+const isQueryBinding = (m: MemberPlan): boolean => m.bind === "query" || m.bind === "deepQuery";
+const queryPrefix = (m: MemberPlan, other: MemberPlan): boolean =>
+  (m.deepObject || m.bind === "deepQuery") &&
+  (other.name.startsWith(m.name + ".") || other.name.startsWith(m.name + "["));
+/** Distinct members may not compete for an exact binding. Repeated keys
+ * within one list-valued query member keep their normal meaning.
+ */
+const bindingConflict = (m: MemberPlan, other: MemberPlan): boolean => {
+  if (m === other) return false;
+  if (m.bind === "label") return other.bind === "label" && m.name === other.name;
+  if (!isQueryBinding(m) || !isQueryBinding(other)) return false;
+  return (
+    m.name === other.name ||
+    m.queryParams ||
+    other.queryParams ||
+    queryPrefix(m, other) ||
+    queryPrefix(other, m)
+  );
+};
 
 const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
   let plan = plans.get(inputAst);
@@ -725,6 +946,10 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
   const members: MemberPlan[] = [];
   const known = new Set<string>();
   let hasBodyMembers = false;
+  const exact = holdsExactInteger(inputAst);
+  if (exact && (resolveNode(inputAst)._tag !== "Objects" || !supportsExactSchema(inputAst))) {
+    return new SdkError({ message: "Unsupported exact integer schema" });
+  }
   for (const prop of getProps(inputAst)) {
     const key = String(prop.name);
     known.add(key);
@@ -754,6 +979,20 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       name = nameOf(prop, bodySymbol);
     }
     const preserve = getPropAnn(prop, labelEncodingSymbol);
+    const marked = exact && holdsExactInteger(prop.type);
+    const text = bind === "label" || bind === "query" || bind === "deepQuery";
+    if (
+      marked &&
+      (bind === "header" ||
+        bind === "file" ||
+        hasPropAnn(prop, binaryBodySymbol) ||
+        (bind === "label" &&
+          (exactKind(prop.type) === undefined || !uniquePlaceholder(http.uri, name, greedy))) ||
+        (bind === "httpBody" && BODYLESS.has(http.method)) ||
+        (!text && (http.contentType !== undefined || http.bodyMediaType !== undefined)))
+    ) {
+      return new SdkError({ message: "Unsupported exact integer binding" });
+    }
     members.push({
       key,
       bind,
@@ -768,10 +1007,25 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       deepObject: hasPropAnn(prop, deepObjectSymbol),
       queryParams: hasPropAnn(prop, queryParamsSymbol),
       verbatim: rootDict === undefined && mapsVerbatim(prop.type, "encode"),
+      exact: marked ? (text ? "text" : "json") : undefined,
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
   }
-  plan = { http, rootDict, members, known, hasBodyMembers };
+  const exactJson = exact && members.some((m) => m.exact === "json");
+  if (
+    exact &&
+    members.some((m) => m.exact !== undefined && members.some((other) => bindingConflict(m, other)))
+  )
+    return new SdkError({ message: "Ambiguous exact integer binding" });
+  if (
+    exactJson &&
+    (members.some((m) => m.bind === "file" || m.binary) ||
+      members.filter((m) => m.bind === "httpBody").length > 1 ||
+      (members.some((m) => m.bind === "httpBody") && members.some((m) => m.bind === "body")))
+  ) {
+    return new SdkError({ message: "Unsupported exact integer body" });
+  }
+  plan = { http, rootDict, members, known, hasBodyMembers, exact, exactJson };
   plans.set(inputAst, plan);
   return plan;
 };
@@ -1004,12 +1258,24 @@ export const originFromConfig = (
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
+/** Turn a projection failure into the existing request failure channel. */
+const exactRequestError = (reason: ExactIntegerFailure): InvalidInput | SdkError =>
+  reason === "InvalidValue"
+    ? new InvalidInput({ member: "input", message: "Invalid exact integer" })
+    : new SdkError({ message: "Exact integer " + reason });
+
 export const buildRequest = (
   options: BuildRequestOptions,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>
   Effect.gen(function* () {
     const plan = planFor(options.inputAst);
     if (plan instanceof SdkError) return yield* plan;
+    if (plan.exact && !options.exactIntegers) {
+      return yield* new SdkError({ message: "Exact integer requires the REST protocol" });
+    }
+    if (plan.exactJson && !supportsExactJson()) {
+      return yield* new SdkError({ message: "Exact integer UnsupportedRuntime" });
+    }
     const { unwrap, input } = options;
     const inputObj = yield* Effect.try({
       try: () => ((unwrap ? unwrap(input) : input) ?? {}) as Record<string, unknown>,
@@ -1019,11 +1285,18 @@ export const buildRequest = (
     for (const m of plan.members) {
       const value = m.bind === "label" ? inputObj[m.key] : undefined;
       if (value === undefined) continue;
-      labels.set(m.key, yield* encodeLabel(m.key, value, m.greedy, m.optional));
+      if (m.exact === undefined) {
+        labels.set(m.key, yield* encodeLabel(m.key, value, m.greedy, m.optional));
+      } else {
+        const selected = mapExactKeys(m.type, value, "encode", { kind: "text" }, plan.rootDict);
+        if (Result.isFailure(selected)) return yield* exactRequestError(selected.failure);
+        labels.set(m.key, yield* encodeLabel(m.key, selected.success, m.greedy, m.optional));
+      }
     }
     return yield* Effect.try({
       try: () => requestOrThrow(options, plan, inputObj, labels),
-      catch: unsendable,
+      catch: (cause) =>
+        cause instanceof InvalidInput || cause instanceof SdkError ? cause : unsendable(cause),
     });
   });
 
@@ -1058,13 +1331,18 @@ const requestOrThrow = (
 
   for (let i = 0; i < members.length; i++) {
     const m = members[i]!;
-    const value = inputObj[m.key];
+    let value = inputObj[m.key];
     if (value === undefined) {
       // An omitted optional label is an empty segment, the same as `""`.
       if (m.bind === "label" && m.optional) {
         uri = uri.replace(m.greedy ? `{${m.name}+}` : `{${m.name}}`, "");
       }
       continue;
+    }
+    if (m.exact !== undefined && m.bind !== "label") {
+      const selected = mapExactKeys(m.type, value, "encode", { kind: m.exact }, rootDict);
+      if (Result.isFailure(selected)) throw exactRequestError(selected.failure);
+      value = selected.success;
     }
     switch (m.bind) {
       case "label": {
@@ -1082,7 +1360,11 @@ const requestOrThrow = (
       }
       case "header": {
         const hVal = m.json
-          ? jsonHeaderTextOrThrow(m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict))
+          ? jsonHeaderTextOrThrow(
+              m.exact !== undefined || m.verbatim
+                ? value
+                : mapKeys(m.type, value, "encode", rootDict),
+            )
           : String(value);
         headers[m.name] = mapMemberHeader ? mapMemberHeader(m.name, hVal) : hVal;
         if (m.name === "content-type") memberContentType = headers[m.name];
@@ -1093,7 +1375,7 @@ const requestOrThrow = (
           (query ??= new URLSearchParams()).append(m.name, value.map(String).join(","));
         } else if ((m.deepObject || m.queryParams) && value !== null && typeof value === "object") {
           const mapped = (
-            m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict)
+            m.exact !== undefined || m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict)
           ) as Record<string, unknown>;
           query ??= new URLSearchParams();
           if (m.deepObject) {
@@ -1115,7 +1397,8 @@ const requestOrThrow = (
         // dotted query keys (`account.id=...`) under the member's wire name.
         // Wire-name the nested content via the schema first, skip null/
         // undefined entries; deeper nesting recurses through appendQuery.
-        const mapped = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
+        const mapped =
+          m.exact !== undefined || m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
         if (mapped !== null && typeof mapped === "object") {
           for (const [k, v] of Object.entries(mapped as Record<string, unknown>)) {
             if (v !== undefined && v !== null) {
@@ -1132,7 +1415,8 @@ const requestOrThrow = (
         }
         break;
       case "httpBody":
-        rawBody = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
+        rawBody =
+          m.exact !== undefined || m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
         rawBinary = m.binary;
         break;
       default:
@@ -1140,11 +1424,16 @@ const requestOrThrow = (
         // string spelling (`true` -> `"true"`), while the TS surface keeps the
         // natural type. Explicit here so a JSON body carries the string too,
         // rather than relying on the multipart encoder's own `String()`.
-        body[m.name] = m.stringEncoded
+        const mapped = m.stringEncoded
           ? stringEncode(value)
-          : m.verbatim
+          : m.exact !== undefined || m.verbatim
             ? value
             : mapKeys(m.type, value, "encode", rootDict);
+        if (plan.exactJson && m.name === "toJSON" && typeof mapped === "function") {
+          throw exactRequestError("InvalidValue");
+        }
+        if (plan.exactJson) setOwnKey(body, m.name, mapped);
+        else body[m.name] = mapped;
         bodyKeys++;
     }
   }
@@ -1157,10 +1446,21 @@ const requestOrThrow = (
     if (known.has(key) || !Object.hasOwn(inputObj, key)) continue;
     const value = inputObj[key];
     if (value === undefined) continue;
-    const wire = rootDict?.[key] ?? (unknownKeyToWire ? unknownKeyToWire(key) : key);
-    body[typeof wire === "string" ? wire : wire[0]] = rootDict
-      ? mapKeysByDictionary(rootDict, value, "encode")
-      : value;
+    const aliases =
+      plan.exactJson && rootDict !== undefined && !Object.hasOwn(rootDict, key)
+        ? undefined
+        : rootDict?.[key];
+    const wire = aliases ?? (unknownKeyToWire ? unknownKeyToWire(key) : key);
+    const wireKey = typeof wire === "string" ? wire : wire[0];
+    if (plan.exactJson && members.some((m) => m.exact === "json" && m.name === wireKey)) {
+      throw exactRequestError("InvalidValue");
+    }
+    const mapped = rootDict ? mapKeysByDictionary(rootDict, value, "encode") : value;
+    if (plan.exactJson && wireKey === "toJSON" && typeof mapped === "function") {
+      throw exactRequestError("InvalidValue");
+    }
+    if (plan.exactJson) setOwnKey(body, wireKey, mapped);
+    else body[wireKey] = mapped;
     bodyKeys++;
     hasBodyMembers = true;
   }

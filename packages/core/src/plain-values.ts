@@ -63,7 +63,7 @@ export const unwrapRedactedDeep = (value: unknown): unknown => {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value)) {
       if (v === undefined) continue;
-      out[k] = unwrapRedactedDeep(v);
+      setOwnKey(out, k, unwrapRedactedDeep(v));
     }
     return out;
   }

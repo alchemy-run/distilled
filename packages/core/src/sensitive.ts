@@ -17,7 +17,7 @@
 
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { getAnn, getProps, resolveNode } from "./annotations.ts";
+import { getAnn, getProps, holdsAnnotation, resolveNode } from "./annotations.ts";
 import { isOpaqueValue } from "./plain-values.ts";
 
 export const sensitiveValueSymbol = /*@__PURE__*/ Symbol.for(
@@ -31,38 +31,8 @@ export const REDACTED = "[REDACTED]";
 export const isSensitive = (ast: AST.AST): boolean =>
   getAnn(ast, sensitiveValueSymbol) !== undefined;
 
-const holds = /*@__PURE__*/ new WeakMap<AST.AST, boolean>();
-
-/**
- * Whether a value of the type `ast` can hold a sensitive value, at any depth:
- * the type itself, members, map values, list elements and union arms.
- */
-export const holdsSensitive = (ast: AST.AST): boolean => {
-  const cached = holds.get(ast);
-  if (cached !== undefined) return cached;
-  const seen = new Set<AST.AST>();
-  const visit = (n: AST.AST): boolean => {
-    if (isSensitive(n)) return true;
-    const node = resolveNode(n);
-    if (seen.has(node)) return false;
-    seen.add(node);
-    switch (node._tag) {
-      case "Union":
-        return node.types.some(visit);
-      case "Arrays":
-        return [...(node.elements ?? []), ...(node.rest ?? [])].some(visit);
-      case "Objects":
-        return [...(node.propertySignatures ?? []), ...(node.indexSignatures ?? [])].some((m) =>
-          visit(m.type),
-        );
-      default:
-        return false;
-    }
-  };
-  const result = visit(ast);
-  holds.set(ast, result);
-  return result;
-};
+/** Whether a value can hold a sensitive value at any depth. */
+export const holdsSensitive = /*@__PURE__*/ holdsAnnotation(isSensitive);
 
 /** `plain`, the plain form of a value of the type `ast`: {@link REDACTED} when it can hold a secret. */
 export const redactPlain = <A>(ast: AST.AST, plain: A): A | typeof REDACTED =>

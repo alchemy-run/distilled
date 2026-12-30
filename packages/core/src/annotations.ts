@@ -52,3 +52,45 @@ export const resolveNode = (ast: AST.AST): AST.AST => {
   }
   return ast;
 };
+
+/**
+ * Find a marked node anywhere below a schema, with one cache per annotation.
+ * A value can reach members, map values, list elements or union arms.
+ */
+export const holdsAnnotation = (isMarked: (ast: AST.AST) => boolean, inspectWrappers = false) => {
+  const holds = new WeakMap<AST.AST, boolean>();
+  return (ast: AST.AST): boolean => {
+    const cached = holds.get(ast);
+    if (cached !== undefined) return cached;
+    const seen = new Set<AST.AST>();
+    const visit = (n: AST.AST): boolean => {
+      if (isMarked(n)) return true;
+      const node = inspectWrappers ? n : resolveNode(n);
+      if (seen.has(node)) return false;
+      seen.add(node);
+      // The exact integer contract refuses encodings and opaque declarations
+      // with marked members. Discover those marks on both sides rather than
+      // silently skipping them. Sensitivity keeps its existing traversal.
+      if (inspectWrappers && node.encoding?.some((link) => visit(link.to))) return true;
+      switch (node._tag) {
+        case "Suspend":
+          return inspectWrappers && visit(node.thunk());
+        case "Declaration":
+          return inspectWrappers && node.typeParameters.some(visit);
+        case "Union":
+          return node.types.some(visit);
+        case "Arrays":
+          return [...(node.elements ?? []), ...(node.rest ?? [])].some(visit);
+        case "Objects":
+          return [...(node.propertySignatures ?? []), ...(node.indexSignatures ?? [])].some((m) =>
+            visit(m.type),
+          );
+        default:
+          return false;
+      }
+    };
+    const result = visit(ast);
+    holds.set(ast, result);
+    return result;
+  };
+};
