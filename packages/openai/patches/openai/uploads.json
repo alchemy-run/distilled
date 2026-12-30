@@ -1,5 +1,5 @@
 {
-  "description": "Operations that take a file. The spec gives `createContainerFile`, `createSkill`, `createSkillVersion` and `createVoice` both a JSON and a multipart body (https://github.com/openai/openai-openapi/blob/main/openapi.json); the converter reads JSON, which cannot carry a file, so they are sent as multipart, as OpenAI's own SDKs do (openai/openai-node `multipartFormRequestOptions`). `createVoice` from a recording (`CreateVoiceFromConsentRequest`: `name`, `audio_sample`, `consent`) is only in the multipart body, so its members are added and those of the prompt form become optional. A skill is uploaded as \"a single zip file\", the second form of `files`; the first, a directory, needs the repeated `files[]` field. The list and object fields of `createTranscription` and `createFile` are left out for the same reason: the API reads `include[]=logprobs` and `expires_after[anchor]=created_at` (the spec's curl examples), and core writes a form's list or object as one JSON string.",
+  "description": "Operations that take a file. The spec gives `createContainerFile`, `createSkill`, `createSkillVersion` and `createVoice` both a JSON and a multipart body (https://github.com/openai/openai-openapi/blob/main/openapi.json); the converter reads JSON, which cannot carry a file, so they are sent as multipart, as OpenAI's own SDKs do (openai/openai-node `multipartFormRequestOptions`). `createVoice` from a recording (`CreateVoiceFromConsentRequest`: `name`, `audio_sample`, `consent`) is only in the multipart body, so its members are added and those of the prompt form become optional. A skill is uploaded as \"a single zip file\", the second form of `files`. `createFile` and `createTranscription` send a list or an object in brackets, `include[]=logprobs` and `expires_after[anchor]=created_at`, as the spec's curl examples do.",
   "patches": [
     {
       "op": "add",
@@ -95,32 +95,14 @@
       }
     },
     {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateFileRequest/members/expires_after"
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateFile/traits/smithy.api#http/formStyle",
+      "value": "brackets"
     },
     {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateTranscriptionRequest/members/include"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateTranscriptionRequest/members/timestamp_granularities"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateTranscriptionRequest/members/known_speaker_names"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateTranscriptionRequest/members/known_speaker_references"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateTranscriptionRequest/members/languages"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.openai.openai#CreateTranscriptionRequest/members/keywords"
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateTranscription/traits/smithy.api#http/formStyle",
+      "value": "brackets"
     }
   ]
 }

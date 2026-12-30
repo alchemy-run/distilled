@@ -225,6 +225,48 @@ describe("multipart binary parts", () => {
   });
 });
 
+describe("multipart formStyle brackets", () => {
+  const Input = S.Struct({
+    file: S.Unknown,
+    tags: S.Unknown,
+    expires_after: S.Unknown,
+    images: S.Unknown,
+    empty: S.Unknown,
+  }).pipe(
+    T.Http({ method: "POST", uri: "/files", contentType: "multipart", formStyle: "brackets" }),
+  );
+
+  test("lists and objects are one part per value", async () => {
+    const request = Effect.runSync(
+      buildRequest({
+        input: {
+          file: new File(["x"], "a.txt"),
+          tags: ["a", "b"],
+          expires_after: { anchor: "created_at", seconds: 60, unset: undefined },
+          images: [new File(["1"], "1.png"), new File(["2"], "2.png")],
+          empty: null,
+        },
+        inputAst: Input.ast,
+        baseUrl: "https://api.example.com",
+      }),
+    );
+    if (request.body._tag !== "FormData") throw new Error("Expected multipart");
+    const parts = [...request.body.formData.entries()].map(([key, value]) => [
+      key,
+      typeof value === "string" ? value : value.name,
+    ]);
+    expect(parts).toEqual([
+      ["file", "a.txt"],
+      ["tags[]", "a"],
+      ["tags[]", "b"],
+      ["expires_after[anchor]", "created_at"],
+      ["expires_after[seconds]", "60"],
+      ["images[]", "1.png"],
+      ["images[]", "2.png"],
+    ]);
+  });
+});
+
 describe("multipart file lists", () => {
   const schema = S.Struct({
     documents: S.optional(S.Array(S.Unknown)),

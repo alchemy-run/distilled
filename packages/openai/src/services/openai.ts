@@ -6860,11 +6860,21 @@ export type CreateFileRequestPurpose =
   | "vision"
   | "user_data"
   | "evals";
+/** Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. */
+export type FileExpirationAfterAnchor = "created_at";
+/** The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files are persisted until they are manually deleted. */
+export interface FileExpirationAfter {
+  /** Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. */
+  anchor: FileExpirationAfterAnchor | (string & {});
+  /** The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days). */
+  seconds: number;
+}
 export interface CreateFileRequest {
   /** The File object (not file name) to be uploaded. */
   file: Blob | Uint8Array | ArrayBuffer;
   /** The intended purpose of the uploaded file. One of: - `assistants`: Used in the Assistants API - `batch`: Used in the Batch API - `fine-tune`: Used for fine-tuning - `vision`: Images used for vision fine-tuning - `user_data`: Flexible file type for any purpose - `evals`: Used for eval data sets */
   purpose: CreateFileRequestPurpose | (string & {});
+  expires_after?: FileExpirationAfter | undefined;
 }
 /** Computation spent planning the image, independently of rendering quality. Uses the image model's configured default when omitted. For SVG output, controls the reference image, independently of the SVG author's reasoning. */
 export type Complexity = "low" | "medium" | "high";
@@ -9695,6 +9705,10 @@ export type CreateTranscriptionRequestModel =
   | "gpt-4o-mini-transcribe-2025-12-15"
   | "gpt-4o-transcribe-diarize"
   | (string & {});
+/** Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`. */
+export type CreateTranscriptionRequestLanguagesList = Array<string>;
+/** Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`. */
+export type CreateTranscriptionRequestKeywordsList = Array<string>;
 /** Use `json` with `gpt-transcribe`. This model does not support `verbose_json` or `diarized_json`. Legacy `whisper-1` also supports `text`, `srt`, `verbose_json` and `vtt`. The legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models support `json`. For `gpt-4o-transcribe-diarize`, use `json`, `text`, or `diarized_json`. Only `diarized_json` returns speaker annotations. */
 export type AudioResponseFormat =
   | "json"
@@ -9703,6 +9717,14 @@ export type AudioResponseFormat =
   | "verbose_json"
   | "vtt"
   | "diarized_json";
+export type TranscriptionInclude = "logprobs";
+/** Include `logprobs` to return token log probabilities with `response_format=json`. Supported by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option. */
+export type CreateTranscriptionRequestIncludeList = Array<TranscriptionInclude | (string & {})>;
+export type CreateTranscriptionRequestTimestampGranularitiesItem = "word" | "segment";
+/** The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency. This option is not available for `gpt-4o-transcribe-diarize`. */
+export type CreateTranscriptionRequestTimestampGranularitiesList = Array<
+  CreateTranscriptionRequestTimestampGranularitiesItem | (string & {})
+>;
 /** Automatically set chunking parameters based on the audio. Must be set to `"auto"`. */
 export type CreateTranscriptionRequestChunkingStrategyCase0 = "auto";
 /** Must be set to `server_vad` to enable manual chunking using server side VAD. */
@@ -9722,6 +9744,10 @@ export type CreateTranscriptionRequestChunkingStrategy =
   | CreateTranscriptionRequestChunkingStrategyCase0
   | (string & {})
   | VadConfig;
+/** Optional list of speaker names that correspond to the audio samples provided in `known_speaker_references[]`. Each entry should be a short identifier (for example `customer` or `agent`). Up to 4 speakers are supported. */
+export type CreateTranscriptionRequestKnownSpeakerNamesList = Array<string>;
+/** Optional list of audio samples (as [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs)) that contain known speaker references matching `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and can use any of the same input audio formats supported by `file`. */
+export type CreateTranscriptionRequestKnownSpeakerReferencesList = Array<string>;
 export interface CreateTranscriptionRequest {
   /** The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type. */
   file: Blob | Uint8Array | ArrayBuffer;
@@ -9729,13 +9755,25 @@ export interface CreateTranscriptionRequest {
   model: CreateTranscriptionRequestModel;
   /** The language of the input audio in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format for models that accept a single language hint. For `gpt-transcribe`, use `languages` instead. Do not send both fields. */
   language?: string | undefined;
+  /** Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`. */
+  languages?: CreateTranscriptionRequestLanguagesList | undefined;
+  /** Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`. */
+  keywords?: CreateTranscriptionRequestKeywordsList | undefined;
   /** An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`. */
   prompt?: string | undefined;
   response_format?: AudioResponseFormat | (string & {}) | undefined;
   /** The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit. */
   temperature?: number | undefined;
+  /** Include `logprobs` to return token log probabilities with `response_format=json`. Supported by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option. */
+  include?: CreateTranscriptionRequestIncludeList | undefined;
+  /** The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency. This option is not available for `gpt-4o-transcribe-diarize`. */
+  timestamp_granularities?: CreateTranscriptionRequestTimestampGranularitiesList | undefined;
   stream?: boolean | null | undefined;
   chunking_strategy?: CreateTranscriptionRequestChunkingStrategy | null | undefined;
+  /** Optional list of speaker names that correspond to the audio samples provided in `known_speaker_references[]`. Each entry should be a short identifier (for example `customer` or `agent`). Up to 4 speakers are supported. */
+  known_speaker_names?: CreateTranscriptionRequestKnownSpeakerNamesList | undefined;
+  /** Optional list of audio samples (as [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs)) that contain known speaker references matching `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and can use any of the same input audio formats supported by `file`. */
+  known_speaker_references?: CreateTranscriptionRequestKnownSpeakerReferencesList | undefined;
 }
 /** A language detected in transcribed audio. */
 export interface TranscriptionLanguage {
@@ -9974,15 +10012,6 @@ export type CreateTranscriptionResponseStreamEvent =
   | TranscriptTextDoneEvent;
 /** The intended purpose of the uploaded file. See the [documentation on File purposes](https://developers.openai.com/api/reference/resources/files/methods/create#%28resource%29%20files%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20purpose%20%3E%20%28schema%29). */
 export type CreateUploadRequestPurpose = "assistants" | "batch" | "fine-tune" | "vision";
-/** Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. */
-export type FileExpirationAfterAnchor = "created_at";
-/** The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files are persisted until they are manually deleted. */
-export interface FileExpirationAfter {
-  /** Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. */
-  anchor: FileExpirationAfterAnchor | (string & {});
-  /** The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days). */
-  seconds: number;
-}
 export interface CreateUploadRequest {
   /** The name of the file to upload. */
   filename: string;
@@ -15678,7 +15707,16 @@ function __c57(j: number): any {
         S.Struct({
           file: S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]),
           purpose: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/files", code: 200, contentType: "multipart" })),
+          expires_after: S.optional(__S(928, __c29, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/files",
+            code: 200,
+            contentType: "multipart",
+            formStyle: "brackets",
+          }),
+        ),
       ).annotate({ identifier: "CreateFileRequest" });
   }
 }
@@ -17264,17 +17302,24 @@ function __c88(j: number): any {
           file: S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]),
           model: S.String,
           language: S.optional(S.String),
+          languages: S.optional(__S(64, __c2, 0)),
+          keywords: S.optional(__S(64, __c2, 0)),
           prompt: S.optional(S.String),
           response_format: S.optional(S.String),
           temperature: S.optional(S.Number),
+          include: S.optional(__S(96, __c3, 0)),
+          timestamp_granularities: S.optional(__S(96, __c3, 0)),
           stream: S.optional(S.NullOr(S.Boolean)),
           chunking_strategy: S.optional(S.NullOr(__S(2817, __c88, 1))),
+          known_speaker_names: S.optional(__S(64, __c2, 0)),
+          known_speaker_references: S.optional(__S(64, __c2, 0)),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/audio/transcriptions",
             code: 200,
             contentType: "multipart",
+            formStyle: "brackets",
           }),
         ),
       ).annotate({ identifier: "CreateTranscriptionRequest" });
