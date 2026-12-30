@@ -38,6 +38,7 @@
 
 import { fromBase64Url } from "@distilled.cloud/core/base64";
 import type { Checked } from "@distilled.cloud/core/config";
+import { Crypto, hex } from "@distilled.cloud/core/crypto";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
 import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import {
@@ -50,12 +51,14 @@ import {
 } from "@distilled.cloud/core/protocol-http";
 import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
 import * as Send from "@distilled.cloud/core/send";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import { httpSymbol } from "@distilled.cloud/core/trait";
-import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Redacted from "effect/Redacted";
 import * as Schedule from "effect/Schedule";
 import type * as AST from "effect/SchemaAST";
@@ -177,7 +180,13 @@ const encodeRequest = (
         // token for a registry refresh token, then for an access token
         // scoped to what this operation does.
         if (http.tokenExchange === "acr" && !http.uri.startsWith("/oauth2/")) {
-          token = yield* acrAccessToken(baseUrl, token, acrScopesFor(http, fields), creds.tenantId);
+          token = yield* acrAccessToken(
+            creds.token,
+            baseUrl,
+            token,
+            acrScopesFor(http, fields),
+            creds.tenantId,
+          );
         }
       }
     }
@@ -395,16 +404,58 @@ const acrScopesFor = (http: HttpTrait, fields: unknown): string[] => {
   return repo !== undefined ? [`repository:${repo}:pull,push`] : [];
 };
 
-/** Registry tokens by registry + Entra token (+ scopes); entries expire. */
-const acrTokens = /*@__PURE__*/ new Map<
-  string,
-  { readonly token: Redacted.Redacted<string>; readonly expiresOnMs: number }
->();
+type AcrMappedError =
+  ReturnType<typeof classForCode> extends infer C
+    ? C extends new (args: any) => infer E
+      ? E
+      : never
+    : never;
+
+type AcrTokenError =
+  | ContainerRegistryTokenExchangeFailed
+  | HttpClientError.HttpClientError
+  | AcrMappedError;
+
+type AcrCachedEffect = Effect.Effect<
+  Redacted.Redacted<string>,
+  AcrTokenError,
+  HttpClient.HttpClient
+>;
+
+interface AcrCacheSlot {
+  readonly entraHash: string;
+  readonly effect: AcrCachedEffect;
+  /** Epoch ms when the cached token goes stale (`0` if uncached/pending, `undefined` if never cached). */
+  expiresAt: number | undefined;
+}
+
+/** One ACR token cache per credentials layer value (keyed by its `Config.token` fn). */
+const acrTokenCaches = /*@__PURE__*/ new WeakMap<Config["token"], Map<string, AcrCacheSlot>>();
 
 /** Reuse a registry token until a minute before its JWT `exp`. */
 const ACR_TOKEN_SLACK_MS = 60_000;
 /** Lifetime assumed for a registry token whose `exp` cannot be read. */
 const ACR_TOKEN_FALLBACK_MS = 5 * 60_000;
+/** Time limit of one ACR token mint (above its bounded retry backoff). */
+const ACR_MINT_TIMEOUT_MS = 60_000;
+
+/** SHA-256 hex of an Entra token so raw bearer JWTs are not kept in cache keys. */
+const hashEntraToken = (
+  entra: string,
+): Effect.Effect<string, ContainerRegistryTokenExchangeFailed> =>
+  Effect.flatMap(Crypto, (crypto) =>
+    crypto.sync?.sha256Hex
+      ? Effect.succeed(crypto.sync.sha256Hex(entra))
+      : crypto.sha256(entra).pipe(
+          Effect.map(hex),
+          Effect.mapError(
+            () =>
+              new ContainerRegistryTokenExchangeFailed({
+                message: "Could not hash Entra token for Container Registry token cache key",
+              }),
+          ),
+        ),
+  );
 
 /** The claims of a JWT, or `undefined` when it is not one. */
 const jwtClaims = (token: string): Record<string, unknown> | undefined => {
@@ -444,6 +495,11 @@ const grantsEveryScope = (scopes: ReadonlyArray<string>) => (token: string) => {
   return granted.length >= scopes.length;
 };
 
+interface Sent {
+  readonly response: HttpClientResponse.HttpClientResponse;
+  readonly text: string;
+}
+
 /** POST a form to the registry's token server and read one token field. */
 const acrTokenRequest = (
   baseUrl: string,
@@ -461,19 +517,28 @@ const acrTokenRequest = (
         HttpBody.text(params.toString(), "application/x-www-form-urlencoded"),
       ),
     );
-    // A throttled or failing token server is retried: 0.2 s + 0.4 s + 0.8 s,
+    // Transport errors, 429 and 5xx share one budget: 0.2 s + 0.4 s + 0.8 s,
     // or longer when the server's `Retry-After` asks for it.
     const { response, text } = yield* Send.execute(client, request).pipe(
       Effect.flatMap((response) => Effect.map(response.text, (text) => ({ response, text }))),
-      Effect.repeat({
-        until: (sent) => sent.response.status !== 429 && sent.response.status < 500,
+      Effect.flatMap((sent) =>
+        sent.response.status === 429 || sent.response.status >= 500
+          ? Effect.fail({ _tag: "Transient" as const, sent })
+          : Effect.succeed(sent),
+      ),
+      Effect.retry({
         times: 3,
         schedule: atLeastServerWait(
           Schedule.exponential("200 millis"),
-          (sent: { readonly response: { readonly headers: Record<string, string | undefined> } }) =>
-            azureRetryAfter(sent.response.headers),
+          (
+            e:
+              | HttpClientError.HttpClientError
+              | { readonly _tag: "Transient"; readonly sent: Sent },
+          ) => (e._tag === "Transient" ? azureRetryAfter(e.sent.response.headers) : undefined),
         ),
       }),
+      // Out of retries on a 429/5xx: decode and report that response.
+      Effect.catch((e) => (e._tag === "Transient" ? Effect.succeed(e.sent) : Effect.fail(e))),
     );
     let json: unknown;
     try {
@@ -501,33 +566,66 @@ const acrTokenRequest = (
     );
   });
 
-/** A cached registry token, or a fresh one from `mint`. */
-const cachedAcrToken = <E>(
-  key: string,
-  mint: Effect.Effect<Redacted.Redacted<string>, E, HttpClient.HttpClient>,
+/**
+ * A per-layer cached registry token, coalescing concurrent misses via core
+ * `refreshing`. Slots are keyed by registry (+ scopes), not by `entraHash`,
+ * so Entra token rotation replaces the slot instead of growing the map.
+ */
+const cachedAcrToken = (
+  scopeKey: Config["token"],
+  slotKey: string,
+  entraHash: string,
+  path: "/oauth2/exchange" | "/oauth2/token",
+  mint: AcrCachedEffect,
   cacheable: (token: string) => boolean = () => true,
-) =>
-  Effect.gen(function* () {
-    const now = yield* Clock.currentTimeMillis;
-    const hit = acrTokens.get(key);
-    if (hit !== undefined && hit.expiresOnMs - ACR_TOKEN_SLACK_MS > now) return hit.token;
-    const token = yield* mint;
-    for (const [k, v] of acrTokens) if (v.expiresOnMs <= now) acrTokens.delete(k);
-    const value = Redacted.value(token);
-    if (cacheable(value)) {
-      acrTokens.set(key, { token, expiresOnMs: jwtExpiresOnMs(value, now) });
-    } else {
-      acrTokens.delete(key);
+): AcrCachedEffect => {
+  let cache = acrTokenCaches.get(scopeKey);
+  if (cache === undefined) {
+    cache = new Map();
+    acrTokenCaches.set(scopeKey, cache);
+  }
+  const existing = cache.get(slotKey);
+  if (existing !== undefined && existing.entraHash === entraHash) return existing.effect;
+
+  const now = Date.now();
+  for (const [k, v] of cache) {
+    if (k !== slotKey && v.expiresAt !== undefined && v.expiresAt > 0 && v.expiresAt <= now) {
+      cache.delete(k);
     }
-    return token;
-  });
+  }
+  const slot: AcrCacheSlot = {
+    entraHash,
+    expiresAt: 0,
+    effect: refreshing(
+      mint,
+      (token) => {
+        const value = Redacted.value(token);
+        const at = cacheable(value)
+          ? jwtExpiresOnMs(value, Date.now()) - ACR_TOKEN_SLACK_MS
+          : undefined;
+        slot.expiresAt = at;
+        return at;
+      },
+      {
+        timeoutMs: ACR_MINT_TIMEOUT_MS,
+        onTimeout: (timeoutMs) =>
+          new ContainerRegistryTokenExchangeFailed({
+            message: `${path} timed out after ${timeoutMs / 1000} s`,
+          }),
+      },
+    ),
+  };
+  cache.set(slotKey, slot);
+  return slot.effect;
+};
 
 /**
  * Trade an Entra token for a registry access token holding `scopes`:
  * `POST /oauth2/exchange` (refresh token), then `POST /oauth2/token`.
- * Both tokens are cached until shortly before they expire.
+ * Both tokens are cached per credentials layer until shortly before they expire.
  */
 const acrAccessToken = (
+  scopeKey: Config["token"],
   baseUrl: string,
   entraToken: Redacted.Redacted<string>,
   scopes: ReadonlyArray<string>,
@@ -541,8 +639,12 @@ const acrAccessToken = (
       );
     }
     const entra = Redacted.value(entraToken);
-    const refresh = yield* cachedAcrToken(
-      `refresh ${service} ${entra}`,
+    const entraHash = yield* hashEntraToken(entra);
+    const refresh = cachedAcrToken(
+      scopeKey,
+      `refresh\0${service}`,
+      entraHash,
+      "/oauth2/exchange",
       acrTokenRequest(
         baseUrl,
         "/oauth2/exchange",
@@ -556,17 +658,22 @@ const acrAccessToken = (
       ),
     );
     return yield* cachedAcrToken(
-      `access ${service} ${entra} ${scopes.join(" ")}`,
-      acrTokenRequest(
-        baseUrl,
-        "/oauth2/token",
-        [
-          ["grant_type", "refresh_token"],
-          ["service", service],
-          ["refresh_token", Redacted.value(refresh)],
-          ...scopes.map((scope) => ["scope", scope] as const),
-        ],
-        "access_token",
+      scopeKey,
+      `access\0${service}\0${scopes.join(" ")}`,
+      entraHash,
+      "/oauth2/token",
+      Effect.flatMap(refresh, (refreshToken) =>
+        acrTokenRequest(
+          baseUrl,
+          "/oauth2/token",
+          [
+            ["grant_type", "refresh_token"],
+            ["service", service],
+            ["refresh_token", Redacted.value(refreshToken)],
+            ...scopes.map((scope) => ["scope", scope] as const),
+          ],
+          "access_token",
+        ),
       ),
       grantsEveryScope(scopes),
     );
