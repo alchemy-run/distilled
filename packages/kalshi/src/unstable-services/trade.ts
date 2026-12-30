@@ -236,13 +236,13 @@ export interface TickerPair {
   /** Side of the market (yes or no). */
   side: TickerPairSide | (string & {});
 }
-/** Legs of the combo, at most 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
+/** Legs of the combo, up to 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
 export type CreateRFQBatchChildSelectedMarketsList = Array<TickerPair>;
 /** One combo to request quotes on. Set exactly one of market_ticker and selected_markets, and optionally the child's own size. */
 export interface CreateRFQBatchChild {
   /** Ticker of an existing combo market */
   market_ticker?: string | undefined;
-  /** Legs of the combo, at most 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
+  /** Legs of the combo, up to 7, looked up or created in the request's mve_collection_ticker as POST /multivariate_event_collections/{collection_ticker} does. */
   selected_markets?: CreateRFQBatchChildSelectedMarketsList | undefined;
   /** Number of contracts requested on this child, in place of the batch's size. Provide at most one of contracts_fp and target_cost_dollars. */
   contracts_fp?: string | null | undefined;
