@@ -88,13 +88,13 @@ Pass a `File` with its real name: OpenAI reads the audio format from the extensi
 ```ts
 OpenAI.createTranscription({
   file: new File([bytes], "meeting.mp3"),
-  model: "gpt-4o-transcribe",
+  model: "whisper-1",
+  response_format: "verbose_json",
+  timestamp_granularities: ["word"],
 });
 ```
 
 Downloads (`createSpeech`, `downloadFile`, `getSkillContent`) answer `{ body, contentType }` with `body` a `Stream` of bytes.
-
-These fields are left out for now: `expires_after` on `createFile`, and `include`, `timestamp_granularities`, `languages`, `keywords`, `known_speaker_names` and `known_speaker_references` on `createTranscription`.
 
 ## Errors
 
