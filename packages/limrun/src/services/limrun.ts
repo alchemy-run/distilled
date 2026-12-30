@@ -503,6 +503,7 @@ export interface CreateGradleInstanceRequestSpec {
   jurisdiction?: Jurisdiction | (string & {}) | undefined;
   inactivityTimeout?: string | undefined;
   hardTimeout?: string | undefined;
+  tunnel?: string | undefined;
 }
 export interface CreateGradleInstanceRequest {
   wait?: boolean | undefined;
@@ -520,12 +521,7 @@ export interface GradleInstanceMetadata {
   terminatingAt?: string | undefined;
   labels?: GradleInstanceMetadataLabelsMap | undefined;
 }
-export interface GradleInstanceSpec {
-  role?: InstanceRole | undefined;
-  region: string;
-  inactivityTimeout: string;
-  hardTimeout?: string | undefined;
-}
+export type GradleInstanceSpec = AndroidInstanceSpec;
 export type GradleInstanceState =
   | "unknown"
   | "creating"
@@ -542,7 +538,7 @@ export interface GradleInstanceStatus {
 }
 export interface GradleInstance {
   metadata: GradleInstanceMetadata;
-  spec: GradleInstanceSpec;
+  spec: AndroidInstanceSpec;
   status: GradleInstanceStatus;
 }
 export type CreateIosInstanceRequestMetadataLabelsMap = { [key: string]: string | undefined };
@@ -730,7 +726,12 @@ export interface MacOSInstanceMetadata {
   terminatingAt?: string | undefined;
   labels?: MacOSInstanceMetadataLabelsMap | undefined;
 }
-export type MacOSInstanceSpec = GradleInstanceSpec;
+export interface MacOSInstanceSpec {
+  role?: InstanceRole | undefined;
+  region: string;
+  inactivityTimeout: string;
+  hardTimeout?: string | undefined;
+}
 export type MacOSInstanceState =
   | "unknown"
   | "creating"
@@ -768,7 +769,7 @@ export interface MacOSInstanceStatus {
 }
 export interface MacOSInstance {
   metadata: MacOSInstanceMetadata;
-  spec: GradleInstanceSpec;
+  spec: MacOSInstanceSpec;
   status: MacOSInstanceStatus;
 }
 export type CreateSecretRequestMetadataMap = { [key: string]: unknown | undefined };
@@ -860,6 +861,69 @@ export interface CreatedTunnel {
   tunnel: Tunnel;
   token: TunnelToken;
 }
+export type CreateWindowsInstanceRequestMetadataLabelsMap = { [key: string]: string | undefined };
+export interface CreateWindowsInstanceRequestMetadata {
+  displayName?: string | undefined;
+  name?: string | undefined;
+  labels?: CreateWindowsInstanceRequestMetadataLabelsMap | undefined;
+}
+export type CreateWindowsInstanceRequestSpecSize = "4c15g";
+export type CreateWindowsInstanceRequestSpecCluesItemKind = "ClientIP" | "ClientLocation";
+export interface CreateWindowsInstanceRequestSpecCluesItem {
+  kind: CreateWindowsInstanceRequestSpecCluesItemKind | (string & {});
+  clientIp?: string | undefined;
+  clientLocation?: ClientLocation | undefined;
+}
+export type CreateWindowsInstanceRequestSpecCluesList =
+  Array<CreateWindowsInstanceRequestSpecCluesItem>;
+export interface CreateWindowsInstanceRequestSpec {
+  role?: InstanceRole | undefined;
+  size?: CreateWindowsInstanceRequestSpecSize | (string & {}) | undefined;
+  clues?: CreateWindowsInstanceRequestSpecCluesList | undefined;
+  region?: string | undefined;
+  jurisdiction?: Jurisdiction | (string & {}) | undefined;
+  inactivityTimeout?: string | undefined;
+  hardTimeout?: string | undefined;
+}
+export interface CreateWindowsInstanceRequest {
+  wait?: boolean | undefined;
+  reuseIfExists?: boolean | undefined;
+  metadata?: CreateWindowsInstanceRequestMetadata | undefined;
+  spec?: CreateWindowsInstanceRequestSpec | undefined;
+}
+export type WindowsInstanceMetadataLabelsMap = { [key: string]: string | undefined };
+export interface WindowsInstanceMetadata {
+  id: string;
+  displayName?: string | undefined;
+  name?: string | undefined;
+  organizationId: string;
+  createdAt: string;
+  terminatedAt?: string | undefined;
+  terminatingAt?: string | undefined;
+  labels?: WindowsInstanceMetadataLabelsMap | undefined;
+}
+export type WindowsInstanceSpec = MacOSInstanceSpec;
+export type WindowsInstanceState =
+  | "unknown"
+  | "creating"
+  | "assigned"
+  | "ready"
+  | "terminating"
+  | "terminated";
+export interface WindowsInstanceStatus {
+  state: WindowsInstanceState;
+  apiUrl?: string | undefined;
+  endpointWebSocketUrl?: string | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
+  errorMessage?: string | undefined;
+  terminationReason?: string | undefined;
+}
+export interface WindowsInstance {
+  metadata: WindowsInstanceMetadata;
+  spec: MacOSInstanceSpec;
+  status: WindowsInstanceStatus;
+}
 export type CreateXcodeInstanceRequestMetadataLabelsMap = { [key: string]: string | undefined };
 export interface CreateXcodeInstanceRequestMetadata {
   displayName?: string | undefined;
@@ -889,6 +953,7 @@ export interface CreateXcodeInstanceRequestSpec {
   jurisdiction?: Jurisdiction | (string & {}) | undefined;
   inactivityTimeout?: string | undefined;
   hardTimeout?: string | undefined;
+  tunnel?: string | undefined;
   cache?: XcodeCacheConfig | undefined;
 }
 export interface CreateXcodeInstanceRequest {
@@ -908,7 +973,7 @@ export interface XcodeInstanceMetadata {
   terminatingAt?: string | undefined;
   labels?: XcodeInstanceMetadataLabelsMap | undefined;
 }
-export type XcodeInstanceSpec = GradleInstanceSpec;
+export type XcodeInstanceSpec = AndroidInstanceSpec;
 export type XcodeInstanceState =
   | "unknown"
   | "creating"
@@ -925,7 +990,7 @@ export interface XcodeInstanceStatus {
 }
 export interface XcodeInstance {
   metadata: XcodeInstanceMetadata;
-  spec: GradleInstanceSpec;
+  spec: AndroidInstanceSpec;
   status: XcodeInstanceStatus;
 }
 export interface DeleteAndroidInstanceRequest {
@@ -972,6 +1037,10 @@ export interface DeleteTunnelRequest {
   tunnelId: string;
 }
 export interface DeleteTunnelResponse {}
+export interface DeleteWindowsInstanceRequest {
+  id: string;
+}
+export interface DeleteWindowsInstanceResponse {}
 export interface DeleteXcodeInstanceRequest {
   id: string;
 }
@@ -1148,7 +1217,7 @@ export interface GetGradleInstanceRequest {
 }
 export interface GetGradleInstanceResponse {
   metadata: GradleInstanceMetadata;
-  spec: GradleInstanceSpec;
+  spec: AndroidInstanceSpec;
   status: GradleInstanceStatus;
   eTag?: string | undefined;
 }
@@ -1217,7 +1286,7 @@ export interface GetMacosInstanceRequest {
 }
 export interface GetMacosInstanceResponse {
   metadata: MacOSInstanceMetadata;
-  spec: GradleInstanceSpec;
+  spec: MacOSInstanceSpec;
   status: MacOSInstanceStatus;
   eTag?: string | undefined;
 }
@@ -1227,12 +1296,21 @@ export interface GetSecretRequest {
   /** The secret's ID (`secret_...`), not its name. */
   secretId: string;
 }
+export interface GetWindowsInstanceRequest {
+  id: string;
+}
+export interface GetWindowsInstanceResponse {
+  metadata: WindowsInstanceMetadata;
+  spec: MacOSInstanceSpec;
+  status: WindowsInstanceStatus;
+  eTag?: string | undefined;
+}
 export interface GetXcodeInstanceRequest {
   id: string;
 }
 export interface GetXcodeInstanceResponse {
   metadata: XcodeInstanceMetadata;
-  spec: GradleInstanceSpec;
+  spec: AndroidInstanceSpec;
   status: XcodeInstanceStatus;
   eTag?: string | undefined;
 }
@@ -1456,6 +1534,15 @@ export type TunnelListTunnelsList = Array<Tunnel>;
 export interface TunnelList {
   tunnels?: TunnelListTunnelsList | undefined;
 }
+export interface ListWindowsInstancesRequest {
+  state?: string | undefined;
+  labelSelector?: string | undefined;
+  limit?: number | undefined;
+  startingAfter?: string | undefined;
+  endingBefore?: string | undefined;
+}
+export type ListWindowsInstancesResponseBodyList = Array<WindowsInstance>;
+export type ListWindowsInstancesResponse = ListWindowsInstancesResponseBodyList;
 export interface ListXcodeInstanceBazelBuildLogsRequest {
   id: string;
 }
@@ -1613,6 +1700,18 @@ export interface UpdateTunnelRequest {
   tunnelId: string;
   selectors: UpdateTunnelRequestSelectorsList;
 }
+export type UpdateWindowsInstanceRequestMetadataLabelsMap = { [key: string]: string | undefined };
+export interface UpdateWindowsInstanceRequestMetadata {
+  labels: UpdateWindowsInstanceRequestMetadataLabelsMap;
+}
+export type UpdateWindowsInstanceRequestSpec = UpdateAndroidInstanceRequestSpec;
+export interface UpdateWindowsInstanceRequest {
+  id: string;
+  ifMatch: string;
+  metadata?: UpdateWindowsInstanceRequestMetadata | undefined;
+  spec?: UpdateAndroidInstanceRequestSpec | undefined;
+}
+export interface UpdateWindowsInstanceResponse {}
 export type UpdateXcodeInstanceRequestMetadataLabelsMap = { [key: string]: string | undefined };
 export interface UpdateXcodeInstanceRequestMetadata {
   labels: UpdateXcodeInstanceRequestMetadataLabelsMap;
@@ -1680,7 +1779,7 @@ export const createGradleInstance: API.OperationMethod<
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(105, __c13, 1) as any as S.Schema<CreateGradleInstanceRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<GradleInstance>,
+  output: __S(136, __c17, 0) as any as S.Schema<GradleInstance>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1696,8 +1795,8 @@ export const createIosInstance: API.OperationMethod<
   CreateIosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(158, __c19, 6) as any as S.Schema<CreateIosInstanceRequest>,
-  output: __S(168, __c21, 0) as any as S.Schema<IOSInstance>,
+  input: __S(150, __c18, 6) as any as S.Schema<CreateIosInstanceRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<IOSInstance>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1713,8 +1812,8 @@ export const createMacosInstance: API.OperationMethod<
   CreateMacosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(179, __c22, 3) as any as S.Schema<CreateMacosInstanceRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<MacOSInstance>,
+  input: __S(170, __c21, 2) as any as S.Schema<CreateMacosInstanceRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<MacOSInstance>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1731,8 +1830,8 @@ export const createSecret: API.OperationMethod<
   CreateSecretError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<CreateSecretRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<Secret>,
+  input: __S(208, __c26, 0) as any as S.Schema<CreateSecretRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<Secret>,
   errors: [SecretAlreadyExists, InvalidSecret],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1749,8 +1848,8 @@ export const createSecretAccessToken: API.OperationMethod<
   CreateSecretAccessTokenError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<CreateSecretAccessTokenRequest>,
-  output: __S(217, __c27, 1) as any as S.Schema<SecretAccessToken>,
+  input: __S(224, __c28, 0) as any as S.Schema<CreateSecretAccessTokenRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<SecretAccessToken>,
   errors: [SecretNotFound, InvalidSecret],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1771,14 +1870,31 @@ export const createTunnel: API.OperationMethod<
   CreateTunnelError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c28, 1) as any as S.Schema<CreateTunnelRequest>,
-  output: __S(226, __c28, 2) as any as S.Schema<CreatedTunnel>,
+  input: __S(233, __c29, 1) as any as S.Schema<CreateTunnelRequest>,
+  output: __S(234, __c29, 2) as any as S.Schema<CreatedTunnel>,
   errors: [TunnelAlreadyExists, InvalidTunnel, OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTunnel",
+}));
+
+export type CreateWindowsInstanceError = LimrunOpError;
+export const createWindowsInstance: API.OperationMethod<
+  CreateWindowsInstanceRequest,
+  WindowsInstance,
+  CreateWindowsInstanceError,
+  LimrunOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(257, __c32, 1) as any as S.Schema<CreateWindowsInstanceRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<WindowsInstance>,
+  errors: [],
+  serviceErrors: LimrunServiceErrors,
+  protocol: LimrunProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateWindowsInstance",
 }));
 
 export type CreateXcodeInstanceError = LimrunOpError;
@@ -1788,8 +1904,8 @@ export const createXcodeInstance: API.OperationMethod<
   CreateXcodeInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(249, __c31, 1) as any as S.Schema<CreateXcodeInstanceRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<XcodeInstance>,
+  input: __S(281, __c35, 1) as any as S.Schema<CreateXcodeInstanceRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<XcodeInstance>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1805,8 +1921,8 @@ export const deleteAndroidInstance: API.OperationMethod<
   DeleteAndroidInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<DeleteAndroidInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteAndroidInstanceResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteAndroidInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteAndroidInstanceResponse>,
   errors: [InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1822,8 +1938,8 @@ export const deleteAsset: API.OperationMethod<
   DeleteAssetError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DeleteAssetRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteAssetResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<DeleteAssetRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteAssetResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1839,8 +1955,8 @@ export const deleteGradleInstance: API.OperationMethod<
   DeleteGradleInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeleteGradleInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteGradleInstanceResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<DeleteGradleInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteGradleInstanceResponse>,
   errors: [InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1862,8 +1978,8 @@ export const deleteGradleSnapshot: API.OperationMethod<
   DeleteGradleSnapshotError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<DeleteGradleSnapshotRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteGradleSnapshotResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<DeleteGradleSnapshotRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteGradleSnapshotResponse>,
   errors: [BadRequest, Forbidden, GradleSnapshotNotFound, Conflict],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1879,8 +1995,8 @@ export const deleteIosInstance: API.OperationMethod<
   DeleteIosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<DeleteIosInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteIosInstanceResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<DeleteIosInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteIosInstanceResponse>,
   errors: [InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1896,8 +2012,8 @@ export const deleteIosSnapshot: API.OperationMethod<
   DeleteIosSnapshotError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<DeleteIosSnapshotRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteIosSnapshotResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<DeleteIosSnapshotRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteIosSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1913,8 +2029,8 @@ export const deleteMacosInstance: API.OperationMethod<
   DeleteMacosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<DeleteMacosInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteMacosInstanceResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<DeleteMacosInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteMacosInstanceResponse>,
   errors: [InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1931,8 +2047,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteSecretResponse>,
   errors: [SecretNotFound, OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1949,14 +2065,31 @@ export const deleteTunnel: API.OperationMethod<
   DeleteTunnelError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<DeleteTunnelRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteTunnelResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<DeleteTunnelRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteTunnelResponse>,
   errors: [TunnelNotFound, OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTunnel",
+}));
+
+export type DeleteWindowsInstanceError = LimrunOpError;
+export const deleteWindowsInstance: API.OperationMethod<
+  DeleteWindowsInstanceRequest,
+  DeleteWindowsInstanceResponse,
+  DeleteWindowsInstanceError,
+  LimrunOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c48, 0) as any as S.Schema<DeleteWindowsInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteWindowsInstanceResponse>,
+  errors: [],
+  serviceErrors: LimrunServiceErrors,
+  protocol: LimrunProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteWindowsInstance",
 }));
 
 export type DeleteXcodeInstanceError = InvalidInstanceId | LimrunOpError;
@@ -1966,8 +2099,8 @@ export const deleteXcodeInstance: API.OperationMethod<
   DeleteXcodeInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DeleteXcodeInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteXcodeInstanceResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<DeleteXcodeInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteXcodeInstanceResponse>,
   errors: [InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -1983,8 +2116,8 @@ export const deleteXcodeSnapshot: API.OperationMethod<
   DeleteXcodeSnapshotError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<DeleteXcodeSnapshotRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<DeleteXcodeSnapshotResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<DeleteXcodeSnapshotRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<DeleteXcodeSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2000,8 +2133,8 @@ export const getAnalytics: API.OperationMethod<
   GetAnalyticsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<GetAnalyticsRequest>,
-  output: __S(374, __c46, 6) as any as S.Schema<AnalyticsResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetAnalyticsRequest>,
+  output: __S(414, __c51, 6) as any as S.Schema<AnalyticsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2017,8 +2150,8 @@ export const getAndroidInstance: API.OperationMethod<
   GetAndroidInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetAndroidInstanceRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<GetAndroidInstanceResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetAndroidInstanceRequest>,
+  output: __S(425, __c53, 1) as any as S.Schema<GetAndroidInstanceResponse>,
   errors: [InstanceNotFound, InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2030,8 +2163,8 @@ export const getAndroidInstance: API.OperationMethod<
 export type GetAssetError = LimrunOpError;
 export const getAsset: API.OperationMethod<GetAssetRequest, Asset, GetAssetError, LimrunOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(392, __c49, 0) as any as S.Schema<GetAssetRequest>,
-    output: __S(401, __c50, 1) as any as S.Schema<Asset>,
+    input: __S(432, __c54, 0) as any as S.Schema<GetAssetRequest>,
+    output: __S(441, __c55, 1) as any as S.Schema<Asset>,
     errors: [],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2047,8 +2180,8 @@ export const getAssetUploadUrls: API.OperationMethod<
   GetAssetUploadUrlsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetAssetUploadUrlsRequest>,
-  output: __S(409, __c51, 1) as any as S.Schema<AssetUploadUrls>,
+  input: __S(448, __c56, 0) as any as S.Schema<GetAssetUploadUrlsRequest>,
+  output: __S(449, __c56, 1) as any as S.Schema<AssetUploadUrls>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2064,8 +2197,8 @@ export const getGradleInstance: API.OperationMethod<
   GetGradleInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetGradleInstanceRequest>,
-  output: __S(417, __c52, 1) as any as S.Schema<GetGradleInstanceResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<GetGradleInstanceRequest>,
+  output: __S(457, __c57, 1) as any as S.Schema<GetGradleInstanceResponse>,
   errors: [InstanceNotFound, InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2086,8 +2219,8 @@ export const getGradleSnapshot: API.OperationMethod<
   GetGradleSnapshotError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetGradleSnapshotRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<GradleSnapshot>,
+  input: __S(464, __c58, 0) as any as S.Schema<GetGradleSnapshotRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<GradleSnapshot>,
   errors: [BadRequest, Forbidden, GradleSnapshotNotFound],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2103,8 +2236,8 @@ export const getInstanceAnalytics: API.OperationMethod<
   GetInstanceAnalyticsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<GetInstanceAnalyticsRequest>,
-  output: __S(443, __c55, 3) as any as S.Schema<AnalyticsInstancesResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<GetInstanceAnalyticsRequest>,
+  output: __S(483, __c60, 3) as any as S.Schema<AnalyticsInstancesResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2120,8 +2253,8 @@ export const getIosInstance: API.OperationMethod<
   GetIosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetIosInstanceRequest>,
-  output: __S(449, __c56, 1) as any as S.Schema<GetIosInstanceResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<GetIosInstanceRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<GetIosInstanceResponse>,
   errors: [InstanceNotFound, InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2137,8 +2270,8 @@ export const getIosSnapshot: API.OperationMethod<
   GetIosSnapshotError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<GetIosSnapshotRequest>,
-  output: __S(464, __c58, 0) as any as S.Schema<BackendIOSSnapshot>,
+  input: __S(496, __c62, 0) as any as S.Schema<GetIosSnapshotRequest>,
+  output: __S(504, __c63, 0) as any as S.Schema<BackendIOSSnapshot>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2154,8 +2287,8 @@ export const getMacosInstance: API.OperationMethod<
   GetMacosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<GetMacosInstanceRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<GetMacosInstanceResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<GetMacosInstanceRequest>,
+  output: __S(513, __c64, 1) as any as S.Schema<GetMacosInstanceResponse>,
   errors: [InstanceNotFound, InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2172,14 +2305,31 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<GetSecretRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<Secret>,
+  input: __S(520, __c65, 0) as any as S.Schema<GetSecretRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<Secret>,
   errors: [SecretNotFound, OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSecret",
+}));
+
+export type GetWindowsInstanceError = LimrunOpError;
+export const getWindowsInstance: API.OperationMethod<
+  GetWindowsInstanceRequest,
+  GetWindowsInstanceResponse,
+  GetWindowsInstanceError,
+  LimrunOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(528, __c66, 0) as any as S.Schema<GetWindowsInstanceRequest>,
+  output: __S(529, __c66, 1) as any as S.Schema<GetWindowsInstanceResponse>,
+  errors: [],
+  serviceErrors: LimrunServiceErrors,
+  protocol: LimrunProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWindowsInstance",
 }));
 
 export type GetXcodeInstanceError = InstanceNotFound | InvalidInstanceId | LimrunOpError;
@@ -2189,8 +2339,8 @@ export const getXcodeInstance: API.OperationMethod<
   GetXcodeInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<GetXcodeInstanceRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<GetXcodeInstanceResponse>,
+  input: __S(536, __c67, 0) as any as S.Schema<GetXcodeInstanceRequest>,
+  output: __S(537, __c67, 1) as any as S.Schema<GetXcodeInstanceResponse>,
   errors: [InstanceNotFound, InvalidInstanceId],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2206,8 +2356,8 @@ export const getXcodeInstanceCache: API.OperationMethod<
   GetXcodeInstanceCacheError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<GetXcodeInstanceCacheRequest>,
-  output: __S(508, __c63, 4) as any as S.Schema<XcodeInstanceCache>,
+  input: __S(544, __c68, 0) as any as S.Schema<GetXcodeInstanceCacheRequest>,
+  output: __S(556, __c69, 4) as any as S.Schema<XcodeInstanceCache>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2223,8 +2373,8 @@ export const getXcodeSnapshot: API.OperationMethod<
   GetXcodeSnapshotError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<GetXcodeSnapshotRequest>,
-  output: __S(520, __c65, 0) as any as S.Schema<BackendXcodeSnapshot>,
+  input: __S(560, __c70, 0) as any as S.Schema<GetXcodeSnapshotRequest>,
+  output: __S(568, __c71, 0) as any as S.Schema<BackendXcodeSnapshot>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2242,8 +2392,8 @@ export const listAndroidInstances: API.PaginatedOperationMethod<
   AndroidInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c66, 0) as any as S.Schema<ListAndroidInstancesRequest>,
-    output: __S(530, __c66, 2) as any as S.Schema<ListAndroidInstancesResponse>,
+    input: __S(576, __c72, 0) as any as S.Schema<ListAndroidInstancesRequest>,
+    output: __S(578, __c72, 2) as any as S.Schema<ListAndroidInstancesResponse>,
     errors: [InvalidLabelSelector],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2268,8 +2418,8 @@ export const listAndroidInstanceSessionArtifacts: API.OperationMethod<
   ListAndroidInstanceSessionArtifactsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<ListAndroidInstanceSessionArtifactsRequest>,
-  output: __S(546, __c68, 2) as any as S.Schema<ListAndroidInstanceSessionArtifactsResponse>,
+  input: __S(584, __c73, 0) as any as S.Schema<ListAndroidInstanceSessionArtifactsRequest>,
+  output: __S(594, __c74, 2) as any as S.Schema<ListAndroidInstanceSessionArtifactsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2285,8 +2435,8 @@ export const listAssets: API.OperationMethod<
   ListAssetsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<ListAssetsRequest>,
-  output: __S(554, __c69, 2) as any as S.Schema<ListAssetsResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<ListAssetsRequest>,
+  output: __S(602, __c75, 2) as any as S.Schema<ListAssetsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2302,8 +2452,8 @@ export const listGradleInstanceBuildLogs: API.OperationMethod<
   ListGradleInstanceBuildLogsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<ListGradleInstanceBuildLogsRequest>,
-  output: __S(570, __c71, 2) as any as S.Schema<ListGradleInstanceBuildLogsResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<ListGradleInstanceBuildLogsRequest>,
+  output: __S(618, __c77, 2) as any as S.Schema<ListGradleInstanceBuildLogsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2321,8 +2471,8 @@ export const listGradleInstances: API.PaginatedOperationMethod<
   GradleInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c72, 0) as any as S.Schema<ListGradleInstancesRequest>,
-    output: __S(578, __c72, 2) as any as S.Schema<ListGradleInstancesResponse>,
+    input: __S(624, __c78, 0) as any as S.Schema<ListGradleInstancesRequest>,
+    output: __S(626, __c78, 2) as any as S.Schema<ListGradleInstancesResponse>,
     errors: [InvalidLabelSelector],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2350,8 +2500,8 @@ export const listGradleSnapshots: API.PaginatedOperationMethod<
   GradleSnapshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(584, __c73, 0) as any as S.Schema<ListGradleSnapshotsRequest>,
-    output: __S(586, __c73, 2) as any as S.Schema<GradleSnapshotList>,
+    input: __S(632, __c79, 0) as any as S.Schema<ListGradleSnapshotsRequest>,
+    output: __S(634, __c79, 2) as any as S.Schema<GradleSnapshotList>,
     errors: [BadRequest, Forbidden],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2378,8 +2528,8 @@ export const listIosInstances: API.PaginatedOperationMethod<
   IOSInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(592, __c74, 0) as any as S.Schema<ListIosInstancesRequest>,
-    output: __S(594, __c74, 2) as any as S.Schema<ListIosInstancesResponse>,
+    input: __S(640, __c80, 0) as any as S.Schema<ListIosInstancesRequest>,
+    output: __S(642, __c80, 2) as any as S.Schema<ListIosInstancesResponse>,
     errors: [InvalidLabelSelector],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2404,8 +2554,8 @@ export const listIosInstanceSessionArtifacts: API.OperationMethod<
   ListIosInstanceSessionArtifactsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ListIosInstanceSessionArtifactsRequest>,
-  output: __S(546, __c68, 2) as any as S.Schema<ListIosInstanceSessionArtifactsResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<ListIosInstanceSessionArtifactsRequest>,
+  output: __S(594, __c74, 2) as any as S.Schema<ListIosInstanceSessionArtifactsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2423,8 +2573,8 @@ export const listIosSnapshots: API.PaginatedOperationMethod<
   BackendIOSSnapshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c76, 0) as any as S.Schema<ListIosSnapshotsRequest>,
-    output: __S(610, __c76, 2) as any as S.Schema<BackendIOSSnapshotList>,
+    input: __S(656, __c82, 0) as any as S.Schema<ListIosSnapshotsRequest>,
+    output: __S(658, __c82, 2) as any as S.Schema<BackendIOSSnapshotList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2451,8 +2601,8 @@ export const listMacosInstances: API.PaginatedOperationMethod<
   MacOSInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(616, __c77, 0) as any as S.Schema<ListMacosInstancesRequest>,
-    output: __S(618, __c77, 2) as any as S.Schema<ListMacosInstancesResponse>,
+    input: __S(664, __c83, 0) as any as S.Schema<ListMacosInstancesRequest>,
+    output: __S(666, __c83, 2) as any as S.Schema<ListMacosInstancesResponse>,
     errors: [InvalidLabelSelector],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2478,8 +2628,8 @@ export const listSecrets: API.OperationMethod<
   ListSecretsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<ListSecretsRequest>,
-  output: __S(626, __c78, 2) as any as S.Schema<SecretList>,
+  input: __S(672, __c84, 0) as any as S.Schema<ListSecretsRequest>,
+  output: __S(674, __c84, 2) as any as S.Schema<SecretList>,
   errors: [OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2496,8 +2646,8 @@ export const listTunnels: API.OperationMethod<
   ListTunnelsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<ListTunnelsRequest>,
-  output: __S(634, __c79, 2) as any as S.Schema<TunnelList>,
+  input: __S(680, __c85, 0) as any as S.Schema<ListTunnelsRequest>,
+  output: __S(682, __c85, 2) as any as S.Schema<TunnelList>,
   errors: [OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2506,6 +2656,34 @@ export const listTunnels: API.OperationMethod<
   span: "ListTunnels",
 }));
 
+export type ListWindowsInstancesError = LimrunOpError;
+export const listWindowsInstances: API.PaginatedOperationMethod<
+  ListWindowsInstancesRequest,
+  ListWindowsInstancesResponse,
+  ListWindowsInstancesError,
+  LimrunOpContext,
+  WindowsInstance
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(688, __c86, 0) as any as S.Schema<ListWindowsInstancesRequest>,
+    output: __S(690, __c86, 2) as any as S.Schema<ListWindowsInstancesResponse>,
+    errors: [],
+    serviceErrors: LimrunServiceErrors,
+    protocol: LimrunProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListWindowsInstances",
+    pagination: {
+      mode: "keyset",
+      inputToken: "startingAfter",
+      outputToken: "metadata.id",
+      items: "body",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateAfterLastItem,
+) as any;
+
 export type ListXcodeInstanceBazelBuildLogsError = LimrunOpError;
 export const listXcodeInstanceBazelBuildLogs: API.OperationMethod<
   ListXcodeInstanceBazelBuildLogsRequest,
@@ -2513,8 +2691,8 @@ export const listXcodeInstanceBazelBuildLogs: API.OperationMethod<
   ListXcodeInstanceBazelBuildLogsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<ListXcodeInstanceBazelBuildLogsRequest>,
-  output: __S(643, __c80, 3) as any as S.Schema<ListXcodeInstanceBazelBuildLogsResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<ListXcodeInstanceBazelBuildLogsRequest>,
+  output: __S(699, __c87, 3) as any as S.Schema<ListXcodeInstanceBazelBuildLogsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2530,8 +2708,8 @@ export const listXcodeInstanceBuildLogs: API.OperationMethod<
   ListXcodeInstanceBuildLogsError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ListXcodeInstanceBuildLogsRequest>,
-  output: __S(570, __c71, 2) as any as S.Schema<ListXcodeInstanceBuildLogsResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<ListXcodeInstanceBuildLogsRequest>,
+  output: __S(618, __c77, 2) as any as S.Schema<ListXcodeInstanceBuildLogsResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2549,8 +2727,8 @@ export const listXcodeInstances: API.PaginatedOperationMethod<
   XcodeInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(656, __c82, 0) as any as S.Schema<ListXcodeInstancesRequest>,
-    output: __S(658, __c82, 2) as any as S.Schema<ListXcodeInstancesResponse>,
+    input: __S(712, __c89, 0) as any as S.Schema<ListXcodeInstancesRequest>,
+    output: __S(714, __c89, 2) as any as S.Schema<ListXcodeInstancesResponse>,
     errors: [InvalidLabelSelector],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2577,8 +2755,8 @@ export const listXcodeSnapshots: API.PaginatedOperationMethod<
   BackendXcodeSnapshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(664, __c83, 0) as any as S.Schema<ListXcodeSnapshotsRequest>,
-    output: __S(666, __c83, 2) as any as S.Schema<BackendXcodeSnapshotList>,
+    input: __S(720, __c90, 0) as any as S.Schema<ListXcodeSnapshotsRequest>,
+    output: __S(722, __c90, 2) as any as S.Schema<BackendXcodeSnapshotList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: LimrunServiceErrors,
     protocol: LimrunProtocol,
@@ -2603,8 +2781,8 @@ export const putAsset: API.OperationMethod<
   PutAssetError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<PutAssetRequest>,
-  output: __S(673, __c84, 1) as any as S.Schema<AssetPutResult>,
+  input: __S(728, __c91, 0) as any as S.Schema<PutAssetRequest>,
+  output: __S(729, __c91, 1) as any as S.Schema<AssetPutResult>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2620,8 +2798,8 @@ export const putXcodeInstanceCache: API.OperationMethod<
   PutXcodeInstanceCacheError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<PutXcodeInstanceCacheRequest>,
-  output: __S(508, __c63, 4) as any as S.Schema<XcodeInstanceCache>,
+  input: __S(736, __c92, 0) as any as S.Schema<PutXcodeInstanceCacheRequest>,
+  output: __S(556, __c69, 4) as any as S.Schema<XcodeInstanceCache>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2637,8 +2815,8 @@ export const revokeAccessToken: API.OperationMethod<
   RevokeAccessTokenError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<RevokeAccessTokenRequest>,
-  output: __S(689, __c86, 1) as any as S.Schema<SuccessResponse>,
+  input: __S(744, __c93, 0) as any as S.Schema<RevokeAccessTokenRequest>,
+  output: __S(745, __c93, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2659,8 +2837,8 @@ export const rotateTunnelToken: API.OperationMethod<
   RotateTunnelTokenError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<RotateTunnelTokenRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<TunnelToken>,
+  input: __S(752, __c94, 0) as any as S.Schema<RotateTunnelTokenRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<TunnelToken>,
   errors: [TunnelNotFound, InvalidTunnel, OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2681,8 +2859,8 @@ export const updateAndroidInstance: API.OperationMethod<
   UpdateAndroidInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<UpdateAndroidInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<UpdateAndroidInstanceResponse>,
+  input: __S(760, __c95, 0) as any as S.Schema<UpdateAndroidInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateAndroidInstanceResponse>,
   errors: [InstanceChanged, InstanceNotFound, InvalidInstanceId, InstanceTerminating],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2698,8 +2876,8 @@ export const updateAsset: API.OperationMethod<
   UpdateAssetError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<UpdateAssetRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<UpdateAssetResponse>,
+  input: __S(776, __c97, 0) as any as S.Schema<UpdateAssetRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateAssetResponse>,
   errors: [],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2720,8 +2898,8 @@ export const updateGradleInstance: API.OperationMethod<
   UpdateGradleInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<UpdateGradleInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<UpdateGradleInstanceResponse>,
+  input: __S(784, __c98, 0) as any as S.Schema<UpdateGradleInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateGradleInstanceResponse>,
   errors: [InstanceChanged, InstanceNotFound, InvalidInstanceId, InstanceTerminating],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2742,8 +2920,8 @@ export const updateIosInstance: API.OperationMethod<
   UpdateIosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<UpdateIosInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<UpdateIosInstanceResponse>,
+  input: __S(792, __c99, 0) as any as S.Schema<UpdateIosInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateIosInstanceResponse>,
   errors: [InstanceChanged, InstanceNotFound, InvalidInstanceId, InstanceTerminating],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2764,8 +2942,8 @@ export const updateMacosInstance: API.OperationMethod<
   UpdateMacosInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<UpdateMacosInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<UpdateMacosInstanceResponse>,
+  input: __S(800, __c100, 0) as any as S.Schema<UpdateMacosInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateMacosInstanceResponse>,
   errors: [InstanceChanged, InstanceNotFound, InvalidInstanceId, InstanceTerminating],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2782,8 +2960,8 @@ export const updateSecret: API.OperationMethod<
   UpdateSecretError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<UpdateSecretRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<Secret>,
+  input: __S(808, __c101, 0) as any as S.Schema<UpdateSecretRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<Secret>,
   errors: [SecretNotFound, InvalidSecret],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2804,14 +2982,31 @@ export const updateTunnel: API.OperationMethod<
   UpdateTunnelError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(760, __c95, 0) as any as S.Schema<UpdateTunnelRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<Tunnel>,
+  input: __S(816, __c102, 0) as any as S.Schema<UpdateTunnelRequest>,
+  output: __S(242, __c30, 2) as any as S.Schema<Tunnel>,
   errors: [TunnelNotFound, InvalidTunnel, OrganizationMismatch],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTunnel",
+}));
+
+export type UpdateWindowsInstanceError = InstanceChanged | LimrunOpError;
+export const updateWindowsInstance: API.OperationMethod<
+  UpdateWindowsInstanceRequest,
+  UpdateWindowsInstanceResponse,
+  UpdateWindowsInstanceError,
+  LimrunOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(824, __c103, 0) as any as S.Schema<UpdateWindowsInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateWindowsInstanceResponse>,
+  errors: [InstanceChanged],
+  serviceErrors: LimrunServiceErrors,
+  protocol: LimrunProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateWindowsInstance",
 }));
 
 export type UpdateXcodeInstanceError =
@@ -2826,8 +3021,8 @@ export const updateXcodeInstance: API.OperationMethod<
   UpdateXcodeInstanceError,
   LimrunOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<UpdateXcodeInstanceRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<UpdateXcodeInstanceResponse>,
+  input: __S(832, __c104, 0) as any as S.Schema<UpdateXcodeInstanceRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<UpdateXcodeInstanceResponse>,
   errors: [InstanceChanged, InstanceNotFound, InvalidInstanceId, InstanceTerminating],
   serviceErrors: LimrunServiceErrors,
   protocol: LimrunProtocol,
@@ -2918,7 +3113,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           role: S.optional(__S(48, __c6, 0)),
-          clues: S.optional(__S(65, __c8, 1)),
+          clues: S.optional(__S(73, __c9, 1)),
           model: S.optional(S.String),
           jurisdiction: S.optional(S.String),
           region: S.optional(S.String),
@@ -2984,6 +3179,20 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          role: S.optional(__S(48, __c6, 0)),
+          region: S.String,
+          inactivityTimeout: S.String,
+          hardTimeout: S.optional(S.String),
+          tunnel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AndroidInstanceSpec" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           kind: S.String,
           clientIp: S.optional(S.String),
           clientLocation: S.optional(__S(32, __c4, 0)),
@@ -2991,10 +3200,10 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "CreateAndroidInstanceRequestSpecCluesItem" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3009,20 +3218,6 @@ function __c9(j: number): any {
           labels: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "AndroidInstanceMetadata" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(__S(48, __c6, 0)),
-          region: S.String,
-          inactivityTimeout: S.String,
-          hardTimeout: S.optional(S.String),
-          tunnel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AndroidInstanceSpec" });
   }
 }
 function __c11(j: number): any {
@@ -3063,8 +3258,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(80, __c10, 0),
+          metadata: __S(80, __c10, 0),
+          spec: __S(64, __c8, 0),
           status: __S(90, __c11, 2),
         }),
       ).annotate({ identifier: "AndroidInstance" });
@@ -3081,6 +3276,7 @@ function __c13(j: number): any {
           jurisdiction: S.optional(S.String),
           inactivityTimeout: S.optional(S.String),
           hardTimeout: S.optional(S.String),
+          tunnel: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateGradleInstanceRequestSpec" });
     case 1:
@@ -3113,19 +3309,6 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(48, __c6, 0)),
-          region: S.String,
-          inactivityTimeout: S.String,
-          hardTimeout: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GradleInstanceSpec" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           state: S.String,
           apiUrl: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3135,7 +3318,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GradleInstanceStatus" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3151,19 +3334,19 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GradleInstanceMetadata" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(136, __c17, 0),
-          spec: __S(120, __c15, 0),
-          status: __S(128, __c16, 0),
+          metadata: __S(128, __c16, 0),
+          spec: __S(64, __c8, 0),
+          status: __S(120, __c15, 0),
         }),
       ).annotate({ identifier: "GradleInstance" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3174,7 +3357,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          xcode: S.optional(__S(152, __c19, 0)),
+          xcode: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "CreateIosInstanceRequestSpecSandbox" });
     case 2:
@@ -3197,22 +3380,22 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "CreateIosInstanceRequestSpecInitialAssetsItem" });
     case 4:
-      return S.Array(__S(155, __c19, 3));
+      return S.Array(__S(147, __c18, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           role: S.optional(__S(48, __c6, 0)),
-          sandbox: S.optional(__S(153, __c19, 1)),
-          clues: S.optional(__S(65, __c8, 1)),
+          sandbox: S.optional(__S(145, __c18, 1)),
+          clues: S.optional(__S(73, __c9, 1)),
           model: S.optional(S.String),
           jurisdiction: S.optional(S.String),
-          deviceState: S.optional(__S(154, __c19, 2)),
+          deviceState: S.optional(__S(146, __c18, 2)),
           region: S.optional(S.String),
           inactivityTimeout: S.optional(S.String),
           hardTimeout: S.optional(S.String),
           forceBundleId: S.optional(S.String),
           tunnel: S.optional(S.String),
-          initialAssets: S.optional(__S(156, __c19, 4)),
+          initialAssets: S.optional(__S(148, __c18, 4)),
           tunnelHeaders: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "CreateIosInstanceRequestSpec" });
@@ -3222,12 +3405,12 @@ function __c19(j: number): any {
           wait: S.optional(S.Boolean.pipe(T.Query())),
           reuseIfExists: S.optional(S.Boolean.pipe(T.Query())),
           metadata: S.optional(__S(56, __c7, 0)),
-          spec: S.optional(__S(157, __c19, 5)),
+          spec: S.optional(__S(149, __c18, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/ios_instances", code: 200 })),
       ).annotate({ identifier: "CreateIosInstanceRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3252,8 +3435,8 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          restore: __S(160, __c20, 0),
-          save: __S(161, __c20, 1),
+          restore: __S(152, __c19, 0),
+          save: __S(153, __c19, 1),
         }),
       ).annotate({ identifier: "IOSDeviceStateStatus" });
     case 3:
@@ -3265,7 +3448,7 @@ function __c20(j: number): any {
           signedStreamUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           targetHttpPortUrlPrefix: S.optional(S.String),
           mcpUrl: S.optional(S.String),
-          deviceState: S.optional(__S(162, __c20, 2)),
+          deviceState: S.optional(__S(154, __c19, 2)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           streamToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           errorMessage: S.optional(S.String),
@@ -3274,16 +3457,51 @@ function __c20(j: number): any {
       ).annotate({ identifier: "IOSInstanceStatus" });
   }
 }
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: __S(80, __c10, 0),
+          spec: __S(64, __c8, 0),
+          status: __S(155, __c19, 3),
+        }),
+      ).annotate({ identifier: "IOSInstance" });
+  }
+}
 function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(80, __c10, 0),
-          status: __S(163, __c20, 3),
+          domains: __S(16, __c2, 0),
+          headers: __S(40, __c5, 0),
         }),
-      ).annotate({ identifier: "IOSInstance" });
+      ).annotate({ identifier: "MacOSEgressHeaders" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(__S(48, __c6, 0)),
+          clues: S.optional(__S(113, __c14, 1)),
+          region: S.optional(S.String),
+          jurisdiction: S.optional(S.String),
+          size: S.optional(S.String),
+          inactivityTimeout: S.optional(S.String),
+          hardTimeout: S.optional(S.String),
+          tunnel: S.optional(S.String),
+          tunnelHeaders: S.optional(__S(40, __c5, 0)),
+          egressHeaders: S.optional(__S(168, __c21, 0)),
+        }),
+      ).annotate({ identifier: "CreateMacosInstanceRequestSpec" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          wait: S.optional(S.Boolean.pipe(T.Query())),
+          reuseIfExists: S.optional(S.Boolean.pipe(T.Query())),
+          metadata: S.optional(__S(176, __c22, 0)),
+          spec: S.optional(__S(169, __c21, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/macos_instances", code: 200 })),
+      ).annotate({ identifier: "CreateMacosInstanceRequest" });
   }
 }
 function __c22(j: number): any {
@@ -3296,40 +3514,22 @@ function __c22(j: number): any {
           labels: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "CreateMacosInstanceRequestMetadata" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          domains: __S(16, __c2, 0),
-          headers: __S(40, __c5, 0),
-        }),
-      ).annotate({ identifier: "MacOSEgressHeaders" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(__S(48, __c6, 0)),
-          clues: S.optional(__S(113, __c14, 1)),
-          region: S.optional(S.String),
-          jurisdiction: S.optional(S.String),
-          size: S.optional(S.String),
-          inactivityTimeout: S.optional(S.String),
-          hardTimeout: S.optional(S.String),
-          tunnel: S.optional(S.String),
-          tunnelHeaders: S.optional(__S(40, __c5, 0)),
-          egressHeaders: S.optional(__S(177, __c22, 1)),
-        }),
-      ).annotate({ identifier: "CreateMacosInstanceRequestSpec" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          wait: S.optional(S.Boolean.pipe(T.Query())),
-          reuseIfExists: S.optional(S.Boolean.pipe(T.Query())),
-          metadata: S.optional(__S(176, __c22, 0)),
-          spec: S.optional(__S(178, __c22, 2)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/macos_instances", code: 200 })),
-      ).annotate({ identifier: "CreateMacosInstanceRequest" });
   }
 }
 function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(__S(48, __c6, 0)),
+          region: S.String,
+          inactivityTimeout: S.String,
+          hardTimeout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MacOSInstanceSpec" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3342,14 +3542,14 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          save: S.optional(__S(184, __c23, 0)),
+          save: S.optional(__S(192, __c24, 0)),
         }),
       ).annotate({ identifier: "MacOSSnapshotStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
-          snapshot: S.optional(__S(185, __c23, 1)),
+          snapshot: S.optional(__S(193, __c24, 1)),
           apiUrl: S.optional(S.String),
           endpointWebSocketUrl: S.optional(S.String),
           mcpUrl: S.optional(S.String),
@@ -3361,31 +3561,31 @@ function __c23(j: number): any {
       ).annotate({ identifier: "MacOSInstanceStatus" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(120, __c15, 0),
-          status: __S(186, __c23, 2),
+          metadata: __S(80, __c10, 0),
+          spec: __S(184, __c23, 0),
+          status: __S(194, __c24, 2),
         }),
       ).annotate({ identifier: "MacOSInstance" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           type: S.String,
-          metadata: S.optional(__S(208, __c26, 0)),
+          metadata: S.optional(__S(216, __c27, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/secrets", code: 200 })),
       ).annotate({ identifier: "CreateSecretRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -3396,7 +3596,7 @@ function __c26(j: number): any {
           name: S.String,
           type: S.String,
           organizationId: S.String,
-          metadata: __S(208, __c26, 0),
+          metadata: __S(216, __c27, 0),
           storageLocation: S.String,
           state: S.String,
           provider: S.optional(S.String),
@@ -3405,7 +3605,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "Secret" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3425,7 +3625,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "SecretAccessToken" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3440,7 +3640,7 @@ function __c28(j: number): any {
           name: S.String,
           selectors: __S(16, __c2, 0),
           ephemeral: S.optional(S.Boolean),
-          token: __S(224, __c28, 0),
+          token: __S(232, __c29, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/organizations/{organizationId}/tunnels", code: 200 }),
         ),
@@ -3448,13 +3648,13 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tunnel: __S(234, __c29, 2),
-          token: __S(240, __c30, 0),
+          tunnel: __S(242, __c30, 2),
+          token: __S(248, __c31, 0),
         }),
       ).annotate({ identifier: "CreatedTunnel" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3465,7 +3665,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "TunnelInstance" });
     case 1:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3477,12 +3677,12 @@ function __c29(j: number): any {
           hostname: S.optional(S.String),
           tokenExpiresAt: S.optional(S.String),
           createdAt: S.optional(S.String),
-          instances: __S(233, __c29, 1),
+          instances: __S(241, __c30, 1),
         }),
       ).annotate({ identifier: "Tunnel" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,7 +3693,60 @@ function __c30(j: number): any {
       ).annotate({ identifier: "TunnelToken" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(__S(48, __c6, 0)),
+          size: S.optional(S.String),
+          clues: S.optional(__S(113, __c14, 1)),
+          region: S.optional(S.String),
+          jurisdiction: S.optional(S.String),
+          inactivityTimeout: S.optional(S.String),
+          hardTimeout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateWindowsInstanceRequestSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          wait: S.optional(S.Boolean.pipe(T.Query())),
+          reuseIfExists: S.optional(S.Boolean.pipe(T.Query())),
+          metadata: S.optional(__S(176, __c22, 0)),
+          spec: S.optional(__S(256, __c32, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/windows_instances", code: 200 })),
+      ).annotate({ identifier: "CreateWindowsInstanceRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          apiUrl: S.optional(S.String),
+          endpointWebSocketUrl: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          streamToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          errorMessage: S.optional(S.String),
+          terminationReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WindowsInstanceStatus" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: __S(80, __c10, 0),
+          spec: __S(184, __c23, 0),
+          status: __S(264, __c33, 0),
+        }),
+      ).annotate({ identifier: "WindowsInstance" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3504,7 +3757,8 @@ function __c31(j: number): any {
           jurisdiction: S.optional(S.String),
           inactivityTimeout: S.optional(S.String),
           hardTimeout: S.optional(S.String),
-          cache: S.optional(__S(256, __c32, 0)),
+          tunnel: S.optional(S.String),
+          cache: S.optional(__S(288, __c36, 0)),
         }),
       ).annotate({ identifier: "CreateXcodeInstanceRequestSpec" });
     case 1:
@@ -3513,12 +3767,12 @@ function __c31(j: number): any {
           wait: S.optional(S.Boolean.pipe(T.Query())),
           reuseIfExists: S.optional(S.Boolean.pipe(T.Query())),
           metadata: S.optional(__S(56, __c7, 0)),
-          spec: S.optional(__S(248, __c31, 0)),
+          spec: S.optional(__S(280, __c35, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/xcode_instances", code: 200 })),
       ).annotate({ identifier: "CreateXcodeInstanceRequest" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3531,19 +3785,19 @@ function __c32(j: number): any {
       ).annotate({ identifier: "XcodeCacheConfig" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(120, __c15, 0),
-          status: __S(128, __c16, 0),
+          metadata: __S(80, __c10, 0),
+          spec: __S(64, __c8, 0),
+          status: __S(120, __c15, 0),
         }),
       ).annotate({ identifier: "XcodeInstance" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3553,7 +3807,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteAndroidInstanceRequest" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -3561,7 +3815,7 @@ function __c35(j: number): any {
       });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3571,7 +3825,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteAssetRequest" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3581,7 +3835,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteGradleInstanceRequest" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3598,7 +3852,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteGradleSnapshotRequest" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3608,7 +3862,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteIosInstanceRequest" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3625,7 +3879,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteIosSnapshotRequest" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3635,7 +3889,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteMacosInstanceRequest" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3652,7 +3906,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3669,7 +3923,17 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteTunnelRequest" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/windows_instances/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteWindowsInstanceRequest" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3679,7 +3943,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteXcodeInstanceRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3696,15 +3960,15 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DeleteXcodeSnapshotRequest" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
-          startedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
-          stoppedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
+          startedAt: S.optional(__S(416, __c52, 0).pipe(T.Query(), T.DeepObject())),
+          stoppedAt: S.optional(__S(416, __c52, 0).pipe(T.Query(), T.DeepObject())),
           region: S.optional(S.String.pipe(T.Query())),
           bucket: S.optional(S.String.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
@@ -3724,38 +3988,38 @@ function __c46(j: number): any {
           creditsBilled: S.optional(S.String),
           creditsBilledMinutes: S.Number,
           subscriptionBilledCredits: S.optional(__S(40, __c5, 0)),
-          subscriptionBilledMinutes: S.optional(__S(377, __c47, 1)),
+          subscriptionBilledMinutes: S.optional(__S(417, __c52, 1)),
           onDemandBilledCredits: S.optional(S.String),
           onDemandBilledMinutes: S.Number,
           creditsCost: S.Number,
-          subscriptionCost: S.optional(__S(377, __c47, 1)),
+          subscriptionCost: S.optional(__S(417, __c52, 1)),
           onDemandCost: S.Number,
         }),
       ).annotate({ identifier: "AnalyticsRegionStats" });
     case 2:
-      return S.Record(S.String, __S(369, __c46, 1));
+      return S.Record(S.String, __S(409, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
-          android: __S(370, __c46, 2),
-          ios: __S(370, __c46, 2),
-          xcode: __S(370, __c46, 2),
-          gradle: __S(370, __c46, 2),
-          macos: S.optional(__S(370, __c46, 2)),
-          instances: S.optional(__S(381, __c47, 5)),
+          android: __S(410, __c51, 2),
+          ios: __S(410, __c51, 2),
+          xcode: __S(410, __c51, 2),
+          gradle: __S(410, __c51, 2),
+          macos: S.optional(__S(410, __c51, 2)),
+          instances: S.optional(__S(421, __c52, 5)),
         }),
       ).annotate({ identifier: "AnalyticsEntry" });
     case 4:
-      return S.Array(__S(371, __c46, 3));
+      return S.Array(__S(411, __c51, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          android: S.optional(__S(370, __c46, 2)),
-          ios: S.optional(__S(370, __c46, 2)),
-          xcode: S.optional(__S(370, __c46, 2)),
-          gradle: S.optional(__S(370, __c46, 2)),
-          macos: S.optional(__S(370, __c46, 2)),
+          android: S.optional(__S(410, __c51, 2)),
+          ios: S.optional(__S(410, __c51, 2)),
+          xcode: S.optional(__S(410, __c51, 2)),
+          gradle: S.optional(__S(410, __c51, 2)),
+          macos: S.optional(__S(410, __c51, 2)),
         }),
       ).annotate({ identifier: "AnalyticsSummary" });
     case 6:
@@ -3766,13 +4030,13 @@ function __c46(j: number): any {
           bucket: S.String,
           timezone: S.String,
           asOf: S.String,
-          series: __S(372, __c46, 4),
-          summary: S.optional(__S(373, __c46, 5)),
+          series: __S(412, __c51, 4),
+          summary: S.optional(__S(413, __c51, 5)),
         }),
       ).annotate({ identifier: "AnalyticsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3789,8 +4053,8 @@ function __c47(j: number): any {
           creditsBilled: S.optional(S.String),
           creditsBilledMinutes: S.Number,
           subscriptionBilledCredits: S.optional(__S(40, __c5, 0)),
-          subscriptionBilledMinutes: S.optional(__S(377, __c47, 1)),
-          planBilledMinutes: S.optional(__S(377, __c47, 1)),
+          subscriptionBilledMinutes: S.optional(__S(417, __c52, 1)),
+          planBilledMinutes: S.optional(__S(417, __c52, 1)),
           onDemandBilledCredits: S.optional(S.String),
           onDemandBilledMinutes: S.Number,
         }),
@@ -3799,8 +4063,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           creditsCost: S.Number,
-          subscriptionCost: S.optional(__S(377, __c47, 1)),
-          planCost: S.optional(__S(377, __c47, 1)),
+          subscriptionCost: S.optional(__S(417, __c52, 1)),
+          planCost: S.optional(__S(417, __c52, 1)),
           onDemandCost: S.Number,
         }),
       ).annotate({ identifier: "CostBreakdown" });
@@ -3816,15 +4080,15 @@ function __c47(j: number): any {
           wallclockMinutes: S.optional(S.Number),
           cost: S.Number,
           labels: S.optional(__S(40, __c5, 0)),
-          billedBreakdown: S.optional(__S(378, __c47, 2)),
-          costBreakdown: S.optional(__S(379, __c47, 3)),
+          billedBreakdown: S.optional(__S(418, __c52, 2)),
+          costBreakdown: S.optional(__S(419, __c52, 3)),
         }),
       ).annotate({ identifier: "AnalyticsInstance" });
     case 5:
-      return S.Array(__S(380, __c47, 4));
+      return S.Array(__S(420, __c52, 4));
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3835,15 +4099,15 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(80, __c10, 0),
+          metadata: __S(80, __c10, 0),
+          spec: __S(64, __c8, 0),
           status: __S(90, __c11, 2),
           eTag: S.optional(S.String.pipe(T.Header("ETag"))),
         }),
       ).annotate({ identifier: "GetAndroidInstanceResponse" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3855,7 +4119,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetAssetRequest" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3885,7 +4149,7 @@ function __c50(j: number): any {
           signedUploadUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           signedDownloadUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           signedIconUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          metadata: S.optional(__S(400, __c50, 0)),
+          metadata: S.optional(__S(440, __c55, 0)),
           sha256: S.optional(S.String),
           sizeBytes: S.optional(S.Number),
           publishedAt: S.optional(S.String),
@@ -3893,7 +4157,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "Asset" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3912,7 +4176,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "AssetUploadUrls" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3923,15 +4187,15 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(136, __c17, 0),
-          spec: __S(120, __c15, 0),
-          status: __S(128, __c16, 0),
+          metadata: __S(128, __c16, 0),
+          spec: __S(64, __c8, 0),
+          status: __S(120, __c15, 0),
           eTag: S.optional(S.String.pipe(T.Header("ETag"))),
         }),
       ).annotate({ identifier: "GetGradleInstanceResponse" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3948,7 +4212,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetGradleSnapshotRequest" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3966,15 +4230,15 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GradleSnapshot" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
-          startedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
-          stoppedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
+          startedAt: S.optional(__S(416, __c52, 0).pipe(T.Query(), T.DeepObject())),
+          stoppedAt: S.optional(__S(416, __c52, 0).pipe(T.Query(), T.DeepObject())),
           region: S.optional(S.String.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
           labels: S.optional(S.String.pipe(T.Query())),
@@ -3984,11 +4248,11 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
-          instances: __S(381, __c47, 5),
+          instances: __S(421, __c52, 5),
         }),
       ).annotate({ identifier: "AnalyticsInstanceEntry" });
     case 2:
-      return S.Array(__S(441, __c55, 1));
+      return S.Array(__S(481, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3996,12 +4260,12 @@ function __c55(j: number): any {
           to: S.optional(S.String),
           asOf: S.String,
           timezone: S.String,
-          series: __S(442, __c55, 2),
+          series: __S(482, __c60, 2),
         }),
       ).annotate({ identifier: "AnalyticsInstancesResponse" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4012,15 +4276,15 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(80, __c10, 0),
-          status: __S(163, __c20, 3),
+          metadata: __S(80, __c10, 0),
+          spec: __S(64, __c8, 0),
+          status: __S(155, __c19, 3),
           eTag: S.optional(S.String.pipe(T.Header("ETag"))),
         }),
       ).annotate({ identifier: "GetIosInstanceResponse" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4037,7 +4301,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetIosSnapshotRequest" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4053,7 +4317,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "BackendIOSSnapshot" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4064,15 +4328,15 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(120, __c15, 0),
-          status: __S(186, __c23, 2),
+          metadata: __S(80, __c10, 0),
+          spec: __S(184, __c23, 0),
+          status: __S(194, __c24, 2),
           eTag: S.optional(S.String.pipe(T.Header("ETag"))),
         }),
       ).annotate({ identifier: "GetMacosInstanceResponse" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4089,7 +4353,26 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetSecretRequest" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/windows_instances/{id}", code: 200 })),
+      ).annotate({ identifier: "GetWindowsInstanceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: __S(80, __c10, 0),
+          spec: __S(184, __c23, 0),
+          status: __S(264, __c33, 0),
+          eTag: S.optional(S.String.pipe(T.Header("ETag"))),
+        }),
+      ).annotate({ identifier: "GetWindowsInstanceResponse" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4100,15 +4383,15 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(72, __c9, 0),
-          spec: __S(120, __c15, 0),
-          status: __S(128, __c16, 0),
+          metadata: __S(80, __c10, 0),
+          spec: __S(64, __c8, 0),
+          status: __S(120, __c15, 0),
           eTag: S.optional(S.String.pipe(T.Header("ETag"))),
         }),
       ).annotate({ identifier: "GetXcodeInstanceResponse" });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4119,7 +4402,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetXcodeInstanceCacheRequest" });
   }
 }
-function __c63(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4129,7 +4412,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "XcodeCacheRestoreStatusSkippedKeysItem" });
     case 1:
-      return S.Array(__S(504, __c63, 0));
+      return S.Array(__S(552, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4138,7 +4421,7 @@ function __c63(j: number): any {
           message: S.optional(S.String),
           matchedKey: S.optional(S.String),
           matchKind: S.optional(S.String),
-          skippedKeys: S.optional(__S(505, __c63, 1)),
+          skippedKeys: S.optional(__S(553, __c69, 1)),
           paths: S.optional(__S(16, __c2, 0)),
           source: S.optional(S.String),
           bytes: S.optional(S.Number),
@@ -4164,14 +4447,14 @@ function __c63(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(256, __c32, 0)),
-          restore: __S(506, __c63, 2),
-          save: __S(507, __c63, 3),
+          config: S.optional(__S(288, __c36, 0)),
+          restore: __S(554, __c69, 2),
+          save: __S(555, __c69, 3),
         }),
       ).annotate({ identifier: "XcodeInstanceCache" });
   }
 }
-function __c64(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4188,7 +4471,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetXcodeSnapshotRequest" });
   }
 }
-function __c65(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4208,7 +4491,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "BackendXcodeSnapshot" });
   }
 }
-function __c66(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4224,12 +4507,12 @@ function __c66(j: number): any {
     case 1:
       return S.Array(__S(96, __c12, 0));
     case 2:
-      return S.suspend(() => __S(529, __c66, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(577, __c72, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAndroidInstancesResponse",
       });
   }
 }
-function __c67(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4242,7 +4525,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ListAndroidInstanceSessionArtifactsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4260,14 +4543,14 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "SessionArtifact" });
     case 1:
-      return S.Array(__S(544, __c68, 0));
+      return S.Array(__S(592, __c74, 0));
     case 2:
-      return S.suspend(() => __S(545, __c68, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(593, __c74, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAndroidInstanceSessionArtifactsResponse",
       });
   }
 }
-function __c69(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4282,14 +4565,14 @@ function __c69(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/assets", code: 200 })),
       ).annotate({ identifier: "ListAssetsRequest" });
     case 1:
-      return S.Array(__S(401, __c50, 1));
+      return S.Array(__S(441, __c55, 1));
     case 2:
-      return S.suspend(() => __S(553, __c69, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(601, __c75, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAssetsResponse",
       });
   }
 }
-function __c70(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4299,7 +4582,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ListGradleInstanceBuildLogsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4315,14 +4598,14 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "GradleBuildLog" });
     case 1:
-      return S.Array(__S(568, __c71, 0));
+      return S.Array(__S(616, __c77, 0));
     case 2:
-      return S.suspend(() => __S(569, __c71, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(617, __c77, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGradleInstanceBuildLogsResponse",
       });
   }
 }
-function __c72(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4335,14 +4618,14 @@ function __c72(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/gradle_instances", code: 200 })),
       ).annotate({ identifier: "ListGradleInstancesRequest" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
-      return S.suspend(() => __S(577, __c72, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(625, __c78, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGradleInstancesResponse",
       });
   }
 }
-function __c73(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4360,17 +4643,17 @@ function __c73(j: number): any {
         ),
       ).annotate({ identifier: "ListGradleSnapshotsRequest" });
     case 1:
-      return S.Array(__S(432, __c54, 0));
+      return S.Array(__S(472, __c59, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(585, __c73, 1),
+          snapshots: __S(633, __c79, 1),
           nextOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GradleSnapshotList" });
   }
 }
-function __c74(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4384,14 +4667,14 @@ function __c74(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/ios_instances", code: 200 })),
       ).annotate({ identifier: "ListIosInstancesRequest" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(160, __c20, 0));
     case 2:
-      return S.suspend(() => __S(593, __c74, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(641, __c80, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListIosInstancesResponse",
       });
   }
 }
-function __c75(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4404,7 +4687,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ListIosInstanceSessionArtifactsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4422,17 +4705,17 @@ function __c76(j: number): any {
         ),
       ).annotate({ identifier: "ListIosSnapshotsRequest" });
     case 1:
-      return S.Array(__S(464, __c58, 0));
+      return S.Array(__S(504, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(609, __c76, 1),
+          snapshots: __S(657, __c82, 1),
           nextOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BackendIOSSnapshotList" });
   }
 }
-function __c77(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4445,14 +4728,14 @@ function __c77(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/macos_instances", code: 200 })),
       ).annotate({ identifier: "ListMacosInstancesRequest" });
     case 1:
-      return S.Array(__S(192, __c24, 0));
+      return S.Array(__S(200, __c25, 0));
     case 2:
-      return S.suspend(() => __S(617, __c77, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(665, __c83, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMacosInstancesResponse",
       });
   }
 }
-function __c78(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4466,16 +4749,16 @@ function __c78(j: number): any {
         ),
       ).annotate({ identifier: "ListSecretsRequest" });
     case 1:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(217, __c27, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          secrets: __S(625, __c78, 1),
+          secrets: __S(673, __c84, 1),
         }),
       ).annotate({ identifier: "SecretList" });
   }
 }
-function __c79(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,16 +4769,36 @@ function __c79(j: number): any {
         ),
       ).annotate({ identifier: "ListTunnelsRequest" });
     case 1:
-      return S.Array(__S(234, __c29, 2));
+      return S.Array(__S(242, __c30, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tunnels: S.optional(__S(633, __c79, 1)),
+          tunnels: S.optional(__S(681, __c85, 1)),
         }),
       ).annotate({ identifier: "TunnelList" });
   }
 }
-function __c80(j: number): any {
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          startingAfter: S.optional(S.String.pipe(T.Query())),
+          endingBefore: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/windows_instances", code: 200 })),
+      ).annotate({ identifier: "ListWindowsInstancesRequest" });
+    case 1:
+      return S.Array(__S(272, __c34, 0));
+    case 2:
+      return S.suspend(() => __S(689, __c86, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListWindowsInstancesResponse",
+      });
+  }
+}
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4519,14 +4822,14 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "BazelBuildLog" });
     case 2:
-      return S.Array(__S(641, __c80, 1));
+      return S.Array(__S(697, __c87, 1));
     case 3:
-      return S.suspend(() => __S(642, __c80, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(698, __c87, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListXcodeInstanceBazelBuildLogsResponse",
       });
   }
 }
-function __c81(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4536,7 +4839,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ListXcodeInstanceBuildLogsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4549,14 +4852,14 @@ function __c82(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/xcode_instances", code: 200 })),
       ).annotate({ identifier: "ListXcodeInstancesRequest" });
     case 1:
-      return S.Array(__S(264, __c33, 0));
+      return S.Array(__S(296, __c37, 0));
     case 2:
-      return S.suspend(() => __S(657, __c82, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(713, __c89, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListXcodeInstancesResponse",
       });
   }
 }
-function __c83(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4574,17 +4877,17 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "ListXcodeSnapshotsRequest" });
     case 1:
-      return S.Array(__S(520, __c65, 0));
+      return S.Array(__S(568, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(665, __c83, 1),
+          snapshots: __S(721, __c90, 1),
           nextOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BackendXcodeSnapshotList" });
   }
 }
-function __c84(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4615,7 +4918,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "AssetPutResult" });
   }
 }
-function __c85(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4626,7 +4929,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "PutXcodeInstanceCacheRequest" });
   }
 }
-function __c86(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4649,7 +4952,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "SuccessResponse" });
   }
 }
-function __c87(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4667,20 +4970,20 @@ function __c87(j: number): any {
       ).annotate({ identifier: "RotateTunnelTokenRequest" });
   }
 }
-function __c88(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           ifMatch: S.String.pipe(T.Header("If-Match")),
-          metadata: S.optional(__S(712, __c89, 0)),
-          spec: S.optional(__S(713, __c89, 1)),
+          metadata: S.optional(__S(768, __c96, 0)),
+          spec: S.optional(__S(769, __c96, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/android_instances/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAndroidInstanceRequest" });
   }
 }
-function __c89(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4696,7 +4999,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateAndroidInstanceRequestSpec" });
   }
 }
-function __c90(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4713,57 +5016,57 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateAssetRequest" });
   }
 }
-function __c91(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           ifMatch: S.String.pipe(T.Header("If-Match")),
-          metadata: S.optional(__S(712, __c89, 0)),
-          spec: S.optional(__S(713, __c89, 1)),
+          metadata: S.optional(__S(768, __c96, 0)),
+          spec: S.optional(__S(769, __c96, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/gradle_instances/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateGradleInstanceRequest" });
   }
 }
-function __c92(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           ifMatch: S.String.pipe(T.Header("If-Match")),
-          metadata: S.optional(__S(712, __c89, 0)),
-          spec: S.optional(__S(713, __c89, 1)),
+          metadata: S.optional(__S(768, __c96, 0)),
+          spec: S.optional(__S(769, __c96, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/ios_instances/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateIosInstanceRequest" });
   }
 }
-function __c93(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           ifMatch: S.String.pipe(T.Header("If-Match")),
-          metadata: S.optional(__S(712, __c89, 0)),
-          spec: S.optional(__S(713, __c89, 1)),
+          metadata: S.optional(__S(768, __c96, 0)),
+          spec: S.optional(__S(769, __c96, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/macos_instances/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMacosInstanceRequest" });
   }
 }
-function __c94(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           secretId: S.String.pipe(T.Label()),
-          metadata: __S(208, __c26, 0),
+          metadata: __S(216, __c27, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/secrets/{secretId}", code: 200 })),
       ).annotate({ identifier: "UpdateSecretRequest" });
   }
 }
-function __c95(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4781,15 +5084,28 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateTunnelRequest" });
   }
 }
-function __c96(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           ifMatch: S.String.pipe(T.Header("If-Match")),
-          metadata: S.optional(__S(712, __c89, 0)),
-          spec: S.optional(__S(713, __c89, 1)),
+          metadata: S.optional(__S(768, __c96, 0)),
+          spec: S.optional(__S(769, __c96, 1)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/windows_instances/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateWindowsInstanceRequest" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          ifMatch: S.String.pipe(T.Header("If-Match")),
+          metadata: S.optional(__S(768, __c96, 0)),
+          spec: S.optional(__S(769, __c96, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/xcode_instances/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateXcodeInstanceRequest" });
   }

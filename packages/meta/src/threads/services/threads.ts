@@ -109,7 +109,7 @@ export interface CreateUserThreadsRequest {
   allowlisted_country_codes?: CreateUserThreadsRequestAllowlistedCountryCodesList | undefined;
   /** The accessibility text label or description for an image or video in a Threads post. **Note:** The maximum length of `alt_text` is 1,000 characters. */
   alt_text?: string | undefined;
-  /** The URL attached to a Threads post. */
+  /** The URL attached to a Threads post. A link to a Threads post quotes that post instead. */
   link_attachment?: string | undefined;
   /** ID of the post to quote. */
   quote_post_id?: string | undefined;
@@ -133,7 +133,7 @@ export interface CreateUserThreadsRequest {
   enable_reply_approvals?: boolean | undefined;
   /** Cross-shares a Threads post to a linked Instagram account as a Story when set to `true`. **Values:** `true`, `false` *(default)* */
   crossreshare_to_ig?: boolean | undefined;
-  /** Cross-shares a Threads post to a linked Instagram account as a Story in dark mode when set to `true`. **Values:** `true`, `false` *(default)* */
+  /** Set to `true` to use dark mode for the Story. This parameter does not enable sharing. For dark mode, set both `crossreshare_to_ig` and `crossreshare_to_ig_dark_mode` to `true` on the same request. **Values:** `true`, `false` *(default)* */
   crossreshare_to_ig_dark_mode?: boolean | undefined;
   /** The ID of the location to tag. **Note:** Use the [`GET /location_search`](https://developers.facebook.com/documentation/threads/reference/location-search) endpoint to find location IDs. */
   location_id?: string | undefined;
@@ -249,17 +249,17 @@ export type GetLocationSearchRequestFieldsList = Array<
   GetLocationSearchRequestFieldsItem | (string & {})
 >;
 export interface GetLocationSearchRequest {
-  /** The query string to search for. */
-  query?: string | undefined;
+  /** The text to search for. Required unless you provide both `latitude` and `longitude`. */
+  q?: string | undefined;
   /** The latitude coordinate to search for. This must be used with `longitude`. */
   latitude?: number | undefined;
   /** The longitude coordinate to search for. This must be used with `latitude`. */
   longitude?: number | undefined;
-  /** A comma-separated list of the fields to be returned. **Values:** `id` *(default)*, `name`, `address`, `city`, `country`, `latitude`, `longitude`, `postal_code` */
+  /** A comma-separated list of the fields to be returned. **Values:** `id` *(default)*, `name` *(default)*, `address`, `city`, `country`, `latitude`, `longitude`, `postal_code` */
   fields?: GetLocationSearchRequestFieldsList | undefined;
 }
 export interface GetLocationSearchResponseDataItem {
-  id?: number | undefined;
+  id?: string | undefined;
   name?: string | undefined;
   address?: string | undefined;
   city?: string | undefined;
@@ -438,7 +438,7 @@ export interface GetMediaInsightsResponse {
   paging?: GetLocationSearchResponsePaging | undefined;
 }
 export interface GetOembedRequest {
-  /** Permanent link to the post or profile on Threads. **Accepted formats:** * `https://www.threads.com/@{username}/post/{media-shortcode}` * `https://www.threads.com/t/{media-shortcode}` * `https://www.threads.com/@{username}` **Examples:** * https://www.threads.com/@meta/post/DDzbnVKx57R * https://www.threads.com/t/DDzbnVKx57R * https://www.threads.com/@meta */
+  /** URL of the Threads post or profile to embed. For posts, you can use a permalink or a share link that points to a public, embeddable post. **Accepted formats:** * `https://www.threads.com/@{username}/post/{media-shortcode}` * `https://www.threads.com/t/{media-shortcode}` * `https://www.threads.com/share/{share-code}` (post share link) * `https://www.threads.com/@{username}` **Examples:** * https://www.threads.com/@meta/post/DDzbnVKx57R * https://www.threads.com/t/DDzbnVKx57R * https://www.threads.com/share/NTMbbBtgS * https://www.threads.com/@meta */
   url: string;
   /** Maximum width of returned media. Must be between 320 and 658 pixels. **Note:** The `maxheight` parameter is not supported because the embed code is responsive and its height varies depending on its width. */
   maxwidth?: number | undefined;
@@ -1517,7 +1517,7 @@ export const getLocation: API.OperationMethod<
 }));
 
 export type GetLocationSearchError = MetaThreadsOpError;
-/** Search for locations by query or by coordinates. */
+/** Search for locations by text or coordinates. Provide `q`, both `latitude` and `longitude`, or all three parameters. */
 export const getLocationSearch: API.OperationMethod<
   GetLocationSearchRequest,
   GetLocationSearchResponse,
@@ -2007,7 +2007,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
           latitude: S.optional(S.Number.pipe(T.Query())),
           longitude: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
@@ -2016,7 +2016,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.Number),
+          id: S.optional(S.String),
           name: S.optional(S.String),
           address: S.optional(S.String),
           city: S.optional(S.String),
