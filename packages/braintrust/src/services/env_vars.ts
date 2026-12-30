@@ -68,11 +68,12 @@ export class Forbidden
 export type CreateEnvVarRequestObjectType = "organization" | "project" | "function" | "mcp_server";
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
 export type CreateEnvVarRequestMetadataMap = { [key: string]: unknown | undefined };
-/** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+/** The category of the secret */
 export type CreateEnvVarRequestSecretCategory =
   | "env_var"
   | "ai_provider"
   | "sandbox_provider"
+  | "world_service"
   | "automation_integration";
 export interface CreateEnvVarRequest {
   /** The type of the object the environment variable is scoped for */
@@ -87,18 +88,19 @@ export interface CreateEnvVarRequest {
   metadata?: CreateEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
   secret_type?: string | null | undefined;
-  /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+  /** The category of the secret */
   secret_category?: CreateEnvVarRequestSecretCategory | (string & {}) | undefined;
 }
 /** The type of the object the environment variable is scoped for */
 export type EnvVarObjectType2 = "organization" | "project" | "function" | "mcp_server";
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
 export type EnvVarMetadataMap = { [key: string]: unknown | undefined };
-/** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+/** The category of the secret */
 export type EnvVarSecretCategory2 =
   | "env_var"
   | "ai_provider"
   | "sandbox_provider"
+  | "world_service"
   | "automation_integration";
 export interface EnvVar {
   /** Unique identifier for the environment variable */
@@ -123,7 +125,7 @@ export interface EnvVar {
   preview_secret?: Redacted.Redacted<string> | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
   secret_type?: string | null | undefined;
-  /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+  /** The category of the secret */
   secret_category?: EnvVarSecretCategory2 | undefined;
 }
 export interface DeleteEnvVarRequest {
@@ -135,11 +137,12 @@ export type IdsCase1List = Array<string>;
 export type Ids = string | IdsCase1List;
 /** The type of the object the environment variable is scoped for */
 export type EnvVarObjectType = "organization" | "project" | "function" | "mcp_server";
-/** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+/** The category of the secret */
 export type EnvVarSecretCategory =
   | "env_var"
   | "ai_provider"
   | "sandbox_provider"
+  | "world_service"
   | "automation_integration";
 export interface GetEnvVarRequest {
   /** Limit the number of objects to return */
@@ -152,7 +155,7 @@ export interface GetEnvVarRequest {
   object_type: EnvVarObjectType | (string & {});
   /** The id of the object the environment variable is scoped for */
   object_id: string;
-  /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+  /** The category of the secret */
   secret_category?: EnvVarSecretCategory | (string & {}) | undefined;
 }
 /** A list of env var objects */
@@ -169,11 +172,12 @@ export interface GetEnvVarByEnvVarIdRequest {
 export type PutEnvVarRequestObjectType = "organization" | "project" | "function" | "mcp_server";
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
 export type PutEnvVarRequestMetadataMap = { [key: string]: unknown | undefined };
-/** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+/** The category of the secret */
 export type PutEnvVarRequestSecretCategory =
   | "env_var"
   | "ai_provider"
   | "sandbox_provider"
+  | "world_service"
   | "automation_integration";
 export interface PutEnvVarRequest {
   /** The type of the object the environment variable is scoped for */
@@ -188,7 +192,7 @@ export interface PutEnvVarRequest {
   metadata?: PutEnvVarRequestMetadataMap | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
   secret_type?: string | null | undefined;
-  /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */
+  /** The category of the secret */
   secret_category?: PutEnvVarRequestSecretCategory | (string & {}) | undefined;
 }
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
