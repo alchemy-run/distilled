@@ -55,6 +55,10 @@ export interface TrailEventRouter {
   /** ID of the EventRouter Connector */
   eventrouterConnectorId?: string | undefined;
 }
+export interface TrailServerlessTrigger {
+  /** ID of the ServerlessTrigger */
+  serverlessTriggerId?: string | undefined;
+}
 /** Monium destination has no user-configurable parameters. */
 export interface TrailMonium {}
 export interface TrailDestination {
@@ -66,6 +70,8 @@ export interface TrailDestination {
   dataStream?: TrailDataStream | undefined;
   /** Configuration for event delivery to EventRouter */
   eventrouter?: TrailEventRouter | undefined;
+  /** Configuration for event delivery to ServerlessTrigger */
+  serverlessTrigger?: TrailServerlessTrigger | undefined;
   /** Configuration for event delivery to Monium */
   monium?: TrailMonium | undefined;
 }
@@ -303,7 +309,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -333,7 +339,7 @@ export interface ListOperationsRequest {
   /** ID of the trail to get operations for. */
   trailId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a [ListTrailOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListTrailOperationsRequest.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -369,7 +375,7 @@ export interface ListTrailsRequest {
   /** ID of the folder to list trails in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListTrailsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListTrailsRequest.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters subscription locks listed in the response. The expression must specify: 1. The field name. Currently you can use filtering on [Trail.name, Trail.created_at] fields. 2. An operator. Can be either `=` or `!=` for single values, `IN` or `NOT IN` for lists of values. 3. The value. Must be in double quotes `""`. Must be 3-63 characters long and match the regular expression `^[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name="my-name"`. */
@@ -721,10 +727,10 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          destination: S.optional(__S(102, __c3, 6)),
+          destination: S.optional(__S(103, __c3, 7)),
           serviceAccountId: S.optional(S.String),
-          filter: S.optional(__S(113, __c3, 17)),
-          filteringPolicy: S.optional(__S(125, __c3, 29)),
+          filter: S.optional(__S(114, __c3, 18)),
+          filteringPolicy: S.optional(__S(126, __c3, 30)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -743,20 +749,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -769,8 +775,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TrailResource" });
   }
@@ -782,8 +788,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          objectPrefix: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          objectPrefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           aggregationPeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrailObjectStorage" });
@@ -796,150 +802,161 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          databaseId: S.optional(S.String),
-          streamName: S.optional(S.String),
-          codec: S.optional(S.String),
+          databaseId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          streamName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          codec: S.optional(S.String).pipe(S.withDecodingDefaultKey("CODEC_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "TrailDataStream" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          eventrouterConnectorId: S.optional(S.String),
+          eventrouterConnectorId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TrailEventRouter" });
     case 5:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "TrailMonium" });
+      return S.suspend(() =>
+        S.Struct({
+          serverlessTriggerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "TrailServerlessTrigger" });
     case 6:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "TrailMonium" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           objectStorage: S.optional(__S(97, __c3, 1)),
           cloudLogging: S.optional(__S(98, __c3, 2)),
           dataStream: S.optional(__S(99, __c3, 3)),
           eventrouter: S.optional(__S(100, __c3, 4)),
-          monium: S.optional(__S(101, __c3, 5)),
+          serverlessTrigger: S.optional(__S(101, __c3, 5)),
+          monium: S.optional(__S(102, __c3, 6)),
         }),
       ).annotate({ identifier: "TrailDestination" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           resource: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "TrailPathFilterElementAny" });
-    case 8:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(106, __c3, 10)));
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.optional(__S(64, __c2, 0)),
-          filters: S.optional(__S(104, __c3, 8)),
-        }),
-      ).annotate({ identifier: "TrailPathFilterElementSome" });
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(107, __c3, 11)));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          anyFilter: S.optional(__S(103, __c3, 7)),
-          someFilter: S.optional(__S(105, __c3, 9)),
+          resource: S.optional(__S(64, __c2, 0)),
+          filters: S.optional(__S(105, __c3, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "TrailPathFilterElement" });
+      ).annotate({ identifier: "TrailPathFilterElementSome" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          root: S.optional(__S(106, __c3, 10)),
+          anyFilter: S.optional(__S(104, __c3, 8)),
+          someFilter: S.optional(__S(106, __c3, 10)),
         }),
-      ).annotate({ identifier: "TrailPathFilter" });
+      ).annotate({ identifier: "TrailPathFilterElement" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          plane: S.optional(S.String),
-          type: S.optional(S.String),
+          root: S.optional(__S(107, __c3, 11)),
+        }),
+      ).annotate({ identifier: "TrailPathFilter" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          plane: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("EVENT_CATEGORY_FILTER_UNSPECIFIED"),
+          ),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("EVENT_ACCESS_TYPE_FILTER_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "TrailEventFilterElementCategory" });
-    case 13:
-      return S.Array(__S(108, __c3, 12));
     case 14:
+      return S.Array(__S(109, __c3, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          categories: S.optional(__S(109, __c3, 13)),
-          pathFilter: S.optional(__S(107, __c3, 11)),
+          service: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          categories: S.optional(__S(110, __c3, 14)).pipe(S.withDecodingDefaultKey([])),
+          pathFilter: S.optional(__S(108, __c3, 12)),
         }),
       ).annotate({ identifier: "TrailEventFilterElement" });
-    case 15:
-      return S.Array(__S(110, __c3, 14));
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          filters: S.optional(__S(111, __c3, 15)),
-        }),
-      ).annotate({ identifier: "TrailEventFilter" });
+      return S.Array(__S(111, __c3, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          pathFilter: S.optional(__S(107, __c3, 11)),
-          eventFilter: S.optional(__S(112, __c3, 16)),
+          filters: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "TrailEventFilter" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          pathFilter: S.optional(__S(108, __c3, 12)),
+          eventFilter: S.optional(__S(113, __c3, 17)),
         }),
       ).annotate({ identifier: "TrailFilter" });
-    case 18:
-      return S.Array(__S(64, __c2, 0));
     case 19:
-      return S.Array(S.String);
+      return S.Array(__S(64, __c2, 0));
     case 20:
+      return S.Array(S.String);
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(S.String),
-          operator: S.optional(S.String),
-          values: S.optional(__S(115, __c3, 19)),
+          field: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          operator: S.optional(S.String).pipe(S.withDecodingDefaultKey("OPERATOR_UNSPECIFIED")),
+          values: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TrailFieldCondition" });
-    case 21:
-      return S.Array(__S(116, __c3, 20));
     case 22:
+      return S.Array(__S(117, __c3, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(117, __c3, 21)),
+          conditions: S.optional(__S(118, __c3, 22)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TrailFieldFilterRule" });
-    case 23:
-      return S.Array(__S(118, __c3, 22));
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          resourceScopes: S.optional(__S(114, __c3, 18)),
-          includeRules: S.optional(__S(119, __c3, 23)),
-          excludeRules: S.optional(__S(119, __c3, 23)),
-        }),
-      ).annotate({ identifier: "TrailManagementEventsFiltering" });
+      return S.Array(__S(119, __c3, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          eventTypes: S.optional(__S(115, __c3, 19)),
+          resourceScopes: S.optional(__S(115, __c3, 19)).pipe(S.withDecodingDefaultKey([])),
+          includeRules: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
+          excludeRules: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "TrailEventTypes" });
+      ).annotate({ identifier: "TrailManagementEventsFiltering" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          includeNonrecursiveQueries: S.optional(S.Boolean),
+          eventTypes: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "TrailDnsDataEventsFilter" });
+      ).annotate({ identifier: "TrailEventTypes" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          includedEvents: S.optional(__S(121, __c3, 25)),
-          excludedEvents: S.optional(__S(121, __c3, 25)),
-          dnsFilter: S.optional(__S(122, __c3, 26)),
-          service: S.optional(S.String),
-          resourceScopes: S.optional(__S(114, __c3, 18)),
-          includeRules: S.optional(__S(119, __c3, 23)),
-          excludeRules: S.optional(__S(119, __c3, 23)),
+          includeNonrecursiveQueries: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
-      ).annotate({ identifier: "TrailDataEventsFiltering" });
+      ).annotate({ identifier: "TrailDnsDataEventsFilter" });
     case 28:
-      return S.Array(__S(123, __c3, 27));
-    case 29:
       return S.suspend(() =>
         S.Struct({
-          managementEventsFilter: S.optional(__S(120, __c3, 24)),
-          dataEventsFilters: S.optional(__S(124, __c3, 28)),
+          includedEvents: S.optional(__S(122, __c3, 26)),
+          excludedEvents: S.optional(__S(122, __c3, 26)),
+          dnsFilter: S.optional(__S(123, __c3, 27)),
+          service: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceScopes: S.optional(__S(115, __c3, 19)).pipe(S.withDecodingDefaultKey([])),
+          includeRules: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
+          excludeRules: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "TrailDataEventsFiltering" });
+    case 29:
+      return S.Array(__S(124, __c3, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          managementEventsFilter: S.optional(__S(121, __c3, 25)),
+          dataEventsFilters: S.optional(__S(125, __c3, 29)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TrailFilteringPolicy" });
   }
@@ -983,20 +1000,20 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(96, __c3, 0),
-          destination: S.optional(__S(102, __c3, 6)),
-          serviceAccountId: S.String,
-          status: S.String,
-          filter: S.optional(__S(113, __c3, 17)),
-          statusErrorMessage: S.String,
-          cloudId: S.String,
-          filteringPolicy: S.optional(__S(125, __c3, 29)),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          destination: S.optional(__S(103, __c3, 7)),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          filter: S.optional(__S(114, __c3, 18)),
+          statusErrorMessage: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          filteringPolicy: S.optional(__S(126, __c3, 30)),
         }),
       ).annotate({ identifier: "GetTrailResponse" });
   }
@@ -1007,7 +1024,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1021,8 +1038,8 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(256, __c8, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(256, __c8, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1038,9 +1055,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(64, __c2, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1051,7 +1068,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           trailId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1067,8 +1084,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(321, __c10, 1),
-          nextPageToken: S.String,
+          operations: __S(321, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1079,7 +1096,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -1097,8 +1114,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trails: __S(353, __c11, 1),
-          nextPageToken: S.String,
+          trails: __S(353, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTrailsResponse" });
   }
@@ -1158,10 +1175,10 @@ function __c14(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          destination: S.optional(__S(102, __c3, 6)),
+          destination: S.optional(__S(103, __c3, 7)),
           serviceAccountId: S.optional(S.String),
-          filter: S.optional(__S(113, __c3, 17)),
-          filteringPolicy: S.optional(__S(125, __c3, 29)),
+          filter: S.optional(__S(114, __c3, 18)),
+          filteringPolicy: S.optional(__S(126, __c3, 30)),
         }).pipe(
           T.Http({
             method: "PATCH",

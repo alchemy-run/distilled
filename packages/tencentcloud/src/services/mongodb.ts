@@ -1047,6 +1047,7 @@ export interface InstanceUserInfo {
   ConsolePassUpdateTime?: string | undefined;
   EnablePasswordRotation?: number | undefined;
   Description?: string | undefined;
+  AccountStatus?: string | undefined;
 }
 export type InstanceUserInfoList = Array<InstanceUserInfo>;
 export interface DescribeInstanceUsersResponse {
@@ -1805,6 +1806,7 @@ export interface UpdateInstanceUserRequest {
   Roles?: RoleList | undefined;
   AuthRole?: AuthList | undefined;
   Description?: string | undefined;
+  AccountStatus?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4952,6 +4954,7 @@ function __c49(j: number): any {
           ConsolePassUpdateTime: S.optional(S.String),
           EnablePasswordRotation: S.optional(S.Number),
           Description: S.optional(S.String),
+          AccountStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceUserInfo" });
     case 2:
@@ -6433,6 +6436,7 @@ function __c113(j: number): any {
           Roles: S.optional(__S(81, __c5, 1)),
           AuthRole: S.optional(__S(513, __c32, 1)),
           Description: S.optional(S.String),
+          AccountStatus: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "mongodb", version: "2019-07-25", action: "UpdateInstanceUser" }),

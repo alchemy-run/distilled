@@ -53,7 +53,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -71,6 +71,8 @@ export interface GetInventoryRequest {
   /** Comma-separated list of relationships to embed in the `included` section. Supported: `arena`, `arena.sections`. */
   include?: string | undefined;
 }
+/** Whether tickets take a holder: off, optional (one without a holder carries the buyer) or strict (every ticket its own holder). */
+export type EventsInventoryDataAttributesTicketPersonalization = "off" | "optional" | "strict";
 /** Sale state, calculated on every request: upcoming (no public sales window open yet), on_sale, sold_out (window open and remaining_amount is 0), off_sale (event ended or every public sales window closed). */
 export type EventsInventoryDataAttributesSaleStatus =
   | "upcoming"
@@ -86,6 +88,11 @@ export interface EventsInventoryDataAttributes {
   territory: string;
   starts_at: string;
   ends_at?: string | undefined;
+  timezone: string;
+  authentication_required: boolean;
+  /** Whether tickets take a holder: off, optional (one without a holder carries the buyer) or strict (every ticket its own holder). */
+  ticket_personalization: EventsInventoryDataAttributesTicketPersonalization;
+  affected_by_access_code: boolean;
   /** How many can still be bought through publicly available products. It is the smallest of three limits: the products' own sales limits, the capacity, and, for seated events, the free seats those products can sell. Products behind an access code or not sold on the web are not counted. Calculated on every request. For a DailyTimeSlotEvent this is the exact number over the slots that have not started; for a TimeSlotEvent (the template that holds the days) it is the capacity left over the slots of its remaining days, as on the list. */
   remaining_amount: number;
   /** Sale state, calculated on every request: upcoming (no public sales window open yet), on_sale, sold_out (window open and remaining_amount is 0), off_sale (event ended or every public sales window closed). */
@@ -350,6 +357,10 @@ function __c1(j: number): any {
           territory: S.String,
           starts_at: S.String,
           ends_at: S.optional(S.String),
+          timezone: S.String,
+          authentication_required: S.Boolean,
+          ticket_personalization: S.String,
+          affected_by_access_code: S.Boolean,
           remaining_amount: S.Number,
           sale_status: S.String,
         }),

@@ -83,7 +83,7 @@ export interface Descriptor {
   /** Digest of the content. */
   digest: string;
   /** Size of the content in bytes. */
-  size: string;
+  size: bigint;
 }
 export type DescriptorList = Array<Descriptor>;
 /** Image manifest describing a single-platform Docker image. */
@@ -193,7 +193,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -252,7 +252,7 @@ export interface ListArtifactsWithFiltersRequest {
   /** Match by registry type (for example LOCAL, REMOTE). Supported kinds: LOCAL, REMOTE Empty list means any type. */
   registryType?: RegistryTypeList | undefined;
   /** Page size. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token from the previous response. Empty for the first page. */
   pageToken?: string | undefined;
   /** Filter by artifact name. The expression must specify: 1. The field name 2. An operator: =, !=. 3. The value in double quotes. Examples: name = "my-pkg" name != "v1-release" No regular expressions allowed. */
@@ -586,20 +586,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -631,8 +631,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          digest: S.String,
-          size: S.String,
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Descriptor" });
     case 2:
@@ -641,16 +641,16 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           config: S.optional(__S(49, __c3, 1)),
-          layers: __S(50, __c3, 2),
+          layers: __S(50, __c3, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ImageManifest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          architecture: S.String,
-          os: S.String,
-          osVersion: S.String,
-          variant: S.String,
+          architecture: S.String.pipe(S.withDecodingDefaultKey("")),
+          os: S.String.pipe(S.withDecodingDefaultKey("")),
+          osVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          variant: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Platform" });
     case 5:
@@ -665,7 +665,7 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          manifests: __S(54, __c3, 6),
+          manifests: __S(54, __c3, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ManifestList" });
     case 8:
@@ -673,7 +673,7 @@ function __c3(j: number): any {
         S.Struct({
           imageManifest: S.optional(__S(51, __c3, 3)),
           manifestList: S.optional(__S(55, __c3, 7)),
-          manifestDigest: S.String,
+          manifestDigest: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DockerContent" });
     case 9:
@@ -685,18 +685,18 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          path: S.String,
-          name: S.String,
-          kind: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          kind: S.String.pipe(S.withDecodingDefaultKey("KIND_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          modifiedBy: S.String,
-          properties: __S(48, __c3, 0),
+          modifiedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          properties: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           content: S.optional(__S(57, __c3, 9)),
-          registryId: S.String,
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetArtifactResponse" });
   }
@@ -725,7 +725,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -739,8 +739,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(96, __c6, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(96, __c6, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -756,16 +756,16 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(112, __c7, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -783,7 +783,7 @@ function __c8(j: number): any {
           registryId: S.optional(S.String.pipe(T.Query())),
           registryKind: S.optional(__S(128, __c8, 0).pipe(T.Query())),
           registryType: S.optional(__S(128, __c8, 0).pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           nameFilter: S.optional(S.String.pipe(T.Query())),
           pathFilter: S.optional(S.String.pipe(T.Query())),
@@ -807,8 +807,8 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          artifacts: __S(131, __c8, 3),
-          nextPageToken: S.String,
+          artifacts: __S(131, __c8, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListArtifactsWithFiltersResponse" });
   }

@@ -129,7 +129,7 @@ export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory etc.). All available presets are listed in the [documentation](/docs/managed-spqr/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage environment for the host. Possible values: * network-hdd - network HDD drive, * network-ssd - network SSD drive, * local-ssd - local SSD storage. */
   diskTypeId?: string | undefined;
 }
@@ -253,9 +253,9 @@ export interface CoordinatorSettings {
   /** Time to wait for keepalive ping response before considering connection dead. */
   routerKeepaliveTimeout?: string | undefined;
   /** Maximum request size in bytes that the etcd client (QDB implementation) is allowed to send. */
-  etcdMaxSendBytes?: string | undefined;
+  etcdMaxSendBytes?: bigint | undefined;
   /** Maximum number of subcommands allowed in a single etcd transaction. */
-  etcdMaxTxnOps?: string | undefined;
+  etcdMaxTxnOps?: bigint | undefined;
 }
 export interface SpqrSpecCoordinator {
   /** Configuration for coordinator hosts. */
@@ -290,10 +290,10 @@ export type LogLevel =
 export interface BalancerSettings {
   cpuThreshold?: number | undefined;
   spaceThreshold?: number | undefined;
-  statIntervalSec?: string | undefined;
-  maxMoveCount?: string | undefined;
-  keysPerMove?: string | undefined;
-  timeout?: string | undefined;
+  statIntervalSec?: bigint | undefined;
+  maxMoveCount?: bigint | undefined;
+  keysPerMove?: bigint | undefined;
+  timeout?: bigint | undefined;
 }
 export interface SpqrSpec {
   /** Configuration and resource allocation for SPQR Router hosts. */
@@ -339,7 +339,7 @@ export interface ConfigSpec {
   /** Time to start the daily backup, in the UTC timezone. */
   backupWindowStart?: TimeOfDay | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Access policy to DB */
   access?: Access | undefined;
   /** Configuration setting which enables/disables SOX audit. */
@@ -359,9 +359,9 @@ export interface Permission {
 export type PermissionList = Array<Permission>;
 export interface UserSettings {
   /** The maximum number of connections allowed to the backend. */
-  connectionLimit?: string | undefined;
+  connectionLimit?: bigint | undefined;
   /** The number of retries for a failed connection attempt. */
-  connectionRetries?: string | undefined;
+  connectionRetries?: bigint | undefined;
 }
 export type StringList = Array<string>;
 export interface UserSpec {
@@ -395,7 +395,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** A maintenance window settings. */
 export interface MaintenanceWindow {
@@ -630,7 +630,7 @@ export interface ClusterConfig {
   /** Time to start the daily backup, in the UTC timezone. */
   backupWindowStart?: TimeOfDay | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Access policy to DB */
   access?: Access | undefined;
   /** Configuration setting which enables/disables SOX audit. */
@@ -712,7 +712,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -742,7 +742,7 @@ export interface ListBackupsRequest {
   /** ID of the SPQR cluster. To get the SPQR cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -767,7 +767,7 @@ export interface Backup {
   /** Shard names used as a source for backup. */
   sourceShardNames: StringList;
   /** Size of the backup in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupCreationType;
   /** Method of backup creation. */
@@ -784,7 +784,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list SPQR clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -842,7 +842,7 @@ export interface ListHostsRequest {
   /** ID of the SPQR cluster. To get the SPQR cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -872,13 +872,13 @@ export interface Service {
 }
 export type ServiceList = Array<Service>;
 export interface HostCPUMetric {
-  timestamp: string;
+  timestamp: bigint;
   used: number;
 }
 export interface HostMemoryMetric {
-  timestamp: string;
-  used: string;
-  total: string;
+  timestamp: bigint;
+  used: bigint;
+  total: bigint;
 }
 export type HostDiskMetric = HostMemoryMetric;
 export interface HostSystemMetrics {
@@ -942,7 +942,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Always return `next_page_token`, even if current page is empty. */
@@ -968,7 +968,7 @@ export interface ListOperationsRequest {
   /** ID of the SPQR Cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1004,7 +1004,7 @@ export interface ListShardsRequest {
   /** ID of the SPQR cluster to list databases in. To get the cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterShardsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterShardsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1974,20 +1974,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -2057,7 +2057,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2071,8 +2071,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(112, __c7, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(112, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2088,16 +2088,16 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(128, __c8, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2108,7 +2108,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2122,15 +2122,15 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          sourceShardNames: __S(496, __c31, 0),
-          size: S.String,
-          type: S.String,
-          method: S.String,
+          sourceShardNames: __S(496, __c31, 0).pipe(S.withDecodingDefaultKey([])),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          method: S.String.pipe(S.withDecodingDefaultKey("BACKUP_METHOD_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -2138,8 +2138,8 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(146, __c9, 2),
-          nextPageToken: S.String,
+          backups: __S(146, __c9, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -2150,7 +2150,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2167,8 +2167,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(161, __c10, 1),
-          nextPageToken: S.String,
+          clusters: __S(161, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2179,7 +2179,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2193,8 +2193,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -2202,16 +2202,16 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.String,
-          used: S.Number,
+          timestamp: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          used: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "HostCPUMetric" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.String,
-          used: S.String,
-          total: S.String,
+          timestamp: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          used: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HostMemoryMetric" });
     case 5:
@@ -2225,20 +2225,20 @@ function __c11(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(304, __c19, 0)),
-          role: S.String,
-          health: S.String,
-          services: __S(178, __c11, 2),
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
-          type: S.String,
-          walleLink: S.String,
-          stateReason: S.String,
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          services: __S(178, __c11, 2).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          walleLink: S.String.pipe(S.withDecodingDefaultKey("")),
+          stateReason: S.String.pipe(S.withDecodingDefaultKey("")),
           system: S.optional(__S(181, __c11, 5)),
-          shardName: S.String,
+          shardName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Host" });
     case 7:
@@ -2246,8 +2246,8 @@ function __c11(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(183, __c11, 7),
-          nextPageToken: S.String,
+          hosts: __S(183, __c11, 7).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -2262,7 +2262,7 @@ function __c12(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2280,7 +2280,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(512, __c32, 0),
+          message: __S(512, __c32, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2288,8 +2288,8 @@ function __c12(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(194, __c12, 2),
-          nextPageToken: S.String,
+          logs: __S(194, __c12, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2300,7 +2300,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2316,8 +2316,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(209, __c13, 1),
-          nextPageToken: S.String,
+          operations: __S(209, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2328,7 +2328,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2344,8 +2344,8 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(225, __c14, 1),
-          nextPageToken: S.String,
+          shards: __S(225, __c14, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListShardsResponse" });
   }
@@ -2429,9 +2429,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -2657,8 +2657,8 @@ function __c29(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          connectionLimit: S.optional(S.String),
-          connectionRetries: S.optional(S.String),
+          connectionLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectionRetries: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserSettings" });
     case 5:
@@ -2725,7 +2725,7 @@ function __c30(j: number): any {
         S.Struct({
           spqrSpec: S.optional(__S(480, __c30, 0)),
           backupWindowStart: S.optional(__S(537, __c33, 9)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           access: S.optional(__S(538, __c33, 10)),
           soxAudit: S.optional(S.Boolean),
         }),
@@ -2752,12 +2752,18 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           showNoticeMessages: S.optional(S.Boolean),
-          timeQuantiles: S.optional(__S(528, __c33, 0)),
-          defaultRouteBehavior: S.optional(S.String),
+          timeQuantiles: S.optional(__S(528, __c33, 0)).pipe(S.withDecodingDefaultKey([])),
+          defaultRouteBehavior: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEFAULT_ROUTE_BEHAVIOR_UNSPECIFIED"),
+          ),
           preferSameAvailabilityZone: S.optional(S.Boolean),
           enhancedMultishardProcessing: S.optional(S.Boolean),
-          defaultTargetSessionAttrs: S.optional(S.String),
-          defaultCommitStrategy: S.optional(S.String),
+          defaultTargetSessionAttrs: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TARGET_SESSION_ATTRS_UNSPECIFIED"),
+          ),
+          defaultCommitStrategy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMMIT_STRATEGY_UNSPECIFIED"),
+          ),
           allowPostprocessing: S.optional(S.Boolean),
           autoRouteRoOnStandby: S.optional(S.Boolean),
           allowTwoPhaseCommit: S.optional(S.Boolean),
@@ -2778,8 +2784,8 @@ function __c33(j: number): any {
           lockIterationTimeout: S.optional(S.String),
           routerKeepaliveTime: S.optional(S.String),
           routerKeepaliveTimeout: S.optional(S.String),
-          etcdMaxSendBytes: S.optional(S.String),
-          etcdMaxTxnOps: S.optional(S.String),
+          etcdMaxSendBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          etcdMaxTxnOps: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CoordinatorSettings" });
     case 4:
@@ -2811,37 +2817,37 @@ function __c33(j: number): any {
         S.Struct({
           cpuThreshold: S.optional(S.Number),
           spaceThreshold: S.optional(S.Number),
-          statIntervalSec: S.optional(S.String),
-          maxMoveCount: S.optional(S.String),
-          keysPerMove: S.optional(S.String),
-          timeout: S.optional(S.String),
+          statIntervalSec: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMoveCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          keysPerMove: S.optional(S.BigInt.pipe(T.BigIntString())),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BalancerSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          serverless: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          serverless: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(537, __c33, 9)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 12:
@@ -2849,7 +2855,7 @@ function __c33(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(540, __c33, 12)),
+          slots: S.optional(__S(540, __c33, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 14:
@@ -2866,8 +2872,8 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 1:
@@ -2954,9 +2960,9 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -2969,7 +2975,7 @@ function __c39(j: number): any {
           postgresql: S.optional(__S(534, __c33, 6)),
           infra: S.optional(__S(535, __c33, 7)),
           balancer: S.optional(__S(536, __c33, 8)),
-          logLevel: S.String,
+          logLevel: S.String.pipe(S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED")),
           useSpqrguard: S.optional(S.Boolean),
           forbidDirectShardQueries: S.optional(S.Boolean),
         }),
@@ -2979,7 +2985,7 @@ function __c39(j: number): any {
         S.Struct({
           spqrConfig: S.optional(__S(626, __c39, 2)),
           backupWindowStart: S.optional(__S(537, __c33, 9)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           access: S.optional(__S(538, __c33, 10)),
           soxAudit: S.optional(S.Boolean),
         }),
@@ -2987,7 +2993,7 @@ function __c39(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
           latestMaintenanceTime: S.optional(S.String),
           nextMaintenanceWindowTime: S.optional(S.String),
@@ -2996,25 +3002,25 @@ function __c39(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(512, __c32, 0),
-          environment: S.String,
-          monitoring: __S(625, __c39, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(512, __c32, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(625, __c39, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(627, __c39, 3)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           maintenanceWindow: S.optional(__S(545, __c34, 1)),
           plannedOperation: S.optional(__S(628, __c39, 4)),
-          securityGroupIds: __S(496, __c31, 0),
-          deletionProtection: S.Boolean,
-          hostGroupIds: __S(496, __c31, 0),
+          securityGroupIds: __S(496, __c31, 0).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          hostGroupIds: __S(496, __c31, 0).pipe(S.withDecodingDefaultKey([])),
           maintenanceWindows: S.optional(__S(542, __c33, 14)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -3042,8 +3048,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetShardResponse" });
   }

@@ -81,7 +81,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -141,7 +141,7 @@ export interface EnsureBazelCacheRequest {
   /** A key to identify the purpose. Currently 'ci' or 'workstation' are supported. */
   key?: string | undefined;
   /** Cache version number. */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Optional site preference (e.g., "iad", "ord"). If not set, the site is determined from the caller's location or workload context. */
   site?: string | undefined;
   /** When true, the returned response will include a remote asset endpoint suitable for use with bazel's `--experimental_remote_downloader`. */
@@ -217,7 +217,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           site: S.optional(S.String),
           enableRemoteAssetApi: S.optional(S.Boolean),
           experimentalDirectMtls: S.optional(S.Boolean),
@@ -235,17 +235,17 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cacheEndpoint: S.String,
-          httpsMtlsCacheEndpoint: S.String,
-          httpsCacheEndpoint: S.String,
-          serverCaPem: S.String,
-          clientCertPem: S.String,
-          clientKeyPem: S.String.pipe(T.SensitiveValue({})),
+          cacheEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          httpsMtlsCacheEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          httpsCacheEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          serverCaPem: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientCertPem: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientKeyPem: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
-          credentialHelperDomains: __S(1, __c0, 1),
-          buildEventEndpoint: S.String,
-          remoteAssetEndpoint: S.String,
-          useWorkloadMtls: S.Boolean,
+          credentialHelperDomains: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
+          buildEventEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          remoteAssetEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          useWorkloadMtls: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "EnsureBazelCacheResponse" });
   }

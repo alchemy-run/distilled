@@ -82,7 +82,7 @@ export interface ServerCountRequestsRequest {
 export interface ServerCountRequestsResponseRequestBucket {
   bucketStartAt?: string | undefined;
   /** Number of request records, matching ServerRequestFetch. */
-  count: string;
+  count: bigint;
 }
 export type ServerCountRequestsResponseRequestBucketList =
   Array<ServerCountRequestsResponseRequestBucket>;
@@ -137,7 +137,7 @@ export interface ServerGetTimeRangeStatsRequest {
 }
 export interface ServerGetTimeRangeStatsResponseServerStatusCodeCount {
   statusCode: number;
-  count: string;
+  count: bigint;
 }
 export type ServerGetTimeRangeStatsResponseServerStatusCodeCountList =
   Array<ServerGetTimeRangeStatsResponseServerStatusCodeCount>;
@@ -180,7 +180,7 @@ export interface ServerGetTimeRangeStatsResponse {
   since?: string | undefined;
   /** Exclusive. */
   until?: string | undefined;
-  requestCount: string;
+  requestCount: bigint;
   requestCountByStatusCode: ServerGetTimeRangeStatsResponseServerStatusCodeCountList;
   requestRatePerSecond: number;
   /** Metrics include request_latency, subject to change as requirements evolve. */
@@ -190,11 +190,11 @@ export interface ServerGetTimeRangeStatsResponse {
   /** Absent when the image does not contain a supported inference engine. */
   inference?: ServerGetTimeRangeStatsResponseServerInferenceStats | undefined;
   /** Container lifecycle counts. Started and errored containers are counted when the corresponding event occurs in the requested time range. Creating containers were enqueued but had not started or finished at the exclusive end of the range. */
-  containerStartedCount: string;
-  containerErrorCount: string;
-  containerCreatingAtEndCount: string;
+  containerStartedCount: bigint;
+  containerErrorCount: bigint;
+  containerCreatingAtEndCount: bigint;
   /** Number of containers that were active (published heartbeats) in the time range. */
-  containerTotalCount: string;
+  containerTotalCount: bigint;
 }
 export type FetchServerRequestError = ServerNotFound | ModalOpError;
 export const fetchServerRequest: API.OperationMethod<
@@ -337,7 +337,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bucketStartAt: S.optional(S.String),
-          count: S.String,
+          count: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ServerCountRequestsResponseRequestBucket" });
     case 2:
@@ -418,7 +418,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           statusCode: S.Number,
-          count: S.String,
+          count: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ServerGetTimeRangeStatsResponseServerStatusCodeCount" });
     case 2:
@@ -457,16 +457,16 @@ function __c3(j: number): any {
         S.Struct({
           since: S.optional(S.String),
           until: S.optional(S.String),
-          requestCount: S.String,
+          requestCount: S.BigInt.pipe(T.BigIntString()),
           requestCountByStatusCode: __S(50, __c3, 2),
           requestRatePerSecond: S.Number,
           requestPercentileStats: __S(54, __c3, 6),
           containerPercentileStats: __S(54, __c3, 6),
           inference: S.optional(__S(56, __c3, 8)),
-          containerStartedCount: S.String,
-          containerErrorCount: S.String,
-          containerCreatingAtEndCount: S.String,
-          containerTotalCount: S.String,
+          containerStartedCount: S.BigInt.pipe(T.BigIntString()),
+          containerErrorCount: S.BigInt.pipe(T.BigIntString()),
+          containerCreatingAtEndCount: S.BigInt.pipe(T.BigIntString()),
+          containerTotalCount: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ServerGetTimeRangeStatsResponse" });
   }

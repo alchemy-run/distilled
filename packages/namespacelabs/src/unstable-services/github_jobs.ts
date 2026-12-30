@@ -81,7 +81,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -139,12 +139,12 @@ export class Unauthenticated
 
 export interface DescribeJobRequest {
   /** The GitHub Actions job ID to describe. This is the numeric identifier visible in the GitHub job URL (e.g., ".../job/1234567890"). */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
 }
 /** RunnerInfo contains information about the runner executing the job. */
 export interface RunnerInfo {
   /** Unique identifier for the runner. */
-  runnerId: string;
+  runnerId: bigint;
   /** Name of the runner. */
   runnerName: string;
   /** Instance ID of the underlying compute instance. */
@@ -162,11 +162,11 @@ export interface Job {
   /** Tenant ID that owns this job. */
   tenantId: string;
   /** Unique identifier for the job. */
-  jobId: string;
+  jobId: bigint;
   /** Repository in "owner/repo" format. */
   repository: string;
   /** GitHub workflow run ID. */
-  runId: string;
+  runId: bigint;
   /** Name of the workflow as defined in the workflow file. */
   workflowName: string;
   /** Name of the job as defined in the workflow file. */
@@ -210,7 +210,7 @@ export interface ListJobsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Filter jobs by time range (based on created_at timestamp). */
   timeRange?: TimestampRange | undefined;
   /** Filter jobs by conclusion (e.g., "success", "failure", "cancelled"). Only applies to completed jobs. */
@@ -315,7 +315,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobId: S.optional(S.String),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -337,31 +337,31 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          runnerId: S.String,
-          runnerName: S.String,
-          instanceId: S.String,
-          containerName: S.String,
+          runnerId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          runnerName: S.String.pipe(S.withDecodingDefaultKey("")),
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          containerName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RunnerInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tag: S.String,
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProfileRef" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tenantId: S.String,
-          jobId: S.String,
-          repository: S.String,
-          runId: S.String,
-          workflowName: S.String,
-          jobName: S.String,
-          conclusion: S.String,
-          jobUrl: S.String,
-          senderLogin: S.String,
-          ref: S.String,
+          tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          repository: S.String.pipe(S.withDecodingDefaultKey("")),
+          runId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          workflowName: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobName: S.String.pipe(S.withDecodingDefaultKey("")),
+          conclusion: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          senderLogin: S.String.pipe(S.withDecodingDefaultKey("")),
+          ref: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           queuedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
@@ -394,7 +394,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeRange: S.optional(__S(16, __c2, 0)),
           conclusion: S.optional(__S(18, __c2, 2)),
           repository: S.optional(__S(18, __c2, 2)),
@@ -414,8 +414,8 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(20, __c2, 4),
-          paginationCursor: S.String,
+          jobs: __S(20, __c2, 4).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }

@@ -37,7 +37,7 @@ export interface PeeringRequest {
   /** CloudIp. It's an ip with just an ipAddress format without mask. */
   cloudIp?: string | undefined;
   /** PeerBgpAsn. PeerAsn excluding rfc5398 (excluding 64496 - 64511 and 65536 - 65551). */
-  peerBgpAsn?: string | undefined;
+  peerBgpAsn?: bigint | undefined;
   /** PeerBgpMd5Key. Optional. */
   peerBgpMd5Key?: string | undefined;
 }
@@ -57,7 +57,7 @@ export interface CreatePrivateConnectionRequest {
   /** ID of the trunk_connection that the privateConnection belongs to. */
   trunkConnectionId?: string | undefined;
   /** VLAN_ID that the privateConnection uses in multiplexing. Not used in connections over partners-II Value range: [1, 4095] */
-  vlanId?: string | undefined;
+  vlanId?: bigint | undefined;
   /** IPv4 peering config of connection */
   ipv4Peering?: PeeringRequest | undefined;
   /** IPv4 StaticRoute config of connection */
@@ -131,9 +131,9 @@ export interface Peering {
   /** CloudIp. It's an ip with just an ipAddress format without mask. */
   cloudIp: string;
   /** PeerBgpAsn. PeerAsn excluding rfc5398 (excluding 64496 - 64511 and 65536 - 65551). */
-  peerBgpAsn: string;
+  peerBgpAsn: bigint;
   /** CloudBgpAsn. */
-  cloudBgpAsn: string;
+  cloudBgpAsn: bigint;
   /** PeerBgpMd5Key. Optional. */
   peerBgpMd5Key: string;
 }
@@ -156,7 +156,7 @@ export interface GetPrivateConnectionResponse {
   /** ID of the trunk_connection that the privateConnection belongs to. */
   trunkConnectionId: string;
   /** VLAN_ID that the privateConnection uses in multiplexing. Not used in connections over partners-II Value range: [1, 4095] */
-  vlanId?: string | undefined;
+  vlanId?: bigint | undefined;
   /** IPv4 peering config of connection */
   ipv4Peering?: Peering | undefined;
   /** IPv4 StaticRoute config of connection */
@@ -172,7 +172,7 @@ export interface ListOperationsRequest {
   /** ID of the PrivateConnection resource. */
   privateConnectionId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListPrivateConnectionOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListPrivateConnectionOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -208,7 +208,7 @@ export interface ListPrivateConnectionsRequest {
   /** ID of the folder to list PrivateConnection resources. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListPrivatesConnectionResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListPrivatesConnectionResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Subnet.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -227,7 +227,7 @@ export interface PrivateConnection {
   /** ID of the trunk_connection that the privateConnection belongs to. */
   trunkConnectionId: string;
   /** VLAN_ID that the privateConnection uses in multiplexing. Not used in connections over partners-II Value range: [1, 4095] */
-  vlanId?: string | undefined;
+  vlanId?: bigint | undefined;
   /** IPv4 peering config of connection */
   ipv4Peering?: Peering | undefined;
   /** IPv4 StaticRoute config of connection */
@@ -310,7 +310,7 @@ export interface UpdatePrivateConnectionRequest {
   /** ID of the trunk_connection that the privateConnection belongs to. */
   trunkConnectionId?: string | undefined;
   /** VLAN_ID that the privateConnection uses in multiplexing. Not used in connections over partners-II Value range: [1, 4095] */
-  vlanId?: string | undefined;
+  vlanId?: bigint | undefined;
   /** IPv4 peering config of connection */
   ipv4Peering?: PeeringRequest | undefined;
   /** IPv4 StaticRoute config of connection */
@@ -556,7 +556,7 @@ function __c0(j: number): any {
           description: S.optional(S.String),
           folderId: S.optional(S.String),
           trunkConnectionId: S.optional(S.String),
-          vlanId: S.optional(S.String),
+          vlanId: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipv4Peering: S.optional(__S(16, __c4, 0)),
           ipv4StaticRoutes: S.optional(__S(9, __c2, 1)),
           labels: S.optional(__S(12, __c3, 0)),
@@ -578,20 +578,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -604,7 +604,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          prefix: S.optional(S.String),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PrivateConnectionStaticRoute" });
     case 1:
@@ -625,7 +625,7 @@ function __c4(j: number): any {
           peeringSubnet: S.optional(S.String),
           peerIp: S.optional(S.String),
           cloudIp: S.optional(S.String),
-          peerBgpAsn: S.optional(S.String),
+          peerBgpAsn: S.optional(S.BigInt.pipe(T.BigIntString())),
           peerBgpMd5Key: S.optional(S.String),
         }),
       ).annotate({ identifier: "PeeringRequest" });
@@ -670,27 +670,27 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          peeringSubnet: S.String,
-          peerIp: S.String,
-          cloudIp: S.String,
-          peerBgpAsn: S.String,
-          cloudBgpAsn: S.String,
-          peerBgpMd5Key: S.String,
+          peeringSubnet: S.String.pipe(S.withDecodingDefaultKey("")),
+          peerIp: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudIp: S.String.pipe(S.withDecodingDefaultKey("")),
+          peerBgpAsn: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cloudBgpAsn: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          peerBgpMd5Key: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Peering" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          folderId: S.String,
-          trunkConnectionId: S.String,
-          vlanId: S.optional(S.String),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          trunkConnectionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          vlanId: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipv4Peering: S.optional(__S(28, __c7, 0)),
-          ipv4StaticRoutes: __S(9, __c2, 1),
-          labels: __S(12, __c3, 0),
-          status: S.String,
+          ipv4StaticRoutes: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          labels: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPrivateConnectionResponse" });
@@ -702,7 +702,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           privateConnectionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -718,8 +718,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(33, __c8, 1),
-          nextPageToken: S.String,
+          operations: __S(33, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -730,7 +730,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -747,8 +747,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          privateConnections: __S(37, __c9, 1),
-          nextPageToken: S.String,
+          privateConnections: __S(37, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPrivateConnectionsResponse" });
   }
@@ -799,7 +799,7 @@ function __c12(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           trunkConnectionId: S.optional(S.String),
-          vlanId: S.optional(S.String),
+          vlanId: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipv4Peering: S.optional(__S(16, __c4, 0)),
           ipv4StaticRoutes: S.optional(__S(9, __c2, 1)),
           labels: S.optional(__S(12, __c3, 0)),

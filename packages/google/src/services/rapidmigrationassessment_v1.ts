@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -225,7 +225,7 @@ export interface Collector {
   /** User specified description of the Collector. */
   description?: string | undefined;
   /** User specified expected asset count. */
-  expectedAssetCount?: string | undefined;
+  expectedAssetCount?: bigint | undefined;
   /** Labels as key value pairs. */
   labels?: StringMap | undefined;
   /** Uri for EULA (End User License Agreement) from customer. */
@@ -1191,7 +1191,7 @@ function __c22(j: number): any {
           vsphereScan: S.optional(__S(88, __c22, 0)),
           collectionDays: S.optional(S.Number),
           description: S.optional(S.String),
-          expectedAssetCount: S.optional(S.String),
+          expectedAssetCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(72, __c18, 0)),
           eulaUri: S.optional(S.String),
           serviceAccount: S.optional(S.String),

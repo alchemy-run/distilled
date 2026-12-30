@@ -139,7 +139,7 @@ export class AuthenticationProfileNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class AuthenticationProfileQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<AuthenticationProfileQuotaExceededFault>()(
     "AuthenticationProfileQuotaExceededFault",
@@ -169,7 +169,7 @@ export class AuthorizationNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "AuthorizationNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class AuthorizationQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<AuthorizationQuotaExceededFault>()(
     "AuthorizationQuotaExceededFault",
@@ -229,7 +229,7 @@ export class ClusterNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ClusterNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ClusterOnLatestRevisionFault
   extends /*@__PURE__*/ S.TaggedError<ClusterOnLatestRevisionFault>()(
     "ClusterOnLatestRevisionFault",
@@ -262,7 +262,7 @@ export class ClusterParameterGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ClusterParameterGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ClusterParameterGroupQuotaExceededFault>()(
     "ClusterParameterGroupQuotaExceededFault",
@@ -307,7 +307,7 @@ export class ClusterSecurityGroupNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ClusterSecurityGroupQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ClusterSecurityGroupQuotaExceededFault>()(
     "ClusterSecurityGroupQuotaExceededFault",
@@ -340,7 +340,7 @@ export class ClusterSnapshotNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ClusterSnapshotNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ClusterSnapshotQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ClusterSnapshotQuotaExceededFault>()(
     "ClusterSnapshotQuotaExceededFault",
@@ -439,7 +439,7 @@ export class CustomDomainAssociationNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DependentServiceAccessDeniedFault
   extends /*@__PURE__*/ S.TaggedError<DependentServiceAccessDeniedFault>()(
     "DependentServiceAccessDeniedFault",
@@ -508,7 +508,7 @@ export class EndpointAuthorizationNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class EndpointAuthorizationsPerClusterLimitExceededFault
   extends /*@__PURE__*/ S.TaggedError<EndpointAuthorizationsPerClusterLimitExceededFault>()(
     "EndpointAuthorizationsPerClusterLimitExceededFault",
@@ -529,7 +529,7 @@ export class EndpointNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "EndpointNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class EndpointsPerAuthorizationLimitExceededFault
   extends /*@__PURE__*/ S.TaggedError<EndpointsPerAuthorizationLimitExceededFault>()(
     "EndpointsPerAuthorizationLimitExceededFault",
@@ -727,7 +727,7 @@ export class IntegrationNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "IntegrationNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class IntegrationQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<IntegrationQuotaExceededFault>()(
     "IntegrationQuotaExceededFault",
@@ -751,7 +751,7 @@ export class IntegrationSourceNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class IntegrationTargetNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<IntegrationTargetNotFoundFault>()(
     "IntegrationTargetNotFoundFault",
@@ -763,7 +763,7 @@ export class IntegrationTargetNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InvalidAuthenticationProfileRequestFault
   extends /*@__PURE__*/ S.TaggedError<InvalidAuthenticationProfileRequestFault>()(
     "InvalidAuthenticationProfileRequestFault",
@@ -1120,7 +1120,7 @@ export class PartnerNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "PartnerNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class Qev2IdcApplicationAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<Qev2IdcApplicationAlreadyExistsFault>()(
     "Qev2IdcApplicationAlreadyExistsFault",
@@ -1141,7 +1141,7 @@ export class Qev2IdcApplicationNotExistsFault
       /*@__PURE__*/ T.AwsQueryError({ code: "Qev2IdcApplicationNotExists", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RedshiftIdcApplicationAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<RedshiftIdcApplicationAlreadyExistsFault>()(
     "RedshiftIdcApplicationAlreadyExistsFault",
@@ -1165,7 +1165,7 @@ export class RedshiftIdcApplicationNotExistsFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RedshiftIdcApplicationQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<RedshiftIdcApplicationQuotaExceededFault>()(
     "RedshiftIdcApplicationQuotaExceededFault",
@@ -1195,7 +1195,7 @@ export class ReservedNodeAlreadyExistsFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ReservedNodeAlreadyExists", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError, C.withAlreadyExistsError) {}
+  ).pipe(C.withNotFoundError, C.withAlreadyExistsError) {}
 export class ReservedNodeAlreadyMigratedFault
   extends /*@__PURE__*/ S.TaggedError<ReservedNodeAlreadyMigratedFault>()(
     "ReservedNodeAlreadyMigratedFault",
@@ -1213,7 +1213,7 @@ export class ReservedNodeExchangeNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ReservedNodeExchangeNotFond", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReservedNodeNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<ReservedNodeNotFoundFault>()(
     "ReservedNodeNotFoundFault",
@@ -1222,7 +1222,7 @@ export class ReservedNodeNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ReservedNodeNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReservedNodeOfferingNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<ReservedNodeOfferingNotFoundFault>()(
     "ReservedNodeOfferingNotFoundFault",
@@ -1234,7 +1234,7 @@ export class ReservedNodeOfferingNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ReservedNodeQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<ReservedNodeQuotaExceededFault>()(
     "ReservedNodeQuotaExceededFault",
@@ -1252,7 +1252,7 @@ export class ResizeNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ResizeNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<ResourceNotFoundFault>()(
     "ResourceNotFoundFault",
@@ -1261,7 +1261,7 @@ export class ResourceNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundFault", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ScheduledActionAlreadyExistsFault
   extends /*@__PURE__*/ S.TaggedError<ScheduledActionAlreadyExistsFault>()(
     "ScheduledActionAlreadyExistsFault",
@@ -1459,7 +1459,7 @@ export class SNSTopicArnNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SNSTopicArnNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SourceNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<SourceNotFoundFault>()(
     "SourceNotFoundFault",
@@ -1468,7 +1468,7 @@ export class SourceNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SourceNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SubnetAlreadyInUse
   extends /*@__PURE__*/ S.TaggedError<SubnetAlreadyInUse>()(
     "SubnetAlreadyInUse",
@@ -1498,7 +1498,7 @@ export class SubscriptionCategoryNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SubscriptionEventIdNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<SubscriptionEventIdNotFoundFault>()(
     "SubscriptionEventIdNotFoundFault",
@@ -1507,7 +1507,7 @@ export class SubscriptionEventIdNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SubscriptionEventIdNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SubscriptionNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<SubscriptionNotFoundFault>()(
     "SubscriptionNotFoundFault",
@@ -1516,7 +1516,7 @@ export class SubscriptionNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "SubscriptionNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SubscriptionSeverityNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<SubscriptionSeverityNotFoundFault>()(
     "SubscriptionSeverityNotFoundFault",
@@ -1528,7 +1528,7 @@ export class SubscriptionSeverityNotFoundFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TableLimitExceededFault
   extends /*@__PURE__*/ S.TaggedError<TableLimitExceededFault>()(
     "TableLimitExceededFault",
@@ -1588,7 +1588,7 @@ export class UnknownSnapshotCopyRegionFault
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnsupportedOperationFault
   extends /*@__PURE__*/ S.TaggedError<UnsupportedOperationFault>()(
     "UnsupportedOperationFault",
@@ -1624,7 +1624,7 @@ export class UsageLimitNotFoundFault
       /*@__PURE__*/ T.AwsQueryError({ code: "UsageLimitNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export interface AcceptReservedNodeExchangeInputMessage {
   ReservedNodeId?: string | undefined;
   TargetReservedNodeOfferingId?: string | undefined;

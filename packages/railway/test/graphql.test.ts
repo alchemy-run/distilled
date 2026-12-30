@@ -8,7 +8,7 @@ import {
 } from "@distilled.cloud/core/graphql";
 import { Query } from "@distilled.cloud/core/query";
 import {
-  CredentialsFromToken,
+  CredentialsFromApiToken,
   GraphQLFailure,
   GraphQLLive,
   GraphQLPaginationError,
@@ -276,7 +276,7 @@ describe("Railway Query SDK", () => {
     const live = (status: number, body: string) =>
       GraphQLLive.pipe(
         Layer.provideMerge(respond(status, body)),
-        Layer.provideMerge(CredentialsFromToken({ token: Redacted.make("t") })),
+        Layer.provideMerge(CredentialsFromApiToken({ token: Redacted.make("t") })),
       );
     const createProject = Query.fn(() => ({
       id: Railway.projectCreate({ input: { name: "example" } }).id,

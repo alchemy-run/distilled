@@ -560,7 +560,11 @@ describe("fromWorkloadIdentity", () => {
     const result = await run(
       Effect.gen(function* () {
         const c = yield* config;
-        return { subscriptionId: c.subscriptionId, token: yield* c.token(ARM_SCOPE) };
+        return {
+          subscriptionId: c.subscriptionId,
+          tenantId: c.tenantId,
+          token: yield* c.token(ARM_SCOPE),
+        };
       }),
       fromWorkloadIdentity(),
       layer,
@@ -574,6 +578,7 @@ describe("fromWorkloadIdentity", () => {
     );
     expect(Redacted.value(result.token)).toBe(`wi:${ARM_SCOPE}`);
     expect(result.subscriptionId).toBe(SP.subscriptionId);
+    expect(result.tenantId).toBe("tenant-1");
     expect(calls).toHaveLength(1);
     expect(calls[0]!.url.toString()).toBe(LOGIN);
     expect(Object.fromEntries(new URLSearchParams(calls[0]!.body))).toEqual({
@@ -588,12 +593,21 @@ describe("fromWorkloadIdentity", () => {
   test("fromManagedIdentity uses the exchange in a pod the webhook configured", async () => {
     const file = await tokenFile("projected.jwt");
     const { calls, layer } = fakeHttp(workloadRoute);
-    const result = await run(armToken, fromManagedIdentity(), layer, {
-      AZURE_FEDERATED_TOKEN_FILE: file,
-      AZURE_CLIENT_ID: "wi-client",
-      AZURE_TENANT_ID: "tenant-1",
-    });
-    expect(Redacted.value(result)).toBe(`wi:${ARM_SCOPE}`);
+    const result = await run(
+      Effect.gen(function* () {
+        const c = yield* config;
+        return { tenantId: c.tenantId, token: yield* c.token(ARM_SCOPE) };
+      }),
+      fromManagedIdentity(),
+      layer,
+      {
+        AZURE_FEDERATED_TOKEN_FILE: file,
+        AZURE_CLIENT_ID: "wi-client",
+        AZURE_TENANT_ID: "tenant-1",
+      },
+    );
+    expect(Redacted.value(result.token)).toBe(`wi:${ARM_SCOPE}`);
+    expect(result.tenantId).toBe("tenant-1");
     expect(calls.map((c) => c.url.host)).toEqual(["login.microsoftonline.com"]);
   });
 

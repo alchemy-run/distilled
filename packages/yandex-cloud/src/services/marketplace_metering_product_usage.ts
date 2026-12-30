@@ -33,7 +33,7 @@ export interface UsageRecord {
   /** Consumed Marketplace SKU ID, linked to `UsageRecord.product_id`. */
   skuId?: string | undefined;
   /** Quantity of SKU consumed, measured in `sku.usage_unit` units (e.g. bytes). */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Timestamp in UTC for which the usage is being reported. */
   timestamp?: string | undefined;
 }
@@ -100,7 +100,7 @@ function __c0(j: number): any {
         S.Struct({
           uuid: S.optional(S.String),
           skuId: S.optional(S.String),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           timestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsageRecord" });
@@ -124,7 +124,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.String,
+          uuid: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AcceptedUsageRecord" });
     case 4:
@@ -132,8 +132,8 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.String,
-          reason: S.String,
+          uuid: S.String.pipe(S.withDecodingDefaultKey("")),
+          reason: S.String.pipe(S.withDecodingDefaultKey("REASON_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RejectedUsageRecord" });
     case 6:
@@ -141,8 +141,8 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accepted: __S(4, __c0, 4),
-          rejected: __S(6, __c0, 6),
+          accepted: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey([])),
+          rejected: __S(6, __c0, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WriteUsageResponse" });
   }

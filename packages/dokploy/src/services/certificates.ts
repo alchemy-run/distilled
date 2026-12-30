@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -87,7 +87,6 @@ export interface CreateCertificateRequest {
   name: string;
   certificateData: string;
   privateKey: Redacted.Redacted<string>;
-  autoRenew?: boolean | null | undefined;
   organizationId: string;
   serverId?: string | null | undefined;
 }
@@ -262,7 +261,6 @@ function __c1(j: number): any {
           name: S.String,
           certificateData: S.String,
           privateKey: S.String.pipe(T.SensitiveValue({})),
-          autoRenew: S.optional(S.NullOr(S.Boolean)),
           organizationId: S.String,
           serverId: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/certificates.create", code: 200 })),

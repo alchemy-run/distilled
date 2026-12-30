@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -265,6 +265,7 @@ export interface SaveApplicationGiteaProviderRequest {
 export type SaveApplicationGiteaProviderResponse = unknown;
 export type SaveApplicationGithubProviderRequestTriggerType = "push" | "tag";
 export type SaveApplicationGithubProviderRequestWatchPathsList = Array<string>;
+export type SaveApplicationGithubProviderRequestTriggerTagsList = Array<string>;
 export interface SaveApplicationGithubProviderRequest {
   applicationId: string;
   repository: string | null;
@@ -275,6 +276,7 @@ export interface SaveApplicationGithubProviderRequest {
   triggerType: SaveApplicationGithubProviderRequestTriggerType | (string & {});
   enableSubmodules?: boolean | undefined;
   watchPaths?: SaveApplicationGithubProviderRequestWatchPathsList | null | undefined;
+  triggerTags?: SaveApplicationGithubProviderRequestTriggerTagsList | null | undefined;
 }
 export type SaveApplicationGithubProviderResponse = unknown;
 export type SaveApplicationGitlabProviderRequestWatchPathsList = Array<string>;
@@ -344,6 +346,7 @@ export type UpdateApplicationRequestSourceType =
   | "azure-devops"
   | "drop";
 export type UpdateApplicationRequestTriggerType = "push" | "tag";
+export type UpdateApplicationRequestTriggerTagsList = Array<string>;
 export type UpdateApplicationRequestHealthCheckSwarmTestList = Array<string>;
 export interface UpdateApplicationRequestHealthCheckSwarm {
   Test?: UpdateApplicationRequestHealthCheckSwarmTestList | undefined;
@@ -471,6 +474,7 @@ export interface UpdateApplicationRequest {
   previewLimit?: number | null | undefined;
   isPreviewDeploymentsActive?: boolean | null | undefined;
   previewRequireCollaboratorPermissions?: boolean | null | undefined;
+  previewIsolatedVolumes?: boolean | undefined;
   rollbackActive?: boolean | null | undefined;
   buildArgs?: string | null | undefined;
   buildSecrets?: string | null | undefined;
@@ -479,9 +483,6 @@ export interface UpdateApplicationRequest {
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
   shmSize?: string | null | undefined;
-  title?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  subtitle?: string | null | undefined;
   command?: string | null | undefined;
   args?: UpdateApplicationRequestArgsList | null | undefined;
   icon?: string | null | undefined;
@@ -493,6 +494,7 @@ export interface UpdateApplicationRequest {
   branch?: string | null | undefined;
   buildPath?: string | null | undefined;
   triggerType?: UpdateApplicationRequestTriggerType | (string & {}) | null | undefined;
+  triggerTags?: UpdateApplicationRequestTriggerTagsList | null | undefined;
   autoDeploy?: boolean | null | undefined;
   gitlabProjectId?: number | null | undefined;
   gitlabRepository?: string | null | undefined;
@@ -1538,6 +1540,7 @@ function __c24(j: number): any {
           triggerType: S.String,
           enableSubmodules: S.optional(S.Boolean),
           watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
+          triggerTags: S.optional(S.NullOr(__S(544, __c17, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/application.saveGithubProvider", code: 200 })),
       ).annotate({ identifier: "SaveApplicationGithubProviderRequest" });
   }
@@ -1784,6 +1787,7 @@ function __c31(j: number): any {
           previewLimit: S.optional(S.NullOr(S.Number)),
           isPreviewDeploymentsActive: S.optional(S.NullOr(S.Boolean)),
           previewRequireCollaboratorPermissions: S.optional(S.NullOr(S.Boolean)),
+          previewIsolatedVolumes: S.optional(S.Boolean),
           rollbackActive: S.optional(S.NullOr(S.Boolean)),
           buildArgs: S.optional(S.NullOr(S.String)),
           buildSecrets: S.optional(S.NullOr(S.String)),
@@ -1792,9 +1796,6 @@ function __c31(j: number): any {
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
           shmSize: S.optional(S.NullOr(S.String)),
-          title: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          subtitle: S.optional(S.NullOr(S.String)),
           command: S.optional(S.NullOr(S.String)),
           args: S.optional(S.NullOr(__S(544, __c17, 0))),
           icon: S.optional(S.NullOr(S.String)),
@@ -1806,6 +1807,7 @@ function __c31(j: number): any {
           branch: S.optional(S.NullOr(S.String)),
           buildPath: S.optional(S.NullOr(S.String)),
           triggerType: S.optional(S.NullOr(S.String)),
+          triggerTags: S.optional(S.NullOr(__S(544, __c17, 0))),
           autoDeploy: S.optional(S.NullOr(S.Boolean)),
           gitlabProjectId: S.optional(S.NullOr(S.Number)),
           gitlabRepository: S.optional(S.NullOr(S.String)),

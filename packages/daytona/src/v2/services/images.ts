@@ -28,6 +28,30 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Daytona error `CREATE_TTL_OUT_OF_RANGE` (HTTP 400, source `DAYTONA_API`). */
+export class CreateTtlOutOfRange
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CreateTtlOutOfRange>()("CreateTtlOutOfRange", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      max: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.Number)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/code": "CREATE_TTL_OUT_OF_RANGE" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly max?: number | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Daytona error `DELETE_LOCK_TIMEOUT` (HTTP 429, source `DAYTONA_API`). */
 export class DeleteLockTimeout
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -72,6 +96,30 @@ export class DiskNotReady
   declare readonly message: string;
   declare readonly source?: string | null;
   declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Daytona error `FEATURE_NOT_ENABLED` (HTTP 403, source `DAYTONA_API`). */
+export class FeatureNotEnabled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<FeatureNotEnabled>()("FeatureNotEnabled", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      feature: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "FEATURE_NOT_ENABLED" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly feature?: string | null;
   declare readonly body?: ErrorBody | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -220,6 +268,72 @@ export class LimitExceeded
   declare readonly body?: ErrorBody | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
+}
+
+/** Daytona error `MAC_DISK_FULL` (HTTP 409, source `DAYTONA_API`). */
+export class MacDiskFull
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MacDiskFull>()("MacDiskFull", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "MAC_DISK_FULL" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Daytona error `NO_ACTIVE_RESERVATION` (HTTP 409, source `DAYTONA_API`). */
+export class NoActiveReservation
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NoActiveReservation>()("NoActiveReservation", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "NO_ACTIVE_RESERVATION" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Daytona error `NO_FREE_SLOT` (HTTP 409, source `DAYTONA_API`). */
+export class NoFreeSlot
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NoFreeSlot>()("NoFreeSlot", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "NO_FREE_SLOT" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `NOT_SUPPORTED_FOR_CLASS` (HTTP 409, source `DAYTONA_API`). */
@@ -508,6 +622,8 @@ export interface CreateImageRequest {
   context_upload_id?: string | null | undefined;
   /** The CPU architecture: `amd64` or `arm64`. Omit it to use the region default. */
   cpu_arch?: string | null | undefined;
+  /** Seconds the build may wait for a builder, at most the deployment's build queue limit. Defaults to that limit; `-1` uses it too. */
+  create_timeout_seconds?: number | null | undefined;
   /** An inline, self-contained Dockerfile body to build. Local files cannot be used with `COPY` or `ADD`; use `multipart/form-data` to upload a build context. Mutually exclusive with `source`. */
   dockerfile?: string | null | undefined;
   /** The idle-retention window in seconds for an anonymous image: the image is deleted once this long has passed without a sandbox being created from it, and every create from the image restarts the clock. Allowed only without `name`; a named image is permanent, and `idle_expiry_seconds` with `name` is a `400`. Omitted or `-1` uses the maximum, 7 days by default; `1` up to that maximum sets the window. Reusing an anonymous image only extends its retention. Promote it to keep it. `0`, values below `-1`, and values above the maximum answer `400 IDLE_OUT_OF_RANGE`, whose body carries `max`. */
@@ -542,6 +658,27 @@ export interface CreateImageCopyRequest {
   /** The project that owns the source image. */
   source_project_id: string;
 }
+export interface CreateImageDiskSizeRequest {
+  /** The image ID or name */
+  id: string;
+  /** Resolve the path value strictly as an ID, without a name fallback. */
+  id_only?: boolean | undefined;
+  /** The disk size in MiB: other than the image's `disk_mib`. A larger size is at most the largest `sandbox_disk_mib` of the Mac models (`GET /mac-models`); a smaller one is at least 81920. */
+  disk_mib: number;
+}
+/** The state of one prepared size. */
+export type ImageDiskSizeStatus = "preparing" | "ready" | "failed";
+/** A disk size of an image being prepared, or already prepared. */
+export interface ImageDiskSizeOperation {
+  /** The disk size in MiB. */
+  disk_mib: number;
+  /** Why the preparation failed; null unless `status` is `failed`. */
+  error?: string | null | undefined;
+  /** The image ID. */
+  id: string;
+  /** `preparing` while a Mac of the organization prepares the size, `ready` once the size is available in the image's region, or `failed`. */
+  status: ImageDiskSizeStatus;
+}
 export interface CreateSandboxImageRequest {
   /** The sandbox ID */
   sandbox_id: string;
@@ -567,6 +704,17 @@ export interface GetImageRequest {
   /** Resolve the path value strictly as an ID, without a name fallback. */
   id_only?: boolean | undefined;
 }
+/** One prepared disk size of a macOS image. */
+export interface ImageDiskSize {
+  /** The disk size in MiB. */
+  disk_mib: number;
+  /** Why the preparation failed; null unless `status` is `failed`. */
+  error?: string | null | undefined;
+  /** `preparing`, `ready`, or `failed`. */
+  status: ImageDiskSizeStatus;
+}
+/** The disk sizes, larger or smaller than `disk_mib`, prepared for a macOS image with `POST /images/{id}/disk-sizes`, smallest first. When the organization has image disk sizes and the Mac supports them, a create at a size that is `ready` boots without changing the disk; in a region other than the image's, the first boot at a larger size may still expand the disk, and a smaller size may be unavailable (the create returns 400). An empty array for a macOS image with none; null for other images, platform images included. */
+export type ImageDiskSizesList = Array<ImageDiskSize>;
 /** The source platform and resource ID of an imported resource. */
 export interface ImportedFrom {
   /** The resource's ID on the source platform. */
@@ -669,10 +817,12 @@ export type ImageSourceValue =
 export interface Image {
   /** Whether the image has no permanent name. */
   anonymous: boolean;
-  /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
+  /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`, with any global `ARG` default substituted. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
   base_image?: string | null | undefined;
   /** The storage size the image is billed at, in bytes: its own recorded size plus, for an image captured from a sandbox (`origin` is `capture`), the measured data of the captured disk it boots from. A missing part counts as 0, and the sum saturates at the largest 64-bit value. Null when neither part is recorded; `bytes` can still show a size then, summed from the image's layers, which is not billed. This is the size an image is charged at, not whether it is charged: for example, platform images, images that are not `ready`, and images in a region your organization runs are not charged. */
   billed_bytes?: number | null | undefined;
+  /** When a builder started the image's current build attempt; null before, and when the image was moved to a build already under way. */
+  build_started_at?: string | null | undefined;
   /** The image size in bytes, or null until the build completes. */
   bytes?: number | null | undefined;
   /** The sandbox class supported by the image. */
@@ -683,8 +833,10 @@ export interface Image {
   default: boolean;
   /** Whether this platform image is deprecated. A deprecated image is not listed and cannot be used by name, but its ID still resolves. */
   deprecated: boolean;
-  /** The disk size in MiB that a macOS sandbox created from this image gets when the create omits `disk_mib`; a create cannot ask for less. Set for images captured from a macOS sandbox; null for other images. */
+  /** The disk size in MiB that a macOS sandbox created from this image gets when the create omits `disk_mib`. A create can ask for less only at a size listed `ready` in `disk_sizes`, when the organization has image disk sizes. Set for images captured from a macOS sandbox; null for other images. */
   disk_mib?: number | null | undefined;
+  /** The disk sizes, larger or smaller than `disk_mib`, prepared for a macOS image with `POST /images/{id}/disk-sizes`, smallest first. When the organization has image disk sizes and the Mac supports them, a create at a size that is `ready` boots without changing the disk; in a region other than the image's, the first boot at a larger size may still expand the disk, and a smaller size may be unavailable (the create returns 400). An empty array for a macOS image with none; null for other images, platform images included. */
+  disk_sizes?: ImageDiskSizesList | null | undefined;
   /** Build failure reason; null unless `status` is `failed`. */
   error?: string | null | undefined;
   /** When an anonymous image expires, or null for a permanent image. */
@@ -707,6 +859,8 @@ export interface Image {
   origin: string;
   /** Whether the platform publishes this image for every project. A project's own image with the same name takes precedence for that project, and platform images cannot be renamed, converted, or deleted. */
   platform: boolean;
+  /** Seconds the current build attempt waited for a builder; null when `build_started_at` is. */
+  queue_wait_seconds?: number | null | undefined;
   /** The home region. */
   region_id: string;
   /** Every region where the image is available. */
@@ -772,8 +926,8 @@ export interface ImageBuildPage {
   /** Opaque keyset token for the next page; null on the last page. */
   next_cursor?: string | null | undefined;
 }
-/** The build status of an image. */
-export type ImageStatus = "pending" | "building" | "ready" | "failed";
+/** The build status of an image. `queued`: waiting for a builder slot (emitted from a later release). `pending`: handed to the build queue, waiting for a builder. */
+export type ImageStatus = "queued" | "pending" | "building" | "ready" | "failed";
 export type SearchImagesRequestStatusList = Array<ImageStatus | (string & {})>;
 /** The `class` filter of `GET /images/search`. */
 export type ImageSearchClass = "linux" | "windows" | "macos";
@@ -823,16 +977,20 @@ export interface SearchImagesRequest {
   /** Opaque continuation token returned as `next_cursor` by a previous request */
   cursor?: string | undefined;
 }
+/** The disk sizes, larger or smaller than `disk_mib`, prepared for a macOS image with `POST /images/{id}/disk-sizes`, smallest first. When the organization has image disk sizes and the Mac supports them, a create at a size that is `ready` boots without changing the disk; in a region other than the image's, the first boot at a larger size may still expand the disk, and a smaller size may be unavailable (the create returns 400). An empty array for a macOS image with none; null for other images, platform images included. */
+export type ImageListItemDiskSizesList = Array<ImageDiskSize>;
 /** Every region where the image is available. */
 export type ImageListItemRegionIdsList = Array<string>;
 /** An image with its pagination cursor. */
 export interface ImageListItem {
   /** Whether the image has no permanent name. */
   anonymous: boolean;
-  /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
+  /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`, with any global `ARG` default substituted. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
   base_image?: string | null | undefined;
   /** The storage size the image is billed at, in bytes: its own recorded size plus, for an image captured from a sandbox (`origin` is `capture`), the measured data of the captured disk it boots from. A missing part counts as 0, and the sum saturates at the largest 64-bit value. Null when neither part is recorded; `bytes` can still show a size then, summed from the image's layers, which is not billed. This is the size an image is charged at, not whether it is charged: for example, platform images, images that are not `ready`, and images in a region your organization runs are not charged. */
   billed_bytes?: number | null | undefined;
+  /** When a builder started the image's current build attempt; null before, and when the image was moved to a build already under way. */
+  build_started_at?: string | null | undefined;
   /** The image size in bytes, or null until the build completes. */
   bytes?: number | null | undefined;
   /** The sandbox class supported by the image. */
@@ -845,8 +1003,10 @@ export interface ImageListItem {
   default: boolean;
   /** Whether this platform image is deprecated. A deprecated image is not listed and cannot be used by name, but its ID still resolves. */
   deprecated: boolean;
-  /** The disk size in MiB that a macOS sandbox created from this image gets when the create omits `disk_mib`; a create cannot ask for less. Set for images captured from a macOS sandbox; null for other images. */
+  /** The disk size in MiB that a macOS sandbox created from this image gets when the create omits `disk_mib`. A create can ask for less only at a size listed `ready` in `disk_sizes`, when the organization has image disk sizes. Set for images captured from a macOS sandbox; null for other images. */
   disk_mib?: number | null | undefined;
+  /** The disk sizes, larger or smaller than `disk_mib`, prepared for a macOS image with `POST /images/{id}/disk-sizes`, smallest first. When the organization has image disk sizes and the Mac supports them, a create at a size that is `ready` boots without changing the disk; in a region other than the image's, the first boot at a larger size may still expand the disk, and a smaller size may be unavailable (the create returns 400). An empty array for a macOS image with none; null for other images, platform images included. */
+  disk_sizes?: ImageListItemDiskSizesList | null | undefined;
   /** Build failure reason; null unless `status` is `failed`. */
   error?: string | null | undefined;
   /** When an anonymous image expires, or null for a permanent image. */
@@ -869,6 +1029,8 @@ export interface ImageListItem {
   origin: string;
   /** Whether the platform publishes this image for every project. A project's own image with the same name takes precedence for that project, and platform images cannot be renamed, converted, or deleted. */
   platform: boolean;
+  /** Seconds the current build attempt waited for a builder; null when `build_started_at` is. */
+  queue_wait_seconds?: number | null | undefined;
   /** The home region. */
   region_id: string;
   /** Every region where the image is available. */
@@ -954,6 +1116,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -988,6 +1151,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -1125,6 +1289,7 @@ export const createBuildContextUpload: API.OperationMethod<
 
 export type CreateImageError =
   | ImageNameReserved
+  | CreateTtlOutOfRange
   | OrgSuspended
   | ProjectBudgetExceeded
   | ImageNameTaken
@@ -1145,6 +1310,7 @@ export const createImage: API.OperationMethod<
   output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     ImageNameReserved,
+    CreateTtlOutOfRange,
     OrgSuspended,
     ProjectBudgetExceeded,
     ImageNameTaken,
@@ -1171,7 +1337,7 @@ export type CreateImageCopyError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Create a one-time image copy in another project Creates a one-time copy of a named Linux image in another project in this organization, including its files and environment values. The copy has its own ID and storage charges, and later changes or deletions in either project never affect the other image. An Admin can grant an organization key access to copy between eligible projects including restricted projects, while a user needs permission to read the source and write to the destination. */
+/** Create a one-time image copy in another project Creates a one-time copy of a named Linux or macOS image in another project in this organization, with all of the image's contents. The copy has its own ID and storage charges, and later changes or deletions in either project never affect the other image. An Admin can grant an organization key access to copy between eligible projects including restricted projects, while a user needs permission to read the source and write to the destination. */
 export const createImageCopy: API.OperationMethod<
   CreateImageCopyRequest,
   AsyncOperation,
@@ -1197,6 +1363,42 @@ export const createImageCopy: API.OperationMethod<
   span: "CreateImageCopy",
 }));
 
+export type CreateImageDiskSizeError =
+  | FeatureNotEnabled
+  | NoActiveReservation
+  | NoFreeSlot
+  | MacDiskFull
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Create an image disk size Prepares a macOS image at another disk size, so that a sandbox created from the image at that size boots without changing its disk: a larger size skips the disk's growth in the image's region (the first boot in another region may still expand the disk), and a smaller size shrinks the image's disk on a Mac, failing with the smallest size that fits when the image's data does not fit with room to spare, and may be unavailable to a sandbox created in a region other than the image's (the create returns 400). The preparation boots the image once on a Mac reservation of the organization, with no additional reservation charge, and its result counts toward the image's storage. Repeating the request is safe: it returns a size in preparation or ready, prepares a failed size again, and the image's `disk_sizes` reports the progress. */
+export const createImageDiskSize: API.OperationMethod<
+  CreateImageDiskSizeRequest,
+  ImageDiskSizeOperation,
+  CreateImageDiskSizeError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<CreateImageDiskSizeRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<ImageDiskSizeOperation>,
+  errors: [
+    FeatureNotEnabled,
+    NoActiveReservation,
+    NoFreeSlot,
+    MacDiskFull,
+    RateLimited,
+    Overloaded,
+    LimitExceeded,
+    DeleteLockTimeout,
+  ],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateImageDiskSize",
+}));
+
 export type CreateSandboxImageError =
   | IdleOutOfRange
   | ImageNameReserved
@@ -1217,7 +1419,7 @@ export const createSandboxImage: API.OperationMethod<
   CreateSandboxImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateSandboxImageRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateSandboxImageRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     IdleOutOfRange,
@@ -1246,15 +1448,15 @@ export type DeleteImageError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Delete an image Deletion is refused while a sandbox or snapshot depends on the image. */
+/** Delete an image Deletion is refused while a sandbox or snapshot depends on the image, or while a disk size of the image is being prepared. A macOS sandbox that uses the image directly can block deletion even in another region. A sandbox that has its own disk records keeps working after deletion. */
 export const deleteImage: API.OperationMethod<
   DeleteImageRequest,
   DeleteImageResponse,
   DeleteImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteImageRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<DeleteImageResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteImageRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<DeleteImageResponse>,
   errors: [SandboxTransitionInProgress, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1276,8 +1478,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<Image>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<Image>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1299,8 +1501,8 @@ export const getImageBuildLogsUrl: API.OperationMethod<
   GetImageBuildLogsUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<BuildLogsUrl>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<BuildLogsUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1322,8 +1524,8 @@ export const getImageCopy: API.OperationMethod<
   GetImageCopyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetImageCopyRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<ImageCopy>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetImageCopyRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<ImageCopy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1347,8 +1549,8 @@ export const listImageBuilds: API.PaginatedOperationMethod<
   ImageBuild
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListImageBuildsRequest>,
-    output: __S(122, __c15, 2) as any as S.Schema<ImageBuildPage>,
+    input: __S(128, __c16, 0) as any as S.Schema<ListImageBuildsRequest>,
+    output: __S(130, __c16, 2) as any as S.Schema<ImageBuildPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1383,8 +1585,8 @@ export const searchImages: API.PaginatedOperationMethod<
   ImageListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(129, __c16, 1) as any as S.Schema<SearchImagesRequest>,
-    output: __S(132, __c16, 4) as any as S.Schema<ImageSearchPage>,
+    input: __S(137, __c17, 1) as any as S.Schema<SearchImagesRequest>,
+    output: __S(140, __c17, 4) as any as S.Schema<ImageSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -1424,8 +1626,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<Image>,
+  input: __S(144, __c18, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<Image>,
   errors: [
     ImageNameReserved,
     ImageNameTaken,
@@ -1454,7 +1656,7 @@ export const uploadCompleteBuildContext: API.OperationMethod<
   UploadCompleteBuildContextError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
+  input: __S(152, __c19, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
   output: __S(26, __c3, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
@@ -1559,6 +1761,7 @@ function __c4(j: number): any {
         S.Struct({
           context_upload_id: S.optional(S.NullOr(S.String)),
           cpu_arch: S.optional(S.NullOr(S.String)),
+          create_timeout_seconds: S.optional(S.NullOr(S.Number)),
           dockerfile: S.optional(S.NullOr(S.String)),
           idle_expiry_seconds: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
@@ -1602,6 +1805,27 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          id_only: S.optional(S.Boolean.pipe(T.Query())),
+          disk_mib: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/images/{id}/disk-sizes", code: 200 })),
+      ).annotate({ identifier: "CreateImageDiskSizeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          disk_mib: S.Number,
+          error: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ImageDiskSizeOperation" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
           idle_expiry_seconds: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
@@ -1609,7 +1833,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateSandboxImageRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1622,7 +1846,7 @@ function __c8(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteImageResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1635,7 +1859,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1659,20 +1883,30 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ImageBuild" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          disk_mib: S.Number,
+          error: S.optional(S.NullOr(S.String)),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ImageDiskSize" });
+    case 1:
+      return S.Array(__S(96, __c12, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           platform: S.String,
         }),
       ).annotate({ identifier: "ImportedFrom" });
-    case 1:
+    case 3:
       return S.Array(S.String);
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1680,25 +1914,28 @@ function __c12(j: number): any {
           anonymous: S.Boolean,
           base_image: S.optional(S.NullOr(S.String)),
           billed_bytes: S.optional(S.NullOr(S.Number)),
+          build_started_at: S.optional(S.NullOr(S.String)),
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,
           default: S.Boolean,
           deprecated: S.Boolean,
           disk_mib: S.optional(S.NullOr(S.Number)),
+          disk_sizes: S.optional(S.NullOr(__S(97, __c12, 1))),
           error: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(88, __c11, 0)),
-          last_build: S.optional(S.NullOr(__S(80, __c10, 0))),
+          imported_from: S.optional(__S(98, __c12, 2)),
+          last_build: S.optional(S.NullOr(__S(88, __c11, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
+          queue_wait_seconds: S.optional(S.NullOr(S.Number)),
           region_id: S.String,
-          region_ids: __S(89, __c11, 1),
+          region_ids: __S(99, __c12, 3),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1707,7 +1944,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "Image" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1724,7 +1961,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "BuildLogsUrl" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1749,7 +1986,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ImageCopy" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1761,17 +1998,17 @@ function __c15(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/images/{id}/builds", code: 200 })),
       ).annotate({ identifier: "ListImageBuildsRequest" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          image_builds: __S(121, __c15, 1),
+          image_builds: __S(129, __c16, 1),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ImageBuildPage" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1781,9 +2018,9 @@ function __c16(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          class: S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          origin: S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          status: S.optional(__S(136, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          class: S.optional(__S(136, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          origin: S.optional(__S(136, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           sandbox_id: S.optional(S.String.pipe(T.Query())),
           anonymous: S.optional(S.Boolean.pipe(T.Query())),
@@ -1804,6 +2041,7 @@ function __c16(j: number): any {
           anonymous: S.Boolean,
           base_image: S.optional(S.NullOr(S.String)),
           billed_bytes: S.optional(S.NullOr(S.Number)),
+          build_started_at: S.optional(S.NullOr(S.String)),
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,
@@ -1811,19 +2049,21 @@ function __c16(j: number): any {
           default: S.Boolean,
           deprecated: S.Boolean,
           disk_mib: S.optional(S.NullOr(S.Number)),
+          disk_sizes: S.optional(S.NullOr(__S(97, __c12, 1))),
           error: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(88, __c11, 0)),
-          last_build: S.optional(S.NullOr(__S(80, __c10, 0))),
+          imported_from: S.optional(__S(98, __c12, 2)),
+          last_build: S.optional(S.NullOr(__S(88, __c11, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
+          queue_wait_seconds: S.optional(S.NullOr(S.Number)),
           region_id: S.String,
-          region_ids: __S(89, __c11, 1),
+          region_ids: __S(99, __c12, 3),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1831,11 +2071,11 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "ImageListItem" });
     case 3:
-      return S.Array(__S(130, __c16, 2));
+      return S.Array(__S(138, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          images: __S(131, __c16, 3),
+          images: __S(139, __c17, 3),
           next_cursor: S.optional(S.NullOr(S.String)),
           total: S.Number,
           total_relation: S.String,
@@ -1843,7 +2083,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ImageSearchPage" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1855,7 +2095,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

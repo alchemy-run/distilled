@@ -59,7 +59,10 @@ const untilAuthorized = <A, E extends { readonly _tag: string }, R>(
 ) =>
   effect.pipe(
     Effect.retry({
-      while: (e) => e._tag === "SchemaRegistryStorageAccessDenied",
+      while: (e) =>
+        e._tag === "StorageAuthorizationFailure" &&
+        (e as { readonly headers?: Record<string, string> }).headers?.["x-ms-error-code"] ===
+          "AuthorizationPermissionMismatch",
       schedule: Schedule.spaced("15 seconds"),
       times: 24,
     }),

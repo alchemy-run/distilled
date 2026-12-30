@@ -106,7 +106,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -809,7 +809,12 @@ export interface ActivateAuthenticatorMethodRequest {
   methodType: ActivateAuthenticatorMethodRequestMethodType | (string & {});
 }
 /** The type of authenticator method */
-export type AuthenticatorMethodSimpleType = "sms";
+export type AuthenticatorMethodSimpleType =
+  | "sms"
+  | "voice"
+  | "email"
+  | "password"
+  | "security_question";
 export interface LinksSelfAndLifecycle {
   self?: HrefObjectSelfLink | undefined;
   activate?: HrefObjectSelfLink | undefined;
@@ -16821,7 +16826,7 @@ export interface GetUserRiskRequest {
   userId: string;
 }
 /** The risk level associated with the user */
-export type UserRiskLevelExistsRiskLevel = "HIGH";
+export type UserRiskLevelExistsRiskLevel = "HIGH" | "MEDIUM" | "LOW";
 export interface UserRiskLevelExistsLinks {
   self?: HrefObjectSelfLink | undefined;
   user?: HrefObjectSelfLink | undefined;
@@ -19124,11 +19129,16 @@ export type ReplaceAuthenticatorMethodRequestMethodType =
   | "webauthn"
   | "tac";
 /** The type of authenticator method */
-export type AuthenticatorMethodSimpleInputType = "sms";
+export type AuthenticatorMethodSimpleInputType =
+  | "sms"
+  | "voice"
+  | "email"
+  | "password"
+  | "security_question";
 export interface AuthenticatorMethodSimpleInput {
   status?: unknown | undefined;
   /** The type of authenticator method */
-  type: AuthenticatorMethodSimpleInputType;
+  type: AuthenticatorMethodSimpleInputType | (string & {});
   _links?: LinksSelfAndLifecycleInput | undefined;
 }
 /** The type of authenticator method */

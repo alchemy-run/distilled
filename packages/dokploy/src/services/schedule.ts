@@ -71,7 +71,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -86,11 +86,16 @@ export type CreateScheduleRequestScheduleType =
   | "application"
   | "compose"
   | "server"
-  | "dokploy-server";
+  | "dokploy-server"
+  | "postgres"
+  | "mysql"
+  | "mariadb"
+  | "mongo"
+  | "redis"
+  | "libsql";
 export interface CreateScheduleRequest {
   scheduleId?: string | undefined;
   name: string;
-  description?: string | null | undefined;
   cronExpression: string;
   serviceName?: string | null | undefined;
   shellType?: CreateScheduleRequestShellType | (string & {}) | undefined;
@@ -99,6 +104,12 @@ export interface CreateScheduleRequest {
   script?: string | null | undefined;
   applicationId?: string | null | undefined;
   composeId?: string | null | undefined;
+  postgresId?: string | null | undefined;
+  mysqlId?: string | null | undefined;
+  mariadbId?: string | null | undefined;
+  mongoId?: string | null | undefined;
+  redisId?: string | null | undefined;
+  libsqlId?: string | null | undefined;
   serverId?: string | null | undefined;
   enabled?: boolean | undefined;
   timezone?: string | null | undefined;
@@ -117,7 +128,13 @@ export type ListSchedulesRequestScheduleType =
   | "application"
   | "compose"
   | "server"
-  | "dokploy-server";
+  | "dokploy-server"
+  | "postgres"
+  | "mysql"
+  | "mariadb"
+  | "mongo"
+  | "redis"
+  | "libsql";
 export interface ListSchedulesRequest {
   id: string;
   scheduleType: ListSchedulesRequestScheduleType | (string & {});
@@ -132,11 +149,16 @@ export type UpdateScheduleRequestScheduleType =
   | "application"
   | "compose"
   | "server"
-  | "dokploy-server";
+  | "dokploy-server"
+  | "postgres"
+  | "mysql"
+  | "mariadb"
+  | "mongo"
+  | "redis"
+  | "libsql";
 export interface UpdateScheduleRequest {
   scheduleId: string;
   name: string;
-  description?: string | null | undefined;
   cronExpression: string;
   serviceName?: string | null | undefined;
   shellType?: UpdateScheduleRequestShellType | (string & {}) | undefined;
@@ -145,6 +167,12 @@ export interface UpdateScheduleRequest {
   script?: string | null | undefined;
   applicationId?: string | null | undefined;
   composeId?: string | null | undefined;
+  postgresId?: string | null | undefined;
+  mysqlId?: string | null | undefined;
+  mariadbId?: string | null | undefined;
+  mongoId?: string | null | undefined;
+  redisId?: string | null | undefined;
+  libsqlId?: string | null | undefined;
   serverId?: string | null | undefined;
   enabled?: boolean | undefined;
   timezone?: string | null | undefined;
@@ -319,7 +347,6 @@ function __c1(j: number): any {
         S.Struct({
           scheduleId: S.optional(S.String),
           name: S.String,
-          description: S.optional(S.NullOr(S.String)),
           cronExpression: S.String,
           serviceName: S.optional(S.NullOr(S.String)),
           shellType: S.optional(S.String),
@@ -328,6 +355,12 @@ function __c1(j: number): any {
           script: S.optional(S.NullOr(S.String)),
           applicationId: S.optional(S.NullOr(S.String)),
           composeId: S.optional(S.NullOr(S.String)),
+          postgresId: S.optional(S.NullOr(S.String)),
+          mysqlId: S.optional(S.NullOr(S.String)),
+          mariadbId: S.optional(S.NullOr(S.String)),
+          mongoId: S.optional(S.NullOr(S.String)),
+          redisId: S.optional(S.NullOr(S.String)),
+          libsqlId: S.optional(S.NullOr(S.String)),
           serverId: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
           timezone: S.optional(S.NullOr(S.String)),
@@ -392,7 +425,6 @@ function __c7(j: number): any {
         S.Struct({
           scheduleId: S.String,
           name: S.String,
-          description: S.optional(S.NullOr(S.String)),
           cronExpression: S.String,
           serviceName: S.optional(S.NullOr(S.String)),
           shellType: S.optional(S.String),
@@ -401,6 +433,12 @@ function __c7(j: number): any {
           script: S.optional(S.NullOr(S.String)),
           applicationId: S.optional(S.NullOr(S.String)),
           composeId: S.optional(S.NullOr(S.String)),
+          postgresId: S.optional(S.NullOr(S.String)),
+          mysqlId: S.optional(S.NullOr(S.String)),
+          mariadbId: S.optional(S.NullOr(S.String)),
+          mongoId: S.optional(S.NullOr(S.String)),
+          redisId: S.optional(S.NullOr(S.String)),
+          libsqlId: S.optional(S.NullOr(S.String)),
           serverId: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
           timezone: S.optional(S.NullOr(S.String)),

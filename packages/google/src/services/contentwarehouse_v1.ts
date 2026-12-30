@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -214,9 +214,9 @@ export interface GoogleCloudContentwarehouseV1RequestMetadata {
 /** A text segment in the Document.text. The indices may be out of bounds which indicate that the text extends into another document shard for large sharded documents. See ShardInfo.text_offset */
 export interface GoogleCloudDocumentaiV1DocumentTextAnchorTextSegment {
   /** TextSegment start UTF-8 char index in the Document.text. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
   /** TextSegment half open end UTF-8 char index in the Document.text. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
 }
 export type GoogleCloudDocumentaiV1DocumentTextAnchorTextSegmentList =
   Array<GoogleCloudDocumentaiV1DocumentTextAnchorTextSegment>;
@@ -274,11 +274,11 @@ export type GoogleCloudDocumentaiV1DocumentTextChangeList =
 /** For a large document, sharding may be performed to produce several document shards. Each document shard contains this field to detail which shard it is. */
 export interface GoogleCloudDocumentaiV1DocumentShardInfo {
   /** The index of the first character in Document.text in the overall document global text. */
-  textOffset?: string | undefined;
+  textOffset?: bigint | undefined;
   /** Total number of shards. */
-  shardCount?: string | undefined;
+  shardCount?: bigint | undefined;
   /** The 0-based index of this shard. */
-  shardIndex?: string | undefined;
+  shardIndex?: bigint | undefined;
 }
 /** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
 export interface GoogleTypeColor {
@@ -434,7 +434,7 @@ export interface GoogleTypeMoney {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
 }
 /** Parsed and normalized entity value. */
 export interface GoogleCloudDocumentaiV1DocumentEntityNormalizedValue {
@@ -500,7 +500,7 @@ export interface GoogleCloudDocumentaiV1DocumentPageAnchorPageRef {
   /** Optional. Identifies the bounding polygon of a layout element on the page. If `layout_type` is set, the bounding polygon must be exactly the same to the layout element it's referring to. */
   boundingPoly?: GoogleCloudDocumentaiV1BoundingPoly | undefined;
   /** Required. Index into the Document.pages element, for example using `Document.pages` to locate the related page element. This field is skipped when its value is the default `0`. See https://developers.google.com/protocol-buffers/docs/proto3#json. */
-  page?: string | undefined;
+  page?: bigint | undefined;
   /** Optional. Deprecated. Use PageRef.bounding_poly instead. */
   layoutId?: string | undefined;
 }
@@ -2201,12 +2201,13 @@ export interface SearchProjectsLocationsDocumentsRequest extends GoogleCloudCont
   /** Required. The parent, which owns this collection of documents. Format: projects/{project_number}/locations/{location}. */
   parent: string;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 /** Histogram result that matches HistogramQuery specified in searches. */
 export interface GoogleCloudContentwarehouseV1HistogramQueryResult {
   /** Requested histogram expression. */
   histogramQuery?: string | undefined;
   /** A map from the values of the facet associated with distinct values to the number of matching entries with corresponding value. The key format is: * (for string histogram) string values stored in the field. */
-  histogram?: StringMap | undefined;
+  histogram?: LongMap | undefined;
 }
 export type GoogleCloudContentwarehouseV1HistogramQueryResultList =
   Array<GoogleCloudContentwarehouseV1HistogramQueryResult>;
@@ -2226,6 +2227,7 @@ export interface GoogleCloudContentwarehouseV1QAResult {
   /** The calibrated confidence score for this document, in the range [0., 1.]. This represents the confidence level for whether the returned document and snippet answers the user's query. */
   confidenceScore?: number | undefined;
 }
+export type LongList = Array<bigint>;
 /** Document entry with metadata inside SearchDocumentsResponse */
 export interface GoogleCloudContentwarehouseV1SearchDocumentsResponseMatchingDocument {
   /** Document that matches the specified SearchDocumentsRequest. This document only contains indexed metadata information. */
@@ -2235,7 +2237,7 @@ export interface GoogleCloudContentwarehouseV1SearchDocumentsResponseMatchingDoc
   /** Contains snippets of text from the document full raw text that most closely match a search query's keywords, if available. All HTML tags in the original fields are stripped when returned in this field, and matching query keywords are enclosed in HTML bold tags. If the question-answering feature is enabled, this field will instead contain a snippet that answers the user's natural-language query. No HTML bold tags will be present, and highlights in the answer snippet can be found in QAResult.highlights. */
   searchTextSnippet?: string | undefined;
   /** Return the 1-based page indices where those pages have one or more matched tokens. */
-  matchedTokenPageIndices?: StringList | undefined;
+  matchedTokenPageIndices?: LongList | undefined;
 }
 export type GoogleCloudContentwarehouseV1SearchDocumentsResponseMatchingDocumentList =
   Array<GoogleCloudContentwarehouseV1SearchDocumentsResponseMatchingDocument>;
@@ -2327,8 +2329,8 @@ export const createProjectsLocationsDocumentSchemas: API.OperationMethod<
   CreateProjectsLocationsDocumentSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<CreateProjectsLocationsDocumentSchemasRequest>,
-  output: __S(1702, __c53, 6) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentSchema>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateProjectsLocationsDocumentSchemasRequest>,
+  output: __S(1670, __c52, 6) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentSchema>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2353,11 +2355,11 @@ export const createProjectsLocationsDocumentsDocumentLinks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1729,
-    __c54,
+    1697,
+    __c53,
     1,
   ) as any as S.Schema<CreateProjectsLocationsDocumentsDocumentLinksRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentLink>,
+  output: __S(1729, __c54, 1) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentLink>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2381,8 +2383,8 @@ export const createProjectsLocationsRuleSets: API.OperationMethod<
   CreateProjectsLocationsRuleSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CreateProjectsLocationsRuleSetsRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<GoogleCloudContentwarehouseV1RuleSet>,
+  input: __S(1760, __c55, 0) as any as S.Schema<CreateProjectsLocationsRuleSetsRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<GoogleCloudContentwarehouseV1RuleSet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2406,8 +2408,8 @@ export const createProjectsLocationsSynonymSets: API.OperationMethod<
   CreateProjectsLocationsSynonymSetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<CreateProjectsLocationsSynonymSetsRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<GoogleCloudContentwarehouseV1SynonymSet>,
+  input: __S(1824, __c57, 0) as any as S.Schema<CreateProjectsLocationsSynonymSetsRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<GoogleCloudContentwarehouseV1SynonymSet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2432,7 +2434,7 @@ export const deleteProjectsLocationsDocuments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteProjectsLocationsDocumentsRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2457,7 +2459,7 @@ export const deleteProjectsLocationsDocumentSchemas: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectsLocationsDocumentSchemasRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2482,7 +2484,7 @@ export const deleteProjectsLocationsDocumentsDocumentLinks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectsLocationsDocumentsDocumentLinksRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2507,7 +2509,7 @@ export const deleteProjectsLocationsDocumentsReferenceId: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteProjectsLocationsDocumentsReferenceIdRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2532,7 +2534,7 @@ export const deleteProjectsLocationsRuleSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<DeleteProjectsLocationsRuleSetsRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2557,7 +2559,7 @@ export const deleteProjectsLocationsSynonymSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteProjectsLocationsSynonymSetsRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2652,7 +2654,7 @@ export const getProjectsLocationsDocumentSchemas: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetProjectsLocationsDocumentSchemasRequest>,
-  output: __S(1702, __c53, 6) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentSchema>,
+  output: __S(1670, __c52, 6) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentSchema>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2716,7 +2718,7 @@ export const getProjectsLocationsRuleSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetProjectsLocationsRuleSetsRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<GoogleCloudContentwarehouseV1RuleSet>,
+  output: __S(1792, __c56, 0) as any as S.Schema<GoogleCloudContentwarehouseV1RuleSet>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2738,7 +2740,7 @@ export const getProjectsLocationsSynonymSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetProjectsLocationsSynonymSetsRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<GoogleCloudContentwarehouseV1SynonymSet>,
+  output: __S(1858, __c58, 2) as any as S.Schema<GoogleCloudContentwarehouseV1SynonymSet>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2995,7 +2997,7 @@ export const patchProjectsLocationsDocumentSchemas: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(865, __c27, 1) as any as S.Schema<PatchProjectsLocationsDocumentSchemasRequest>,
-  output: __S(1702, __c53, 6) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentSchema>,
+  output: __S(1670, __c52, 6) as any as S.Schema<GoogleCloudContentwarehouseV1DocumentSchema>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3049,7 +3051,7 @@ export const patchProjectsLocationsRuleSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(929, __c29, 1) as any as S.Schema<PatchProjectsLocationsRuleSetsRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<GoogleCloudContentwarehouseV1RuleSet>,
+  output: __S(1792, __c56, 0) as any as S.Schema<GoogleCloudContentwarehouseV1RuleSet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3074,7 +3076,7 @@ export const patchProjectsLocationsSynonymSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<PatchProjectsLocationsSynonymSetsRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<GoogleCloudContentwarehouseV1SynonymSet>,
+  output: __S(1858, __c58, 2) as any as S.Schema<GoogleCloudContentwarehouseV1SynonymSet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3124,9 +3126,9 @@ export const searchProjectsLocationsDocuments: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1038, __c32, 14) as any as S.Schema<SearchProjectsLocationsDocumentsRequest>,
   output: __S(
-    1046,
+    1048,
     __c32,
-    22,
+    24,
   ) as any as S.Schema<GoogleCloudContentwarehouseV1SearchDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
@@ -3571,7 +3573,7 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1761, __c55, 1));
+      return S.Array(__S(1729, __c54, 1));
   }
 }
 function __c20(j: number): any {
@@ -3619,7 +3621,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDocumentSchemasRequest" });
     case 1:
-      return S.Array(__S(1702, __c53, 6));
+      return S.Array(__S(1670, __c52, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3647,7 +3649,7 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRuleSetsRequest" });
     case 1:
-      return S.Array(__S(1824, __c57, 0));
+      return S.Array(__S(1792, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3675,7 +3677,7 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSynonymSetsRequest" });
     case 1:
-      return S.Array(__S(1890, __c59, 2));
+      return S.Array(__S(1858, __c58, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3773,7 +3775,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          documentSchema: S.optional(__S(1702, __c53, 6)),
+          documentSchema: S.optional(__S(1670, __c52, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1UpdateDocumentSchemaRequest" });
     case 1:
@@ -3819,7 +3821,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ruleSet: S.optional(__S(1824, __c57, 0)),
+          ruleSet: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1UpdateRuleSetRequest" });
     case 1:
@@ -3845,7 +3847,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1890, __c59, 2),
+          __S(1858, __c58, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4065,52 +4067,56 @@ function __c32(j: number): any {
         ),
       ).annotate({ identifier: "SearchProjectsLocationsDocumentsRequest" });
     case 15:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           histogramQuery: S.optional(S.String),
-          histogram: S.optional(__S(1600, __c50, 0)),
+          histogram: S.optional(__S(1039, __c32, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1HistogramQueryResult" });
-    case 16:
-      return S.Array(__S(1039, __c32, 15));
     case 17:
+      return S.Array(__S(1040, __c32, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           endIndex: S.optional(S.Number),
           startIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1QAResultHighlight" });
-    case 18:
-      return S.Array(__S(1041, __c32, 17));
     case 19:
-      return S.suspend(() =>
-        S.Struct({
-          highlights: S.optional(__S(1042, __c32, 18)),
-          confidenceScore: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudContentwarehouseV1QAResult" });
+      return S.Array(__S(1042, __c32, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
+          highlights: S.optional(__S(1043, __c32, 19)),
+          confidenceScore: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudContentwarehouseV1QAResult" });
+    case 21:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
           document: S.optional(__S(1355, __c42, 11)),
-          qaResult: S.optional(__S(1043, __c32, 19)),
+          qaResult: S.optional(__S(1044, __c32, 20)),
           searchTextSnippet: S.optional(S.String),
-          matchedTokenPageIndices: S.optional(__S(1440, __c45, 0)),
+          matchedTokenPageIndices: S.optional(__S(1045, __c32, 21)),
         }),
       ).annotate({
         identifier: "GoogleCloudContentwarehouseV1SearchDocumentsResponseMatchingDocument",
       });
-    case 21:
-      return S.Array(__S(1044, __c32, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(1046, __c32, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           totalSize: S.optional(S.Number),
           metadata: S.optional(__S(1184, __c37, 0)),
-          histogramQueryResults: S.optional(__S(1040, __c32, 16)),
+          histogramQueryResults: S.optional(__S(1041, __c32, 17)),
           questionAnswer: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          matchingDocuments: S.optional(__S(1045, __c32, 21)),
+          matchingDocuments: S.optional(__S(1047, __c32, 23)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1SearchDocumentsResponse" });
   }
@@ -4246,8 +4252,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startIndex: S.optional(S.String),
-          endIndex: S.optional(S.String),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDocumentaiV1DocumentTextAnchorTextSegment" });
     case 1:
@@ -4293,9 +4299,9 @@ function __c39(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          textOffset: S.optional(S.String),
-          shardCount: S.optional(S.String),
-          shardIndex: S.optional(S.String),
+          textOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shardIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDocumentaiV1DocumentShardInfo" });
     case 10:
@@ -4418,7 +4424,7 @@ function __c39(j: number): any {
         S.Struct({
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleTypeMoney" });
     case 25:
@@ -4465,7 +4471,7 @@ function __c39(j: number): any {
           layoutType: S.optional(S.String),
           confidence: S.optional(S.Number),
           boundingPoly: S.optional(__S(1278, __c39, 30)),
-          page: S.optional(S.String),
+          page: S.optional(S.BigInt.pipe(T.BigIntString())),
           layoutId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDocumentaiV1DocumentPageAnchorPageRef" });
@@ -5024,14 +5030,14 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customizedEntitiesPropertiesConversions: S.optional(__S(1600, __c50, 0)),
+          customizedEntitiesPropertiesConversions: S.optional(__S(1568, __c49, 0)),
           enableEntitiesConversions: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1CloudAIDocumentOption" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rule: S.optional(__S(1577, __c49, 9)),
+          rule: S.optional(__S(1578, __c49, 10)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1InvalidRule" });
@@ -5040,9 +5046,9 @@ function __c44(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          matchedRules: S.optional(__S(1578, __c49, 10)),
+          matchedRules: S.optional(__S(1579, __c49, 11)),
           invalidRules: S.optional(__S(1410, __c44, 2)),
-          triggeredRules: S.optional(__S(1578, __c49, 10)),
+          triggeredRules: S.optional(__S(1579, __c49, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1RuleEvaluatorOutput" });
     case 4:
@@ -5058,7 +5064,7 @@ function __c44(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rule: S.optional(__S(1577, __c49, 9)),
+          rule: S.optional(__S(1578, __c49, 10)),
           actionOutputs: S.optional(__S(1413, __c44, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1RuleActionsPair" });
@@ -5160,91 +5166,87 @@ function __c48(j: number): any {
 function __c49(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           topicId: S.optional(S.String),
           messages: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1PublishAction" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           operationType: S.optional(S.String),
           policy: S.optional(__S(1543, __c48, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1AccessControlAction" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           folder: S.optional(S.String),
           condition: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1RemoveFromFolderAction" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(1600, __c50, 0)),
+          entries: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1DataUpdateAction" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           folders: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1AddToFolderAction" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(1600, __c50, 0)),
+          conditions: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1DataValidationAction" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           enableHardDelete: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1DeleteDocumentAction" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          publishToPubSub: S.optional(__S(1568, __c49, 0)),
-          accessControl: S.optional(__S(1569, __c49, 1)),
+          publishToPubSub: S.optional(__S(1569, __c49, 1)),
+          accessControl: S.optional(__S(1570, __c49, 2)),
           actionId: S.optional(S.String),
-          removeFromFolderAction: S.optional(__S(1570, __c49, 2)),
-          dataUpdate: S.optional(__S(1571, __c49, 3)),
-          addToFolder: S.optional(__S(1572, __c49, 4)),
-          dataValidation: S.optional(__S(1573, __c49, 5)),
-          deleteDocumentAction: S.optional(__S(1574, __c49, 6)),
+          removeFromFolderAction: S.optional(__S(1571, __c49, 3)),
+          dataUpdate: S.optional(__S(1572, __c49, 4)),
+          addToFolder: S.optional(__S(1573, __c49, 5)),
+          dataValidation: S.optional(__S(1574, __c49, 6)),
+          deleteDocumentAction: S.optional(__S(1575, __c49, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1Action" });
-    case 8:
-      return S.Array(__S(1575, __c49, 7));
     case 9:
+      return S.Array(__S(1576, __c49, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(S.String),
           ruleId: S.optional(S.String),
           triggerType: S.optional(S.String),
           description: S.optional(S.String),
-          actions: S.optional(__S(1576, __c49, 8)),
+          actions: S.optional(__S(1577, __c49, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1Rule" });
-    case 10:
-      return S.Array(__S(1577, __c49, 9));
+    case 11:
+      return S.Array(__S(1578, __c49, 10));
   }
 }
 function __c50(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1702, __c53, 6),
+          __S(1670, __c52, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5259,7 +5261,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDocumentSchemasRequest" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -5267,7 +5269,7 @@ function __c52(j: number): any {
       });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5279,7 +5281,7 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          propertyDefinitions: S.optional(S.suspend(() => __S(1701, __c53, 5))),
+          propertyDefinitions: S.optional(S.suspend(() => __S(1669, __c52, 5))),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1PropertyTypeOptions" });
     case 2:
@@ -5290,31 +5292,31 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1PropertyDefinitionSchemaSource" });
     case 3:
-      return S.Array(__S(1698, __c53, 2));
+      return S.Array(__S(1666, __c52, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          floatTypeOptions: S.optional(__S(1664, __c52, 0)),
-          integerTypeOptions: S.optional(__S(1664, __c52, 0)),
+          floatTypeOptions: S.optional(__S(1632, __c51, 0)),
+          integerTypeOptions: S.optional(__S(1632, __c51, 0)),
           isFilterable: S.optional(S.Boolean),
           displayName: S.optional(S.String),
           isMetadata: S.optional(S.Boolean),
-          mapTypeOptions: S.optional(__S(1664, __c52, 0)),
+          mapTypeOptions: S.optional(__S(1632, __c51, 0)),
           isRepeatable: S.optional(S.Boolean),
-          dateTimeTypeOptions: S.optional(__S(1664, __c52, 0)),
+          dateTimeTypeOptions: S.optional(__S(1632, __c51, 0)),
           name: S.optional(S.String),
-          enumTypeOptions: S.optional(__S(1696, __c53, 0)),
+          enumTypeOptions: S.optional(__S(1664, __c52, 0)),
           isRequired: S.optional(S.Boolean),
           retrievalImportance: S.optional(S.String),
-          timestampTypeOptions: S.optional(__S(1664, __c52, 0)),
+          timestampTypeOptions: S.optional(__S(1632, __c51, 0)),
           isSearchable: S.optional(S.Boolean),
-          propertyTypeOptions: S.optional(__S(1697, __c53, 1)),
-          textTypeOptions: S.optional(__S(1664, __c52, 0)),
-          schemaSources: S.optional(__S(1699, __c53, 3)),
+          propertyTypeOptions: S.optional(__S(1665, __c52, 1)),
+          textTypeOptions: S.optional(__S(1632, __c51, 0)),
+          schemaSources: S.optional(__S(1667, __c52, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1PropertyDefinition" });
     case 5:
-      return S.Array(__S(1700, __c53, 4));
+      return S.Array(__S(1668, __c52, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5322,26 +5324,26 @@ function __c53(j: number): any {
           updateTime: S.optional(S.String),
           description: S.optional(S.String),
           createTime: S.optional(S.String),
-          propertyDefinitions: S.optional(__S(1701, __c53, 5)),
+          propertyDefinitions: S.optional(__S(1669, __c52, 5)),
           displayName: S.optional(S.String),
           documentIsFolder: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1DocumentSchema" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          documentLink: S.optional(__S(1761, __c55, 1)),
+          documentLink: S.optional(__S(1729, __c54, 1)),
           requestMetadata: S.optional(__S(1504, __c47, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1CreateDocumentLinkRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1728, __c54, 0),
+          __S(1696, __c53, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5356,7 +5358,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDocumentsDocumentLinksRequest" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5375,10 +5377,10 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          targetDocumentReference: S.optional(__S(1760, __c55, 0)),
+          targetDocumentReference: S.optional(__S(1728, __c54, 0)),
           createTime: S.optional(S.String),
           description: S.optional(S.String),
-          sourceDocumentReference: S.optional(__S(1760, __c55, 0)),
+          sourceDocumentReference: S.optional(__S(1728, __c54, 0)),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
           state: S.optional(S.String),
@@ -5386,12 +5388,12 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1DocumentLink" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1824, __c57, 0),
+          __S(1792, __c56, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5406,25 +5408,25 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsRuleSetsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           source: S.optional(S.String),
-          rules: S.optional(__S(1578, __c49, 10)),
+          rules: S.optional(__S(1579, __c49, 11)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1RuleSet" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1890, __c59, 2),
+          __S(1858, __c58, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5439,7 +5441,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSynonymSetsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5448,11 +5450,11 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudContentwarehouseV1SynonymSetSynonym" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          synonyms: S.optional(__S(1889, __c59, 1)),
+          synonyms: S.optional(__S(1857, __c58, 1)),
           context: S.optional(S.String),
           name: S.optional(S.String),
         }),

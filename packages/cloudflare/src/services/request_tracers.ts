@@ -80,7 +80,7 @@ export interface CreateTraceRequestContext {
   threatScore?: number | undefined;
 }
 /** Cookies added to tracing request */
-export type CreateTraceRequestCookies = { [key: string]: string | undefined };
+export type CreateTraceRequestCookies = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Headers added to tracing request */
 export type CreateTraceRequestHeaders = { [key: string]: string | undefined };
 export interface CreateTraceRequest {
@@ -138,8 +138,8 @@ export const createTrace: API.OperationMethod<
   CreateTraceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c0, 4) as any as S.Schema<CreateTraceRequest>,
-  output: __S(7, __c0, 7) as any as S.Schema<CreateTraceResponse>,
+  input: __S(5, __c0, 5) as any as S.Schema<CreateTraceRequest>,
+  output: __S(8, __c0, 8) as any as S.Schema<CreateTraceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -184,15 +184,17 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "CreateTraceRequestContext" });
     case 3:
-      return S.Record(S.String, S.String);
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
     case 4:
+      return S.Record(S.String, S.String);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           body: S.optional(__S(0, __c0, 0)),
           context: S.optional(__S(2, __c0, 2)),
           cookies: S.optional(__S(3, __c0, 3)),
-          headers: S.optional(__S(3, __c0, 3)),
+          headers: S.optional(__S(4, __c0, 4)),
           method: S.String,
           protocol: S.optional(S.String),
           skipResponse: S.optional(S.Boolean.pipe(T.Body("skip_response"))),
@@ -207,7 +209,7 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTraceRequest" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
@@ -218,17 +220,17 @@ function __c0(j: number): any {
           matched: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.NullOr(S.String)),
           stepName: S.optional(S.NullOr(S.String).pipe(T.Body("step_name"))),
-          trace: S.optional(S.NullOr(S.suspend(() => __S(6, __c0, 6)))),
+          trace: S.optional(S.NullOr(S.suspend(() => __S(7, __c0, 7)))),
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RequestTracerTraceItem" });
-    case 6:
-      return S.Array(__S(5, __c0, 5));
     case 7:
+      return S.Array(__S(6, __c0, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
-          trace: S.optional(S.NullOr(__S(6, __c0, 6))),
+          trace: S.optional(S.NullOr(__S(7, __c0, 7))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTraceResponse" });
   }

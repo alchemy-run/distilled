@@ -35,7 +35,7 @@ export interface CreateScheduledChangeRequest {
   record_id: string;
   /** The type of record to modify. Currently only "FeatureFlag" is supported. * `FeatureFlag` - feature flag */
   model_name: ScheduledChangeAllowedModelsEnum | (string & {});
-  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). */
+  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). For a flag with encrypted payloads, responses show each payload as a redacted placeholder unless the request uses a personal API key. Send the placeholder back to keep a payload unchanged. */
   payload: unknown;
   /** ISO 8601 datetime when the change should be applied (e.g. '2025-06-01T14:00:00Z'). */
   scheduled_at: string;
@@ -98,7 +98,7 @@ export interface ScheduledChange {
   record_id: string;
   /** The type of record to modify. Currently only "FeatureFlag" is supported. * `FeatureFlag` - feature flag */
   model_name: ScheduledChangeAllowedModelsEnum;
-  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). */
+  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). For a flag with encrypted payloads, responses show each payload as a redacted placeholder unless the request uses a personal API key. Send the placeholder back to keep a payload unchanged. */
   payload: unknown;
   /** ISO 8601 datetime when the change should be applied (e.g. '2025-06-01T14:00:00Z'). */
   scheduled_at: string;
@@ -163,7 +163,7 @@ export interface UpdateScheduledChangeRequest {
   record_id: string;
   /** The type of record to modify. Currently only "FeatureFlag" is supported. * `FeatureFlag` - feature flag */
   model_name: ScheduledChangeAllowedModelsEnum | (string & {});
-  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). */
+  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). For a flag with encrypted payloads, responses show each payload as a redacted placeholder unless the request uses a personal API key. Send the placeholder back to keep a payload unchanged. */
   payload: unknown;
   /** ISO 8601 datetime when the change should be applied (e.g. '2025-06-01T14:00:00Z'). */
   scheduled_at: string;
@@ -184,7 +184,7 @@ export interface UpdateScheduledChangesPartialRequest {
   record_id?: string | undefined;
   /** The type of record to modify. Currently only "FeatureFlag" is supported. * `FeatureFlag` - feature flag */
   model_name?: ScheduledChangeAllowedModelsEnum | (string & {}) | undefined;
-  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). */
+  /** The change to apply. Must include an 'operation' key and a 'value' key. Supported operations: 'update_status' (value: true/false to enable/disable the flag), 'add_release_condition' (value: object with 'groups', 'payloads', and 'multivariate' keys), 'update_variants' (value: object with 'variants' and 'payloads' keys). For a flag with encrypted payloads, responses show each payload as a redacted placeholder unless the request uses a personal API key. Send the placeholder back to keep a payload unchanged. */
   payload?: unknown | undefined;
   /** ISO 8601 datetime when the change should be applied (e.g. '2025-06-01T14:00:00Z'). */
   scheduled_at?: string | undefined;

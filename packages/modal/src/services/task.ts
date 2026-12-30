@@ -40,12 +40,15 @@ export type TaskStatsList = Array<TaskStats>;
 export interface ListTaskResponse {
   tasks: TaskStatsList;
 }
+export type StringList = Array<string>;
 export interface TaskClusterHelloRequest {
   taskId?: string | undefined;
   containerIp?: string | undefined;
   imexHostIp?: string | undefined;
+  /** IPv4 addresses of the RDMA interfaces that this task gets */
+  rdmaIps?: StringList | undefined;
 }
-export type StringList = Array<string>;
+export type IntegerList = Array<number>;
 export interface TaskClusterHelloResponse {
   clusterId: string;
   clusterRank: number;
@@ -56,6 +59,10 @@ export interface TaskClusterHelloResponse {
   imexPeerIps: StringList;
   /** GPU-memory-fabric labels, ordered by cluster rank */
   fabricIds: StringList;
+  /** The rdma_ips of all ranks in no particular order. Empty unless every rank sent some. */
+  rdmaIps: StringList;
+  /** The rank that each of the rdma_ips belongs to */
+  rdmaIpRanks: IntegerList;
 }
 export interface TaskCurrentInputsRequest {}
 export interface TaskCurrentInputsResponse {
@@ -206,7 +213,7 @@ export const taskClusterHello: API.OperationMethod<
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<TaskClusterHelloRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<TaskClusterHelloResponse>,
+  output: __S(6, __c1, 2) as any as S.Schema<TaskClusterHelloResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -321,11 +328,14 @@ function __c1(j: number): any {
           taskId: S.optional(S.String),
           containerIp: S.optional(S.String),
           imexHostIp: S.optional(S.String),
+          rdmaIps: S.optional(__S(8, __c2, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/TaskClusterHello", code: 200 }),
         ),
       ).annotate({ identifier: "TaskClusterHelloRequest" });
     case 1:
+      return S.Array(S.Number);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String,
@@ -334,6 +344,8 @@ function __c1(j: number): any {
           containerIpv4Ips: __S(8, __c2, 0),
           imexPeerIps: __S(8, __c2, 0),
           fabricIds: __S(8, __c2, 0),
+          rdmaIps: __S(8, __c2, 0),
+          rdmaIpRanks: __S(5, __c1, 1),
         }),
       ).annotate({ identifier: "TaskClusterHelloResponse" });
   }

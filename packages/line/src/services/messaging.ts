@@ -94,7 +94,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(4, __c0, 4)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -928,8 +928,12 @@ export interface CreateCouponRequest {
   couponCode?: string | undefined;
   /** Detailed description of the coupon. Displayed to users. */
   description?: string | undefined;
-  /** Coupon expiration time (epoch seconds). Coupon cannot be used after this time. */
-  endTimestamp: number;
+  /** End time for coupon acquisition and usage (epoch seconds). Users can acquire and use the coupon until this time. Do not specify with acquireEndTimestamp or expirationDay. */
+  endTimestamp?: number | undefined;
+  /** End time for coupon acquisition (epoch seconds). Acquisition has no end time when this field is omitted. Specify with expirationDay, and do not specify with endTimestamp. */
+  acquireEndTimestamp?: number | undefined;
+  /** Number of days a ticket remains usable after acquisition. The ticket expires at the end of the day this many days after it is acquired. */
+  expirationDay?: number | undefined;
   /** URL of the main image representing the coupon. Displayed in the coupon list. */
   imageUrl?: string | undefined;
   /** Maximum number of times a single coupon ticket can be used. Use -1 to indicate no limit. */
@@ -1207,8 +1211,12 @@ export interface CouponResponse {
   couponCode?: string | undefined;
   /** Detailed description of the coupon. Displayed to users. */
   description?: string | undefined;
-  /** Coupon expiration time (epoch seconds). Coupon cannot be used after this time. */
+  /** End time for coupon usage (epoch seconds). Contains the endTimestamp specified at creation, or a future timestamp when endTimestamp was omitted. */
   endTimestamp?: number | undefined;
+  /** End time for coupon acquisition (epoch seconds). Null when acquisition has no end time. */
+  acquireEndTimestamp?: number | null | undefined;
+  /** Number of days a ticket remains usable after acquisition. Null when the coupon does not expire based on the ticket acquisition date. */
+  expirationDay?: number | null | undefined;
   /** URL of the main image representing the coupon. Displayed in the coupon list. */
   imageUrl?: string | undefined;
   /** Maximum number of coupons that can be issued in total. */
@@ -3769,6 +3777,8 @@ function __c8(j: number): any {
           couponCode: S.optional(S.String),
           description: S.optional(S.String),
           endTimestamp: S.optional(S.Number),
+          acquireEndTimestamp: S.optional(S.NullOr(S.Number)),
+          expirationDay: S.optional(S.NullOr(S.Number)),
           imageUrl: S.optional(S.String),
           maxAcquireCount: S.optional(S.Number),
           maxUseCountPerTicket: S.optional(S.Number),
@@ -4900,7 +4910,9 @@ function __c88(j: number): any {
           barcodeImageUrl: S.optional(S.String),
           couponCode: S.optional(S.String),
           description: S.optional(S.String),
-          endTimestamp: S.Number,
+          endTimestamp: S.optional(S.Number),
+          acquireEndTimestamp: S.optional(S.Number),
+          expirationDay: S.optional(S.Number),
           imageUrl: S.optional(S.String),
           maxUseCountPerTicket: S.Number,
           startTimestamp: S.Number,

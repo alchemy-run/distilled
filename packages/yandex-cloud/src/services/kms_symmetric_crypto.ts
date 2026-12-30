@@ -212,9 +212,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
-          plaintext: S.String.pipe(T.SensitiveValue({})),
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          plaintext: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DecryptSymmetricCryptoResponse" });
   }
@@ -242,11 +242,11 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
-          sourceKeyId: S.String,
-          sourceVersionId: S.String,
-          ciphertext: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          sourceKeyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          sourceVersionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          ciphertext: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "EncryptReResponse" });
   }
@@ -272,9 +272,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
-          ciphertext: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          ciphertext: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "EncryptSymmetricCryptoResponse" });
   }
@@ -301,10 +301,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
-          dataKeyPlaintext: S.String,
-          dataKeyCiphertext: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          dataKeyPlaintext: S.String.pipe(S.withDecodingDefaultKey("")),
+          dataKeyCiphertext: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GenerateDataKeyResponse" });
   }

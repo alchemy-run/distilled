@@ -54,12 +54,8 @@ export class Credentials
   >()("AnthropicCredentials") {}
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
-  apiKey: /*@__PURE__*/ EffectConfig.Redacted("ANTHROPIC_API_KEY").pipe(
-    /*@__PURE__*/ EffectConfig.option,
-  ),
-  authToken: /*@__PURE__*/ EffectConfig.Redacted("ANTHROPIC_AUTH_TOKEN").pipe(
-    /*@__PURE__*/ EffectConfig.option,
-  ),
+  apiKey: /*@__PURE__*/ EffectConfig.Redacted("ANTHROPIC_API_KEY").pipe(EffectConfig.option),
+  authToken: /*@__PURE__*/ EffectConfig.Redacted("ANTHROPIC_AUTH_TOKEN").pipe(EffectConfig.option),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("ANTHROPIC_BASE_URL").pipe(
     /*@__PURE__*/ EffectConfig.withDefault(DEFAULT_API_BASE_URL),
   ),

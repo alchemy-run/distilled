@@ -119,7 +119,7 @@ export interface GetExtensionResponse {
   /** ID of the OpenSearch cluster the extension belongs to. */
   clusterId: string;
   /** Extension version */
-  version: string;
+  version: bigint;
   /** Flag is extension active now */
   active: boolean;
   /** Extension type */
@@ -129,7 +129,7 @@ export interface ListExtensionsRequest {
   /** Required. ID of the cluster to list extensions in. */
   clusterId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListBackups requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListBackups request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -141,7 +141,7 @@ export interface Extension {
   /** ID of the OpenSearch cluster the extension belongs to. */
   clusterId: string;
   /** Extension version */
-  version: string;
+  version: bigint;
   /** Flag is extension active now */
   active: boolean;
   /** Extension type */
@@ -316,20 +316,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -378,12 +378,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          id: S.String,
-          clusterId: S.String,
-          version: S.String,
-          active: S.Boolean,
-          type: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          active: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          type: S.String.pipe(S.withDecodingDefaultKey("EXTENSION_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetExtensionResponse" });
   }
@@ -394,7 +394,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -410,8 +410,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          extensions: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          extensions: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExtensionsResponse" });
   }

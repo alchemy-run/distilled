@@ -40,6 +40,8 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   repoCompareContributors: "listCompareContributors",
   repoRawFile: "getRepoRawFile",
   repoTree: "getRepoTree",
+  // durable-sessions
+  localTurnConnectionTools: "callLocalTurnConnectionTools",
   // environments
   projectEnvironmentRunnerBind: "bindProjectEnvironmentRunner",
   projectEnvironmentRunnerUnbind: "unbindProjectEnvironmentRunner",
@@ -55,6 +57,15 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   repoGitMetaGet: "getGitMeta",
   repoGitMetaListTargets: "listGitMetaTargets",
   repoGitMetaWrite: "writeGitMeta",
+  // live-sessions
+  liveSessionConsoleDecision: "proposeLiveSessionConsoleDecision",
+  liveSessionConsoleEnd: "endLiveSessionConsole",
+  liveSessionConsolePrompt: "sendLiveSessionConsolePrompt",
+  liveSessionHostCommandsClaim: "claimLiveSessionHostCommands",
+  liveSessionHostEvents: "appendLiveSessionHostEvents",
+  liveSessionHostPermissionResolve: "resolveLiveSessionHostPermission",
+  liveSessionHostPermissions: "openLiveSessionHostPermission",
+  liveSessionHostStateReport: "reportLiveSessionHostState",
   // overview
   repoOverviewAgentActivity: "getOverviewAgentActivity",
   repoOverviewBranchCommitDates: "getOverviewBranchCommitDates",
@@ -68,6 +79,8 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   repoOverviewTLDR: "getOverviewTLDR",
   // projects (project trails)
   projectDiscussionDetail: "getProjectDiscussion",
+  projectMythosDeepAccess: "requestProjectMythosDeepAccess",
+  projectMythosPauseSchedule: "pauseProjectMythosSchedule",
   projectTrailBodyDocumentEnsure: "ensureProjectTrailBodyDocument",
   projectTrailDetail: "getProjectTrail",
   projectTrailFacets: "listProjectTrailFacets",
@@ -86,6 +99,7 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   compareStatus: "getCompareStatus",
   lastChangedCommits: "listLastChangedCommits",
   // repo-settings
+  repoPRReviewSettings: "updateRepoPRReviewSettings",
   repoPublicSharing: "updateRepoPublicSharing",
   repoRunnerSettings: "updateRepoRunnerSettings",
   repoTrailSettings: "updateRepoTrailSettings",
@@ -232,6 +246,7 @@ export const OPERATION_NAMES: Readonly<Record<string, string>> = {
   changeRunByRepoID: "getChangeRun",
   manualChangeRunnerLaunch: "launchChangeRunner",
   // trails
+  changeCheckpointsByRepoID: "listChangeCheckpoints",
   trailDetail: "getTrailBySlug",
   trailDetailByRepoID: "getTrail",
   trailsCreate: "createTrailBySlug",

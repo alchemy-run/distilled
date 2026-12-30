@@ -727,6 +727,50 @@ export interface DeleteSchemaValidationSettingsOperationResponse {
   /** UUID. */
   operationId?: string | null | undefined;
 }
+export interface DeleteSessionIdentifierRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Writes only if the zone's fields are still the ones this ETag came with, or, with `*`, if the zone has fields. Otherwise the request fails with `412`. */
+  ifMatch?: string | undefined;
+}
+/** Whether the value comes from a header or a cookie. */
+export type SessionIdentifierNamedFieldType = "header" | "cookie";
+/** A header or cookie whose value identifies the session. */
+export interface SessionIdentifierNamedField {
+  /** The header or cookie name, up to 128 bytes. Header names are case-insensitive and are returned in lowercase. Cookie names must follow RFC 6265. */
+  name: string;
+  /** Whether the value comes from a header or a cookie. */
+  type: SessionIdentifierNamedFieldType | (string & {});
+}
+/** Whether the token comes in a header or a cookie. */
+export type SessionIdentifierSourceType = "header" | "cookie";
+/** A header or cookie that a JWT can come in. */
+export interface SessionIdentifierSource {
+  /** The header or cookie name, up to 128 bytes. Header names are case-insensitive and are returned in lowercase. Cookie names must follow RFC 6265. */
+  name: string;
+  /** Whether the token comes in a header or a cookie. */
+  type: SessionIdentifierSourceType | (string & {});
+}
+/** The headers and cookies the token can come in, in the order they're tried. You can send up to 4. A claim set up with Token Configurations shows all of their sources, which can be more than 4. */
+export type SessionIdentifierClaimFieldSources = Array<SessionIdentifierSource>;
+/** The value comes from a claim of a JWT. */
+export type SessionIdentifierClaimFieldType = "jwt_claim";
+/** A claim in a JWT whose value identifies the session. Cloudflare reads the token from each source in order, removing a prefix such as `Bearer `, and uses the claim from the first token that has it. */
+export interface SessionIdentifierClaimField {
+  /** The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value, using only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti` and `$.nbf` aren't allowed, since they change with every token. The path is returned in dot notation where possible, so `$['user']['id']` comes back as `$.user.id`. */
+  claim: string;
+  /** The headers and cookies the token can come in, in the order they're tried. You can send up to 4. A claim set up with Token Configurations shows all of their sources, which can be more than 4. */
+  sources: SessionIdentifierClaimFieldSources;
+  /** The value comes from a claim of a JWT. */
+  type: SessionIdentifierClaimFieldType;
+}
+export type SessionIdentifierField = SessionIdentifierNamedField | SessionIdentifierClaimField;
+/** The fields, in order. Empty when the zone has no session identifier. */
+export type DeleteSessionIdentifierResponseFields = Array<SessionIdentifierField>;
+export interface DeleteSessionIdentifierResponse {
+  /** The fields, in order. Empty when the zone has no session identifier. */
+  fields: DeleteSessionIdentifierResponseFields;
+}
 export interface DeleteTokenValidationConfigurationRequest {
   /** Identifier. */
   zoneId: string;
@@ -1020,6 +1064,16 @@ export type AuthIdCharacteristic2 = AuthIdCharacteristic | AuthIdCharacteristicJ
 export type AuthIdCharacteristics = Array<AuthIdCharacteristic2>;
 export interface GetSessionIdentifierResponse {
   authIdCharacteristics: AuthIdCharacteristics;
+}
+export interface GetSessionIdentifierFieldsRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** The fields, in order. Empty when the zone has no session identifier. */
+export type GetSessionIdentifierFieldsResponseFields = Array<SessionIdentifierField>;
+export interface GetSessionIdentifierFieldsResponse {
+  /** The fields, in order. Empty when the zone has no session identifier. */
+  fields: GetSessionIdentifierFieldsResponseFields;
 }
 export interface GetTokenValidationConfigurationRequest {
   /** Identifier. */
@@ -1528,6 +1582,24 @@ export interface PreviewTokenValidationRuleResponse {
   /** Number of operations on zone */
   total?: number | null | undefined;
 }
+/** The fields to use, in order. Each header, cookie or claim can appear only once. */
+export type ReplaceSessionIdentifierRequestFields = Array<SessionIdentifierField>;
+export interface ReplaceSessionIdentifierRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Writes only if the zone's fields are still the ones this ETag came with, or, with `*`, if the zone has fields. Otherwise the request fails with `412`. */
+  ifMatch?: string | undefined;
+  /** With `*`, writes only if the zone has no fields. With an ETag, writes only if the zone's fields are no longer the ones this ETag came with. Otherwise the request fails with `412`. */
+  ifNoneMatch?: string | undefined;
+  /** The fields to use, in order. Each header, cookie or claim can appear only once. */
+  fields: ReplaceSessionIdentifierRequestFields;
+}
+/** The fields, in order. Empty when the zone has no session identifier. */
+export type ReplaceSessionIdentifierResponseFields = Array<SessionIdentifierField>;
+export interface ReplaceSessionIdentifierResponse {
+  /** The fields, in order. Empty when the zone has no session identifier. */
+  fields: ReplaceSessionIdentifierResponseFields;
+}
 export interface SetSchemaValidationLegacySchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
@@ -1925,6 +1997,24 @@ export const deleteSchemaValidationSettingsOperation: API.OperationMethod<
   span: "DeleteSchemaValidationSettingsOperation",
 }));
 
+export type DeleteSessionIdentifierError = CloudflareOpError;
+/** Delete the session identifier Removes the zone's session identifier. Send `If-Match` with the ETag you read to remove it only if the fields are still the ones you read. This resets the zone's rate limiting recommendations. */
+export const deleteSessionIdentifier: API.OperationMethod<
+  DeleteSessionIdentifierRequest,
+  DeleteSessionIdentifierResponse,
+  DeleteSessionIdentifierError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteSessionIdentifierRequest>,
+  output: __S(868, __c27, 4) as any as S.Schema<DeleteSessionIdentifierResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSessionIdentifier",
+}));
+
 export type DeleteTokenValidationConfigurationError =
   | TokenConfigurationNotFound
   | TokenValidationNotEntitled
@@ -1937,8 +2027,8 @@ export const deleteTokenValidationConfiguration: API.OperationMethod<
   DeleteTokenValidationConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteTokenValidationConfigurationRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DeleteTokenValidationConfigurationResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteTokenValidationConfigurationRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<DeleteTokenValidationConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1959,8 +2049,8 @@ export const deleteTokenValidationRule: API.OperationMethod<
   DeleteTokenValidationRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteTokenValidationRuleRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<DeleteTokenValidationRuleResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteTokenValidationRuleRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<DeleteTokenValidationRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1977,8 +2067,8 @@ export const editSchemaValidationLegacySettings: API.OperationMethod<
   EditSchemaValidationLegacySettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<EditSchemaValidationLegacySettingsRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<GetSchemaValidationLegacySettingsResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<EditSchemaValidationLegacySettingsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetSchemaValidationLegacySettingsResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1995,8 +2085,8 @@ export const editSchemaValidationSettings: API.OperationMethod<
   EditSchemaValidationSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<EditSchemaValidationSettingsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<EditSchemaValidationSettingsResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<EditSchemaValidationSettingsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<EditSchemaValidationSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2017,8 +2107,8 @@ export const editTokenValidationConfiguration: API.OperationMethod<
   EditTokenValidationConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<EditTokenValidationConfigurationRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<EditTokenValidationConfigurationResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<EditTokenValidationConfigurationRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<EditTokenValidationConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2035,10 +2125,10 @@ export const editTokenValidationConfigurationCredentials: API.OperationMethod<
   EditTokenValidationConfigurationCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1027, __c32, 3) as any as S.Schema<EditTokenValidationConfigurationCredentialsRequest>,
+  input: __S(1123, __c35, 3) as any as S.Schema<EditTokenValidationConfigurationCredentialsRequest>,
   output: __S(
-    1056,
-    __c33,
+    1152,
+    __c36,
     0,
   ) as any as S.Schema<EditTokenValidationConfigurationCredentialsResponse>,
   errors: [],
@@ -2061,7 +2151,7 @@ export const editTokenValidationRule: API.OperationMethod<
   EditTokenValidationRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<EditTokenValidationRuleRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<EditTokenValidationRuleRequest>,
   output: __S(672, __c21, 0) as any as S.Schema<EditTokenValidationRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2083,8 +2173,8 @@ export const getSchemaValidationLegacySchema: API.OperationMethod<
   GetSchemaValidationLegacySchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetSchemaValidationLegacySchemaRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<GetSchemaValidationLegacySchemaResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetSchemaValidationLegacySchemaRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<GetSchemaValidationLegacySchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2101,8 +2191,8 @@ export const getSchemaValidationLegacySettings: API.OperationMethod<
   GetSchemaValidationLegacySettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetSchemaValidationLegacySettingsRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<GetSchemaValidationLegacySettingsResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetSchemaValidationLegacySettingsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetSchemaValidationLegacySettingsResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2122,10 +2212,10 @@ export const getSchemaValidationLegacySettingsOperation: API.OperationMethod<
   GetSchemaValidationLegacySettingsOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetSchemaValidationLegacySettingsOperationRequest>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetSchemaValidationLegacySettingsOperationRequest>,
   output: __S(
-    1248,
-    __c39,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<GetSchemaValidationLegacySettingsOperationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound],
@@ -2144,7 +2234,7 @@ export const getSchemaValidationSchema: API.OperationMethod<
   GetSchemaValidationSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetSchemaValidationSchemaRequest>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetSchemaValidationSchemaRequest>,
   output: __S(448, __c14, 0) as any as S.Schema<GetSchemaValidationSchemaResponse>,
   errors: [SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2162,8 +2252,8 @@ export const getSchemaValidationSettings: API.OperationMethod<
   GetSchemaValidationSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetSchemaValidationSettingsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<GetSchemaValidationSettingsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetSchemaValidationSettingsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<GetSchemaValidationSettingsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2183,8 +2273,8 @@ export const getSchemaValidationSettingsOperation: API.OperationMethod<
   GetSchemaValidationSettingsOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetSchemaValidationSettingsOperationRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<GetSchemaValidationSettingsOperationResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetSchemaValidationSettingsOperationRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<GetSchemaValidationSettingsOperationResponse>,
   errors: [OperationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2205,14 +2295,32 @@ export const getSessionIdentifier: API.OperationMethod<
   GetSessionIdentifierError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetSessionIdentifierRequest>,
-  output: __S(1443, __c45, 3) as any as S.Schema<GetSessionIdentifierResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetSessionIdentifierRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<GetSessionIdentifierResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSessionIdentifier",
+}));
+
+export type GetSessionIdentifierFieldsError = CloudflareOpError;
+/** Get the session identifier Returns the fields a zone uses to identify sessions, and the ETag to update them. */
+export const getSessionIdentifierFields: API.OperationMethod<
+  GetSessionIdentifierFieldsRequest,
+  GetSessionIdentifierFieldsResponse,
+  GetSessionIdentifierFieldsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1568, __c49, 0) as any as S.Schema<GetSessionIdentifierFieldsRequest>,
+  output: __S(868, __c27, 4) as any as S.Schema<GetSessionIdentifierFieldsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSessionIdentifierFields",
 }));
 
 export type GetTokenValidationConfigurationError =
@@ -2227,7 +2335,7 @@ export const getTokenValidationConfiguration: API.OperationMethod<
   GetTokenValidationConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetTokenValidationConfigurationRequest>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetTokenValidationConfigurationRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<GetTokenValidationConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2249,7 +2357,7 @@ export const getTokenValidationRule: API.OperationMethod<
   GetTokenValidationRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetTokenValidationRuleRequest>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetTokenValidationRuleRequest>,
   output: __S(672, __c21, 0) as any as S.Schema<GetTokenValidationRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2269,8 +2377,8 @@ export const listSchemaValidationLegacySchemaHosts: API.PaginatedOperationMethod
   OldResponseUserSchemasHosts
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1536, __c48, 0) as any as S.Schema<ListSchemaValidationLegacySchemaHostsRequest>,
-    output: __S(1570, __c49, 2) as any as S.Schema<ListSchemaValidationLegacySchemaHostsResponse>,
+    input: __S(1664, __c52, 0) as any as S.Schema<ListSchemaValidationLegacySchemaHostsRequest>,
+    output: __S(1698, __c53, 2) as any as S.Schema<ListSchemaValidationLegacySchemaHostsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2299,13 +2407,13 @@ export const listSchemaValidationLegacySchemaOperations: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      1600,
-      __c50,
+      1728,
+      __c54,
       0,
     ) as any as S.Schema<ListSchemaValidationLegacySchemaOperationsRequest>,
     output: __S(
-      1653,
-      __c51,
+      1781,
+      __c55,
       21,
     ) as any as S.Schema<ListSchemaValidationLegacySchemaOperationsResponse>,
     errors: [],
@@ -2335,8 +2443,8 @@ export const listSchemaValidationLegacySchemas: API.PaginatedOperationMethod<
   OldPublicSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1696, __c53, 0) as any as S.Schema<ListSchemaValidationLegacySchemasRequest>,
-    output: __S(1698, __c53, 2) as any as S.Schema<ListSchemaValidationLegacySchemasResponse>,
+    input: __S(1824, __c57, 0) as any as S.Schema<ListSchemaValidationLegacySchemasRequest>,
+    output: __S(1826, __c57, 2) as any as S.Schema<ListSchemaValidationLegacySchemasResponse>,
     errors: [ZonePurged, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2364,8 +2472,8 @@ export const listSchemaValidationSchemaHosts: API.PaginatedOperationMethod<
   SchemaHosts
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1728, __c54, 0) as any as S.Schema<ListSchemaValidationSchemaHostsRequest>,
-    output: __S(1570, __c49, 2) as any as S.Schema<ListSchemaValidationSchemaHostsResponse>,
+    input: __S(1856, __c58, 0) as any as S.Schema<ListSchemaValidationSchemaHostsRequest>,
+    output: __S(1698, __c53, 2) as any as S.Schema<ListSchemaValidationSchemaHostsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2393,8 +2501,8 @@ export const listSchemaValidationSchemaOperations: API.PaginatedOperationMethod<
   ListSchemaValidationSchemaOperationsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1760, __c55, 0) as any as S.Schema<ListSchemaValidationSchemaOperationsRequest>,
-    output: __S(1653, __c51, 21) as any as S.Schema<ListSchemaValidationSchemaOperationsResponse>,
+    input: __S(1888, __c59, 0) as any as S.Schema<ListSchemaValidationSchemaOperationsRequest>,
+    output: __S(1781, __c55, 21) as any as S.Schema<ListSchemaValidationSchemaOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2422,8 +2530,8 @@ export const listSchemaValidationSchemas: API.PaginatedOperationMethod<
   PublicSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1792, __c56, 0) as any as S.Schema<ListSchemaValidationSchemasRequest>,
-    output: __S(1795, __c56, 3) as any as S.Schema<ListSchemaValidationSchemasResponse>,
+    input: __S(1920, __c60, 0) as any as S.Schema<ListSchemaValidationSchemasRequest>,
+    output: __S(1923, __c60, 3) as any as S.Schema<ListSchemaValidationSchemasResponse>,
     errors: [ZonePurged, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2451,8 +2559,8 @@ export const listSchemaValidationSettingsOperations: API.PaginatedOperationMetho
   PerOperationSetting
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1824, __c57, 0) as any as S.Schema<ListSchemaValidationSettingsOperationsRequest>,
-    output: __S(1827, __c57, 3) as any as S.Schema<ListSchemaValidationSettingsOperationsResponse>,
+    input: __S(1952, __c61, 0) as any as S.Schema<ListSchemaValidationSettingsOperationsRequest>,
+    output: __S(1955, __c61, 3) as any as S.Schema<ListSchemaValidationSettingsOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2483,8 +2591,8 @@ export const listTokenValidationConfigurations: API.PaginatedOperationMethod<
   TokenConfiguration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1856, __c58, 0) as any as S.Schema<ListTokenValidationConfigurationsRequest>,
-    output: __S(1859, __c58, 3) as any as S.Schema<ListTokenValidationConfigurationsResponse>,
+    input: __S(1984, __c62, 0) as any as S.Schema<ListTokenValidationConfigurationsRequest>,
+    output: __S(1987, __c62, 3) as any as S.Schema<ListTokenValidationConfigurationsResponse>,
     errors: [TokenValidationNotEntitled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2515,7 +2623,7 @@ export const listTokenValidationRules: API.PaginatedOperationMethod<
   ApiShieldRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1888, __c59, 0) as any as S.Schema<ListTokenValidationRulesRequest>,
+    input: __S(2016, __c63, 0) as any as S.Schema<ListTokenValidationRulesRequest>,
     output: __S(130, __c4, 2) as any as S.Schema<ListTokenValidationRulesResponse>,
     errors: [TokenValidationNotEntitled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
@@ -2542,14 +2650,32 @@ export const previewTokenValidationRule: API.OperationMethod<
   PreviewTokenValidationRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<PreviewTokenValidationRuleRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<PreviewTokenValidationRuleResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<PreviewTokenValidationRuleRequest>,
+  output: __S(2051, __c64, 3) as any as S.Schema<PreviewTokenValidationRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PreviewTokenValidationRule",
+}));
+
+export type ReplaceSessionIdentifierError = CloudflareOpError;
+/** Update the session identifier Replaces the fields a zone uses to identify sessions. The fields are replaced as one list, since their order matters. Send `If-Match` with the ETag you read to update only if the fields are still the ones you read, or `If-None-Match: *` to only set fields on a zone that has none. Each update resets the zone's rate limiting recommendations, and new ones can take 24 hours or more to appear. */
+export const replaceSessionIdentifier: API.OperationMethod<
+  ReplaceSessionIdentifierRequest,
+  ReplaceSessionIdentifierResponse,
+  ReplaceSessionIdentifierError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2080, __c65, 0) as any as S.Schema<ReplaceSessionIdentifierRequest>,
+  output: __S(868, __c27, 4) as any as S.Schema<ReplaceSessionIdentifierResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceSessionIdentifier",
 }));
 
 export type SetSchemaValidationLegacySchemaValidationError =
@@ -2564,8 +2690,8 @@ export const setSchemaValidationLegacySchemaValidation: API.OperationMethod<
   SetSchemaValidationLegacySchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<SetSchemaValidationLegacySchemaValidationRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<SetSchemaValidationLegacySchemaValidationResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<SetSchemaValidationLegacySchemaValidationRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<SetSchemaValidationLegacySchemaValidationResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2582,7 +2708,7 @@ export const setSchemaValidationSchemaValidation: API.OperationMethod<
   SetSchemaValidationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<SetSchemaValidationSchemaValidationRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<SetSchemaValidationSchemaValidationRequest>,
   output: __S(448, __c14, 0) as any as S.Schema<SetSchemaValidationSchemaValidationResponse>,
   errors: [SchemaNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -2600,8 +2726,8 @@ export const updateSchemaValidationLegacySettings: API.OperationMethod<
   UpdateSchemaValidationLegacySettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UpdateSchemaValidationLegacySettingsRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<GetSchemaValidationLegacySettingsResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<UpdateSchemaValidationLegacySettingsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetSchemaValidationLegacySettingsResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2622,13 +2748,13 @@ export const updateSchemaValidationLegacySettingsOperation: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2048,
-    __c64,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<UpdateSchemaValidationLegacySettingsOperationRequest>,
   output: __S(
-    1248,
-    __c39,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<GetSchemaValidationLegacySettingsOperationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound],
@@ -2650,8 +2776,8 @@ export const updateSchemaValidationSettings: API.OperationMethod<
   UpdateSchemaValidationSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<UpdateSchemaValidationSettingsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<UpdateSchemaValidationSettingsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<UpdateSchemaValidationSettingsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<UpdateSchemaValidationSettingsResponse>,
   errors: [UnentitledMitigationAction, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2671,8 +2797,8 @@ export const updateSchemaValidationSettingsOperation: API.OperationMethod<
   UpdateSchemaValidationSettingsOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<UpdateSchemaValidationSettingsOperationRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<UpdateSchemaValidationSettingsOperationResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<UpdateSchemaValidationSettingsOperationRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<UpdateSchemaValidationSettingsOperationResponse>,
   errors: [OperationNotFound, UnentitledMitigationAction],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2693,8 +2819,8 @@ export const updateSessionIdentifier: API.OperationMethod<
   UpdateSessionIdentifierError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<UpdateSessionIdentifierRequest>,
-  output: __S(1443, __c45, 3) as any as S.Schema<UpdateSessionIdentifierResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateSessionIdentifierRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<UpdateSessionIdentifierResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2716,13 +2842,13 @@ export const updateTokenValidationConfigurationCredentials: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2176,
-    __c68,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<UpdateTokenValidationConfigurationCredentialsRequest>,
   output: __S(
-    1056,
-    __c33,
+    1152,
+    __c36,
     0,
   ) as any as S.Schema<UpdateTokenValidationConfigurationCredentialsResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
@@ -3320,6 +3446,54 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        })
+          .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/session_identifier", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSessionIdentifierRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SessionIdentifierNamedField" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(832, __c26, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          claim: S.String,
+          sources: __S(864, __c27, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SessionIdentifierClaimField" });
+    case 2:
+      return S.Union([__S(832, __c26, 0), __S(865, __c27, 1)]);
+    case 3:
+      return S.Array(__S(866, __c27, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(867, __c27, 3),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSessionIdentifierResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
           configId: S.String.pipe(T.Label("config_id")),
         })
           .pipe(
@@ -3339,7 +3513,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteTokenValidationConfigurationResponse" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3362,7 +3536,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteTokenValidationRuleResponse" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3386,7 +3560,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "EditSchemaValidationLegacySettingsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3401,7 +3575,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationLegacySettingsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3425,7 +3599,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "EditSchemaValidationSettingsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3440,7 +3614,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "EditSchemaValidationSettingsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3471,7 +3645,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "EditTokenValidationConfigurationResponse" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3487,16 +3661,16 @@ function __c32(j: number): any {
         __S(512, __c16, 0),
         __S(513, __c16, 1),
         __S(513, __c16, 1),
-        __S(1024, __c32, 0),
+        __S(1120, __c35, 0),
       ]);
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           configId: S.String.pipe(T.Label("config_id")),
-          keys: __S(1026, __c32, 2),
+          keys: __S(1122, __c35, 2),
         })
           .pipe(
             T.Http({
@@ -3509,7 +3683,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "EditTokenValidationConfigurationCredentialsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3519,7 +3693,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "EditTokenValidationConfigurationCredentialsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3545,7 +3719,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "EditTokenValidationRuleRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3565,7 +3739,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationLegacySchemaRequest" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3580,7 +3754,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationLegacySchemaResponse" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3598,7 +3772,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationLegacySettingsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3617,7 +3791,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationLegacySettingsOperationRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3628,7 +3802,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationLegacySettingsOperationResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3648,7 +3822,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationSchemaRequest" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3666,7 +3840,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationSettingsRequest" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3685,7 +3859,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationSettingsOperationRequest" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3696,7 +3870,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetSchemaValidationSettingsOperationResponse" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3711,28 +3885,33 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetSessionIdentifierRequest" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AuthIdCharacteristic" });
+      return S.Union([__S(832, __c26, 0), __S(832, __c26, 0)]);
     case 1:
-      return S.Union([__S(1440, __c45, 0), __S(1440, __c45, 0)]);
+      return S.Array(__S(1536, __c48, 0));
     case 2:
-      return S.Array(__S(1441, __c45, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          authIdCharacteristics: __S(1442, __c45, 2).pipe(T.Body("auth_id_characteristics")),
+          authIdCharacteristics: __S(1537, __c48, 1).pipe(T.Body("auth_id_characteristics")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionIdentifierResponse" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/session_identifier", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSessionIdentifierFieldsRequest" });
+  }
+}
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3751,7 +3930,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetTokenValidationConfigurationRequest" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3770,7 +3949,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetTokenValidationRuleRequest" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3790,7 +3969,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ListSchemaValidationLegacySchemaHostsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3802,24 +3981,24 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "OldResponseUserSchemasHosts" });
     case 1:
-      return S.Array(__S(1568, __c49, 0));
+      return S.Array(__S(1696, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1569, __c49, 1).pipe(T.EnvelopePayload()),
+          result: __S(1697, __c53, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemaValidationLegacySchemaHostsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           schemaId: S.String.pipe(T.Label("schema_id")),
-          feature: S.optional(__S(1664, __c52, 0).pipe(T.Query())),
+          feature: S.optional(__S(1792, __c56, 0).pipe(T.Query())),
           host: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           method: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           endpoint: S.optional(S.String.pipe(T.Query())),
@@ -3838,7 +4017,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ListSchemaValidationLegacySchemaOperationsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3857,7 +4036,7 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          thresholds: S.optional(S.NullOr(__S(1632, __c51, 0))),
+          thresholds: S.optional(S.NullOr(__S(1760, __c55, 0))),
         }),
       ).annotate({ identifier: "OperationFeatureThresholds" });
     case 2:
@@ -3865,7 +4044,7 @@ function __c51(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(S.NullOr(__S(1634, __c51, 2))),
+          parameters: S.optional(S.NullOr(__S(1762, __c55, 2))),
           responses: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "ParameterSchemasDefinition" });
@@ -3874,14 +4053,14 @@ function __c51(j: number): any {
         S.Struct({
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
           parameterSchemas: S.optional(
-            S.NullOr(__S(1635, __c51, 3)).pipe(T.Body("parameter_schemas")),
+            S.NullOr(__S(1763, __c55, 3)).pipe(T.Body("parameter_schemas")),
           ),
         }),
       ).annotate({ identifier: "OperationFeatureParameterSchemasParameterSchemas" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          parameterSchemas: __S(1636, __c51, 4).pipe(T.Body("parameter_schemas")),
+          parameterSchemas: __S(1764, __c55, 4).pipe(T.Body("parameter_schemas")),
         }),
       ).annotate({ identifier: "OperationFeatureParameterSchemas" });
     case 6:
@@ -3894,7 +4073,7 @@ function __c51(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          apiRouting: S.optional(S.NullOr(__S(1638, __c51, 6)).pipe(T.Body("api_routing"))),
+          apiRouting: S.optional(S.NullOr(__S(1766, __c55, 6)).pipe(T.Body("api_routing"))),
         }),
       ).annotate({ identifier: "OperationFeatureApiRouting" });
     case 8:
@@ -3907,16 +4086,16 @@ function __c51(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          p90: S.optional(S.NullOr(__S(1640, __c51, 8))),
-          p95: S.optional(S.NullOr(__S(1640, __c51, 8))),
-          p99: S.optional(S.NullOr(__S(1640, __c51, 8))),
+          p90: S.optional(S.NullOr(__S(1768, __c55, 8))),
+          p95: S.optional(S.NullOr(__S(1768, __c55, 8))),
+          p99: S.optional(S.NullOr(__S(1768, __c55, 8))),
         }),
       ).annotate({ identifier: "OperationFeatureConfidenceIntervalsConfidenceIntervals" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           confidenceIntervals: S.optional(
-            S.NullOr(__S(1641, __c51, 9)).pipe(T.Body("confidence_intervals")),
+            S.NullOr(__S(1769, __c55, 9)).pipe(T.Body("confidence_intervals")),
           ),
           mean: S.optional(S.NullOr(S.Number)),
         }),
@@ -3926,7 +4105,7 @@ function __c51(j: number): any {
         S.Struct({
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
           suggestedThreshold: S.optional(
-            S.NullOr(__S(1642, __c51, 10)).pipe(T.Body("suggested_threshold")),
+            S.NullOr(__S(1770, __c55, 10)).pipe(T.Body("suggested_threshold")),
           ),
         }),
       ).annotate({ identifier: "OperationFeatureConfidenceIntervalsConfidenceIntervals2" });
@@ -3934,7 +4113,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           confidenceIntervals: S.optional(
-            S.NullOr(__S(1643, __c51, 11)).pipe(T.Body("confidence_intervals")),
+            S.NullOr(__S(1771, __c55, 11)).pipe(T.Body("confidence_intervals")),
           ),
         }),
       ).annotate({ identifier: "OperationFeatureConfidenceIntervals" });
@@ -3949,23 +4128,23 @@ function __c51(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          activeSchema: S.optional(S.NullOr(__S(1645, __c51, 13)).pipe(T.Body("active_schema"))),
+          activeSchema: S.optional(S.NullOr(__S(1773, __c55, 13)).pipe(T.Body("active_schema"))),
           mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
         }),
       ).annotate({ identifier: "OperationFeatureSchemaInfoSchemaInfo" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          schemaInfo: S.optional(S.NullOr(__S(1646, __c51, 14)).pipe(T.Body("schema_info"))),
+          schemaInfo: S.optional(S.NullOr(__S(1774, __c55, 14)).pipe(T.Body("schema_info"))),
         }),
       ).annotate({ identifier: "OperationFeatureSchemaInfo" });
     case 16:
       return S.Union([
-        __S(1633, __c51, 1),
-        __S(1637, __c51, 5),
-        __S(1639, __c51, 7),
-        __S(1644, __c51, 12),
-        __S(1647, __c51, 15),
+        __S(1761, __c55, 1),
+        __S(1765, __c55, 5),
+        __S(1767, __c55, 7),
+        __S(1772, __c55, 12),
+        __S(1775, __c55, 15),
       ]);
     case 17:
       return S.suspend(() =>
@@ -3975,7 +4154,7 @@ function __c51(j: number): any {
           method: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(1648, __c51, 16))),
+          features: S.optional(S.NullOr(__S(1776, __c55, 16))),
         }),
       ).annotate({ identifier: "ApiShieldOperation" });
     case 18:
@@ -3987,25 +4166,25 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "BasicOperation" });
     case 19:
-      return S.Union([__S(1649, __c51, 17), __S(1650, __c51, 18)]);
+      return S.Union([__S(1777, __c55, 17), __S(1778, __c55, 18)]);
     case 20:
-      return S.Array(__S(1651, __c51, 19));
+      return S.Array(__S(1779, __c55, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1652, __c51, 20).pipe(T.EnvelopePayload()),
+          result: __S(1780, __c55, 20).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemaValidationLegacySchemaOperationsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4026,13 +4205,13 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1697, __c53, 1).pipe(T.EnvelopePayload()),
+          result: __S(1825, __c57, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemaValidationLegacySchemasResponse" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4052,14 +4231,14 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ListSchemaValidationSchemaHostsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           schemaId: S.String.pipe(T.Label("schema_id")),
-          feature: S.optional(__S(1664, __c52, 0).pipe(T.Query())),
+          feature: S.optional(__S(1792, __c56, 0).pipe(T.Query())),
           host: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           method: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           endpoint: S.optional(S.String.pipe(T.Query())),
@@ -4078,7 +4257,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ListSchemaValidationSchemaOperationsRequest" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4106,17 +4285,17 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "PublicSchema" });
     case 2:
-      return S.Array(__S(1793, __c56, 1));
+      return S.Array(__S(1921, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1794, __c56, 2).pipe(T.EnvelopePayload()),
+          result: __S(1922, __c60, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemaValidationSchemasResponse" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4142,17 +4321,17 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "PerOperationSetting" });
     case 2:
-      return S.Array(__S(1825, __c57, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1826, __c57, 2).pipe(T.EnvelopePayload()),
+          result: __S(1954, __c61, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemaValidationSettingsOperationsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4180,17 +4359,17 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "TokenConfiguration" });
     case 2:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1858, __c58, 2).pipe(T.EnvelopePayload()),
+          result: __S(1986, __c62, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokenValidationConfigurationsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4213,7 +4392,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ListTokenValidationRulesRequest" });
   }
 }
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4221,10 +4400,10 @@ function __c60(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           page: S.optional(S.Number.pipe(T.Query())),
-          state: S.optional(__S(1664, __c52, 0).pipe(T.Query())),
+          state: S.optional(__S(1792, __c56, 0).pipe(T.Query())),
           host: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           hostname: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          method: S.optional(__S(1664, __c52, 0).pipe(T.Query())),
+          method: S.optional(__S(1792, __c56, 0).pipe(T.Query())),
           endpoint: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           exclude: S.optional(S.NullOr(__S(97, __c3, 1))),
           include: S.optional(S.NullOr(__S(99, __c3, 3))),
@@ -4250,7 +4429,7 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "PreviewTokenValidationRuleResponseOperation" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(2049, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4258,14 +4437,29 @@ function __c60(j: number): any {
           excluded: S.optional(S.NullOr(S.Number)),
           ignored: S.optional(S.NullOr(S.Number)),
           included: S.optional(S.NullOr(S.Number)),
-          operations: S.optional(S.NullOr(__S(1922, __c60, 2))),
+          operations: S.optional(S.NullOr(__S(2050, __c64, 2))),
           selectedHosts: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("selected_hosts"))),
           total: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PreviewTokenValidationRuleResponse" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+          fields: __S(867, __c27, 3),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/session_identifier", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ReplaceSessionIdentifierRequest" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4285,7 +4479,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "SetSchemaValidationLegacySchemaValidationRequest" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4305,7 +4499,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SetSchemaValidationSchemaValidationRequest" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4329,7 +4523,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateSchemaValidationLegacySettingsRequest" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4349,7 +4543,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateSchemaValidationLegacySettingsOperationRequest" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4373,7 +4567,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateSchemaValidationSettingsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4393,14 +4587,14 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateSchemaValidationSettingsOperationRequest" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           normalize: S.optional(S.Boolean.pipe(T.Query())),
-          authIdCharacteristics: __S(1442, __c45, 2).pipe(T.Body("auth_id_characteristics")),
+          authIdCharacteristics: __S(1537, __c48, 1).pipe(T.Body("auth_id_characteristics")),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/api_gateway/configuration", code: 200 }),
@@ -4409,7 +4603,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "UpdateSessionIdentifierRequest" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

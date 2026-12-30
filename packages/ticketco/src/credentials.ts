@@ -95,7 +95,7 @@ export const fromApiKey = (config: {
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("TICKETCO_API_KEY"),
   accessToken: /*@__PURE__*/ EffectConfig.Redacted("TICKETCO_ACCESS_TOKEN").pipe(
-    /*@__PURE__*/ EffectConfig.option,
+    EffectConfig.option,
   ),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("TICKETCO_API_BASE_URL").pipe(
     /*@__PURE__*/ EffectConfig.withDefault(DEFAULT_API_BASE_URL),

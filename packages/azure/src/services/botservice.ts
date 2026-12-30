@@ -87,7 +87,7 @@ export interface BotPropertiesInput {
   /** Collection of LUIS App Ids */
   luisAppIds?: BotPropertiesInputLuisAppIdsList | undefined;
   /** The LUIS Key */
-  luisKey?: string | undefined;
+  luisKey?: Redacted.Redacted<string> | undefined;
   /** Whether Cmek is enabled */
   isCmekEnabled?: boolean | undefined;
   /** The CMK Url */
@@ -107,7 +107,7 @@ export interface BotPropertiesInput {
   /** The hint to browser (e.g. protocol handler) on how to open the bot for authoring */
   openWithHint?: string | undefined;
   /** The hint (e.g. keyVault secret resourceId) on how to fetch the app secret */
-  appPasswordHint?: Redacted.Redacted<string> | undefined;
+  appPasswordHint?: string | undefined;
   /** Publishing credentials of the resource */
   publishingCredentials?: Redacted.Redacted<string> | undefined;
 }
@@ -246,7 +246,7 @@ export interface BotProperties {
   /** Collection of LUIS App Ids */
   luisAppIds?: BotPropertiesLuisAppIdsList | undefined;
   /** The LUIS Key */
-  luisKey?: string | undefined;
+  luisKey?: Redacted.Redacted<string> | undefined;
   /** Whether Cmek is enabled */
   isCmekEnabled?: boolean | undefined;
   /** The CMK Url */
@@ -274,7 +274,7 @@ export interface BotProperties {
   /** The hint to browser (e.g. protocol handler) on how to open the bot for authoring */
   openWithHint?: string | undefined;
   /** The hint (e.g. keyVault secret resourceId) on how to fetch the app secret */
-  appPasswordHint?: Redacted.Redacted<string> | undefined;
+  appPasswordHint?: string | undefined;
   /** Provisioning state of the resource */
   provisioningState?: string | undefined;
   /** Publishing credentials of the resource */
@@ -673,9 +673,9 @@ export interface DirectLineChannelPropertiesInput {
   /** The list of Direct Line sites */
   sites?: DirectLineChannelPropertiesInputSitesList | undefined;
   /** The extensionKey1 */
-  extensionKey1?: string | undefined;
+  extensionKey1?: Redacted.Redacted<string> | undefined;
   /** The extensionKey2 */
-  extensionKey2?: string | undefined;
+  extensionKey2?: Redacted.Redacted<string> | undefined;
   /** Direct Line embed code of the resource */
   DirectLineEmbedCode?: string | undefined;
 }
@@ -853,7 +853,7 @@ export interface TelephonyPhoneNumbers {
   /** The resource id of ACS. */
   acsResourceId?: string | null | undefined;
   /** The subscription key of cognitive service. */
-  cognitiveServiceSubscriptionKey?: string | null | undefined;
+  cognitiveServiceSubscriptionKey?: Redacted.Redacted<string> | null | undefined;
   /** The service region of cognitive service. */
   cognitiveServiceRegion?: string | null | undefined;
   /** The resource id of cognitive service. */
@@ -872,7 +872,7 @@ export interface TelephonyChannelResourceApiConfiguration {
   /** The provider name. */
   providerName?: string | null | undefined;
   /** The cognitive service subscription key. */
-  cognitiveServiceSubscriptionKey?: string | null | undefined;
+  cognitiveServiceSubscriptionKey?: Redacted.Redacted<string> | null | undefined;
   /** The cognitive service region. */
   cognitiveServiceRegion?: string | null | undefined;
   /** The cognitive service resourceId. */
@@ -890,7 +890,7 @@ export interface TelephonyChannelProperties {
   /** The list of Telephony api configuration */
   apiConfigurations?: TelephonyChannelPropertiesApiConfigurationsList | undefined;
   /** The extensionKey1 */
-  cognitiveServiceSubscriptionKey?: string | null | undefined;
+  cognitiveServiceSubscriptionKey?: Redacted.Redacted<string> | null | undefined;
   /** The extensionKey2 */
   cognitiveServiceRegion?: string | null | undefined;
   /** The default locale of the channel */
@@ -1135,9 +1135,9 @@ export interface Site {
   /** Site name */
   siteName: string;
   /** Primary key. Value only returned through POST to the action Channel List API, otherwise empty. */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Secondary key. Value only returned through POST to the action Channel List API, otherwise empty. */
-  key2?: string | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
   /** Whether this site is enabled for DirectLine channel */
   isEnabled: boolean;
   /** Whether this site is token enabled for channel */
@@ -1198,9 +1198,9 @@ export interface DirectLineChannelProperties {
   /** The list of Direct Line sites */
   sites?: DirectLineChannelPropertiesSitesList | undefined;
   /** The extensionKey1 */
-  extensionKey1?: string | undefined;
+  extensionKey1?: Redacted.Redacted<string> | undefined;
   /** The extensionKey2 */
-  extensionKey2?: string | undefined;
+  extensionKey2?: Redacted.Redacted<string> | undefined;
   /** Direct Line embed code of the resource */
   DirectLineEmbedCode?: string | undefined;
 }
@@ -1740,14 +1740,14 @@ export interface GetQnAMakerEndpointKeyRequest {
   /** the host name of the QnA Maker endpoint */
   hostname?: string | undefined;
   /** Subscription key which provides access to this API. */
-  authkey?: string | undefined;
+  authkey?: Redacted.Redacted<string> | undefined;
 }
 /** Schema for EndpointKeys generate/refresh operations. */
 export interface QnAMakerEndpointKeysResponse {
   /** Primary Access Key. */
-  primaryEndpointKey?: string | undefined;
+  primaryEndpointKey?: Redacted.Redacted<string> | undefined;
   /** Secondary Access Key. */
-  secondaryEndpointKey?: string | undefined;
+  secondaryEndpointKey?: Redacted.Redacted<string> | undefined;
   /** Current version of runtime. */
   installedVersion?: string | undefined;
   /** Latest version of runtime. */
@@ -2032,9 +2032,9 @@ export type ChannelSettingsSitesList = Array<Site>;
 /** Channel settings definition */
 export interface ChannelSettings {
   /** The extensionKey1 */
-  extensionKey1?: string | undefined;
+  extensionKey1?: Redacted.Redacted<string> | undefined;
   /** The extensionKey2 */
-  extensionKey2?: string | undefined;
+  extensionKey2?: Redacted.Redacted<string> | undefined;
   /** The list of sites */
   sites?: ChannelSettingsSitesList | undefined;
   /** The channel id */
@@ -3055,7 +3055,7 @@ function __c4(j: number): any {
           developerAppInsightsApiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           developerAppInsightsApplicationId: S.optional(S.String),
           luisAppIds: S.optional(__S(64, __c2, 0)),
-          luisKey: S.optional(S.String),
+          luisKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isCmekEnabled: S.optional(S.Boolean),
           cmekKeyVaultUrl: S.optional(S.String),
           tenantId: S.optional(S.String),
@@ -3065,7 +3065,7 @@ function __c4(j: number): any {
           schemaTransformationVersion: S.optional(S.NullOr(S.String)),
           storageResourceId: S.optional(S.String),
           openWithHint: S.optional(S.String),
-          appPasswordHint: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          appPasswordHint: S.optional(S.String),
           publishingCredentials: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "BotPropertiesInput" });
@@ -3136,7 +3136,7 @@ function __c7(j: number): any {
           developerAppInsightsApiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           developerAppInsightsApplicationId: S.optional(S.String),
           luisAppIds: S.optional(__S(64, __c2, 0)),
-          luisKey: S.optional(S.String),
+          luisKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isCmekEnabled: S.optional(S.Boolean),
           cmekKeyVaultUrl: S.optional(S.String),
           cmekEncryptionStatus: S.optional(S.String),
@@ -3150,7 +3150,7 @@ function __c7(j: number): any {
           storageResourceId: S.optional(S.String),
           privateEndpointConnections: S.optional(__S(192, __c6, 0)),
           openWithHint: S.optional(S.String),
-          appPasswordHint: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          appPasswordHint: S.optional(S.String),
           provisioningState: S.optional(S.String),
           publishingCredentials: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -3409,7 +3409,7 @@ function __c17(j: number): any {
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           hostname: S.optional(S.String),
-          authkey: S.optional(S.String),
+          authkey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3422,8 +3422,8 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          primaryEndpointKey: S.optional(S.String),
-          secondaryEndpointKey: S.optional(S.String),
+          primaryEndpointKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryEndpointKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           installedVersion: S.optional(S.String),
           lastStableVersion: S.optional(S.String),
         }),
@@ -3684,7 +3684,9 @@ function __c23(j: number): any {
           acsEndpoint: S.optional(S.NullOr(S.String)),
           acsSecret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           acsResourceId: S.optional(S.NullOr(S.String)),
-          cognitiveServiceSubscriptionKey: S.optional(S.NullOr(S.String)),
+          cognitiveServiceSubscriptionKey: S.optional(
+            S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          ),
           cognitiveServiceRegion: S.optional(S.NullOr(S.String)),
           cognitiveServiceResourceId: S.optional(S.NullOr(S.String)),
           defaultLocale: S.optional(S.NullOr(S.String)),
@@ -3698,7 +3700,9 @@ function __c23(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           providerName: S.optional(S.NullOr(S.String)),
-          cognitiveServiceSubscriptionKey: S.optional(S.NullOr(S.String)),
+          cognitiveServiceSubscriptionKey: S.optional(
+            S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          ),
           cognitiveServiceRegion: S.optional(S.NullOr(S.String)),
           cognitiveServiceResourceId: S.optional(S.NullOr(S.String)),
           defaultLocale: S.optional(S.NullOr(S.String)),
@@ -3711,7 +3715,9 @@ function __c23(j: number): any {
         S.Struct({
           phoneNumbers: S.optional(__S(746, __c23, 10)),
           apiConfigurations: S.optional(__S(748, __c23, 12)),
-          cognitiveServiceSubscriptionKey: S.optional(S.NullOr(S.String)),
+          cognitiveServiceSubscriptionKey: S.optional(
+            S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          ),
           cognitiveServiceRegion: S.optional(S.NullOr(S.String)),
           defaultLocale: S.optional(S.NullOr(S.String)),
           premiumSKU: S.optional(S.NullOr(S.String)),
@@ -3813,8 +3819,8 @@ function __c23(j: number): any {
           tenantId: S.optional(S.String),
           siteId: S.optional(S.String),
           siteName: S.String,
-          key: S.optional(S.String),
-          key2: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          key2: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isEnabled: S.Boolean,
           isTokenEnabled: S.optional(S.Boolean),
           isEndpointParametersEnabled: S.optional(S.Boolean),
@@ -3854,8 +3860,8 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sites: S.optional(__S(760, __c23, 24)),
-          extensionKey1: S.optional(S.String),
-          extensionKey2: S.optional(S.String),
+          extensionKey1: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          extensionKey2: S.optional(S.String.pipe(T.SensitiveValue({}))),
           DirectLineEmbedCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectLineChannelProperties" });
@@ -4131,8 +4137,8 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sites: S.optional(__S(842, __c26, 10)),
-          extensionKey1: S.optional(S.String),
-          extensionKey2: S.optional(S.String),
+          extensionKey1: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          extensionKey2: S.optional(S.String.pipe(T.SensitiveValue({}))),
           DirectLineEmbedCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectLineChannelPropertiesInput" });
@@ -4341,8 +4347,8 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          extensionKey1: S.optional(S.String),
-          extensionKey2: S.optional(S.String),
+          extensionKey1: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          extensionKey2: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sites: S.optional(__S(760, __c23, 24)),
           channelId: S.optional(S.String),
           channelDisplayName: S.optional(S.String),

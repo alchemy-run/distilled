@@ -182,7 +182,7 @@ export class LexiconNotFoundException
     "LexiconNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class LexiconSizeExceededException
   extends /*@__PURE__*/ S.TaggedError<LexiconSizeExceededException>()(
     "LexiconSizeExceededException",
@@ -218,7 +218,7 @@ export class ResourceNotFoundException
       }),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceFailureException
   extends /*@__PURE__*/ S.TaggedError<ServiceFailureException>()(
     "ServiceFailureException",

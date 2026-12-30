@@ -135,10 +135,12 @@ export interface DeleteUserKeyRequest {
   /** ID of the SSH key. */
   key_id: number;
 }
+export interface DeleteUserKeyResponse {}
 export interface DeleteUserKeyByKeyIdRequest {
   /** ID of the SSH key. */
   key_id: number;
 }
+export interface DeleteUserKeyByKeyIdResponse {}
 export interface GetGroupSshCertificatesRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -572,12 +574,12 @@ export type DeleteUserKeyError = GitLabOpError;
 /** Delete an SSH key for a user Deletes an SSH key from a specified user account. Administrators only. */
 export const deleteUserKey: API.OperationMethod<
   DeleteUserKeyRequest,
-  APIEntitiesSSHKey,
+  DeleteUserKeyResponse,
   DeleteUserKeyError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<DeleteUserKeyRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<APIEntitiesSSHKey>,
+  output: __S(336, __c21, 0) as any as S.Schema<DeleteUserKeyResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -590,12 +592,12 @@ export type DeleteUserKeyByKeyIdError = GitLabOpError;
 /** Delete an SSH key Deletes a specified SSH key from the currently authenticated user. */
 export const deleteUserKeyByKeyId: API.OperationMethod<
   DeleteUserKeyByKeyIdRequest,
-  APIEntitiesSSHKey,
+  DeleteUserKeyByKeyIdResponse,
   DeleteUserKeyByKeyIdError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<DeleteUserKeyByKeyIdRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<APIEntitiesSSHKey>,
+  output: __S(336, __c21, 0) as any as S.Schema<DeleteUserKeyByKeyIdResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,

@@ -59,10 +59,11 @@ const OTHER_TYPES: Record<string, { file: string; name: string; kind: "union" | 
   hashnode: { file: "credentials.ts", name: "Credentials", kind: "service" },
   linear: { file: "credentials.ts", name: "Credentials", kind: "service" },
   railway: { file: "credentials.ts", name: "Credentials", kind: "service" },
+  shopify: { file: "credentials.ts", name: "Credentials", kind: "service" },
 };
 
-/** Packages that are not SDKs: `gcp` only re-exports `google`. */
-const NOT_SDKS = new Set(["aws4signer", "core", "dev", "gcp", "upload"]);
+/** Packages that are not SDKs: `gcp` and `microsoft-graph` only re-export `google` and `microsoft`. */
+const NOT_SDKS = new Set(["aws4signer", "core", "dev", "gcp", "microsoft-graph", "upload"]);
 
 interface Probe {
   readonly pkg: string;

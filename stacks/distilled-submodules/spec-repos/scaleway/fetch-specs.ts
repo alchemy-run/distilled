@@ -54,14 +54,38 @@ const MIN_DOCUMENTS = 60;
 
 mkdirSync(SPECS_DIR, { recursive: true });
 
-async function fetchOk(url: string, accept: string): Promise<Response> {
-  const response = await fetch(url, {
-    headers: { "user-agent": USER_AGENT, accept },
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+const MAX_ATTEMPTS = 5;
+const FETCH_TIMEOUT_MS = 30_000;
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`${status} ${statusText}`);
+    this.status = status;
   }
-  return response;
+}
+
+// raw.githubusercontent.com sometimes answers "503 Backend.max_conn reached".
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
+async function fetchText(url: string, accept: string): Promise<string> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": USER_AGENT, accept },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!response.ok) throw new HttpError(response.status, response.statusText);
+      return await response.text();
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
 }
 
 /** `/en/developers/api/<route>/<version>/schema.yml` + `scaleway.<product>.<version>.<Api>` */
@@ -90,7 +114,7 @@ const toSlug = (product: string, api: string, version: string): string =>
 
 async function listDocuments(): Promise<Document[]> {
   console.log(`Reading ${PORTAL} …`);
-  const html = await (await fetchOk(PORTAL, "text/html")).text();
+  const html = await fetchText(PORTAL, "text/html");
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]!);
   if (scripts.length === 0) {
     throw new Error(`${PORTAL} has no <script src> — the portal changed shape`);
@@ -100,7 +124,7 @@ async function listDocuments(): Promise<Document[]> {
   for (const script of scripts) {
     const url = new URL(script, PORTAL).href;
     console.log(`Scanning ${url} …`);
-    const bundle = await (await fetchOk(url, "application/javascript")).text();
+    const bundle = await fetchText(url, "application/javascript");
     for (const m of bundle.matchAll(ENTRY)) {
       const [, path, product, version, api] = m as unknown as [
         string,
@@ -390,7 +414,7 @@ interface DerivedDocument {
 
 async function deriveFromSdkJs(source: DerivedSource): Promise<DerivedDocument[]> {
   const base = `https://raw.githubusercontent.com/${SDK_JS}/${SDK_JS_REF}/packages_generated/${source.package}/src/${source.version}`;
-  const read = async (file: string) => (await fetchOk(`${base}/${file}`, "text/plain")).text();
+  const read = (file: string) => fetchText(`${base}/${file}`, "text/plain");
   console.log(`Deriving ${source.product} ${source.version} from ${SDK_JS} …`);
   const types = parseTypes(await read("types.gen.ts"));
   const wire = parseWireNames(await read("marshalling.gen.ts"));
@@ -597,7 +621,7 @@ async function main() {
 
   for (const document of documents) {
     console.log(`Fetching ${document.url}...`);
-    const text = await (await fetchOk(document.url, "application/yaml, text/yaml, */*")).text();
+    const text = await fetchText(document.url, "application/yaml, text/yaml, */*");
     let doc: Record<string, unknown> | null;
     try {
       doc = YAML.parse(text, { maxAliasCount: -1 }) as Record<string, unknown> | null;

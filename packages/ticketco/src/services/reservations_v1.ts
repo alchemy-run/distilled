@@ -57,7 +57,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -315,6 +315,8 @@ export interface ReservationDataAttributesItemsItemDetailsEventDetails {
   event_end_time?: string | null | undefined;
   event_date?: string | null | undefined;
   event_timezone?: string | undefined;
+  /** The event asks the buyer for marketing consent at checkout */
+  marketing_consent?: boolean | undefined;
 }
 export interface ReservationDataAttributesItemsItemDetails {
   name: string;
@@ -546,6 +548,21 @@ export interface RemoveReservationsResponse {
   data?: RemoveReservationsResponseDataList | undefined;
   meta?: RemoveReservationsResponseMeta | undefined;
 }
+export interface ReplaceReservationMarketingConsentRequestDataAttributes {
+  /** Whether the buyer ticked the box. */
+  accepted: boolean;
+}
+export interface ReplaceReservationMarketingConsentRequestData {
+  type?: string | undefined;
+  attributes: ReplaceReservationMarketingConsentRequestDataAttributes;
+}
+export interface ReplaceReservationMarketingConsentRequest {
+  /** Account ID */
+  account_id: string;
+  /** Reservation ID */
+  reservation_id: string;
+  data: ReplaceReservationMarketingConsentRequestData;
+}
 export interface SetReservationAmountsRequestDataAttributesItemsItem {
   inventory_item_id: string;
   /** What the buyer pays for the item. */
@@ -582,6 +599,17 @@ export interface SetReservationExpirationRequest {
   /** Reservation ID */
   reservation_id: string;
   data: SetReservationExpirationRequestData;
+}
+export type SetReservationMarketingConsentRequestDataAttributes =
+  ReplaceReservationMarketingConsentRequestDataAttributes;
+export type SetReservationMarketingConsentRequestData =
+  ReplaceReservationMarketingConsentRequestData;
+export interface SetReservationMarketingConsentRequest {
+  /** Account ID */
+  account_id: string;
+  /** Reservation ID */
+  reservation_id: string;
+  data: ReplaceReservationMarketingConsentRequestData;
 }
 /** Fields sent replace the stored ones. profile_id is a core-profiles profile of this organizer; ignored when the organizer has no core-profiles account. */
 export interface SetReservationPersonalisationRequestDataAttributesBuyer {
@@ -702,8 +730,8 @@ export const bookReservation: API.OperationMethod<
   BookReservationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(234, __c7, 10) as any as S.Schema<BookReservationRequest>,
-  output: __S(237, __c7, 13) as any as S.Schema<Booking>,
+  input: __S(330, __c10, 10) as any as S.Schema<BookReservationRequest>,
+  output: __S(333, __c10, 13) as any as S.Schema<Booking>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -720,8 +748,8 @@ export const createReservation: API.OperationMethod<
   CreateReservationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(292, __c9, 4) as any as S.Schema<CreateReservationRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(388, __c12, 4) as any as S.Schema<CreateReservationRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -738,8 +766,8 @@ export const createReservationAsync: API.OperationMethod<
   CreateReservationAsyncError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(420, __c13, 4) as any as S.Schema<CreateReservationAsyncRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateReservationAsyncResponse>,
+  input: __S(516, __c16, 4) as any as S.Schema<CreateReservationAsyncRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<CreateReservationAsyncResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -756,8 +784,8 @@ export const createSmartReservation: API.OperationMethod<
   CreateSmartReservationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(484, __c15, 4) as any as S.Schema<CreateSmartReservationRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(580, __c18, 4) as any as S.Schema<CreateSmartReservationRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -774,8 +802,8 @@ export const deleteReservation: API.OperationMethod<
   DeleteReservationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteReservationRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<DeleteReservationResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteReservationRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<DeleteReservationResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -792,8 +820,8 @@ export const getReservation: API.OperationMethod<
   GetReservationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetReservationRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetReservationRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [NotFound],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -810,8 +838,8 @@ export const listReservations: API.OperationMethod<
   ListReservationsError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListReservationsRequest>,
-  output: __S(580, __c18, 4) as any as S.Schema<AdminSalesReservation>,
+  input: __S(672, __c21, 0) as any as S.Schema<ListReservationsRequest>,
+  output: __S(676, __c21, 4) as any as S.Schema<AdminSalesReservation>,
   errors: [NotFound],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -838,6 +866,27 @@ export const removeReservations: API.OperationMethod<
   span: "RemoveReservations",
 }));
 
+export type ReplaceReservationMarketingConsentError =
+  | NotFound
+  | UnprocessableEntity
+  | TicketCoOpError;
+/** Set the buyer's answer to the organizer's marketing consent Stores the buyer's answer on the order when an event of the reservation asks for marketing consent (event_details.marketing_consent), replacing an earlier answer; otherwise nothing is stored. Once the order is paid the answer is set on the buyer's profile. Send it before the payment: a reservation frozen under a payment refuses it. */
+export const replaceReservationMarketingConsent: API.OperationMethod<
+  ReplaceReservationMarketingConsentRequest,
+  Reservation,
+  ReplaceReservationMarketingConsentError,
+  TicketCoOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<ReplaceReservationMarketingConsentRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: TicketCoServiceErrors,
+  protocol: TicketCoProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceReservationMarketingConsent",
+}));
+
 export type SetReservationAmountsError =
   | Forbidden
   | NotFound
@@ -850,8 +899,8 @@ export const setReservationAmounts: API.OperationMethod<
   SetReservationAmountsError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<SetReservationAmountsRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(162, __c5, 2) as any as S.Schema<SetReservationAmountsRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -868,14 +917,32 @@ export const setReservationExpiration: API.OperationMethod<
   SetReservationExpirationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c4, 2) as any as S.Schema<SetReservationExpirationRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(194, __c6, 2) as any as S.Schema<SetReservationExpirationRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetReservationExpiration",
+}));
+
+export type SetReservationMarketingConsentError = NotFound | UnprocessableEntity | TicketCoOpError;
+/** Set the buyer's answer to the organizer's marketing consent Stores the buyer's answer on the order when an event of the reservation asks for marketing consent (event_details.marketing_consent), replacing an earlier answer; otherwise nothing is stored. Once the order is paid the answer is set on the buyer's profile. Send it before the payment: a reservation frozen under a payment refuses it. */
+export const setReservationMarketingConsent: API.OperationMethod<
+  SetReservationMarketingConsentRequest,
+  Reservation,
+  SetReservationMarketingConsentError,
+  TicketCoOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<SetReservationMarketingConsentRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: TicketCoServiceErrors,
+  protocol: TicketCoProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetReservationMarketingConsent",
 }));
 
 export type SetReservationPersonalisationError =
@@ -890,8 +957,8 @@ export const setReservationPersonalisation: API.OperationMethod<
   SetReservationPersonalisationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(165, __c5, 5) as any as S.Schema<SetReservationPersonalisationRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(261, __c8, 5) as any as S.Schema<SetReservationPersonalisationRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -908,8 +975,8 @@ export const updateReservation: API.OperationMethod<
   UpdateReservationError,
   TicketCoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(199, __c6, 7) as any as S.Schema<UpdateReservationRequest>,
-  output: __S(403, __c12, 19) as any as S.Schema<Reservation>,
+  input: __S(295, __c9, 7) as any as S.Schema<UpdateReservationRequest>,
+  output: __S(499, __c15, 19) as any as S.Schema<Reservation>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: TicketCoServiceErrors,
   protocol: TicketCoProtocol,
@@ -975,7 +1042,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reservation_ids: __S(352, __c11, 0),
+          reservation_ids: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "RemoveReservationsRequestDataAttributes" });
     case 1:
@@ -1021,14 +1088,49 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(257, __c8, 1),
+          account_id: S.String.pipe(T.Label()),
+          reservation_id: S.String.pipe(T.Label()),
+          data: __S(129, __c4, 1),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/reservations/v1/{account_id}/{reservation_id}/marketing_consent",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ReplaceReservationMarketingConsentRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accepted: S.Boolean,
+        }),
+      ).annotate({ identifier: "ReplaceReservationMarketingConsentRequestDataAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          attributes: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "ReplaceReservationMarketingConsentRequestData" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(353, __c11, 1),
         }),
       ).annotate({ identifier: "SetReservationAmountsRequestDataAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          attributes: __S(96, __c3, 0),
+          attributes: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "SetReservationAmountsRequestData" });
     case 2:
@@ -1036,7 +1138,7 @@ function __c3(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           reservation_id: S.String.pipe(T.Label()),
-          data: __S(97, __c3, 1),
+          data: __S(161, __c5, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1047,7 +1149,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SetReservationAmountsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1058,7 +1160,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(128, __c4, 0),
+          attributes: __S(192, __c6, 0),
         }),
       ).annotate({ identifier: "SetReservationExpirationRequestData" });
     case 2:
@@ -1066,7 +1168,7 @@ function __c4(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           reservation_id: S.String.pipe(T.Label()),
-          data: __S(129, __c4, 1),
+          data: __S(193, __c6, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1077,7 +1179,25 @@ function __c4(j: number): any {
       ).annotate({ identifier: "SetReservationExpirationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String.pipe(T.Label()),
+          reservation_id: S.String.pipe(T.Label()),
+          data: __S(129, __c4, 1),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/reservations/v1/{account_id}/{reservation_id}/marketing_consent",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetReservationMarketingConsentRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1097,19 +1217,19 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "SetReservationPersonalisationRequestDataAttributesHoldersItem" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buyer: S.optional(__S(160, __c5, 0)),
-          holders: S.optional(__S(162, __c5, 2)),
+          buyer: S.optional(__S(256, __c8, 0)),
+          holders: S.optional(__S(258, __c8, 2)),
         }),
       ).annotate({ identifier: "SetReservationPersonalisationRequestDataAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          attributes: __S(163, __c5, 3),
+          attributes: __S(259, __c8, 3),
         }),
       ).annotate({ identifier: "SetReservationPersonalisationRequestData" });
     case 5:
@@ -1117,7 +1237,7 @@ function __c5(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           reservation_id: S.String.pipe(T.Label()),
-          data: __S(164, __c5, 4),
+          data: __S(260, __c8, 4),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1128,7 +1248,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "SetReservationPersonalisationRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1145,27 +1265,27 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "UpdateReservationRequestDataAttributesOperationsItemDataItem" });
     case 2:
-      return S.Array(__S(193, __c6, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          data: __S(194, __c6, 2),
+          data: __S(290, __c9, 2),
         }),
       ).annotate({ identifier: "UpdateReservationRequestDataAttributesOperationsItem" });
     case 4:
-      return S.Array(__S(195, __c6, 3));
+      return S.Array(__S(291, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(196, __c6, 4),
+          operations: __S(292, __c9, 4),
         }),
       ).annotate({ identifier: "UpdateReservationRequestDataAttributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          attributes: __S(197, __c6, 5),
+          attributes: __S(293, __c9, 5),
         }),
       ).annotate({ identifier: "UpdateReservationRequestData" });
     case 7:
@@ -1173,8 +1293,8 @@ function __c6(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           reservation_uuid: S.String.pipe(T.Label()),
-          meta: S.optional(__S(192, __c6, 0)),
-          data: __S(198, __c6, 6),
+          meta: S.optional(__S(288, __c9, 0)),
+          data: __S(294, __c9, 6),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -1185,7 +1305,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdateReservationRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1207,7 +1327,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "BookReservationRequestDataAttributesHoldersItem" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1217,21 +1337,21 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "BookReservationRequestDataAttributesPaymentsItem" });
     case 4:
-      return S.Array(__S(227, __c7, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          buyer: S.optional(__S(224, __c7, 0)),
-          holders: S.optional(__S(226, __c7, 2)),
-          items: S.optional(__S(257, __c8, 1)),
-          payments: S.optional(__S(228, __c7, 4)),
+          buyer: S.optional(__S(320, __c10, 0)),
+          holders: S.optional(__S(322, __c10, 2)),
+          items: S.optional(__S(353, __c11, 1)),
+          payments: S.optional(__S(324, __c10, 4)),
         }),
       ).annotate({ identifier: "BookReservationRequestDataAttributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          attributes: S.optional(__S(229, __c7, 5)),
+          attributes: S.optional(__S(325, __c10, 5)),
         }),
       ).annotate({ identifier: "BookReservationRequestData" });
     case 7:
@@ -1253,8 +1373,8 @@ function __c7(j: number): any {
         S.Struct({
           channel: S.optional(S.String),
           device: S.optional(S.String),
-          source: S.optional(__S(231, __c7, 7)),
-          payment: S.optional(__S(232, __c7, 8)),
+          source: S.optional(__S(327, __c10, 7)),
+          payment: S.optional(__S(328, __c10, 8)),
         }),
       ).annotate({ identifier: "BookReservationRequestMeta" });
     case 10:
@@ -1262,8 +1382,8 @@ function __c7(j: number): any {
         S.Struct({
           account_uuid: S.String.pipe(T.Label()),
           reservation_uuid: S.String.pipe(T.Label()),
-          data: S.optional(__S(230, __c7, 6)),
-          meta: S.optional(__S(233, __c7, 9)),
+          data: S.optional(__S(326, __c10, 6)),
+          meta: S.optional(__S(329, __c10, 9)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1283,18 +1403,18 @@ function __c7(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           type: S.optional(S.String),
-          attributes: S.optional(__S(235, __c7, 11)),
+          attributes: S.optional(__S(331, __c10, 11)),
         }),
       ).annotate({ identifier: "BookingData" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(236, __c7, 12)),
+          data: S.optional(__S(332, __c10, 12)),
         }),
       ).annotate({ identifier: "Booking" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1304,10 +1424,10 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "BookReservationRequestDataAttributesItemsItem" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(352, __c11, 0));
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1315,37 +1435,37 @@ function __c9(j: number): any {
           id: S.String,
           quantity: S.optional(S.Number),
           currency_code: S.optional(S.String),
-          places: S.optional(__S(322, __c10, 2)),
+          places: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "CreateReservationRequestDataAttributesProductsItem" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(384, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           promo_code: S.optional(S.String),
           locale: S.optional(S.String),
-          products: __S(289, __c9, 1),
+          products: __S(385, __c12, 1),
         }),
       ).annotate({ identifier: "CreateReservationRequestDataAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          attributes: __S(290, __c9, 2),
+          attributes: __S(386, __c12, 2),
         }),
       ).annotate({ identifier: "CreateReservationRequestData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String.pipe(T.Label()),
-          meta: S.optional(__S(320, __c10, 0)),
-          data: __S(291, __c9, 3),
+          meta: S.optional(__S(416, __c13, 0)),
+          data: __S(387, __c12, 3),
         }).pipe(T.Http({ method: "POST", uri: "/reservations/v1/{account_id}", code: 200 })),
       ).annotate({ identifier: "CreateReservationRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1363,16 +1483,16 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "CreateReservationRequestDataAttributesProductsItemPlacesItem" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(417, __c13, 1));
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1395,17 +1515,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "ReservationDataAttributesInventoryItemIdMappingItem" });
     case 3:
-      return S.Array(__S(386, __c12, 2));
+      return S.Array(__S(482, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           requirement: S.String,
-          inventory_item_ids: S.optional(__S(352, __c11, 0)),
+          inventory_item_ids: S.optional(__S(448, __c14, 0)),
           values: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ReservationDataAttributesUnmetItem" });
     case 5:
-      return S.Array(__S(388, __c12, 4));
+      return S.Array(__S(484, __c15, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1431,7 +1551,7 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "ReservationDataAttributesItemsItemDetailsHoldersItem" });
     case 9:
-      return S.Array(__S(392, __c12, 8));
+      return S.Array(__S(488, __c15, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -1441,12 +1561,12 @@ function __c12(j: number): any {
           section_name: S.String,
           row: S.optional(S.NullOr(S.String)),
           seat: S.optional(S.NullOr(S.String)),
-          gates: S.optional(__S(352, __c11, 0)),
+          gates: S.optional(__S(448, __c14, 0)),
           entrance: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ReservationDataAttributesItemsItemDetailsSeatsDetailsItem" });
     case 11:
-      return S.Array(__S(394, __c12, 10));
+      return S.Array(__S(490, __c15, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -1455,6 +1575,7 @@ function __c12(j: number): any {
           event_end_time: S.optional(S.NullOr(S.String)),
           event_date: S.optional(S.NullOr(S.String)),
           event_timezone: S.optional(S.String),
+          marketing_consent: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ReservationDataAttributesItemsItemDetailsEventDetails" });
     case 13:
@@ -1463,10 +1584,10 @@ function __c12(j: number): any {
           name: S.String,
           description: S.NullOr(S.String),
           thumbnail: S.optional(S.NullOr(S.String)),
-          inventory_item_ids: S.optional(__S(352, __c11, 0)),
-          holders: S.optional(__S(393, __c12, 9)),
-          seats_details: S.optional(__S(395, __c12, 11)),
-          event_details: __S(396, __c12, 12),
+          inventory_item_ids: S.optional(__S(448, __c14, 0)),
+          holders: S.optional(__S(489, __c15, 9)),
+          seats_details: S.optional(__S(491, __c15, 11)),
+          event_details: __S(492, __c15, 12),
         }),
       ).annotate({ identifier: "ReservationDataAttributesItemsItemDetails" });
     case 14:
@@ -1487,7 +1608,7 @@ function __c12(j: number): any {
           product_alt_id: S.optional(S.String),
           product_type: S.String,
           ticket_personalization: S.String,
-          details: __S(397, __c12, 13),
+          details: __S(493, __c15, 13),
           quantity: S.Number,
           total: S.Number,
           unit_retail_price: S.Number,
@@ -1498,26 +1619,26 @@ function __c12(j: number): any {
           unit_price_vat_percent: S.Number,
           unit_fee_vat_percent: S.Number,
           discount: S.optional(S.Number),
-          offer_discount: S.optional(S.NullOr(__S(398, __c12, 14))),
+          offer_discount: S.optional(S.NullOr(__S(494, __c15, 14))),
         }),
       ).annotate({ identifier: "ReservationDataAttributesItemsItem" });
     case 16:
-      return S.Array(__S(399, __c12, 15));
+      return S.Array(__S(495, __c15, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           promo_code: S.optional(S.NullOr(S.String)),
           total: S.Number,
-          discount: S.NullOr(__S(385, __c12, 1)),
+          discount: S.NullOr(__S(481, __c15, 1)),
           currency: S.String,
           expires_at: S.optional(S.NullOr(S.String)),
-          inventory_item_id_mapping: S.optional(S.NullOr(__S(387, __c12, 3))),
+          inventory_item_id_mapping: S.optional(S.NullOr(__S(483, __c15, 3))),
           bookable: S.Boolean,
-          unmet: __S(389, __c12, 5),
-          buyer: __S(390, __c12, 6),
-          payment: S.optional(S.NullOr(__S(391, __c12, 7))),
-          items: __S(400, __c12, 16),
+          unmet: __S(485, __c15, 5),
+          buyer: __S(486, __c15, 6),
+          payment: S.optional(S.NullOr(__S(487, __c15, 7))),
+          items: __S(496, __c15, 16),
         }),
       ).annotate({ identifier: "ReservationDataAttributes" });
     case 18:
@@ -1525,19 +1646,19 @@ function __c12(j: number): any {
         S.Struct({
           id: S.String,
           type: S.String,
-          links: S.optional(__S(384, __c12, 0)),
-          attributes: __S(401, __c12, 17),
+          links: S.optional(__S(480, __c15, 0)),
+          attributes: __S(497, __c15, 17),
         }),
       ).annotate({ identifier: "ReservationData" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          data: __S(402, __c12, 18),
+          data: __S(498, __c15, 18),
         }),
       ).annotate({ identifier: "Reservation" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1545,37 +1666,37 @@ function __c13(j: number): any {
           id: S.Number,
           quantity: S.optional(S.Number),
           currency_code: S.optional(S.String),
-          places: S.optional(__S(322, __c10, 2)),
+          places: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "CreateReservationAsyncRequestDataAttributesProductsItem" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           promo_code: S.optional(S.String),
           locale: S.optional(S.String),
-          products: __S(417, __c13, 1),
+          products: __S(513, __c16, 1),
         }),
       ).annotate({ identifier: "CreateReservationAsyncRequestDataAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          attributes: __S(418, __c13, 2),
+          attributes: __S(514, __c16, 2),
         }),
       ).annotate({ identifier: "CreateReservationAsyncRequestData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String.pipe(T.Label()),
-          meta: S.optional(__S(320, __c10, 0)),
-          data: __S(419, __c13, 3),
+          meta: S.optional(__S(416, __c13, 0)),
+          data: __S(515, __c16, 3),
         }).pipe(T.Http({ method: "POST", uri: "/reservations/v1/{account_id}/async", code: 200 })),
       ).annotate({ identifier: "CreateReservationAsyncRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1583,7 +1704,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1597,11 +1718,11 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          attributes: __S(480, __c15, 0),
+          attributes: __S(576, __c18, 0),
         }),
       ).annotate({ identifier: "CreateSmartReservationRequestDataItem" });
     case 2:
-      return S.Array(__S(481, __c15, 1));
+      return S.Array(__S(577, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1623,8 +1744,8 @@ function __c15(j: number): any {
         S.Struct({
           account_id: S.String.pipe(T.Label()),
           inventory_id: S.String.pipe(T.Label()),
-          data: __S(482, __c15, 2),
-          meta: S.optional(__S(483, __c15, 3)),
+          data: __S(578, __c18, 2),
+          meta: S.optional(__S(579, __c18, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1635,7 +1756,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateSmartReservationRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1652,7 +1773,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteReservationRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1669,7 +1790,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetReservationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1707,15 +1828,15 @@ function __c18(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           type: S.optional(S.String),
-          attributes: S.optional(__S(577, __c18, 1)),
+          attributes: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "AdminSalesReservationDataItem" });
     case 3:
-      return S.Array(__S(578, __c18, 2));
+      return S.Array(__S(674, __c21, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(579, __c18, 3),
+          data: __S(675, __c21, 3),
         }),
       ).annotate({ identifier: "AdminSalesReservation" });
   }

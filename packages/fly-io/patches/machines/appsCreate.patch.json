@@ -1,11 +1,43 @@
 {
-  "description": "Type Conflict (409) on appsCreate so name-taken races are catchable.",
+  "description": "Type Conflict (409) and AppNameTaken (422 status: name_taken) on appsCreate. Observed live 2026-12-22 against api.machines.dev (POST /v1/apps with an existing app name): HTTP 422 {\"error\":\"Validation failed: Name has already been taken\",\"status\":\"name_taken\"}, matching Fly's OpenAPI MainStatusCode enum value \"name_taken\". Typing AppNameTaken (AlreadyExistsError) lets callers distinguish taken app names from other 422 validation failures.",
   "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AppNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 422,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 422,
+              "body": {
+                "/status": "name_taken"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "op": "add",
       "path": "/shapes/com.flyio.machines#AppsCreate/errors/1",
       "value": {
         "target": "com.flyio.machines#Conflict"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AppsCreate/errors/-",
+      "value": {
+        "target": "com.flyio.machines#AppNameTaken"
       }
     }
   ]

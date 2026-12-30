@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -115,6 +115,15 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Timestamps associated with this resource in a particular system. */
+export interface GoogleCloudDatacatalogV1SystemTimestamps {
+  /** Output only. Expiration timestamp of the resource within the given system. Currently only applicable to BigQuery resources. */
+  expireTime?: string | undefined;
+  /** Creation timestamp of the resource within the given system. */
+  createTime?: string | undefined;
+  /** Timestamp of the last modification of the resource or its metadata within a given system. Note: Depending on the source system, not every modification updates this timestamp. For example, BigQuery timestamps every metadata modification but not data or permission changes. */
+  updateTime?: string | undefined;
+}
 export type GoogleCloudDatacatalogV1TaxonomyServiceNameEnum =
   | "MANAGING_SYSTEM_UNSPECIFIED"
   | "MANAGING_SYSTEM_DATAPLEX"
@@ -132,33 +141,24 @@ export type GoogleCloudDatacatalogV1TaxonomyActivatedPolicyTypesItemEnum =
 export type GoogleCloudDatacatalogV1TaxonomyActivatedPolicyTypesItemEnumList = Array<
   GoogleCloudDatacatalogV1TaxonomyActivatedPolicyTypesItemEnum | (string & {})
 >;
-/** Timestamps associated with this resource in a particular system. */
-export interface GoogleCloudDatacatalogV1SystemTimestamps {
-  /** Creation timestamp of the resource within the given system. */
-  createTime?: string | undefined;
-  /** Timestamp of the last modification of the resource or its metadata within a given system. Note: Depending on the source system, not every modification updates this timestamp. For example, BigQuery timestamps every metadata modification but not data or permission changes. */
-  updateTime?: string | undefined;
-  /** Output only. Expiration timestamp of the resource within the given system. Currently only applicable to BigQuery resources. */
-  expireTime?: string | undefined;
-}
 /** A taxonomy is a collection of hierarchical policy tags that classify data along a common axis. For example, a "data sensitivity" taxonomy might contain the following policy tags: ``` + PII + Account number + Age + SSN + Zipcode + Financials + Revenue ``` A "data origin" taxonomy might contain the following policy tags: ``` + User data + Employee data + Partner data + Public data ``` */
 export interface GoogleCloudDatacatalogV1Taxonomy {
+  /** Optional. Description of this taxonomy. If not set, defaults to empty. The description must contain only Unicode characters, tabs, newlines, carriage returns, and page breaks, and be at most 2000 bytes long when encoded in UTF-8. */
+  description?: string | undefined;
+  /** Identifier. Resource name of this taxonomy in URL format. Note: Policy tag manager generates unique taxonomy IDs. */
+  name?: string | undefined;
+  /** Output only. Creation and modification timestamps of this taxonomy. */
+  taxonomyTimestamps?: GoogleCloudDatacatalogV1SystemTimestamps | undefined;
   /** Required. User-defined name of this taxonomy. The name can't start or end with spaces, must contain only Unicode letters, numbers, underscores, dashes, and spaces, and be at most 200 bytes long when encoded in UTF-8. The taxonomy display name must be unique within an organization. */
   displayName?: string | undefined;
-  /** Output only. Number of policy tags in this taxonomy. */
-  policyTagCount?: number | undefined;
   /** Output only. Identity of the service which owns the Taxonomy. This field is only populated when the taxonomy is created by a Google Cloud service. Currently only 'DATAPLEX' is supported. */
   service?: GoogleCloudDatacatalogV1TaxonomyService | undefined;
   /** Optional. A list of policy types that are activated for this taxonomy. If not set, defaults to an empty list. */
   activatedPolicyTypes?:
     | GoogleCloudDatacatalogV1TaxonomyActivatedPolicyTypesItemEnumList
     | undefined;
-  /** Output only. Creation and modification timestamps of this taxonomy. */
-  taxonomyTimestamps?: GoogleCloudDatacatalogV1SystemTimestamps | undefined;
-  /** Identifier. Resource name of this taxonomy in URL format. Note: Policy tag manager generates unique taxonomy IDs. */
-  name?: string | undefined;
-  /** Optional. Description of this taxonomy. If not set, defaults to empty. The description must contain only Unicode characters, tabs, newlines, carriage returns, and page breaks, and be at most 2000 bytes long when encoded in UTF-8. */
-  description?: string | undefined;
+  /** Output only. Number of policy tags in this taxonomy. */
+  policyTagCount?: number | undefined;
 }
 export interface CreateProjectsLocationsTaxonomiesRequest extends GoogleCloudDatacatalogV1Taxonomy {
   /** Selector specifying which fields to include in a partial response. */
@@ -169,14 +169,14 @@ export interface CreateProjectsLocationsTaxonomiesRequest extends GoogleCloudDat
 export type StringList = Array<string>;
 /** Denotes one policy tag in a taxonomy, for example, SSN. Policy tags can be defined in a hierarchy. For example: ``` + Geolocation + LatLong + City + ZipCode ``` Where the "Geolocation" policy tag contains three children. */
 export interface GoogleCloudDatacatalogV1PolicyTag {
-  /** Output only. Resource names of child policy tags of this policy tag. */
-  childPolicyTags?: StringList | undefined;
-  /** Resource name of this policy tag's parent policy tag. If empty, this is a top level tag. If not set, defaults to an empty string. For example, for the "LatLong" policy tag in the example above, this field contains the resource name of the "Geolocation" policy tag, and, for "Geolocation", this field is empty. */
-  parentPolicyTag?: string | undefined;
-  /** Identifier. Resource name of this policy tag in the URL format. The policy tag manager generates unique taxonomy IDs and policy tag IDs. */
-  name?: string | undefined;
   /** Required. User-defined name of this policy tag. The name can't start or end with spaces and must be unique within the parent taxonomy, contain only Unicode letters, numbers, underscores, dashes and spaces, and be at most 200 bytes long when encoded in UTF-8. */
   displayName?: string | undefined;
+  /** Output only. Resource names of child policy tags of this policy tag. */
+  childPolicyTags?: StringList | undefined;
+  /** Identifier. Resource name of this policy tag in the URL format. The policy tag manager generates unique taxonomy IDs and policy tag IDs. */
+  name?: string | undefined;
+  /** Resource name of this policy tag's parent policy tag. If empty, this is a top level tag. If not set, defaults to an empty string. For example, for the "LatLong" policy tag in the example above, this field contains the resource name of the "Geolocation" policy tag, and, for "Geolocation", this field is empty. */
+  parentPolicyTag?: string | undefined;
   /** Description of this policy tag. If not set, defaults to empty. The description must contain only Unicode characters, tabs, newlines, carriage returns and page breaks, and be at most 2000 bytes long when encoded in UTF-8. */
   description?: string | undefined;
 }
@@ -203,23 +203,23 @@ export interface DeleteProjectsLocationsTaxonomiesPolicyTagsRequest {
 export interface ExportProjectsLocationsTaxonomiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Serialized export taxonomies that contain all the policy tags as nested protocol buffers. */
-  serializedTaxonomies?: boolean | undefined;
   /** Required. Resource name of the project that the exported taxonomies belong to. */
   parent: string;
   /** Required. Resource names of the taxonomies to export. */
   taxonomies?: StringList | undefined;
+  /** Serialized export taxonomies that contain all the policy tags as nested protocol buffers. */
+  serializedTaxonomies?: boolean | undefined;
 }
 /** A nested protocol buffer that represents a policy tag and all its descendants. */
 export interface GoogleCloudDatacatalogV1SerializedPolicyTag {
-  /** Description of the serialized policy tag. At most 2000 bytes when encoded in UTF-8. If not set, defaults to an empty description. */
-  description?: string | undefined;
-  /** Children of the policy tag, if any. */
-  childPolicyTags?: GoogleCloudDatacatalogV1SerializedPolicyTagList | undefined;
   /** Required. Display name of the policy tag. At most 200 bytes when encoded in UTF-8. */
   displayName?: string | undefined;
   /** Resource name of the policy tag. This field is ignored when calling `ImportTaxonomies`. */
   policyTag?: string | undefined;
+  /** Children of the policy tag, if any. */
+  childPolicyTags?: GoogleCloudDatacatalogV1SerializedPolicyTagList | undefined;
+  /** Description of the serialized policy tag. At most 2000 bytes when encoded in UTF-8. If not set, defaults to an empty description. */
+  description?: string | undefined;
 }
 export type GoogleCloudDatacatalogV1SerializedPolicyTagList =
   Array<GoogleCloudDatacatalogV1SerializedPolicyTag>;
@@ -233,14 +233,14 @@ export type GoogleCloudDatacatalogV1SerializedTaxonomyActivatedPolicyTypesItemEn
 export interface GoogleCloudDatacatalogV1SerializedTaxonomy {
   /** Top level policy tags associated with the taxonomy, if any. */
   policyTags?: GoogleCloudDatacatalogV1SerializedPolicyTagList | undefined;
-  /** Required. Display name of the taxonomy. At most 200 bytes when encoded in UTF-8. */
-  displayName?: string | undefined;
   /** Description of the serialized taxonomy. At most 2000 bytes when encoded in UTF-8. If not set, defaults to an empty description. */
   description?: string | undefined;
   /** A list of policy types that are activated per taxonomy. */
   activatedPolicyTypes?:
     | GoogleCloudDatacatalogV1SerializedTaxonomyActivatedPolicyTypesItemEnumList
     | undefined;
+  /** Required. Display name of the taxonomy. At most 200 bytes when encoded in UTF-8. */
+  displayName?: string | undefined;
 }
 export type GoogleCloudDatacatalogV1SerializedTaxonomyList =
   Array<GoogleCloudDatacatalogV1SerializedTaxonomy>;
@@ -265,12 +265,12 @@ export type GoogleCloudDatacatalogV1MigrationConfigCatalogUiExperienceEnum =
   | "CATALOG_UI_EXPERIENCE_DISABLED";
 /** The configuration related to the migration to Dataplex Universal Catalog applied to an organization or project. It is the response message for SetConfig and RetrieveEffectiveConfig. */
 export interface GoogleCloudDatacatalogV1MigrationConfig {
+  /** The time when the Tag Template migration was enabled. If the Tag Template migration is not enabled, this field is not set. */
+  templateMigrationEnabledTime?: string | undefined;
   /** Opt-in status for the migration of Tag Templates to Dataplex Universal Catalog. */
   tagTemplateMigration?:
     | GoogleCloudDatacatalogV1MigrationConfigTagTemplateMigrationEnum
     | undefined;
-  /** The time when the Tag Template migration was enabled. If the Tag Template migration is not enabled, this field is not set. */
-  templateMigrationEnabledTime?: string | undefined;
   /** Opt-in status for the UI switch to Dataplex Universal Catalog. */
   catalogUiExperience?: GoogleCloudDatacatalogV1MigrationConfigCatalogUiExperienceEnum | undefined;
 }
@@ -316,10 +316,10 @@ export interface Expr {
   title?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -335,10 +335,10 @@ export type BindingList = Array<Binding>;
 export interface Policy {
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsTaxonomiesPolicyTagsRequest extends GetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -390,31 +390,31 @@ export interface GoogleCloudDatacatalogV1ImportTaxonomiesResponse {
 export interface ListProjectsLocationsTaxonomiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The pagination token of the next results page. If not set, the first page is returned. The token is returned in the response to a previous list request. */
+  pageToken?: string | undefined;
   /** Required. Resource name of the project to list the taxonomies of. */
   parent: string;
   /** Supported field for filter is 'service' and value is 'dataplex'. Eg: service=dataplex. */
   filter?: string | undefined;
-  /** The pagination token of the next results page. If not set, the first page is returned. The token is returned in the response to a previous list request. */
-  pageToken?: string | undefined;
   /** The maximum number of items to return. Must be a value between 1 and 1000 inclusively. If not set, defaults to 50. */
   pageSize?: number | undefined;
 }
 /** Response message for ListTaxonomies. */
 export interface GoogleCloudDatacatalogV1ListTaxonomiesResponse {
-  /** Pagination token of the next results page. Empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** Taxonomies that the project contains. */
   taxonomies?: GoogleCloudDatacatalogV1TaxonomyList | undefined;
+  /** Pagination token of the next results page. Empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsTaxonomiesPolicyTagsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of items to return. Must be a value between 1 and 1000 inclusively. If not set, defaults to 50. */
-  pageSize?: number | undefined;
   /** Required. Resource name of the taxonomy to list the policy tags of. */
   parent: string;
   /** The pagination token of the next results page. If not set, returns the first page. The token is returned in the response to a previous list request. */
   pageToken?: string | undefined;
+  /** The maximum number of items to return. Must be a value between 1 and 1000 inclusively. If not set, defaults to 50. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudDatacatalogV1PolicyTagList = Array<GoogleCloudDatacatalogV1PolicyTag>;
 /** Response message for ListPolicyTags. */
@@ -441,10 +441,10 @@ export interface PatchProjectsLocationsTaxonomiesPolicyTagsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of this policy tag in the URL format. The policy tag manager generates unique taxonomy IDs and policy tag IDs. */
-  name: string;
   /** Specifies the fields to update. You can update only display name, description, and parent policy tag. If not set, defaults to all updatable fields. For more information, see [FieldMask] (https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask). */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of this policy tag in the URL format. The policy tag manager generates unique taxonomy IDs and policy tag IDs. */
+  name: string;
 }
 /** Request message for ReplaceTaxonomy. */
 export interface GoogleCloudDatacatalogV1ReplaceTaxonomyRequest {
@@ -1149,8 +1149,8 @@ function __c4(j: number): any {
         S.Struct({
           title: S.optional(S.String),
           expression: S.optional(S.String),
-          location: S.optional(S.String),
           description: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -1167,8 +1167,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
-          etag: S.optional(S.String),
           bindings: S.optional(__S(18, __c4, 2)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -1278,9 +1278,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1293,8 +1293,8 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           taxonomies: S.optional(__S(36, __c9, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1ListTaxonomiesResponse" });
   }
@@ -1305,9 +1305,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1356,8 +1356,8 @@ function __c13(j: number): any {
           __S(112, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1571,28 +1571,28 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          expireTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDatacatalogV1SystemTimestamps" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String),
           identity: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1TaxonomyService" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          expireTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDatacatalogV1SystemTimestamps" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          policyTagCount: S.optional(S.Number),
-          service: S.optional(__S(100, __c25, 0)),
-          activatedPolicyTypes: S.optional(__S(104, __c26, 0)),
-          taxonomyTimestamps: S.optional(__S(101, __c25, 1)),
-          name: S.optional(S.String),
           description: S.optional(S.String),
+          name: S.optional(S.String),
+          taxonomyTimestamps: S.optional(__S(100, __c25, 0)),
+          displayName: S.optional(S.String),
+          service: S.optional(__S(101, __c25, 1)),
+          activatedPolicyTypes: S.optional(__S(104, __c26, 0)),
+          policyTagCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1Taxonomy" });
   }
@@ -1628,10 +1628,10 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          childPolicyTags: S.optional(__S(116, __c29, 0)),
-          parentPolicyTag: S.optional(S.String),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          childPolicyTags: S.optional(__S(116, __c29, 0)),
+          name: S.optional(S.String),
+          parentPolicyTag: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1PolicyTag" });
@@ -1689,9 +1689,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          serializedTaxonomies: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           taxonomies: S.optional(__S(116, __c29, 0).pipe(T.Query())),
+          serializedTaxonomies: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1719,10 +1719,10 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          childPolicyTags: S.optional(S.suspend(() => __S(141, __c35, 1))),
           displayName: S.optional(S.String),
           policyTag: S.optional(S.String),
+          childPolicyTags: S.optional(S.suspend(() => __S(141, __c35, 1))),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1SerializedPolicyTag" });
     case 1:
@@ -1731,9 +1731,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyTags: S.optional(__S(141, __c35, 1)),
-          displayName: S.optional(S.String),
           description: S.optional(S.String),
           activatedPolicyTypes: S.optional(__S(104, __c26, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1SerializedTaxonomy" });
   }
@@ -1768,8 +1768,8 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tagTemplateMigration: S.optional(S.String),
           templateMigrationEnabledTime: S.optional(S.String),
+          tagTemplateMigration: S.optional(S.String),
           catalogUiExperience: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogV1MigrationConfig" });

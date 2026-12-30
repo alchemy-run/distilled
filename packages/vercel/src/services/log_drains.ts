@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -238,6 +238,7 @@ export interface GetAllLogDrainsRequest {
 }
 export type GetAllLogDrainsResponseBodyItemProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -341,6 +342,7 @@ export interface GetConfigurableLogDrainRequest {
 }
 export type GetConfigurableLogDrainResponseProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"

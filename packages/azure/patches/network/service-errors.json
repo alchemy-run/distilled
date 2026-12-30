@@ -1,0 +1,76 @@
+{
+  "description": "Microsoft.Network serialises writes per resource and answers a concurrent write with `AnotherOperationInProgress` or `RetryableError`, or with messages like \"in Updating state from previous operation\" / \"Previous request in-progress\". Type them on this service only: both codes are generic ARM concurrency codes other resource providers return too, so they cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire responses recorded on the class and its message matchers in #687/#2160 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.network#NetworkOperationInProgress",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "Microsoft.Network: the resource provider is still applying another write to the same resource (VNet, NSG, load balancer, ...); retry. Codes `AnotherOperationInProgress`, `RetryableError`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/code": "AnotherOperationInProgress"
+              }
+            },
+            {
+              "body": {
+                "/error/code": "RetryableError"
+              }
+            },
+            {
+              "body": {
+                "/code": "AnotherOperationInProgress"
+              }
+            },
+            {
+              "body": {
+                "/code": "RetryableError"
+              }
+            },
+            {
+              "message": {
+                "includes": "in Updating state from previous operation"
+              }
+            },
+            {
+              "message": {
+                "includes": "Previous request in-progress"
+              }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "AnotherOperationInProgress"
+              }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "RetryableError"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.network#Network/errors",
+      "value": [
+        {
+          "target": "com.azure.network#NetworkOperationInProgress"
+        }
+      ]
+    }
+  ]
+}

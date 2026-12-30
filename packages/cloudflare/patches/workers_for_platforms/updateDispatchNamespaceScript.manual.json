@@ -1738,7 +1738,8 @@
           "text": {
             "target": "smithy.api#String",
             "traits": {
-              "smithy.api#required": {}
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
             }
           },
           "type": {
@@ -2106,10 +2107,16 @@
             }
           },
           "key_base64": {
-            "target": "smithy.api#String"
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
           },
           "key_jwk": {
-            "target": "smithy.api#Document"
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
           },
           "type": {
             "target": "com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptBindingSecretKeyType",
@@ -2802,6 +2809,36 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptObservabilityAgents",
+      "value": {
+        "type": "structure",
+        "members": {
+          "enabled": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether Agents observability is enabled for the Worker."
+            }
+          },
+          "head_sampling_rate": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate."
+            }
+          },
+          "persist": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether Agents observability data is persisted for the Worker."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Agents observability settings for the Worker. The Agents tab lists a Worker's agent traces only when `enabled` is true."
+        }
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptMetadataObservability",
       "value": {
         "type": "structure",
@@ -2832,6 +2869,9 @@
           },
           "redact_query_string": {
             "target": "smithy.api#Boolean"
+          },
+          "agents": {
+            "target": "com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptObservabilityAgents"
           }
         }
       }

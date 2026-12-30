@@ -69,7 +69,7 @@ export type UniFiOpError =
  */
 export type UniFiConsoleOpContext = ApiKey | HttpClient.HttpClient;
 
-/** Context of every Site Manager, Mobility and Carrier Fabric operation. */
+/** Context of every Site Manager and Mobility operation. */
 export type UniFiCloudOpContext = ApiKey | HttpClient.HttpClient;
 
 /** The input member that picks the console for one call (scripts/generate.ts adds it). */

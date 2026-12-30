@@ -11,7 +11,7 @@
  * rejects a Fly token, and the protocol never mints a Sprites token.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
   EncodeArgs,
@@ -292,7 +292,7 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
           }),
         );
       }
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,

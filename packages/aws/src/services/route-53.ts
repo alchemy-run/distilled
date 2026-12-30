@@ -507,25 +507,25 @@ export class NoSuchChange
     "NoSuchChange",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchCidrCollectionException
   extends /*@__PURE__*/ S.TaggedError<NoSuchCidrCollectionException>()(
     "NoSuchCidrCollectionException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchCidrLocationException
   extends /*@__PURE__*/ S.TaggedError<NoSuchCidrLocationException>()(
     "NoSuchCidrLocationException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchCloudWatchLogsLogGroup
   extends /*@__PURE__*/ S.TaggedError<NoSuchCloudWatchLogsLogGroup>()(
     "NoSuchCloudWatchLogsLogGroup",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchDelegationSet
   extends /*@__PURE__*/ S.TaggedError<NoSuchDelegationSet>()("NoSuchDelegationSet", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -535,49 +535,49 @@ export class NoSuchGeoLocation
     "NoSuchGeoLocation",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchHealthCheck
   extends /*@__PURE__*/ S.TaggedError<NoSuchHealthCheck>()(
     "NoSuchHealthCheck",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchHealthCheckSource
   extends /*@__PURE__*/ S.TaggedError<NoSuchHealthCheckSource>()(
     "NoSuchHealthCheckSource",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchHostedZone
   extends /*@__PURE__*/ S.TaggedError<NoSuchHostedZone>()(
     "NoSuchHostedZone",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchKeySigningKey
   extends /*@__PURE__*/ S.TaggedError<NoSuchKeySigningKey>()(
     "NoSuchKeySigningKey",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchQueryLoggingConfig
   extends /*@__PURE__*/ S.TaggedError<NoSuchQueryLoggingConfig>()(
     "NoSuchQueryLoggingConfig",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchTrafficPolicy
   extends /*@__PURE__*/ S.TaggedError<NoSuchTrafficPolicy>()(
     "NoSuchTrafficPolicy",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchTrafficPolicyInstance
   extends /*@__PURE__*/ S.TaggedError<NoSuchTrafficPolicyInstance>()(
     "NoSuchTrafficPolicyInstance",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NotAuthorizedException
   extends /*@__PURE__*/ S.TaggedError<NotAuthorizedException>()(
     "NotAuthorizedException",
@@ -687,13 +687,13 @@ export class VPCAssociationAuthorizationNotFound
     "VPCAssociationAuthorizationNotFound",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class VPCAssociationNotFound
   extends /*@__PURE__*/ S.TaggedError<VPCAssociationNotFound>()(
     "VPCAssociationNotFound",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type ResourceId = string;
 export type SigningKeyName = string;
 export interface ActivateKeySigningKeyRequest {

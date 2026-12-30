@@ -90,6 +90,8 @@ export interface RepoListItem {
   default_branch: string;
   /** The repository description; null when none is known. */
   description: string | null;
+  /** Whether dreaming (the nightly memory reconciliation pass) runs on this repository. On by default. */
+  dreaming_enabled: boolean;
   /** owner/repo; the repository ID when no name is known. */
   full_name: string;
   /** GitHub's numeric repository ID; 0 when the repository has no current GitHub metadata. */
@@ -110,6 +112,8 @@ export interface RepoListItem {
   owning_project_id: string;
   /** Deprecated: use capabilities. The caller's tier: read, write, or admin. admin means can_manage_settings and does not imply write. */
   permission: string;
+  /** Whether review agents' findings are posted as reviews on the repository's pull requests. On by default. */
+  pr_reviews_enabled: boolean;
   /** Whether the repository is private. */
   private: boolean;
   /** Whether sessions on this repository can be shared by public link. */
@@ -655,6 +659,7 @@ function __c2(j: number): any {
           checkpoint_count: S.Number,
           default_branch: S.String,
           description: S.NullOr(S.String),
+          dreaming_enabled: S.Boolean,
           full_name: S.String,
           github_id: S.Number,
           html_url: S.NullOr(S.String),
@@ -665,6 +670,7 @@ function __c2(j: number): any {
           open_pr_count: S.Number,
           owning_project_id: S.String,
           permission: S.String,
+          pr_reviews_enabled: S.Boolean,
           private: S.Boolean,
           public_sharing_enabled: S.Boolean,
           repo_group_id: S.optional(S.String),

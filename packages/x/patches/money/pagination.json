@@ -1,0 +1,82 @@
+{
+  "description": "Page X Money's list operations, which the converter's detection does not recognise. Each list takes `limit` and `starting_after` and answers `{ data, has_more }`, newest first; the spec's `starting_after` description and the API reference (https://api.money.x.com/docs/api-reference/list-payments) say to pass the `id` of the last item of the previous page until `has_more` is false. Keyset pagination follows the last item's `id` and stops on an empty or short page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListAccounts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListCustomers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListDisputes/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListPayments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListPayouts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListRefunds/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.money#ListSettlements/traits/smithy.api#paginated",
+      "value": {
+        "mode": "keyset",
+        "inputToken": "starting_after",
+        "outputToken": "id",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

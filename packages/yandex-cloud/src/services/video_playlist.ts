@@ -36,7 +36,7 @@ export interface PlaylistItem {
   /** Identifier of an episode included in the playlist. */
   episodeId?: string | undefined;
   /** Position of this item in the playlist sequence (zero-indexed). Determines the playback order of content in the playlist. */
-  position?: string | undefined;
+  position?: bigint | undefined;
 }
 export type PlaylistItemList = Array<PlaylistItem>;
 export interface CreatePlaylistRequest {
@@ -178,7 +178,7 @@ export interface ListPlaylistsRequest {
   /** ID of the channel containing the playlists to list. */
   channelId?: string | undefined;
   /** The maximum number of playlists to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListPlaylistsResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "title", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -411,20 +411,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -439,7 +439,7 @@ function __c2(j: number): any {
         S.Struct({
           videoId: S.optional(S.String),
           episodeId: S.optional(S.String),
-          position: S.optional(S.String),
+          position: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PlaylistItem" });
     case 1:
@@ -510,8 +510,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          playerUrl: S.String,
-          html: S.String,
+          playerUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          html: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetPlayerURLResponse" });
   }
@@ -538,12 +538,12 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          channelId: S.String,
-          title: S.String,
-          description: S.String,
-          items: __S(9, __c2, 1),
-          stylePresetId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          channelId: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          items: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          stylePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
@@ -556,7 +556,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -574,8 +574,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          playlists: __S(33, __c8, 1),
-          nextPageToken: S.String,
+          playlists: __S(33, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPlaylistsResponse" });
   }

@@ -27,7 +27,10 @@
  *      that operation, matched by status and the envelope's `code`, with the
  *      envelope's members and the code's `extras`. A code a service error
  *      already matches (`DaytonaServiceErrors`) stays with the service.
- *   5. `finalizeConvert` applies `patches/v2/<model>/*.json` and the verbNoun
+ *   5. Convert the sandbox events socket, `sandbox-events-protocol.json`, to
+ *      the `sandbox_events` model. It gives example frames, not schemas: a
+ *      frame's schema is what its examples have in common.
+ *   6. `finalizeConvert` applies `patches/v2/<model>/*.json` and the verbNoun
  *      renames.
  *
  * `scripts/generate.ts` then compiles the models.
@@ -36,6 +39,10 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { getErrorMatchers } from "@distilled.cloud/core/trait";
+import {
+  convertMessagesToSmithy,
+  type MessagesDocument,
+} from "@distilled.cloud/dev/codegen/messages";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -405,6 +412,116 @@ if (unattached.length > 0) {
 
 console.log(
   `✅ ${buckets.length} Smithy models (${totalOps} operations, ${totalErrors} error classes) → ${outDir}`,
+);
+
+// ---- 5. The sandbox events socket ------------------------------------------
+
+/** The JSON Schema that every example matches. */
+const schemaOf = (examples: readonly unknown[]): Json => {
+  const values = examples.filter((value) => value !== null);
+  const nullable = values.length < examples.length;
+  const typed = (schema: Json): Json =>
+    nullable ? { ...schema, type: [schema.type, "null"] } : schema;
+  const [first] = values;
+  if (Array.isArray(first)) {
+    return typed({ type: "array", items: schemaOf((values as unknown[][]).flat()) });
+  }
+  if (typeof first === "object") {
+    const objects = values as Json[];
+    const keys = [...new Set(objects.flatMap((value) => Object.keys(value)))];
+    return typed({
+      type: "object",
+      properties: Object.fromEntries(
+        keys.map((key) => [
+          key,
+          schemaOf(objects.filter((value) => key in value).map((value) => value[key])),
+        ]),
+      ),
+      required: keys.filter((key) => objects.every((value) => key in value)),
+    });
+  }
+  return typed({ type: typeof first });
+};
+
+interface FrameExample {
+  readonly name: string;
+  readonly frame: Json;
+  readonly semantics: string;
+}
+
+const eventsDocument = (protocol: Json): MessagesDocument => {
+  const framesOf = (examples: readonly FrameExample[]) => {
+    const byType = new Map<string, FrameExample[]>();
+    for (const example of examples) {
+      const { type } = example.frame;
+      byType.set(type, [...(byType.get(type) ?? []), example]);
+    }
+    return byType;
+  };
+  const client = framesOf(protocol.client_frames);
+  const server = framesOf(protocol.server_frames);
+  const enums: Json = {
+    status: Object.keys(protocol.sdk_state_decoding).filter((status) => status !== "*"),
+    code: protocol.error_codes,
+  };
+  const schemas: Json = {};
+  const pushed: Json[] = [];
+  for (const [type, examples] of server) {
+    if (type === "ping") continue;
+    const schema = schemaOf(examples.map((example) => example.frame));
+    for (const [member, values] of Object.entries<string[]>(enums)) {
+      if (member in schema.properties) schema.properties[member].enum = values;
+    }
+    schema.properties.type = { type: "string", enum: [type] };
+    const name = `${toPascal(type)}Frame`;
+    schemas[name] = { ...schema, description: examples[0]!.semantics };
+    pushed.push({ $ref: `#/schemas/${name}` });
+  }
+  const sent = (type: string) => {
+    const [example] = client.get(type)!;
+    const { type: _type, ...frame } = example!.frame;
+    return {
+      name: toPascal(type),
+      kind: "notification" as const,
+      type,
+      description: example!.semantics,
+      ...(Object.keys(frame).length === 0 ? {} : { input: schemaOf([frame]) }),
+    };
+  };
+  return {
+    schemas: { ...schemas, ServerFrame: { oneOf: pushed } },
+    messages: [
+      sent("subscribe"),
+      sent("unsubscribe"),
+      sent("ping"),
+      {
+        name: "SandboxEvents",
+        kind: "event",
+        type: "frame",
+        description: "The frames the server sends, in arrival order. Consume it once.",
+        input: { $ref: "#/schemas/ServerFrame" },
+      },
+      {
+        name: "ServerPing",
+        kind: "ask",
+        type: "ping",
+        description: server.get("ping")![0]!.semantics,
+      },
+    ],
+  };
+};
+
+writeModel(
+  path.join(outDir, "sandbox_events.json"),
+  convertMessagesToSmithy(
+    eventsDocument(
+      loadSpec({
+        name: "events",
+        specPath: "specs/spec-mirror-daytona/specs/v2/sandbox-events-protocol.json",
+      }),
+    ),
+    { namespace: "com.daytona.sandbox_events", serviceName: "DaytonaSandboxEvents" },
+  ),
 );
 
 await finalizeConvert({

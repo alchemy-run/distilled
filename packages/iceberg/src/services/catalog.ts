@@ -261,7 +261,7 @@ export class NoSuchFunctionException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchFunctionException" } }],
   )
 {
@@ -284,7 +284,7 @@ export class NoSuchNamespaceException
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/error/type": "NoSuchNamespaceException" } },
       { status: 404, body: { "/error/type": "NamespaceActionForbidden" } },
@@ -306,7 +306,7 @@ export class NoSuchPlanIdException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchPlanIdException" } }],
   )
 {
@@ -325,7 +325,7 @@ export class NoSuchPlanTaskException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchPlanTaskException" } }],
   )
 {
@@ -344,7 +344,7 @@ export class NoSuchTableException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/error/type": "NoSuchTableException" } },
       { status: 404, body: { "/error/type": "TableActionForbidden" } },
@@ -366,7 +366,7 @@ export class NoSuchViewException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(64, __c2, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchViewException" } }],
   )
 {
@@ -385,7 +385,7 @@ export class NoSuchWarehouseException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchWarehouseException" } }],
   )
 {

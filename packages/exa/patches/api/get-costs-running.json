@@ -1,0 +1,29 @@
+{
+  "description": "`GET /admin/costs` answers `202 {\"status\":\"running\"}` while the costs are still being computed (the spec's `CostsRunning` response: \"Call again after the `Retry-After` seconds\"). The converter keeps only the 200 body, so add `status` and make the 200 fields optional. Drop the pagination, because a page without `nextCursor` ends `.pages()` and `.items()` with no error, which would report no costs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.exa.api#Costs/members/status",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "`running` while the costs are still being computed; the other fields are then absent. Call again after a few seconds. Absent when the costs are ready."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.exa.api#Costs/members/object/traits/smithy.api#required"
+    },
+    { "op": "remove", "path": "/shapes/com.exa.api#Costs/members/data/traits/smithy.api#required" },
+    {
+      "op": "remove",
+      "path": "/shapes/com.exa.api#Costs/members/hasMore/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.exa.api#Costs/members/nextCursor/traits/smithy.api#required"
+    },
+    { "op": "remove", "path": "/shapes/com.exa.api#GetCosts/traits/smithy.api#paginated" }
+  ]
+}

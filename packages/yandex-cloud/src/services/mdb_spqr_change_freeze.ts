@@ -97,7 +97,7 @@ export interface GetChangeFreezeResponse {
   /** The time when the change freeze is scheduled to end. */
   endAt?: string | undefined;
   /** Duration of the change freeze in seconds. */
-  durationSeconds: string;
+  durationSeconds: bigint;
   /** Reason for the change freeze. */
   reason: string;
   /** The user who created the change freeze. */
@@ -117,13 +117,13 @@ export interface GetLimitsRequest {
 }
 export interface ChangeFreezeConstraints {
   /** Maximum total duration of change freezes per year, in seconds. */
-  yearlyLimitSeconds: string;
+  yearlyLimitSeconds: bigint;
   /** Maximum duration of a single change freeze, in seconds. */
-  maxPeriodSeconds: string;
+  maxPeriodSeconds: bigint;
   /** Minimum gap between change freezes, in seconds. */
-  minGapSeconds: string;
+  minGapSeconds: bigint;
   /** Maximum advance time for scheduling a change freeze, in seconds. */
-  maxAdvanceSeconds: string;
+  maxAdvanceSeconds: bigint;
 }
 export interface GetLimitsResponse {
   /** ID of the resource. */
@@ -131,15 +131,15 @@ export interface GetLimitsResponse {
   /** Constraints for change freezes. */
   constraints?: ChangeFreezeConstraints | undefined;
   /** Number of seconds already used this year. */
-  usedSecondsThisYear: string;
+  usedSecondsThisYear: bigint;
   /** Number of seconds remaining this year. */
-  remainingSecondsThisYear: string;
+  remainingSecondsThisYear: bigint;
 }
 export interface ListChangeFreezesRequest {
   /** Full path to the resource to list change freezes for. */
   resourcePath?: ResourceList | undefined;
   /** The maximum number of change freezes to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. Omitted on the first request. */
   pageToken?: string | undefined;
   /** Filter list by various fields. */
@@ -156,7 +156,7 @@ export interface ChangeFreeze {
   /** The time when the change freeze is scheduled to end. */
   endAt?: string | undefined;
   /** Duration of the change freeze in seconds. */
-  durationSeconds: string;
+  durationSeconds: bigint;
   /** Reason for the change freeze. */
   reason: string;
   /** The user who created the change freeze. */
@@ -329,20 +329,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -372,8 +372,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resource" });
     case 1:
@@ -381,16 +381,16 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          resourcePath: __S(13, __c3, 1),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourcePath: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
           startAt: S.optional(S.String),
           endAt: S.optional(S.String),
-          durationSeconds: S.String,
-          reason: S.String,
-          createdBy: S.String,
+          durationSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          reason: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          status: S.String,
-          updatedBy: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetChangeFreezeResponse" });
@@ -414,19 +414,21 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          yearlyLimitSeconds: S.String,
-          maxPeriodSeconds: S.String,
-          minGapSeconds: S.String,
-          maxAdvanceSeconds: S.String,
+          yearlyLimitSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxPeriodSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          minGapSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxAdvanceSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ChangeFreezeConstraints" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.String,
+          resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
           constraints: S.optional(__S(17, __c4, 1)),
-          usedSecondsThisYear: S.String,
-          remainingSecondsThisYear: S.String,
+          usedSecondsThisYear: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          remainingSecondsThisYear: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "GetLimitsResponse" });
   }
@@ -437,7 +439,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourcePath: S.optional(__S(13, __c3, 1)),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
         }).pipe(
@@ -454,8 +456,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changeFreezes: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          changeFreezes: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListChangeFreezesResponse" });
   }

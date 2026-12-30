@@ -122,20 +122,6 @@ export class OrganizationNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface CreateSingleMemberUser {
-  email: string;
-}
-export interface CreateSingleMember {
-  user: CreateSingleMemberUser;
-}
-/** Omitted or null members are treated as an empty batch. */
-export type BulkCreateMembersRequestMembers = Array<CreateSingleMember>;
-export interface BulkCreateMembersRequest {
-  organizationId: string;
-  /** Omitted or null members are treated as an empty batch. */
-  members?: BulkCreateMembersRequestMembers | null | undefined;
-}
-export type OrganizationsMemberMeta = { [key: string]: unknown | undefined };
 export interface MemberPolicyRole {
   id: string;
 }
@@ -155,6 +141,25 @@ export interface MemberPolicy {
   roles: MemberPolicyRoles;
   scopes: MemberPolicyScopes;
 }
+/** Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy. Policies supplied for an already-active membership do not replace its existing policies. Use `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies. */
+export type CreateSingleMemberPolicies = Array<MemberPolicy>;
+export interface CreateSingleMemberUser {
+  email: string;
+}
+export interface CreateSingleMember {
+  /** Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy. Policies supplied for an already-active membership do not replace its existing policies. Use `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies. */
+  policies?: CreateSingleMemberPolicies | null | undefined;
+  user: CreateSingleMemberUser;
+}
+/** Omitted or null members are treated as an empty batch. */
+export type BulkCreateMembersRequestMembers = Array<CreateSingleMember>;
+export interface BulkCreateMembersRequest {
+  /** The ID of the organization to add members to. */
+  organizationId: string;
+  /** Omitted or null members are treated as an empty batch. */
+  members?: BulkCreateMembersRequestMembers | null | undefined;
+}
+export type OrganizationsMemberMeta = { [key: string]: unknown | undefined };
 /** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
 export type OrganizationsMemberPolicies = Array<MemberPolicy>;
 export type OrganizationsMemberStatus = "active" | "pending" | "rejected" | "canceled";
@@ -175,9 +180,11 @@ export interface OrganizationsMember {
   updateTime: string;
   user: MemberSubjectUser;
 }
+/** The created organization memberships. */
 export type BulkCreateMembersResponseResult = Array<OrganizationsMember>;
 export type BulkCreateMembersResponse = BulkCreateMembersResponseResult;
 export interface CreateMemberRequest {
+  /** The ID of the organization to add a member to. */
   organizationId: string;
   member: CreateSingleMember;
 }
@@ -256,8 +263,9 @@ export interface CreateOrganizationResponse {
   profile?: OrganizationsProfile | null | undefined;
 }
 export interface DeleteMemberRequest {
+  /** The ID of the organization containing the membership. */
   organizationId: string;
-  /** Organization Member ID */
+  /** The ID of the organization membership to delete. */
   memberId: string;
 }
 export interface DeleteMemberResponse {
@@ -644,8 +652,9 @@ export interface GetLogAuditHistoryResponse {
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface GetMemberRequest {
+  /** The ID of the organization containing the membership. */
   organizationId: string;
-  /** Organization Member ID */
+  /** The ID of the organization membership to retrieve. */
   memberId: string;
 }
 export type GetMemberResponseMeta = { [key: string]: unknown | undefined };
@@ -792,6 +801,7 @@ export interface LegacyAccount {
   settings: LegacyAccountSettings;
 }
 export type ListAccountsResponseResultItem = OrganizationsAccount | LegacyAccount;
+/** Accounts in the organization matching the query. */
 export type ListAccountsResponseResult = Array<ListAccountsResponseResultItem>;
 export type ListAccountsResponse = ListAccountsResponseResult;
 export type ListMembersRequestStatusItem = "active" | "pending" | "rejected" | "canceled";
@@ -808,6 +818,7 @@ export interface ListMembersRequestUser {
   email?: ListMembersRequestUserEmail | undefined;
 }
 export interface ListMembersRequest {
+  /** The ID of the organization whose members to list. */
   organizationId: string;
   /** Filter the list of memberships by membership status. Defaults to `active`, `pending`, and `rejected`; pass `canceled` explicitly to include canceled memberships. */
   status?: ListMembersRequestStatus | undefined;
@@ -817,6 +828,7 @@ export interface ListMembersRequest {
   pageSize?: number | undefined;
   user?: ListMembersRequestUser | undefined;
 }
+/** Organization memberships matching the query. */
 export type ListMembersResponseResult = Array<OrganizationsMember>;
 export type ListMembersResponse = ListMembersResponseResult;
 export type ListOrganizationsRequestId = Array<string>;
@@ -886,6 +898,7 @@ export interface Organization {
   parent?: CreateOrganizationResponseParent | null | undefined;
   profile?: OrganizationsProfile | null | undefined;
 }
+/** Organizations matching the query. */
 export type ListOrganizationsResponseResult = Array<Organization>;
 export interface ListOrganizationsResponse {
   result: ListOrganizationsResponseResult;
@@ -983,6 +996,31 @@ export interface ListSharesResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+/** The complete desired policy assignment. An empty array removes every policy. */
+export type ReplaceMemberRequestPolicies = Array<MemberPolicy>;
+export interface ReplaceMemberRequest {
+  /** The ID of the organization containing the membership. */
+  organizationId: string;
+  /** The ID of the organization membership to update. */
+  memberId: string;
+  /** The complete desired policy assignment. An empty array removes every policy. */
+  policies: ReplaceMemberRequestPolicies;
+}
+export type ReplaceMemberResponseMeta = { [key: string]: unknown | undefined };
+/** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+export type ReplaceMemberResponsePolicies = Array<MemberPolicy>;
+export type ReplaceMemberResponseStatus = "active" | "pending" | "rejected" | "canceled";
+export interface ReplaceMemberResponse {
+  createTime: string;
+  /** Organization Member ID */
+  id: string;
+  meta: ReplaceMemberResponseMeta;
+  /** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+  policies?: ReplaceMemberResponsePolicies | null | undefined;
+  status: ReplaceMemberResponseStatus;
+  updateTime: string;
+  user: MemberSubjectUser;
+}
 export type UpdateInviteRequestStatus = "accept" | "reject";
 export interface UpdateInviteRequest {
   /** The ID of the organization associated with the invitation. */
@@ -1032,6 +1070,7 @@ export interface UpdateOrganizationResponse {
   profile?: OrganizationsProfile | null | undefined;
 }
 export interface UpdateProfileRequest {
+  /** The ID of the organization whose business profile to update. */
   organizationId: string;
   businessAddress?: string | null | undefined;
   businessEmail?: string | null | undefined;
@@ -1066,8 +1105,8 @@ export const createMember: API.OperationMethod<
   CreateMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<CreateMemberRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<CreateMemberResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateMemberRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<CreateMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1084,8 +1123,8 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c20, 1) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(169, __c21, 1) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<CreateOrganizationResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1102,8 +1141,8 @@ export const deleteMember: API.OperationMethod<
   DeleteMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteMemberRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<DeleteMemberResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteMemberRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<DeleteMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1120,8 +1159,8 @@ export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<DeleteOrganizationResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<DeleteOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1138,8 +1177,8 @@ export const getBillingUsage: API.OperationMethod<
   GetBillingUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetBillingUsageRequest>,
-  output: __S(221, __c27, 5) as any as S.Schema<GetBillingUsageResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<GetBillingUsageRequest>,
+  output: __S(229, __c28, 5) as any as S.Schema<GetBillingUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1158,8 +1197,8 @@ export const getLogAudit: API.PaginatedOperationMethod<
   AuditLogsV2Org
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(228, __c28, 4) as any as S.Schema<GetLogAuditRequest>,
-    output: __S(247, __c30, 7) as any as S.Schema<GetLogAuditResponse>,
+    input: __S(236, __c29, 4) as any as S.Schema<GetLogAuditRequest>,
+    output: __S(255, __c31, 7) as any as S.Schema<GetLogAuditResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1186,8 +1225,8 @@ export const getLogAuditHistory: API.PaginatedOperationMethod<
   AuditLogsV2Org
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(248, __c31, 0) as any as S.Schema<GetLogAuditHistoryRequest>,
-    output: __S(247, __c30, 7) as any as S.Schema<GetLogAuditHistoryResponse>,
+    input: __S(256, __c32, 0) as any as S.Schema<GetLogAuditHistoryRequest>,
+    output: __S(255, __c31, 7) as any as S.Schema<GetLogAuditHistoryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1214,7 +1253,7 @@ export const getMember: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<GetMemberResponse>,
+  output: __S(160, __c20, 0) as any as S.Schema<GetMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1232,7 +1271,7 @@ export const getOrganization: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<GetOrganizationResponse>,
+  output: __S(184, __c23, 0) as any as S.Schema<GetOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1347,6 +1386,24 @@ export const listShares: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ReplaceMemberError = CloudflareOpError;
+/** Replace organization member policies Replace an active organization member's policies. **Access Control:** Availability depends on the organization's capabilities. Organization Roles must be available for the member, and actors cannot update their own membership. */
+export const replaceMember: API.OperationMethod<
+  ReplaceMemberRequest,
+  ReplaceMemberResponse,
+  ReplaceMemberError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<ReplaceMemberRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<ReplaceMemberResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceMember",
+}));
+
 export type UpdateInviteError = CloudflareOpError;
 /** Handle organization invite Accept or reject an invitation to a specific organization. The credential must belong to the invited user. No additional API token permission is required. */
 export const updateInvite: API.OperationMethod<
@@ -1355,8 +1412,8 @@ export const updateInvite: API.OperationMethod<
   UpdateInviteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateInviteRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<UpdateInviteResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<UpdateInviteRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<UpdateInviteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1373,8 +1430,8 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<UpdateOrganizationResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<UpdateOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1391,8 +1448,8 @@ export const updateProfile: API.OperationMethod<
   UpdateProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<UpdateProfileRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<UpdateProfileResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<UpdateProfileRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<UpdateProfileResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1580,7 +1637,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
-          status: S.optional(__S(232, __c29, 0).pipe(T.Query())),
+          status: S.optional(__S(240, __c30, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
           user: S.optional(__S(49, __c6, 1).pipe(T.DeepQuery("user"))),
@@ -1617,7 +1674,7 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(__S(184, __c23, 0).pipe(T.Query())),
+          id: S.optional(__S(192, __c24, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           direction: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
@@ -1635,10 +1692,10 @@ function __c7(j: number): any {
         S.Struct({
           createTime: S.String.pipe(T.Body("create_time")),
           id: S.String,
-          meta: __S(169, __c21, 1),
+          meta: __S(177, __c22, 1),
           name: S.String,
-          parent: S.optional(S.NullOr(__S(170, __c21, 2))),
-          profile: S.optional(S.NullOr(__S(171, __c21, 3))),
+          parent: S.optional(S.NullOr(__S(178, __c22, 2))),
+          profile: S.optional(S.NullOr(__S(179, __c22, 3))),
         }),
       ).annotate({ identifier: "Organization" });
     case 5:
@@ -1731,6 +1788,26 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
+          memberId: S.String.pipe(T.Label("member_id")),
+          policies: __S(125, __c15, 5),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/organizations/{organization_id}/members/{member_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ReplaceMemberRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
           memberCode: S.String.pipe(T.Label("member_code")),
           status: S.String,
         })
@@ -1756,7 +1833,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateInviteResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1768,29 +1845,6 @@ function __c10(j: number): any {
           .pipe(T.Http({ method: "PUT", uri: "/organizations/{organization_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateOrganizationRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-          businessAddress: S.optional(S.NullOr(S.String).pipe(T.Body("business_address"))),
-          businessEmail: S.optional(S.NullOr(S.String).pipe(T.Body("business_email"))),
-          businessName: S.optional(S.NullOr(S.String).pipe(T.Body("business_name"))),
-          businessPhone: S.optional(S.NullOr(S.String).pipe(T.Body("business_phone"))),
-          externalMetadata: S.optional(S.NullOr(S.String).pipe(T.Body("external_metadata"))),
-        })
-          .pipe(
-            T.Http({ method: "PUT", uri: "/organizations/{organization_id}/profile", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateProfileRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "UpdateProfileResponse",
-      });
   }
 }
 function __c12(j: number): any {
@@ -1847,6 +1901,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          policies: S.optional(S.NullOr(__S(125, __c15, 5))),
           user: __S(112, __c14, 0),
         }),
       ).annotate({ identifier: "CreateSingleMember" });
@@ -1912,6 +1967,29 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
+          businessAddress: S.optional(S.NullOr(S.String).pipe(T.Body("business_address"))),
+          businessEmail: S.optional(S.NullOr(S.String).pipe(T.Body("business_email"))),
+          businessName: S.optional(S.NullOr(S.String).pipe(T.Body("business_name"))),
+          businessPhone: S.optional(S.NullOr(S.String).pipe(T.Body("business_phone"))),
+          externalMetadata: S.optional(S.NullOr(S.String).pipe(T.Body("external_metadata"))),
+        })
+          .pipe(
+            T.Http({ method: "PUT", uri: "/organizations/{organization_id}/profile", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateProfileRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "UpdateProfileResponse",
+      });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
           member: __S(113, __c14, 1),
         })
           .pipe(
@@ -1921,7 +1999,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateMemberRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1937,7 +2015,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateMemberResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1954,14 +2032,14 @@ function __c20(j: number): any {
         S.Struct({
           name: S.String,
           parent: S.optional(__S(136, __c17, 0)),
-          profile: S.optional(__S(160, __c20, 0)),
+          profile: S.optional(__S(168, __c21, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/organizations", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrganizationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1986,9 +2064,9 @@ function __c21(j: number): any {
             areChildAccountsAccessibleByOrgMembers: S.optional(
               S.NullOr(S.Boolean).pipe(T.Body("are_child_accounts_accessible_by_org_members")),
             ),
-            hierarchyTags: S.optional(S.NullOr(__S(184, __c23, 0)).pipe(T.Body("hierarchy_tags"))),
+            hierarchyTags: S.optional(S.NullOr(__S(192, __c24, 0)).pipe(T.Body("hierarchy_tags"))),
             managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
-            tenantFlags: S.optional(S.NullOr(__S(168, __c21, 0)).pipe(T.Body("tenant_flags"))),
+            tenantFlags: S.optional(S.NullOr(__S(176, __c22, 0)).pipe(T.Body("tenant_flags"))),
             tenantType: S.optional(S.NullOr(S.String).pipe(T.Body("tenant_type"))),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -2013,28 +2091,28 @@ function __c21(j: number): any {
       ).annotate({ identifier: "OrganizationsProfile" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           createTime: S.String.pipe(T.Body("create_time")),
           id: S.String,
-          meta: __S(169, __c21, 1),
+          meta: __S(177, __c22, 1),
           name: S.String,
-          parent: S.optional(S.NullOr(__S(170, __c21, 2))),
-          profile: S.optional(S.NullOr(__S(171, __c21, 3))),
+          parent: S.optional(S.NullOr(__S(178, __c22, 2))),
+          profile: S.optional(S.NullOr(__S(179, __c22, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrganizationResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2053,7 +2131,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteMemberRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2063,7 +2141,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteMemberResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2075,7 +2153,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2096,7 +2174,7 @@ function __c27(j: number): any {
     case 1:
       return S.Union([S.String, S.Boolean]);
     case 2:
-      return S.Record(S.String, __S(217, __c27, 1));
+      return S.Record(S.String, __S(225, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2128,7 +2206,7 @@ function __c27(j: number): any {
           serviceProviderName: S.String.pipe(T.Body("ServiceProviderName")),
           subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
           subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(218, __c27, 2)).pipe(T.Body("Tags"))),
+          tags: S.optional(S.NullOr(__S(226, __c28, 2)).pipe(T.Body("Tags"))),
           xBillableMetricId: S.String.pipe(T.Body("x_BillableMetricId")),
           xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
           xProductCategoryName: S.optional(
@@ -2141,25 +2219,25 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "CostAndUsageData" });
     case 4:
-      return S.Array(__S(219, __c27, 3));
+      return S.Array(__S(227, __c28, 3));
     case 5:
       return S.suspend(() =>
-        __S(220, __c27, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(228, __c28, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingUsageResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(232, __c29, 0)),
+          not: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "GetLogAuditRequestActionResult" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(184, __c23, 0)),
+          not: S.optional(__S(192, __c24, 0)),
         }),
       ).annotate({ identifier: "GetLogAuditRequestActorEmail" });
     case 2:
@@ -2167,7 +2245,7 @@ function __c28(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          not: S.optional(__S(226, __c28, 2)),
+          not: S.optional(__S(234, __c29, 2)),
         }),
       ).annotate({ identifier: "GetLogAuditRequestRawStatusCode" });
     case 4:
@@ -2180,52 +2258,52 @@ function __c28(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           actionResult: S.optional(
-            __S(224, __c28, 0).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
+            __S(232, __c29, 0).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
           ),
           actionType: S.optional(
-            __S(224, __c28, 0).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
+            __S(232, __c29, 0).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
           ),
           actorContext: S.optional(
-            __S(224, __c28, 0).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
+            __S(232, __c29, 0).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
           ),
           actorEmail: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
+            __S(233, __c29, 1).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
           ),
-          actorId: S.optional(__S(225, __c28, 1).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
+          actorId: S.optional(__S(233, __c29, 1).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
           actorIpAddress: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
+            __S(233, __c29, 1).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
           ),
           actorTokenId: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
+            __S(233, __c29, 1).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
           ),
           actorTokenName: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
+            __S(233, __c29, 1).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
           ),
           actorType: S.optional(
-            __S(224, __c28, 0).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
+            __S(232, __c29, 0).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
           ),
-          id: S.optional(__S(225, __c28, 1).pipe(T.DeepQuery("id"))),
+          id: S.optional(__S(233, __c29, 1).pipe(T.DeepQuery("id"))),
           rawCfRayId: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
+            __S(233, __c29, 1).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
           ),
           rawMethod: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
+            __S(233, __c29, 1).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
           ),
           rawStatusCode: S.optional(
-            __S(227, __c28, 3).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
+            __S(235, __c29, 3).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
           ),
-          rawUri: S.optional(__S(225, __c28, 1).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
+          rawUri: S.optional(__S(233, __c29, 1).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
           resourceId: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
+            __S(233, __c29, 1).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
           ),
           resourceProduct: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
+            __S(233, __c29, 1).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
           ),
           resourceType: S.optional(
-            __S(225, __c28, 1).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
+            __S(233, __c29, 1).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
           ),
           resourceScope: S.optional(
-            __S(224, __c28, 0).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
+            __S(232, __c29, 0).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
           ),
         })
           .pipe(
@@ -2239,13 +2317,13 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetLogAuditRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2298,26 +2376,26 @@ function __c30(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.NullOr(__S(240, __c30, 0))),
-          actor: S.optional(S.NullOr(__S(241, __c30, 1))),
+          action: S.optional(S.NullOr(__S(248, __c31, 0))),
+          actor: S.optional(S.NullOr(__S(249, __c31, 1))),
           id: S.optional(S.NullOr(S.String)),
-          organization: S.optional(S.NullOr(__S(242, __c30, 2))),
-          raw: S.optional(S.NullOr(__S(243, __c30, 3))),
-          resource: S.optional(S.NullOr(__S(244, __c30, 4))),
+          organization: S.optional(S.NullOr(__S(250, __c31, 2))),
+          raw: S.optional(S.NullOr(__S(251, __c31, 3))),
+          resource: S.optional(S.NullOr(__S(252, __c31, 4))),
         }),
       ).annotate({ identifier: "AuditLogsV2Org" });
     case 6:
-      return S.Array(__S(245, __c30, 5));
+      return S.Array(__S(253, __c31, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          result: __S(246, __c30, 6).pipe(T.EnvelopePayload()),
+          result: __S(254, __c31, 6).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetLogAuditResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

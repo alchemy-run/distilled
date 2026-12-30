@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -157,7 +157,7 @@ export interface TicketV2PricingBreakdown {
   /** Amount including VAT, in minor currency units. */
   gross: number;
 }
-/** A full breakdown of what this ticket costs. Null if pricing has not been calculated for this ticket yet. All monetary values are integers in minor currency units (e.g. 2750 means 27.50 in the ticket's currency). */
+/** A full breakdown of what this ticket costs. Null for a ticket that isn't paid yet, or when the price can't be counted. All monetary values are integers in minor currency units (e.g. 2750 means 27.50 in the ticket's currency). */
 export interface TicketV2Pricing {
   /** The 3-letter currency code this ticket was priced in. */
   currency: string;
@@ -312,6 +312,9 @@ export type TicketV2ItemGrossesRelationshipDataList =
 export interface TicketV2ItemGrossesRelationship {
   data: TicketV2ItemGrossesRelationshipDataList;
 }
+export type TicketV2BookingRelationshipData = TicketV2ProductRelationshipData;
+/** Present when `?include=booking` was requested and the ticket's order is paid. A reservation's ticket has none (see `reservation_id`). */
+export type TicketV2BookingRelationship = TicketV2SeasonPassTicketRelationship;
 export interface TicketV2DataRelationships {
   /** ?include=inventory */
   inventory?: TicketV2InventoryRelationship | null | undefined;
@@ -327,6 +330,8 @@ export interface TicketV2DataRelationships {
   subscription?: TicketV2SubscriptionRelationship | null | undefined;
   /** ?include=item_grosses - left out until the ticket has a sales record. */
   item_grosses?: TicketV2ItemGrossesRelationship | undefined;
+  /** ?include=booking - only for a paid order. */
+  booking?: TicketV2SeasonPassTicketRelationship | undefined;
 }
 export interface TicketV2Data {
   id: string;
@@ -521,18 +526,33 @@ export interface TicketV2IncludedItemGross {
   /** Every attribute is returned unless `fields[item_grosses]` names a subset; then only those are. */
   attributes: TicketV2IncludedItemGrossAttributes;
 }
+export type TicketV2IncludedBookingType = "bookings";
+export interface TicketV2IncludedBookingAttributes {
+  /** When the order was created, in UTC. */
+  created_at: string;
+  /** What the buyer chose at checkout. Null when the event didn't ask. */
+  marketing_consent: boolean | null;
+}
+/** The booking (paid order) this ticket belongs to. Included when you request `?include=booking`; only present when the ticket's order is paid. */
+export interface TicketV2IncludedBooking {
+  /** Same value as the ticket's `booking_id`. */
+  id: string;
+  type: TicketV2IncludedBookingType;
+  attributes: TicketV2IncludedBookingAttributes;
+}
 export type TicketV2IncludedItem =
   | TicketV2IncludedTicket
   | TicketV2IncludedProduct
   | TicketV2IncludedEventInventory
   | TicketV2IncludedSubscription
-  | TicketV2IncludedItemGross;
-/** Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, or their nested forms). Each entry is one of the shapes below, distinguished by `type`. */
+  | TicketV2IncludedItemGross
+  | TicketV2IncludedBooking;
+/** Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, booking, or their nested forms). Each entry is one of the shapes below, distinguished by `type`. */
 export type TicketV2IncludedList = Array<TicketV2IncludedItem>;
 /** A single ticket. `holder`, `buyer`, `place`, `booking_id`, and `reservation_id` are always included (their value may be null); everything under `relationships`/`included` is opt-in via `?include=` and is left out entirely (not null) when not requested. */
 export interface TicketV2 {
   data: TicketV2Data;
-  /** Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, or their nested forms). Each entry is one of the shapes below, distinguished by `type`. */
+  /** Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, booking, or their nested forms). Each entry is one of the shapes below, distinguished by `type`. */
   included?: TicketV2IncludedList | undefined;
 }
 export type GetTicketRequestFieldsMap = { [key: string]: unknown | undefined };
@@ -541,7 +561,7 @@ export interface GetTicketRequest {
   account_id: string;
   /** Ticket UUID */
   ticket_id: string;
-  /** Comma-separated list of relations to include. Supported: `product`, `inventory`, `inventory.event_inventories`, `event_tickets`, `event_tickets.product`, `event_tickets.inventory`, `subscription`, `item_grosses`. `item_grosses` lists the ticket's sales record and, for a closed bundle ticket, every part's. (`holder`/`buyer`/`place` are always included and never need to be requested.) */
+  /** Comma-separated list of relations to include. Supported: `product`, `inventory`, `inventory.event_inventories`, `event_tickets`, `event_tickets.product`, `event_tickets.inventory`, `subscription`, `item_grosses`, `booking`. `item_grosses` lists the ticket's sales record and, for a closed bundle ticket, every part's. `booking` is the ticket's paid order (`id`, `created_at`, `marketing_consent`); a reservation's ticket has none. (`holder`/`buyer`/`place` are always included and never need to be requested.) */
   include?: string | undefined;
   /** Sparse fieldsets keyed by resource or nested relationship. */
   fields?: GetTicketRequestFieldsMap | undefined;
@@ -557,6 +577,8 @@ export interface GetTicketRequest {
   fields_event_tickets_?: string | undefined;
   /** Sparse fieldset for the sales records (item_grosses). */
   fields_item_grosses_?: string | undefined;
+  /** Sparse fieldset for the booking relationship. */
+  fields_booking_?: string | undefined;
 }
 export interface JsonApiErrorObjectSource {
   pointer?: string | undefined;
@@ -824,6 +846,7 @@ function __c2(j: number): any {
           subscription_ticket: S.optional(S.NullOr(__S(83, __c2, 19))),
           subscription: S.optional(S.NullOr(__S(78, __c2, 14))),
           item_grosses: S.optional(__S(82, __c2, 18)),
+          booking: S.optional(__S(83, __c2, 19)),
         }),
       ).annotate({ identifier: "TicketV2DataRelationships" });
     case 21:
@@ -864,6 +887,7 @@ function __c3(j: number): any {
           fields_inventory_: S.optional(S.String.pipe(T.Query("fields[inventory]"))),
           fields_event_tickets_: S.optional(S.String.pipe(T.Query("fields[event_tickets]"))),
           fields_item_grosses_: S.optional(S.String.pipe(T.Query("fields[item_grosses]"))),
+          fields_booking_: S.optional(S.String.pipe(T.Query("fields[booking]"))),
         }).pipe(T.Http({ method: "GET", uri: "/tickets/v2/{account_id}/{ticket_id}", code: 200 })),
       ).annotate({ identifier: "GetTicketRequest" });
   }

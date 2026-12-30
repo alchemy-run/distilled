@@ -1,0 +1,54 @@
+{
+  "description": "Microsoft.Datadog answers a Datadog Marketplace SaaS purchase that cannot be validated (e.g. on a Free Trial subscription or before the Marketplace terms are accepted) with HTTP 400 `ResourceCreationValidateFailed` \"The resource validation failed.\". Type it on this service only: `ResourceCreationValidateFailed` is a generic ARM validation code other resource providers return too, so it cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire response recorded on the class in #687 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.datadog#DatadogMonitorCreationValidateFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Microsoft.Datadog: the Datadog Marketplace SaaS purchase behind a monitor cannot be validated, e.g. on a Free Trial subscription or before the Datadog Marketplace terms are accepted; HTTP 400 `ResourceCreationValidateFailed` \"The resource validation failed.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "ResourceCreationValidateFailed"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/code": "ResourceCreationValidateFailed"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/error/details/0/code": "ResourceCreationValidateFailed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.datadog#Datadog/errors",
+      "value": [
+        {
+          "target": "com.azure.datadog#DatadogMonitorCreationValidateFailed"
+        }
+      ]
+    }
+  ]
+}

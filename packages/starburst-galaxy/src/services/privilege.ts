@@ -81,7 +81,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -109,7 +109,8 @@ export type EntityKind =
   | "Policy"
   | "RowFilter"
   | "DataProduct"
-  | "DataDomain";
+  | "DataDomain"
+  | "ContextConnection";
 export type PrivilegeEnum =
   | "ManageSecurity"
   | "CreateRole"

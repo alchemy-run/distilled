@@ -142,30 +142,30 @@ export interface BackupDatabaseResponse {
 }
 export interface StorageOption {
   storageTypeId?: string | undefined;
-  groupCount?: string | undefined;
+  groupCount?: bigint | undefined;
 }
 export type StorageOptionList = Array<StorageOption>;
 export interface StorageConfig {
   storageOptions?: StorageOptionList | undefined;
   /** output only field: storage size limit of dedicated database. */
-  storageSizeLimit?: string | undefined;
+  storageSizeLimit?: bigint | undefined;
 }
 export interface ScalePolicyFixedScale {
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 /** Autoscaling algorithm that tracks metric and reactively scale database nodes to keep metric close to the specified target value. */
 export interface ScalePolicyAutoScaleTargetTracking {
   /** A percentage of database nodes average CPU utilization. */
-  cpuUtilizationPercent?: string | undefined;
+  cpuUtilizationPercent?: bigint | undefined;
 }
 /** Scale policy that dynamically changes the number of database nodes within a user-defined range. */
 export interface ScalePolicyAutoScale {
   /** Type of autoscaling algorithm. */
   targetTracking?: ScalePolicyAutoScaleTargetTracking | undefined;
   /** Minimum number of nodes to which autoscaling can scale the database. */
-  minSize?: string | undefined;
+  minSize?: bigint | undefined;
   /** Maximum number of nodes to which autoscaling can scale the database. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
 }
 export interface ScalePolicy {
   fixedScale?: ScalePolicyFixedScale | undefined;
@@ -188,15 +188,15 @@ export interface DedicatedDatabase {
 }
 export interface ServerlessDatabase {
   /** Let's define 1 RU - 1 request unit Let's define 1 RCU - 1 request capacity unit, which is 1 RU per second. If `enable_throttling_rcu_limit` flag is true, the database will be throttled using `throttling_rcu_limit` value. Otherwise, the database is throttled using the cloud quotas. If zero, all requests will be blocked until non zero value is set. */
-  throttlingRcuLimit?: string | undefined;
+  throttlingRcuLimit?: bigint | undefined;
   /** Specify serverless database storage size limit. If zero, default value is applied. */
-  storageSizeLimit?: string | undefined;
+  storageSizeLimit?: bigint | undefined;
   /** If false, the database is throttled by cloud value. */
   enableThrottlingRcuLimit?: boolean | undefined;
   /** Specify the number of provisioned RCUs to pay less if the database has predictable load. You will be charged for the provisioned capacity regularly even if this capacity is not fully consumed. You will be charged for the on-demand consumption only if provisioned capacity is consumed. */
-  provisionedRcuLimit?: string | undefined;
+  provisionedRcuLimit?: bigint | undefined;
   /** write quota for topic service, defined in bytes per second. */
-  topicWriteQuota?: string | undefined;
+  topicWriteQuota?: bigint | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 export type BackupSettingsList = Array<BackupSettings>;
@@ -215,7 +215,7 @@ export type AlertEvaluationStatusList = Array<AlertEvaluationStatus>;
 export interface NotificationChannel {
   notificationChannelId?: string | undefined;
   notifyAboutStatuses?: AlertEvaluationStatusList | undefined;
-  repeateNotifyDelayMs?: string | undefined;
+  repeateNotifyDelayMs?: bigint | undefined;
 }
 export type NotificationChannelList = Array<NotificationChannel>;
 export interface AlertParameterDoubleParameterValue {
@@ -228,9 +228,14 @@ export interface AlertParameterIntegerParameterValue {
   /** Required. Parameter name */
   name?: string | undefined;
   /** Required. Parameter value */
+  value?: bigint | undefined;
+}
+export interface AlertParameterTextParameterValue {
+  /** Required. Parameter name */
+  name?: string | undefined;
+  /** Required. Parameter value */
   value?: string | undefined;
 }
-export type AlertParameterTextParameterValue = AlertParameterIntegerParameterValue;
 export interface AlertParameterTextListParameterValue {
   /** Required. Parameter name */
   name?: string | undefined;
@@ -241,7 +246,7 @@ export type AlertParameterLabelListParameterValue = AlertParameterTextListParame
 export interface AlertParameter {
   doubleParameterValue?: AlertParameterDoubleParameterValue | undefined;
   integerParameterValue?: AlertParameterIntegerParameterValue | undefined;
-  textParameterValue?: AlertParameterIntegerParameterValue | undefined;
+  textParameterValue?: AlertParameterTextParameterValue | undefined;
   textListParameterValue?: AlertParameterTextListParameterValue | undefined;
   labelListParameterValue?: AlertParameterTextListParameterValue | undefined;
 }
@@ -379,7 +384,7 @@ export interface GetDatabaseResponse {
 export interface ListDatabasesRequest {
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListDatabases requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListDatabases request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -779,20 +784,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -811,10 +816,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 1:
@@ -828,7 +833,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          days: S.optional(__S(98, __c3, 2)),
+          days: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
           executeTime: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "DaysOfWeekBackupSchedule" });
@@ -837,14 +842,14 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: S.optional(__S(100, __c3, 4)),
+          daysOfWeek: S.optional(__S(100, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyBackupSchedule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
-          recurrence: S.optional(S.String),
+          recurrence: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RecurringBackupSchedule" });
     case 7:
@@ -859,14 +864,16 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           backupSchedule: S.optional(__S(103, __c3, 7)),
           backupTimeToLive: S.optional(S.String),
-          sourcePaths: S.optional(__S(64, __c2, 0)),
-          sourcePathsToExclude: S.optional(__S(64, __c2, 0)),
-          type: S.optional(S.String),
-          storageClass: S.optional(S.String),
+          sourcePaths: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          sourcePathsToExclude: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          storageClass: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("STORAGE_CLASS_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "BackupSettings" });
   }
@@ -893,7 +900,7 @@ function __c4(j: number): any {
           locationId: S.optional(S.String),
           labels: S.optional(__S(171, __c5, 11)),
           backupConfig: S.optional(__S(173, __c5, 13)),
-          monitoringConfig: S.optional(__S(183, __c5, 23)),
+          monitoringConfig: S.optional(__S(184, __c5, 24)),
           deletionProtection: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -911,8 +918,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          storageTypeId: S.optional(S.String),
-          groupCount: S.optional(S.String),
+          storageTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          groupCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "StorageOption" });
     case 1:
@@ -920,28 +929,30 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          storageOptions: S.optional(__S(161, __c5, 1)),
-          storageSizeLimit: S.optional(S.String),
+          storageOptions: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
+          storageSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "StorageConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationPercent: S.optional(S.String),
+          cpuUtilizationPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScaleTargetTracking" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           targetTracking: S.optional(__S(164, __c5, 4)),
-          minSize: S.optional(S.String),
-          maxSize: S.optional(S.String),
+          minSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScale" });
     case 6:
@@ -954,35 +965,43 @@ function __c5(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.optional(S.String),
+          zoneId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ZonalDatabase" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          regionId: S.optional(S.String),
+          regionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RegionalDatabase" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           storageConfig: S.optional(__S(162, __c5, 2)),
           scalePolicy: S.optional(__S(166, __c5, 6)),
-          networkId: S.optional(S.String),
-          subnetIds: S.optional(__S(64, __c2, 0)),
-          securityGroupIds: S.optional(__S(64, __c2, 0)),
-          assignPublicIps: S.optional(S.Boolean),
+          networkId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetIds: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          securityGroupIds: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
+          assignPublicIps: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DedicatedDatabase" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          throttlingRcuLimit: S.optional(S.String),
-          storageSizeLimit: S.optional(S.String),
-          enableThrottlingRcuLimit: S.optional(S.Boolean),
-          provisionedRcuLimit: S.optional(S.String),
-          topicWriteQuota: S.optional(S.String),
+          throttlingRcuLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          storageSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          enableThrottlingRcuLimit: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          provisionedRcuLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          topicWriteQuota: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ServerlessDatabase" });
     case 11:
@@ -992,15 +1011,17 @@ function __c5(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          backupSettings: S.optional(__S(172, __c5, 12)),
+          backupSettings: S.optional(__S(172, __c5, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BackupConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          notificationChannelId: S.optional(S.String),
-          notifyAboutStatuses: S.optional(__S(98, __c3, 2)),
-          repeateNotifyDelayMs: S.optional(S.String),
+          notificationChannelId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          notifyAboutStatuses: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          repeateNotifyDelayMs: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "NotificationChannel" });
     case 15:
@@ -1008,54 +1029,61 @@ function __c5(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.Number),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "AlertParameterDoubleParameterValue" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AlertParameterIntegerParameterValue" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          values: S.optional(__S(64, __c2, 0)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "AlertParameterTextParameterValue" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          values: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "AlertParameterTextListParameterValue" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           doubleParameterValue: S.optional(__S(176, __c5, 16)),
           integerParameterValue: S.optional(__S(177, __c5, 17)),
-          textParameterValue: S.optional(__S(177, __c5, 17)),
-          textListParameterValue: S.optional(__S(178, __c5, 18)),
-          labelListParameterValue: S.optional(__S(178, __c5, 18)),
+          textParameterValue: S.optional(__S(178, __c5, 18)),
+          textListParameterValue: S.optional(__S(179, __c5, 19)),
+          labelListParameterValue: S.optional(__S(179, __c5, 19)),
         }),
       ).annotate({ identifier: "AlertParameter" });
-    case 20:
-      return S.Array(__S(179, __c5, 19));
     case 21:
+      return S.Array(__S(180, __c5, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          alertId: S.optional(S.String),
-          alertTemplateId: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          notificationChannels: S.optional(__S(175, __c5, 15)),
-          alertParameters: S.optional(__S(180, __c5, 20)),
-          alertThresholds: S.optional(__S(180, __c5, 20)),
+          alertId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          alertTemplateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          notificationChannels: S.optional(__S(175, __c5, 15)).pipe(S.withDecodingDefaultKey([])),
+          alertParameters: S.optional(__S(181, __c5, 21)).pipe(S.withDecodingDefaultKey([])),
+          alertThresholds: S.optional(__S(181, __c5, 21)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Alert" });
-    case 22:
-      return S.Array(__S(181, __c5, 21));
     case 23:
+      return S.Array(__S(182, __c5, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          alerts: S.optional(__S(182, __c5, 22)),
+          alerts: S.optional(__S(183, __c5, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MonitoringConfig" });
   }
@@ -1099,32 +1127,32 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          status: S.String,
-          endpoint: S.String,
-          resourcePresetId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourcePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
           storageConfig: S.optional(__S(162, __c5, 2)),
           scalePolicy: S.optional(__S(166, __c5, 6)),
-          networkId: S.String,
-          subnetIds: __S(64, __c2, 0),
-          securityGroupIds: __S(64, __c2, 0),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          securityGroupIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           zonalDatabase: S.optional(__S(167, __c5, 7)),
           regionalDatabase: S.optional(__S(168, __c5, 8)),
           dedicatedDatabase: S.optional(__S(169, __c5, 9)),
           serverlessDatabase: S.optional(__S(170, __c5, 10)),
-          assignPublicIps: S.Boolean,
-          locationId: S.String,
-          labels: __S(171, __c5, 11),
+          assignPublicIps: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          locationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(171, __c5, 11).pipe(S.withDecodingDefaultKey({})),
           backupConfig: S.optional(__S(173, __c5, 13)),
-          documentApiEndpoint: S.String,
-          kinesisApiEndpoint: S.String,
-          kafkaApiEndpoint: S.String,
-          monitoringConfig: S.optional(__S(183, __c5, 23)),
-          deletionProtection: S.Boolean,
+          documentApiEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          kinesisApiEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          kafkaApiEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          monitoringConfig: S.optional(__S(184, __c5, 24)),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetDatabaseResponse" });
   }
@@ -1135,7 +1163,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1151,8 +1179,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          databases: __S(289, __c9, 1),
-          nextPageToken: S.String,
+          databases: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDatabasesResponse" });
   }
@@ -1253,7 +1281,7 @@ function __c14(j: number): any {
           locationId: S.optional(S.String),
           labels: S.optional(__S(171, __c5, 11)),
           backupConfig: S.optional(__S(173, __c5, 13)),
-          monitoringConfig: S.optional(__S(183, __c5, 23)),
+          monitoringConfig: S.optional(__S(184, __c5, 24)),
           deletionProtection: S.optional(S.Boolean),
         }).pipe(
           T.Http({

@@ -591,7 +591,9 @@ export type MitigatedEntityType =
   | "zone"
   | "domain"
   | "workers_script"
-  | "custom_expression";
+  | "custom_expression"
+  | "r2_bucket"
+  | "r2_object";
 export interface ListMitigationsRequest {
   /** Cloudflare Account ID */
   accountId: string;

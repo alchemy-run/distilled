@@ -6039,466 +6039,556 @@ export interface WorkflowsParametersInput {
 }
 
 /** Types that can be assigned to issues. */
-export type Assignee = Bot | Mannequin | Organization | User;
+export interface Assignee {
+  readonly __typename: "Bot" | "Mannequin" | "Organization" | "User";
+}
 
 /** Types that can initiate an audit log event. */
-export type AuditEntryActor = Bot | Organization | User;
+export interface AuditEntryActor {
+  readonly __typename: "Bot" | "Organization" | "User";
+}
 
 /** Types which can be actors for `BranchActorAllowance` objects. */
-export type BranchActorAllowanceActor = App | Team | User;
+export interface BranchActorAllowanceActor {
+  readonly __typename: "App" | "Team" | "User";
+}
 
 /** Types that can represent a repository ruleset bypass actor. */
-export type BypassActor = App | EnterpriseTeam | Team | User;
+export interface BypassActor {
+  readonly __typename: "App" | "EnterpriseTeam" | "Team" | "User";
+}
 
 /** An object which can have its data claimed or claim data from another. */
-export type Claimable = Mannequin | User;
+export interface Claimable {
+  readonly __typename: "Mannequin" | "User";
+}
 
 /** The object which triggered a `ClosedEvent`. */
-export type Closer = Commit | ProjectV2 | PullRequest;
+export interface Closer {
+  readonly __typename: "Commit" | "ProjectV2" | "PullRequest";
+}
 
 /** Represents either a issue the viewer can access or a restricted contribution. */
-export type CreatedIssueOrRestrictedContribution =
-  | CreatedIssueContribution
-  | RestrictedContribution;
+export interface CreatedIssueOrRestrictedContribution {
+  readonly __typename: "CreatedIssueContribution" | "RestrictedContribution";
+}
 
 /** Represents either a pull request the viewer can access or a restricted contribution. */
-export type CreatedPullRequestOrRestrictedContribution =
-  | CreatedPullRequestContribution
-  | RestrictedContribution;
+export interface CreatedPullRequestOrRestrictedContribution {
+  readonly __typename: "CreatedPullRequestContribution" | "RestrictedContribution";
+}
 
 /** Represents either a repository the viewer can access or a restricted contribution. */
-export type CreatedRepositoryOrRestrictedContribution =
-  | CreatedRepositoryContribution
-  | RestrictedContribution;
+export interface CreatedRepositoryOrRestrictedContribution {
+  readonly __typename: "CreatedRepositoryContribution" | "RestrictedContribution";
+}
 
 /** Sources which can have custom properties defined. */
-export type CustomPropertySource = Enterprise | Organization;
+export interface CustomPropertySource {
+  readonly __typename: "Enterprise" | "Organization";
+}
 
 /** Users and teams. */
-export type DeploymentReviewer = Team | User;
+export interface DeploymentReviewer {
+  readonly __typename: "Team" | "User";
+}
 
 /** An object that is a member of an enterprise. */
-export type EnterpriseMember = EnterpriseUserAccount | User;
+export interface EnterpriseMember {
+  readonly __typename: "EnterpriseUserAccount" | "User";
+}
 
 /** Types that can own an IP allow list. */
-export type IpAllowListOwner = App | Enterprise | Organization;
+export interface IpAllowListOwner {
+  readonly __typename: "App" | "Enterprise" | "Organization";
+}
 
 /** Issue field values */
-export type IssueFieldValue =
-  | IssueFieldDateValue
-  | IssueFieldMultiSelectValue
-  | IssueFieldNumberValue
-  | IssueFieldSingleSelectValue
-  | IssueFieldTextValue;
+export interface IssueFieldValue {
+  readonly __typename:
+    | "IssueFieldDateValue"
+    | "IssueFieldMultiSelectValue"
+    | "IssueFieldNumberValue"
+    | "IssueFieldSingleSelectValue"
+    | "IssueFieldTextValue";
+}
 
 /** Possible issue fields. */
-export type IssueFields =
-  | IssueFieldDate
-  | IssueFieldMultiSelect
-  | IssueFieldNumber
-  | IssueFieldSingleSelect
-  | IssueFieldText;
+export interface IssueFields {
+  readonly __typename:
+    | "IssueFieldDate"
+    | "IssueFieldMultiSelect"
+    | "IssueFieldNumber"
+    | "IssueFieldSingleSelect"
+    | "IssueFieldText";
+}
 
 /** Used for return value of Repository.issueOrPullRequest. */
-export type IssueOrPullRequest = Issue | PullRequest;
+export interface IssueOrPullRequest {
+  readonly __typename: "Issue" | "PullRequest";
+}
 
 /** An item in an issue timeline */
-export type IssueTimelineItem =
-  | AssignedEvent
-  | ClosedEvent
-  | Commit
-  | CrossReferencedEvent
-  | DemilestonedEvent
-  | IssueComment
-  | LabeledEvent
-  | LockedEvent
-  | MilestonedEvent
-  | ReferencedEvent
-  | RenamedTitleEvent
-  | ReopenedEvent
-  | SubscribedEvent
-  | TransferredEvent
-  | UnassignedEvent
-  | UnlabeledEvent
-  | UnlockedEvent
-  | UnsubscribedEvent
-  | UserBlockedEvent;
+export interface IssueTimelineItem {
+  readonly __typename:
+    | "AssignedEvent"
+    | "ClosedEvent"
+    | "Commit"
+    | "CrossReferencedEvent"
+    | "DemilestonedEvent"
+    | "IssueComment"
+    | "LabeledEvent"
+    | "LockedEvent"
+    | "MilestonedEvent"
+    | "ReferencedEvent"
+    | "RenamedTitleEvent"
+    | "ReopenedEvent"
+    | "SubscribedEvent"
+    | "TransferredEvent"
+    | "UnassignedEvent"
+    | "UnlabeledEvent"
+    | "UnlockedEvent"
+    | "UnsubscribedEvent"
+    | "UserBlockedEvent";
+}
 
 /** An item in an issue timeline */
-export type IssueTimelineItems =
-  | AddedToProjectEvent
-  | AddedToProjectV2Event
-  | AssignedEvent
-  | BlockedByAddedEvent
-  | BlockedByRemovedEvent
-  | BlockingAddedEvent
-  | BlockingRemovedEvent
-  | ClosedEvent
-  | CommentDeletedEvent
-  | ConnectedEvent
-  | ConvertedFromDraftEvent
-  | ConvertedNoteToIssueEvent
-  | ConvertedToDiscussionEvent
-  | CrossReferencedEvent
-  | DemilestonedEvent
-  | DisconnectedEvent
-  | IssueComment
-  | IssueCommentPinnedEvent
-  | IssueCommentUnpinnedEvent
-  | IssueFieldAddedEvent
-  | IssueFieldChangedEvent
-  | IssueFieldRemovedEvent
-  | IssueTypeAddedEvent
-  | IssueTypeChangedEvent
-  | IssueTypeRemovedEvent
-  | LabeledEvent
-  | LockedEvent
-  | MarkedAsDuplicateEvent
-  | MentionedEvent
-  | MilestonedEvent
-  | MovedColumnsInProjectEvent
-  | ParentIssueAddedEvent
-  | ParentIssueRemovedEvent
-  | PinnedEvent
-  | ProjectV2ItemStatusChangedEvent
-  | ReferencedEvent
-  | RemovedFromProjectEvent
-  | RemovedFromProjectV2Event
-  | RenamedTitleEvent
-  | ReopenedEvent
-  | SubIssueAddedEvent
-  | SubIssueRemovedEvent
-  | SubscribedEvent
-  | TransferredEvent
-  | UnassignedEvent
-  | UnlabeledEvent
-  | UnlockedEvent
-  | UnmarkedAsDuplicateEvent
-  | UnpinnedEvent
-  | UnsubscribedEvent
-  | UserBlockedEvent;
+export interface IssueTimelineItems {
+  readonly __typename:
+    | "AddedToProjectEvent"
+    | "AddedToProjectV2Event"
+    | "AssignedEvent"
+    | "BlockedByAddedEvent"
+    | "BlockedByRemovedEvent"
+    | "BlockingAddedEvent"
+    | "BlockingRemovedEvent"
+    | "ClosedEvent"
+    | "CommentDeletedEvent"
+    | "ConnectedEvent"
+    | "ConvertedFromDraftEvent"
+    | "ConvertedNoteToIssueEvent"
+    | "ConvertedToDiscussionEvent"
+    | "CrossReferencedEvent"
+    | "DemilestonedEvent"
+    | "DisconnectedEvent"
+    | "IssueComment"
+    | "IssueCommentPinnedEvent"
+    | "IssueCommentUnpinnedEvent"
+    | "IssueFieldAddedEvent"
+    | "IssueFieldChangedEvent"
+    | "IssueFieldRemovedEvent"
+    | "IssueTypeAddedEvent"
+    | "IssueTypeChangedEvent"
+    | "IssueTypeRemovedEvent"
+    | "LabeledEvent"
+    | "LockedEvent"
+    | "MarkedAsDuplicateEvent"
+    | "MentionedEvent"
+    | "MilestonedEvent"
+    | "MovedColumnsInProjectEvent"
+    | "ParentIssueAddedEvent"
+    | "ParentIssueRemovedEvent"
+    | "PinnedEvent"
+    | "ProjectV2ItemStatusChangedEvent"
+    | "ReferencedEvent"
+    | "RemovedFromProjectEvent"
+    | "RemovedFromProjectV2Event"
+    | "RenamedTitleEvent"
+    | "ReopenedEvent"
+    | "SubIssueAddedEvent"
+    | "SubIssueRemovedEvent"
+    | "SubscribedEvent"
+    | "TransferredEvent"
+    | "UnassignedEvent"
+    | "UnlabeledEvent"
+    | "UnlockedEvent"
+    | "UnmarkedAsDuplicateEvent"
+    | "UnpinnedEvent"
+    | "UnsubscribedEvent"
+    | "UserBlockedEvent";
+}
 
 /** Types that can be inside a Milestone. */
-export type MilestoneItem = Issue | PullRequest;
+export interface MilestoneItem {
+  readonly __typename: "Issue" | "PullRequest";
+}
 
 /** Types of memberships that can be restored for an Organization member. */
-export type OrgRestoreMemberAuditEntryMembership =
-  | OrgRestoreMemberMembershipOrganizationAuditEntryData
-  | OrgRestoreMemberMembershipRepositoryAuditEntryData
-  | OrgRestoreMemberMembershipTeamAuditEntryData;
+export interface OrgRestoreMemberAuditEntryMembership {
+  readonly __typename:
+    | "OrgRestoreMemberMembershipOrganizationAuditEntryData"
+    | "OrgRestoreMemberMembershipRepositoryAuditEntryData"
+    | "OrgRestoreMemberMembershipTeamAuditEntryData";
+}
 
 /** An audit entry in an organization audit log. */
-export type OrganizationAuditEntry =
-  | MembersCanDeleteReposClearAuditEntry
-  | MembersCanDeleteReposDisableAuditEntry
-  | MembersCanDeleteReposEnableAuditEntry
-  | OauthApplicationCreateAuditEntry
-  | OrgAddBillingManagerAuditEntry
-  | OrgAddMemberAuditEntry
-  | OrgBlockUserAuditEntry
-  | OrgConfigDisableCollaboratorsOnlyAuditEntry
-  | OrgConfigEnableCollaboratorsOnlyAuditEntry
-  | OrgCreateAuditEntry
-  | OrgDisableOauthAppRestrictionsAuditEntry
-  | OrgDisableSamlAuditEntry
-  | OrgDisableTwoFactorRequirementAuditEntry
-  | OrgEnableOauthAppRestrictionsAuditEntry
-  | OrgEnableSamlAuditEntry
-  | OrgEnableTwoFactorRequirementAuditEntry
-  | OrgInviteMemberAuditEntry
-  | OrgInviteToBusinessAuditEntry
-  | OrgOauthAppAccessApprovedAuditEntry
-  | OrgOauthAppAccessBlockedAuditEntry
-  | OrgOauthAppAccessDeniedAuditEntry
-  | OrgOauthAppAccessRequestedAuditEntry
-  | OrgOauthAppAccessUnblockedAuditEntry
-  | OrgRemoveBillingManagerAuditEntry
-  | OrgRemoveMemberAuditEntry
-  | OrgRemoveOutsideCollaboratorAuditEntry
-  | OrgRestoreMemberAuditEntry
-  | OrgUnblockUserAuditEntry
-  | OrgUpdateDefaultRepositoryPermissionAuditEntry
-  | OrgUpdateMemberAuditEntry
-  | OrgUpdateMemberRepositoryCreationPermissionAuditEntry
-  | OrgUpdateMemberRepositoryInvitationPermissionAuditEntry
-  | PrivateRepositoryForkingDisableAuditEntry
-  | PrivateRepositoryForkingEnableAuditEntry
-  | RepoAccessAuditEntry
-  | RepoAddMemberAuditEntry
-  | RepoAddTopicAuditEntry
-  | RepoArchivedAuditEntry
-  | RepoChangeMergeSettingAuditEntry
-  | RepoConfigDisableAnonymousGitAccessAuditEntry
-  | RepoConfigDisableCollaboratorsOnlyAuditEntry
-  | RepoConfigDisableContributorsOnlyAuditEntry
-  | RepoConfigDisableSockpuppetDisallowedAuditEntry
-  | RepoConfigEnableAnonymousGitAccessAuditEntry
-  | RepoConfigEnableCollaboratorsOnlyAuditEntry
-  | RepoConfigEnableContributorsOnlyAuditEntry
-  | RepoConfigEnableSockpuppetDisallowedAuditEntry
-  | RepoConfigLockAnonymousGitAccessAuditEntry
-  | RepoConfigUnlockAnonymousGitAccessAuditEntry
-  | RepoCreateAuditEntry
-  | RepoDestroyAuditEntry
-  | RepoRemoveMemberAuditEntry
-  | RepoRemoveTopicAuditEntry
-  | RepositoryVisibilityChangeDisableAuditEntry
-  | RepositoryVisibilityChangeEnableAuditEntry
-  | TeamAddMemberAuditEntry
-  | TeamAddRepositoryAuditEntry
-  | TeamChangeParentTeamAuditEntry
-  | TeamRemoveMemberAuditEntry
-  | TeamRemoveRepositoryAuditEntry;
+export interface OrganizationAuditEntry {
+  readonly __typename:
+    | "MembersCanDeleteReposClearAuditEntry"
+    | "MembersCanDeleteReposDisableAuditEntry"
+    | "MembersCanDeleteReposEnableAuditEntry"
+    | "OauthApplicationCreateAuditEntry"
+    | "OrgAddBillingManagerAuditEntry"
+    | "OrgAddMemberAuditEntry"
+    | "OrgBlockUserAuditEntry"
+    | "OrgConfigDisableCollaboratorsOnlyAuditEntry"
+    | "OrgConfigEnableCollaboratorsOnlyAuditEntry"
+    | "OrgCreateAuditEntry"
+    | "OrgDisableOauthAppRestrictionsAuditEntry"
+    | "OrgDisableSamlAuditEntry"
+    | "OrgDisableTwoFactorRequirementAuditEntry"
+    | "OrgEnableOauthAppRestrictionsAuditEntry"
+    | "OrgEnableSamlAuditEntry"
+    | "OrgEnableTwoFactorRequirementAuditEntry"
+    | "OrgInviteMemberAuditEntry"
+    | "OrgInviteToBusinessAuditEntry"
+    | "OrgOauthAppAccessApprovedAuditEntry"
+    | "OrgOauthAppAccessBlockedAuditEntry"
+    | "OrgOauthAppAccessDeniedAuditEntry"
+    | "OrgOauthAppAccessRequestedAuditEntry"
+    | "OrgOauthAppAccessUnblockedAuditEntry"
+    | "OrgRemoveBillingManagerAuditEntry"
+    | "OrgRemoveMemberAuditEntry"
+    | "OrgRemoveOutsideCollaboratorAuditEntry"
+    | "OrgRestoreMemberAuditEntry"
+    | "OrgUnblockUserAuditEntry"
+    | "OrgUpdateDefaultRepositoryPermissionAuditEntry"
+    | "OrgUpdateMemberAuditEntry"
+    | "OrgUpdateMemberRepositoryCreationPermissionAuditEntry"
+    | "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry"
+    | "PrivateRepositoryForkingDisableAuditEntry"
+    | "PrivateRepositoryForkingEnableAuditEntry"
+    | "RepoAccessAuditEntry"
+    | "RepoAddMemberAuditEntry"
+    | "RepoAddTopicAuditEntry"
+    | "RepoArchivedAuditEntry"
+    | "RepoChangeMergeSettingAuditEntry"
+    | "RepoConfigDisableAnonymousGitAccessAuditEntry"
+    | "RepoConfigDisableCollaboratorsOnlyAuditEntry"
+    | "RepoConfigDisableContributorsOnlyAuditEntry"
+    | "RepoConfigDisableSockpuppetDisallowedAuditEntry"
+    | "RepoConfigEnableAnonymousGitAccessAuditEntry"
+    | "RepoConfigEnableCollaboratorsOnlyAuditEntry"
+    | "RepoConfigEnableContributorsOnlyAuditEntry"
+    | "RepoConfigEnableSockpuppetDisallowedAuditEntry"
+    | "RepoConfigLockAnonymousGitAccessAuditEntry"
+    | "RepoConfigUnlockAnonymousGitAccessAuditEntry"
+    | "RepoCreateAuditEntry"
+    | "RepoDestroyAuditEntry"
+    | "RepoRemoveMemberAuditEntry"
+    | "RepoRemoveTopicAuditEntry"
+    | "RepositoryVisibilityChangeDisableAuditEntry"
+    | "RepositoryVisibilityChangeEnableAuditEntry"
+    | "TeamAddMemberAuditEntry"
+    | "TeamAddRepositoryAuditEntry"
+    | "TeamChangeParentTeamAuditEntry"
+    | "TeamRemoveMemberAuditEntry"
+    | "TeamRemoveRepositoryAuditEntry";
+}
 
 /** An organization or user that can own resources. */
-export type OrganizationOrUser = Organization | User;
+export interface OrganizationOrUser {
+  readonly __typename: "Organization" | "User";
+}
 
 /** A pending suggestion for an issue. May target the issue's type, labels, field values, assignees, or close state. */
-export type PendingIssueSuggestion =
-  | PendingAssigneeSuggestion
-  | PendingCloseSuggestion
-  | PendingFieldSuggestion
-  | PendingLabelSuggestion
-  | PendingTypeSuggestion;
+export interface PendingIssueSuggestion {
+  readonly __typename:
+    | "PendingAssigneeSuggestion"
+    | "PendingCloseSuggestion"
+    | "PendingFieldSuggestion"
+    | "PendingLabelSuggestion"
+    | "PendingTypeSuggestion";
+}
 
 /** Types that can grant permissions on a repository to a user */
-export type PermissionGranter = EnterpriseTeam | Organization | Repository | Team;
+export interface PermissionGranter {
+  readonly __typename: "EnterpriseTeam" | "Organization" | "Repository" | "Team";
+}
 
 /** Types that can be pinned to a profile page. */
-export type PinnableItem = Gist | Repository;
+export interface PinnableItem {
+  readonly __typename: "Gist" | "Repository";
+}
 
 /** Types that can be inside Project Cards. */
-export type ProjectCardItem = Issue | PullRequest;
+export interface ProjectCardItem {
+  readonly __typename: "Issue" | "PullRequest";
+}
 
 /** Possible collaborators for a project. */
-export type ProjectV2Actor = Team | User;
+export interface ProjectV2Actor {
+  readonly __typename: "Team" | "User";
+}
 
 /** Configurations for project fields. */
-export type ProjectV2FieldConfiguration =
-  | ProjectV2Field
-  | ProjectV2IterationField
-  | ProjectV2MultiSelectField
-  | ProjectV2SingleSelectField;
+export interface ProjectV2FieldConfiguration {
+  readonly __typename:
+    | "ProjectV2Field"
+    | "ProjectV2IterationField"
+    | "ProjectV2MultiSelectField"
+    | "ProjectV2SingleSelectField";
+}
 
 /** Possible issue field values for a Project item. */
-export type ProjectV2IssueFieldValues =
-  | IssueFieldDateValue
-  | IssueFieldMultiSelectValue
-  | IssueFieldNumberValue
-  | IssueFieldSingleSelectValue
-  | IssueFieldTextValue;
+export interface ProjectV2IssueFieldValues {
+  readonly __typename:
+    | "IssueFieldDateValue"
+    | "IssueFieldMultiSelectValue"
+    | "IssueFieldNumberValue"
+    | "IssueFieldSingleSelectValue"
+    | "IssueFieldTextValue";
+}
 
 /** Types that can be inside Project Items. */
-export type ProjectV2ItemContent = DraftIssue | Issue | PullRequest;
+export interface ProjectV2ItemContent {
+  readonly __typename: "DraftIssue" | "Issue" | "PullRequest";
+}
 
 /** Project field values */
-export type ProjectV2ItemFieldValue =
-  | ProjectV2ItemFieldDateValue
-  | ProjectV2ItemFieldIterationValue
-  | ProjectV2ItemFieldLabelValue
-  | ProjectV2ItemFieldMilestoneValue
-  | ProjectV2ItemFieldMultiSelectValue
-  | ProjectV2ItemFieldNumberValue
-  | ProjectV2ItemFieldPullRequestValue
-  | ProjectV2ItemFieldRepositoryValue
-  | ProjectV2ItemFieldReviewerValue
-  | ProjectV2ItemFieldSingleSelectValue
-  | ProjectV2ItemFieldTextValue
-  | ProjectV2ItemFieldUserValue
-  | ProjectV2ItemIssueFieldValue;
+export interface ProjectV2ItemFieldValue {
+  readonly __typename:
+    | "ProjectV2ItemFieldDateValue"
+    | "ProjectV2ItemFieldIterationValue"
+    | "ProjectV2ItemFieldLabelValue"
+    | "ProjectV2ItemFieldMilestoneValue"
+    | "ProjectV2ItemFieldMultiSelectValue"
+    | "ProjectV2ItemFieldNumberValue"
+    | "ProjectV2ItemFieldPullRequestValue"
+    | "ProjectV2ItemFieldRepositoryValue"
+    | "ProjectV2ItemFieldReviewerValue"
+    | "ProjectV2ItemFieldSingleSelectValue"
+    | "ProjectV2ItemFieldTextValue"
+    | "ProjectV2ItemFieldUserValue"
+    | "ProjectV2ItemIssueFieldValue";
+}
 
 /** An item in a pull request timeline */
-export type PullRequestTimelineItem =
-  | AssignedEvent
-  | BaseRefDeletedEvent
-  | BaseRefForcePushedEvent
-  | ClosedEvent
-  | Commit
-  | CommitCommentThread
-  | CrossReferencedEvent
-  | DemilestonedEvent
-  | DeployedEvent
-  | DeploymentEnvironmentChangedEvent
-  | HeadRefDeletedEvent
-  | HeadRefForcePushedEvent
-  | HeadRefRestoredEvent
-  | IssueComment
-  | LabeledEvent
-  | LockedEvent
-  | MergedEvent
-  | MilestonedEvent
-  | PullRequestReview
-  | PullRequestReviewComment
-  | PullRequestReviewThread
-  | ReferencedEvent
-  | RenamedTitleEvent
-  | ReopenedEvent
-  | ReviewDismissedEvent
-  | ReviewRequestRemovedEvent
-  | ReviewRequestedEvent
-  | SubscribedEvent
-  | UnassignedEvent
-  | UnlabeledEvent
-  | UnlockedEvent
-  | UnsubscribedEvent
-  | UserBlockedEvent;
+export interface PullRequestTimelineItem {
+  readonly __typename:
+    | "AssignedEvent"
+    | "BaseRefDeletedEvent"
+    | "BaseRefForcePushedEvent"
+    | "ClosedEvent"
+    | "Commit"
+    | "CommitCommentThread"
+    | "CrossReferencedEvent"
+    | "DemilestonedEvent"
+    | "DeployedEvent"
+    | "DeploymentEnvironmentChangedEvent"
+    | "HeadRefDeletedEvent"
+    | "HeadRefForcePushedEvent"
+    | "HeadRefRestoredEvent"
+    | "IssueComment"
+    | "LabeledEvent"
+    | "LockedEvent"
+    | "MergedEvent"
+    | "MilestonedEvent"
+    | "PullRequestReview"
+    | "PullRequestReviewComment"
+    | "PullRequestReviewThread"
+    | "ReferencedEvent"
+    | "RenamedTitleEvent"
+    | "ReopenedEvent"
+    | "ReviewDismissedEvent"
+    | "ReviewRequestRemovedEvent"
+    | "ReviewRequestedEvent"
+    | "SubscribedEvent"
+    | "UnassignedEvent"
+    | "UnlabeledEvent"
+    | "UnlockedEvent"
+    | "UnsubscribedEvent"
+    | "UserBlockedEvent";
+}
 
 /** An item in a pull request timeline */
-export type PullRequestTimelineItems =
-  | AddedToMergeQueueEvent
-  | AddedToProjectEvent
-  | AddedToProjectV2Event
-  | AddedToStackEvent
-  | ArchivedEvent
-  | AssignedEvent
-  | AutoMergeDisabledEvent
-  | AutoMergeEnabledEvent
-  | AutoRebaseEnabledEvent
-  | AutoSquashEnabledEvent
-  | AutomaticBaseChangeFailedEvent
-  | AutomaticBaseChangeSucceededEvent
-  | BaseRefChangedEvent
-  | BaseRefDeletedEvent
-  | BaseRefForcePushedEvent
-  | BlockedByAddedEvent
-  | BlockedByRemovedEvent
-  | BlockingAddedEvent
-  | BlockingRemovedEvent
-  | ClosedEvent
-  | CommentDeletedEvent
-  | ConnectedEvent
-  | ConvertToDraftEvent
-  | ConvertedFromDraftEvent
-  | ConvertedNoteToIssueEvent
-  | ConvertedToDiscussionEvent
-  | CrossReferencedEvent
-  | DemilestonedEvent
-  | DeployedEvent
-  | DeploymentEnvironmentChangedEvent
-  | DisconnectedEvent
-  | HeadRefDeletedEvent
-  | HeadRefForcePushedEvent
-  | HeadRefRestoredEvent
-  | IssueComment
-  | IssueCommentPinnedEvent
-  | IssueCommentUnpinnedEvent
-  | IssueFieldAddedEvent
-  | IssueFieldChangedEvent
-  | IssueFieldRemovedEvent
-  | IssueTypeAddedEvent
-  | IssueTypeChangedEvent
-  | IssueTypeRemovedEvent
-  | LabeledEvent
-  | LockedEvent
-  | MarkedAsDuplicateEvent
-  | MentionedEvent
-  | MergedEvent
-  | MilestonedEvent
-  | MovedColumnsInProjectEvent
-  | ParentIssueAddedEvent
-  | ParentIssueRemovedEvent
-  | PinnedEvent
-  | ProjectV2ItemStatusChangedEvent
-  | PullRequestCommit
-  | PullRequestCommitCommentThread
-  | PullRequestReview
-  | PullRequestReviewThread
-  | PullRequestRevisionMarker
-  | ReadyForReviewEvent
-  | ReferencedEvent
-  | RemovedFromMergeQueueEvent
-  | RemovedFromProjectEvent
-  | RemovedFromProjectV2Event
-  | RemovedFromStackEvent
-  | RenamedTitleEvent
-  | ReopenedEvent
-  | ReviewDismissedEvent
-  | ReviewRequestRemovedEvent
-  | ReviewRequestedEvent
-  | SubIssueAddedEvent
-  | SubIssueRemovedEvent
-  | SubscribedEvent
-  | TransferredEvent
-  | UnarchivedEvent
-  | UnassignedEvent
-  | UnlabeledEvent
-  | UnlockedEvent
-  | UnmarkedAsDuplicateEvent
-  | UnpinnedEvent
-  | UnsubscribedEvent
-  | UserBlockedEvent;
+export interface PullRequestTimelineItems {
+  readonly __typename:
+    | "AddedToMergeQueueEvent"
+    | "AddedToProjectEvent"
+    | "AddedToProjectV2Event"
+    | "AddedToStackEvent"
+    | "ArchivedEvent"
+    | "AssignedEvent"
+    | "AutoMergeDisabledEvent"
+    | "AutoMergeEnabledEvent"
+    | "AutoRebaseEnabledEvent"
+    | "AutoSquashEnabledEvent"
+    | "AutomaticBaseChangeFailedEvent"
+    | "AutomaticBaseChangeSucceededEvent"
+    | "BaseRefChangedEvent"
+    | "BaseRefDeletedEvent"
+    | "BaseRefForcePushedEvent"
+    | "BlockedByAddedEvent"
+    | "BlockedByRemovedEvent"
+    | "BlockingAddedEvent"
+    | "BlockingRemovedEvent"
+    | "ClosedEvent"
+    | "CommentDeletedEvent"
+    | "ConnectedEvent"
+    | "ConvertToDraftEvent"
+    | "ConvertedFromDraftEvent"
+    | "ConvertedNoteToIssueEvent"
+    | "ConvertedToDiscussionEvent"
+    | "CrossReferencedEvent"
+    | "DemilestonedEvent"
+    | "DeployedEvent"
+    | "DeploymentEnvironmentChangedEvent"
+    | "DisconnectedEvent"
+    | "HeadRefDeletedEvent"
+    | "HeadRefForcePushedEvent"
+    | "HeadRefRestoredEvent"
+    | "IssueComment"
+    | "IssueCommentPinnedEvent"
+    | "IssueCommentUnpinnedEvent"
+    | "IssueFieldAddedEvent"
+    | "IssueFieldChangedEvent"
+    | "IssueFieldRemovedEvent"
+    | "IssueTypeAddedEvent"
+    | "IssueTypeChangedEvent"
+    | "IssueTypeRemovedEvent"
+    | "LabeledEvent"
+    | "LockedEvent"
+    | "MarkedAsDuplicateEvent"
+    | "MentionedEvent"
+    | "MergedEvent"
+    | "MilestonedEvent"
+    | "MovedColumnsInProjectEvent"
+    | "ParentIssueAddedEvent"
+    | "ParentIssueRemovedEvent"
+    | "PinnedEvent"
+    | "ProjectV2ItemStatusChangedEvent"
+    | "PullRequestCommit"
+    | "PullRequestCommitCommentThread"
+    | "PullRequestReview"
+    | "PullRequestReviewThread"
+    | "PullRequestRevisionMarker"
+    | "ReadyForReviewEvent"
+    | "ReferencedEvent"
+    | "RemovedFromMergeQueueEvent"
+    | "RemovedFromProjectEvent"
+    | "RemovedFromProjectV2Event"
+    | "RemovedFromStackEvent"
+    | "RenamedTitleEvent"
+    | "ReopenedEvent"
+    | "ReviewDismissedEvent"
+    | "ReviewRequestRemovedEvent"
+    | "ReviewRequestedEvent"
+    | "SubIssueAddedEvent"
+    | "SubIssueRemovedEvent"
+    | "SubscribedEvent"
+    | "TransferredEvent"
+    | "UnarchivedEvent"
+    | "UnassignedEvent"
+    | "UnlabeledEvent"
+    | "UnlockedEvent"
+    | "UnmarkedAsDuplicateEvent"
+    | "UnpinnedEvent"
+    | "UnsubscribedEvent"
+    | "UserBlockedEvent";
+}
 
 /** Types that can be an actor. */
-export type PushAllowanceActor = App | Team | User;
+export interface PushAllowanceActor {
+  readonly __typename: "App" | "Team" | "User";
+}
 
 /** Types that can be assigned to reactions. */
-export type Reactor = Bot | Mannequin | Organization | User;
+export interface Reactor {
+  readonly __typename: "Bot" | "Mannequin" | "Organization" | "User";
+}
 
 /** Any referencable object */
-export type ReferencedSubject = Issue | PullRequest;
+export interface ReferencedSubject {
+  readonly __typename: "Issue" | "PullRequest";
+}
 
 /** An object which has a renamable title */
-export type RenamedTitleSubject = Issue | PullRequest;
+export interface RenamedTitleSubject {
+  readonly __typename: "Issue" | "PullRequest";
+}
 
 /** Types that can be requested reviewers. */
-export type RequestedReviewer = Bot | EnterpriseTeam | Mannequin | Team | User;
+export interface RequestedReviewer {
+  readonly __typename: "Bot" | "EnterpriseTeam" | "Mannequin" | "Team" | "User";
+}
 
 /** Types that can be an actor. */
-export type ReviewDismissalAllowanceActor = App | Team | User;
+export interface ReviewDismissalAllowanceActor {
+  readonly __typename: "App" | "Team" | "User";
+}
 
 /** Types which can be parameters for `RepositoryRule` objects. */
-export type RuleParameters =
-  | BranchNamePatternParameters
-  | CodeCoverageParameters
-  | CodeQualityParameters
-  | CodeScanningParameters
-  | CommitAuthorEmailPatternParameters
-  | CommitMessagePatternParameters
-  | CommitterEmailPatternParameters
-  | CopilotCodeReviewParameters
-  | FileExtensionRestrictionParameters
-  | FilePathRestrictionParameters
-  | MaxFilePathLengthParameters
-  | MaxFileSizeParameters
-  | MergeQueueParameters
-  | PullRequestParameters
-  | RequiredDeploymentsParameters
-  | RequiredStatusChecksParameters
-  | TagNamePatternParameters
-  | UpdateParameters
-  | WorkflowsParameters;
+export interface RuleParameters {
+  readonly __typename:
+    | "BranchNamePatternParameters"
+    | "CodeCoverageParameters"
+    | "CodeQualityParameters"
+    | "CodeScanningParameters"
+    | "CommitAuthorEmailPatternParameters"
+    | "CommitMessagePatternParameters"
+    | "CommitterEmailPatternParameters"
+    | "CopilotCodeReviewParameters"
+    | "FileExtensionRestrictionParameters"
+    | "FilePathRestrictionParameters"
+    | "MaxFilePathLengthParameters"
+    | "MaxFileSizeParameters"
+    | "MergeQueueParameters"
+    | "PullRequestParameters"
+    | "RequiredDeploymentsParameters"
+    | "RequiredStatusChecksParameters"
+    | "TagNamePatternParameters"
+    | "UpdateParameters"
+    | "WorkflowsParameters";
+}
 
 /** Types which can have `RepositoryRule` objects. */
-export type RuleSource = Enterprise | Organization | Repository;
+export interface RuleSource {
+  readonly __typename: "Enterprise" | "Organization" | "Repository";
+}
 
 /** The results of a search. */
-export type SearchResultItem =
-  | App
-  | Discussion
-  | Issue
-  | MarketplaceListing
-  | Organization
-  | PullRequest
-  | Repository
-  | User;
+export interface SearchResultItem {
+  readonly __typename:
+    | "App"
+    | "Discussion"
+    | "Issue"
+    | "MarketplaceListing"
+    | "Organization"
+    | "PullRequest"
+    | "Repository"
+    | "User";
+}
 
 /** Entities that can sponsor others via GitHub Sponsors */
-export type Sponsor = Organization | User;
+export interface Sponsor {
+  readonly __typename: "Organization" | "User";
+}
 
 /** Entities that can be sponsored via GitHub Sponsors */
-export type SponsorableItem = Organization | User;
+export interface SponsorableItem {
+  readonly __typename: "Organization" | "User";
+}
 
 /** A record that can be featured on a GitHub Sponsors profile. */
-export type SponsorsListingFeatureableItem = Repository | User;
+export interface SponsorsListingFeatureableItem {
+  readonly __typename: "Repository" | "User";
+}
 
 /** Types that can be inside a StatusCheckRollup context. */
-export type StatusCheckRollupContext = CheckRun | StatusContext;
+export interface StatusCheckRollupContext {
+  readonly __typename: "CheckRun" | "StatusContext";
+}
 
 /** Types that can be added to a user list. */
-export type UserListItems = Repository;
+export interface UserListItems {
+  readonly __typename: "Repository";
+}
 
 /** Types that can own a verifiable domain. */
-export type VerifiableDomainOwner = Enterprise | Organization;
+export interface VerifiableDomainOwner {
+  readonly __typename: "Enterprise" | "Organization";
+}
 
 /** Autogenerated return type of AbortQueuedMigrations. */
 export interface AbortQueuedMigrationsPayload {
@@ -6843,9 +6933,9 @@ export interface ArchivedEvent {
 
 /** An object that can have users assigned to it. */
 export interface Assignable {
-  readonly assignedActors: ReadonlyArray<Bot | Mannequin | Organization | User>;
+  readonly assignedActors: ReadonlyArray<Assignee>;
   readonly assignees: ReadonlyArray<User>;
-  readonly suggestedActors: ReadonlyArray<Bot | Mannequin | Organization | User>;
+  readonly suggestedActors: ReadonlyArray<Assignee>;
   readonly viewerCanAssign: boolean;
 }
 
@@ -6853,7 +6943,7 @@ export interface Assignable {
 export interface AssignedEvent {
   readonly actor: Actor | null;
   readonly assignable: Assignable;
-  readonly assignee: Bot | Mannequin | Organization | User | null;
+  readonly assignee: Assignee | null;
   readonly createdAt: string;
   readonly id: string;
   readonly intent: IssueUpdateIntent | null;
@@ -6863,7 +6953,7 @@ export interface AssignedEvent {
 /** The connection type for Assignee. */
 export interface AssigneeConnection {
   readonly edges: ReadonlyArray<AssigneeEdge | null> | null;
-  readonly nodes: ReadonlyArray<Bot | Mannequin | Organization | User | null> | null;
+  readonly nodes: ReadonlyArray<Assignee | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -6871,13 +6961,13 @@ export interface AssigneeConnection {
 /** An edge in a connection. */
 export interface AssigneeEdge {
   readonly cursor: string;
-  readonly node: Bot | Mannequin | Organization | User | null;
+  readonly node: Assignee | null;
 }
 
 /** An entry in the audit log. */
 export interface AuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -7152,7 +7242,7 @@ export interface BranchProtectionRuleEdge {
 
 /** A user, team, or app who has the ability to bypass a force push requirement on a protected branch. */
 export interface BypassForcePushAllowance {
-  readonly actor: App | Team | User | null;
+  readonly actor: BranchActorAllowanceActor | null;
   readonly branchProtectionRule: BranchProtectionRule | null;
   readonly id: string;
 }
@@ -7173,7 +7263,7 @@ export interface BypassForcePushAllowanceEdge {
 
 /** A user, team, or app who has the ability to bypass a pull request requirement on a protected branch. */
 export interface BypassPullRequestAllowance {
-  readonly actor: App | Team | User | null;
+  readonly actor: BranchActorAllowanceActor | null;
   readonly branchProtectionRule: BranchProtectionRule | null;
   readonly id: string;
 }
@@ -7498,9 +7588,9 @@ export interface ClosePullRequestPayload {
 export interface ClosedEvent {
   readonly actor: Actor | null;
   readonly closable: Closable;
-  readonly closer: Commit | ProjectV2 | PullRequest | null;
+  readonly closer: Closer | null;
   readonly createdAt: string;
-  readonly duplicateOf: Issue | PullRequest | null;
+  readonly duplicateOf: IssueOrPullRequest | null;
   readonly id: string;
   readonly intent: IssueUpdateIntent | null;
   readonly resourcePath: string;
@@ -7791,8 +7881,8 @@ export interface ConnectedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly isCrossRepository: boolean;
-  readonly source: Issue | PullRequest;
-  readonly subject: Issue | PullRequest;
+  readonly source: ReferencedSubject;
+  readonly subject: ReferencedSubject;
 }
 
 /** The content warning for a repository */
@@ -7867,15 +7957,9 @@ export interface ContributionsCollection {
   readonly doesEndInCurrentMonth: boolean;
   readonly earliestRestrictedContributionDate: string | null;
   readonly endedAt: string;
-  readonly firstIssueContribution: CreatedIssueContribution | RestrictedContribution | null;
-  readonly firstPullRequestContribution:
-    | CreatedPullRequestContribution
-    | RestrictedContribution
-    | null;
-  readonly firstRepositoryContribution:
-    | CreatedRepositoryContribution
-    | RestrictedContribution
-    | null;
+  readonly firstIssueContribution: CreatedIssueOrRestrictedContribution | null;
+  readonly firstPullRequestContribution: CreatedPullRequestOrRestrictedContribution | null;
+  readonly firstRepositoryContribution: CreatedRepositoryOrRestrictedContribution | null;
   readonly hasActivityInThePast: boolean;
   readonly hasAnyContributions: boolean;
   readonly hasAnyRestrictedContributions: boolean;
@@ -8031,8 +8115,8 @@ export interface CopyProjectV2Payload {
 export interface CreateAttributionInvitationPayload {
   readonly clientMutationId: string | null;
   readonly owner: Organization | null;
-  readonly source: Mannequin | User | null;
-  readonly target: Mannequin | User | null;
+  readonly source: Claimable | null;
+  readonly target: Claimable | null;
 }
 
 /** Autogenerated return type of CreateBranchProtectionRule. */
@@ -8101,26 +8185,14 @@ export interface CreateIpAllowListEntryPayload {
 /** Autogenerated return type of CreateIssueField. */
 export interface CreateIssueFieldPayload {
   readonly clientMutationId: string | null;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
 }
 
 /** Autogenerated return type of CreateIssueFieldValue. */
 export interface CreateIssueFieldValuePayload {
   readonly clientMutationId: string | null;
   readonly issue: Issue | null;
-  readonly issueFieldValue:
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-    | null;
+  readonly issueFieldValue: IssueFieldValue | null;
 }
 
 /** Autogenerated return type of CreateIssue. */
@@ -8163,23 +8235,13 @@ export interface CreateProjectPayload {
 /** Autogenerated return type of CreateProjectV2Field. */
 export interface CreateProjectV2FieldPayload {
   readonly clientMutationId: string | null;
-  readonly projectV2Field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null;
+  readonly projectV2Field: ProjectV2FieldConfiguration | null;
 }
 
 /** Autogenerated return type of CreateProjectV2IssueField. */
 export interface CreateProjectV2IssueFieldPayload {
   readonly clientMutationId: string | null;
-  readonly projectV2Field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null;
+  readonly projectV2Field: ProjectV2FieldConfiguration | null;
 }
 
 /** Autogenerated return type of CreateProjectV2. */
@@ -8392,8 +8454,8 @@ export interface CrossReferencedEvent {
   readonly isCrossRepository: boolean;
   readonly referencedAt: string;
   readonly resourcePath: string;
-  readonly source: Issue | PullRequest;
-  readonly target: Issue | PullRequest;
+  readonly source: ReferencedSubject;
+  readonly target: ReferencedSubject;
   readonly url: string;
   readonly willCloseTarget: boolean;
 }
@@ -8456,13 +8518,7 @@ export interface DeleteIssueCommentPayload {
 /** Autogenerated return type of DeleteIssueField. */
 export interface DeleteIssueFieldPayload {
   readonly clientMutationId: string | null;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
 }
 
 /** Autogenerated return type of DeleteIssueFieldValue. */
@@ -8524,12 +8580,7 @@ export interface DeleteProjectPayload {
 /** Autogenerated return type of DeleteProjectV2Field. */
 export interface DeleteProjectV2FieldPayload {
   readonly clientMutationId: string | null;
-  readonly projectV2Field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null;
+  readonly projectV2Field: ProjectV2FieldConfiguration | null;
 }
 
 /** Autogenerated return type of DeleteProjectV2Item. */
@@ -8602,7 +8653,7 @@ export interface DeleteUserListPayload {
 /** Autogenerated return type of DeleteVerifiableDomain. */
 export interface DeleteVerifiableDomainPayload {
   readonly clientMutationId: string | null;
-  readonly owner: Enterprise | Organization | null;
+  readonly owner: VerifiableDomainOwner | null;
 }
 
 /** Represents a 'demilestoned' event on a given issue or pull request. */
@@ -8611,7 +8662,7 @@ export interface DemilestonedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly milestoneTitle: string;
-  readonly subject: Issue | PullRequest;
+  readonly subject: MilestoneItem;
 }
 
 /** A Dependabot Update for a dependency in a repository */
@@ -8777,7 +8828,7 @@ export interface DeploymentEnvironmentChangedEvent {
 export interface DeploymentProtectionRule {
   readonly databaseId: number | null;
   readonly preventSelfReview: boolean | null;
-  readonly reviewers: ReadonlyArray<Team | User>;
+  readonly reviewers: ReadonlyArray<DeploymentReviewer>;
   readonly timeout: number;
   readonly type: "BRANCH_POLICY" | "REQUIRED_REVIEWERS" | "WAIT_TIMER";
 }
@@ -8800,7 +8851,7 @@ export interface DeploymentProtectionRuleEdge {
 export interface DeploymentRequest {
   readonly currentUserCanApprove: boolean;
   readonly environment: Environment;
-  readonly reviewers: ReadonlyArray<Team | User>;
+  readonly reviewers: ReadonlyArray<DeploymentReviewer>;
   readonly waitTimer: number;
   readonly waitTimerStartedAt: string | null;
 }
@@ -8846,7 +8897,7 @@ export interface DeploymentReviewEdge {
 /** The connection type for DeploymentReviewer. */
 export interface DeploymentReviewerConnection {
   readonly edges: ReadonlyArray<DeploymentReviewerEdge | null> | null;
-  readonly nodes: ReadonlyArray<Team | User | null> | null;
+  readonly nodes: ReadonlyArray<DeploymentReviewer | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -8854,7 +8905,7 @@ export interface DeploymentReviewerConnection {
 /** An edge in a connection. */
 export interface DeploymentReviewerEdge {
   readonly cursor: string;
-  readonly node: Team | User | null;
+  readonly node: DeploymentReviewer | null;
 }
 
 /** Describes the status of a given deployment attempt. */
@@ -8912,8 +8963,8 @@ export interface DisconnectedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly isCrossRepository: boolean;
-  readonly source: Issue | PullRequest;
-  readonly subject: Issue | PullRequest;
+  readonly source: ReferencedSubject;
+  readonly subject: ReferencedSubject;
 }
 
 /** A discussion in a repository. */
@@ -9191,7 +9242,7 @@ export interface Enterprise {
   readonly id: string;
   readonly innersourceVulnerabilities: ReadonlyArray<SecurityVulnerability>;
   readonly location: string | null;
-  readonly members: ReadonlyArray<EnterpriseUserAccount | User>;
+  readonly members: ReadonlyArray<EnterpriseMember>;
   readonly name: string;
   readonly organizations: ReadonlyArray<Organization>;
   readonly ownerInfo: EnterpriseOwnerInfo | null;
@@ -9331,7 +9382,7 @@ export interface EnterpriseIdentityProvider {
 /** The connection type for EnterpriseMember. */
 export interface EnterpriseMemberConnection {
   readonly edges: ReadonlyArray<EnterpriseMemberEdge | null> | null;
-  readonly nodes: ReadonlyArray<EnterpriseUserAccount | User | null> | null;
+  readonly nodes: ReadonlyArray<EnterpriseMember | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -9339,7 +9390,7 @@ export interface EnterpriseMemberConnection {
 /** A User who is a member of an enterprise through one or more organizations. */
 export interface EnterpriseMemberEdge {
   readonly cursor: string;
-  readonly node: EnterpriseUserAccount | User | null;
+  readonly node: EnterpriseMember | null;
 }
 
 /** An invitation for a user to become an unaffiliated member of an enterprise. */
@@ -9462,7 +9513,7 @@ export interface EnterpriseOwnerInfo {
   readonly repositoryProjectsSettingOrganizations: ReadonlyArray<Organization>;
   readonly samlIdentityProvider: EnterpriseIdentityProvider | null;
   readonly samlIdentityProviderSettingOrganizations: ReadonlyArray<Organization>;
-  readonly supportEntitlements: ReadonlyArray<EnterpriseUserAccount | User>;
+  readonly supportEntitlements: ReadonlyArray<EnterpriseMember>;
   readonly teamDiscussionsSetting: "DISABLED" | "ENABLED" | "NO_POLICY";
   readonly twoFactorDisallowedMethodsSetting: "INSECURE" | "NO_POLICY";
   readonly twoFactorRequiredSetting: "ENABLED" | "NO_POLICY";
@@ -10139,7 +10190,7 @@ export interface IpAllowListEntry {
   readonly id: string;
   readonly isActive: boolean;
   readonly name: string | null;
-  readonly owner: App | Enterprise | Organization;
+  readonly owner: IpAllowListOwner;
   readonly updatedAt: string;
 }
 
@@ -10160,7 +10211,7 @@ export interface IpAllowListEntryEdge {
 /** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
 export interface Issue {
   readonly activeLockReason: "OFF_TOPIC" | "RESOLVED" | "SPAM" | "TOO_HEATED" | null;
-  readonly assignedActors: ReadonlyArray<Bot | Mannequin | Organization | User>;
+  readonly assignedActors: ReadonlyArray<Assignee>;
   readonly assignees: ReadonlyArray<User>;
   readonly author: Actor | null;
   readonly authorAssociation:
@@ -10199,13 +10250,7 @@ export interface Issue {
   readonly isPinned: boolean | null;
   readonly isReadByViewer: boolean | null;
   readonly issueDependenciesSummary: IssueDependenciesSummary;
-  readonly issueFieldValues: ReadonlyArray<
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-  > | null;
+  readonly issueFieldValues: ReadonlyArray<IssueFieldValue> | null;
   readonly issueType: IssueType | null;
   readonly labels: ReadonlyArray<Label> | null;
   readonly lastEditedAt: string | null;
@@ -10215,13 +10260,7 @@ export interface Issue {
   readonly number: number;
   readonly parent: Issue | null;
   readonly participants: ReadonlyArray<User>;
-  readonly pendingSuggestions: ReadonlyArray<
-    | PendingAssigneeSuggestion
-    | PendingCloseSuggestion
-    | PendingFieldSuggestion
-    | PendingLabelSuggestion
-    | PendingTypeSuggestion
-  > | null;
+  readonly pendingSuggestions: ReadonlyArray<PendingIssueSuggestion> | null;
   readonly pinnedIssueComment: PinnedIssueComment | null;
   readonly projectCards: ReadonlyArray<ProjectCard>;
   readonly projectItems: ReadonlyArray<ProjectV2Item> | null;
@@ -10242,81 +10281,9 @@ export interface Issue {
   readonly status: PlanningStatus | null;
   readonly subIssues: ReadonlyArray<Issue>;
   readonly subIssuesSummary: SubIssuesSummary;
-  readonly suggestedActors: ReadonlyArray<Bot | Mannequin | Organization | User>;
-  readonly timeline: ReadonlyArray<
-    | AssignedEvent
-    | ClosedEvent
-    | Commit
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | IssueComment
-    | LabeledEvent
-    | LockedEvent
-    | MilestonedEvent
-    | ReferencedEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-  >;
-  readonly timelineItems: ReadonlyArray<
-    | AddedToProjectEvent
-    | AddedToProjectV2Event
-    | AssignedEvent
-    | BlockedByAddedEvent
-    | BlockedByRemovedEvent
-    | BlockingAddedEvent
-    | BlockingRemovedEvent
-    | ClosedEvent
-    | CommentDeletedEvent
-    | ConnectedEvent
-    | ConvertedFromDraftEvent
-    | ConvertedNoteToIssueEvent
-    | ConvertedToDiscussionEvent
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DisconnectedEvent
-    | IssueComment
-    | IssueCommentPinnedEvent
-    | IssueCommentUnpinnedEvent
-    | IssueFieldAddedEvent
-    | IssueFieldChangedEvent
-    | IssueFieldRemovedEvent
-    | IssueTypeAddedEvent
-    | IssueTypeChangedEvent
-    | IssueTypeRemovedEvent
-    | LabeledEvent
-    | LockedEvent
-    | MarkedAsDuplicateEvent
-    | MentionedEvent
-    | MilestonedEvent
-    | MovedColumnsInProjectEvent
-    | ParentIssueAddedEvent
-    | ParentIssueRemovedEvent
-    | PinnedEvent
-    | ProjectV2ItemStatusChangedEvent
-    | ReferencedEvent
-    | RemovedFromProjectEvent
-    | RemovedFromProjectV2Event
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | SubIssueAddedEvent
-    | SubIssueRemovedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnmarkedAsDuplicateEvent
-    | UnpinnedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-  >;
+  readonly suggestedActors: ReadonlyArray<Assignee>;
+  readonly timeline: ReadonlyArray<IssueTimelineItem>;
+  readonly timelineItems: ReadonlyArray<IssueTimelineItems>;
   readonly title: string;
   readonly titleHTML: string;
   readonly trackedInIssues: ReadonlyArray<Issue>;
@@ -10489,13 +10456,7 @@ export interface IssueFieldAddedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly intent: IssueUpdateIntent | null;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly options: ReadonlyArray<IssueFieldTimelineOption> | null;
   readonly value: string | null;
 }
@@ -10506,13 +10467,7 @@ export interface IssueFieldChangedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly intent: IssueUpdateIntent | null;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly newColor: string | null;
   readonly newOptions: ReadonlyArray<IssueFieldTimelineOption> | null;
   readonly newValue: string | null;
@@ -10544,13 +10499,7 @@ export interface IssueFieldDate {
 
 /** The value of a date field in an Issue item. */
 export interface IssueFieldDateValue {
-  readonly field:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly field: IssueFields | null;
   readonly id: string;
   readonly value: string;
 }
@@ -10569,13 +10518,7 @@ export interface IssueFieldMultiSelect {
 
 /** The value of a multi select field in an Issue item. */
 export interface IssueFieldMultiSelectValue {
-  readonly field:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly field: IssueFields | null;
   readonly id: string;
   readonly options: ReadonlyArray<IssueFieldSingleSelectOption>;
   readonly value: string | null;
@@ -10594,13 +10537,7 @@ export interface IssueFieldNumber {
 
 /** The value of a number field in an Issue item. */
 export interface IssueFieldNumberValue {
-  readonly field:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly field: IssueFields | null;
   readonly id: string;
   readonly value: number;
 }
@@ -10611,13 +10548,7 @@ export interface IssueFieldRemovedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly intent: IssueUpdateIntent | null;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly options: ReadonlyArray<IssueFieldTimelineOption> | null;
 }
 
@@ -10648,13 +10579,7 @@ export interface IssueFieldSingleSelectOption {
 export interface IssueFieldSingleSelectValue {
   readonly color: "BLUE" | "GRAY" | "GREEN" | "ORANGE" | "PINK" | "PURPLE" | "RED" | "YELLOW";
   readonly description: string | null;
-  readonly field:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly field: IssueFields | null;
   readonly id: string;
   readonly name: string;
   readonly optionId: string | null;
@@ -10674,13 +10599,7 @@ export interface IssueFieldText {
 
 /** The value of a text field in an Issue item. */
 export interface IssueFieldTextValue {
-  readonly field:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly field: IssueFields | null;
   readonly id: string;
   readonly value: string;
 }
@@ -10693,26 +10612,13 @@ export interface IssueFieldTimelineOption {
 
 /** Common fields across different issue field value types */
 export interface IssueFieldValueCommon {
-  readonly field:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly field: IssueFields | null;
 }
 
 /** The connection type for IssueFieldValue. */
 export interface IssueFieldValueConnection {
   readonly edges: ReadonlyArray<IssueFieldValueEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<IssueFieldValue | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -10720,26 +10626,13 @@ export interface IssueFieldValueConnection {
 /** An edge in a connection. */
 export interface IssueFieldValueEdge {
   readonly cursor: string;
-  readonly node:
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-    | null;
+  readonly node: IssueFieldValue | null;
 }
 
 /** The connection type for IssueFields. */
 export interface IssueFieldsConnection {
   readonly edges: ReadonlyArray<IssueFieldsEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<IssueFields | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -10747,13 +10640,7 @@ export interface IssueFieldsConnection {
 /** An edge in a connection. */
 export interface IssueFieldsEdge {
   readonly cursor: string;
-  readonly node:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly node: IssueFields | null;
 }
 
 /** A repository issue template. */
@@ -10771,28 +10658,7 @@ export interface IssueTemplate {
 /** The connection type for IssueTimelineItem. */
 export interface IssueTimelineConnection {
   readonly edges: ReadonlyArray<IssueTimelineItemEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | AssignedEvent
-    | ClosedEvent
-    | Commit
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | IssueComment
-    | LabeledEvent
-    | LockedEvent
-    | MilestonedEvent
-    | ReferencedEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<IssueTimelineItem | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -10800,87 +10666,14 @@ export interface IssueTimelineConnection {
 /** An edge in a connection. */
 export interface IssueTimelineItemEdge {
   readonly cursor: string;
-  readonly node:
-    | AssignedEvent
-    | ClosedEvent
-    | Commit
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | IssueComment
-    | LabeledEvent
-    | LockedEvent
-    | MilestonedEvent
-    | ReferencedEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null;
+  readonly node: IssueTimelineItem | null;
 }
 
 /** The connection type for IssueTimelineItems. */
 export interface IssueTimelineItemsConnection {
   readonly edges: ReadonlyArray<IssueTimelineItemsEdge | null> | null;
   readonly filteredCount: number;
-  readonly nodes: ReadonlyArray<
-    | AddedToProjectEvent
-    | AddedToProjectV2Event
-    | AssignedEvent
-    | BlockedByAddedEvent
-    | BlockedByRemovedEvent
-    | BlockingAddedEvent
-    | BlockingRemovedEvent
-    | ClosedEvent
-    | CommentDeletedEvent
-    | ConnectedEvent
-    | ConvertedFromDraftEvent
-    | ConvertedNoteToIssueEvent
-    | ConvertedToDiscussionEvent
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DisconnectedEvent
-    | IssueComment
-    | IssueCommentPinnedEvent
-    | IssueCommentUnpinnedEvent
-    | IssueFieldAddedEvent
-    | IssueFieldChangedEvent
-    | IssueFieldRemovedEvent
-    | IssueTypeAddedEvent
-    | IssueTypeChangedEvent
-    | IssueTypeRemovedEvent
-    | LabeledEvent
-    | LockedEvent
-    | MarkedAsDuplicateEvent
-    | MentionedEvent
-    | MilestonedEvent
-    | MovedColumnsInProjectEvent
-    | ParentIssueAddedEvent
-    | ParentIssueRemovedEvent
-    | PinnedEvent
-    | ProjectV2ItemStatusChangedEvent
-    | ReferencedEvent
-    | RemovedFromProjectEvent
-    | RemovedFromProjectV2Event
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | SubIssueAddedEvent
-    | SubIssueRemovedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnmarkedAsDuplicateEvent
-    | UnpinnedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<IssueTimelineItems | null> | null;
   readonly pageCount: number;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
@@ -10890,59 +10683,7 @@ export interface IssueTimelineItemsConnection {
 /** An edge in a connection. */
 export interface IssueTimelineItemsEdge {
   readonly cursor: string;
-  readonly node:
-    | AddedToProjectEvent
-    | AddedToProjectV2Event
-    | AssignedEvent
-    | BlockedByAddedEvent
-    | BlockedByRemovedEvent
-    | BlockingAddedEvent
-    | BlockingRemovedEvent
-    | ClosedEvent
-    | CommentDeletedEvent
-    | ConnectedEvent
-    | ConvertedFromDraftEvent
-    | ConvertedNoteToIssueEvent
-    | ConvertedToDiscussionEvent
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DisconnectedEvent
-    | IssueComment
-    | IssueCommentPinnedEvent
-    | IssueCommentUnpinnedEvent
-    | IssueFieldAddedEvent
-    | IssueFieldChangedEvent
-    | IssueFieldRemovedEvent
-    | IssueTypeAddedEvent
-    | IssueTypeChangedEvent
-    | IssueTypeRemovedEvent
-    | LabeledEvent
-    | LockedEvent
-    | MarkedAsDuplicateEvent
-    | MentionedEvent
-    | MilestonedEvent
-    | MovedColumnsInProjectEvent
-    | ParentIssueAddedEvent
-    | ParentIssueRemovedEvent
-    | PinnedEvent
-    | ProjectV2ItemStatusChangedEvent
-    | ReferencedEvent
-    | RemovedFromProjectEvent
-    | RemovedFromProjectV2Event
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | SubIssueAddedEvent
-    | SubIssueRemovedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnmarkedAsDuplicateEvent
-    | UnpinnedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null;
+  readonly node: IssueTimelineItems | null;
 }
 
 /** Represents the type of Issue. */
@@ -10954,13 +10695,7 @@ export interface IssueType {
   readonly isPrivate: boolean;
   readonly issues: ReadonlyArray<Issue>;
   readonly name: string;
-  readonly pinnedFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
+  readonly pinnedFields: ReadonlyArray<IssueFields> | null;
 }
 
 /** Represents a 'issue_type_added' event on a given issue. */
@@ -11234,9 +10969,9 @@ export interface MarkPullRequestReadyForReviewPayload {
 /** Represents a 'marked_as_duplicate' event on a given issue or pull request. */
 export interface MarkedAsDuplicateEvent {
   readonly actor: Actor | null;
-  readonly canonical: Issue | PullRequest | null;
+  readonly canonical: IssueOrPullRequest | null;
   readonly createdAt: string;
-  readonly duplicate: Issue | PullRequest | null;
+  readonly duplicate: IssueOrPullRequest | null;
   readonly id: string;
   readonly isCrossRepository: boolean;
 }
@@ -11359,7 +11094,7 @@ export interface MemberStatusable {
 /** Audit log entry for a members_can_delete_repos.clear event. */
 export interface MembersCanDeleteReposClearAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11392,7 +11127,7 @@ export interface MembersCanDeleteReposClearAuditEntry {
 /** Audit log entry for a members_can_delete_repos.disable event. */
 export interface MembersCanDeleteReposDisableAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11425,7 +11160,7 @@ export interface MembersCanDeleteReposDisableAuditEntry {
 /** Audit log entry for a members_can_delete_repos.enable event. */
 export interface MembersCanDeleteReposEnableAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11628,7 +11363,7 @@ export interface MilestonedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly milestoneTitle: string;
-  readonly subject: Issue | PullRequest;
+  readonly subject: MilestoneItem;
 }
 
 /** Entities that can be minimized. */
@@ -11695,7 +11430,7 @@ export interface OauthApplicationAuditEntryData {
 /** Audit log entry for a oauth_application.create event. */
 export interface OauthApplicationCreateAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11732,7 +11467,7 @@ export interface OauthApplicationCreateAuditEntry {
 /** Audit log entry for a org.add_billing_manager */
 export interface OrgAddBillingManagerAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11763,7 +11498,7 @@ export interface OrgAddBillingManagerAuditEntry {
 /** Audit log entry for a org.add_member */
 export interface OrgAddMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11794,7 +11529,7 @@ export interface OrgAddMemberAuditEntry {
 /** Audit log entry for a org.block_user */
 export interface OrgBlockUserAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11828,7 +11563,7 @@ export interface OrgBlockUserAuditEntry {
 /** Audit log entry for a org.config.disable_collaborators_only event. */
 export interface OrgConfigDisableCollaboratorsOnlyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11858,7 +11593,7 @@ export interface OrgConfigDisableCollaboratorsOnlyAuditEntry {
 /** Audit log entry for a org.config.enable_collaborators_only event. */
 export interface OrgConfigEnableCollaboratorsOnlyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11888,7 +11623,7 @@ export interface OrgConfigEnableCollaboratorsOnlyAuditEntry {
 /** Audit log entry for a org.create event. */
 export interface OrgCreateAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11925,7 +11660,7 @@ export interface OrgCreateAuditEntry {
 /** Audit log entry for a org.disable_oauth_app_restrictions event. */
 export interface OrgDisableOauthAppRestrictionsAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11955,7 +11690,7 @@ export interface OrgDisableOauthAppRestrictionsAuditEntry {
 /** Audit log entry for a org.disable_saml event. */
 export interface OrgDisableSamlAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -11989,7 +11724,7 @@ export interface OrgDisableSamlAuditEntry {
 /** Audit log entry for a org.disable_two_factor_requirement event. */
 export interface OrgDisableTwoFactorRequirementAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12019,7 +11754,7 @@ export interface OrgDisableTwoFactorRequirementAuditEntry {
 /** Audit log entry for a org.enable_oauth_app_restrictions event. */
 export interface OrgEnableOauthAppRestrictionsAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12049,7 +11784,7 @@ export interface OrgEnableOauthAppRestrictionsAuditEntry {
 /** Audit log entry for a org.enable_saml event. */
 export interface OrgEnableSamlAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12083,7 +11818,7 @@ export interface OrgEnableSamlAuditEntry {
 /** Audit log entry for a org.enable_two_factor_requirement event. */
 export interface OrgEnableTwoFactorRequirementAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12113,7 +11848,7 @@ export interface OrgEnableTwoFactorRequirementAuditEntry {
 /** Audit log entry for a org.invite_member event. */
 export interface OrgInviteMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12145,7 +11880,7 @@ export interface OrgInviteMemberAuditEntry {
 /** Audit log entry for a org.invite_to_business event. */
 export interface OrgInviteToBusinessAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12178,7 +11913,7 @@ export interface OrgInviteToBusinessAuditEntry {
 /** Audit log entry for a org.oauth_app_access_approved event. */
 export interface OrgOauthAppAccessApprovedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12211,7 +11946,7 @@ export interface OrgOauthAppAccessApprovedAuditEntry {
 /** Audit log entry for a org.oauth_app_access_blocked event. */
 export interface OrgOauthAppAccessBlockedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12244,7 +11979,7 @@ export interface OrgOauthAppAccessBlockedAuditEntry {
 /** Audit log entry for a org.oauth_app_access_denied event. */
 export interface OrgOauthAppAccessDeniedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12277,7 +12012,7 @@ export interface OrgOauthAppAccessDeniedAuditEntry {
 /** Audit log entry for a org.oauth_app_access_requested event. */
 export interface OrgOauthAppAccessRequestedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12310,7 +12045,7 @@ export interface OrgOauthAppAccessRequestedAuditEntry {
 /** Audit log entry for a org.oauth_app_access_unblocked event. */
 export interface OrgOauthAppAccessUnblockedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12343,7 +12078,7 @@ export interface OrgOauthAppAccessUnblockedAuditEntry {
 /** Audit log entry for a org.remove_billing_manager event. */
 export interface OrgRemoveBillingManagerAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12378,7 +12113,7 @@ export interface OrgRemoveBillingManagerAuditEntry {
 /** Audit log entry for a org.remove_member event. */
 export interface OrgRemoveMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12423,7 +12158,7 @@ export interface OrgRemoveMemberAuditEntry {
 /** Audit log entry for a org.remove_outside_collaborator event. */
 export interface OrgRemoveOutsideCollaboratorAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12460,7 +12195,7 @@ export interface OrgRemoveOutsideCollaboratorAuditEntry {
 /** Audit log entry for a org.restore_member event. */
 export interface OrgRestoreMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12483,11 +12218,7 @@ export interface OrgRestoreMemberAuditEntry {
   readonly organizationUrl: string | null;
   readonly restoredCustomEmailRoutingsCount: number | null;
   readonly restoredIssueAssignmentsCount: number | null;
-  readonly restoredMemberships: ReadonlyArray<
-    | OrgRestoreMemberMembershipOrganizationAuditEntryData
-    | OrgRestoreMemberMembershipRepositoryAuditEntryData
-    | OrgRestoreMemberMembershipTeamAuditEntryData
-  > | null;
+  readonly restoredMemberships: ReadonlyArray<OrgRestoreMemberAuditEntryMembership> | null;
   readonly restoredMembershipsCount: number | null;
   readonly restoredRepositoriesCount: number | null;
   readonly restoredRepositoryStarsCount: number | null;
@@ -12525,7 +12256,7 @@ export interface OrgRestoreMemberMembershipTeamAuditEntryData {
 /** Audit log entry for a org.unblock_user */
 export interface OrgUnblockUserAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12559,7 +12290,7 @@ export interface OrgUnblockUserAuditEntry {
 /** Audit log entry for a org.update_default_repository_permission */
 export interface OrgUpdateDefaultRepositoryPermissionAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12591,7 +12322,7 @@ export interface OrgUpdateDefaultRepositoryPermissionAuditEntry {
 /** Audit log entry for a org.update_member event. */
 export interface OrgUpdateMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12623,7 +12354,7 @@ export interface OrgUpdateMemberAuditEntry {
 /** Audit log entry for a org.update_member_repository_creation_permission event. */
 export interface OrgUpdateMemberRepositoryCreationPermissionAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12664,7 +12395,7 @@ export interface OrgUpdateMemberRepositoryCreationPermissionAuditEntry {
 /** Audit log entry for a org.update_member_repository_invitation_permission event. */
 export interface OrgUpdateMemberRepositoryInvitationPermissionAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -12713,68 +12444,7 @@ export interface Organization {
     false
   >;
   readonly archivedAt: string | null;
-  readonly auditLog: ReadonlyArray<
-    | MembersCanDeleteReposClearAuditEntry
-    | MembersCanDeleteReposDisableAuditEntry
-    | MembersCanDeleteReposEnableAuditEntry
-    | OauthApplicationCreateAuditEntry
-    | OrgAddBillingManagerAuditEntry
-    | OrgAddMemberAuditEntry
-    | OrgBlockUserAuditEntry
-    | OrgConfigDisableCollaboratorsOnlyAuditEntry
-    | OrgConfigEnableCollaboratorsOnlyAuditEntry
-    | OrgCreateAuditEntry
-    | OrgDisableOauthAppRestrictionsAuditEntry
-    | OrgDisableSamlAuditEntry
-    | OrgDisableTwoFactorRequirementAuditEntry
-    | OrgEnableOauthAppRestrictionsAuditEntry
-    | OrgEnableSamlAuditEntry
-    | OrgEnableTwoFactorRequirementAuditEntry
-    | OrgInviteMemberAuditEntry
-    | OrgInviteToBusinessAuditEntry
-    | OrgOauthAppAccessApprovedAuditEntry
-    | OrgOauthAppAccessBlockedAuditEntry
-    | OrgOauthAppAccessDeniedAuditEntry
-    | OrgOauthAppAccessRequestedAuditEntry
-    | OrgOauthAppAccessUnblockedAuditEntry
-    | OrgRemoveBillingManagerAuditEntry
-    | OrgRemoveMemberAuditEntry
-    | OrgRemoveOutsideCollaboratorAuditEntry
-    | OrgRestoreMemberAuditEntry
-    | OrgUnblockUserAuditEntry
-    | OrgUpdateDefaultRepositoryPermissionAuditEntry
-    | OrgUpdateMemberAuditEntry
-    | OrgUpdateMemberRepositoryCreationPermissionAuditEntry
-    | OrgUpdateMemberRepositoryInvitationPermissionAuditEntry
-    | PrivateRepositoryForkingDisableAuditEntry
-    | PrivateRepositoryForkingEnableAuditEntry
-    | RepoAccessAuditEntry
-    | RepoAddMemberAuditEntry
-    | RepoAddTopicAuditEntry
-    | RepoArchivedAuditEntry
-    | RepoChangeMergeSettingAuditEntry
-    | RepoConfigDisableAnonymousGitAccessAuditEntry
-    | RepoConfigDisableCollaboratorsOnlyAuditEntry
-    | RepoConfigDisableContributorsOnlyAuditEntry
-    | RepoConfigDisableSockpuppetDisallowedAuditEntry
-    | RepoConfigEnableAnonymousGitAccessAuditEntry
-    | RepoConfigEnableCollaboratorsOnlyAuditEntry
-    | RepoConfigEnableContributorsOnlyAuditEntry
-    | RepoConfigEnableSockpuppetDisallowedAuditEntry
-    | RepoConfigLockAnonymousGitAccessAuditEntry
-    | RepoConfigUnlockAnonymousGitAccessAuditEntry
-    | RepoCreateAuditEntry
-    | RepoDestroyAuditEntry
-    | RepoRemoveMemberAuditEntry
-    | RepoRemoveTopicAuditEntry
-    | RepositoryVisibilityChangeDisableAuditEntry
-    | RepositoryVisibilityChangeEnableAuditEntry
-    | TeamAddMemberAuditEntry
-    | TeamAddRepositoryAuditEntry
-    | TeamChangeParentTeamAuditEntry
-    | TeamRemoveMemberAuditEntry
-    | TeamRemoveRepositoryAuditEntry
-  >;
+  readonly auditLog: ReadonlyArray<OrganizationAuditEntry>;
   readonly avatarUrl: FieldWithArgs<string, { readonly size?: number | null | undefined }, false>;
   readonly copilotCodeReviewRunnerConfiguration: OrganizationCopilotCodeReviewRunnerConfiguration | null;
   readonly copilotCodeReviewSettings: OrganizationCopilotCodeReviewSettings | null;
@@ -12795,13 +12465,7 @@ export interface Organization {
   readonly ipAllowListForInstalledAppsEnabledSetting: "DISABLED" | "ENABLED";
   readonly isSponsoredBy: FieldWithArgs<boolean, { readonly accountLogin: string }>;
   readonly isSponsoringViewer: boolean;
-  readonly issueFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
+  readonly issueFields: ReadonlyArray<IssueFields> | null;
   readonly issueTypes: ReadonlyArray<IssueType> | null;
   readonly isVerified: boolean;
   readonly itemShowcase: ProfileItemShowcase;
@@ -12821,15 +12485,9 @@ export interface Organization {
   readonly organizationCopilotCodeReviewPolicy: OrganizationCopilotCodeReviewPolicy | null;
   readonly packages: ReadonlyArray<Package>;
   readonly pendingMembers: ReadonlyArray<User>;
-  readonly pinnableItems: ReadonlyArray<Gist | Repository>;
-  readonly pinnedIssueFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
-  readonly pinnedItems: ReadonlyArray<Gist | Repository>;
+  readonly pinnableItems: ReadonlyArray<PinnableItem>;
+  readonly pinnedIssueFields: ReadonlyArray<IssueFields> | null;
+  readonly pinnedItems: ReadonlyArray<PinnableItem>;
   readonly pinnedItemsRemaining: number;
   readonly planningStatuses: ReadonlyArray<PlanningStatus> | null;
   readonly project: FieldWithArgs<Project | null, { readonly number: number }>;
@@ -12860,8 +12518,8 @@ export interface Organization {
   >;
   readonly rulesets: ReadonlyArray<RepositoryRuleset> | null;
   readonly samlIdentityProvider: OrganizationIdentityProvider | null;
-  readonly sponsoring: ReadonlyArray<Organization | User>;
-  readonly sponsors: ReadonlyArray<Organization | User>;
+  readonly sponsoring: ReadonlyArray<Sponsor>;
+  readonly sponsors: ReadonlyArray<Sponsor>;
   readonly sponsorsActivities: ReadonlyArray<SponsorsActivity>;
   readonly sponsorshipForViewerAsSponsor: FieldWithArgs<
     Sponsorship | null,
@@ -12909,69 +12567,7 @@ export interface Organization {
 /** The connection type for OrganizationAuditEntry. */
 export interface OrganizationAuditEntryConnection {
   readonly edges: ReadonlyArray<OrganizationAuditEntryEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | MembersCanDeleteReposClearAuditEntry
-    | MembersCanDeleteReposDisableAuditEntry
-    | MembersCanDeleteReposEnableAuditEntry
-    | OauthApplicationCreateAuditEntry
-    | OrgAddBillingManagerAuditEntry
-    | OrgAddMemberAuditEntry
-    | OrgBlockUserAuditEntry
-    | OrgConfigDisableCollaboratorsOnlyAuditEntry
-    | OrgConfigEnableCollaboratorsOnlyAuditEntry
-    | OrgCreateAuditEntry
-    | OrgDisableOauthAppRestrictionsAuditEntry
-    | OrgDisableSamlAuditEntry
-    | OrgDisableTwoFactorRequirementAuditEntry
-    | OrgEnableOauthAppRestrictionsAuditEntry
-    | OrgEnableSamlAuditEntry
-    | OrgEnableTwoFactorRequirementAuditEntry
-    | OrgInviteMemberAuditEntry
-    | OrgInviteToBusinessAuditEntry
-    | OrgOauthAppAccessApprovedAuditEntry
-    | OrgOauthAppAccessBlockedAuditEntry
-    | OrgOauthAppAccessDeniedAuditEntry
-    | OrgOauthAppAccessRequestedAuditEntry
-    | OrgOauthAppAccessUnblockedAuditEntry
-    | OrgRemoveBillingManagerAuditEntry
-    | OrgRemoveMemberAuditEntry
-    | OrgRemoveOutsideCollaboratorAuditEntry
-    | OrgRestoreMemberAuditEntry
-    | OrgUnblockUserAuditEntry
-    | OrgUpdateDefaultRepositoryPermissionAuditEntry
-    | OrgUpdateMemberAuditEntry
-    | OrgUpdateMemberRepositoryCreationPermissionAuditEntry
-    | OrgUpdateMemberRepositoryInvitationPermissionAuditEntry
-    | PrivateRepositoryForkingDisableAuditEntry
-    | PrivateRepositoryForkingEnableAuditEntry
-    | RepoAccessAuditEntry
-    | RepoAddMemberAuditEntry
-    | RepoAddTopicAuditEntry
-    | RepoArchivedAuditEntry
-    | RepoChangeMergeSettingAuditEntry
-    | RepoConfigDisableAnonymousGitAccessAuditEntry
-    | RepoConfigDisableCollaboratorsOnlyAuditEntry
-    | RepoConfigDisableContributorsOnlyAuditEntry
-    | RepoConfigDisableSockpuppetDisallowedAuditEntry
-    | RepoConfigEnableAnonymousGitAccessAuditEntry
-    | RepoConfigEnableCollaboratorsOnlyAuditEntry
-    | RepoConfigEnableContributorsOnlyAuditEntry
-    | RepoConfigEnableSockpuppetDisallowedAuditEntry
-    | RepoConfigLockAnonymousGitAccessAuditEntry
-    | RepoConfigUnlockAnonymousGitAccessAuditEntry
-    | RepoCreateAuditEntry
-    | RepoDestroyAuditEntry
-    | RepoRemoveMemberAuditEntry
-    | RepoRemoveTopicAuditEntry
-    | RepositoryVisibilityChangeDisableAuditEntry
-    | RepositoryVisibilityChangeEnableAuditEntry
-    | TeamAddMemberAuditEntry
-    | TeamAddRepositoryAuditEntry
-    | TeamChangeParentTeamAuditEntry
-    | TeamRemoveMemberAuditEntry
-    | TeamRemoveRepositoryAuditEntry
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<OrganizationAuditEntry | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -12987,68 +12583,7 @@ export interface OrganizationAuditEntryData {
 /** An edge in a connection. */
 export interface OrganizationAuditEntryEdge {
   readonly cursor: string;
-  readonly node:
-    | MembersCanDeleteReposClearAuditEntry
-    | MembersCanDeleteReposDisableAuditEntry
-    | MembersCanDeleteReposEnableAuditEntry
-    | OauthApplicationCreateAuditEntry
-    | OrgAddBillingManagerAuditEntry
-    | OrgAddMemberAuditEntry
-    | OrgBlockUserAuditEntry
-    | OrgConfigDisableCollaboratorsOnlyAuditEntry
-    | OrgConfigEnableCollaboratorsOnlyAuditEntry
-    | OrgCreateAuditEntry
-    | OrgDisableOauthAppRestrictionsAuditEntry
-    | OrgDisableSamlAuditEntry
-    | OrgDisableTwoFactorRequirementAuditEntry
-    | OrgEnableOauthAppRestrictionsAuditEntry
-    | OrgEnableSamlAuditEntry
-    | OrgEnableTwoFactorRequirementAuditEntry
-    | OrgInviteMemberAuditEntry
-    | OrgInviteToBusinessAuditEntry
-    | OrgOauthAppAccessApprovedAuditEntry
-    | OrgOauthAppAccessBlockedAuditEntry
-    | OrgOauthAppAccessDeniedAuditEntry
-    | OrgOauthAppAccessRequestedAuditEntry
-    | OrgOauthAppAccessUnblockedAuditEntry
-    | OrgRemoveBillingManagerAuditEntry
-    | OrgRemoveMemberAuditEntry
-    | OrgRemoveOutsideCollaboratorAuditEntry
-    | OrgRestoreMemberAuditEntry
-    | OrgUnblockUserAuditEntry
-    | OrgUpdateDefaultRepositoryPermissionAuditEntry
-    | OrgUpdateMemberAuditEntry
-    | OrgUpdateMemberRepositoryCreationPermissionAuditEntry
-    | OrgUpdateMemberRepositoryInvitationPermissionAuditEntry
-    | PrivateRepositoryForkingDisableAuditEntry
-    | PrivateRepositoryForkingEnableAuditEntry
-    | RepoAccessAuditEntry
-    | RepoAddMemberAuditEntry
-    | RepoAddTopicAuditEntry
-    | RepoArchivedAuditEntry
-    | RepoChangeMergeSettingAuditEntry
-    | RepoConfigDisableAnonymousGitAccessAuditEntry
-    | RepoConfigDisableCollaboratorsOnlyAuditEntry
-    | RepoConfigDisableContributorsOnlyAuditEntry
-    | RepoConfigDisableSockpuppetDisallowedAuditEntry
-    | RepoConfigEnableAnonymousGitAccessAuditEntry
-    | RepoConfigEnableCollaboratorsOnlyAuditEntry
-    | RepoConfigEnableContributorsOnlyAuditEntry
-    | RepoConfigEnableSockpuppetDisallowedAuditEntry
-    | RepoConfigLockAnonymousGitAccessAuditEntry
-    | RepoConfigUnlockAnonymousGitAccessAuditEntry
-    | RepoCreateAuditEntry
-    | RepoDestroyAuditEntry
-    | RepoRemoveMemberAuditEntry
-    | RepoRemoveTopicAuditEntry
-    | RepositoryVisibilityChangeDisableAuditEntry
-    | RepositoryVisibilityChangeEnableAuditEntry
-    | TeamAddMemberAuditEntry
-    | TeamAddRepositoryAuditEntry
-    | TeamChangeParentTeamAuditEntry
-    | TeamRemoveMemberAuditEntry
-    | TeamRemoveRepositoryAuditEntry
-    | null;
+  readonly node: OrganizationAuditEntry | null;
 }
 
 /** A list of organizations managed by an enterprise. */
@@ -13356,7 +12891,7 @@ export interface ParentIssueRemovedEvent {
 /** A pending suggestion to assign a user to an issue. */
 export interface PendingAssigneeSuggestion {
   readonly actor: Actor | null;
-  readonly assignee: Bot | Mannequin | Organization | User | null;
+  readonly assignee: Assignee | null;
   readonly createdAt: string;
   readonly id: string;
   readonly rationale: string | null;
@@ -13367,7 +12902,7 @@ export interface PendingAssigneeSuggestion {
 export interface PendingCloseSuggestion {
   readonly actor: Actor | null;
   readonly createdAt: string;
-  readonly duplicateOf: Issue | PullRequest | null;
+  readonly duplicateOf: IssueOrPullRequest | null;
   readonly id: string;
   readonly rationale: string | null;
   readonly stateReason: "COMPLETED" | "DUPLICATE" | "NOT_PLANNED" | "REOPENED" | null;
@@ -13379,13 +12914,7 @@ export interface PendingFieldSuggestion {
   readonly actor: Actor | null;
   readonly createdAt: string;
   readonly id: string;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly rationale: string | null;
   readonly suggestedValue: string | null;
   readonly updatedAt: string | null;
@@ -13416,7 +12945,7 @@ export interface PermissionSource {
   readonly organization: Organization;
   readonly permission: "ADMIN" | "NONE" | "READ" | "WRITE";
   readonly roleName: string | null;
-  readonly source: EnterpriseTeam | Organization | Repository | Team;
+  readonly source: PermissionGranter;
 }
 
 /** Autogenerated return type of PinEnvironment. */
@@ -13450,7 +12979,7 @@ export interface Pinnable {
 /** The connection type for PinnableItem. */
 export interface PinnableItemConnection {
   readonly edges: ReadonlyArray<PinnableItemEdge | null> | null;
-  readonly nodes: ReadonlyArray<Gist | Repository | null> | null;
+  readonly nodes: ReadonlyArray<PinnableItem | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -13458,7 +12987,7 @@ export interface PinnableItemConnection {
 /** An edge in a connection. */
 export interface PinnableItemEdge {
   readonly cursor: string;
-  readonly node: Gist | Repository | null;
+  readonly node: PinnableItem | null;
 }
 
 /** A Pinned Discussion is a discussion pinned to a repository's index page. */
@@ -13594,7 +13123,7 @@ export interface PlanningStatusEdge {
 /** Audit log entry for a private_repository_forking.disable event. */
 export interface PrivateRepositoryForkingDisableAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -13631,7 +13160,7 @@ export interface PrivateRepositoryForkingDisableAuditEntry {
 /** Audit log entry for a private_repository_forking.enable event. */
 export interface PrivateRepositoryForkingEnableAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -13669,7 +13198,7 @@ export interface PrivateRepositoryForkingEnableAuditEntry {
 to showing the most popular repositories they own. */
 export interface ProfileItemShowcase {
   readonly hasPinnedItems: boolean;
-  readonly items: ReadonlyArray<Gist | Repository>;
+  readonly items: ReadonlyArray<PinnableItem>;
 }
 
 /** Represents any entity on GitHub that has a profile page. */
@@ -13697,8 +13226,8 @@ export interface ProfileOwner {
   readonly location: string | null;
   readonly login: string;
   readonly name: string | null;
-  readonly pinnableItems: ReadonlyArray<Gist | Repository>;
-  readonly pinnedItems: ReadonlyArray<Gist | Repository>;
+  readonly pinnableItems: ReadonlyArray<PinnableItem>;
+  readonly pinnedItems: ReadonlyArray<PinnableItem>;
   readonly pinnedItemsRemaining: number;
   readonly viewerCanChangePinnedItems: boolean;
   readonly websiteUrl: string | null;
@@ -13732,7 +13261,7 @@ export interface Project {
 /** A card in a project. */
 export interface ProjectCard {
   readonly column: ProjectColumn | null;
-  readonly content: Issue | PullRequest | null;
+  readonly content: ProjectCardItem | null;
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
@@ -13830,20 +13359,8 @@ export interface ProjectV2 {
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
-  readonly field: FieldWithArgs<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null,
-    { readonly name: string }
-  >;
-  readonly fields: ReadonlyArray<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-  >;
+  readonly field: FieldWithArgs<ProjectV2FieldConfiguration | null, { readonly name: string }>;
+  readonly fields: ReadonlyArray<ProjectV2FieldConfiguration>;
   readonly fullDatabaseId: string | null;
   readonly id: string;
   readonly items: ReadonlyArray<ProjectV2Item>;
@@ -13872,7 +13389,7 @@ export interface ProjectV2 {
 /** The connection type for ProjectV2Actor. */
 export interface ProjectV2ActorConnection {
   readonly edges: ReadonlyArray<ProjectV2ActorEdge | null> | null;
-  readonly nodes: ReadonlyArray<Team | User | null> | null;
+  readonly nodes: ReadonlyArray<ProjectV2Actor | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -13880,7 +13397,7 @@ export interface ProjectV2ActorConnection {
 /** An edge in a connection. */
 export interface ProjectV2ActorEdge {
   readonly cursor: string;
-  readonly node: Team | User | null;
+  readonly node: ProjectV2Actor | null;
 }
 
 /** The connection type for ProjectV2. */
@@ -13931,13 +13448,7 @@ export interface ProjectV2Field {
     | "UPDATED";
   readonly id: string;
   readonly isIssueField: boolean;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly name: string;
   readonly project: ProjectV2;
   readonly updatedAt: string;
@@ -13979,13 +13490,7 @@ export interface ProjectV2FieldCommon {
 /** The connection type for ProjectV2FieldConfiguration. */
 export interface ProjectV2FieldConfigurationConnection {
   readonly edges: ReadonlyArray<ProjectV2FieldConfigurationEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<ProjectV2FieldConfiguration | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -13993,12 +13498,7 @@ export interface ProjectV2FieldConfigurationConnection {
 /** An edge in a connection. */
 export interface ProjectV2FieldConfigurationEdge {
   readonly cursor: string;
-  readonly node:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null;
+  readonly node: ProjectV2FieldConfiguration | null;
 }
 
 /** The connection type for ProjectV2Field. */
@@ -14017,42 +13517,15 @@ export interface ProjectV2FieldEdge {
 
 /** An item within a Project. */
 export interface ProjectV2Item {
-  readonly content: DraftIssue | Issue | PullRequest | null;
+  readonly content: ProjectV2ItemContent | null;
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
   readonly fieldValueByName: FieldWithArgs<
-    | ProjectV2ItemFieldDateValue
-    | ProjectV2ItemFieldIterationValue
-    | ProjectV2ItemFieldLabelValue
-    | ProjectV2ItemFieldMilestoneValue
-    | ProjectV2ItemFieldMultiSelectValue
-    | ProjectV2ItemFieldNumberValue
-    | ProjectV2ItemFieldPullRequestValue
-    | ProjectV2ItemFieldRepositoryValue
-    | ProjectV2ItemFieldReviewerValue
-    | ProjectV2ItemFieldSingleSelectValue
-    | ProjectV2ItemFieldTextValue
-    | ProjectV2ItemFieldUserValue
-    | ProjectV2ItemIssueFieldValue
-    | null,
+    ProjectV2ItemFieldValue | null,
     { readonly name: string }
   >;
-  readonly fieldValues: ReadonlyArray<
-    | ProjectV2ItemFieldDateValue
-    | ProjectV2ItemFieldIterationValue
-    | ProjectV2ItemFieldLabelValue
-    | ProjectV2ItemFieldMilestoneValue
-    | ProjectV2ItemFieldMultiSelectValue
-    | ProjectV2ItemFieldNumberValue
-    | ProjectV2ItemFieldPullRequestValue
-    | ProjectV2ItemFieldRepositoryValue
-    | ProjectV2ItemFieldReviewerValue
-    | ProjectV2ItemFieldSingleSelectValue
-    | ProjectV2ItemFieldTextValue
-    | ProjectV2ItemFieldUserValue
-    | ProjectV2ItemIssueFieldValue
-  >;
+  readonly fieldValues: ReadonlyArray<ProjectV2ItemFieldValue>;
   readonly fullDatabaseId: string | null;
   readonly id: string;
   readonly isArchived: boolean;
@@ -14081,11 +13554,7 @@ export interface ProjectV2ItemFieldDateValue {
   readonly creator: Actor | null;
   readonly databaseId: number | null;
   readonly date: string | null;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly updatedAt: string;
@@ -14097,11 +13566,7 @@ export interface ProjectV2ItemFieldIterationValue {
   readonly creator: Actor | null;
   readonly databaseId: number | null;
   readonly duration: number;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly iterationId: string;
@@ -14113,21 +13578,13 @@ export interface ProjectV2ItemFieldIterationValue {
 
 /** The value of the labels field in a Project item. */
 export interface ProjectV2ItemFieldLabelValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly labels: ReadonlyArray<Label> | null;
 }
 
 /** The value of a milestone field in a Project item. */
 export interface ProjectV2ItemFieldMilestoneValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly milestone: Milestone | null;
 }
 
@@ -14136,11 +13593,7 @@ export interface ProjectV2ItemFieldMultiSelectValue {
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly options: ReadonlyArray<ProjectV2MultiSelectFieldOption> | null;
@@ -14153,11 +13606,7 @@ export interface ProjectV2ItemFieldNumberValue {
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly number: number | null;
@@ -14166,32 +13615,20 @@ export interface ProjectV2ItemFieldNumberValue {
 
 /** The value of a pull request field in a Project item. */
 export interface ProjectV2ItemFieldPullRequestValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly pullRequests: ReadonlyArray<PullRequest> | null;
 }
 
 /** The value of a repository field in a Project item. */
 export interface ProjectV2ItemFieldRepositoryValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly repository: Repository | null;
 }
 
 /** The value of a reviewers field in a Project item. */
 export interface ProjectV2ItemFieldReviewerValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
-  readonly reviewers: ReadonlyArray<Bot | EnterpriseTeam | Mannequin | Team | User> | null;
+  readonly field: ProjectV2FieldConfiguration;
+  readonly reviewers: ReadonlyArray<RequestedReviewer> | null;
 }
 
 /** The value of a single select field in a Project item. */
@@ -14202,11 +13639,7 @@ export interface ProjectV2ItemFieldSingleSelectValue {
   readonly databaseId: number | null;
   readonly description: string | null;
   readonly descriptionHTML: string | null;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly name: string | null;
@@ -14220,11 +13653,7 @@ export interface ProjectV2ItemFieldTextValue {
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly text: string | null;
@@ -14233,11 +13662,7 @@ export interface ProjectV2ItemFieldTextValue {
 
 /** The value of a user field in a Project item. */
 export interface ProjectV2ItemFieldUserValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly users: ReadonlyArray<User> | null;
 }
 
@@ -14246,11 +13671,7 @@ export interface ProjectV2ItemFieldValueCommon {
   readonly createdAt: string;
   readonly creator: Actor | null;
   readonly databaseId: number | null;
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
   readonly id: string;
   readonly item: ProjectV2Item;
   readonly updatedAt: string;
@@ -14259,22 +13680,7 @@ export interface ProjectV2ItemFieldValueCommon {
 /** The connection type for ProjectV2ItemFieldValue. */
 export interface ProjectV2ItemFieldValueConnection {
   readonly edges: ReadonlyArray<ProjectV2ItemFieldValueEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | ProjectV2ItemFieldDateValue
-    | ProjectV2ItemFieldIterationValue
-    | ProjectV2ItemFieldLabelValue
-    | ProjectV2ItemFieldMilestoneValue
-    | ProjectV2ItemFieldMultiSelectValue
-    | ProjectV2ItemFieldNumberValue
-    | ProjectV2ItemFieldPullRequestValue
-    | ProjectV2ItemFieldRepositoryValue
-    | ProjectV2ItemFieldReviewerValue
-    | ProjectV2ItemFieldSingleSelectValue
-    | ProjectV2ItemFieldTextValue
-    | ProjectV2ItemFieldUserValue
-    | ProjectV2ItemIssueFieldValue
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<ProjectV2ItemFieldValue | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -14282,37 +13688,13 @@ export interface ProjectV2ItemFieldValueConnection {
 /** An edge in a connection. */
 export interface ProjectV2ItemFieldValueEdge {
   readonly cursor: string;
-  readonly node:
-    | ProjectV2ItemFieldDateValue
-    | ProjectV2ItemFieldIterationValue
-    | ProjectV2ItemFieldLabelValue
-    | ProjectV2ItemFieldMilestoneValue
-    | ProjectV2ItemFieldMultiSelectValue
-    | ProjectV2ItemFieldNumberValue
-    | ProjectV2ItemFieldPullRequestValue
-    | ProjectV2ItemFieldRepositoryValue
-    | ProjectV2ItemFieldReviewerValue
-    | ProjectV2ItemFieldSingleSelectValue
-    | ProjectV2ItemFieldTextValue
-    | ProjectV2ItemFieldUserValue
-    | ProjectV2ItemIssueFieldValue
-    | null;
+  readonly node: ProjectV2ItemFieldValue | null;
 }
 
 /** The value of an issue field in a Project item. */
 export interface ProjectV2ItemIssueFieldValue {
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
-  readonly issueFieldValue:
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-    | null;
+  readonly field: ProjectV2FieldConfiguration;
+  readonly issueFieldValue: ProjectV2IssueFieldValues | null;
 }
 
 /** Represents a 'project_v2_item_status_changed' event on a given issue or pull request. */
@@ -14405,13 +13787,7 @@ export interface ProjectV2MultiSelectField {
     | "UPDATED";
   readonly id: string;
   readonly isIssueField: boolean;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly multiSelectOptions: ReadonlyArray<ProjectV2MultiSelectFieldOption>;
   readonly name: string;
   readonly project: ProjectV2;
@@ -14468,13 +13844,7 @@ export interface ProjectV2SingleSelectField {
     | "UPDATED";
   readonly id: string;
   readonly isIssueField: boolean;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
   readonly name: string;
   readonly options: ReadonlyArray<ProjectV2SingleSelectFieldOption>;
   readonly project: ProjectV2;
@@ -14514,11 +13884,7 @@ export interface ProjectV2SortByEdge {
 /** Represents a sort by field and direction. */
 export interface ProjectV2SortByField {
   readonly direction: "ASC" | "DESC";
-  readonly field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField;
+  readonly field: ProjectV2FieldConfiguration;
 }
 
 /** The connection type for ProjectV2SortByField. */
@@ -14570,21 +13936,11 @@ export interface ProjectV2View {
   readonly configuration: ProjectV2ViewConfiguration;
   readonly createdAt: string;
   readonly databaseId: number | null;
-  readonly fields: ReadonlyArray<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-  > | null;
+  readonly fields: ReadonlyArray<ProjectV2FieldConfiguration> | null;
   readonly filter: string | null;
   readonly fullDatabaseId: string | null;
   readonly groupBy: ReadonlyArray<ProjectV2Field> | null;
-  readonly groupByFields: ReadonlyArray<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-  > | null;
+  readonly groupByFields: ReadonlyArray<ProjectV2FieldConfiguration> | null;
   readonly id: string;
   readonly layout: "BOARD_LAYOUT" | "ROADMAP_LAYOUT" | "TABLE_LAYOUT";
   readonly name: string;
@@ -14594,23 +13950,13 @@ export interface ProjectV2View {
   readonly sortByFields: ReadonlyArray<ProjectV2SortByField> | null;
   readonly updatedAt: string;
   readonly verticalGroupBy: ReadonlyArray<ProjectV2Field> | null;
-  readonly verticalGroupByFields: ReadonlyArray<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-  > | null;
+  readonly verticalGroupByFields: ReadonlyArray<ProjectV2FieldConfiguration> | null;
   readonly visibleFields: ReadonlyArray<ProjectV2Field> | null;
 }
 
 /** Configuration for a ProjectV2 view. */
 export interface ProjectV2ViewConfiguration {
-  readonly visibleFields: ReadonlyArray<
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-  >;
+  readonly visibleFields: ReadonlyArray<ProjectV2FieldConfiguration>;
 }
 
 /** The connection type for ProjectV2View. */
@@ -14702,7 +14048,7 @@ export interface PublishSponsorsTierPayload {
 export interface PullRequest {
   readonly activeLockReason: "OFF_TOPIC" | "RESOLVED" | "SPAM" | "TOO_HEATED" | null;
   readonly additions: number;
-  readonly assignedActors: ReadonlyArray<Bot | Mannequin | Organization | User>;
+  readonly assignedActors: ReadonlyArray<Assignee>;
   readonly assignees: ReadonlyArray<User>;
   readonly author: Actor | null;
   readonly authorAssociation:
@@ -14807,128 +14153,11 @@ export interface PullRequest {
   readonly stackEntry: PullRequestStackEntry | null;
   readonly state: "CLOSED" | "MERGED" | "OPEN";
   readonly statusCheckRollup: StatusCheckRollup | null;
-  readonly suggestedActors: ReadonlyArray<Bot | Mannequin | Organization | User>;
+  readonly suggestedActors: ReadonlyArray<Assignee>;
   readonly suggestedReviewerActors: ReadonlyArray<SuggestedReviewerActor>;
   readonly suggestedReviewers: ReadonlyArray<SuggestedReviewer | null>;
-  readonly timeline: ReadonlyArray<
-    | AssignedEvent
-    | BaseRefDeletedEvent
-    | BaseRefForcePushedEvent
-    | ClosedEvent
-    | Commit
-    | CommitCommentThread
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DeployedEvent
-    | DeploymentEnvironmentChangedEvent
-    | HeadRefDeletedEvent
-    | HeadRefForcePushedEvent
-    | HeadRefRestoredEvent
-    | IssueComment
-    | LabeledEvent
-    | LockedEvent
-    | MergedEvent
-    | MilestonedEvent
-    | PullRequestReview
-    | PullRequestReviewComment
-    | PullRequestReviewThread
-    | ReferencedEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | ReviewDismissedEvent
-    | ReviewRequestRemovedEvent
-    | ReviewRequestedEvent
-    | SubscribedEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-  >;
-  readonly timelineItems: ReadonlyArray<
-    | AddedToMergeQueueEvent
-    | AddedToProjectEvent
-    | AddedToProjectV2Event
-    | AddedToStackEvent
-    | ArchivedEvent
-    | AssignedEvent
-    | AutoMergeDisabledEvent
-    | AutoMergeEnabledEvent
-    | AutoRebaseEnabledEvent
-    | AutoSquashEnabledEvent
-    | AutomaticBaseChangeFailedEvent
-    | AutomaticBaseChangeSucceededEvent
-    | BaseRefChangedEvent
-    | BaseRefDeletedEvent
-    | BaseRefForcePushedEvent
-    | BlockedByAddedEvent
-    | BlockedByRemovedEvent
-    | BlockingAddedEvent
-    | BlockingRemovedEvent
-    | ClosedEvent
-    | CommentDeletedEvent
-    | ConnectedEvent
-    | ConvertToDraftEvent
-    | ConvertedFromDraftEvent
-    | ConvertedNoteToIssueEvent
-    | ConvertedToDiscussionEvent
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DeployedEvent
-    | DeploymentEnvironmentChangedEvent
-    | DisconnectedEvent
-    | HeadRefDeletedEvent
-    | HeadRefForcePushedEvent
-    | HeadRefRestoredEvent
-    | IssueComment
-    | IssueCommentPinnedEvent
-    | IssueCommentUnpinnedEvent
-    | IssueFieldAddedEvent
-    | IssueFieldChangedEvent
-    | IssueFieldRemovedEvent
-    | IssueTypeAddedEvent
-    | IssueTypeChangedEvent
-    | IssueTypeRemovedEvent
-    | LabeledEvent
-    | LockedEvent
-    | MarkedAsDuplicateEvent
-    | MentionedEvent
-    | MergedEvent
-    | MilestonedEvent
-    | MovedColumnsInProjectEvent
-    | ParentIssueAddedEvent
-    | ParentIssueRemovedEvent
-    | PinnedEvent
-    | ProjectV2ItemStatusChangedEvent
-    | PullRequestCommit
-    | PullRequestCommitCommentThread
-    | PullRequestReview
-    | PullRequestReviewThread
-    | PullRequestRevisionMarker
-    | ReadyForReviewEvent
-    | ReferencedEvent
-    | RemovedFromMergeQueueEvent
-    | RemovedFromProjectEvent
-    | RemovedFromProjectV2Event
-    | RemovedFromStackEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | ReviewDismissedEvent
-    | ReviewRequestRemovedEvent
-    | ReviewRequestedEvent
-    | SubIssueAddedEvent
-    | SubIssueRemovedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnarchivedEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnmarkedAsDuplicateEvent
-    | UnpinnedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-  >;
+  readonly timeline: ReadonlyArray<PullRequestTimelineItem>;
+  readonly timelineItems: ReadonlyArray<PullRequestTimelineItems>;
   readonly title: string;
   readonly titleHTML: string;
   readonly totalCommentsCount: number | null;
@@ -15348,42 +14577,7 @@ export interface PullRequestThread {
 /** The connection type for PullRequestTimelineItem. */
 export interface PullRequestTimelineConnection {
   readonly edges: ReadonlyArray<PullRequestTimelineItemEdge | null> | null;
-  readonly nodes: ReadonlyArray<
-    | AssignedEvent
-    | BaseRefDeletedEvent
-    | BaseRefForcePushedEvent
-    | ClosedEvent
-    | Commit
-    | CommitCommentThread
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DeployedEvent
-    | DeploymentEnvironmentChangedEvent
-    | HeadRefDeletedEvent
-    | HeadRefForcePushedEvent
-    | HeadRefRestoredEvent
-    | IssueComment
-    | LabeledEvent
-    | LockedEvent
-    | MergedEvent
-    | MilestonedEvent
-    | PullRequestReview
-    | PullRequestReviewComment
-    | PullRequestReviewThread
-    | ReferencedEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | ReviewDismissedEvent
-    | ReviewRequestRemovedEvent
-    | ReviewRequestedEvent
-    | SubscribedEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<PullRequestTimelineItem | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -15391,132 +14585,14 @@ export interface PullRequestTimelineConnection {
 /** An edge in a connection. */
 export interface PullRequestTimelineItemEdge {
   readonly cursor: string;
-  readonly node:
-    | AssignedEvent
-    | BaseRefDeletedEvent
-    | BaseRefForcePushedEvent
-    | ClosedEvent
-    | Commit
-    | CommitCommentThread
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DeployedEvent
-    | DeploymentEnvironmentChangedEvent
-    | HeadRefDeletedEvent
-    | HeadRefForcePushedEvent
-    | HeadRefRestoredEvent
-    | IssueComment
-    | LabeledEvent
-    | LockedEvent
-    | MergedEvent
-    | MilestonedEvent
-    | PullRequestReview
-    | PullRequestReviewComment
-    | PullRequestReviewThread
-    | ReferencedEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | ReviewDismissedEvent
-    | ReviewRequestRemovedEvent
-    | ReviewRequestedEvent
-    | SubscribedEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null;
+  readonly node: PullRequestTimelineItem | null;
 }
 
 /** The connection type for PullRequestTimelineItems. */
 export interface PullRequestTimelineItemsConnection {
   readonly edges: ReadonlyArray<PullRequestTimelineItemsEdge | null> | null;
   readonly filteredCount: number;
-  readonly nodes: ReadonlyArray<
-    | AddedToMergeQueueEvent
-    | AddedToProjectEvent
-    | AddedToProjectV2Event
-    | AddedToStackEvent
-    | ArchivedEvent
-    | AssignedEvent
-    | AutoMergeDisabledEvent
-    | AutoMergeEnabledEvent
-    | AutoRebaseEnabledEvent
-    | AutoSquashEnabledEvent
-    | AutomaticBaseChangeFailedEvent
-    | AutomaticBaseChangeSucceededEvent
-    | BaseRefChangedEvent
-    | BaseRefDeletedEvent
-    | BaseRefForcePushedEvent
-    | BlockedByAddedEvent
-    | BlockedByRemovedEvent
-    | BlockingAddedEvent
-    | BlockingRemovedEvent
-    | ClosedEvent
-    | CommentDeletedEvent
-    | ConnectedEvent
-    | ConvertToDraftEvent
-    | ConvertedFromDraftEvent
-    | ConvertedNoteToIssueEvent
-    | ConvertedToDiscussionEvent
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DeployedEvent
-    | DeploymentEnvironmentChangedEvent
-    | DisconnectedEvent
-    | HeadRefDeletedEvent
-    | HeadRefForcePushedEvent
-    | HeadRefRestoredEvent
-    | IssueComment
-    | IssueCommentPinnedEvent
-    | IssueCommentUnpinnedEvent
-    | IssueFieldAddedEvent
-    | IssueFieldChangedEvent
-    | IssueFieldRemovedEvent
-    | IssueTypeAddedEvent
-    | IssueTypeChangedEvent
-    | IssueTypeRemovedEvent
-    | LabeledEvent
-    | LockedEvent
-    | MarkedAsDuplicateEvent
-    | MentionedEvent
-    | MergedEvent
-    | MilestonedEvent
-    | MovedColumnsInProjectEvent
-    | ParentIssueAddedEvent
-    | ParentIssueRemovedEvent
-    | PinnedEvent
-    | ProjectV2ItemStatusChangedEvent
-    | PullRequestCommit
-    | PullRequestCommitCommentThread
-    | PullRequestReview
-    | PullRequestReviewThread
-    | PullRequestRevisionMarker
-    | ReadyForReviewEvent
-    | ReferencedEvent
-    | RemovedFromMergeQueueEvent
-    | RemovedFromProjectEvent
-    | RemovedFromProjectV2Event
-    | RemovedFromStackEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | ReviewDismissedEvent
-    | ReviewRequestRemovedEvent
-    | ReviewRequestedEvent
-    | SubIssueAddedEvent
-    | SubIssueRemovedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnarchivedEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnmarkedAsDuplicateEvent
-    | UnpinnedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<PullRequestTimelineItems | null> | null;
   readonly pageCount: number;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
@@ -15526,90 +14602,7 @@ export interface PullRequestTimelineItemsConnection {
 /** An edge in a connection. */
 export interface PullRequestTimelineItemsEdge {
   readonly cursor: string;
-  readonly node:
-    | AddedToMergeQueueEvent
-    | AddedToProjectEvent
-    | AddedToProjectV2Event
-    | AddedToStackEvent
-    | ArchivedEvent
-    | AssignedEvent
-    | AutoMergeDisabledEvent
-    | AutoMergeEnabledEvent
-    | AutoRebaseEnabledEvent
-    | AutoSquashEnabledEvent
-    | AutomaticBaseChangeFailedEvent
-    | AutomaticBaseChangeSucceededEvent
-    | BaseRefChangedEvent
-    | BaseRefDeletedEvent
-    | BaseRefForcePushedEvent
-    | BlockedByAddedEvent
-    | BlockedByRemovedEvent
-    | BlockingAddedEvent
-    | BlockingRemovedEvent
-    | ClosedEvent
-    | CommentDeletedEvent
-    | ConnectedEvent
-    | ConvertToDraftEvent
-    | ConvertedFromDraftEvent
-    | ConvertedNoteToIssueEvent
-    | ConvertedToDiscussionEvent
-    | CrossReferencedEvent
-    | DemilestonedEvent
-    | DeployedEvent
-    | DeploymentEnvironmentChangedEvent
-    | DisconnectedEvent
-    | HeadRefDeletedEvent
-    | HeadRefForcePushedEvent
-    | HeadRefRestoredEvent
-    | IssueComment
-    | IssueCommentPinnedEvent
-    | IssueCommentUnpinnedEvent
-    | IssueFieldAddedEvent
-    | IssueFieldChangedEvent
-    | IssueFieldRemovedEvent
-    | IssueTypeAddedEvent
-    | IssueTypeChangedEvent
-    | IssueTypeRemovedEvent
-    | LabeledEvent
-    | LockedEvent
-    | MarkedAsDuplicateEvent
-    | MentionedEvent
-    | MergedEvent
-    | MilestonedEvent
-    | MovedColumnsInProjectEvent
-    | ParentIssueAddedEvent
-    | ParentIssueRemovedEvent
-    | PinnedEvent
-    | ProjectV2ItemStatusChangedEvent
-    | PullRequestCommit
-    | PullRequestCommitCommentThread
-    | PullRequestReview
-    | PullRequestReviewThread
-    | PullRequestRevisionMarker
-    | ReadyForReviewEvent
-    | ReferencedEvent
-    | RemovedFromMergeQueueEvent
-    | RemovedFromProjectEvent
-    | RemovedFromProjectV2Event
-    | RemovedFromStackEvent
-    | RenamedTitleEvent
-    | ReopenedEvent
-    | ReviewDismissedEvent
-    | ReviewRequestRemovedEvent
-    | ReviewRequestedEvent
-    | SubIssueAddedEvent
-    | SubIssueRemovedEvent
-    | SubscribedEvent
-    | TransferredEvent
-    | UnarchivedEvent
-    | UnassignedEvent
-    | UnlabeledEvent
-    | UnlockedEvent
-    | UnmarkedAsDuplicateEvent
-    | UnpinnedEvent
-    | UnsubscribedEvent
-    | UserBlockedEvent
-    | null;
+  readonly node: PullRequestTimelineItems | null;
 }
 
 /** A Git push. */
@@ -15624,7 +14617,7 @@ export interface Push {
 
 /** A team, user, or app who has the ability to push to a protected branch. */
 export interface PushAllowance {
-  readonly actor: App | Team | User | null;
+  readonly actor: PushAllowanceActor | null;
   readonly branchProtectionRule: BranchProtectionRule | null;
   readonly id: string;
 }
@@ -15722,7 +14715,7 @@ export interface ReactionGroup {
     | "THUMBS_DOWN"
     | "THUMBS_UP";
   readonly createdAt: string | null;
-  readonly reactors: ReadonlyArray<Bot | Mannequin | Organization | User>;
+  readonly reactors: ReadonlyArray<Reactor>;
   readonly subject: Reactable;
   readonly users: ReadonlyArray<User>;
   readonly viewerHasReacted: boolean;
@@ -15731,7 +14724,7 @@ export interface ReactionGroup {
 /** The connection type for Reactor. */
 export interface ReactorConnection {
   readonly edges: ReadonlyArray<ReactorEdge | null> | null;
-  readonly nodes: ReadonlyArray<Bot | Mannequin | Organization | User | null> | null;
+  readonly nodes: ReadonlyArray<Reactor | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -15739,7 +14732,7 @@ export interface ReactorConnection {
 /** Represents an author of a reaction. */
 export interface ReactorEdge {
   readonly cursor: string;
-  readonly node: Bot | Mannequin | Organization | User;
+  readonly node: Reactor;
   readonly reactedAt: string;
 }
 
@@ -15812,7 +14805,7 @@ export interface ReferencedEvent {
   readonly id: string;
   readonly isCrossRepository: boolean;
   readonly isDirectReference: boolean;
-  readonly subject: Issue | PullRequest;
+  readonly subject: ReferencedSubject;
 }
 
 /** Autogenerated return type of RegenerateEnterpriseIdentityProviderRecoveryCodes. */
@@ -16072,7 +15065,7 @@ export interface RenamedTitleEvent {
   readonly currentTitle: string;
   readonly id: string;
   readonly previousTitle: string;
-  readonly subject: Issue | PullRequest;
+  readonly subject: RenamedTitleSubject;
 }
 
 /** Autogenerated return type of ReopenDiscussion. */
@@ -16117,7 +15110,7 @@ export interface ReplaceActorsForAssignablePayload {
 /** Audit log entry for a repo.access event. */
 export interface RepoAccessAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16152,7 +15145,7 @@ export interface RepoAccessAuditEntry {
 /** Audit log entry for a repo.add_member event. */
 export interface RepoAddMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16187,7 +15180,7 @@ export interface RepoAddMemberAuditEntry {
 /** Audit log entry for a repo.add_topic event. */
 export interface RepoAddTopicAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16223,7 +15216,7 @@ export interface RepoAddTopicAuditEntry {
 /** Audit log entry for a repo.archived event. */
 export interface RepoArchivedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16258,7 +15251,7 @@ export interface RepoArchivedAuditEntry {
 /** Audit log entry for a repo.change_merge_setting event. */
 export interface RepoChangeMergeSettingAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16294,7 +15287,7 @@ export interface RepoChangeMergeSettingAuditEntry {
 /** Audit log entry for a repo.config.disable_anonymous_git_access event. */
 export interface RepoConfigDisableAnonymousGitAccessAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16328,7 +15321,7 @@ export interface RepoConfigDisableAnonymousGitAccessAuditEntry {
 /** Audit log entry for a repo.config.disable_collaborators_only event. */
 export interface RepoConfigDisableCollaboratorsOnlyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16362,7 +15355,7 @@ export interface RepoConfigDisableCollaboratorsOnlyAuditEntry {
 /** Audit log entry for a repo.config.disable_contributors_only event. */
 export interface RepoConfigDisableContributorsOnlyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16396,7 +15389,7 @@ export interface RepoConfigDisableContributorsOnlyAuditEntry {
 /** Audit log entry for a repo.config.disable_sockpuppet_disallowed event. */
 export interface RepoConfigDisableSockpuppetDisallowedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16430,7 +15423,7 @@ export interface RepoConfigDisableSockpuppetDisallowedAuditEntry {
 /** Audit log entry for a repo.config.enable_anonymous_git_access event. */
 export interface RepoConfigEnableAnonymousGitAccessAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16464,7 +15457,7 @@ export interface RepoConfigEnableAnonymousGitAccessAuditEntry {
 /** Audit log entry for a repo.config.enable_collaborators_only event. */
 export interface RepoConfigEnableCollaboratorsOnlyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16498,7 +15491,7 @@ export interface RepoConfigEnableCollaboratorsOnlyAuditEntry {
 /** Audit log entry for a repo.config.enable_contributors_only event. */
 export interface RepoConfigEnableContributorsOnlyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16532,7 +15525,7 @@ export interface RepoConfigEnableContributorsOnlyAuditEntry {
 /** Audit log entry for a repo.config.enable_sockpuppet_disallowed event. */
 export interface RepoConfigEnableSockpuppetDisallowedAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16566,7 +15559,7 @@ export interface RepoConfigEnableSockpuppetDisallowedAuditEntry {
 /** Audit log entry for a repo.config.lock_anonymous_git_access event. */
 export interface RepoConfigLockAnonymousGitAccessAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16600,7 +15593,7 @@ export interface RepoConfigLockAnonymousGitAccessAuditEntry {
 /** Audit log entry for a repo.config.unlock_anonymous_git_access event. */
 export interface RepoConfigUnlockAnonymousGitAccessAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16634,7 +15627,7 @@ export interface RepoConfigUnlockAnonymousGitAccessAuditEntry {
 /** Audit log entry for a repo.create event. */
 export interface RepoCreateAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16671,7 +15664,7 @@ export interface RepoCreateAuditEntry {
 /** Audit log entry for a repo.destroy event. */
 export interface RepoDestroyAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16706,7 +15699,7 @@ export interface RepoDestroyAuditEntry {
 /** Audit log entry for a repo.remove_member event. */
 export interface RepoRemoveMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16741,7 +15734,7 @@ export interface RepoRemoveMemberAuditEntry {
 /** Audit log entry for a repo.remove_topic event. */
 export interface RepoRemoveTopicAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -16834,15 +15827,9 @@ export interface Repository {
   readonly isSecurityPolicyEnabled: boolean | null;
   readonly issue: FieldWithArgs<Issue | null, { readonly number: number }>;
   readonly issueCreationPolicy: "ALL" | "COLLABORATORS_ONLY" | null;
-  readonly issueFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
+  readonly issueFields: ReadonlyArray<IssueFields> | null;
   readonly issueOrPullRequest: FieldWithArgs<
-    Issue | PullRequest | null,
+    IssueOrPullRequest | null,
     { readonly number: number }
   >;
   readonly issues: ReadonlyArray<Issue>;
@@ -16889,13 +15876,7 @@ export interface Repository {
   readonly parent: Repository | null;
   readonly pinnedDiscussions: ReadonlyArray<PinnedDiscussion>;
   readonly pinnedEnvironments: ReadonlyArray<PinnedEnvironment> | null;
-  readonly pinnedIssueFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
+  readonly pinnedIssueFields: ReadonlyArray<IssueFields> | null;
   readonly pinnedIssues: ReadonlyArray<PinnedIssue> | null;
   readonly planFeatures: RepositoryPlanFeatures;
   readonly planningStatuses: ReadonlyArray<PlanningStatus> | null;
@@ -17071,7 +16052,7 @@ export interface RepositoryCustomProperty {
   readonly regex: string | null;
   readonly required: boolean | null;
   readonly requireExplicitValues: boolean | null;
-  readonly source: Enterprise | Organization;
+  readonly source: CustomPropertySource;
   readonly valuesEditableBy: "ORG_ACTORS" | "ORG_AND_REPO_ACTORS";
   readonly valueType: "MULTI_SELECT" | "SINGLE_SELECT" | "STRING" | "TRUE_FALSE" | "URL";
 }
@@ -17300,27 +16281,7 @@ export interface RepositoryPropertyConditionTarget {
 /** A repository rule. */
 export interface RepositoryRule {
   readonly id: string;
-  readonly parameters:
-    | BranchNamePatternParameters
-    | CodeCoverageParameters
-    | CodeQualityParameters
-    | CodeScanningParameters
-    | CommitAuthorEmailPatternParameters
-    | CommitMessagePatternParameters
-    | CommitterEmailPatternParameters
-    | CopilotCodeReviewParameters
-    | FileExtensionRestrictionParameters
-    | FilePathRestrictionParameters
-    | MaxFilePathLengthParameters
-    | MaxFileSizeParameters
-    | MergeQueueParameters
-    | PullRequestParameters
-    | RequiredDeploymentsParameters
-    | RequiredStatusChecksParameters
-    | TagNamePatternParameters
-    | UpdateParameters
-    | WorkflowsParameters
-    | null;
+  readonly parameters: RuleParameters | null;
   readonly repositoryRuleset: RepositoryRuleset | null;
   readonly type:
     | "AUTHORIZATION"
@@ -17393,14 +16354,14 @@ export interface RepositoryRuleset {
   readonly id: string;
   readonly name: string;
   readonly rules: ReadonlyArray<RepositoryRule> | null;
-  readonly source: Enterprise | Organization | Repository;
+  readonly source: RuleSource;
   readonly target: "BRANCH" | "PUSH" | "REPOSITORY" | "TAG" | null;
   readonly updatedAt: string;
 }
 
 /** A team, app or user that has the ability to bypass rules defined on a ruleset */
 export interface RepositoryRulesetBypassActor {
-  readonly actor: App | EnterpriseTeam | Team | User | null;
+  readonly actor: BypassActor | null;
   readonly bypassMode: "ALWAYS" | "EXEMPT" | "PULL_REQUEST" | null;
   readonly deployKey: boolean;
   readonly enterpriseOwner: boolean;
@@ -17466,7 +16427,7 @@ export interface RepositoryTopicEdge {
 /** Audit log entry for a repository_visibility_change.disable event. */
 export interface RepositoryVisibilityChangeDisableAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -17499,7 +16460,7 @@ export interface RepositoryVisibilityChangeDisableAuditEntry {
 /** Audit log entry for a repository_visibility_change.enable event. */
 export interface RepositoryVisibilityChangeEnableAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -17608,7 +16569,7 @@ export interface RequestReviewsPayload {
 /** The connection type for RequestedReviewer. */
 export interface RequestedReviewerConnection {
   readonly edges: ReadonlyArray<RequestedReviewerEdge | null> | null;
-  readonly nodes: ReadonlyArray<Bot | EnterpriseTeam | Mannequin | Team | User | null> | null;
+  readonly nodes: ReadonlyArray<RequestedReviewer | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -17616,7 +16577,7 @@ export interface RequestedReviewerConnection {
 /** An edge in a connection. */
 export interface RequestedReviewerEdge {
   readonly cursor: string;
-  readonly node: Bot | EnterpriseTeam | Mannequin | Team | User | null;
+  readonly node: RequestedReviewer | null;
 }
 
 /** Represents a type that can be required by a pull request for merging. */
@@ -17701,7 +16662,7 @@ export interface RevertPullRequestPayload {
 
 /** A user, team, or app who has the ability to dismiss a review on a protected branch. */
 export interface ReviewDismissalAllowance {
-  readonly actor: App | Team | User | null;
+  readonly actor: ReviewDismissalAllowanceActor | null;
   readonly branchProtectionRule: BranchProtectionRule | null;
   readonly id: string;
 }
@@ -17747,7 +16708,7 @@ export interface ReviewRequest {
   readonly databaseId: number | null;
   readonly id: string;
   readonly pullRequest: PullRequest;
-  readonly requestedReviewer: Bot | EnterpriseTeam | Mannequin | Team | User | null;
+  readonly requestedReviewer: RequestedReviewer | null;
 }
 
 /** The connection type for ReviewRequest. */
@@ -17770,7 +16731,7 @@ export interface ReviewRequestRemovedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly pullRequest: PullRequest;
-  readonly requestedReviewer: Bot | EnterpriseTeam | Mannequin | Team | User | null;
+  readonly requestedReviewer: RequestedReviewer | null;
 }
 
 /** Represents an 'review_requested' event on a given pull request. */
@@ -17779,7 +16740,7 @@ export interface ReviewRequestedEvent {
   readonly createdAt: string;
   readonly id: string;
   readonly pullRequest: PullRequest;
-  readonly requestedReviewer: Bot | EnterpriseTeam | Mannequin | Team | User | null;
+  readonly requestedReviewer: RequestedReviewer | null;
 }
 
 /** A hovercard context with a message describing the current code review state of the pull
@@ -17844,17 +16805,7 @@ export interface SearchResultItemConnection {
     | "QUOTED_TEXT"
     | "SERVER_ERROR"
   > | null;
-  readonly nodes: ReadonlyArray<
-    | App
-    | Discussion
-    | Issue
-    | MarketplaceListing
-    | Organization
-    | PullRequest
-    | Repository
-    | User
-    | null
-  > | null;
+  readonly nodes: ReadonlyArray<SearchResultItem | null> | null;
   readonly pageInfo: PageInfo;
   readonly repositoryCount: number;
   readonly userCount: number;
@@ -17864,16 +16815,7 @@ export interface SearchResultItemConnection {
 /** An edge in a connection. */
 export interface SearchResultItemEdge {
   readonly cursor: string;
-  readonly node:
-    | App
-    | Discussion
-    | Issue
-    | MarketplaceListing
-    | Organization
-    | PullRequest
-    | Repository
-    | User
-    | null;
+  readonly node: SearchResultItem | null;
   readonly textMatches: ReadonlyArray<TextMatch | null> | null;
 }
 
@@ -17988,13 +16930,7 @@ export interface SetEnterpriseIdentityProviderPayload {
 export interface SetIssueFieldValuePayload {
   readonly clientMutationId: string | null;
   readonly issue: Issue | null;
-  readonly issueFieldValues: ReadonlyArray<
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-  > | null;
+  readonly issueFieldValues: ReadonlyArray<IssueFieldValue> | null;
 }
 
 /** Autogenerated return type of SetIssueStatus. */
@@ -18122,7 +17058,7 @@ export interface SponsorAndLifetimeValueEdge {
 /** A list of users and organizations sponsoring someone via GitHub Sponsors. */
 export interface SponsorConnection {
   readonly edges: ReadonlyArray<SponsorEdge | null> | null;
-  readonly nodes: ReadonlyArray<Organization | User | null> | null;
+  readonly nodes: ReadonlyArray<Sponsor | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -18130,7 +17066,7 @@ export interface SponsorConnection {
 /** Represents a user or organization who is sponsoring someone in GitHub Sponsors. */
 export interface SponsorEdge {
   readonly cursor: string;
-  readonly node: Organization | User | null;
+  readonly node: Sponsor | null;
 }
 
 /** Entities that can sponsor or be sponsored through GitHub Sponsors. */
@@ -18141,8 +17077,8 @@ export interface Sponsorable {
   readonly isSponsoringViewer: boolean;
   readonly lifetimeReceivedSponsorshipValues: ReadonlyArray<SponsorAndLifetimeValue>;
   readonly monthlyEstimatedSponsorsIncomeInCents: number;
-  readonly sponsoring: ReadonlyArray<Organization | User>;
-  readonly sponsors: ReadonlyArray<Organization | User>;
+  readonly sponsoring: ReadonlyArray<Sponsor>;
+  readonly sponsors: ReadonlyArray<Sponsor>;
   readonly sponsorsActivities: ReadonlyArray<SponsorsActivity>;
   readonly sponsorshipForViewerAsSponsor: FieldWithArgs<
     Sponsorship | null,
@@ -18174,7 +17110,7 @@ export interface Sponsorable {
 /** The connection type for SponsorableItem. */
 export interface SponsorableItemConnection {
   readonly edges: ReadonlyArray<SponsorableItemEdge | null> | null;
-  readonly nodes: ReadonlyArray<Organization | User | null> | null;
+  readonly nodes: ReadonlyArray<SponsorableItem | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -18182,7 +17118,7 @@ export interface SponsorableItemConnection {
 /** An edge in a connection. */
 export interface SponsorableItemEdge {
   readonly cursor: string;
-  readonly node: Organization | User | null;
+  readonly node: SponsorableItem | null;
 }
 
 /** An event related to sponsorship activity. */
@@ -18198,7 +17134,7 @@ export interface SponsorsActivity {
   readonly id: string;
   readonly paymentSource: "GITHUB" | "PATREON" | null;
   readonly previousSponsorsTier: SponsorsTier | null;
-  readonly sponsor: Organization | User | null;
+  readonly sponsor: Sponsor | null;
   readonly sponsorable: Sponsorable;
   readonly sponsorsTier: SponsorsTier | null;
   readonly timestamp: string | null;
@@ -18258,7 +17194,7 @@ export interface SponsorsListing {
 export interface SponsorsListingFeaturedItem {
   readonly createdAt: string;
   readonly description: string | null;
-  readonly featureable: Repository | User;
+  readonly featureable: SponsorsListingFeatureableItem;
   readonly id: string;
   readonly position: number;
   readonly sponsorsListing: SponsorsListing;
@@ -18316,7 +17252,7 @@ export interface Sponsorship {
   readonly privacyLevel: "PRIVATE" | "PUBLIC";
   readonly sponsor: User | null;
   readonly sponsorable: Sponsorable;
-  readonly sponsorEntity: Organization | User | null;
+  readonly sponsorEntity: Sponsor | null;
   readonly tier: SponsorsTier | null;
   readonly tierSelectedAt: string | null;
 }
@@ -18446,7 +17382,7 @@ export interface StartRepositoryMigrationPayload {
 
 /** Represents a commit status. */
 export interface Status {
-  readonly combinedContexts: ReadonlyArray<CheckRun | StatusContext>;
+  readonly combinedContexts: ReadonlyArray<StatusCheckRollupContext>;
   readonly commit: Commit | null;
   readonly context: FieldWithArgs<StatusContext | null, { readonly name: string }>;
   readonly contexts: ReadonlyArray<StatusContext>;
@@ -18463,7 +17399,7 @@ export interface StatusCheckConfiguration {
 /** Represents the rollup for both the check runs and status for a commit. */
 export interface StatusCheckRollup {
   readonly commit: Commit | null;
-  readonly contexts: ReadonlyArray<CheckRun | StatusContext>;
+  readonly contexts: ReadonlyArray<StatusCheckRollupContext>;
   readonly id: string;
   readonly state: "ERROR" | "EXPECTED" | "FAILURE" | "PENDING" | "SUCCESS";
 }
@@ -18473,7 +17409,7 @@ export interface StatusCheckRollupContextConnection {
   readonly checkRunCount: number;
   readonly checkRunCountsByState: ReadonlyArray<CheckRunStateCount> | null;
   readonly edges: ReadonlyArray<StatusCheckRollupContextEdge | null> | null;
-  readonly nodes: ReadonlyArray<CheckRun | StatusContext | null> | null;
+  readonly nodes: ReadonlyArray<StatusCheckRollupContext | null> | null;
   readonly pageInfo: PageInfo;
   readonly statusContextCount: number;
   readonly statusContextCountsByState: ReadonlyArray<StatusContextStateCount> | null;
@@ -18483,7 +17419,7 @@ export interface StatusCheckRollupContextConnection {
 /** An edge in a connection. */
 export interface StatusCheckRollupContextEdge {
   readonly cursor: string;
-  readonly node: CheckRun | StatusContext | null;
+  readonly node: StatusCheckRollupContext | null;
 }
 
 /** Represents an individual commit status context */
@@ -18715,7 +17651,7 @@ export interface Team {
 /** Audit log entry for a team.add_member event. */
 export interface TeamAddMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -18750,7 +17686,7 @@ export interface TeamAddMemberAuditEntry {
 /** Audit log entry for a team.add_repository event. */
 export interface TeamAddRepositoryAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -18797,7 +17733,7 @@ export interface TeamAuditEntryData {
 /** Audit log entry for a team.change_parent_team event. */
 export interface TeamChangeParentTeamAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -18871,7 +17807,7 @@ export interface TeamMemberEdge {
 /** Audit log entry for a team.remove_member event. */
 export interface TeamRemoveMemberAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -18906,7 +17842,7 @@ export interface TeamRemoveMemberAuditEntry {
 /** Audit log entry for a team.remove_repository event. */
 export interface TeamRemoveRepositoryAuditEntry {
   readonly action: string;
-  readonly actor: Bot | Organization | User | null;
+  readonly actor: AuditEntryActor | null;
   readonly actorIp: string | null;
   readonly actorLocation: ActorLocation | null;
   readonly actorLogin: string | null;
@@ -19083,7 +18019,7 @@ export interface UnarchivedEvent {
 export interface UnassignedEvent {
   readonly actor: Actor | null;
   readonly assignable: Assignable;
-  readonly assignee: Bot | Mannequin | Organization | User | null;
+  readonly assignee: Assignee | null;
   readonly createdAt: string;
   readonly id: string;
   readonly user: User | null;
@@ -19195,7 +18131,7 @@ export interface UnmarkFileAsViewedPayload {
 /** Autogenerated return type of UnmarkIssueAsDuplicate. */
 export interface UnmarkIssueAsDuplicatePayload {
   readonly clientMutationId: string | null;
-  readonly duplicate: Issue | PullRequest | null;
+  readonly duplicate: IssueOrPullRequest | null;
 }
 
 /** Autogenerated return type of UnmarkProjectV2AsTemplate. */
@@ -19207,9 +18143,9 @@ export interface UnmarkProjectV2AsTemplatePayload {
 /** Represents an 'unmarked_as_duplicate' event on a given issue or pull request. */
 export interface UnmarkedAsDuplicateEvent {
   readonly actor: Actor | null;
-  readonly canonical: Issue | PullRequest | null;
+  readonly canonical: IssueOrPullRequest | null;
   readonly createdAt: string;
-  readonly duplicate: Issue | PullRequest | null;
+  readonly duplicate: IssueOrPullRequest | null;
   readonly id: string;
   readonly isCrossRepository: boolean;
 }
@@ -19441,7 +18377,7 @@ export interface UpdateEnvironmentPayload {
 /** Autogenerated return type of UpdateIpAllowListEnabledSetting. */
 export interface UpdateIpAllowListEnabledSettingPayload {
   readonly clientMutationId: string | null;
-  readonly owner: App | Enterprise | Organization | null;
+  readonly owner: IpAllowListOwner | null;
 }
 
 /** Autogenerated return type of UpdateIpAllowListEntry. */
@@ -19453,13 +18389,13 @@ export interface UpdateIpAllowListEntryPayload {
 /** Autogenerated return type of UpdateIpAllowListForInstalledAppsEnabledSetting. */
 export interface UpdateIpAllowListForInstalledAppsEnabledSettingPayload {
   readonly clientMutationId: string | null;
-  readonly owner: App | Enterprise | Organization | null;
+  readonly owner: IpAllowListOwner | null;
 }
 
 /** Autogenerated return type of UpdateIpAllowListUserLevelEnforcementEnabledSetting. */
 export interface UpdateIpAllowListUserLevelEnforcementEnabledSettingPayload {
   readonly clientMutationId: string | null;
-  readonly owner: App | Enterprise | Organization | null;
+  readonly owner: IpAllowListOwner | null;
 }
 
 /** Autogenerated return type of UpdateIssueComment. */
@@ -19471,26 +18407,14 @@ export interface UpdateIssueCommentPayload {
 /** Autogenerated return type of UpdateIssueField. */
 export interface UpdateIssueFieldPayload {
   readonly clientMutationId: string | null;
-  readonly issueField:
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-    | null;
+  readonly issueField: IssueFields | null;
 }
 
 /** Autogenerated return type of UpdateIssueFieldValue. */
 export interface UpdateIssueFieldValuePayload {
   readonly clientMutationId: string | null;
   readonly issue: Issue | null;
-  readonly issueFieldValue:
-    | IssueFieldDateValue
-    | IssueFieldMultiSelectValue
-    | IssueFieldNumberValue
-    | IssueFieldSingleSelectValue
-    | IssueFieldTextValue
-    | null;
+  readonly issueFieldValue: IssueFieldValue | null;
 }
 
 /** Autogenerated return type of UpdateIssueIssueType. */
@@ -19521,7 +18445,7 @@ export interface UpdateLabelPayload {
 /** Autogenerated return type of UpdateNotificationRestrictionSetting. */
 export interface UpdateNotificationRestrictionSettingPayload {
   readonly clientMutationId: string | null;
-  readonly owner: Enterprise | Organization | null;
+  readonly owner: VerifiableDomainOwner | null;
 }
 
 /** Autogenerated return type of UpdateOrganizationAllowPrivateRepositoryForkingSetting. */
@@ -19590,7 +18514,7 @@ export interface UpdateProjectPayload {
 /** Autogenerated return type of UpdateProjectV2Collaborators. */
 export interface UpdateProjectV2CollaboratorsPayload {
   readonly clientMutationId: string | null;
-  readonly collaborators: ReadonlyArray<Team | User> | null;
+  readonly collaborators: ReadonlyArray<ProjectV2Actor> | null;
 }
 
 /** Autogenerated return type of UpdateProjectV2DraftIssue. */
@@ -19602,12 +18526,7 @@ export interface UpdateProjectV2DraftIssuePayload {
 /** Autogenerated return type of UpdateProjectV2Field. */
 export interface UpdateProjectV2FieldPayload {
   readonly clientMutationId: string | null;
-  readonly projectV2Field:
-    | ProjectV2Field
-    | ProjectV2IterationField
-    | ProjectV2MultiSelectField
-    | ProjectV2SingleSelectField
-    | null;
+  readonly projectV2Field: ProjectV2FieldConfiguration | null;
 }
 
 /** Autogenerated return type of UpdateProjectV2ItemFieldValue. */
@@ -19748,7 +18667,7 @@ export interface UpdateUserListPayload {
 /** Autogenerated return type of UpdateUserListsForItem. */
 export interface UpdateUserListsForItemPayload {
   readonly clientMutationId: string | null;
-  readonly item: Repository | null;
+  readonly item: UserListItems | null;
   readonly lists: ReadonlyArray<UserList> | null;
   readonly user: User | null;
 }
@@ -19821,13 +18740,7 @@ export interface User {
   readonly isSponsoredBy: FieldWithArgs<boolean, { readonly accountLogin: string }>;
   readonly isSponsoringViewer: boolean;
   readonly issueComments: ReadonlyArray<IssueComment>;
-  readonly issueFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
+  readonly issueFields: ReadonlyArray<IssueFields> | null;
   readonly issues: ReadonlyArray<Issue>;
   readonly issueTypes: ReadonlyArray<IssueType> | null;
   readonly isViewer: boolean;
@@ -19842,15 +18755,9 @@ export interface User {
   readonly organizations: ReadonlyArray<Organization>;
   readonly organizationVerifiedDomainEmails: ReadonlyArray<string>;
   readonly packages: ReadonlyArray<Package>;
-  readonly pinnableItems: ReadonlyArray<Gist | Repository>;
-  readonly pinnedIssueFields: ReadonlyArray<
-    | IssueFieldDate
-    | IssueFieldMultiSelect
-    | IssueFieldNumber
-    | IssueFieldSingleSelect
-    | IssueFieldText
-  > | null;
-  readonly pinnedItems: ReadonlyArray<Gist | Repository>;
+  readonly pinnableItems: ReadonlyArray<PinnableItem>;
+  readonly pinnedIssueFields: ReadonlyArray<IssueFields> | null;
+  readonly pinnedItems: ReadonlyArray<PinnableItem>;
   readonly pinnedItemsRemaining: number;
   readonly planningStatuses: ReadonlyArray<PlanningStatus> | null;
   readonly project: FieldWithArgs<Project | null, { readonly number: number }>;
@@ -19874,8 +18781,8 @@ export interface User {
   readonly resourcePath: string;
   readonly savedReplies: ReadonlyArray<SavedReply> | null;
   readonly socialAccounts: ReadonlyArray<SocialAccount>;
-  readonly sponsoring: ReadonlyArray<Organization | User>;
-  readonly sponsors: ReadonlyArray<Organization | User>;
+  readonly sponsoring: ReadonlyArray<Sponsor>;
+  readonly sponsors: ReadonlyArray<Sponsor>;
   readonly sponsorsActivities: ReadonlyArray<SponsorsActivity>;
   readonly sponsorshipForViewerAsSponsor: FieldWithArgs<
     Sponsorship | null,
@@ -19984,7 +18891,7 @@ export interface UserList {
   readonly description: string | null;
   readonly id: string;
   readonly isPrivate: boolean;
-  readonly items: ReadonlyArray<Repository>;
+  readonly items: ReadonlyArray<UserListItems>;
   readonly lastAddedAt: string;
   readonly name: string;
   readonly slug: string;
@@ -20009,7 +18916,7 @@ export interface UserListEdge {
 /** The connection type for UserListItems. */
 export interface UserListItemsConnection {
   readonly edges: ReadonlyArray<UserListItemsEdge | null> | null;
-  readonly nodes: ReadonlyArray<Repository | null> | null;
+  readonly nodes: ReadonlyArray<UserListItems | null> | null;
   readonly pageInfo: PageInfo;
   readonly totalCount: number;
 }
@@ -20017,7 +18924,7 @@ export interface UserListItemsConnection {
 /** An edge in a connection. */
 export interface UserListItemsEdge {
   readonly cursor: string;
-  readonly node: Repository | null;
+  readonly node: UserListItems | null;
 }
 
 /** Represents a suggested user list. */
@@ -20088,7 +18995,7 @@ export interface VerifiableDomain {
   readonly isApproved: boolean;
   readonly isRequiredForPolicyEnforcement: boolean;
   readonly isVerified: boolean;
-  readonly owner: Enterprise | Organization;
+  readonly owner: VerifiableDomainOwner;
   readonly punycodeEncodedDomain: string;
   readonly tokenExpirationTime: string | null;
   readonly updatedAt: string;
@@ -27383,7 +26290,7 @@ const AssignedEventFields: TypeMeta["fields"] = {
 
 const AssigneeConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", AssigneeEdge, undefined, "[AssigneeEdge]"),
-  nodes: objectField("nodes", Assignee, undefined, "[Assignee]"),
+  nodes: listField("nodes", Assignee, undefined, "[Assignee]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -29543,7 +28450,7 @@ const DeploymentReviewEdgeFields: TypeMeta["fields"] = {
 
 const DeploymentReviewerConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", DeploymentReviewerEdge, undefined, "[DeploymentReviewerEdge]"),
-  nodes: objectField("nodes", DeploymentReviewer, undefined, "[DeploymentReviewer]"),
+  nodes: listField("nodes", DeploymentReviewer, undefined, "[DeploymentReviewer]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -30190,7 +29097,7 @@ const EnterpriseIdentityProviderFields: TypeMeta["fields"] = {
 
 const EnterpriseMemberConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", EnterpriseMemberEdge, undefined, "[EnterpriseMemberEdge]"),
-  nodes: objectField("nodes", EnterpriseMember, undefined, "[EnterpriseMember]"),
+  nodes: listField("nodes", EnterpriseMember, undefined, "[EnterpriseMember]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -31649,7 +30556,7 @@ const IssueFields_: TypeMeta["fields"] = {
     { after: "String", before: "String", first: "Int", last: "Int" },
     "UserConnection!",
   ),
-  pendingSuggestions: objectField(
+  pendingSuggestions: listField(
     "pendingSuggestions",
     PendingIssueSuggestion,
     undefined,
@@ -32120,7 +31027,7 @@ const IssueFieldValueCommonFields: TypeMeta["fields"] = {
 
 const IssueFieldValueConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", IssueFieldValueEdge, undefined, "[IssueFieldValueEdge]"),
-  nodes: objectField("nodes", IssueFieldValue, undefined, "[IssueFieldValue]"),
+  nodes: listField("nodes", IssueFieldValue, undefined, "[IssueFieldValue]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -32132,7 +31039,7 @@ const IssueFieldValueEdgeFields: TypeMeta["fields"] = {
 
 const IssueFieldsConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", IssueFieldsEdge, undefined, "[IssueFieldsEdge]"),
-  nodes: objectField("nodes", IssueFields, undefined, "[IssueFields]"),
+  nodes: listField("nodes", IssueFields, undefined, "[IssueFields]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -32165,7 +31072,7 @@ const IssueTemplateFields: TypeMeta["fields"] = {
 
 const IssueTimelineConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", IssueTimelineItemEdge, undefined, "[IssueTimelineItemEdge]"),
-  nodes: objectField("nodes", IssueTimelineItem, undefined, "[IssueTimelineItem]"),
+  nodes: listField("nodes", IssueTimelineItem, undefined, "[IssueTimelineItem]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -32178,7 +31085,7 @@ const IssueTimelineItemEdgeFields: TypeMeta["fields"] = {
 const IssueTimelineItemsConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", IssueTimelineItemsEdge, undefined, "[IssueTimelineItemsEdge]"),
   filteredCount: scalarField("filteredCount", { type: "Int!" }),
-  nodes: objectField("nodes", IssueTimelineItems, undefined, "[IssueTimelineItems]"),
+  nodes: listField("nodes", IssueTimelineItems, undefined, "[IssueTimelineItems]"),
   pageCount: scalarField("pageCount", { type: "Int!" }),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
@@ -32213,7 +31120,7 @@ const IssueTypeFields: TypeMeta["fields"] = {
     "IssueConnection!",
   ),
   name: scalarField("name", { type: "String!" }),
-  pinnedFields: objectField("pinnedFields", IssueFields, undefined, "[IssueFields!]"),
+  pinnedFields: listField("pinnedFields", IssueFields, undefined, "[IssueFields!]"),
 };
 
 const IssueTypeAddedEventFields: TypeMeta["fields"] = {
@@ -33632,7 +32539,7 @@ const OrgRestoreMemberAuditEntryFields: TypeMeta["fields"] = {
     type: "Int",
   }),
   restoredIssueAssignmentsCount: scalarField("restoredIssueAssignmentsCount", { type: "Int" }),
-  restoredMemberships: objectField(
+  restoredMemberships: listField(
     "restoredMemberships",
     OrgRestoreMemberAuditEntryMembership,
     undefined,
@@ -34349,7 +33256,7 @@ const OrganizationFields: TypeMeta["fields"] = {
 
 const OrganizationAuditEntryConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", OrganizationAuditEntryEdge, undefined, "[OrganizationAuditEntryEdge]"),
-  nodes: objectField("nodes", OrganizationAuditEntry, undefined, "[OrganizationAuditEntry]"),
+  nodes: listField("nodes", OrganizationAuditEntry, undefined, "[OrganizationAuditEntry]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -34819,7 +33726,7 @@ const PinnableFields: TypeMeta["fields"] = {
 
 const PinnableItemConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", PinnableItemEdge, undefined, "[PinnableItemEdge]"),
-  nodes: objectField("nodes", PinnableItem, undefined, "[PinnableItem]"),
+  nodes: listField("nodes", PinnableItem, undefined, "[PinnableItem]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -35290,7 +34197,7 @@ const ProjectV2Fields: TypeMeta["fields"] = {
 
 const ProjectV2ActorConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", ProjectV2ActorEdge, undefined, "[ProjectV2ActorEdge]"),
-  nodes: objectField("nodes", ProjectV2Actor, undefined, "[ProjectV2Actor]"),
+  nodes: listField("nodes", ProjectV2Actor, undefined, "[ProjectV2Actor]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -35347,7 +34254,7 @@ const ProjectV2FieldConfigurationConnectionFields: TypeMeta["fields"] = {
     undefined,
     "[ProjectV2FieldConfigurationEdge]",
   ),
-  nodes: objectField(
+  nodes: listField(
     "nodes",
     ProjectV2FieldConfiguration,
     undefined,
@@ -35630,7 +34537,7 @@ const ProjectV2ItemFieldValueConnectionFields: TypeMeta["fields"] = {
     undefined,
     "[ProjectV2ItemFieldValueEdge]",
   ),
-  nodes: objectField("nodes", ProjectV2ItemFieldValue, undefined, "[ProjectV2ItemFieldValue]"),
+  nodes: listField("nodes", ProjectV2ItemFieldValue, undefined, "[ProjectV2ItemFieldValue]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -36836,7 +35743,7 @@ const PullRequestTimelineConnectionFields: TypeMeta["fields"] = {
     undefined,
     "[PullRequestTimelineItemEdge]",
   ),
-  nodes: objectField("nodes", PullRequestTimelineItem, undefined, "[PullRequestTimelineItem]"),
+  nodes: listField("nodes", PullRequestTimelineItem, undefined, "[PullRequestTimelineItem]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -36854,7 +35761,7 @@ const PullRequestTimelineItemsConnectionFields: TypeMeta["fields"] = {
     "[PullRequestTimelineItemsEdge]",
   ),
   filteredCount: scalarField("filteredCount", { type: "Int!" }),
-  nodes: objectField("nodes", PullRequestTimelineItems, undefined, "[PullRequestTimelineItems]"),
+  nodes: listField("nodes", PullRequestTimelineItems, undefined, "[PullRequestTimelineItems]"),
   pageCount: scalarField("pageCount", { type: "Int!" }),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
@@ -36983,7 +35890,7 @@ const ReactionGroupFields: TypeMeta["fields"] = {
 
 const ReactorConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", ReactorEdge, undefined, "[ReactorEdge]"),
-  nodes: objectField("nodes", Reactor, undefined, "[Reactor]"),
+  nodes: listField("nodes", Reactor, undefined, "[Reactor]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -39236,7 +38143,7 @@ const RequestReviewsPayloadFields: TypeMeta["fields"] = {
 
 const RequestedReviewerConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", RequestedReviewerEdge, undefined, "[RequestedReviewerEdge]"),
-  nodes: objectField("nodes", RequestedReviewer, undefined, "[RequestedReviewer]"),
+  nodes: listField("nodes", RequestedReviewer, undefined, "[RequestedReviewer]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -39481,7 +38388,7 @@ const SearchResultItemConnectionFields: TypeMeta["fields"] = {
     type: "[LexicalFallbackReason!]",
     check: "string",
   }),
-  nodes: objectField("nodes", SearchResultItem, undefined, "[SearchResultItem]"),
+  nodes: listField("nodes", SearchResultItem, undefined, "[SearchResultItem]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   repositoryCount: scalarField("repositoryCount", { type: "Int!" }),
   userCount: scalarField("userCount", { type: "Int!" }),
@@ -39624,12 +38531,7 @@ const SetEnterpriseIdentityProviderPayloadFields: TypeMeta["fields"] = {
 const SetIssueFieldValuePayloadFields: TypeMeta["fields"] = {
   clientMutationId: scalarField("clientMutationId", { type: "String" }),
   issue: objectField("issue", Issue, undefined, "Issue"),
-  issueFieldValues: objectField(
-    "issueFieldValues",
-    IssueFieldValue,
-    undefined,
-    "[IssueFieldValue!]",
-  ),
+  issueFieldValues: listField("issueFieldValues", IssueFieldValue, undefined, "[IssueFieldValue!]"),
 };
 
 const SetIssueStatusPayloadFields: TypeMeta["fields"] = {
@@ -39717,7 +38619,7 @@ const SponsorAndLifetimeValueEdgeFields: TypeMeta["fields"] = {
 
 const SponsorConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", SponsorEdge, undefined, "[SponsorEdge]"),
-  nodes: objectField("nodes", Sponsor, undefined, "[Sponsor]"),
+  nodes: listField("nodes", Sponsor, undefined, "[Sponsor]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -39852,7 +38754,7 @@ const SponsorableFields: TypeMeta["fields"] = {
 
 const SponsorableItemConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", SponsorableItemEdge, undefined, "[SponsorableItemEdge]"),
-  nodes: objectField("nodes", SponsorableItem, undefined, "[SponsorableItem]"),
+  nodes: listField("nodes", SponsorableItem, undefined, "[SponsorableItem]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -40196,7 +39098,7 @@ const StatusCheckRollupContextConnectionFields: TypeMeta["fields"] = {
     undefined,
     "[StatusCheckRollupContextEdge]",
   ),
-  nodes: objectField("nodes", StatusCheckRollupContext, undefined, "[StatusCheckRollupContext]"),
+  nodes: listField("nodes", StatusCheckRollupContext, undefined, "[StatusCheckRollupContext]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   statusContextCount: scalarField("statusContextCount", { type: "Int!" }),
   statusContextCountsByState: listField(
@@ -42068,7 +40970,7 @@ const UserListEdgeFields: TypeMeta["fields"] = {
 
 const UserListItemsConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", UserListItemsEdge, undefined, "[UserListItemsEdge]"),
-  nodes: objectField("nodes", UserListItems, undefined, "[UserListItems]"),
+  nodes: listField("nodes", UserListItems, undefined, "[UserListItems]"),
   pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
   totalCount: scalarField("totalCount", { type: "Int!" }),
 };
@@ -42480,12 +41382,7 @@ export const GitHub = {
     readonly before?: string | null | undefined;
     readonly first?: number | null | undefined;
     readonly last?: number | null | undefined;
-  }): Query<
-    ReadonlyArray<
-      App | Discussion | Issue | MarketplaceListing | Organization | PullRequest | Repository | User
-    >,
-    GitHubGlobalError
-  > =>
+  }): Query<ReadonlyArray<SearchResultItem>, GitHubGlobalError> =>
     rootConnection(
       "query",
       "search",
@@ -42633,7 +41530,7 @@ export const GitHub = {
     readonly onlyDependencies?: boolean | null | undefined;
     readonly orderBy?: SponsorableOrder | null | undefined;
     readonly orgLoginForDependencies?: string | null | undefined;
-  }): Query<ReadonlyArray<Organization | User>, GitHubGlobalError> =>
+  }): Query<ReadonlyArray<SponsorableItem>, GitHubGlobalError> =>
     rootConnection(
       "query",
       "sponsorables",

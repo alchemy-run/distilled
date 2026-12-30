@@ -52,7 +52,7 @@ export interface GetExtensionResponse {
 }
 export interface ListExtensionsRequest {
   /** Maximum number of extensions to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** ID of the folder. */
@@ -141,9 +141,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          default: S.Boolean,
-          deprecated: S.Boolean,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          default: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          deprecated: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ExtensionVersion" });
     case 1:
@@ -151,8 +151,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          versions: __S(5, __c1, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          versions: __S(5, __c1, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetExtensionResponse" });
   }
@@ -162,7 +162,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -179,8 +179,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          extensions: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          extensions: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExtensionsResponse" });
   }

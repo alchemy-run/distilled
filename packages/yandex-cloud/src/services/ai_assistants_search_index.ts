@@ -37,15 +37,15 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
-  ttlDays?: string | undefined;
+  ttlDays?: bigint | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Defines a chunking strategy where chunks are created with a fixed maximum chunk size and an overlap between consecutive chunks. */
 export interface StaticChunkingStrategy {
   /** The maximum number of tokens allowed in a single chunk. Constraints: must be within the range [100, 2048]. Default value: 800 */
-  maxChunkSizeTokens?: string | undefined;
+  maxChunkSizeTokens?: bigint | undefined;
   /** The number of tokens that should overlap between consecutive chunks. This allows for some context from the previous chunk to be included in the next chunk. Constraints: must be less than or equal to half of `max_chunk_size_tokens`. Default value: 400 */
-  chunkOverlapTokens?: string | undefined;
+  chunkOverlapTokens?: bigint | undefined;
 }
 /** Defines a general strategy for chunking text into smaller segments. Currently, only StaticChunkingStrategy is supported. */
 export interface ChunkingStrategy {
@@ -54,9 +54,9 @@ export interface ChunkingStrategy {
 /** Configuration for the NgramTokenizer, which splits text into overlapping character sequences (n-grams) of specified lengths. Example: Input text: `hello` min_gram = 2, max_gram = 3 Generated tokens: * For n = 2 (2-character n-grams): `he`, `el`, `ll`, `lo` * For n = 3 (3-character n-grams): `hel`, `ell`, `llo` Final tokens: `[he, el, ll, lo, hel, ell, llo]` */
 export interface NgramTokenizer {
   /** Minimum length of characters in a gram. Defaults to 3 */
-  minGram?: string | undefined;
+  minGram?: bigint | undefined;
   /** Maximum length of characters in a gram. Defaults to 4 */
-  maxGram?: string | undefined;
+  maxGram?: bigint | undefined;
 }
 /** A standard tokenizer that splits text on word boundaries and removes punctuation. It follows the Unicode Text Segmentation rules as specified in Unicode Standard Annex #29. Example: Input text: `Hello, world! How are you?` Output tokens: `[Hello, world, How, are, you]` */
 export interface StandardTokenizer {}
@@ -108,7 +108,7 @@ export interface MeanCombinationStrategy {
 /** https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf */
 export interface ReciprocalRankFusionCombinationStrategy {
   /** The parameter k for RRFscore. Default is 60 */
-  k?: string | undefined;
+  k?: bigint | undefined;
 }
 /** Combination strategy for merging rankings from different indices */
 export interface CombinationStrategy {
@@ -220,7 +220,7 @@ export interface ListSearchIndicesRequest {
   /** Folder ID from which to list search indexes. */
   folderId?: string | undefined;
   /** Maximum number of threads to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -437,20 +437,20 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(2, __c0, 2),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(3, __c0, 3)),
           response: S.optional(S.Unknown),
@@ -469,8 +469,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expirationPolicy: S.optional(S.String),
-          ttlDays: S.optional(S.String),
+          expirationPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
+          ),
+          ttlDays: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 1:
@@ -478,8 +480,12 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxChunkSizeTokens: S.optional(S.String),
-          chunkOverlapTokens: S.optional(S.String),
+          maxChunkSizeTokens: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          chunkOverlapTokens: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "StaticChunkingStrategy" });
     case 3:
@@ -491,8 +497,8 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          minGram: S.optional(S.String),
-          maxGram: S.optional(S.String),
+          minGram: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxGram: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NgramTokenizer" });
     case 5:
@@ -508,8 +514,8 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          docEmbedderUri: S.optional(S.String),
-          queryEmbedderUri: S.optional(S.String),
+          docEmbedderUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          queryEmbedderUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           chunkingStrategy: S.optional(__S(35, __c2, 3)),
         }),
       ).annotate({ identifier: "VectorSearchIndex" });
@@ -518,14 +524,16 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          meanEvaluationTechnique: S.optional(S.String),
-          weights: S.optional(__S(39, __c2, 7)),
+          meanEvaluationTechnique: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"),
+          ),
+          weights: S.optional(__S(39, __c2, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MeanCombinationStrategy" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          k: S.optional(S.String),
+          k: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReciprocalRankFusionCombinationStrategy" });
     case 10:
@@ -541,7 +549,9 @@ function __c2(j: number): any {
           textSearchIndex: S.optional(__S(37, __c2, 5)),
           vectorSearchIndex: S.optional(__S(38, __c2, 6)),
           chunkingStrategy: S.optional(__S(35, __c2, 3)),
-          normalizationStrategy: S.optional(S.String),
+          normalizationStrategy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("NORMALIZATION_STRATEGY_UNSPECIFIED"),
+          ),
           combinationStrategy: S.optional(__S(42, __c2, 10)),
         }),
       ).annotate({ identifier: "HybridSearchIndex" });
@@ -586,17 +596,17 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(32, __c2, 0)),
           expiresAt: S.optional(S.String),
-          labels: __S(33, __c2, 1),
+          labels: __S(33, __c2, 1).pipe(S.withDecodingDefaultKey({})),
           textSearchIndex: S.optional(__S(37, __c2, 5)),
           vectorSearchIndex: S.optional(__S(38, __c2, 6)),
           hybridSearchIndex: S.optional(__S(43, __c2, 11)),
@@ -610,7 +620,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -626,8 +636,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          indices: __S(97, __c6, 1),
-          nextPageToken: S.String,
+          indices: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSearchIndicesResponse" });
   }

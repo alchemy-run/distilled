@@ -326,7 +326,7 @@ export interface ListDomainsRequest {
   /** ID of the federation to list domains for. To get the federation ID, make a [FederationService.List] request. */
   federationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederationDomainsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederationDomainsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression supports the following operations: - `=` for exact match: `domain = 'domain-1.com'` - `IN` for multiple values: `status IN ('NEED_TO_VALIDATE', 'VALID')` - `contains` for domain substring search: `domain contains '3'` - `AND` for combining conditions: `status = 'INVALID' AND domain contains '3'` Available fields for filtering: - `domain` - domain name - `status` - domain validation status Must be 1-1000 characters long. */
@@ -356,7 +356,7 @@ export interface ListDomainsResponse {
 }
 export interface ListFederationsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100 */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [Federation.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -404,7 +404,7 @@ export interface ListOperationsRequest {
   /** ID of the federation to list operations for. */
   federationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederationOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederationOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -440,7 +440,7 @@ export interface ListUserAccountsRequest {
   /** ID of the federation to list user accounts for. */
   federationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederatedUserAccountsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederatedUserAccountsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [name_id] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-1000 characters long and match the regular expression `[a-z0-9A-Z/@_.\-=+*\\]+`. */
@@ -962,20 +962,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1013,7 +1013,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1029,8 +1029,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(33, __c4, 1),
-          nextPageToken: S.String,
+          operations: __S(33, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1041,7 +1041,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1056,14 +1056,14 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          login: S.String,
-          defaultEmail: S.String,
+          login: S.String.pipe(S.withDecodingDefaultKey("")),
+          defaultEmail: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "YandexPassportUserAccount" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(24, __c3, 0),
+          value: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SamlUserAccountAttribute" });
     case 3:
@@ -1071,15 +1071,15 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.String,
-          nameId: S.String,
-          attributes: __S(43, __c5, 3),
+          federationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          nameId: S.String.pipe(S.withDecodingDefaultKey("")),
+          attributes: __S(43, __c5, 3).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "SamlUserAccount" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           yandexPassportUserAccount: S.optional(__S(41, __c5, 1)),
           samlUserAccount: S.optional(__S(44, __c5, 4)),
         }),
@@ -1089,8 +1089,8 @@ function __c5(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          userAccounts: __S(46, __c5, 6),
-          nextPageToken: S.String,
+          userAccounts: __S(46, __c5, 6).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUserAccountsResponse" });
   }
@@ -1210,8 +1210,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          encryptedAssertions: S.optional(S.Boolean),
-          forceAuthn: S.optional(S.Boolean),
+          encryptedAssertions: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          forceAuthn: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "FederationSecuritySettings" });
     case 1:
@@ -1294,9 +1294,9 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          type: S.String,
-          value: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DomainChallengeDnsRecord" });
     case 1:
@@ -1304,8 +1304,8 @@ function __c16(j: number): any {
         S.Struct({
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          type: S.String,
-          status: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           dnsChallenge: S.optional(__S(128, __c16, 0)),
         }),
       ).annotate({ identifier: "DomainChallenge" });
@@ -1314,12 +1314,12 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domain: S.String,
-          status: S.String,
-          statusCode: S.String,
+          domain: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          statusCode: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           validatedAt: S.optional(S.String),
-          challenges: __S(130, __c16, 2),
+          challenges: __S(130, __c16, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetDomainResponse" });
   }
@@ -1346,19 +1346,19 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          organizationId: S.String,
-          name: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           cookieMaxAge: S.optional(S.String),
-          autoCreateAccountOnLogin: S.Boolean,
-          issuer: S.String,
-          ssoBinding: S.String,
-          ssoUrl: S.String,
+          autoCreateAccountOnLogin: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          issuer: S.String.pipe(S.withDecodingDefaultKey("")),
+          ssoBinding: S.String.pipe(S.withDecodingDefaultKey("BINDING_TYPE_UNSPECIFIED")),
+          ssoUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           securitySettings: S.optional(__S(88, __c11, 0)),
-          caseInsensitiveNameIds: S.Boolean,
-          labels: __S(89, __c11, 1),
+          caseInsensitiveNameIds: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          labels: __S(89, __c11, 1).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetFederationResponse" });
   }
@@ -1369,7 +1369,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1386,8 +1386,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(153, __c19, 1),
-          nextPageToken: S.String,
+          domains: __S(153, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
@@ -1397,7 +1397,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           organizationId: S.optional(S.String.pipe(T.Query())),
@@ -1415,8 +1415,8 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          federations: __S(161, __c20, 1),
-          nextPageToken: S.String,
+          federations: __S(161, __c20, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListFederationsResponse" });
   }

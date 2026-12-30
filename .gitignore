@@ -43,6 +43,7 @@ packages/linear/.generated-graphql/
 packages/github/.generated-graphql/
 packages/expo/.generated-graphql/
 packages/fly-io/.generated-graphql/
+packages/shopify/.generated-graphql/
 
 # Conformance runner builds (packages/core/conformance/README.md).
 packages/core/conformance/.build/

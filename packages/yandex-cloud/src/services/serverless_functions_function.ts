@@ -73,7 +73,7 @@ export interface CreateFunctionResponse {
 /** Resources allocated to a version. */
 export interface Resources {
   /** Amount of memory available to the version, specified in bytes, multiple of 128MB. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
 }
 /** Version deployment package. */
 export interface Package {
@@ -151,7 +151,7 @@ export interface AsyncInvocationConfigResponseTarget {
 }
 export interface AsyncInvocationConfig {
   /** Number of retries of version invocation */
-  retriesCount?: string | undefined;
+  retriesCount?: bigint | undefined;
   /** Target for successful result of the version's invocation */
   successTarget?: AsyncInvocationConfigResponseTarget | undefined;
   /** Target for unsuccessful result, if all retries failed */
@@ -170,9 +170,9 @@ export interface MountObjectStorage {
 /** Disk as a mount */
 export interface MountDiskSpec {
   /** The size of disk for mount in bytes */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Optional block size of disk for mount in bytes */
-  blockSize?: string | undefined;
+  blockSize?: bigint | undefined;
 }
 /** Mount contains an information about version's external storage mount */
 export interface Mount {
@@ -223,7 +223,7 @@ export interface CreateVersionRequest {
   /** Function version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
   tag?: StringList | undefined;
   /** The maximum number of requests processed by a function instance at the same time */
-  concurrency?: string | undefined;
+  concurrency?: bigint | undefined;
   /** Function version connectivity. If specified the version will be attached to specified network/subnet(s). */
   connectivity?: Connectivity | undefined;
   /** Yandex Lockbox secrets to be used by the version. */
@@ -235,7 +235,7 @@ export interface CreateVersionRequest {
   /** Config for asynchronous invocations of the version */
   asyncInvocationConfig?: AsyncInvocationConfig | undefined;
   /** Optional size of in-memory mounted /tmp directory in bytes. Available for versions with resources.memory greater or equal to 1024 MiB. 0 or in range from 512 MiB to 3/4 of resources.memory. */
-  tmpfsSize?: string | undefined;
+  tmpfsSize?: bigint | undefined;
   /** Mounts to be used by the version. */
   mounts?: MountList | undefined;
   /** Metadata options for the version. */
@@ -371,7 +371,7 @@ export interface GetVersionResponse {
   /** ID of the service account associated with the version. */
   serviceAccountId: string;
   /** Final size of the deployment package after unpacking. */
-  imageSize: string;
+  imageSize: bigint;
   /** Status of the version. */
   status: VersionStatus;
   /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
@@ -381,7 +381,7 @@ export interface GetVersionResponse {
   /** Additional service accounts to be used by the version. */
   namedServiceAccounts: StringMap;
   /** The maximum number of requests processed by a function instance at the same time */
-  concurrency: string;
+  concurrency: bigint;
   /** Network access. If specified the version will be attached to specified network/subnet(s). */
   connectivity?: Connectivity | undefined;
   /** Yandex Lockbox secrets to be used by the version. */
@@ -393,7 +393,7 @@ export interface GetVersionResponse {
   /** Config for asynchronous invocations of the version */
   asyncInvocationConfig?: AsyncInvocationConfig | undefined;
   /** Optional size of in-memory mounted /tmp directory in bytes. */
-  tmpfsSize: string;
+  tmpfsSize: bigint;
   /** Mounts to be used by the version. */
   mounts: MountList;
   /** Metadata options for the version. */
@@ -425,7 +425,7 @@ export interface GetVersionByTagResponse {
   /** ID of the service account associated with the version. */
   serviceAccountId: string;
   /** Final size of the deployment package after unpacking. */
-  imageSize: string;
+  imageSize: bigint;
   /** Status of the version. */
   status: VersionStatus;
   /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
@@ -435,7 +435,7 @@ export interface GetVersionByTagResponse {
   /** Additional service accounts to be used by the version. */
   namedServiceAccounts: StringMap;
   /** The maximum number of requests processed by a function instance at the same time */
-  concurrency: string;
+  concurrency: bigint;
   /** Network access. If specified the version will be attached to specified network/subnet(s). */
   connectivity?: Connectivity | undefined;
   /** Yandex Lockbox secrets to be used by the version. */
@@ -447,7 +447,7 @@ export interface GetVersionByTagResponse {
   /** Config for asynchronous invocations of the version */
   asyncInvocationConfig?: AsyncInvocationConfig | undefined;
   /** Optional size of in-memory mounted /tmp directory in bytes. */
-  tmpfsSize: string;
+  tmpfsSize: bigint;
   /** Mounts to be used by the version. */
   mounts: MountList;
   /** Metadata options for the version. */
@@ -457,7 +457,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -487,7 +487,7 @@ export interface ListFunctionsRequest {
   /** ID of the folder to list functions in. To get a folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListFunctionsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListFunctionsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters functions listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Function.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name="my-function"`. */
@@ -523,7 +523,7 @@ export interface ListOperationsRequest {
   /** ID of the function to list operations for. */
   functionId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListFunctionOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListFunctionOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can be applied to the [operation.Operation.done], [operation.Operation.created_by] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Examples of a filter: `done=false`, `created_by='John.Doe'`. */
@@ -566,7 +566,7 @@ export interface ListScalingPoliciesRequest {
   /** ID of the function to retrieve scaling policies for. To get a function ID, make a [FunctionService.List] request. */
   functionId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListScalingPoliciesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListScalingPoliciesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -580,11 +580,11 @@ export interface ScalingPolicy {
   /** Modification timestamp for the scaling policy */
   modifiedAt?: string | undefined;
   /** Minimum guaranteed provisioned instances count for all zones in total. Billed separately. */
-  provisionedInstancesCount: string;
+  provisionedInstancesCount: bigint;
   /** Upper limit for instance count in each zone. 0 means no limit. */
-  zoneInstancesLimit: string;
+  zoneInstancesLimit: bigint;
   /** Upper limit of requests count in each zone. 0 means no limit. */
-  zoneRequestsLimit: string;
+  zoneRequestsLimit: bigint;
 }
 export type ScalingPolicyList = Array<ScalingPolicy>;
 export interface ListScalingPoliciesResponse {
@@ -599,7 +599,7 @@ export interface ListTagHistoryRequest {
   /** Specific tag that history should be limited to. */
   tag?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListFunctionOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListFunctionOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [FunctionTagHistoryRecord.effective_from] and [FunctionTagHistoryRecord.effective_to] fields. 2. An `=` or `>` or `<` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. For example, `effective_to>2021-01-01T12:00:00Z`. */
@@ -632,7 +632,7 @@ export interface ListVersionsRequest {
   /** ID of the function to list versions for. To get a function ID use a [FunctionService.List] request. */
   functionId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListFunctionsVersionsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListFunctionsVersionsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Version.status] and [Version.runtime] fields. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `status="ACTIVE"`. */
@@ -659,7 +659,7 @@ export interface Version {
   /** ID of the service account associated with the version. */
   serviceAccountId: string;
   /** Final size of the deployment package after unpacking. */
-  imageSize: string;
+  imageSize: bigint;
   /** Status of the version. */
   status: VersionStatus;
   /** Version tags. For details, see [Version tag](/docs/functions/concepts/function#tag). */
@@ -669,7 +669,7 @@ export interface Version {
   /** Additional service accounts to be used by the version. */
   namedServiceAccounts: StringMap;
   /** The maximum number of requests processed by a function instance at the same time */
-  concurrency: string;
+  concurrency: bigint;
   /** Network access. If specified the version will be attached to specified network/subnet(s). */
   connectivity?: Connectivity | undefined;
   /** Yandex Lockbox secrets to be used by the version. */
@@ -681,7 +681,7 @@ export interface Version {
   /** Config for asynchronous invocations of the version */
   asyncInvocationConfig?: AsyncInvocationConfig | undefined;
   /** Optional size of in-memory mounted /tmp directory in bytes. */
-  tmpfsSize: string;
+  tmpfsSize: bigint;
   /** Mounts to be used by the version. */
   mounts: MountList;
   /** Metadata options for the version. */
@@ -778,11 +778,11 @@ export interface SetScalingPolicyRequest {
   /** Version tag. To get the history of version tags make a [FunctionService.ListTagHistory] request. */
   tag?: string | undefined;
   /** Minimum guaranteed provisioned instances count for all zones in total. Billed separately. */
-  provisionedInstancesCount?: string | undefined;
+  provisionedInstancesCount?: bigint | undefined;
   /** Upper limit for instance count in each zone. 0 means no limit. */
-  zoneInstancesLimit?: string | undefined;
+  zoneInstancesLimit?: bigint | undefined;
   /** Upper limit of requests count in each zone. 0 means no limit. */
-  zoneRequestsLimit?: string | undefined;
+  zoneRequestsLimit?: bigint | undefined;
 }
 export interface SetScalingPolicyResponse {
   /** ID of the operation. */
@@ -1366,20 +1366,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1419,13 +1419,13 @@ function __c3(j: number): any {
           environment: S.optional(__S(32, __c2, 0)),
           namedServiceAccounts: S.optional(__S(32, __c2, 0)),
           tag: S.optional(__S(64, __c4, 0)),
-          concurrency: S.optional(S.String),
+          concurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
           connectivity: S.optional(__S(81, __c5, 1)),
           secrets: S.optional(__S(83, __c5, 3)),
           logOptions: S.optional(__S(84, __c5, 4)),
           storageMounts: S.optional(__S(86, __c5, 6)),
           asyncInvocationConfig: S.optional(__S(90, __c5, 10)),
-          tmpfsSize: S.optional(S.String),
+          tmpfsSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           mounts: S.optional(__S(94, __c5, 14)),
           metadataOptions: S.optional(__S(95, __c5, 15)),
         }).pipe(
@@ -1450,22 +1450,22 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          networkId: S.optional(S.String),
-          subnetId: S.optional(__S(64, __c4, 0)),
+          networkId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.optional(__S(64, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Connectivity" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          versionId: S.optional(S.String),
-          key: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           environmentVariable: S.optional(S.String),
         }),
       ).annotate({ identifier: "Secret" });
@@ -1474,19 +1474,19 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
+          disabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          minLevel: S.optional(S.String),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LogOptions" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
-          mountPointName: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mountPointName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          readOnly: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "StorageMount" });
     case 6:
@@ -1496,8 +1496,8 @@ function __c5(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          queueArn: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          queueArn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "YMQTarget" });
     case 9:
@@ -1510,31 +1510,35 @@ function __c5(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          retriesCount: S.optional(S.String),
+          retriesCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           successTarget: S.optional(__S(89, __c5, 9)),
           failureTarget: S.optional(__S(89, __c5, 9)),
-          serviceAccountId: S.optional(S.String),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AsyncInvocationConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MountObjectStorage" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
-          blockSize: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          blockSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "MountDiskSpec" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          mode: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
           objectStorage: S.optional(__S(91, __c5, 11)),
           ephemeralDiskSpec: S.optional(__S(92, __c5, 12)),
         }),
@@ -1544,9 +1548,15 @@ function __c5(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          gceHttpEndpoint: S.optional(S.String),
-          awsV1HttpEndpoint: S.optional(S.String),
-          awsV2HttpEndpoint: S.optional(S.String),
+          gceHttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV1HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV2HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "MetadataOptions" });
   }
@@ -1567,7 +1577,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runtimes: __S(64, __c4, 0),
+          runtimes: __S(64, __c4, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListRuntimesResponse" });
   }
@@ -1578,7 +1588,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           functionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1592,13 +1602,15 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          functionId: S.String,
-          tag: S.String,
+          functionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           modifiedAt: S.optional(S.String),
-          provisionedInstancesCount: S.String,
-          zoneInstancesLimit: S.String,
-          zoneRequestsLimit: S.String,
+          provisionedInstancesCount: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          zoneInstancesLimit: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          zoneRequestsLimit: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalingPolicy" });
     case 2:
@@ -1606,8 +1618,8 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scalingPolicies: __S(114, __c7, 2),
-          nextPageToken: S.String,
+          scalingPolicies: __S(114, __c7, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListScalingPoliciesResponse" });
   }
@@ -1619,7 +1631,7 @@ function __c8(j: number): any {
         S.Struct({
           functionId: S.String.pipe(T.Label()),
           tag: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1634,9 +1646,9 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          functionId: S.String,
-          functionVersionId: S.String,
-          tag: S.String,
+          functionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          functionVersionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
           effectiveFrom: S.optional(S.String),
           effectiveTo: S.optional(S.String),
         }),
@@ -1646,8 +1658,8 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          functionTagHistoryRecord: __S(130, __c8, 2),
-          nextPageToken: S.String,
+          functionTagHistoryRecord: __S(130, __c8, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTagHistoryResponse" });
   }
@@ -1659,7 +1671,7 @@ function __c9(j: number): any {
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
           functionId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1676,8 +1688,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(145, __c9, 1),
-          nextPageToken: S.String,
+          versions: __S(145, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
@@ -1743,9 +1755,9 @@ function __c13(j: number): any {
         S.Struct({
           functionId: S.String.pipe(T.Label()),
           tag: S.optional(S.String),
-          provisionedInstancesCount: S.optional(S.String),
-          zoneInstancesLimit: S.optional(S.String),
-          zoneRequestsLimit: S.optional(S.String),
+          provisionedInstancesCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          zoneInstancesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          zoneRequestsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1880,14 +1892,14 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(32, __c2, 0),
-          httpInvokeUrl: S.String,
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          httpInvokeUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetFunctionResponse" });
   }
@@ -1914,28 +1926,28 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          functionId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          functionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          runtime: S.String,
-          entrypoint: S.String,
+          runtime: S.String.pipe(S.withDecodingDefaultKey("")),
+          entrypoint: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(80, __c5, 0)),
           executionTimeout: S.optional(S.String),
-          serviceAccountId: S.String,
-          imageSize: S.String,
-          status: S.String,
-          tags: __S(64, __c4, 0),
-          environment: __S(32, __c2, 0),
-          namedServiceAccounts: __S(32, __c2, 0),
-          concurrency: S.String,
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          tags: __S(64, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          environment: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          namedServiceAccounts: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          concurrency: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           connectivity: S.optional(__S(81, __c5, 1)),
-          secrets: __S(83, __c5, 3),
+          secrets: __S(83, __c5, 3).pipe(S.withDecodingDefaultKey([])),
           logOptions: S.optional(__S(84, __c5, 4)),
-          storageMounts: __S(86, __c5, 6),
+          storageMounts: __S(86, __c5, 6).pipe(S.withDecodingDefaultKey([])),
           asyncInvocationConfig: S.optional(__S(90, __c5, 10)),
-          tmpfsSize: S.String,
-          mounts: __S(94, __c5, 14),
+          tmpfsSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          mounts: __S(94, __c5, 14).pipe(S.withDecodingDefaultKey([])),
           metadataOptions: S.optional(__S(95, __c5, 15)),
         }),
       ).annotate({ identifier: "GetVersionResponse" });
@@ -1965,7 +1977,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1979,8 +1991,8 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(400, __c25, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(400, __c25, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1996,16 +2008,16 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(416, __c26, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2016,7 +2028,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2033,8 +2045,8 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          functions: __S(433, __c27, 1),
-          nextPageToken: S.String,
+          functions: __S(433, __c27, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListFunctionsResponse" });
   }
@@ -2045,7 +2057,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           functionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2062,8 +2074,8 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(449, __c28, 1),
-          nextPageToken: S.String,
+          operations: __S(449, __c28, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

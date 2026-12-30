@@ -135,7 +135,7 @@ export interface CloudBucketMount {
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
   metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
-  metadataTtlSeconds?: string | undefined;
+  metadataTtlSeconds?: bigint | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
 export interface VolumeMount {
@@ -734,13 +734,15 @@ export interface SxSandboxInfo {
   resourceInfo?: ResourceInfo | undefined;
   regions: StringList;
   timeoutSecs: number;
-  /** True once current_sandbox_id's session should not be sent new work: it has ended, or the Sandbox is pausing or terminated. False doesn't mean that it accepts work: the session itself rejects work it can't take. */
+  /** True once current_sandbox_id's session is stopping or has finished and should not be sent new work. Legacy: newer clients use response outcomes and session generations instead. */
   currentSessionExpired: boolean;
-  /** The tags the SX Sandbox was created with. */
+  /** The tags the SX Sandbox was created with. Legacy: newer clients call SxSandboxTagsGet instead. Only SxSandboxGet returns them; empty in every other response. */
   tags: SandboxTagList;
   createdAt?: string | undefined;
   /** Empty if the SX Sandbox has no name. */
   name: string;
+  /** Monotonically increasing session generation (1 on first create, incremented on each resume). */
+  generation: bigint;
 }
 /** A Sandbox of either kind. */
 export interface SandboxEntry {
@@ -797,9 +799,9 @@ export interface SandboxExecEvent {
   command: string;
   exitCode?: number | undefined;
   /** stdin */
-  bytesIn?: string | undefined;
-  bytesStdout?: string | undefined;
-  bytesStderr?: string | undefined;
+  bytesIn?: bigint | undefined;
+  bytesStdout?: bigint | undefined;
+  bytesStderr?: bigint | undefined;
   receivedAt?: string | undefined;
   startedAt?: string | undefined;
   finishedAt?: string | undefined;
@@ -807,8 +809,8 @@ export interface SandboxExecEvent {
 export interface SandboxTcpEvent {
   sourceIp: string;
   port: number;
-  bytesIn?: string | undefined;
-  bytesOut?: string | undefined;
+  bytesIn?: bigint | undefined;
+  bytesOut?: bigint | undefined;
   errorReason?: string | undefined;
   receivedAt?: string | undefined;
   connectedAt?: string | undefined;
@@ -821,8 +823,8 @@ export interface SandboxHttpEvent {
   statusCode?: number | undefined;
   sourceIp: string;
   port: number;
-  bytesIn?: string | undefined;
-  bytesOut?: string | undefined;
+  bytesIn?: bigint | undefined;
+  bytesOut?: bigint | undefined;
   receivedAt?: string | undefined;
   connectedAt?: string | undefined;
   upgradedAt?: string | undefined;
@@ -922,8 +924,8 @@ export type TaskState =
   | (string & {});
 export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
-  len: string;
-  pos: string;
+  len: bigint;
+  pos: bigint;
   progressType: ProgressType;
   description: string;
 }
@@ -935,7 +937,7 @@ export interface TaskLogs {
   taskProgress?: TaskProgress | undefined;
   functionCallId: string;
   inputId: string;
-  timestampNs: string;
+  timestampNs: bigint;
   containerId: string;
   containerName: string;
 }
@@ -967,9 +969,9 @@ export interface SandboxGetResourceUsageRequest {
   sandboxId?: string | undefined;
 }
 export interface SandboxGetResourceUsageResponse {
-  cpuCoreNanosecs: string;
-  memGibNanosecs: string;
-  gpuNanosecs: string;
+  cpuCoreNanosecs: bigint;
+  memGibNanosecs: bigint;
+  gpuNanosecs: bigint;
   gpuType?: string | undefined;
 }
 export interface SandboxGetStatsRequest {
@@ -1003,7 +1005,7 @@ export interface SandboxGetStatsResponse {
   /** Estimated compute cost in USD at the workspace's current plan rates, without reservation discounts or network egress. Unset when no usage is available. */
   cost?: string | undefined;
   costByResource: StringMap;
-  numDatapoints: string;
+  numDatapoints: bigint;
   /** Superseded by `percentile_stats`; still populated for clients that read these fields. */
   cpuCores?: SandboxGetStatsResponseResourceStats | undefined;
   memoryGib?: SandboxGetStatsResponseResourceStats | undefined;
@@ -1028,7 +1030,7 @@ export interface SandboxGetStatsV2Response {
   /** Estimated compute cost in USD at the workspace's current plan rates, without reservation discounts or network egress. Unset when no usage is available. */
   cost?: string | undefined;
   costByResource: StringMap;
-  numDatapoints: string;
+  numDatapoints: bigint;
   /** Superseded by `percentile_stats`; still populated for clients that read these fields. */
   cpuCores?: SandboxGetStatsResponseResourceStats | undefined;
   memoryGib?: SandboxGetStatsResponseResourceStats | undefined;
@@ -2202,6 +2204,7 @@ function __c6(j: number): any {
           tags: __S(673, __c21, 1),
           createdAt: S.optional(S.String),
           name: S.String,
+          generation: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "SxSandboxInfo" });
     case 1:
@@ -2271,9 +2274,9 @@ function __c8(j: number): any {
         S.Struct({
           command: S.String,
           exitCode: S.optional(S.Number),
-          bytesIn: S.optional(S.String),
-          bytesStdout: S.optional(S.String),
-          bytesStderr: S.optional(S.String),
+          bytesIn: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesStdout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesStderr: S.optional(S.BigInt.pipe(T.BigIntString())),
           receivedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           finishedAt: S.optional(S.String),
@@ -2284,8 +2287,8 @@ function __c8(j: number): any {
         S.Struct({
           sourceIp: S.String,
           port: S.Number,
-          bytesIn: S.optional(S.String),
-          bytesOut: S.optional(S.String),
+          bytesIn: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesOut: S.optional(S.BigInt.pipe(T.BigIntString())),
           errorReason: S.optional(S.String),
           receivedAt: S.optional(S.String),
           connectedAt: S.optional(S.String),
@@ -2300,8 +2303,8 @@ function __c8(j: number): any {
           statusCode: S.optional(S.Number),
           sourceIp: S.String,
           port: S.Number,
-          bytesIn: S.optional(S.String),
-          bytesOut: S.optional(S.String),
+          bytesIn: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesOut: S.optional(S.BigInt.pipe(T.BigIntString())),
           receivedAt: S.optional(S.String),
           connectedAt: S.optional(S.String),
           upgradedAt: S.optional(S.String),
@@ -2606,7 +2609,7 @@ function __c25(j: number): any {
           oidcAuthRoleArn: S.optional(S.String),
           forcePathStyle: S.optional(S.Boolean),
           metadataTtlType: S.optional(S.String),
-          metadataTtlSeconds: S.optional(S.String),
+          metadataTtlSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CloudBucketMount" });
     case 6:
@@ -2855,8 +2858,8 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          len: S.String,
-          pos: S.String,
+          len: S.BigInt.pipe(T.BigIntString()),
+          pos: S.BigInt.pipe(T.BigIntString()),
           progressType: S.String,
           description: S.String,
         }),
@@ -2871,7 +2874,7 @@ function __c27(j: number): any {
           taskProgress: S.optional(__S(865, __c27, 1)),
           functionCallId: S.String,
           inputId: S.String,
-          timestampNs: S.String,
+          timestampNs: S.BigInt.pipe(T.BigIntString()),
           containerId: S.String,
           containerName: S.String,
         }),
@@ -2923,9 +2926,9 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cpuCoreNanosecs: S.String,
-          memGibNanosecs: S.String,
-          gpuNanosecs: S.String,
+          cpuCoreNanosecs: S.BigInt.pipe(T.BigIntString()),
+          memGibNanosecs: S.BigInt.pipe(T.BigIntString()),
+          gpuNanosecs: S.BigInt.pipe(T.BigIntString()),
           gpuType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SandboxGetResourceUsageResponse" });
@@ -2978,7 +2981,7 @@ function __c30(j: number): any {
         S.Struct({
           cost: S.optional(S.String),
           costByResource: __S(640, __c20, 0),
-          numDatapoints: S.String,
+          numDatapoints: S.BigInt.pipe(T.BigIntString()),
           cpuCores: S.optional(__S(962, __c30, 2)),
           memoryGib: S.optional(__S(962, __c30, 2)),
           durationHours: S.Number,

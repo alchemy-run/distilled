@@ -144,6 +144,34 @@ export interface ByocConnectionEndpoints {
   /** Endpoints reachable through PrivateLink. Present only when PrivateLink is enabled on the BYOC infrastructure. */
   privateLink?: ByocConnectionEndpointsPrivateLinkList | undefined;
 }
+export interface GetInstanceCrossRegionRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the service with cross-region replication. */
+  serviceId: string;
+}
+/** Endpoints that connect to the service in this region. Each region keeps its own hostnames; the region named by `activeRegion` answers queries. */
+export type ServiceCrossRegionRegionEndpointsList = Array<ServiceEndpoint>;
+export interface ServiceCrossRegionRegion {
+  /** Region ID. */
+  region?: string | undefined;
+  /** Role of the region in the replication pair. One of 'primary', 'secondary'. The primary region is where the service was created; the secondary region takes over on failover. New values may be added over time. */
+  role?: string | undefined;
+  /** Endpoints that connect to the service in this region. Each region keeps its own hostnames; the region named by `activeRegion` answers queries. */
+  endpoints?: ServiceCrossRegionRegionEndpointsList | undefined;
+}
+/** The primary and secondary regions of the service, with their roles and endpoints. */
+export type ServiceCrossRegionRegionsList = Array<ServiceCrossRegionRegion>;
+export interface ServiceCrossRegion {
+  /** Failover status of the service; with `activeRegion`, authoritative for which region serves traffic and whether a move has settled. One of 'not_in_failover_recovery', 'failover_in_progress', 'failover_complete', 'recovery_in_progress'. `not_in_failover_recovery`: the primary region serves traffic. `failover_complete`: the secondary region serves traffic. `failover_in_progress` and `recovery_in_progress`: traffic is moving. New values may be added over time. */
+  failoverStatus?: string | undefined;
+  /** ID of the region serving traffic, derived from `failoverStatus`. Absent while a failover or recovery is in progress. */
+  activeRegion?: string | undefined;
+  /** Timestamp of the most recent completed failover or recovery. Absent until a failover has happened. ISO-8601. */
+  lastFailoverAt?: string | undefined;
+  /** The primary and secondary regions of the service, with their roles and endpoints. */
+  regions?: ServiceCrossRegionRegionsList | undefined;
+}
 export interface GetJwtProviderRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -219,6 +247,16 @@ export interface ServiceClickhouseSettingsList {
   /** List of ClickHouse settings with their current values. */
   settings?: ServiceClickhouseSettingsListSettingsList | undefined;
 }
+/** Command to run: 'failover', 'recovery'. */
+export type UpdateInstanceCrossRegionRequestCommand = "failover" | "recovery";
+export interface UpdateInstanceCrossRegionRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the service with cross-region replication. */
+  serviceId: string;
+  /** Command to run: 'failover', 'recovery'. */
+  command: UpdateInstanceCrossRegionRequestCommand | (string & {});
+}
 export interface UpdateJwtProviderRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -259,7 +297,7 @@ export interface ServiceClickhouseSettingsPatchResponse {
   warnings?: ServiceClickhouseSettingsPatchResponseWarningsList | undefined;
 }
 export type CreateJwtProviderError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Create service JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to the service. Users can then connect to the service with a JWT issued by the provider; they are signed in as the `default` user and receive the roles listed in the roles claim. The JWKS URL is fetched and validated before the provider is saved. If the service already has a provider with this name and the same configuration, the request succeeds without changing it, so it is safe to retry. Errors: - 400: invalid field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service already has 5 providers. - 401: missing, invalid, or disabled API key. - 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier). - 404: service does not exist or is not visible to the caller. - 409: the service already has a provider with this name and a different configuration. */
+/** Create service JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to the service. Users can then connect to the service with a JWT issued by the provider; they are signed in as the `default` user and receive the roles listed in the roles claim. The JWKS URL is fetched and validated before the provider is saved. If the service already has a provider with this name and the same configuration, the request succeeds without changing it, so it is safe to retry. Errors: - 400: invalid field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service already has 5 providers, or the service is on restricted-access BYOC infrastructure. - 401: missing, invalid, or disabled API key. - 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier). - 404: service does not exist or is not visible to the caller. - 409: the service already has a provider with this name and a different configuration. */
 export const createJwtProvider: API.OperationMethod<
   CreateJwtProviderRequest,
   JwtProvider,
@@ -277,15 +315,15 @@ export const createJwtProvider: API.OperationMethod<
 }));
 
 export type DeleteJwtProviderError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Delete service JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from the service. Tokens issued by the provider are no longer accepted. Errors: - 400: invalid provider name. - 401: missing, invalid, or disabled API key. - 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier). - 404: service does not exist, is not visible to the caller, or has no provider with this name. */
+/** Delete service JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from the service. Tokens issued by the provider are no longer accepted. Errors: - 400: invalid provider name, or the service is on restricted-access BYOC infrastructure. - 401: missing, invalid, or disabled API key. - 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier). - 404: service does not exist, is not visible to the caller, or has no provider with this name. */
 export const deleteJwtProvider: API.OperationMethod<
   DeleteJwtProviderRequest,
   DeleteJwtProviderResponse,
   DeleteJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteJwtProviderRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<DeleteJwtProviderResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteJwtProviderRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<DeleteJwtProviderResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -302,8 +340,8 @@ export const deleteServiceClickHouseSetting: API.OperationMethod<
   DeleteServiceClickHouseSettingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteServiceClickHouseSettingRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<ServiceClickhouseSettingDeleteResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteServiceClickHouseSettingRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<ServiceClickhouseSettingDeleteResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -320,14 +358,32 @@ export const getInstanceByocConnectionEndpoint: API.OperationMethod<
   GetInstanceByocConnectionEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetInstanceByocConnectionEndpointRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<ByocConnectionEndpoints>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetInstanceByocConnectionEndpointRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<ByocConnectionEndpoints>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstanceByocConnectionEndpoint",
+}));
+
+export type GetInstanceCrossRegionError = ClickHouseCloudOpError;
+/** Get cross-region replication status **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the cross-region replication status of a service: which region serves traffic, the failover status, and the endpoints of each region. Returns 404 for a service without cross-region replication. */
+export const getInstanceCrossRegion: API.OperationMethod<
+  GetInstanceCrossRegionRequest,
+  ServiceCrossRegion,
+  GetInstanceCrossRegionError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetInstanceCrossRegionRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<ServiceCrossRegion>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceCrossRegion",
 }));
 
 export type GetJwtProviderError = FeatureUnavailable | ClickHouseCloudOpError;
@@ -338,7 +394,7 @@ export const getJwtProvider: API.OperationMethod<
   GetJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetJwtProviderRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetJwtProviderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JwtProvider>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -356,8 +412,8 @@ export const getServiceClickHouseSetting: API.OperationMethod<
   GetServiceClickHouseSettingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetServiceClickHouseSettingRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<ServiceClickhouseSetting>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetServiceClickHouseSettingRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<ServiceClickhouseSetting>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -374,8 +430,8 @@ export const getServiceClickHouseSettingsSchema: API.OperationMethod<
   GetServiceClickHouseSettingsSchemaError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetServiceClickHouseSettingsSchemaRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<ServiceClickhouseSettingsSchema>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetServiceClickHouseSettingsSchemaRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<ServiceClickhouseSettingsSchema>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -392,8 +448,8 @@ export const listJwtProviders: API.OperationMethod<
   ListJwtProvidersError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListJwtProvidersRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<ListJwtProvidersResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<ListJwtProvidersRequest>,
+  output: __S(146, __c18, 2) as any as S.Schema<ListJwtProvidersResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -410,8 +466,8 @@ export const listServiceClickHouseSettings: API.OperationMethod<
   ListServiceClickHouseSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ListServiceClickHouseSettingsRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<ServiceClickhouseSettingsList>,
+  input: __S(16, __c2, 0) as any as S.Schema<ListServiceClickHouseSettingsRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<ServiceClickhouseSettingsList>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -420,15 +476,33 @@ export const listServiceClickHouseSettings: API.OperationMethod<
   span: "ListServiceClickHouseSettings",
 }));
 
+export type UpdateInstanceCrossRegionError = ClickHouseCloudOpError;
+/** Trigger cross-region failover or recovery **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Moves a cross-region service between its regions. `failover` moves traffic to the secondary region and is accepted while the primary region serves traffic (`failoverStatus` is `not_in_failover_recovery`). `recovery` moves traffic back to the primary region and is accepted once a failover has completed (`failoverStatus` is `failover_complete`). Both commands return as soon as the move starts, with `failoverStatus` set to the in-progress value and no `activeRegion`; poll the "Get cross-region replication status" endpoint (`GET .../crossRegion`) until `failoverStatus` settles. A 500 means the data plane did not accept the command or the status could not be read afterwards; the move may still have started, so read the status before retrying. The move takes minutes, and clients that use regional hostnames must reconnect to the new active region. Requires the `control-plane:service:manage` permission on the service and may only be used on the primary service of a warehouse. */
+export const updateInstanceCrossRegion: API.OperationMethod<
+  UpdateInstanceCrossRegionRequest,
+  ServiceCrossRegion,
+  UpdateInstanceCrossRegionError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateInstanceCrossRegionRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<ServiceCrossRegion>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateInstanceCrossRegion",
+}));
+
 export type UpdateJwtProviderError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Update service JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Replaces the configuration of a JWT authentication provider. The JWKS URL is fetched and validated before the change is saved. Errors: - 400: invalid provider name or field values, or the JWKS URL is unreachable or does not return a key set with a supported signing key. - 401: missing, invalid, or disabled API key. - 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier). - 404: service does not exist, is not visible to the caller, or has no provider with this name. */
+/** Update service JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Replaces the configuration of a JWT authentication provider. The JWKS URL is fetched and validated before the change is saved. Errors: - 400: invalid provider name or field values, the JWKS URL is unreachable or does not return a key set with a supported signing key, or the service is on restricted-access BYOC infrastructure. - 401: missing, invalid, or disabled API key. - 403: caller lacks `control-plane:service:manage` on the service, or the organization does not have the JWT authentication providers feature (Enterprise tier). - 404: service does not exist, is not visible to the caller, or has no provider with this name. */
 export const updateJwtProvider: API.OperationMethod<
   UpdateJwtProviderRequest,
   JwtProvider,
   UpdateJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateJwtProviderRequest>,
+  input: __S(32, __c4, 0) as any as S.Schema<UpdateJwtProviderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JwtProvider>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -446,8 +520,8 @@ export const updateServiceClickHouseSettings: API.OperationMethod<
   UpdateServiceClickHouseSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c3, 2) as any as S.Schema<UpdateServiceClickHouseSettingsRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<ServiceClickhouseSettingsPatchResponse>,
+  input: __S(42, __c5, 2) as any as S.Schema<UpdateServiceClickHouseSettingsRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<ServiceClickhouseSettingsPatchResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -500,6 +574,49 @@ function __c2(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListServiceClickHouseSettingsRequest" });
+    case 1:
+      return S.Array(__S(120, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          settings: S.optional(__S(17, __c2, 1)),
+        }),
+      ).annotate({ identifier: "ServiceClickhouseSettingsList" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          command: S.String,
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/crossRegion",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateInstanceCrossRegionRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
           jwtProviderName: S.String.pipe(T.Label()),
           issuer: S.String,
           audience: S.String,
@@ -515,10 +632,10 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateJwtProviderRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(88, __c11, 0));
+      return S.Record(S.String, __S(128, __c16, 0));
     case 1:
       return S.Array(S.String);
     case 2:
@@ -526,8 +643,8 @@ function __c3(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          settings: S.optional(__S(24, __c3, 0)),
-          resetSettings: S.optional(__S(25, __c3, 1)),
+          settings: S.optional(__S(40, __c5, 0)),
+          resetSettings: S.optional(__S(41, __c5, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -539,13 +656,13 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(24, __c3, 0)),
-          warnings: S.optional(__S(49, __c6, 1)),
+          settings: S.optional(__S(40, __c5, 0)),
+          warnings: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsPatchResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -570,7 +687,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteJwtProviderResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -589,12 +706,12 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(49, __c6, 1)),
+          warnings: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingDeleteResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -604,10 +721,10 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingWarning" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(64, __c8, 0));
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -625,25 +742,69 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          publicLb: S.optional(__S(81, __c10, 1)),
+          privateLb: S.optional(__S(81, __c10, 1)),
+          privateLink: S.optional(__S(81, __c10, 1)),
+        }),
+      ).annotate({ identifier: "ByocConnectionEndpoints" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           protocol: S.optional(S.String),
           host: S.optional(S.String),
           port: S.optional(S.Number),
           username: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ServiceEndpoint" });
-    case 2:
-      return S.Array(__S(57, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          publicLb: S.optional(__S(58, __c7, 2)),
-          privateLb: S.optional(__S(58, __c7, 2)),
-          privateLink: S.optional(__S(58, __c7, 2)),
-        }),
-      ).annotate({ identifier: "ByocConnectionEndpoints" });
+    case 1:
+      return S.Array(__S(80, __c10, 0));
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/crossRegion",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetInstanceCrossRegionRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String),
+          role: S.optional(S.String),
+          endpoints: S.optional(__S(81, __c10, 1)),
+        }),
+      ).annotate({ identifier: "ServiceCrossRegionRegion" });
+    case 1:
+      return S.Array(__S(96, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failoverStatus: S.optional(S.String),
+          activeRegion: S.optional(S.String),
+          lastFailoverAt: S.optional(S.String),
+          regions: S.optional(__S(97, __c12, 1)),
+        }),
+      ).annotate({ identifier: "ServiceCrossRegion" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -661,7 +822,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetJwtProviderRequest" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -679,24 +840,24 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetServiceClickHouseSettingRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(__S(88, __c11, 0)),
+          value: S.optional(__S(128, __c16, 0)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSetting" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.String, S.Number]);
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -719,23 +880,23 @@ function __c12(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           description: S.optional(S.String),
-          enum: S.optional(__S(97, __c12, 1)),
+          enum: S.optional(__S(137, __c17, 1)),
           warning: S.optional(S.String),
           deprecationNotice: S.optional(S.String),
           example: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingSchemaEntry" });
     case 3:
-      return S.Array(__S(98, __c12, 2));
+      return S.Array(__S(138, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(99, __c12, 3)),
+          settings: S.optional(__S(139, __c17, 3)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsSchema" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -753,34 +914,9 @@ function __c13(j: number): any {
     case 1:
       return S.Array(__S(8, __c1, 0));
     case 2:
-      return S.suspend(() => __S(105, __c13, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(145, __c18, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJwtProvidersResponse",
       });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListServiceClickHouseSettingsRequest" });
-    case 1:
-      return S.Array(__S(80, __c10, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          settings: S.optional(__S(113, __c14, 1)),
-        }),
-      ).annotate({ identifier: "ServiceClickhouseSettingsList" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

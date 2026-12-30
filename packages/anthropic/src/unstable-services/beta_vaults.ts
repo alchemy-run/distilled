@@ -100,9 +100,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveCredentialRequest {
   /** Identifier of the vault containing the credential. */
@@ -227,7 +228,6 @@ export interface BetaManagedAgentsCredential {
   /** Authentication configuration for this credential. */
   auth: BetaManagedAgentsCredentialAuth;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveVaultRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveVaultRequest {
   /** Unique identifier of the vault to archive. */
@@ -255,7 +255,6 @@ export interface BetaManagedAgentsVault {
   /** When the vault was archived. Null if not archived. */
   archived_at: string | null;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type CreateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Token endpoint requires no client authentication. */
 export type BetaManagedAgentsTokenEndpointAuthNoneParam =
@@ -377,7 +376,6 @@ export interface CreateCredentialRequest {
   /** Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
   metadata?: CreateCredentialRequestMetadataMap | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type CreateVaultRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
 export type CreateVaultRequestMetadataMap = { [key: string]: string | undefined };
@@ -393,7 +391,6 @@ export interface CreateVaultRequest {
   /** Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
   metadata?: CreateVaultRequestMetadataMap | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type DeleteCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteCredentialRequest {
   /** Identifier of the vault containing the credential. */
@@ -411,9 +408,10 @@ export interface DeleteCredentialRequest {
 export interface BetaManagedAgentsDeletedCredential {
   type: string;
   /** The unique ID of the deleted credential (`vcrd_...`). */
+  vault_credential_id: string;
+  /** The unique ID of the deleted credential (`vcrd_...`). */
   id: string;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type DeleteVaultRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteVaultRequest {
   /** Unique identifier of the vault to delete. */
@@ -429,9 +427,10 @@ export interface DeleteVaultRequest {
 export interface BetaManagedAgentsDeletedVault {
   type: string;
   /** The unique ID of the deleted vault (`vlt_...`). */
+  vault_id: string;
+  /** The unique ID of the deleted vault (`vlt_...`). */
   id: string;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetCredentialRequest {
   /** Identifier of the vault containing the credential. */
@@ -445,7 +444,6 @@ export interface GetCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetVaultRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetVaultRequest {
   /** Unique identifier of the vault to retrieve. */
@@ -457,7 +455,6 @@ export interface GetVaultRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListCredentialsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListCredentialsRequest {
   /** Identifier of the vault to list credentials for. */
@@ -484,7 +481,6 @@ export interface BetaManagedAgentsListCredentialsResponse {
   /** Pagination token for the next page, or null if no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListVaultsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListVaultsRequest {
   /** Maximum number of vaults to return per page. Defaults to 20, maximum 100. */
@@ -509,7 +505,6 @@ export interface BetaManagedAgentsListVaultsResponse {
   /** Pagination token for the next page, or null if no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateCredentialRequestMetadataMap = { [key: string]: string | null | undefined };
 /** Updated HTTP Basic authentication parameters for the token endpoint. */
@@ -584,7 +579,6 @@ export interface UpdateCredentialRequest {
   /** New authentication settings for the credential. The `type` must match the credential's current type, which can't be changed. */
   auth?: BetaManagedAgentsCredentialUpdateAuth | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateVaultRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateVaultRequestMetadataMap = { [key: string]: string | null | undefined };
 export interface UpdateVaultRequest {
@@ -601,7 +595,6 @@ export interface UpdateVaultRequest {
   /** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved. */
   metadata?: UpdateVaultRequestMetadataMap | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ValidateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ValidateCredentialRequest {
   /** Identifier of the vault containing the credential. */
@@ -776,7 +769,7 @@ export const deleteCredential: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<DeleteCredentialRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<BetaManagedAgentsDeletedCredential>,
+  output: __S(113, __c14, 1) as any as S.Schema<BetaManagedAgentsDeletedCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -793,8 +786,8 @@ export const deleteVault: API.OperationMethod<
   DeleteVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteVaultRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<BetaManagedAgentsDeletedVault>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteVaultRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<BetaManagedAgentsDeletedVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -811,7 +804,7 @@ export const getCredential: API.OperationMethod<
   GetCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetCredentialRequest>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetCredentialRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<BetaManagedAgentsCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -829,7 +822,7 @@ export const getVault: API.OperationMethod<
   GetVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetVaultRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetVaultRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -849,8 +842,8 @@ export const listCredentials: API.PaginatedOperationMethod<
   BetaManagedAgentsCredential
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListCredentialsRequest>,
-    output: __S(154, __c19, 2) as any as S.Schema<BetaManagedAgentsListCredentialsResponse>,
+    input: __S(144, __c18, 0) as any as S.Schema<ListCredentialsRequest>,
+    output: __S(146, __c18, 2) as any as S.Schema<BetaManagedAgentsListCredentialsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1215,20 +1208,17 @@ function __c14(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteCredentialRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          vault_credential_id: S.String,
           id: S.String,
         }),
       ).annotate({ identifier: "BetaManagedAgentsDeletedCredential" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1239,9 +1229,17 @@ function __c16(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/vaults/{vault_id}", code: 200 })),
       ).annotate({ identifier: "DeleteVaultRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          vault_id: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeletedVault" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1261,7 +1259,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetCredentialRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1274,7 +1272,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetVaultRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1293,7 +1291,7 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(153, __c19, 1),
+          data: __S(145, __c18, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListCredentialsResponse" });

@@ -34,7 +34,7 @@ export {
 export type { DefaultErrors } from "@distilled.cloud/core/errors";
 
 import * as Category from "@distilled.cloud/core/category";
-import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, DurationSchema, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 
 // ---------------------------------------------------------------------------
@@ -45,6 +45,16 @@ const AzureErrorFields = {
   message: /*@__PURE__*/ Schema.optional(Schema.String),
   code: /*@__PURE__*/ Schema.optional(Schema.String),
   target: /*@__PURE__*/ Schema.optional(Schema.String),
+};
+
+/**
+ * Fields of a throttling Azure error: `retryAfter` is the server's wait
+ * (`retry-after-ms`, `x-ms-retry-after-ms` or `Retry-After`), which the retry
+ * policy waits at least.
+ */
+const AzureThrottledErrorFields = {
+  ...AzureErrorFields,
+  retryAfter: /*@__PURE__*/ Schema.optional(DurationSchema),
 };
 
 const AzureAuthErrorFields = {
@@ -86,6 +96,17 @@ export class SubscriptionNotFound
     AzureAuthErrorFields,
   ).pipe(Category.withNotFoundError) {}
 
+/**
+ * Returned when the service (or the resource named as a service) does not
+ * exist. Microsoft.ApiManagement types it as `ApiManagementServiceNotFound`.
+ * Azure error code: `ServiceNotFound`
+ */
+export class ServiceNotFound
+  extends /*@__PURE__*/ Schema.TaggedError<ServiceNotFound>()(
+    "ServiceNotFound",
+    AzureErrorFields,
+  ).pipe(Category.withNotFoundError) {}
+
 // ---------------------------------------------------------------------------
 // Auth errors
 // ---------------------------------------------------------------------------
@@ -101,14 +122,16 @@ export class AuthorizationFailed
   ).pipe(Category.withAuthError) {}
 
 /**
- * Returned by Microsoft.DeviceRegistry when a schema registry's managed
- * identity lacks a storage data role (e.g. `Storage Blob Data Contributor`)
- * on its blob container, or the role assignment has not propagated yet.
+ * Returned when the caller's identity lacks the data-plane role (RBAC) for
+ * the action, or a new role assignment has not propagated yet. Storage's
+ * data planes type it as `StorageAuthorizationFailure`, Cosmos DB for Table
+ * as `TablePermissionDenied`, and Microsoft.DeviceRegistry as
+ * `SchemaRegistryStorageAccessDenied`.
  * Azure error code: `AuthorizationPermissionMismatch`
  */
-export class SchemaRegistryStorageAccessDenied
-  extends /*@__PURE__*/ Schema.TaggedError<SchemaRegistryStorageAccessDenied>()(
-    "SchemaRegistryStorageAccessDenied",
+export class AuthorizationPermissionMismatch
+  extends /*@__PURE__*/ Schema.TaggedError<AuthorizationPermissionMismatch>()(
+    "AuthorizationPermissionMismatch",
     AzureAuthErrorFields,
   ).pipe(Category.withAuthError) {}
 
@@ -230,6 +253,17 @@ export class FeatureDisabledOnSelectedEdition
     AzureErrorFields,
   ).pipe(Category.withBadRequestError) {}
 
+/**
+ * Returned when Azure's resource validation for a create fails.
+ * Microsoft.Datadog types it as `DatadogMonitorCreationValidateFailed`.
+ * Azure error code: `ResourceCreationValidateFailed`
+ */
+export class ResourceCreationValidateFailed
+  extends /*@__PURE__*/ Schema.TaggedError<ResourceCreationValidateFailed>()(
+    "ResourceCreationValidateFailed",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
 // ---------------------------------------------------------------------------
 // Conflict errors
 // ---------------------------------------------------------------------------
@@ -252,6 +286,45 @@ export class ResourceConflict
 export class PreconditionFailed
   extends /*@__PURE__*/ Schema.TaggedError<PreconditionFailed>()(
     "PreconditionFailed",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError) {}
+
+/**
+ * Returned when another operation is still in progress on the resource (an
+ * ARM long-running operation, a concurrent write, ...); retry once it
+ * settles. Microsoft.DeviceUpdate types it as
+ * `DeviceUpdateOperationInProgress` and Microsoft.Network as
+ * `NetworkOperationInProgress`.
+ * Azure error codes: `OperationInProgress`, `AnotherOperationInProgress`,
+ * `RetryableError`
+ */
+export class OperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<OperationInProgress>()(
+    "OperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError) {}
+
+/**
+ * Returned when another write to the resource (or its parent) is still in
+ * progress; retry once it finishes. Microsoft.CognitiveServices types it as
+ * `CognitiveServicesRequestConflict`.
+ * Azure error code: `RequestConflict`
+ */
+export class RequestConflict
+  extends /*@__PURE__*/ Schema.TaggedError<RequestConflict>()(
+    "RequestConflict",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError) {}
+
+/**
+ * Returned when the subscription or resource is restricted from the
+ * operation (e.g. creating a resource in a region closed to new customers).
+ * Microsoft.NetApp types it as `NetAppCreationRestricted`.
+ * Azure error code: `ResourceRestriction`
+ */
+export class ResourceRestriction
+  extends /*@__PURE__*/ Schema.TaggedError<ResourceRestriction>()(
+    "ResourceRestriction",
     AzureErrorFields,
   ).pipe(Category.withConflictError) {}
 
@@ -312,7 +385,7 @@ export class QuotaExceeded
 export class RequestRateLimitExceeded
   extends /*@__PURE__*/ Schema.TaggedError<RequestRateLimitExceeded>()(
     "RequestRateLimitExceeded",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 // ---------------------------------------------------------------------------
@@ -542,19 +615,6 @@ export class StorageAccountOperationInProgress
   ).pipe(Category.withConflictError) {}
 
 /**
- * Returned by Microsoft.DeviceUpdate when an account or instance is written
- * or deleted while a previous long-running operation on it is still
- * running. HTTP 400 `{"code":"OperationInProgress","message":"ValidationException"}`;
- * retry until it settles.
- * Azure error code: `OperationInProgress`
- */
-export class DeviceUpdateOperationInProgress
-  extends /*@__PURE__*/ Schema.TaggedError<DeviceUpdateOperationInProgress>()(
-    "DeviceUpdateOperationInProgress",
-    AzureErrorFields,
-  ).pipe(Category.withConflictError) {}
-
-/**
  * Returned by Microsoft.DeviceUpdate when an account is written or deleted
  * while one of its instances is still being created or deleted. HTTP 400
  * `AccountValidationFailed` with nested detail `InstanceIsNotInTerminalState`;
@@ -592,17 +652,6 @@ export class ResourceGroupBeingDeleted
 // ---------------------------------------------------------------------------
 // Microsoft.Network
 // ---------------------------------------------------------------------------
-
-/**
- * Returned when the Network resource provider is still applying another
- * write to the same resource (VNet, NSG, load balancer, ...); retry.
- * Azure error codes: `AnotherOperationInProgress`, `RetryableError`
- */
-export class NetworkOperationInProgress
-  extends /*@__PURE__*/ Schema.TaggedError<NetworkOperationInProgress>()(
-    "NetworkOperationInProgress",
-    AzureErrorFields,
-  ).pipe(Category.withConflictError) {}
 
 /**
  * Returned when deleting or updating a subnet that still has IP
@@ -703,19 +752,6 @@ export class ConnectedCacheIspSignupIncomplete
   ).pipe(Category.withBadRequestError) {}
 
 /**
- * Returned by Microsoft.NetApp when the subscription may not create NetApp
- * accounts in the region (e.g. free-trial subscriptions, or regions closed
- * to new Azure NetApp Files customers). Azure error code:
- * `ResourceRestriction` (HTTP 409, "Creation of 'netAppAccounts' has been
- * restricted in this region").
- */
-export class NetAppCreationRestricted
-  extends /*@__PURE__*/ Schema.TaggedError<NetAppCreationRestricted>()(
-    "NetAppCreationRestricted",
-    AzureErrorFields,
-  ).pipe(Category.withConflictError) {}
-
-/**
  * Returned (HTTP 500) by Microsoft.NetApp `GET volumeGroups/{name}` while
  * the group's volumes are still being provisioned: "Sequence contains no
  * matching element". Transient; poll again.
@@ -758,17 +794,6 @@ export class NvaDefaultConnectionUndeletable
     "NvaDefaultConnectionUndeletable",
     AzureErrorFields,
   ).pipe(Category.withBadRequestError) {}
-
-/**
- * Returned when an API Management service (e.g. a soft-deleted service
- * under `locations/{location}/deletedservices`) does not exist.
- * Azure error code: `ServiceNotFound`
- */
-export class ApiManagementServiceNotFound
-  extends /*@__PURE__*/ Schema.TaggedError<ApiManagementServiceNotFound>()(
-    "ApiManagementServiceNotFound",
-    AzureErrorFields,
-  ).pipe(Category.withNotFoundError) {}
 
 /**
  * Returned while an API Management service is activating, updating, or
@@ -1088,18 +1113,6 @@ export class FederatedIdentityCredentialWriteConflict
   ).pipe(Category.withConflictError) {}
 
 /**
- * Returned by Microsoft.CognitiveServices when another write to the parent
- * account (or its projects, RAI policies, blocklists, ...) is still in
- * progress; retry once it finishes.
- * Azure error code: `RequestConflict`
- */
-export class CognitiveServicesRequestConflict
-  extends /*@__PURE__*/ Schema.TaggedError<CognitiveServicesRequestConflict>()(
-    "CognitiveServicesRequestConflict",
-    AzureErrorFields,
-  ).pipe(Category.withConflictError) {}
-
-/**
  * Returned by Microsoft.RecoveryServices (Azure Backup) when the vault's
  * soft delete or storage redundancy settings were set through the vault
  * API (every vault created with current API versions) and can no longer be
@@ -1247,18 +1260,6 @@ export class AmlFilesystemContainerInaccessible
 export class SignalRCustomCertificateNotFound
   extends /*@__PURE__*/ Schema.TaggedError<SignalRCustomCertificateNotFound>()(
     "SignalRCustomCertificateNotFound",
-    AzureErrorFields,
-  ).pipe(Category.withBadRequestError) {}
-
-/**
- * Returned by Microsoft.Datadog when the Datadog Marketplace SaaS purchase
- * behind a monitor cannot be validated, e.g. on a Free Trial subscription
- * or before the Datadog Marketplace terms are accepted. HTTP 400
- * `ResourceCreationValidateFailed` "The resource validation failed."
- */
-export class DatadogMonitorCreationValidateFailed
-  extends /*@__PURE__*/ Schema.TaggedError<DatadogMonitorCreationValidateFailed>()(
-    "DatadogMonitorCreationValidateFailed",
     AzureErrorFields,
   ).pipe(Category.withBadRequestError) {}
 
@@ -1638,7 +1639,7 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
   InvalidAuthenticationTokenAudience: InvalidAuthenticationTokenAudience,
   InvalidAuthenticationTokenTenant: InvalidAuthenticationTokenTenant,
   LinkedAuthorizationFailed: LinkedAuthorizationFailed,
-  AuthorizationPermissionMismatch: SchemaRegistryStorageAccessDenied,
+  AuthorizationPermissionMismatch: AuthorizationPermissionMismatch,
 
   // Bad request / validation
   InvalidParameter: InvalidParameter,
@@ -1699,11 +1700,11 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
   ResourceGroupBeingDeleted: ResourceGroupBeingDeleted,
   PendingTransactionAlreadyExists: PendingTransactionAlreadyExists,
   StorageAccountOperationInProgress: StorageAccountOperationInProgress,
-  OperationInProgress: DeviceUpdateOperationInProgress,
+  OperationInProgress: OperationInProgress,
   InstanceIsNotInTerminalState: DeviceUpdateInstanceNotTerminal,
   ElasticJobAgentIsBusy: ElasticJobAgentIsBusy,
-  AnotherOperationInProgress: NetworkOperationInProgress,
-  RetryableError: NetworkOperationInProgress,
+  AnotherOperationInProgress: OperationInProgress,
+  RetryableError: OperationInProgress,
   InUseSubnetCannotBeDeleted: SubnetInUse,
   InUseSubnetCannotBeUpdated: SubnetInUse,
   InUseNetworkSecurityGroupCannotBeDeleted: NetworkSecurityGroupInUse,
@@ -1713,14 +1714,14 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
   NicInUse: NetworkInterfaceInUse,
   CannotDeleteResource: CannotDeleteResource,
   FailedCustomerCacheNodesExist: ConnectedCacheCustomerCacheNodesExist,
-  ResourceRestriction: NetAppCreationRestricted,
-  ServiceNotFound: ApiManagementServiceNotFound,
+  ResourceRestriction: ResourceRestriction,
+  ServiceNotFound: ServiceNotFound,
   // Microsoft.ApiManagement gateways/configConnections GET of a missing connection.
   GatewayConfigConnectionNotFound: ResourceNotFound,
   // ARM's 404 for a child whose parent is missing (e.g. amlFilesystems/autoExportJobs).
   ParentResourceNotFound: ResourceNotFound,
   ApplicationGroupInvalidSku: EventHubApplicationGroupNotSupported,
-  RequestConflict: CognitiveServicesRequestConflict,
+  RequestConflict: RequestConflict,
   RSVaultUpdateErrorConflictingOperationInProgress: RecoveryServicesVaultOperationInProgress,
   BMSUserErrorConflictingProtectionOperation: BackupProtectionOperationInProgress,
   BMSUserErrorSoftDeleteUseVaultApi: BackupConfigManagedByVaultApi,
@@ -1730,7 +1731,7 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
   ServiceRunnerIsDeprecatedEnvironment: DevTestLabsServiceRunnerDeprecated,
   ServiceRunnerIsDeprecatedVirtualMachine: DevTestLabsServiceRunnerDeprecated,
   AccountNotEnabledForAutoStorage: BatchAccountNotEnabledForAutoStorage,
-  ResourceCreationValidateFailed: DatadogMonitorCreationValidateFailed,
+  ResourceCreationValidateFailed: ResourceCreationValidateFailed,
   ConcurrentFederatedIdentityCredentialsWritesForSingleManagedIdentity:
     FederatedIdentityCredentialWriteConflict,
   SqlVulnerabilityAssessmentNoRuleBaseline: SqlVulnerabilityAssessmentBaselineNotFound,
@@ -1747,7 +1748,7 @@ export const AZURE_ERROR_CODE_MAP: Record<string, new (props: any) => AzureApiEr
 export class AppServicePlanCreateThrottled
   extends /*@__PURE__*/ Schema.TaggedError<AppServicePlanCreateThrottled>()(
     "AppServicePlanCreateThrottled",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 /**
@@ -1759,7 +1760,7 @@ export class AppServicePlanCreateThrottled
 export class ServerFarmLocked
   extends /*@__PURE__*/ Schema.TaggedError<ServerFarmLocked>()(
     "ServerFarmLocked",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 /**
@@ -1806,7 +1807,7 @@ export class SynapseClientIpNotAllowed
 export class WebOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<WebOperationInProgress>()(
     "WebOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withThrottlingError) {}
 
 /**
@@ -1818,7 +1819,7 @@ export class WebOperationInProgress
 export class ContainerAppsOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<ContainerAppsOperationInProgress>()(
     "ContainerAppsOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -1831,7 +1832,7 @@ export class ContainerAppsOperationInProgress
 export class CosmosDBOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<CosmosDBOperationInProgress>()(
     "CosmosDBOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -1843,7 +1844,7 @@ export class CosmosDBOperationInProgress
 export class IotOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<IotOperationInProgress>()(
     "IotOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -1855,7 +1856,7 @@ export class IotOperationInProgress
 export class WebCapacityUnavailable
   extends /*@__PURE__*/ Schema.TaggedError<WebCapacityUnavailable>()(
     "WebCapacityUnavailable",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -2193,7 +2194,7 @@ export class CustomLocationClusterExtensionNotFound
 export class HybridNetworkOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<HybridNetworkOperationInProgress>()(
     "HybridNetworkOperationInProgress",
-    AzureErrorFields,
+    AzureThrottledErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
@@ -2944,17 +2945,6 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: SubscriptionFeatureNotRegistered,
   },
   {
-    includes: "in Updating state from previous operation",
-    error: NetworkOperationInProgress,
-  },
-  // Microsoft.Network NVA children (inbound security rules) while the NVA
-  // is still applying an earlier request: "Previous request in-progress.
-  // Try again later."
-  {
-    includes: "Previous request in-progress",
-    error: NetworkOperationInProgress,
-  },
-  {
     includes: "default NVA connection created implicitly cannot be deleted",
     error: NvaDefaultConnectionUndeletable,
   },
@@ -3433,8 +3423,9 @@ export type AzureApiError =
   | ResourceNotFound
   | ResourceGroupNotFound
   | SubscriptionNotFound
+  | ServiceNotFound
   | AuthorizationFailed
-  | SchemaRegistryStorageAccessDenied
+  | AuthorizationPermissionMismatch
   | InvalidAuthenticationToken
   | InvalidAuthenticationTokenAudience
   | InvalidAuthenticationTokenTenant
@@ -3446,8 +3437,12 @@ export type AzureApiError =
   | MissingRequiredProperty
   | InvalidPropertyValue
   | FeatureDisabledOnSelectedEdition
+  | ResourceCreationValidateFailed
   | ResourceConflict
   | PreconditionFailed
+  | OperationInProgress
+  | RequestConflict
+  | ResourceRestriction
   | OperationNotAllowed
   | MissingRegistration
   | InvalidResourceNamespace
@@ -3476,7 +3471,6 @@ export type AzureApiError =
   | PendingTransactionAlreadyExists
   | StorageAccountOperationInProgress
   | ElasticJobAgentIsBusy
-  | NetworkOperationInProgress
   | SubnetInUse
   | NetworkSecurityGroupInUse
   | RouteTableInUse
@@ -3486,12 +3480,10 @@ export type AzureApiError =
   | CannotDeleteResource
   | ConnectedCacheCustomerCacheNodesExist
   | ConnectedCacheIspSignupIncomplete
-  | NetAppCreationRestricted
   | NetAppVolumeGroupNotReadable
   | SubscriptionFeatureNotRegistered
   | NetworkFeatureNotSupported
   | NvaDefaultConnectionUndeletable
-  | ApiManagementServiceNotFound
   | ApiManagementServiceTransitioning
   | ApiManagementEmailTemplateWritesNotAllowed
   | ApiManagementRouteNotSupported
@@ -3531,7 +3523,6 @@ export type AzureApiError =
   | AutomationLocationNotAllowed
   | MongoClusterPrincipalNotFound
   | AutomationSourceControlTokenInvalid
-  | CognitiveServicesRequestConflict
   | CognitiveServicesEncryptionScopeNotSupported
   | CognitiveServicesPrivateEndpointApprovalForbidden
   | CognitiveServicesOutboundRuleConflictingState
@@ -3568,7 +3559,6 @@ export type AzureApiError =
   | ConfluentEmailAlreadyExists
   | ConfluentUserTokenRequired
   | DatadogMonitorCreationFailed
-  | DatadogMonitorCreationValidateFailed
   | MigrateAssessmentTypeNotSupported
   | MigrateVcenterNotFound
   | MigrateRunAsAccountInvalid
@@ -3601,7 +3591,6 @@ export type AzureApiError =
   | SqlManagedInstanceEntraAdminRequired
   | LinkedStorageAccountFaulted
   | HybridComputeGatewayTransitioning
-  | DeviceUpdateOperationInProgress
   | DeviceUpdateInstanceNotTerminal
   | ArcMachineNotConnected
   | BotConnectionNotFound

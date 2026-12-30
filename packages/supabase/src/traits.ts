@@ -17,6 +17,7 @@ import {
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
   Label,
   ResponseCode,

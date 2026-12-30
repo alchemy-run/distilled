@@ -159,6 +159,7 @@ export interface GetRestrictionsRequest {
   communityId: string;
 }
 export type BooleanList = Array<boolean>;
+export type LongList = Array<bigint>;
 export type StringList = Array<string>;
 export interface Restriction {
   /** Name of restriction. */
@@ -166,7 +167,7 @@ export interface Restriction {
   /** List of boolean restriction values. Empty if value type is not boolean. */
   boolValue?: BooleanList | undefined;
   /** List of long restriction values. Empty if value type is not long. */
-  longValue?: StringList | undefined;
+  longValue?: LongList | undefined;
   /** List of string restriction values. Empty if value type is not string. */
   stringValue?: StringList | undefined;
 }
@@ -197,7 +198,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -225,7 +226,7 @@ export interface ListAccessBindingsResponse {
 }
 export interface ListCommunitiesRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListCommunitiesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListCommunitiesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Community name or description pattern. Only communities with names or descriptions matching specified pattern will be returned. */
@@ -418,7 +419,7 @@ export const addResource: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddResourceRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<AddResourceResponse>,
+  output: __S(10, __c1, 2) as any as S.Schema<AddResourceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -435,8 +436,8 @@ export const createCommunity: API.OperationMethod<
   CreateCommunityError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateCommunityRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<CreateCommunityResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<CreateCommunityRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<CreateCommunityResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -453,8 +454,8 @@ export const deleteCommunity: API.OperationMethod<
   DeleteCommunityError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteCommunityRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<DeleteCommunityResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteCommunityRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<DeleteCommunityResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -471,8 +472,8 @@ export const getCommunity: API.OperationMethod<
   GetCommunityError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetCommunityRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetCommunityResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetCommunityRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<GetCommunityResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -489,8 +490,8 @@ export const getRestrictions: API.OperationMethod<
   GetRestrictionsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetRestrictionsRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<GetRestrictionsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetRestrictionsRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<GetRestrictionsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -507,8 +508,8 @@ export const getRestrictionsMeta: API.OperationMethod<
   GetRestrictionsMetaError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetRestrictionsMetaRequest>,
-  output: __S(51, __c12, 3) as any as S.Schema<GetRestrictionsMetaResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetRestrictionsMetaRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<GetRestrictionsMetaResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -527,8 +528,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(53, __c13, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(105, __c13, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -555,8 +556,8 @@ export const listCommunities: API.PaginatedOperationMethod<
   Community
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c16, 0) as any as S.Schema<ListCommunitiesRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListCommunitiesResponse>,
+    input: __S(128, __c16, 0) as any as S.Schema<ListCommunitiesRequest>,
+    output: __S(130, __c16, 2) as any as S.Schema<ListCommunitiesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -581,8 +582,8 @@ export const removeResource: API.OperationMethod<
   RemoveResourceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<RemoveResourceRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<RemoveResourceResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<RemoveResourceRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<RemoveResourceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -599,8 +600,8 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<SetAccessBindingsRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -617,8 +618,8 @@ export const setRestrictions: API.OperationMethod<
   SetRestrictionsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<SetRestrictionsRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<SetRestrictionsResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<SetRestrictionsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<SetRestrictionsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -635,8 +636,8 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22, __c5, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
+  input: __S(42, __c5, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -653,8 +654,8 @@ export const updateCommunity: API.OperationMethod<
   UpdateCommunityError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateCommunityRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<UpdateCommunityResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateCommunityRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdateCommunityResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -690,22 +691,22 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
-          error: S.optional(__S(5, __c1, 1)),
+          error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "AddResourceResponse" });
@@ -720,7 +721,7 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           organizationId: S.optional(S.String),
           billingAccountId: S.optional(S.String),
-          labels: S.optional(__S(12, __c3, 0)),
+          labels: S.optional(__S(24, __c3, 0)),
           zoneId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -745,7 +746,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           communityId: S.String.pipe(T.Label()),
-          restrictions: S.optional(__S(47, __c11, 3)),
+          restrictions: S.optional(__S(92, __c11, 4)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -763,16 +764,16 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(61, __c15, 1)),
+          accessBinding: S.optional(__S(121, __c15, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
-      return S.Array(__S(20, __c5, 0));
+      return S.Array(__S(40, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(21, __c5, 1)),
+          accessBindingDeltas: S.optional(__S(41, __c5, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -793,7 +794,7 @@ function __c6(j: number): any {
           updateMask: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          labels: S.optional(__S(12, __c3, 0)),
+          labels: S.optional(__S(24, __c3, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -844,14 +845,14 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(12, __c3, 0),
-          createdById: S.String,
-          organizationId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          createdById: S.String.pipe(S.withDecodingDefaultKey("")),
+          organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetCommunityResponse" });
   }
@@ -874,7 +875,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restrictions: __S(47, __c11, 3),
+          restrictions: __S(92, __c11, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRestrictionsResponse" });
   }
@@ -884,18 +885,20 @@ function __c11(j: number): any {
     case 0:
       return S.Array(S.Boolean);
     case 1:
-      return S.Array(S.String);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          boolValue: S.optional(__S(44, __c11, 0)),
-          longValue: S.optional(__S(45, __c11, 1)),
-          stringValue: S.optional(__S(45, __c11, 1)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          boolValue: S.optional(__S(88, __c11, 0)).pipe(S.withDecodingDefaultKey([])),
+          longValue: S.optional(__S(89, __c11, 1)).pipe(S.withDecodingDefaultKey([])),
+          stringValue: S.optional(__S(90, __c11, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Restriction" });
-    case 3:
-      return S.Array(__S(46, __c11, 2));
+    case 4:
+      return S.Array(__S(91, __c11, 3));
   }
 }
 function __c12(j: number): any {
@@ -914,16 +917,16 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          valueType: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          valueType: S.String.pipe(S.withDecodingDefaultKey("RESTRICTION_VALUE_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RestrictionMeta" });
     case 2:
-      return S.Array(__S(49, __c12, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          restrictionsMeta: __S(50, __c12, 2),
+          restrictionsMeta: __S(98, __c12, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRestrictionsMetaResponse" });
   }
@@ -934,7 +937,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -948,8 +951,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(56, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(112, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -957,7 +960,7 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(61, __c15, 1));
+      return S.Array(__S(121, __c15, 1));
   }
 }
 function __c15(j: number): any {
@@ -965,16 +968,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
-          subject: S.optional(__S(60, __c15, 0)),
-          celExpression: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subject: S.optional(__S(120, __c15, 0)),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -984,7 +987,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           nameOrDescriptionPattern: S.optional(S.String.pipe(T.Query())),
           ownedById: S.optional(S.String.pipe(T.Query())),
@@ -1000,12 +1003,12 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListCommunitiesRequest" });
     case 1:
-      return S.Array(__S(36, __c9, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          communities: __S(65, __c16, 1),
-          nextPageToken: S.String,
+          communities: __S(129, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListCommunitiesResponse" });
   }
@@ -1035,7 +1038,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(56, __c14, 0)),
+          accessBindings: S.optional(__S(112, __c14, 0)),
         }).pipe(
           T.Http({
             method: "POST",

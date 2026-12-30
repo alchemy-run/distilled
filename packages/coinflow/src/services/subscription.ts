@@ -619,6 +619,8 @@ export interface CreateSubscriptionCardRequest {
   planCode: string;
   authentication3DS?: Authentication3DS | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** Credit card information. <b>Always</b> pass address unless explicitly told that you may not */
   card: SubscriptionCardSetupCard;
@@ -650,6 +652,8 @@ export interface CreateSubscriptionTokenRequest {
   planCode: string;
   authentication3DS?: Authentication3DS | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** Token for the card to be used for the subscription */
   token: Redacted.Redacted<string>;
@@ -1112,6 +1116,7 @@ function __c3(j: number): any {
           planCode: S.String,
           authentication3DS: S.optional(S.Unknown),
           threeDsChallengePreference: S.optional(S.String),
+          require3DS: S.optional(S.Boolean),
           accountFundingTransaction: S.optional(__S(17, __c4, 1)),
           card: S.Unknown,
           authSessionKey: S.String.pipe(
@@ -1175,6 +1180,7 @@ function __c5(j: number): any {
           planCode: S.String,
           authentication3DS: S.optional(S.Unknown),
           threeDsChallengePreference: S.optional(S.String),
+          require3DS: S.optional(S.Boolean),
           accountFundingTransaction: S.optional(__S(17, __c4, 1)),
           token: S.String.pipe(T.SensitiveValue({})),
           address: S.optional(__S(20, __c5, 0)),

@@ -309,7 +309,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -32915,7 +32915,7 @@ export const createComment: API.OperationMethod<
 }));
 
 export type CreateFolderError = AttioOpError;
-/** Create a folder Creates a native folder entry or a connected file/folder entry on an object record. This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users. Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
+/** Create a folder Creates a native folder entry or a connected file/folder entry on an object record. Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
 export const createFolder: API.OperationMethod<
   CreateFolderRequest,
   CreateFolderResponse,
@@ -33221,7 +33221,7 @@ export const deleteComment: API.OperationMethod<
 }));
 
 export type DeleteFileError = NotFound | AttioOpError;
-/** Delete a file Delete a single file by ID. Deleting a folder will delete all of its descendants. This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users. Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
+/** Delete a file Delete a single file by ID. Deleting a folder will delete all of its descendants. Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
 export const deleteFile: API.OperationMethod<
   DeleteFileRequest,
   DeleteFileResponse,
@@ -33419,7 +33419,7 @@ export const deleteWorkspaceBlocklistAddress: API.OperationMethod<
 }));
 
 export type DownloadFileError = AttioOpError;
-/** Download a file Downloads a file by redirecting to a signed URL. This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users. Required scopes: `object_configuration:read`, `record_permission:read`, `file:read`. Supported token levels: `workspace`, `user`. */
+/** Download a file Downloads a file by redirecting to a signed URL. Required scopes: `object_configuration:read`, `record_permission:read`, `file:read`. Supported token levels: `workspace`, `user`. */
 export const downloadFile: API.OperationMethod<
   DownloadFileRequest,
   DownloadFileResponse,
@@ -33545,7 +33545,7 @@ export const getComment: API.OperationMethod<
 }));
 
 export type GetFileError = NotFound | AttioOpError;
-/** Get a file Get a single file entry by ID. This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users. Required scopes: `file:read`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
+/** Get a file Get a single file entry by ID. Required scopes: `file:read`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
 export const getFile: API.OperationMethod<
   GetFileRequest,
   GetFileResponse,
@@ -33887,7 +33887,7 @@ export const listEmails: API.OperationMethod<
 }));
 
 export type ListFilesError = AttioOpError;
-/** List files Lists internal files, externally connected files and folders for a specific record. Use the `object` and `record_id` query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder. This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users. Required scopes: `object_configuration:read`, `record_permission:read`, `file:read`. Supported token levels: `workspace`, `user`. */
+/** List files Lists internal files, externally connected files and folders for a specific record. Use the `object` and `record_id` query parameters to specify the record. Optional query parameters may be provided to filter results by storage provider or parent folder. Required scopes: `object_configuration:read`, `record_permission:read`, `file:read`. Supported token levels: `workspace`, `user`. */
 export const listFiles: API.OperationMethod<
   ListFilesRequest,
   ListFilesResponse,
@@ -34630,7 +34630,7 @@ export const updateWebhook: API.OperationMethod<
 }));
 
 export type UploadFileError = Forbidden | AttioOpError;
-/** Upload a file Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named `file` together with the body fields `object`, `record_id`, and optional `parent_folder_id`. Maximum file size is 50 MB. This endpoint is rate limited to 1 request per second. This endpoint is in beta. We will aim to avoid breaking changes, but small updates may be made as we roll out to more users. Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
+/** Upload a file Uploads a file to native Attio storage for a record. Send multipart/form-data with a single binary field named `file` together with the body fields `object`, `record_id`, and optional `parent_folder_id`. Maximum file size is 50 MB. This endpoint is rate limited to 1 request per second. Required scopes: `file:read-write`, `object_configuration:read`, `record_permission:read`. Supported token levels: `workspace`, `user`. */
 export const uploadFile: API.OperationMethod<
   UploadFileRequest,
   UploadFileResponse,

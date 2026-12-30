@@ -94,7 +94,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(66, __c2, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -3065,8 +3065,8 @@ export interface Compensation {
   payment_unit?: CompensationPaymentUnit | undefined;
   /** The dollar amount paid per payment unit. */
   rate?: string | undefined;
-  /** The job title for this compensation. */
-  title?: string | undefined;
+  /** The job title for this compensation. Null when the job has no title. */
+  title?: string | null | undefined;
   /** The UUID of the compensation in Gusto. */
   uuid: string;
   /** The current version of the object. See the [versioning guide](https://docs.gusto.com/embedded-payroll/docs/idempotency) for information on how to use this field. */
@@ -3074,12 +3074,20 @@ export interface Compensation {
 }
 /** The compensation history for this job, including pay rate, payment unit, FLSA status, and effective dates. This is sensitive pay information and requires the `compensations:read` scope. */
 export type JobCompensationsList = Array<Compensation>;
+export interface JobTreasuryTippedOccupationCodesItem {
+  /** One of the valid TTOC code strings (e.g., "101"). Null on a future entry means the code is scheduled to be cleared on that date. */
+  code?: string | null | undefined;
+  /** The date this code takes effect, in ISO 8601 format (YYYY-MM-DD). */
+  effective_date?: string | undefined;
+}
+/** The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an effective_date. The first entry is in effect today only if its effective_date is today or earlier. Every other entry is scheduled to take effect on its future effective_date. The list is empty when the job has no current or scheduled code. */
+export type JobTreasuryTippedOccupationCodesList = Array<JobTreasuryTippedOccupationCodesItem>;
 /** The representation of a job in Gusto. */
 export interface Job {
   /** The compensation history for this job, including pay rate, payment unit, FLSA status, and effective dates. This is sensitive pay information and requires the `compensations:read` scope. */
   compensations?: JobCompensationsList | undefined;
-  /** The UUID of the current active compensation record for this job. Requires the `compensations:read` scope. */
-  current_compensation_uuid?: string | undefined;
+  /** The UUID of the current active compensation record for this job. Null when the job has no current compensation. Requires the `compensations:read` scope. */
+  current_compensation_uuid?: string | null | undefined;
   /** The UUID of the employee to which the job belongs. */
   employee_uuid?: string | undefined;
   /** The date when the employee was hired or rehired for the job. */
@@ -3091,14 +3099,16 @@ export interface Job {
   payment_unit?: string | null | undefined;
   /** Whether this is the employee's primary job. The value will be set to true unless an existing job exists for the employee. */
   primary?: boolean | undefined;
-  /** The employee's pay rate for this job (e.g., hourly wage or annual salary). This is sensitive compensation data and requires the `compensations:read` scope. */
-  rate?: string | undefined;
+  /** The employee's pay rate for this job (e.g., hourly wage or annual salary). Null when the job has no current compensation. This is sensitive compensation data and requires the `compensations:read` scope. */
+  rate?: string | null | undefined;
   /** The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more. */
   state_wc_class_code?: string | null | undefined;
   /** Whether this job is eligible for workers' compensation coverage in the state of Washington (WA). */
   state_wc_covered?: boolean | null | undefined;
   /** The title for the job. */
   title?: string | null | undefined;
+  /** The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an effective_date. The first entry is in effect today only if its effective_date is today or earlier. Every other entry is scheduled to take effect on its future effective_date. The list is empty when the job has no current or scheduled code. */
+  treasury_tipped_occupation_codes?: JobTreasuryTippedOccupationCodesList | undefined;
   /** Whether the employee owns at least 2% of the company. */
   two_percent_shareholder?: boolean | undefined;
   /** The UUID of the job. */
@@ -10552,6 +10562,15 @@ export interface PutHomeAddressRequest {
   street_2?: string | null | undefined;
   zip?: string | undefined;
 }
+export interface PutJobRequestTreasuryTippedOccupationCodesItem {
+  /** One of the 71 valid codes returned by GET /v1/companies/{company_id}/treasury_tipped_occupation_codes. Pass null to clear the code on the effective date. */
+  code: string | null;
+  /** The ISO 8601 date on which the entry takes effect. Dates before 2026-01-01 are stored as 2026-01-01, and each stored date must be unique in the list. Required when the list has more than one entry. With a single entry, it is optional -- if omitted or null, the server uses today when the job already has a TTOC, and otherwise the current job title's start date (no earlier than 2026-01-01). */
+  effective_date?: string | null | undefined;
+}
+/** U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422 (dates before 2026-01-01 count as 2026-01-01). */
+export type PutJobRequestTreasuryTippedOccupationCodesList =
+  Array<PutJobRequestTreasuryTippedOccupationCodesItem>;
 export interface PutJobRequest {
   /** The UUID of the job */
   job_id: string;
@@ -10567,6 +10586,8 @@ export interface PutJobRequest {
   title?: string | null | undefined;
   /** Whether the employee owns at least 2% of the company. */
   two_percent_shareholder?: boolean | undefined;
+  /** U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422 (dates before 2026-01-01 count as 2026-01-01). */
+  treasury_tipped_occupation_codes?: PutJobRequestTreasuryTippedOccupationCodesList | undefined;
 }
 export interface PutLocationRequest {
   /** The UUID of the location */
@@ -12169,7 +12190,7 @@ export const createEmployeeJob: API.OperationMethod<
   GustoOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11008, __c344, 0) as any as S.Schema<CreateEmployeeJobRequest>,
-  output: __S(11104, __c347, 0) as any as S.Schema<Job>,
+  output: __S(11106, __c347, 2) as any as S.Schema<Job>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: GustoServiceErrors,
   protocol: GustoProtocol,
@@ -15000,7 +15021,7 @@ export type GetJobError = NotFound | GustoOpError;
 export const getJob: API.OperationMethod<GetJobRequest, Job, GetJobError, GustoOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(5024, __c157, 0) as any as S.Schema<GetJobRequest>,
-    output: __S(11104, __c347, 0) as any as S.Schema<Job>,
+    output: __S(11106, __c347, 2) as any as S.Schema<Job>,
     errors: [NotFound],
     serviceErrors: GustoServiceErrors,
     protocol: GustoProtocol,
@@ -16926,8 +16947,8 @@ export type PutJobError = NotFound | UnprocessableEntity | GustoOpError;
 /** Update a job Update a job. scope: `jobs:write` */
 export const putJob: API.OperationMethod<PutJobRequest, Job, PutJobError, GustoOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(9248, __c289, 0) as any as S.Schema<PutJobRequest>,
-    output: __S(11104, __c347, 0) as any as S.Schema<Job>,
+    input: __S(9250, __c289, 2) as any as S.Schema<PutJobRequest>,
+    output: __S(11106, __c347, 2) as any as S.Schema<Job>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: GustoServiceErrors,
     protocol: GustoProtocol,
@@ -18535,7 +18556,7 @@ function __c29(j: number): any {
 function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11104, __c347, 0));
+      return S.Array(__S(11106, __c347, 2));
   }
 }
 function __c31(j: number): any {
@@ -25133,6 +25154,15 @@ function __c289(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.NullOr(S.String),
+          effective_date: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PutJobRequestTreasuryTippedOccupationCodesItem" });
+    case 1:
+      return S.Array(__S(9248, __c289, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           job_id: S.String.pipe(T.Label()),
           version: S.String,
           hire_date: S.optional(S.String),
@@ -25140,6 +25170,7 @@ function __c289(j: number): any {
           state_wc_covered: S.optional(S.NullOr(S.Boolean)),
           title: S.optional(S.NullOr(S.String)),
           two_percent_shareholder: S.optional(S.Boolean),
+          treasury_tipped_occupation_codes: S.optional(__S(9249, __c289, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/jobs/{job_id}", code: 200 })),
       ).annotate({ identifier: "PutJobRequest" });
   }
@@ -26409,7 +26440,7 @@ function __c345(j: number): any {
           minimum_wages: S.optional(__S(11041, __c345, 1)),
           payment_unit: S.optional(S.String),
           rate: S.optional(S.String),
-          title: S.optional(S.String),
+          title: S.optional(S.NullOr(S.String)),
           uuid: S.String,
           version: S.optional(S.String),
         }),
@@ -26427,18 +26458,28 @@ function __c347(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          effective_date: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JobTreasuryTippedOccupationCodesItem" });
+    case 1:
+      return S.Array(__S(11104, __c347, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           compensations: S.optional(__S(11072, __c346, 0)),
-          current_compensation_uuid: S.optional(S.String),
+          current_compensation_uuid: S.optional(S.NullOr(S.String)),
           employee_uuid: S.optional(S.String),
           hire_date: S.optional(S.String),
           location: S.optional(__S(2816, __c88, 0)),
           location_uuid: S.optional(S.String),
           payment_unit: S.optional(S.NullOr(S.String)),
           primary: S.optional(S.Boolean),
-          rate: S.optional(S.String),
+          rate: S.optional(S.NullOr(S.String)),
           state_wc_class_code: S.optional(S.NullOr(S.String)),
           state_wc_covered: S.optional(S.NullOr(S.Boolean)),
           title: S.optional(S.NullOr(S.String)),
+          treasury_tipped_occupation_codes: S.optional(__S(11105, __c347, 1)),
           two_percent_shareholder: S.optional(S.Boolean),
           uuid: S.String,
           version: S.optional(S.String),

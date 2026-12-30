@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -108,6 +108,17 @@ export interface CreateMessageRequestAttachmentsItem {
 }
 /** Files to attach to the message. */
 export type CreateMessageRequestAttachmentsList = Array<CreateMessageRequestAttachmentsItem>;
+/** Always `handwritten_card`. */
+export type CreateMessageRequestExternalMessageObject = "handwritten_card";
+/** Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`. */
+export interface CreateMessageRequestExternalMessage {
+  /** The design for the front of the card: a product ID from `GET /products?account_id=biz_bCrnmdXBrGX4vB`, prefixed `prod_`. */
+  design_id: string;
+  /** The address to mail the card to, from `GET /mailing_addresses?member_id=`, prefixed `ma_`. */
+  mailing_address_id: string;
+  /** Always `handwritten_card`. */
+  object: CreateMessageRequestExternalMessageObject | (string & {});
+}
 export interface CreateMessageRequestGifsItem {
   /** Height of `original_url`, in pixels. */
   height: number;
@@ -145,12 +156,14 @@ export interface CreateMessageRequest {
   attachments?: CreateMessageRequestAttachmentsList | undefined;
   /** Generate previews for URLs in content. Mutually exclusive with link_previews. */
   auto_detect_links?: boolean | undefined;
-  /** Public channel ID, or an experience ID for experience chat. */
+  /** Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream. */
   channel_id: string;
   /** Markdown content. May be empty when the message contains media or a poll. */
   content: string;
-  /** Also send this message as an email from this email address. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`. */
+  /** Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`. */
   email_address?: string | undefined;
+  /** Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`. */
+  external_message?: CreateMessageRequestExternalMessage | undefined;
   /** Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them. */
   gifs?: CreateMessageRequestGifsList | undefined;
   /** Optional, for clients that show a message before the server confirms it. Use `post_` followed by 22 Base58 characters. Omit to generate an ID. Reuse the same ID and `Idempotency-Key` when retrying a send. */
@@ -318,6 +331,24 @@ export interface ExternalMessageEmail {
   /** The address of the recipient this message is for. */
   to_address: string | null;
 }
+/** Always `handwritten_card`. */
+export type ExternalMessageHandwrittenCardObject = "handwritten_card";
+/** Status of the card. A `canceled` card is refunded and never mailed. */
+export type ExternalMessageHandwrittenCardStatus = "processing" | "mailed" | "canceled";
+export interface ExternalMessageHandwrittenCard {
+  /** ID of the payment for the card, prefixed `pay_`. */
+  id: string;
+  /** When the card was mailed, as an ISO 8601 timestamp. `null` until then. */
+  mailed_at: string | null;
+  /** ID of the address the card is mailed to, prefixed `ma_`. */
+  mailing_address_id: string;
+  /** Always `handwritten_card`. */
+  object: ExternalMessageHandwrittenCardObject;
+  /** Status of the card. A `canceled` card is refunded and never mailed. */
+  status: ExternalMessageHandwrittenCardStatus;
+}
+/** The message outside chat that this message was sent or received as. `object` says which kind it is. */
+export type ExternalMessage = ExternalMessageEmail | ExternalMessageHandwrittenCard;
 export interface Gif {
   /** Height of `original_url`, in pixels. */
   height: number;
@@ -385,7 +416,7 @@ export type ChatMessageReactionCountsList = Array<MessageReactionCount>;
 export interface ChatMessage {
   attachments: ChatMessageAttachmentsList;
   author: UserSummary | null;
-  /** `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages. */
+  /** `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels. */
   author_is_team_member: boolean;
   author_user_id: string | null;
   /** The automation that sent this message. `null` for a message no automation sent, a deleted message, or a caller without `automation:read` on the automation's account. */
@@ -401,7 +432,7 @@ export interface ChatMessage {
   edited: boolean;
   embeds: ChatMessageEmbedsList;
   /** The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message. */
-  external_message: ExternalMessageEmail | null;
+  external_message: ExternalMessage | null;
   gifs: ChatMessageGifsList;
   /** Message ID, prefixed `post_`. Matches the `id` sent on create, when one was sent. */
   id: string;
@@ -422,7 +453,7 @@ export interface ChatMessage {
   replying_to_user_id: string | null;
   /** Last message change as an ISO 8601 timestamp. */
   updated_at: string;
-  /** Experience view count. `null` for DM-backed channels. */
+  /** Experience view count. `null` for private, support, and livestream channels. */
   view_count: number | null;
 }
 export interface DeleteMessageRequest {
@@ -474,7 +505,7 @@ export interface ListMessageReactionsResponse {
 export type ListMessagesRequestOrder = "created_at" | "updated_at";
 export type ListMessagesRequestDirection = "asc" | "desc";
 export interface ListMessagesRequest {
-  /** Filter by public channel ID. An experience ID is also accepted for experience chat. */
+  /** Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream. */
   channel_id: string;
   /** Return replies to this message. */
   replying_to_message_id?: string | undefined;
@@ -643,15 +674,15 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateMessageError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Send Message Sends a Markdown message as the authenticated user or app agent. Channel access, posting restrictions, moderation, and delivery follow the existing chat services. Use Idempotency-Key to safely retry a send. The response and realtime message use the same message ID. Custom author presentation and embeds are read-only. With email_address, the message's text is also emailed to the customer of a support chat with that address's account, if they're a member with an email address. The email answers the email behind replying_to_message_id, or else continues the chat's latest email. The message is posted even when it isn't emailed. Files, GIFs and polls stay in the chat and are left out of the email, and a message with no text isn't emailed. Sending needs member:email:read, and the address's owner or, for a shared address, email:read and email:send. */
+/** Send Message Sends a Markdown message as the authenticated user or app agent. Channel access, posting restrictions, moderation, and delivery follow the existing chat services. Use Idempotency-Key to safely retry a send. The response and realtime message use the same message ID. Custom author presentation and embeds are read-only. With email_address, the message's text is emailed to the customer of a support chat with that address's account. The customer must be a member with an email address. The customer does not see an emailed message in the chat. The email answers the email behind replying_to_message_id, or else continues the chat's latest email. The message is posted even when it isn't emailed. Files, GIFs and polls stay in the chat and are left out of the email, and a message with no text isn't emailed. Sending needs member:email:read, and the address's owner or, for a shared address, email:read and email:send. */
 export const createMessage: API.OperationMethod<
   CreateMessageRequest,
   ChatMessage,
   CreateMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(227, __c7, 3) as any as S.Schema<CreateMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  input: __S(228, __c7, 4) as any as S.Schema<CreateMessageRequest>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -687,7 +718,7 @@ export const getMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -765,7 +796,7 @@ export const pinMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<PinMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -783,7 +814,7 @@ export const reactToMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<ReactToMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -831,7 +862,7 @@ export const unpinMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<UnpinMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -849,7 +880,7 @@ export const unreactToMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<UnreactToMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -867,7 +898,7 @@ export const updateMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<UpdateMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -885,7 +916,7 @@ export const voteOnMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<VoteOnMessageRequest>,
-  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
+  output: __S(343, __c10, 23) as any as S.Schema<ChatMessage>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -940,7 +971,7 @@ function __c2(j: number): any {
           experience_id: S.optional(S.String.pipe(T.Query())),
           channel_id: S.optional(S.String.pipe(T.Query())),
           author_user_id: S.optional(S.String.pipe(T.Query())),
-          mentioned_user_ids: S.optional(__S(338, __c10, 18).pipe(T.Query())),
+          mentioned_user_ids: S.optional(__S(337, __c10, 17).pipe(T.Query())),
           content_types: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           pinned: S.optional(S.Boolean.pipe(T.Query())),
           message_type: S.optional(S.String.pipe(T.Query())),
@@ -1014,19 +1045,27 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          design_id: S.String,
+          mailing_address_id: S.String,
+          object: S.String,
+        }),
+      ).annotate({ identifier: "CreateMessageRequestExternalMessage" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           text: S.String,
         }),
       ).annotate({ identifier: "CreateMessageRequestPollOptionsItem" });
-    case 1:
-      return S.Array(__S(224, __c7, 0));
     case 2:
+      return S.Array(__S(225, __c7, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          options: __S(225, __c7, 1),
+          options: __S(226, __c7, 2),
         }),
       ).annotate({ identifier: "CreateMessageRequestPoll" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           attachments: S.optional(__S(257, __c8, 1)),
@@ -1034,10 +1073,11 @@ function __c7(j: number): any {
           channel_id: S.String,
           content: S.String,
           email_address: S.optional(S.String),
+          external_message: S.optional(__S(224, __c7, 0)),
           gifs: S.optional(__S(321, __c10, 1)),
           id: S.optional(S.String),
           link_previews: S.optional(__S(258, __c8, 2)),
-          poll: S.optional(__S(226, __c7, 2)),
+          poll: S.optional(__S(227, __c7, 3)),
           replying_to_message_id: S.optional(S.String),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -1200,41 +1240,28 @@ function __c10(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          clicked_at: S.NullOr(S.String),
-          from_address: S.NullOr(S.String),
-          id: S.String,
-          object: S.String,
-          opened_at: S.NullOr(S.String),
-          status: S.String,
-          subject: S.NullOr(S.String),
-          to_address: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ExternalMessageEmail" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
           description: S.NullOr(S.String),
           icon_url: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "MessageLinkFooter" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
           favicon_url: S.NullOr(S.String),
-          footer: S.NullOr(__S(335, __c10, 15)),
+          footer: S.NullOr(__S(334, __c10, 14)),
           image_url: S.NullOr(S.String),
           processing: S.Boolean,
           title: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "MessageLinkPreview" });
+    case 16:
+      return S.Array(__S(335, __c10, 15));
     case 17:
-      return S.Array(__S(336, __c10, 16));
-    case 18:
       return S.Array(S.String);
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1243,15 +1270,15 @@ function __c10(j: number): any {
           voted: S.Boolean,
         }),
       ).annotate({ identifier: "ChatMessagePollOption" });
+    case 19:
+      return S.Array(__S(338, __c10, 18));
     case 20:
-      return S.Array(__S(339, __c10, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
-          options: __S(340, __c10, 20),
+          options: __S(339, __c10, 19),
         }),
       ).annotate({ identifier: "ChatMessagePoll" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
@@ -1261,9 +1288,9 @@ function __c10(j: number): any {
           value: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MessageReactionCount" });
+    case 22:
+      return S.Array(__S(341, __c10, 21));
     case 23:
-      return S.Array(__S(342, __c10, 22));
-    case 24:
       return S.suspend(() =>
         S.Struct({
           attachments: __S(325, __c10, 5),
@@ -1278,18 +1305,18 @@ function __c10(j: number): any {
           deleted_at: S.NullOr(S.String),
           edited: S.Boolean,
           embeds: __S(333, __c10, 13),
-          external_message: S.NullOr(__S(334, __c10, 14)),
+          external_message: S.NullOr(S.Unknown),
           gifs: __S(321, __c10, 1),
           id: S.String,
-          link_previews: __S(337, __c10, 17),
-          mentioned_user_ids: __S(338, __c10, 18),
+          link_previews: __S(336, __c10, 16),
+          mentioned_user_ids: __S(337, __c10, 17),
           message_type: S.String,
           pinned: S.Boolean,
           plain_content: S.NullOr(S.String),
-          poll: S.NullOr(__S(341, __c10, 21)),
-          reaction_counts: __S(343, __c10, 23),
+          poll: S.NullOr(__S(340, __c10, 20)),
+          reaction_counts: __S(342, __c10, 22),
           reply_count: S.Number,
-          replying_to_message: S.optional(S.NullOr(__S(344, __c10, 24))),
+          replying_to_message: S.optional(S.NullOr(__S(343, __c10, 23))),
           replying_to_message_id: S.NullOr(S.String),
           replying_to_user_id: S.NullOr(S.String),
           updated_at: S.String,
@@ -1397,7 +1424,7 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(344, __c10, 24));
+      return S.Array(__S(343, __c10, 23));
     case 1:
       return S.suspend(() =>
         S.Struct({

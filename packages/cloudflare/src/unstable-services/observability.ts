@@ -307,6 +307,13 @@ export interface IssueAutomation {
 export interface CreateIssueAutomationResponse {
   automation: IssueAutomation;
 }
+export interface DeleteConfigDatasetRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+}
+export type DeleteConfigDatasetResponse = unknown | null;
 export interface DeleteIssueAutomationRequest {
   /** Your Cloudflare account ID. */
   accountId: string;
@@ -383,6 +390,8 @@ export type GetAgentTraceResponseAgents = Array<string>;
 /** Sorted distinct gen_ai.conversation.id values of authorized Agent invocations in the Trace within the effective window. Empty when none are recorded. */
 export type GetAgentTraceResponseConversationIds = Array<string>;
 export interface GetAgentTraceResponse {
+  /** Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data. */
+  cachedInputTokens?: number | null | undefined;
   /** Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. */
   errorCount: number;
   /** Error messages encountered during the trace, if any. */
@@ -625,6 +634,14 @@ export interface TelemetryEventWorkersCpuTimeMs {
 }
 /** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. */
 export type TelemetryEventWorkers = TelemetryEventWorkersObject | TelemetryEventWorkersCpuTimeMs;
+export interface SpanLink {
+  /** Span ID of the linked span. */
+  spanId: string;
+  /** Trace ID of the linked span. */
+  traceId: string;
+}
+/** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. */
+export type TelemetryEventLinks = Array<SpanLink>;
 export type TelemetryEventSourceMap = { [key: string]: unknown | undefined };
 /** Raw log payload. May be a string or a structured object depending on how the log was emitted. */
 export type TelemetryEventSource = string | TelemetryEventSourceMap;
@@ -638,6 +655,8 @@ export interface TelemetryEvent {
   workers?: TelemetryEventWorkers | null | undefined;
   /** The dataset this event belongs to (e.g. cloudflare-workers). */
   dataset: string;
+  /** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. */
+  links?: TelemetryEventLinks | null | undefined;
   /** Raw log payload. May be a string or a structured object depending on how the log was emitted. */
   source: TelemetryEventSource;
   /** Event timestamp as a Unix epoch in milliseconds. */
@@ -648,6 +667,280 @@ export interface GetAgentTraceEventsResponse {
   result: GetAgentTraceEventsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface GetConfigRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+}
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export interface GetConfigResponseDatasetConfig {
+  /** workers-logs: whether each invocation gets a log with its request and response details. */
+  invocationLogs?: boolean | null | undefined;
+  /** workers-logs, workers-traces: whether URL query strings are removed before they're stored. */
+  redactQueryString?: boolean | null | undefined;
+}
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export type GetConfigResponseDatasetOverrideConfig = GetConfigResponseDatasetConfig;
+/** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+export type GetConfigResponseDatasetOverrideMatchResources = Array<string>;
+/** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+export type GetConfigResponseDatasetOverrideMatchTags = { [key: string]: string | undefined };
+/** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+export interface GetConfigResponseDatasetOverrideMatch {
+  /** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+  resources?: GetConfigResponseDatasetOverrideMatchResources | null | undefined;
+  /** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+  tags?: GetConfigResponseDatasetOverrideMatchTags | null | undefined;
+}
+/** Send the data to Cloudflare. */
+export type GetConfigResponseDatasetOverrideSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface GetConfigResponseDatasetOverrideSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: GetConfigResponseDatasetOverrideSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type GetConfigResponseDatasetOverrideSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface GetConfigResponseDatasetOverrideSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: GetConfigResponseDatasetOverrideSendToItemDestinationType;
+}
+export type GetConfigResponseDatasetOverrideSendToItem =
+  | GetConfigResponseDatasetOverrideSendToItemCloudflare
+  | GetConfigResponseDatasetOverrideSendToItemDestination;
+/** Where these resources' data goes instead of the dataset's list. */
+export type GetConfigResponseDatasetOverrideSendTo =
+  Array<GetConfigResponseDatasetOverrideSendToItem>;
+/** Per-resource changes on top of the dataset settings. Unset fields inherit. */
+export interface GetConfigResponseDatasetOverride {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: GetConfigResponseDatasetConfig | null | undefined;
+  /** Whether these resources' data is collected, instead of the dataset's setting. */
+  enabled?: boolean | null | undefined;
+  /** Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate. */
+  headSamplingRate?: number | null | undefined;
+  /** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+  match: GetConfigResponseDatasetOverrideMatch;
+  /** Where these resources' data goes instead of the dataset's list. */
+  sendTo?: GetConfigResponseDatasetOverrideSendTo | null | undefined;
+}
+/** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+export type GetConfigResponseDatasetOverrides = Array<GetConfigResponseDatasetOverride>;
+/** Send the data to Cloudflare. */
+export type GetConfigResponseDatasetSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface GetConfigResponseDatasetSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: GetConfigResponseDatasetSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type GetConfigResponseDatasetSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface GetConfigResponseDatasetSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: GetConfigResponseDatasetSendToItemDestinationType;
+}
+export type GetConfigResponseDatasetSendToItem =
+  | GetConfigResponseDatasetSendToItemCloudflare
+  | GetConfigResponseDatasetSendToItemDestination;
+/** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+export type GetConfigResponseDatasetSendTo = Array<GetConfigResponseDatasetSendToItem>;
+export interface GetConfigResponseDataset {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: GetConfigResponseDatasetConfig | null | undefined;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+  /** Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on. */
+  enabled: boolean;
+  /** Ratio of events kept, from 0 to 1. Defaults to 1. */
+  headSamplingRate?: number | null | undefined;
+  /** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+  overrides?: GetConfigResponseDatasetOverrides | null | undefined;
+  /** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+  sendTo: GetConfigResponseDatasetSendTo;
+}
+/** Every configured dataset. Datasets left out are off. */
+export type GetConfigResponseDatasets = Array<GetConfigResponseDataset>;
+export interface GetConfigResponse {
+  /** Every configured dataset. Datasets left out are off. */
+  datasets: GetConfigResponseDatasets;
+}
+export interface GetConfigDatasetRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+}
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export type GetConfigDatasetResponseConfig = GetConfigResponseDatasetConfig;
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export type GetConfigDatasetResponseOverrideConfig = GetConfigResponseDatasetConfig;
+/** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+export type GetConfigDatasetResponseOverrideMatchResources = Array<string>;
+/** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+export type GetConfigDatasetResponseOverrideMatchTags = { [key: string]: string | undefined };
+/** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+export interface GetConfigDatasetResponseOverrideMatch {
+  /** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+  resources?: GetConfigDatasetResponseOverrideMatchResources | null | undefined;
+  /** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+  tags?: GetConfigDatasetResponseOverrideMatchTags | null | undefined;
+}
+/** Send the data to Cloudflare. */
+export type GetConfigDatasetResponseOverrideSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface GetConfigDatasetResponseOverrideSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: GetConfigDatasetResponseOverrideSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type GetConfigDatasetResponseOverrideSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface GetConfigDatasetResponseOverrideSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: GetConfigDatasetResponseOverrideSendToItemDestinationType;
+}
+export type GetConfigDatasetResponseOverrideSendToItem =
+  | GetConfigDatasetResponseOverrideSendToItemCloudflare
+  | GetConfigDatasetResponseOverrideSendToItemDestination;
+/** Where these resources' data goes instead of the dataset's list. */
+export type GetConfigDatasetResponseOverrideSendTo =
+  Array<GetConfigDatasetResponseOverrideSendToItem>;
+/** Per-resource changes on top of the dataset settings. Unset fields inherit. */
+export interface GetConfigDatasetResponseOverride {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: GetConfigResponseDatasetConfig | null | undefined;
+  /** Whether these resources' data is collected, instead of the dataset's setting. */
+  enabled?: boolean | null | undefined;
+  /** Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate. */
+  headSamplingRate?: number | null | undefined;
+  /** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+  match: GetConfigDatasetResponseOverrideMatch;
+  /** Where these resources' data goes instead of the dataset's list. */
+  sendTo?: GetConfigDatasetResponseOverrideSendTo | null | undefined;
+}
+/** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+export type GetConfigDatasetResponseOverrides = Array<GetConfigDatasetResponseOverride>;
+/** Send the data to Cloudflare. */
+export type GetConfigDatasetResponseSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface GetConfigDatasetResponseSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: GetConfigDatasetResponseSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type GetConfigDatasetResponseSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface GetConfigDatasetResponseSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: GetConfigDatasetResponseSendToItemDestinationType;
+}
+export type GetConfigDatasetResponseSendToItem =
+  | GetConfigDatasetResponseSendToItemCloudflare
+  | GetConfigDatasetResponseSendToItemDestination;
+/** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+export type GetConfigDatasetResponseSendTo = Array<GetConfigDatasetResponseSendToItem>;
+export interface GetConfigDatasetResponse {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: GetConfigResponseDatasetConfig | null | undefined;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+  /** Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on. */
+  enabled: boolean;
+  /** Ratio of events kept, from 0 to 1. Defaults to 1. */
+  headSamplingRate?: number | null | undefined;
+  /** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+  overrides?: GetConfigDatasetResponseOverrides | null | undefined;
+  /** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+  sendTo: GetConfigDatasetResponseSendTo;
+}
+export type GetConfigEffectiveRequestTagList = Array<string>;
+/** The resource's tags as "key:value", repeated for each tag, up to 10. Without them, tag overrides don't match. */
+export type GetConfigEffectiveRequestTag = string | GetConfigEffectiveRequestTagList;
+export interface GetConfigEffectiveRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+  /** The resource name, such as a bucket, gateway or Worker name. */
+  resource: string;
+  /** The resource's tags as "key:value", repeated for each tag, up to 10. Without them, tag overrides don't match. */
+  tag?: GetConfigEffectiveRequestTag | undefined;
+}
+/** The value that applies to this resource. */
+export type GetConfigEffectiveResponseConfigValue = GetConfigResponseDatasetConfig;
+/** Dataset-specific config that applies to this resource. */
+export interface GetConfigEffectiveResponseConfig {
+  /** "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched. */
+  source: string;
+  /** The value that applies to this resource. */
+  value: GetConfigResponseDatasetConfig;
+}
+/** Whether this resource's data is collected. */
+export interface GetConfigEffectiveResponseEnabled {
+  /** "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched. */
+  source: string;
+  /** The value that applies to this resource. */
+  value: boolean;
+}
+/** Ratio of this resource's events kept, from 0 to 1. */
+export interface GetConfigEffectiveResponseHeadSamplingRate {
+  /** "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched. */
+  source: string;
+  /** The value that applies to this resource. */
+  value: number;
+}
+/** Send the data to Cloudflare. */
+export type GetConfigEffectiveResponseSendToValueItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface GetConfigEffectiveResponseSendToValueItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: GetConfigEffectiveResponseSendToValueItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type GetConfigEffectiveResponseSendToValueItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface GetConfigEffectiveResponseSendToValueItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: GetConfigEffectiveResponseSendToValueItemDestinationType;
+}
+export type GetConfigEffectiveResponseSendToValueItem =
+  | GetConfigEffectiveResponseSendToValueItemCloudflare
+  | GetConfigEffectiveResponseSendToValueItemDestination;
+/** The value that applies to this resource. */
+export type GetConfigEffectiveResponseSendToValue =
+  Array<GetConfigEffectiveResponseSendToValueItem>;
+/** Where this resource's data goes while it's collected. */
+export interface GetConfigEffectiveResponseSendTo {
+  /** "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched. */
+  source: string;
+  /** The value that applies to this resource. */
+  value: GetConfigEffectiveResponseSendToValue;
+}
+export interface GetConfigEffectiveResponse {
+  /** Dataset-specific config that applies to this resource. */
+  config: GetConfigEffectiveResponseConfig;
+  /** The dataset this config is for. */
+  dataset: string;
+  /** Whether this resource's data is collected. */
+  enabled: GetConfigEffectiveResponseEnabled;
+  /** Ratio of this resource's events kept, from 0 to 1. */
+  headSamplingRate: GetConfigEffectiveResponseHeadSamplingRate;
+  /** The resource the config was resolved for. */
+  resource: string;
+  /** Where this resource's data goes while it's collected. */
+  sendTo: GetConfigEffectiveResponseSendTo;
 }
 export interface GetIssueRequest {
   /** Your Cloudflare account ID. */
@@ -924,6 +1217,40 @@ export interface GroupIssueResponse {
   type?: string | null | undefined;
   updated: number;
 }
+export interface ListAgentSessionsRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+  /** Only include work in which an Agent of this Worker service took part. */
+  service?: string | undefined;
+  /** Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent. */
+  agent?: string | undefined;
+  /** Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from. */
+  from?: number | undefined;
+  /** End of the search window, as Unix epoch milliseconds. Defaults to now. */
+  to?: number | undefined;
+  /** Maximum items to return per page. Defaults to 20. */
+  perPage?: number | undefined;
+  /** Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to. */
+  cursor?: string | undefined;
+}
+export interface AgentSession {
+  /** OpenTelemetry gen_ai.conversation.id value that identifies the session within the account. */
+  conversationId: string;
+  /** End of the latest observed agent invocation in the session, as Unix epoch milliseconds. Sessions are ordered by this value. */
+  lastActiveMs: number;
+  /** Elapsed time from sessionStartMs to lastActiveMs, in milliseconds. */
+  sessionDurationMs: number;
+  /** Start of the earliest observed agent invocation in the session, as Unix epoch milliseconds. */
+  sessionStartMs: number;
+  /** Distinct traces with an agent invocation in the session during the requested window. */
+  traceCount: number;
+}
+export type ListAgentSessionsResponseResult = Array<AgentSession>;
+export interface ListAgentSessionsResponse {
+  result: ListAgentSessionsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListAgentTracesRequest {
   /** Your Cloudflare account ID. */
   accountId: string;
@@ -931,6 +1258,8 @@ export interface ListAgentTracesRequest {
   service?: string | undefined;
   /** Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent. */
   agent?: string | undefined;
+  /** Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace. */
+  conversationId?: string | undefined;
   /** Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from. */
   from?: number | undefined;
   /** End of the search window, as Unix epoch milliseconds. Defaults to now. */
@@ -953,6 +1282,8 @@ export type AgentTraceSummaryAgents = Array<string>;
 /** Sorted distinct gen_ai.conversation.id values of authorized Agent invocations in the Trace within the effective window. Empty when none are recorded. */
 export type AgentTraceSummaryConversationIds = Array<string>;
 export interface AgentTraceSummary {
+  /** Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data. */
+  cachedInputTokens?: number | null | undefined;
   /** Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. */
   errorCount: number;
   /** Error messages encountered during the trace, if any. */
@@ -1003,6 +1334,41 @@ export interface ListAgentTracesResponse {
   result: ListAgentTracesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListDatasetsRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+}
+/** Config producers use when nothing is set. */
+export type ListDatasetsResponseDatasetConfigDefaults = GetConfigResponseDatasetConfig;
+/** Destinations must use this dataset to receive a copy. Null means the dataset can't be exported. */
+export type ListDatasetsResponseDatasetDestinationDataset =
+  | "opentelemetry-logs"
+  | "opentelemetry-traces";
+/** The Resource Tagging resource type the dataset's resources are tagged as. */
+export type ListDatasetsResponseDatasetTagsResourceType = "r2_bucket";
+/** Set when overrides can match the dataset's resources by their tags. */
+export interface ListDatasetsResponseDatasetTags {
+  /** The Resource Tagging resource type the dataset's resources are tagged as. */
+  resourceType: ListDatasetsResponseDatasetTagsResourceType;
+}
+export interface ListDatasetsResponseDataset {
+  /** Config producers use when nothing is set. */
+  configDefaults: GetConfigResponseDatasetConfig;
+  /** What data the dataset holds. */
+  description: string;
+  /** Destinations must use this dataset to receive a copy. Null means the dataset can't be exported. */
+  destinationDataset: ListDatasetsResponseDatasetDestinationDataset | null;
+  /** The dataset name to use in config routes. */
+  name: string;
+  /** Set when overrides can match the dataset's resources by their tags. */
+  tags?: ListDatasetsResponseDatasetTags | null | undefined;
+}
+/** Every dataset the account can configure. */
+export type ListDatasetsResponseDatasets = Array<ListDatasetsResponseDataset>;
+export interface ListDatasetsResponse {
+  /** Every dataset the account can configure. */
+  datasets: ListDatasetsResponseDatasets;
 }
 export interface ListIssueAutomationsRequest {
   /** Your Cloudflare account ID. */
@@ -1156,6 +1522,187 @@ export interface UngroupIssueRequest {
 export interface UngroupIssueResponse {
   deleted: boolean;
 }
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export interface UpdateConfigDatasetRequestConfig {
+  /** workers-logs: whether each invocation gets a log with its request and response details. */
+  invocationLogs?: boolean | undefined;
+  /** workers-logs, workers-traces: whether URL query strings are removed before they're stored. */
+  redactQueryString?: boolean | undefined;
+}
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export type UpdateConfigDatasetRequestOverrideConfig = UpdateConfigDatasetRequestConfig;
+/** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+export type UpdateConfigDatasetRequestOverrideMatchResources = Array<string>;
+/** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+export type UpdateConfigDatasetRequestOverrideMatchTags = { [key: string]: string | undefined };
+/** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+export interface UpdateConfigDatasetRequestOverrideMatch {
+  /** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+  resources?: UpdateConfigDatasetRequestOverrideMatchResources | undefined;
+  /** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+  tags?: UpdateConfigDatasetRequestOverrideMatchTags | undefined;
+}
+/** Send the data to Cloudflare. */
+export type UpdateConfigDatasetRequestOverrideSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface UpdateConfigDatasetRequestOverrideSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: UpdateConfigDatasetRequestOverrideSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type UpdateConfigDatasetRequestOverrideSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface UpdateConfigDatasetRequestOverrideSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: UpdateConfigDatasetRequestOverrideSendToItemDestinationType;
+}
+export type UpdateConfigDatasetRequestOverrideSendToItem =
+  | UpdateConfigDatasetRequestOverrideSendToItemCloudflare
+  | UpdateConfigDatasetRequestOverrideSendToItemDestination;
+/** Where these resources' data goes instead of the dataset's list. */
+export type UpdateConfigDatasetRequestOverrideSendTo =
+  Array<UpdateConfigDatasetRequestOverrideSendToItem>;
+/** Per-resource changes on top of the dataset settings. Unset fields inherit. */
+export interface UpdateConfigDatasetRequestOverride {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: UpdateConfigDatasetRequestConfig | undefined;
+  /** Whether these resources' data is collected, instead of the dataset's setting. */
+  enabled?: boolean | undefined;
+  /** Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate. */
+  headSamplingRate?: number | undefined;
+  /** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+  match: UpdateConfigDatasetRequestOverrideMatch;
+  /** Where these resources' data goes instead of the dataset's list. */
+  sendTo?: UpdateConfigDatasetRequestOverrideSendTo | undefined;
+}
+/** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+export type UpdateConfigDatasetRequestOverrides = Array<UpdateConfigDatasetRequestOverride>;
+/** Send the data to Cloudflare. */
+export type UpdateConfigDatasetRequestSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface UpdateConfigDatasetRequestSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: UpdateConfigDatasetRequestSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type UpdateConfigDatasetRequestSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface UpdateConfigDatasetRequestSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: UpdateConfigDatasetRequestSendToItemDestinationType;
+}
+export type UpdateConfigDatasetRequestSendToItem =
+  | UpdateConfigDatasetRequestSendToItemCloudflare
+  | UpdateConfigDatasetRequestSendToItemDestination;
+/** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+export type UpdateConfigDatasetRequestSendTo = Array<UpdateConfigDatasetRequestSendToItem>;
+export interface UpdateConfigDatasetRequest {
+  /** Your Cloudflare account ID. */
+  accountId: string;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: UpdateConfigDatasetRequestConfig | undefined;
+  /** Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on. */
+  enabled: boolean;
+  /** Ratio of events kept, from 0 to 1. Defaults to 1. */
+  headSamplingRate?: number | undefined;
+  /** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+  overrides?: UpdateConfigDatasetRequestOverrides | undefined;
+  /** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+  sendTo: UpdateConfigDatasetRequestSendTo;
+}
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export type UpdateConfigDatasetResponseConfig = GetConfigResponseDatasetConfig;
+/** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+export type UpdateConfigDatasetResponseOverrideConfig = GetConfigResponseDatasetConfig;
+/** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+export type UpdateConfigDatasetResponseOverrideMatchResources = Array<string>;
+/** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+export type UpdateConfigDatasetResponseOverrideMatchTags = { [key: string]: string | undefined };
+/** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+export interface UpdateConfigDatasetResponseOverrideMatch {
+  /** Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total. */
+  resources?: UpdateConfigDatasetResponseOverrideMatchResources | null | undefined;
+  /** Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`. */
+  tags?: UpdateConfigDatasetResponseOverrideMatchTags | null | undefined;
+}
+/** Send the data to Cloudflare. */
+export type UpdateConfigDatasetResponseOverrideSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface UpdateConfigDatasetResponseOverrideSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: UpdateConfigDatasetResponseOverrideSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type UpdateConfigDatasetResponseOverrideSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface UpdateConfigDatasetResponseOverrideSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: UpdateConfigDatasetResponseOverrideSendToItemDestinationType;
+}
+export type UpdateConfigDatasetResponseOverrideSendToItem =
+  | UpdateConfigDatasetResponseOverrideSendToItemCloudflare
+  | UpdateConfigDatasetResponseOverrideSendToItemDestination;
+/** Where these resources' data goes instead of the dataset's list. */
+export type UpdateConfigDatasetResponseOverrideSendTo =
+  Array<UpdateConfigDatasetResponseOverrideSendToItem>;
+/** Per-resource changes on top of the dataset settings. Unset fields inherit. */
+export interface UpdateConfigDatasetResponseOverride {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: GetConfigResponseDatasetConfig | null | undefined;
+  /** Whether these resources' data is collected, instead of the dataset's setting. */
+  enabled?: boolean | null | undefined;
+  /** Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate. */
+  headSamplingRate?: number | null | undefined;
+  /** Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet. */
+  match: UpdateConfigDatasetResponseOverrideMatch;
+  /** Where these resources' data goes instead of the dataset's list. */
+  sendTo?: UpdateConfigDatasetResponseOverrideSendTo | null | undefined;
+}
+/** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+export type UpdateConfigDatasetResponseOverrides = Array<UpdateConfigDatasetResponseOverride>;
+/** Send the data to Cloudflare. */
+export type UpdateConfigDatasetResponseSendToItemCloudflareType = "cloudflare";
+/** Cloudflare stores the data so you can search, filter and alert on it in the dashboard. */
+export interface UpdateConfigDatasetResponseSendToItemCloudflare {
+  /** Send the data to Cloudflare. */
+  type: UpdateConfigDatasetResponseSendToItemCloudflareType;
+}
+/** Send a copy to a destination. */
+export type UpdateConfigDatasetResponseSendToItemDestinationType = "destination";
+/** A copy goes to one of your destinations. */
+export interface UpdateConfigDatasetResponseSendToItemDestination {
+  /** The destination's slug. It must use the dataset's destination dataset. */
+  name: string;
+  /** Send a copy to a destination. */
+  type: UpdateConfigDatasetResponseSendToItemDestinationType;
+}
+export type UpdateConfigDatasetResponseSendToItem =
+  | UpdateConfigDatasetResponseSendToItemCloudflare
+  | UpdateConfigDatasetResponseSendToItemDestination;
+/** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+export type UpdateConfigDatasetResponseSendTo = Array<UpdateConfigDatasetResponseSendToItem>;
+export interface UpdateConfigDatasetResponse {
+  /** Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults. */
+  config?: GetConfigResponseDatasetConfig | null | undefined;
+  /** The dataset name, as listed by the datasets endpoint. */
+  dataset: string;
+  /** Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on. */
+  enabled: boolean;
+  /** Ratio of events kept, from 0 to 1. Defaults to 1. */
+  headSamplingRate?: number | null | undefined;
+  /** Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited. */
+  overrides?: UpdateConfigDatasetResponseOverrides | null | undefined;
+  /** Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected. */
+  sendTo: UpdateConfigDatasetResponseSendTo;
+}
 export type UpdateIssueRequestStatus = "active" | "resolved" | "ignored";
 export interface UpdateIssueRequest {
   /** Your Cloudflare account ID. */
@@ -1306,8 +1853,8 @@ export const addIssue: API.OperationMethod<
   AddIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<AddIssueRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<AddIssueResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<AddIssueRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<AddIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1327,14 +1874,32 @@ export const createIssueAutomation: API.OperationMethod<
   CreateIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateIssueAutomationRequest>,
-  output: __S(416, __c26, 0) as any as S.Schema<CreateIssueAutomationResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<CreateIssueAutomationRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<CreateIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationInvalid, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIssueAutomation",
+}));
+
+export type DeleteConfigDatasetError = CloudflareOpError;
+/** Delete dataset observability config Remove one dataset's observability config, which turns it off for every resource. */
+export const deleteConfigDataset: API.OperationMethod<
+  DeleteConfigDatasetRequest,
+  DeleteConfigDatasetResponse,
+  DeleteConfigDatasetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteConfigDatasetRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<DeleteConfigDatasetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteConfigDataset",
 }));
 
 export type DeleteIssueAutomationError =
@@ -1348,8 +1913,8 @@ export const deleteIssueAutomation: API.OperationMethod<
   DeleteIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteIssueAutomationRequest>,
-  output: __S(416, __c26, 0) as any as S.Schema<DeleteIssueAutomationResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteIssueAutomationRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1366,8 +1931,8 @@ export const deleteTracingRule: API.OperationMethod<
   DeleteTracingRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteTracingRuleRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<DeleteTracingRuleResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteTracingRuleRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<DeleteTracingRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1384,8 +1949,8 @@ export const deleteTracingSettings: API.OperationMethod<
   DeleteTracingSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DeleteTracingSettingsRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<DeleteTracingSettingsResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteTracingSettingsRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<DeleteTracingSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1402,8 +1967,8 @@ export const getAgentTrace: API.OperationMethod<
   GetAgentTraceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetAgentTraceRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<GetAgentTraceResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetAgentTraceRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<GetAgentTraceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1413,7 +1978,7 @@ export const getAgentTrace: API.OperationMethod<
 }));
 
 export type GetAgentTraceEventsError = CloudflareOpError;
-/** List Agent Trace events Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree. */
+/** List Agent Trace events Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace's summary doesn't count MCP client spans that aren't Agent spans, such as initialize. Trace and span IDs are the same as in the Worker's trace, and a span's parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server's tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree. */
 export const getAgentTraceEvents: API.PaginatedOperationMethod<
   GetAgentTraceEventsRequest,
   GetAgentTraceEventsResponse,
@@ -1422,8 +1987,8 @@ export const getAgentTraceEvents: API.PaginatedOperationMethod<
   TelemetryEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c33, 0) as any as S.Schema<GetAgentTraceEventsRequest>,
-    output: __S(542, __c33, 14) as any as S.Schema<GetAgentTraceEventsResponse>,
+    input: __S(32, __c1, 0) as any as S.Schema<GetAgentTraceEventsRequest>,
+    output: __S(48, __c1, 16) as any as S.Schema<GetAgentTraceEventsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1440,6 +2005,60 @@ export const getAgentTraceEvents: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type GetConfigError = CloudflareOpError;
+/** Get observability config Get every dataset's observability config. */
+export const getConfig: API.OperationMethod<
+  GetConfigRequest,
+  GetConfigResponse,
+  GetConfigError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c2, 0) as any as S.Schema<GetConfigRequest>,
+  output: __S(67, __c2, 3) as any as S.Schema<GetConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetConfig",
+}));
+
+export type GetConfigDatasetError = CloudflareOpError;
+/** Get dataset observability config Get one dataset's observability config. */
+export const getConfigDataset: API.OperationMethod<
+  GetConfigDatasetRequest,
+  GetConfigDatasetResponse,
+  GetConfigDatasetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<GetConfigDatasetRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<GetConfigDatasetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetConfigDataset",
+}));
+
+export type GetConfigEffectiveError = CloudflareOpError;
+/** Get effective observability config Resolve the config that applies to one resource, with where each value came from. */
+export const getConfigEffective: API.OperationMethod<
+  GetConfigEffectiveRequest,
+  GetConfigEffectiveResponse,
+  GetConfigEffectiveError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(289, __c9, 1) as any as S.Schema<GetConfigEffectiveRequest>,
+  output: __S(294, __c9, 6) as any as S.Schema<GetConfigEffectiveResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetConfigEffective",
+}));
+
 export type GetIssueError = CloudflareOpError;
 /** Get an issue Retrieve an issue. */
 export const getIssue: API.OperationMethod<
@@ -1448,8 +2067,8 @@ export const getIssue: API.OperationMethod<
   GetIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetIssueRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<GetIssueResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetIssueRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<GetIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1469,8 +2088,8 @@ export const getIssueAutomation: API.OperationMethod<
   GetIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetIssueAutomationRequest>,
-  output: __S(416, __c26, 0) as any as S.Schema<GetIssueAutomationResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetIssueAutomationRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<GetIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1489,8 +2108,8 @@ export const getIssueOccurrences: API.PaginatedOperationMethod<
   IssueOccurrence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<GetIssueOccurrencesRequest>,
-    output: __S(78, __c4, 14) as any as S.Schema<GetIssueOccurrencesResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<GetIssueOccurrencesRequest>,
+    output: __S(429, __c13, 13) as any as S.Schema<GetIssueOccurrencesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1515,8 +2134,8 @@ export const getIssueSummary: API.OperationMethod<
   GetIssueSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetIssueSummaryRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<GetIssueSummaryResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetIssueSummaryRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<GetIssueSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1533,8 +2152,8 @@ export const getTracingRule: API.OperationMethod<
   GetTracingRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetTracingRuleRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<GetTracingRuleResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetTracingRuleRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<GetTracingRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1551,8 +2170,8 @@ export const getTracingSettings: API.OperationMethod<
   GetTracingSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetTracingSettingsRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<GetTracingSettingsResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetTracingSettingsRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<GetTracingSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1569,8 +2188,8 @@ export const getUsageLimit: API.OperationMethod<
   GetUsageLimitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetUsageLimitRequest>,
-  output: __S(130, __c8, 2) as any as S.Schema<GetUsageLimitResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetUsageLimitRequest>,
+  output: __S(546, __c17, 2) as any as S.Schema<GetUsageLimitResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1587,8 +2206,8 @@ export const groupIssue: API.OperationMethod<
   GroupIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GroupIssueRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GroupIssueResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GroupIssueRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<GroupIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1597,8 +2216,36 @@ export const groupIssue: API.OperationMethod<
   span: "GroupIssue",
 }));
 
+export type ListAgentSessionsError = CloudflareOpError;
+/** List Agent sessions (beta) Lists Conversations (gen_ai.conversation.id) with named Agent invocations in the window, newest activity first. Read from the invocation lookup only: no status, model or token usage. */
+export const listAgentSessions: API.PaginatedOperationMethod<
+  ListAgentSessionsRequest,
+  ListAgentSessionsResponse,
+  ListAgentSessionsError,
+  CloudflareOpContext,
+  AgentSession
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(608, __c19, 0) as any as S.Schema<ListAgentSessionsRequest>,
+    output: __S(611, __c19, 3) as any as S.Schema<ListAgentSessionsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAgentSessions",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursors.after",
+      items: "result",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListAgentTracesError = CloudflareOpError;
-/** List Agent Traces Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts. */
+/** List Agent Traces Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts. */
 export const listAgentTraces: API.PaginatedOperationMethod<
   ListAgentTracesRequest,
   ListAgentTracesResponse,
@@ -1607,8 +2254,8 @@ export const listAgentTraces: API.PaginatedOperationMethod<
   AgentTraceSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListAgentTracesRequest>,
-    output: __S(163, __c10, 3) as any as S.Schema<ListAgentTracesResponse>,
+    input: __S(640, __c20, 0) as any as S.Schema<ListAgentTracesRequest>,
+    output: __S(643, __c20, 3) as any as S.Schema<ListAgentTracesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1625,6 +2272,24 @@ export const listAgentTraces: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListDatasetsError = CloudflareOpError;
+/** List configurable datasets List the datasets an account can configure, with each dataset's config defaults. */
+export const listDatasets: API.OperationMethod<
+  ListDatasetsRequest,
+  ListDatasetsResponse,
+  ListDatasetsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c21, 0) as any as S.Schema<ListDatasetsRequest>,
+  output: __S(676, __c21, 4) as any as S.Schema<ListDatasetsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDatasets",
+}));
+
 export type ListIssueAutomationsError = Forbidden | CloudflareOpError;
 /** List issue automations List account and service issue automations. */
 export const listIssueAutomations: API.OperationMethod<
@@ -1633,8 +2298,8 @@ export const listIssueAutomations: API.OperationMethod<
   ListIssueAutomationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListIssueAutomationsRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<ListIssueAutomationsResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListIssueAutomationsRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<ListIssueAutomationsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1653,8 +2318,8 @@ export const listIssues: API.PaginatedOperationMethod<
   ListIssuesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<ListIssuesRequest>,
-    output: __S(194, __c12, 2) as any as S.Schema<ListIssuesResponse>,
+    input: __S(736, __c23, 0) as any as S.Schema<ListIssuesRequest>,
+    output: __S(738, __c23, 2) as any as S.Schema<ListIssuesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1679,8 +2344,8 @@ export const notifyIssue: API.OperationMethod<
   NotifyIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<NotifyIssueRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<NotifyIssueResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<NotifyIssueRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<NotifyIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1697,8 +2362,8 @@ export const removeIssue: API.OperationMethod<
   RemoveIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<RemoveIssueRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<RemoveIssueResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<RemoveIssueRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<RemoveIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1715,14 +2380,32 @@ export const ungroupIssue: API.OperationMethod<
   UngroupIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<UngroupIssueRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<UngroupIssueResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<UngroupIssueRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<UngroupIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UngroupIssue",
+}));
+
+export type UpdateConfigDatasetError = CloudflareOpError;
+/** Replace dataset observability config Create or replace one dataset's observability config. */
+export const updateConfigDataset: API.OperationMethod<
+  UpdateConfigDatasetRequest,
+  UpdateConfigDatasetResponse,
+  UpdateConfigDatasetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(996, __c31, 4) as any as S.Schema<UpdateConfigDatasetRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<UpdateConfigDatasetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateConfigDataset",
 }));
 
 export type UpdateIssueError = CloudflareOpError;
@@ -1733,8 +2416,8 @@ export const updateIssue: API.OperationMethod<
   UpdateIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<UpdateIssueRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<UpdateIssueResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateIssueRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<UpdateIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1755,8 +2438,8 @@ export const updateIssueAutomation: API.OperationMethod<
   UpdateIssueAutomationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<UpdateIssueAutomationRequest>,
-  output: __S(416, __c26, 0) as any as S.Schema<UpdateIssueAutomationResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateIssueAutomationRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<UpdateIssueAutomationResponse>,
   errors: [ObservabilityIssueAutomationNotFound, ObservabilityIssueAutomationInvalid, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1773,8 +2456,8 @@ export const updateTracingRule: API.OperationMethod<
   UpdateTracingRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<UpdateTracingRuleRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<UpdateTracingRuleResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<UpdateTracingRuleRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<UpdateTracingRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1791,8 +2474,8 @@ export const updateTracingSettings: API.OperationMethod<
   UpdateTracingSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<UpdateTracingSettingsRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<UpdateTracingSettingsResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<UpdateTracingSettingsRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<UpdateTracingSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1837,921 +2520,6 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          issueId: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          issue: __S(34, __c2, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          automationId: S.optional(S.NullOr(S.String)),
-          automationName: S.optional(S.NullOr(S.String)),
-          automationRevision: S.optional(S.NullOr(S.Number)),
-          created: S.Number,
-          id: S.String,
-          inactivitySeconds: S.NullOr(S.Number),
-          initiatedBy: S.String,
-          issueCount: S.Number,
-          issueId: S.String,
-          lastError: S.NullOr(S.String),
-          policyId: S.String,
-          scope: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          terminalAt: S.NullOr(S.Number),
-          threshold: S.NullOr(S.Number),
-          triggerType: S.optional(S.NullOr(S.String)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetIssueResponseIssueActivityItem" });
-    case 1:
-      return S.Array(__S(32, __c2, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          activity: __S(33, __c2, 1),
-          count: S.Number,
-          created: S.Number,
-          fingerprint: S.optional(S.NullOr(S.String)),
-          firstObserved: S.Number,
-          id: S.String,
-          lastObserved: S.Number,
-          members: S.optional(S.NullOr(__S(337, __c21, 1))),
-          service: S.String,
-          status: S.String,
-          statusUpdated: S.Number,
-          title: S.String,
-          type: S.optional(S.NullOr(S.String)),
-          updated: S.Number,
-        }),
-      ).annotate({ identifier: "GetIssueResponseIssue" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          automationId: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/issues/automations/{automationId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueAutomationRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          issueId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}/occurrences",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueOccurrencesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.optional(S.NullOr(S.String)),
-          session: S.optional(S.NullOr(S.String)),
-          user: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IssueOccurrenceContext" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          handled: S.Boolean,
-          mechanism: S.String,
-          message: S.String,
-          name: S.String,
-          signature: S.String,
-          stack: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IssueOccurrenceError" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          batchSize: S.optional(S.NullOr(S.Number)),
-          cron: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          jsrpcMethod: S.optional(S.NullOr(S.String)),
-          mailFrom: S.optional(S.NullOr(S.String)),
-          method: S.optional(S.NullOr(S.String)),
-          path: S.optional(S.NullOr(S.String)),
-          queue: S.optional(S.NullOr(S.String)),
-          rawSize: S.optional(S.NullOr(S.Number)),
-          rayId: S.optional(S.NullOr(S.String)),
-          rcptTo: S.optional(S.NullOr(S.String)),
-          scheduledTime: S.optional(S.NullOr(S.Number)),
-          spanId: S.optional(S.NullOr(S.String)),
-          statusCode: S.optional(S.NullOr(S.Number)),
-          traceId: S.String,
-          type: S.String,
-          url: S.optional(S.NullOr(S.String)),
-          websocketCloseCode: S.optional(S.NullOr(S.Number)),
-          websocketEvent: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IssueOccurrenceInvocation" });
-    case 4:
-      return S.Record(S.String, S.String);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          headers: __S(68, __c4, 4),
-        }),
-      ).annotate({ identifier: "IssueOccurrenceRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          level: S.String,
-          message: S.String,
-          timestamp: S.Number,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "IssueOccurrenceTrailItemLog" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          ongoing: S.Boolean,
-          parentSpanId: S.optional(S.NullOr(S.String)),
-          spanId: S.String,
-          timestamp: S.Number,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "IssueOccurrenceTrailItemSpan" });
-    case 8:
-      return S.Union([__S(70, __c4, 6), __S(71, __c4, 7)]);
-    case 9:
-      return S.Array(__S(72, __c4, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          tag: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IssueOccurrenceWorkerScriptVersion" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          dispatchNamespace: S.optional(S.NullOr(S.String)),
-          entrypoint: S.optional(S.NullOr(S.String)),
-          executionModel: S.String,
-          scriptName: S.String,
-          scriptTags: __S(368, __c23, 0),
-          scriptVersion: S.optional(S.NullOr(__S(74, __c4, 10))),
-        }),
-      ).annotate({ identifier: "IssueOccurrenceWorker" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          context: S.optional(S.NullOr(__S(65, __c4, 1))),
-          error: __S(66, __c4, 2),
-          id: S.String,
-          invocation: __S(67, __c4, 3),
-          request: S.optional(S.NullOr(__S(69, __c4, 5))),
-          timestamp: S.Number,
-          trail: __S(73, __c4, 9),
-          worker: __S(75, __c4, 11),
-        }),
-      ).annotate({ identifier: "IssueOccurrence" });
-    case 13:
-      return S.Array(__S(76, __c4, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(77, __c4, 13).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueOccurrencesResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          service: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/issues/summary",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueSummaryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          activeIssues: S.Number,
-          activeOccurrences: S.Number,
-          lastIssue: S.NullOr(S.Number),
-          resolvedIssues: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIssueSummaryResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/observability/tracing/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTracingRuleRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/observability/tracing/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTracingSettingsRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/observability/usage/limit",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageLimitRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          daily: S.Number,
-          unit: S.String,
-        }),
-      ).annotate({ identifier: "GetUsageLimitResponseLimit" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          limit: __S(129, __c8, 1),
-          plan: S.String,
-          resetsAt: S.NullOr(S.String).pipe(T.Body("resets_at")),
-          sampleRate: S.Number.pipe(T.Body("sample_rate")),
-          status: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageLimitResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          issueIds: __S(368, __c23, 0),
-          title: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workers/observability/issues/groups",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GroupIssueRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          service: S.optional(S.String.pipe(T.Query())),
-          agent: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(S.Number.pipe(T.Query())),
-          to: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/agents/traces",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAgentTracesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          errorCount: S.Number,
-          errors: S.optional(S.NullOr(__S(368, __c23, 0))),
-          inputTokens: S.NullOr(S.Number),
-          llmCallCount: S.Number,
-          llmErrorCount: S.Number,
-          models: __S(368, __c23, 0),
-          outputTokens: S.NullOr(S.Number),
-          providers: __S(368, __c23, 0),
-          rootSpanName: S.String,
-          rootTransactionName: S.String,
-          services: __S(368, __c23, 0),
-          spans: S.Number,
-          toolCallCount: S.Number,
-          toolErrorCount: S.Number,
-          totalTokens: S.NullOr(S.Number),
-          traceDurationMs: S.Number,
-          traceEndMs: S.Number,
-          traceId: S.String,
-          traceStartMs: S.Number,
-          agents: __S(368, __c23, 0),
-          conversationIds: __S(368, __c23, 0),
-          lastActivityMs: S.Number,
-        }),
-      ).annotate({ identifier: "AgentTraceSummary" });
-    case 2:
-      return S.Array(__S(161, __c10, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(162, __c10, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAgentTracesResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          service: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/issues/automations",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIssueAutomationsRequest" });
-    case 1:
-      return S.Array(__S(400, __c25, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          automations: __S(177, __c11, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIssueAutomationsResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          service: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/issues",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIssuesRequest" });
-    case 1:
-      return S.Array(__S(34, __c2, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(193, __c12, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIssuesResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          issueId: S.String.pipe(T.Label()),
-          policyId: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}/notification-runs",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NotifyIssueRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          automationId: S.optional(S.NullOr(S.String)),
-          automationName: S.optional(S.NullOr(S.String)),
-          automationRevision: S.optional(S.NullOr(S.Number)),
-          created: S.Number,
-          id: S.String,
-          inactivitySeconds: S.NullOr(S.Number),
-          initiatedBy: S.String,
-          issueCount: S.Number,
-          issueId: S.String,
-          lastError: S.NullOr(S.String),
-          policyId: S.String,
-          scope: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          terminalAt: S.NullOr(S.Number),
-          threshold: S.NullOr(S.Number),
-          triggerType: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "NotifyIssueResponseRun" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          run: __S(209, __c13, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NotifyIssueResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          groupId: S.String.pipe(T.Label()),
-          issueId: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/workers/observability/issues/groups/{groupId}/members/{issueId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RemoveIssueRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          groupId: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/workers/observability/issues/groups/{groupId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UngroupIssueRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          deleted: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UngroupIssueResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          issueId: S.String.pipe(T.Label()),
-          status: S.optional(S.String),
-          title: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateIssueRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          automationId: S.String.pipe(T.Label()),
-          afterInactivitySeconds: S.optional(S.Number),
-          afterOccurrences: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          policyId: S.String,
-          service: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/workers/observability/issues/automations/{automationId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateIssueAutomationRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rules: __S(466, __c29, 2),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/zones/{zone_id}/observability/tracing/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTracingRuleRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinations: S.optional(__S(368, __c23, 0)),
-          enabled: S.optional(S.Boolean),
-          forwardContext: S.optional(S.Boolean.pipe(T.Body("forward_context"))),
-          persist: S.optional(S.Boolean),
-          propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
-          samplingRatio: S.optional(S.Number.pipe(T.Body("sampling_ratio"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/observability/tracing/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTracingSettingsRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          groupId: S.String.pipe(T.Label()),
-          issueIds: __S(368, __c23, 0),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workers/observability/issues/groups/{groupId}/members",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddIssueRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fingerprint: S.String,
-          issueId: S.String,
-          title: S.String,
-        }),
-      ).annotate({ identifier: "AddIssueResponseMember" });
-    case 1:
-      return S.Array(__S(336, __c21, 0));
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          created: S.Number,
-          fingerprint: S.optional(S.NullOr(S.String)),
-          firstObserved: S.Number,
-          id: S.String,
-          lastObserved: S.Number,
-          members: S.optional(S.NullOr(__S(337, __c21, 1))),
-          service: S.String,
-          status: S.String,
-          statusUpdated: S.Number,
-          title: S.String,
-          type: S.optional(S.NullOr(S.String)),
-          updated: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddIssueResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          afterInactivitySeconds: S.optional(S.Number),
-          afterOccurrences: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          policyId: S.String,
-          service: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workers/observability/issues/automations",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIssueAutomationRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ansPolicyId: S.String,
-          created: S.Number,
-          createdByUserId: S.NullOr(S.String),
-          enabled: S.Boolean,
-          id: S.String,
-          inactivitySeconds: S.NullOr(S.Number),
-          name: S.String,
-          revision: S.Number,
-          scope: S.String,
-          service: S.NullOr(S.String),
-          serviceType: S.NullOr(S.String),
-          threshold: S.NullOr(S.Number),
-          triggerType: S.String,
-          updated: S.Number,
-          updatedByUserId: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "IssueAutomation" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          automation: __S(400, __c25, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIssueAutomationResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          automationId: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/workers/observability/issues/automations/{automationId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteIssueAutomationRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/observability/tracing/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTracingRuleRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          samplingRatio: S.Number.pipe(T.Body("sampling_ratio")),
-        }),
-      ).annotate({ identifier: "DeleteTracingRuleResponseRuleActionParameters" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionParameters: __S(464, __c29, 0).pipe(T.Body("action_parameters")),
-          description: S.String,
-          enabled: S.Boolean,
-          expression: S.String,
-        }),
-      ).annotate({ identifier: "DeleteTracingRuleResponseRule" });
-    case 2:
-      return S.Array(__S(465, __c29, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rules: __S(466, __c29, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTracingRuleResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/observability/tracing/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTracingSettingsRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: __S(368, __c23, 0),
-          enabled: S.Boolean,
-          forwardContext: S.Boolean.pipe(T.Body("forward_context")),
-          persist: S.Boolean,
-          propagationPolicy: S.String.pipe(T.Body("propagation_policy")),
-          samplingRatio: S.Number.pipe(T.Body("sampling_ratio")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteTracingSettingsResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          traceId: S.String.pipe(T.Label()),
-          from: S.optional(S.Number.pipe(T.Query())),
-          to: S.optional(S.Number.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/agents/traces/{traceId}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAgentTraceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          errorCount: S.Number,
-          errors: S.optional(S.NullOr(__S(368, __c23, 0))),
-          inputTokens: S.NullOr(S.Number),
-          llmCallCount: S.Number,
-          llmErrorCount: S.Number,
-          models: __S(368, __c23, 0),
-          outputTokens: S.NullOr(S.Number),
-          providers: __S(368, __c23, 0),
-          rootSpanName: S.String,
-          rootTransactionName: S.String,
-          services: __S(368, __c23, 0),
-          spans: S.Number,
-          toolCallCount: S.Number,
-          toolErrorCount: S.Number,
-          totalTokens: S.NullOr(S.Number),
-          traceDurationMs: S.Number,
-          traceEndMs: S.Number,
-          traceId: S.String,
-          traceStartMs: S.Number,
-          agents: __S(368, __c23, 0),
-          conversationIds: __S(368, __c23, 0),
-          lastActivityMs: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAgentTraceResponse" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
           traceId: S.String.pipe(T.Label()),
           from: S.optional(S.Number.pipe(T.Query())),
           to: S.optional(S.Number.pipe(T.Query())),
@@ -2761,7 +2529,7 @@ function __c33(j: number): any {
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/workers/observability/agents/traces/{traceId}/events",
+              uri: "/accounts/{account_id}/observability/agents/traces/{traceId}/events",
               code: 200,
             }),
           )
@@ -2842,15 +2610,15 @@ function __c33(j: number): any {
         S.Struct({
           durableObjectId: S.optional(S.NullOr(S.String)),
           entrypoint: S.optional(S.NullOr(S.String)),
-          event: S.optional(S.NullOr(__S(529, __c33, 1))),
+          event: S.optional(S.NullOr(__S(33, __c1, 1))),
           eventType: S.String,
           executionModel: S.optional(S.NullOr(S.String)),
-          gateway: S.optional(S.NullOr(__S(531, __c33, 3))),
+          gateway: S.optional(S.NullOr(__S(35, __c1, 3))),
           outcome: S.optional(S.NullOr(S.String)),
-          preview: S.optional(S.NullOr(__S(532, __c33, 4))),
+          preview: S.optional(S.NullOr(__S(36, __c1, 4))),
           requestId: S.optional(S.NullOr(S.String)),
           scriptName: S.String,
-          scriptVersion: S.optional(S.NullOr(__S(533, __c33, 5))),
+          scriptVersion: S.optional(S.NullOr(__S(37, __c1, 5))),
           spanId: S.optional(S.NullOr(S.String)),
           traceId: S.optional(S.NullOr(S.String)),
           truncated: S.optional(S.NullOr(S.Boolean)),
@@ -2865,24 +2633,24 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "TelemetryEventWorkersCpuTimeMsDiagnosticsChannelEvent" });
     case 8:
-      return S.Array(__S(535, __c33, 7));
+      return S.Array(__S(39, __c1, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           cpuTimeMs: S.Number,
-          diagnosticsChannelEvents: S.optional(S.NullOr(__S(536, __c33, 8))),
+          diagnosticsChannelEvents: S.optional(S.NullOr(__S(40, __c1, 8))),
           dispatchNamespace: S.optional(S.NullOr(S.String)),
           durableObjectId: S.optional(S.NullOr(S.String)),
           entrypoint: S.optional(S.NullOr(S.String)),
-          event: S.optional(S.NullOr(__S(529, __c33, 1))),
+          event: S.optional(S.NullOr(__S(33, __c1, 1))),
           eventType: S.String,
           executionModel: S.optional(S.NullOr(S.String)),
-          gateway: S.optional(S.NullOr(__S(531, __c33, 3))),
+          gateway: S.optional(S.NullOr(__S(35, __c1, 3))),
           outcome: S.String,
-          preview: S.optional(S.NullOr(__S(532, __c33, 4))),
+          preview: S.optional(S.NullOr(__S(36, __c1, 4))),
           requestId: S.optional(S.NullOr(S.String)),
           scriptName: S.String,
-          scriptVersion: S.optional(S.NullOr(__S(533, __c33, 5))),
+          scriptVersion: S.optional(S.NullOr(__S(37, __c1, 5))),
           spanId: S.optional(S.NullOr(S.String)),
           traceId: S.optional(S.NullOr(S.String)),
           truncated: S.optional(S.NullOr(S.Boolean)),
@@ -2890,29 +2658,1307 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "TelemetryEventWorkersCpuTimeMs" });
     case 10:
-      return S.Union([__S(534, __c33, 6), __S(537, __c33, 9)]);
+      return S.Union([__S(38, __c1, 6), __S(41, __c1, 9)]);
     case 11:
-      return S.Union([S.String, __S(529, __c33, 1)]);
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          containers: S.optional(S.NullOr(__S(529, __c33, 1)).pipe(T.Body("$containers"))),
-          metadata: __S(530, __c33, 2).pipe(T.Body("$metadata")),
-          workers: S.optional(S.NullOr(__S(538, __c33, 10)).pipe(T.Body("$workers"))),
-          dataset: S.String,
-          source: __S(539, __c33, 11),
-          timestamp: S.Number,
+          spanId: S.String,
+          traceId: S.String,
         }),
-      ).annotate({ identifier: "TelemetryEvent" });
+      ).annotate({ identifier: "SpanLink" });
+    case 12:
+      return S.Array(__S(43, __c1, 11));
     case 13:
-      return S.Array(__S(540, __c33, 12));
+      return S.Union([S.String, __S(33, __c1, 1)]);
     case 14:
       return S.suspend(() =>
         S.Struct({
-          result: __S(541, __c33, 13).pipe(T.EnvelopePayload()),
+          containers: S.optional(S.NullOr(__S(33, __c1, 1)).pipe(T.Body("$containers"))),
+          metadata: __S(34, __c1, 2).pipe(T.Body("$metadata")),
+          workers: S.optional(S.NullOr(__S(42, __c1, 10)).pipe(T.Body("$workers"))),
+          dataset: S.String,
+          links: S.optional(S.NullOr(__S(44, __c1, 12))),
+          source: __S(45, __c1, 13),
+          timestamp: S.Number,
+        }),
+      ).annotate({ identifier: "TelemetryEvent" });
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(47, __c1, 15).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAgentTraceEventsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/config",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(96, __c3, 0))),
+          dataset: S.String,
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          overrides: S.optional(S.NullOr(__S(194, __c6, 2))),
+          sendTo: __S(131, __c4, 3).pipe(T.Body("send_to")),
+        }),
+      ).annotate({ identifier: "GetConfigResponseDataset" });
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          datasets: __S(66, __c2, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationLogs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("invocation_logs"))),
+          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
+        }),
+      ).annotate({ identifier: "GetConfigResponseDatasetConfig" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetConfigResponseDatasetOverrideSendToItemCloudflare" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetConfigResponseDatasetOverrideSendToItemDestination" });
+    case 2:
+      return S.Union([__S(128, __c4, 0), __S(129, __c4, 1)]);
+    case 3:
+      return S.Array(__S(130, __c4, 2));
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resources: S.optional(S.NullOr(__S(960, __c30, 0))),
+          tags: S.optional(S.NullOr(__S(160, __c5, 0))),
+        }),
+      ).annotate({ identifier: "GetConfigResponseDatasetOverrideMatch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(96, __c3, 0))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          match: __S(192, __c6, 0),
+          sendTo: S.optional(S.NullOr(__S(131, __c4, 3)).pipe(T.Body("send_to"))),
+        }),
+      ).annotate({ identifier: "GetConfigResponseDatasetOverride" });
+    case 2:
+      return S.Array(__S(193, __c6, 1));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dataset: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/config/datasets/{dataset}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigDatasetRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(96, __c3, 0))),
+          dataset: S.String,
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          overrides: S.optional(S.NullOr(__S(194, __c6, 2))),
+          sendTo: __S(131, __c4, 3).pipe(T.Body("send_to")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigDatasetResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(960, __c30, 0)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dataset: S.String.pipe(T.Query()),
+          resource: S.String.pipe(T.Query()),
+          tag: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/config/effective",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigEffectiveRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          value: __S(96, __c3, 0),
+        }),
+      ).annotate({ identifier: "GetConfigEffectiveResponseConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          value: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetConfigEffectiveResponseEnabled" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "GetConfigEffectiveResponseHeadSamplingRate" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          value: __S(131, __c4, 3),
+        }),
+      ).annotate({ identifier: "GetConfigEffectiveResponseSendTo" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(290, __c9, 2),
+          dataset: S.String,
+          enabled: __S(291, __c9, 3),
+          headSamplingRate: __S(292, __c9, 4).pipe(T.Body("head_sampling_rate")),
+          resource: S.String,
+          sendTo: __S(293, __c9, 5).pipe(T.Body("send_to")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigEffectiveResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueId: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          issue: __S(354, __c11, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          automationId: S.optional(S.NullOr(S.String)),
+          automationName: S.optional(S.NullOr(S.String)),
+          automationRevision: S.optional(S.NullOr(S.Number)),
+          created: S.Number,
+          id: S.String,
+          inactivitySeconds: S.NullOr(S.Number),
+          initiatedBy: S.String,
+          issueCount: S.Number,
+          issueId: S.String,
+          lastError: S.NullOr(S.String),
+          policyId: S.String,
+          scope: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          terminalAt: S.NullOr(S.Number),
+          threshold: S.NullOr(S.Number),
+          triggerType: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetIssueResponseIssueActivityItem" });
+    case 1:
+      return S.Array(__S(352, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          activity: __S(353, __c11, 1),
+          count: S.Number,
+          created: S.Number,
+          fingerprint: S.optional(S.NullOr(S.String)),
+          firstObserved: S.Number,
+          id: S.String,
+          lastObserved: S.Number,
+          members: S.optional(S.NullOr(__S(897, __c28, 1))),
+          service: S.String,
+          status: S.String,
+          statusUpdated: S.Number,
+          title: S.String,
+          type: S.optional(S.NullOr(S.String)),
+          updated: S.Number,
+        }),
+      ).annotate({ identifier: "GetIssueResponseIssue" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          automationId: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/observability/issues/automations/{automationId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueAutomationRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}/occurrences",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueOccurrencesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.optional(S.NullOr(S.String)),
+          session: S.optional(S.NullOr(S.String)),
+          user: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IssueOccurrenceContext" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          handled: S.Boolean,
+          mechanism: S.String,
+          message: S.String,
+          name: S.String,
+          signature: S.String,
+          stack: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IssueOccurrenceError" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          batchSize: S.optional(S.NullOr(S.Number)),
+          cron: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          jsrpcMethod: S.optional(S.NullOr(S.String)),
+          mailFrom: S.optional(S.NullOr(S.String)),
+          method: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          queue: S.optional(S.NullOr(S.String)),
+          rawSize: S.optional(S.NullOr(S.Number)),
+          rayId: S.optional(S.NullOr(S.String)),
+          rcptTo: S.optional(S.NullOr(S.String)),
+          scheduledTime: S.optional(S.NullOr(S.Number)),
+          spanId: S.optional(S.NullOr(S.String)),
+          statusCode: S.optional(S.NullOr(S.Number)),
+          traceId: S.String,
+          type: S.String,
+          url: S.optional(S.NullOr(S.String)),
+          websocketCloseCode: S.optional(S.NullOr(S.Number)),
+          websocketEvent: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IssueOccurrenceInvocation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          headers: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "IssueOccurrenceRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          level: S.String,
+          message: S.String,
+          timestamp: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "IssueOccurrenceTrailItemLog" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ongoing: S.Boolean,
+          parentSpanId: S.optional(S.NullOr(S.String)),
+          spanId: S.String,
+          timestamp: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "IssueOccurrenceTrailItemSpan" });
+    case 7:
+      return S.Union([__S(421, __c13, 5), __S(422, __c13, 6)]);
+    case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          tag: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IssueOccurrenceWorkerScriptVersion" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          dispatchNamespace: S.optional(S.NullOr(S.String)),
+          entrypoint: S.optional(S.NullOr(S.String)),
+          executionModel: S.String,
+          scriptName: S.String,
+          scriptTags: __S(960, __c30, 0),
+          scriptVersion: S.optional(S.NullOr(__S(425, __c13, 9))),
+        }),
+      ).annotate({ identifier: "IssueOccurrenceWorker" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          context: S.optional(S.NullOr(__S(417, __c13, 1))),
+          error: __S(418, __c13, 2),
+          id: S.String,
+          invocation: __S(419, __c13, 3),
+          request: S.optional(S.NullOr(__S(420, __c13, 4))),
+          timestamp: S.Number,
+          trail: __S(424, __c13, 8),
+          worker: __S(426, __c13, 10),
+        }),
+      ).annotate({ identifier: "IssueOccurrence" });
+    case 12:
+      return S.Array(__S(427, __c13, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(428, __c13, 12).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueOccurrencesResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          service: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/observability/issues/summary",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueSummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          activeIssues: S.Number,
+          activeOccurrences: S.Number,
+          lastIssue: S.NullOr(S.Number),
+          resolvedIssues: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIssueSummaryResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/observability/tracing/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTracingRuleRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/observability/tracing/settings",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTracingSettingsRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/usage/limit",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUsageLimitRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          daily: S.Number,
+          unit: S.String,
+        }),
+      ).annotate({ identifier: "GetUsageLimitResponseLimit" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          limit: __S(545, __c17, 1),
+          plan: S.String,
+          resetsAt: S.NullOr(S.String).pipe(T.Body("resets_at")),
+          sampleRate: S.Number.pipe(T.Body("sample_rate")),
+          status: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUsageLimitResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueIds: __S(960, __c30, 0),
+          title: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/observability/issues/groups",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GroupIssueRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          service: S.optional(S.String.pipe(T.Query())),
+          agent: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.Number.pipe(T.Query())),
+          to: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/agents/sessions",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAgentSessionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conversationId: S.String,
+          lastActiveMs: S.Number,
+          sessionDurationMs: S.Number,
+          sessionStartMs: S.Number,
+          traceCount: S.Number,
+        }),
+      ).annotate({ identifier: "AgentSession" });
+    case 2:
+      return S.Array(__S(609, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(610, __c19, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAgentSessionsResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          service: S.optional(S.String.pipe(T.Query())),
+          agent: S.optional(S.String.pipe(T.Query())),
+          conversationId: S.optional(S.String.pipe(T.Query("conversation_id"))),
+          from: S.optional(S.Number.pipe(T.Query())),
+          to: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/agents/traces",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAgentTracesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cachedInputTokens: S.optional(S.NullOr(S.Number)),
+          errorCount: S.Number,
+          errors: S.optional(S.NullOr(__S(960, __c30, 0))),
+          inputTokens: S.NullOr(S.Number),
+          llmCallCount: S.Number,
+          llmErrorCount: S.Number,
+          models: __S(960, __c30, 0),
+          outputTokens: S.NullOr(S.Number),
+          providers: __S(960, __c30, 0),
+          rootSpanName: S.String,
+          rootTransactionName: S.String,
+          services: __S(960, __c30, 0),
+          spans: S.Number,
+          toolCallCount: S.Number,
+          toolErrorCount: S.Number,
+          totalTokens: S.NullOr(S.Number),
+          traceDurationMs: S.Number,
+          traceEndMs: S.Number,
+          traceId: S.String,
+          traceStartMs: S.Number,
+          agents: __S(960, __c30, 0),
+          conversationIds: __S(960, __c30, 0),
+          lastActivityMs: S.Number,
+        }),
+      ).annotate({ identifier: "AgentTraceSummary" });
+    case 2:
+      return S.Array(__S(641, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(642, __c20, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAgentTracesResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/datasets",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDatasetsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resourceType: S.String.pipe(T.Body("resource_type")),
+        }),
+      ).annotate({ identifier: "ListDatasetsResponseDatasetTags" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          configDefaults: __S(96, __c3, 0).pipe(T.Body("config_defaults")),
+          description: S.String,
+          destinationDataset: S.NullOr(S.String).pipe(T.Body("destination_dataset")),
+          name: S.String,
+          tags: S.optional(S.NullOr(__S(673, __c21, 1))),
+        }),
+      ).annotate({ identifier: "ListDatasetsResponseDataset" });
+    case 3:
+      return S.Array(__S(674, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          datasets: __S(675, __c21, 3),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDatasetsResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          service: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/observability/issues/automations",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListIssueAutomationsRequest" });
+    case 1:
+      return S.Array(__S(1184, __c37, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          automations: __S(705, __c22, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListIssueAutomationsResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          service: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workers/observability/issues",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListIssuesRequest" });
+    case 1:
+      return S.Array(__S(354, __c11, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(737, __c23, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListIssuesResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueId: S.String.pipe(T.Label()),
+          policyId: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}/notification-runs",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "NotifyIssueRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          automationId: S.optional(S.NullOr(S.String)),
+          automationName: S.optional(S.NullOr(S.String)),
+          automationRevision: S.optional(S.NullOr(S.Number)),
+          created: S.Number,
+          id: S.String,
+          inactivitySeconds: S.NullOr(S.Number),
+          initiatedBy: S.String,
+          issueCount: S.Number,
+          issueId: S.String,
+          lastError: S.NullOr(S.String),
+          policyId: S.String,
+          scope: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          terminalAt: S.NullOr(S.Number),
+          threshold: S.NullOr(S.Number),
+          triggerType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "NotifyIssueResponseRun" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          run: __S(769, __c24, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "NotifyIssueResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          groupId: S.String.pipe(T.Label()),
+          issueId: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/workers/observability/issues/groups/{groupId}/members/{issueId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RemoveIssueRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          groupId: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/workers/observability/issues/groups/{groupId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UngroupIssueRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UngroupIssueResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          groupId: S.String.pipe(T.Label()),
+          issueIds: __S(960, __c30, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/observability/issues/groups/{groupId}/members",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AddIssueRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fingerprint: S.String,
+          issueId: S.String,
+          title: S.String,
+        }),
+      ).annotate({ identifier: "AddIssueResponseMember" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          created: S.Number,
+          fingerprint: S.optional(S.NullOr(S.String)),
+          firstObserved: S.Number,
+          id: S.String,
+          lastObserved: S.Number,
+          members: S.optional(S.NullOr(__S(897, __c28, 1))),
+          service: S.String,
+          status: S.String,
+          statusUpdated: S.Number,
+          title: S.String,
+          type: S.optional(S.NullOr(S.String)),
+          updated: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AddIssueResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
+          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
+        }),
+      ).annotate({ identifier: "UpdateConfigDatasetRequestConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resources: S.optional(__S(960, __c30, 0)),
+          tags: S.optional(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "UpdateConfigDatasetRequestOverrideMatch" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(__S(992, __c31, 0)),
+          enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
+          match: __S(993, __c31, 1),
+          sendTo: S.optional(__S(131, __c4, 3).pipe(T.Body("send_to"))),
+        }),
+      ).annotate({ identifier: "UpdateConfigDatasetRequestOverride" });
+    case 3:
+      return S.Array(__S(994, __c31, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dataset: S.String.pipe(T.Label()),
+          config: S.optional(__S(992, __c31, 0)),
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
+          overrides: S.optional(__S(995, __c31, 3)),
+          sendTo: __S(131, __c4, 3).pipe(T.Body("send_to")),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/observability/config/datasets/{dataset}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateConfigDatasetRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          issueId: S.String.pipe(T.Label()),
+          status: S.optional(S.String),
+          title: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/workers/observability/issues/{issueId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateIssueRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          automationId: S.String.pipe(T.Label()),
+          afterInactivitySeconds: S.optional(S.Number),
+          afterOccurrences: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          policyId: S.String,
+          service: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/workers/observability/issues/automations/{automationId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateIssueAutomationRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rules: __S(1346, __c42, 2),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/zones/{zone_id}/observability/tracing/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateTracingRuleRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          destinations: S.optional(__S(960, __c30, 0)),
+          enabled: S.optional(S.Boolean),
+          forwardContext: S.optional(S.Boolean.pipe(T.Body("forward_context"))),
+          persist: S.optional(S.Boolean),
+          propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
+          samplingRatio: S.optional(S.Number.pipe(T.Body("sampling_ratio"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/observability/tracing/settings",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateTracingSettingsRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          afterInactivitySeconds: S.optional(S.Number),
+          afterOccurrences: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          policyId: S.String,
+          service: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/observability/issues/automations",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateIssueAutomationRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ansPolicyId: S.String,
+          created: S.Number,
+          createdByUserId: S.NullOr(S.String),
+          enabled: S.Boolean,
+          id: S.String,
+          inactivitySeconds: S.NullOr(S.Number),
+          name: S.String,
+          revision: S.Number,
+          scope: S.String,
+          service: S.NullOr(S.String),
+          serviceType: S.NullOr(S.String),
+          threshold: S.NullOr(S.Number),
+          triggerType: S.String,
+          updated: S.Number,
+          updatedByUserId: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "IssueAutomation" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          automation: __S(1184, __c37, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateIssueAutomationResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dataset: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/observability/config/datasets/{dataset}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteConfigDatasetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteConfigDatasetResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          automationId: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/workers/observability/issues/automations/{automationId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteIssueAutomationRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/observability/tracing/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTracingRuleRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          samplingRatio: S.Number.pipe(T.Body("sampling_ratio")),
+        }),
+      ).annotate({ identifier: "DeleteTracingRuleResponseRuleActionParameters" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actionParameters: __S(1344, __c42, 0).pipe(T.Body("action_parameters")),
+          description: S.String,
+          enabled: S.Boolean,
+          expression: S.String,
+        }),
+      ).annotate({ identifier: "DeleteTracingRuleResponseRule" });
+    case 2:
+      return S.Array(__S(1345, __c42, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          rules: __S(1346, __c42, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTracingRuleResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/observability/tracing/settings",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTracingSettingsRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destinations: __S(960, __c30, 0),
+          enabled: S.Boolean,
+          forwardContext: S.Boolean.pipe(T.Body("forward_context")),
+          persist: S.Boolean,
+          propagationPolicy: S.String.pipe(T.Body("propagation_policy")),
+          samplingRatio: S.Number.pipe(T.Body("sampling_ratio")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTracingSettingsResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          traceId: S.String.pipe(T.Label()),
+          from: S.optional(S.Number.pipe(T.Query())),
+          to: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/observability/agents/traces/{traceId}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAgentTraceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cachedInputTokens: S.optional(S.NullOr(S.Number)),
+          errorCount: S.Number,
+          errors: S.optional(S.NullOr(__S(960, __c30, 0))),
+          inputTokens: S.NullOr(S.Number),
+          llmCallCount: S.Number,
+          llmErrorCount: S.Number,
+          models: __S(960, __c30, 0),
+          outputTokens: S.NullOr(S.Number),
+          providers: __S(960, __c30, 0),
+          rootSpanName: S.String,
+          rootTransactionName: S.String,
+          services: __S(960, __c30, 0),
+          spans: S.Number,
+          toolCallCount: S.Number,
+          toolErrorCount: S.Number,
+          totalTokens: S.NullOr(S.Number),
+          traceDurationMs: S.Number,
+          traceEndMs: S.Number,
+          traceId: S.String,
+          traceStartMs: S.Number,
+          agents: __S(960, __c30, 0),
+          conversationIds: __S(960, __c30, 0),
+          lastActivityMs: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAgentTraceResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -123,9 +123,43 @@ the PascalCase of the `reason`, for example `RouteTaken`, `HostNotYours`, `Sourc
 `TeamQueueFull`, `QueueFull`, `KeyRateLimited`, `QuotaUpload`, ...). A refusal the spec gives no
 cause (and a status class the spec leaves untyped) is `BadRequest`, `NotFound`, `Forbidden`,
 `PayloadTooLarge` or `TooManyRequests`, with `message` as Sproutboat's `error` text and `body` as
-the body. Throttling (429) and 5xx responses are retried by the default policy, the typed 429s
-included (they are throttling errors like `TooManyRequests`); `Sproutboat.Retry.none` turns retries
-off.
+the body.
+
+### Retries
+
+The default policy retries every error the spec marks `x-retryable: true`: `AgentError` (502,
+`reason: agent-error`), the typed 429s (`KeyRateLimited`, `Rate`, `TeamQueueFull`, `QueueFull`,
+`UploadRate`, `TailViewers`, ...), `Busy`, `ClaimChanged` and `VerifyCooldown`. It also retries the
+shared `TooManyRequests`, `InternalServerError`, `BadGateway`, `ServiceUnavailable` and
+`GatewayTimeout` classes and transport failures: at most 2 retries, with backoff. A 5xx answer
+without Sproutboat's JSON body, for example a 504 from a proxy, is one of the shared classes, so it
+is retried. Retries do not look at the method: a write is sent again like a read. Only a call whose
+body is a stream is never sent twice. `Sproutboat.Retry.none` turns retries off.
+
+`WriteUnknown` (502, `reason: write-unknown`) is not retried: a D1 query with `data:write` may have
+run, so read what was applied first.
+
+`Timeout` (504, `reason: timeout`) is **not** retried by default. Its body says whether a write may
+have been applied: `committed` is `no` (the host timed out inside a transaction, so nothing was
+applied) or `unknown` (the Cloud's own timeout, or a D1 request without a transaction). Retrying
+blindly could apply a write twice. Retry it yourself when that is safe: always for reads, and for
+writes only when `committed` is `no`.
+
+```ts
+// The default policy, plus a Timeout the host says was not committed.
+const retryTimeoutWhenNothingWasApplied = Sproutboat.Retry.policy((lastError) => {
+  const defaults = Sproutboat.Retry.makeDefault(lastError);
+  return {
+    ...defaults,
+    while: (e: any) =>
+      defaults.while!(e) || (e._tag === "Timeout" && e.body?.committed === "no"),
+  };
+});
+
+myEffect.pipe(retryTimeoutWhenNothingWasApplied);
+```
+
+For a read, where any `Timeout` is safe to retry, use `e._tag === "Timeout"` alone.
 
 Secret values (`putSecret`, `patchSecrets`, `putApp`'s `secrets`) accept `Redacted` values, so they
 never print in logs or errors.

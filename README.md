@@ -20,6 +20,8 @@ Browse the SDKs at [distilled.cloud](https://distilled.cloud).
 > distilled is in release candidates (`1.0.0-rc.*`). A release can still
 > change a public type. A breaking commit has `!` in its title.
 
+Each SDK supports only the latest version of its provider's API.
+
 ## Install
 
 Install the provider's package and `effect`:
@@ -64,7 +66,7 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 |---|---|
 | `packages/core` | The shared runtime: protocols, errors, retries, pagination, credentials helpers |
 | `packages/<provider>` | One SDK. `src/services/` is generated; `patches/` corrects the provider's spec |
-| `packages/dev` | The code generator. It is private and never published |
+| `packages/dev` | The code generator. It is published for SDKs outside this repo |
 | `website` | [distilled.cloud](https://distilled.cloud) |
 | `stacks` | The [Alchemy](https://alchemy.run) stacks that run the repo's infrastructure |
 

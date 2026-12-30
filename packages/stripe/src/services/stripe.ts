@@ -35,7 +35,7 @@ export class EventDestinationNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "not_found" } }],
   )
 {
@@ -13841,7 +13841,7 @@ export type SubscriptionAutomaticTaxDisabledReason = "requires_location_inputs";
 /** The connected account being referenced when `type` is `account`. */
 export type ConnectAccountReferenceAccount = string | Account;
 /** Type of the account referenced. */
-export type ConnectAccountReferenceType = "account" | "self";
+export type ConnectAccountReferenceType = "account" | "self" | "stripe";
 export interface ConnectAccountReference {
   /** The connected account being referenced when `type` is `account`. */
   account?: ConnectAccountReferenceAccount | undefined;

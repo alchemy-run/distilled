@@ -98,7 +98,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -248,6 +248,8 @@ export interface ShipmentLineItem {
 export type ShipmentLineItemsList = Array<ShipmentLineItem>;
 /** The unit of `length`, `width` and `height`. */
 export type ShipmentLabelParcelDimensionUnit = "in" | "cm";
+/** How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height. */
+export type ShipmentLabelParcelPackageType = "box" | "poly_mailer";
 /** The unit of `weight`. */
 export type ShipmentLabelParcelWeightUnit = "oz" | "lb" | "g" | "kg";
 export interface ShipmentLabelParcel {
@@ -257,6 +259,8 @@ export interface ShipmentLabelParcel {
   height: number;
   /** The parcel's length. */
   length: number;
+  /** How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height. */
+  package_type: ShipmentLabelParcelPackageType;
   /** The parcel's weight. */
   weight: number;
   /** The unit of `weight`. */
@@ -312,11 +316,15 @@ export type CreateShipmentQuoteRequestLineItemsItem = CreateShipmentRequestLineI
 /** The payment lines the parcel carries. Their shipping address is where the parcel goes. */
 export type CreateShipmentQuoteRequestLineItemsList = Array<CreateShipmentRequestLineItemsItem>;
 export type CreateShipmentQuoteRequestParcelDimensionUnit = "in" | "cm";
+/** Defaults to `box`. A `poly_mailer` needs no `height`. */
+export type CreateShipmentQuoteRequestParcelPackageType = "box" | "poly_mailer";
 export type CreateShipmentQuoteRequestParcelWeightUnit = "oz" | "lb" | "g" | "kg";
 export interface CreateShipmentQuoteRequestParcel {
   dimension_unit: CreateShipmentQuoteRequestParcelDimensionUnit | (string & {});
-  height: number;
+  height?: number | undefined;
   length: number;
+  /** Defaults to `box`. A `poly_mailer` needs no `height`. */
+  package_type?: CreateShipmentQuoteRequestParcelPackageType | (string & {}) | undefined;
   weight: number;
   weight_unit: CreateShipmentQuoteRequestParcelWeightUnit | (string & {});
   width: number;
@@ -476,7 +484,7 @@ export const createShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<CreateShipmentRequest>,
-  output: __S(88, __c5, 8) as any as S.Schema<Shipment>,
+  output: __S(89, __c5, 9) as any as S.Schema<Shipment>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -493,8 +501,8 @@ export const createShipmentQuote: API.OperationMethod<
   CreateShipmentQuoteError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c7, 1) as any as S.Schema<CreateShipmentQuoteRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<CreateShipmentQuoteResponse>,
+  input: __S(114, __c7, 2) as any as S.Schema<CreateShipmentQuoteRequest>,
+  output: __S(117, __c7, 5) as any as S.Schema<CreateShipmentQuoteResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -512,7 +520,7 @@ export const getShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<GetShipmentRequest>,
-  output: __S(88, __c5, 8) as any as S.Schema<Shipment>,
+  output: __S(89, __c5, 9) as any as S.Schema<Shipment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -578,7 +586,7 @@ export const updateShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<UpdateShipmentRequest>,
-  output: __S(88, __c5, 8) as any as S.Schema<Shipment>,
+  output: __S(89, __c5, 9) as any as S.Schema<Shipment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -596,7 +604,7 @@ export const voidShipmentLabel: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<VoidShipmentLabelRequest>,
-  output: __S(88, __c5, 8) as any as S.Schema<Shipment>,
+  output: __S(89, __c5, 9) as any as S.Schema<Shipment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -663,17 +671,6 @@ function __c3(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          dimension_unit: S.String,
-          height: S.Number,
-          length: S.Number,
-          weight: S.Number,
-          weight_unit: S.String,
-          width: S.Number,
-        }),
-      ).annotate({ identifier: "ShipmentLabelParcel" });
   }
 }
 function __c4(j: number): any {
@@ -750,8 +747,20 @@ function __c5(j: number): any {
     case 5:
       return S.Array(__S(84, __c5, 4));
     case 6:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          dimension_unit: S.String,
+          height: S.Number,
+          length: S.Number,
+          package_type: S.String,
+          weight: S.Number,
+          weight_unit: S.String,
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "ShipmentLabelParcel" });
     case 7:
+      return S.Array(S.String);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -759,7 +768,7 @@ function __c5(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "ShipmentProduct" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
@@ -769,9 +778,9 @@ function __c5(j: number): any {
           label: S.NullOr(__S(83, __c5, 3)),
           line_items: __S(85, __c5, 5),
           membership_id: S.NullOr(S.String),
-          parcel: S.NullOr(__S(49, __c3, 1)),
-          payment_ids: __S(86, __c5, 6),
-          product: S.NullOr(__S(87, __c5, 7)),
+          parcel: S.NullOr(__S(86, __c5, 6)),
+          payment_ids: __S(87, __c5, 7),
+          product: S.NullOr(__S(88, __c5, 8)),
           status: S.String,
           updated_at: S.String,
         }),
@@ -794,6 +803,18 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          dimension_unit: S.String,
+          height: S.optional(S.Number),
+          length: S.Number,
+          package_type: S.optional(S.String),
+          weight: S.Number,
+          weight_unit: S.String,
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "CreateShipmentQuoteRequestParcel" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           city: S.String,
           country: S.String,
           line1: S.String,
@@ -804,20 +825,20 @@ function __c7(j: number): any {
           state: S.String,
         }),
       ).annotate({ identifier: "CreateShipmentQuoteRequestShipFrom" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
           line_items: S.optional(__S(65, __c4, 1)),
-          parcel: __S(49, __c3, 1),
-          ship_from: __S(112, __c7, 0),
+          parcel: __S(112, __c7, 0),
+          ship_from: __S(113, __c7, 1),
           shipment_id: S.optional(S.String),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
         }).pipe(T.Http({ method: "POST", uri: "/shipments/quotes", code: 200 })),
       ).annotate({ identifier: "CreateShipmentQuoteRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           amount: __S(48, __c3, 0),
@@ -828,12 +849,12 @@ function __c7(j: number): any {
           service: S.String,
         }),
       ).annotate({ identifier: "ShipmentRate" });
-    case 3:
-      return S.Array(__S(114, __c7, 2));
     case 4:
+      return S.Array(__S(115, __c7, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(115, __c7, 3),
+          data: __S(116, __c7, 4),
         }),
       ).annotate({ identifier: "CreateShipmentQuoteResponse" });
   }
@@ -855,7 +876,7 @@ function __c9(j: number): any {
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          payment_id: S.optional(__S(86, __c5, 6).pipe(T.Query())),
+          payment_id: S.optional(__S(87, __c5, 7).pipe(T.Query())),
           membership_id: S.optional(S.String.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
@@ -869,7 +890,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/shipments", code: 200 })),
       ).annotate({ identifier: "ListShipmentsRequest" });
     case 1:
-      return S.Array(__S(88, __c5, 8));
+      return S.Array(__S(89, __c5, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -906,7 +927,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           payment_id: S.String,
-          shipment: S.NullOr(__S(88, __c5, 8)),
+          shipment: S.NullOr(__S(89, __c5, 9)),
         }),
       ).annotate({ identifier: "ShipmentLookup" });
   }

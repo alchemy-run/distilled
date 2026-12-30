@@ -1,0 +1,21 @@
+{
+  "description": "`POST /sso/token` (SsoController_token) declares `client_id`, `client_secret`, `code` and `grant_type` as query parameters and again in its `TokenQueryDto` JSON body, so the SDK sent them, the client secret included, in the URL with an empty `{}` body. WorkOS sends them in the request body: the curl example at https://workos.com/docs/reference/sso/profile/get-profile-and-token posts them as a JSON body, and the official Node client's `sso.getProfileAndToken` (https://github.com/workos/workos-node/blob/main/src/sso/sso.ts) posts them as a form body. Moving them to the body also keeps the client secret and the code out of proxy and server logs.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.workos.api#SsoControllerTokenRequest/members/client_id/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.workos.api#SsoControllerTokenRequest/members/client_secret/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.workos.api#SsoControllerTokenRequest/members/code/traits/smithy.api#httpQuery"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.workos.api#SsoControllerTokenRequest/members/grant_type/traits/smithy.api#httpQuery"
+    }
+  ]
+}

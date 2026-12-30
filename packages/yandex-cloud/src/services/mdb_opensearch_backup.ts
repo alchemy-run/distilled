@@ -50,21 +50,21 @@ export interface GetBackupResponse {
   /** OpenSearch version used to create the backup. */
   opensearchVersion: string;
   /** Size of the backup in bytes. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** The number of indices in the backup. */
-  indicesTotal: string;
+  indicesTotal: bigint;
   /** Size of files which were copied as part of the incremental snapshot. */
-  incrementalSizeBytes: string;
+  incrementalSizeBytes: bigint;
   /** Size of files that are referenced by the snapshot. */
-  totalSizeBytes: string;
+  totalSizeBytes: bigint;
   /** The space amount required to restore from this backup. */
-  freeSpaceRequiredBytes: string;
+  freeSpaceRequiredBytes: bigint;
 }
 export interface ListBackupsRequest {
   /** ID of the folder to list backups in. */
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** The page token. To get the next page of results, set [page_token] to the [ListBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -84,15 +84,15 @@ export interface Backup {
   /** OpenSearch version used to create the backup. */
   opensearchVersion: string;
   /** Size of the backup in bytes. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** The number of indices in the backup. */
-  indicesTotal: string;
+  indicesTotal: bigint;
   /** Size of files which were copied as part of the incremental snapshot. */
-  incrementalSizeBytes: string;
+  incrementalSizeBytes: bigint;
   /** Size of files that are referenced by the snapshot. */
-  totalSizeBytes: string;
+  totalSizeBytes: bigint;
   /** The space amount required to restore from this backup. */
-  freeSpaceRequiredBytes: string;
+  freeSpaceRequiredBytes: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -172,18 +172,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          sourceClusterId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
-          indices: __S(4, __c1, 0),
-          opensearchVersion: S.String,
-          sizeBytes: S.String,
-          indicesTotal: S.String,
-          incrementalSizeBytes: S.String,
-          totalSizeBytes: S.String,
-          freeSpaceRequiredBytes: S.String,
+          indices: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          opensearchVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          indicesTotal: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          incrementalSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          totalSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          freeSpaceRequiredBytes: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
@@ -194,7 +196,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -210,8 +212,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          backups: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }

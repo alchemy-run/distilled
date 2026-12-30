@@ -73,7 +73,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -5248,13 +5248,13 @@ export type ComponentsEnumsReportBreakdown =
   | "REGION"
   | "COMMUNITY"
   | "LANGUAGE";
-/** Aggregations summarizing specific metrics or statistics. Up to **3 items** (4 with `COUNTRY` and `REGION`) can be chosen. > **Important:** Starting December 8, 2026, the following requests will return a `400 Bad Request`: - Requests using `HOUR` for a range longer than 7 days. The requested range can be any continuous 7-day period. - Requests containing more than 1 of `KEYWORD`, `COMMUNITY` (legacy `SUBREDDIT`), `INTEREST`, or `LANGUAGE`. - Requests that combine any of those 4 breakdowns with `DMA` (`METRO`), `REGION`, `GALLERY_ITEM_ID` (`CAROUSEL_CARD`), `OS_TYPE`, or `COUNTRY`. [Review the upcoming Reporting API changes and migration guidance](https://ads-api.reddit.com/docs/v3/guides/programs/reporting/upcoming-reporting-api-changes). */
+/** Aggregations summarizing specific metrics or statistics. Up to **3 items** (4 with `COUNTRY` and `REGION`) can be chosen. Requests return `400 Bad Request` in these cases. - Requests use `HOUR` for a date range longer than 7 days. Split longer ranges into requests of 7 days or less. - Requests contain more than 1 of `KEYWORD`, `COMMUNITY` (legacy `SUBREDDIT`), `INTEREST`, or `LANGUAGE`. - Requests combine any of those breakdowns with `DMA` (`METRO`), `REGION`, `GALLERY_ITEM_ID` (`CAROUSEL_CARD`), `OS_TYPE`, or `COUNTRY`. */
 export type GetReportRequestDataBreakdownsList = Array<
   ComponentsEnumsReportBreakdown | (string & {})
 >;
 /** An array of custom column IDs to show in your report. Learn how to create metrics with [custom columns](https://business.reddithelp.com/s/article/Custom-Columns). */
 export type GetReportRequestDataCustomColumnIdsList = Array<string>;
-/** A field that you want returned in your metrics. > **Important:** Slot-based custom conversion event fields matching `CONVERSION_CUSTOM_EVENT_1_*` through `CONVERSION_CUSTOM_EVENT_20_*` are **legacy fields**. Use `conversion_custom_events` to request custom conversion events by name going forward. */
+/** A field to return in the report metrics. Use `conversion_custom_events` to request custom conversion events by name. */
 export type ComponentsEnumsReportField =
   | "ACCOUNT_ID"
   | "AD_CREATE_TIME"
@@ -5265,24 +5265,6 @@ export type ComponentsEnumsReportField =
   | "AD_UPDATE_TIME"
   | "ADGROUP_CREATE_TIME"
   | "ADGROUP_UPDATE_TIME"
-  | "APP_INSTALL_ADD_PAYMENT_INFO_COUNT"
-  | "APP_INSTALL_ADD_PAYMENT_INFO_CVR"
-  | "APP_INSTALL_ADD_PAYMENT_INFO_ECPA"
-  | "APP_INSTALL_ADD_TO_CART_COUNT"
-  | "APP_INSTALL_ADD_TO_CART_CVR"
-  | "APP_INSTALL_ADD_TO_CART_ECPA"
-  | "APP_INSTALL_APP_LAUNCH_COUNT"
-  | "APP_INSTALL_APP_LAUNCH_CVR"
-  | "APP_INSTALL_APP_LAUNCH_ECPA"
-  | "APP_INSTALL_COMPLETED_TUTORIAL_COUNT"
-  | "APP_INSTALL_COMPLETED_TUTORIAL_CVR"
-  | "APP_INSTALL_COMPLETED_TUTORIAL_ECPA"
-  | "APP_INSTALL_INSTALL_COUNT"
-  | "APP_INSTALL_INSTALL_CVR"
-  | "APP_INSTALL_INSTALL_ECPA"
-  | "APP_INSTALL_LEVEL_ACHIEVED_COUNT"
-  | "APP_INSTALL_LEVEL_ACHIEVED_CVR"
-  | "APP_INSTALL_LEVEL_ACHIEVED_ECPA"
   | "APP_INSTALL_MMP_AD_CLICK_COUNT"
   | "APP_INSTALL_MMP_AD_CLICK_CVR"
   | "APP_INSTALL_MMP_AD_CLICK_ECPA"
@@ -5361,17 +5343,6 @@ export type ComponentsEnumsReportField =
   | "APP_INSTALL_MMP_VIEW_CONTENT_COUNT"
   | "APP_INSTALL_MMP_VIEW_CONTENT_CVR"
   | "APP_INSTALL_MMP_VIEW_CONTENT_ECPA"
-  | "APP_INSTALL_PURCHASE_COUNT"
-  | "APP_INSTALL_PURCHASE_CVR"
-  | "APP_INSTALL_PURCHASE_ECPA"
-  | "APP_INSTALL_REVENUE"
-  | "APP_INSTALL_ROAS_DOUBLE"
-  | "APP_INSTALL_SEARCH_COUNT"
-  | "APP_INSTALL_SEARCH_CVR"
-  | "APP_INSTALL_SEARCH_ECPA"
-  | "APP_INSTALL_SIGN_UP_COUNT"
-  | "APP_INSTALL_SIGN_UP_CVR"
-  | "APP_INSTALL_SIGN_UP_ECPA"
   | "APP_INSTALL_SKAN_AD_CLICK_COUNT"
   | "APP_INSTALL_SKAN_AD_CLICK_CVR"
   | "APP_INSTALL_SKAN_AD_CLICK_ECPA"
@@ -5451,13 +5422,6 @@ export type ComponentsEnumsReportField =
   | "APP_INSTALL_SKAN_VIEW_CONTENT_COUNT"
   | "APP_INSTALL_SKAN_VIEW_CONTENT_CVR"
   | "APP_INSTALL_SKAN_VIEW_CONTENT_ECPA"
-  | "APP_INSTALL_SPEND_CREDITS_COUNT"
-  | "APP_INSTALL_SPEND_CREDITS_CVR"
-  | "APP_INSTALL_SPEND_CREDITS_ECPA"
-  | "APP_INSTALL_TOTAL_CONVERSIONS"
-  | "APP_INSTALL_VIEW_CONTENT_COUNT"
-  | "APP_INSTALL_VIEW_CONTENT_CVR"
-  | "APP_INSTALL_VIEW_CONTENT_ECPA"
   | "BID_STRATEGY"
   | "CAMPAIGN_CREATE_TIME"
   | "CAMPAIGN_ID"
@@ -5476,152 +5440,6 @@ export type ComponentsEnumsReportField =
   | "CONVERSION_ADD_TO_WISHLIST_TOTAL_ITEMS"
   | "CONVERSION_ADD_TO_WISHLIST_TOTAL_VALUE"
   | "CONVERSION_ADD_TO_WISHLIST_VIEWS"
-  | "CONVERSION_CUSTOM_AVG_VALUE"
-  | "CONVERSION_CUSTOM_CLICKS"
-  | "CONVERSION_CUSTOM_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_10_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_10_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_10_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_10_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_10_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_10_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_10_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_11_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_11_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_11_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_11_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_11_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_11_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_11_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_12_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_12_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_12_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_12_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_12_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_12_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_12_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_13_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_13_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_13_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_13_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_13_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_13_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_13_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_14_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_14_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_14_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_14_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_14_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_14_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_14_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_15_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_15_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_15_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_15_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_15_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_15_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_15_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_16_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_16_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_16_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_16_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_16_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_16_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_16_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_17_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_17_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_17_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_17_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_17_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_17_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_17_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_18_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_18_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_18_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_18_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_18_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_18_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_18_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_19_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_19_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_19_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_19_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_19_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_19_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_19_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_1_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_1_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_1_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_1_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_1_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_1_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_1_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_20_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_20_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_20_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_20_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_20_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_20_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_20_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_2_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_2_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_2_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_2_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_2_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_2_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_2_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_3_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_3_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_3_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_3_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_3_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_3_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_3_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_4_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_4_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_4_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_4_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_4_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_4_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_4_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_5_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_5_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_5_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_5_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_5_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_5_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_5_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_6_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_6_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_6_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_6_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_6_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_6_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_6_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_7_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_7_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_7_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_7_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_7_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_7_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_7_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_8_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_8_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_8_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_8_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_8_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_8_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_8_VIEWS"
-  | "CONVERSION_CUSTOM_EVENT_9_AVG_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_9_CLICKS"
-  | "CONVERSION_CUSTOM_EVENT_9_ECPA"
-  | "CONVERSION_CUSTOM_EVENT_9_ROAS"
-  | "CONVERSION_CUSTOM_EVENT_9_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_EVENT_9_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_EVENT_9_VIEWS"
-  | "CONVERSION_CUSTOM_TOTAL_ITEMS"
-  | "CONVERSION_CUSTOM_TOTAL_VALUE"
-  | "CONVERSION_CUSTOM_VIEWS"
   | "CONVERSION_LEAD_AVG_VALUE"
   | "CONVERSION_LEAD_CLICKS"
   | "CONVERSION_LEAD_ECPA"
@@ -5703,7 +5521,7 @@ export type ComponentsEnumsReportField =
   | "COST_PER_COMPLETED_VIEW"
   | "CLICK_ATTRIBUTION_WINDOW"
   | "VIEW_ATTRIBUTION_WINDOW";
-/** Fields to return in your metrics. > **Important:** `CLICK_ATTRIBUTION_WINDOW`, `VIEW_ATTRIBUTION_WINDOW`, `GALLERY_ITEM_CAPTION`, and slot-based custom conversion event fields matching `CONVERSION_CUSTOM_EVENT_1_*` through `CONVERSION_CUSTOM_EVENT_20_*` are **legacy fields**. Use `conversion_custom_events` to request custom conversion events by name going forward. */
+/** Fields to return in your metrics. Use attribution-specific app-install fields such as `APP_INSTALL_MMP_INSTALL_COUNT` or `APP_INSTALL_SKAN_INSTALL_COUNT`. [Request custom conversion metrics by event name](https://ads-api.reddit.com/docs/v3/guides/programs/reporting/get-custom-event-report#name-key-structure) in `conversion_custom_events`. `CLICK_ATTRIBUTION_WINDOW`, `VIEW_ATTRIBUTION_WINDOW`, and `GALLERY_ITEM_CAPTION` are legacy fields. */
 export type GetReportRequestDataFieldsList = Array<ComponentsEnumsReportField | (string & {})>;
 /** The base conversion field to use for the metric. */
 export type ComponentsEnumConversionField =
@@ -5938,11 +5756,11 @@ export interface ComponentsSchemaConversionCustomEvent {
 export type ComponentsSchemaConversionCustomEventsArray =
   Array<ComponentsSchemaConversionCustomEvent>;
 export interface GetReportRequestData {
-  /** Aggregations summarizing specific metrics or statistics. Up to **3 items** (4 with `COUNTRY` and `REGION`) can be chosen. > **Important:** Starting December 8, 2026, the following requests will return a `400 Bad Request`: - Requests using `HOUR` for a range longer than 7 days. The requested range can be any continuous 7-day period. - Requests containing more than 1 of `KEYWORD`, `COMMUNITY` (legacy `SUBREDDIT`), `INTEREST`, or `LANGUAGE`. - Requests that combine any of those 4 breakdowns with `DMA` (`METRO`), `REGION`, `GALLERY_ITEM_ID` (`CAROUSEL_CARD`), `OS_TYPE`, or `COUNTRY`. [Review the upcoming Reporting API changes and migration guidance](https://ads-api.reddit.com/docs/v3/guides/programs/reporting/upcoming-reporting-api-changes). */
+  /** Aggregations summarizing specific metrics or statistics. Up to **3 items** (4 with `COUNTRY` and `REGION`) can be chosen. Requests return `400 Bad Request` in these cases. - Requests use `HOUR` for a date range longer than 7 days. Split longer ranges into requests of 7 days or less. - Requests contain more than 1 of `KEYWORD`, `COMMUNITY` (legacy `SUBREDDIT`), `INTEREST`, or `LANGUAGE`. - Requests combine any of those breakdowns with `DMA` (`METRO`), `REGION`, `GALLERY_ITEM_ID` (`CAROUSEL_CARD`), `OS_TYPE`, or `COUNTRY`. */
   breakdowns?: GetReportRequestDataBreakdownsList | undefined;
   /** An array of custom column IDs to show in your report. Learn how to create metrics with [custom columns](https://business.reddithelp.com/s/article/Custom-Columns). */
   custom_column_ids?: GetReportRequestDataCustomColumnIdsList | undefined;
-  /** Fields to return in your metrics. > **Important:** `CLICK_ATTRIBUTION_WINDOW`, `VIEW_ATTRIBUTION_WINDOW`, `GALLERY_ITEM_CAPTION`, and slot-based custom conversion event fields matching `CONVERSION_CUSTOM_EVENT_1_*` through `CONVERSION_CUSTOM_EVENT_20_*` are **legacy fields**. Use `conversion_custom_events` to request custom conversion events by name going forward. */
+  /** Fields to return in your metrics. Use attribution-specific app-install fields such as `APP_INSTALL_MMP_INSTALL_COUNT` or `APP_INSTALL_SKAN_INSTALL_COUNT`. [Request custom conversion metrics by event name](https://ads-api.reddit.com/docs/v3/guides/programs/reporting/get-custom-event-report#name-key-structure) in `conversion_custom_events`. `CLICK_ATTRIBUTION_WINDOW`, `VIEW_ATTRIBUTION_WINDOW`, and `GALLERY_ITEM_CAPTION` are legacy fields. */
   fields: GetReportRequestDataFieldsList;
   /** A comma-separated list to restrict results by limiting field to specific values or ranges. Learn about [filters](https://ads-api.reddit.com/docs/v3/filter-reporting-metrics). */
   filter?: string | undefined;
@@ -9195,6 +9013,8 @@ export interface ComponentsSchemaPixelConversionEventMetadataProductsItem {
   id: string;
   /** The product's name. */
   name?: string | undefined;
+  /** The case-sensitive product group ID from your catalog. Empty values are treated as omitted. */
+  item_group_id?: string | undefined;
   /** The number of units of this product. */
   quantity?: number | undefined;
   /** The unit price. */
@@ -15914,6 +15734,7 @@ function __c134(j: number): any {
           category: S.optional(S.String),
           id: S.String,
           name: S.optional(S.String),
+          item_group_id: S.optional(S.String),
           quantity: S.optional(S.Number),
           item_price: S.optional(S.Number),
         }),

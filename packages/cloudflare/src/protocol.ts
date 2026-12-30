@@ -33,6 +33,7 @@ import {
   TooManyRequests,
   Unauthorized,
   InvalidInput,
+  isRetryableServerStatus,
 } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
@@ -280,7 +281,7 @@ const httpStatusError = (
       retryAfter: parseRetryAfterForStatus(status, headers),
     });
   }
-  if (status >= 500) {
+  if (isRetryableServerStatus(status)) {
     return new InternalServerError({
       message,
       retryAfter: parseRetryAfterForStatus(status, headers),
@@ -636,7 +637,7 @@ const makeProtocol = <AE, AR>(options: {
               );
             }
           }
-          if (status >= 500) {
+          if (isRetryableServerStatus(status)) {
             return Effect.fail(httpStatusError(errorClasses, status, errorMessage, headers));
           }
 

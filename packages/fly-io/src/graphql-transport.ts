@@ -25,6 +25,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { Credentials, DEFAULT_FLY_API_BASE_URL } from "./credentials.ts";
 import { TELEMETRY } from "./graphql-telemetry.ts";
+import { Retry } from "./retry.ts";
 
 export type GraphQLRequirements = Credentials | HttpClient.HttpClient;
 
@@ -118,4 +119,5 @@ export const GraphQLLive = /*@__PURE__*/ Layer.succeed(GqlTransport, {
       };
     }),
   telemetry: TELEMETRY,
+  retry: Retry,
 });

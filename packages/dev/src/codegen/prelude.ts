@@ -44,6 +44,18 @@ export const TS_JSON_PRELUDE: Record<string, string> = {
 };
 
 /**
+ * {@link JSON_PRELUDE} for an API that writes a 64-bit integer as a JSON
+ * string, as proto3 JSON does: a `Long` is a `bigint`.
+ */
+export const PROTO_PRELUDE: Record<string, string> = {
+  ...JSON_PRELUDE,
+  Long: "S.BigInt.pipe(T.BigIntString())",
+};
+
+/** TypeScript types for {@link PROTO_PRELUDE}. */
+export const TS_PROTO_PRELUDE: Record<string, string> = { ...TS_JSON_PRELUDE, Long: "bigint" };
+
+/**
  * Schema reference resolver: prelude shapes map through the prelude table,
  * forward references (including into cycles) wrap in `S.suspend`.
  */

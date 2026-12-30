@@ -81,7 +81,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -160,7 +160,7 @@ export interface InstanceShape {
 }
 export interface EnsureBuildInstanceRequestExperimentalFeatures {
   shape?: InstanceShape | undefined;
-  cacheSizeMb?: string | undefined;
+  cacheSizeMb?: bigint | undefined;
   builderName?: string | undefined;
   sku?: string | undefined;
   /** Allows specifying a custom cache tag to allow sharing caches between differently named builders. */
@@ -201,7 +201,7 @@ export interface GetBuilderConfigurationRequest {
   /** Shape of the remote builder instance. Optional - overrides the default if given. */
   builderShape?: InstanceShape | undefined;
   /** If given, overrides the default cache volume size of the remote builder. Usable values are constrained by policy. */
-  cacheSizeMb?: string | undefined;
+  cacheSizeMb?: bigint | undefined;
   /** JSON serialized set of experimental values. Reach out to the Namespace team for more details. */
   experimental?: string | undefined;
 }
@@ -217,7 +217,7 @@ export interface GetBuilderConfigurationResponse {
   /** The instance shape (CPU, memory) of the builder. */
   shape?: InstanceShape | undefined;
   /** The size of the builder's cache volume in megabytes. */
-  cacheSizeMb: string;
+  cacheSizeMb: bigint;
   /** The endpoint to connect to (e.g. for the buildx remote driver). */
   buildkitEndpoint: string;
   /** The endpoint to connect to (e.g. for the buildx remote driver). Including protocol prefix (e.g. tcp:// ) and port (e.g. :443) */
@@ -242,9 +242,9 @@ export interface GetBuilderUsageRequest {
   periodEnd?: Date | undefined;
 }
 export interface GetBuilderUsageResponseUsage {
-  buildCount: string;
-  buildWallMinutes: string;
-  buildUnitMinutes: string;
+  buildCount: bigint;
+  buildWallMinutes: bigint;
+  buildUnitMinutes: bigint;
 }
 export interface GetBuilderUsageResponsePerDay {
   date?: Date | undefined;
@@ -437,18 +437,18 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           shape: S.optional(__S(18, __c2, 2)),
-          local: S.Boolean,
+          local: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "BuildMachine" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buildRef: S.String,
+          buildRef: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           buildMachine: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "GetBuildRecordResponse" });
@@ -460,7 +460,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shape: S.optional(__S(18, __c2, 2)),
-          cacheSizeMb: S.optional(S.String),
+          cacheSizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           builderName: S.optional(S.String),
           sku: S.optional(S.String),
           cacheIdentity: S.optional(S.String),
@@ -483,10 +483,10 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String,
-          endpoint: S.String,
-          encapsulation: S.String,
-          authentication: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          encapsulation: S.String.pipe(S.withDecodingDefaultKey("ENCAPSULATION_UNKNOWN")),
+          authentication: S.String.pipe(S.withDecodingDefaultKey("AUTHENTICATION_UNKNOWN")),
           deadline: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnsureBuildInstanceResponse" });
@@ -497,8 +497,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 1:
@@ -506,11 +506,11 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          virtualCpu: S.optional(S.Number),
-          memoryMegabytes: S.optional(S.Number),
-          machineArch: S.optional(S.String),
-          os: S.optional(S.String),
-          selectors: S.optional(__S(17, __c2, 1)),
+          virtualCpu: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          memoryMegabytes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          machineArch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          os: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          selectors: S.optional(__S(17, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "InstanceShape" });
   }
@@ -525,7 +525,7 @@ function __c3(j: number): any {
           returnNewCredentials: S.optional(S.Boolean),
           builderName: S.optional(S.String),
           builderShape: S.optional(__S(18, __c2, 2)),
-          cacheSizeMb: S.optional(S.String),
+          cacheSizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           experimental: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -538,8 +538,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clientCertificatePem: S.String,
-          privateKeyPem: S.String.pipe(T.SensitiveValue({})),
+          clientCertificatePem: S.String.pipe(S.withDecodingDefaultKey("")),
+          privateKeyPem: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "BuilderCredentials" });
@@ -547,10 +547,10 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shape: S.optional(__S(18, __c2, 2)),
-          cacheSizeMb: S.String,
-          buildkitEndpoint: S.String,
-          fullBuildkitEndpoint: S.String,
-          serverCaPem: S.String,
+          cacheSizeMb: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildkitEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          fullBuildkitEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          serverCaPem: S.String.pipe(S.withDecodingDefaultKey("")),
           credentials: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "GetBuilderConfigurationResponse" });
@@ -561,9 +561,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
-          month: S.optional(S.Number),
-          day: S.optional(S.Number),
+          year: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          month: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          day: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "Date" });
     case 1:
@@ -582,9 +582,9 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buildCount: S.String,
-          buildWallMinutes: S.String,
-          buildUnitMinutes: S.String,
+          buildCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildWallMinutes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildUnitMinutes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBuilderUsageResponseUsage" });
     case 3:
@@ -600,7 +600,7 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          perDay: __S(36, __c4, 4),
+          perDay: __S(36, __c4, 4).pipe(S.withDecodingDefaultKey([])),
           total: S.optional(__S(34, __c4, 2)),
           pendingTotal: S.optional(__S(34, __c4, 2)),
         }),

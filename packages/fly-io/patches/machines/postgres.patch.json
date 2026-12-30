@@ -1,5 +1,5 @@
 {
-  "description": "Match live Managed Postgres (/v1/postgres/*) wire behavior observed 2026-12-18 against api.machines.dev: (1) repeating DELETE /v1/postgres/{id} on an already-deleted cluster returns HTTP 410 Gone {\"error\":\"This cluster has been deleted\"}, so add Gone to PostgresDelete; (2) POST /v1/postgres accepts and returns pg_major_version \"18\" (and 422 reports \"pg_major_version must be 16, 17 or 18\"), so add \"18\" and mark PostgresClusterPgMajorVersion and PostgresCreateRequestPgMajorVersion open enums; (3) GET /v1/postgres/{id} returns endpoints.read.pooler on both dev-256 and basic plans (plus fork/restore clusters), so add optional read: PostgresNodeEndpoints to PostgresClusterEndpoints.",
+  "description": "Match live Managed Postgres (/v1/postgres/*) wire behavior against api.machines.dev (observed 2026-12-22): (1) DELETE /v1/postgres/{id} and /v1/postgres/{id} sub-resource endpoints on a deleting or deleted cluster return HTTP 410 Gone ({\"error\":\"This cluster is being deleted\"} / {\"error\":\"This cluster has been deleted\"}), so add Gone to PostgresDelete and those 10 sub-resource operations; (2) POST /v1/postgres accepts and returns pg_major_version \"18\" (and 422 reports \"pg_major_version must be 16, 17 or 18\"), so add \"18\" and mark PostgresClusterPgMajorVersion and PostgresCreateRequestPgMajorVersion open enums; (3) GET /v1/postgres/{id} returns endpoints.read.pooler on both dev-256 and basic plans (plus fork/restore clusters), so add optional read: PostgresNodeEndpoints to PostgresClusterEndpoints.",
   "patches": [
     {
       "op": "add",
@@ -26,6 +26,76 @@
     {
       "op": "add",
       "path": "/shapes/com.flyio.machines#PostgresDelete/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresAttachmentsDelete/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresDatabasesList/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresDatabasesDelete/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresDatabasesQuery/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresExtensionsList/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresExtensionsDisable/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresQueriesActive/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresUsersList/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresUsersDelete/errors/-",
+      "value": {
+        "target": "com.flyio.machines#Gone"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#PostgresUsersCredentials/errors/-",
       "value": {
         "target": "com.flyio.machines#Gone"
       }

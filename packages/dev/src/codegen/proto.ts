@@ -22,7 +22,12 @@
  * JSON at the gRPC method path — Connect-JSON / grpc-JSON transcoding shape.
  */
 
-import { DEFAULT_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import {
+  DEFAULT_TRAIT,
+  OPEN_ENUM_TRAIT,
+  PROTO3_JSON_METADATA,
+  SERVER_STREAMING_TRAIT,
+} from "./members.ts";
 import {
   ERROR_MATCHERS_TRAIT,
   isSensitiveMemberName,
@@ -50,15 +55,15 @@ const SCALAR_TARGETS: Record<string, string> = {
   double: PRELUDE.Double,
   float: PRELUDE.Float,
   int32: PRELUDE.Integer,
-  int64: PRELUDE.String,
+  int64: PRELUDE.Long,
   uint32: PRELUDE.Integer,
-  uint64: PRELUDE.String,
+  uint64: PRELUDE.Long,
   sint32: PRELUDE.Integer,
-  sint64: PRELUDE.String,
+  sint64: PRELUDE.Long,
   fixed32: PRELUDE.Integer,
-  fixed64: PRELUDE.String,
+  fixed64: PRELUDE.Long,
   sfixed32: PRELUDE.Integer,
-  sfixed64: PRELUDE.String,
+  sfixed64: PRELUDE.Long,
   bool: PRELUDE.Boolean,
   string: PRELUDE.String,
   bytes: PRELUDE.Blob,
@@ -76,8 +81,8 @@ const WKT_TARGETS: Record<string, string> = {
   "google.protobuf.BytesValue": PRELUDE.Blob,
   "google.protobuf.Int32Value": PRELUDE.Integer,
   "google.protobuf.UInt32Value": PRELUDE.Integer,
-  "google.protobuf.Int64Value": PRELUDE.String,
-  "google.protobuf.UInt64Value": PRELUDE.String,
+  "google.protobuf.Int64Value": PRELUDE.Long,
+  "google.protobuf.UInt64Value": PRELUDE.Long,
   "google.protobuf.FloatValue": PRELUDE.Float,
   "google.protobuf.DoubleValue": PRELUDE.Double,
   "google.protobuf.FieldMask": PRELUDE.String,
@@ -199,6 +204,12 @@ export interface ProtoConvertOptions {
    */
   readonly httpRules?: boolean;
   readonly skipDeprecated?: boolean;
+  /**
+   * The SDK sends binary protobuf ({@link protoDescriptors}). Its codec fills
+   * a missing field's default from the descriptors, so the generated schemas
+   * leave the defaults out.
+   */
+  readonly binary?: boolean;
   /**
    * Error shapes declared on every operation, matched by HTTP status and,
    * when `code` is given, by the `code` member of the error body.
@@ -1343,6 +1354,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     model: {
       smithy: "2.0",
       metadata: {
+        ...(options.binary ? {} : { [PROTO3_JSON_METADATA]: true }),
         suppressions: [
           { id: "HttpUriConflict", namespace: "*" },
           { id: "HttpMethodSemantics", namespace: "*" },

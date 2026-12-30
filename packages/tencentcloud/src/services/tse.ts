@@ -897,6 +897,11 @@ export interface KongUpstreamInfo {
   ScfLambdaQualifier?: string | undefined;
   SlowStart?: number | undefined;
   Algorithm?: string | undefined;
+  HashOn?: string | undefined;
+  HashOnHeader?: string | undefined;
+  HashOnCookie?: string | undefined;
+  HashOnCookiePath?: string | undefined;
+  Slots?: number | undefined;
   AutoScalingGroupID?: string | undefined;
   AutoScalingCvmPort?: number | undefined;
   AutoScalingTatCmdStatus?: string | undefined;
@@ -2207,6 +2212,13 @@ export interface CloudNativeAPIGatewayConfig {
   NetworkId?: string | undefined;
   IPV6FullChain?: boolean | undefined;
   CustomizedConfigContent?: string | undefined;
+  ForceHTTPSRedirect?: boolean | undefined;
+  ForceHTTPSRedirectTaskStatus?: string | undefined;
+  ForceHTTPSRedirectConfigurable?: boolean | undefined;
+  CloudFirewallEndPointId?: string | null | undefined;
+  CloudFirewallEndPointServiceId?: string | null | undefined;
+  LoadBalancerType?: string | null | undefined;
+  LoadBalancerTypeEditable?: boolean | null | undefined;
 }
 export type CloudNativeAPIGatewayConfigList = Array<CloudNativeAPIGatewayConfig>;
 export interface DescribeCloudNativeAPIGatewayConfigResult {
@@ -2641,6 +2653,13 @@ export interface KongUserTagKV {
   TagValue?: string | undefined;
 }
 export type KongUserTagKVList = Array<KongUserTagKV>;
+export interface HostCertStatus {
+  Host?: string | undefined;
+  Status?: string | undefined;
+  CertId?: string | null | undefined;
+  CertSource?: string | undefined;
+}
+export type HostCertStatusList = Array<HostCertStatus>;
 export interface KongRoutePreview {
   ID?: string | undefined;
   Name?: string | undefined;
@@ -2664,6 +2683,8 @@ export interface KongRoutePreview {
   Tags?: KongUserTagKVList | undefined;
   Timeout?: number | null | undefined;
   TimeoutSource?: string | undefined;
+  HostCerts?: HostCertStatusList | undefined;
+  BreakerBadge?: string | null | undefined;
 }
 export type KongRoutePreviewList = Array<KongRoutePreview>;
 export interface KongServiceRouteList {
@@ -2817,6 +2838,8 @@ export interface KongServicePreview {
   CreatedTime?: string | undefined;
   Editable?: boolean | undefined;
   Path?: string | null | undefined;
+  BreakerBadge?: string | null | undefined;
+  FallbackTargetBadge?: string | null | undefined;
 }
 export type KongServicePreviewList = Array<KongServicePreview>;
 export interface KongServices {
@@ -10607,6 +10630,11 @@ function __c98(j: number): any {
           ScfLambdaQualifier: S.optional(S.String),
           SlowStart: S.optional(S.Number),
           Algorithm: S.optional(S.String),
+          HashOn: S.optional(S.String),
+          HashOnHeader: S.optional(S.String),
+          HashOnCookie: S.optional(S.String),
+          HashOnCookiePath: S.optional(S.String),
+          Slots: S.optional(S.Number),
           AutoScalingGroupID: S.optional(S.String),
           AutoScalingCvmPort: S.optional(S.Number),
           AutoScalingTatCmdStatus: S.optional(S.String),
@@ -13170,6 +13198,13 @@ function __c193(j: number): any {
           NetworkId: S.optional(S.String),
           IPV6FullChain: S.optional(S.Boolean),
           CustomizedConfigContent: S.optional(S.String),
+          ForceHTTPSRedirect: S.optional(S.Boolean),
+          ForceHTTPSRedirectTaskStatus: S.optional(S.String),
+          ForceHTTPSRedirectConfigurable: S.optional(S.Boolean),
+          CloudFirewallEndPointId: S.optional(S.NullOr(S.String)),
+          CloudFirewallEndPointServiceId: S.optional(S.NullOr(S.String)),
+          LoadBalancerType: S.optional(S.NullOr(S.String)),
+          LoadBalancerTypeEditable: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CloudNativeAPIGatewayConfig" });
   }
@@ -14050,7 +14085,7 @@ function __c221(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RouteList: S.optional(__S(7107, __c222, 3)),
+          RouteList: S.optional(__S(7109, __c222, 5)),
           TotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "KongServiceRouteList" });
@@ -14078,6 +14113,17 @@ function __c222(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          Host: S.optional(S.String),
+          Status: S.optional(S.String),
+          CertId: S.optional(S.NullOr(S.String)),
+          CertSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HostCertStatus" });
+    case 3:
+      return S.Array(__S(7106, __c222, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           ID: S.optional(S.String),
           Name: S.optional(S.String),
           Methods: S.optional(S.NullOr(__S(32, __c1, 0))),
@@ -14100,10 +14146,12 @@ function __c222(j: number): any {
           Tags: S.optional(__S(7105, __c222, 1)),
           Timeout: S.optional(S.NullOr(S.Number)),
           TimeoutSource: S.optional(S.String),
+          HostCerts: S.optional(__S(7107, __c222, 3)),
+          BreakerBadge: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "KongRoutePreview" });
-    case 3:
-      return S.Array(__S(7106, __c222, 2));
+    case 5:
+      return S.Array(__S(7108, __c222, 4));
   }
 }
 function __c223(j: number): any {
@@ -14368,6 +14416,8 @@ function __c230(j: number): any {
           CreatedTime: S.optional(S.String),
           Editable: S.optional(S.Boolean),
           Path: S.optional(S.NullOr(S.String)),
+          BreakerBadge: S.optional(S.NullOr(S.String)),
+          FallbackTargetBadge: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "KongServicePreview" });
   }
@@ -14487,7 +14537,7 @@ function __c233(j: number): any {
           Service: S.optional(__S(7360, __c230, 0)),
           RouteTotalCount: S.optional(S.Number),
           RouteHasMore: S.optional(S.Boolean),
-          Routes: S.optional(__S(7107, __c222, 3)),
+          Routes: S.optional(__S(7109, __c222, 5)),
         }),
       ).annotate({ identifier: "KongServiceRoute" });
     case 2:

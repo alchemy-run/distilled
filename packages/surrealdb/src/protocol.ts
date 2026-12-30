@@ -9,7 +9,8 @@
  *             base URL (default
  *             http://127.0.0.1:8000), resolved from the calling fiber on
  *             every request. Namespace/database selection is per-call via
- *             the `NS` / `DB` headers on the generated operations.
+ *             the `Surreal-NS` / `Surreal-DB` headers on the generated
+ *             operations.
  *
  *   response: 2xx JSON is the payload (sensitive members delivered as
  *             `Redacted`); non-2xx `{ code?, message }` bodies map to the

@@ -64,7 +64,6 @@ const splitter = () => {
 };
 
 export const execFrames: StreamFraming = {
-  collect: () => undefined,
   stream: (open) =>
     Stream.unwrap(
       Effect.map(open, ({ body, item }) =>

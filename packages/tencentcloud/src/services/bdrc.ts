@@ -241,6 +241,7 @@ export interface InternetAccessible {
   InternetMaxBandwidthOut?: number | undefined;
   PublicIpAssigned?: boolean | undefined;
   InternetServiceProvider?: string | undefined;
+  BandwidthPackageId?: string | undefined;
 }
 export interface LoginSettings {
   Password?: Redacted.Redacted<string> | undefined;
@@ -258,6 +259,11 @@ export interface EnhancedService {
   AutomationService?: RunSecurityServiceEnabled | undefined;
   BasicService?: RunSecurityServiceEnabled | undefined;
 }
+export interface DiskKmsInfo {
+  SourceDiskId?: string | undefined;
+  TargetKmsKeyId?: string | undefined;
+}
+export type DiskKmsInfoList = Array<DiskKmsInfo>;
 export interface CreateInstanceModel {
   SourceInstanceId: string;
   InstanceChargeType: string;
@@ -279,6 +285,8 @@ export interface CreateInstanceModel {
   StoppedMode?: string | undefined;
   CopyPairId?: string | undefined;
   RecoveryTime?: string | undefined;
+  DiskKmsInfos?: DiskKmsInfoList | undefined;
+  SecurityGroupIds?: StringList | undefined;
 }
 export type CreateInstanceModelList = Array<CreateInstanceModel>;
 export interface CreateInstanceCopyPairRequest {
@@ -1486,6 +1494,7 @@ export interface ModifyCopyPairAttributeRequest {
   UseDefaultPrivateIp?: boolean | undefined;
   LoginSettings?: LoginSettings | undefined;
   UseDefaultPassword?: boolean | undefined;
+  HostName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1600,6 +1609,7 @@ export interface RunFailoverCopyPairsResponse {
 }
 export interface RunInstancesWithBackupGroupRequest {
   BackupGroupId: string;
+  InternetAccessible?: InternetAccessible | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1664,8 +1674,8 @@ export const createAutoBackupPolicy: API.OperationMethod<
   CreateAutoBackupPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateAutoBackupPolicyRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<CreateAutoBackupPolicyResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateAutoBackupPolicyRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<CreateAutoBackupPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1681,8 +1691,8 @@ export const createBackupGroup: API.OperationMethod<
   CreateBackupGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<CreateBackupGroupRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<CreateBackupGroupResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<CreateBackupGroupRequest>,
+  output: __S(561, __c35, 1) as any as S.Schema<CreateBackupGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1698,8 +1708,8 @@ export const createBackupVault: API.OperationMethod<
   CreateBackupVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<CreateBackupVaultRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<CreateBackupVaultResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<CreateBackupVaultRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<CreateBackupVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1715,8 +1725,8 @@ export const createDisasterRecoveryProtectGroup: API.OperationMethod<
   CreateDisasterRecoveryProtectGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<CreateDisasterRecoveryProtectGroupRequest>,
-  output: __S(913, __c57, 1) as any as S.Schema<CreateDisasterRecoveryProtectGroupResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<CreateDisasterRecoveryProtectGroupRequest>,
+  output: __S(929, __c58, 1) as any as S.Schema<CreateDisasterRecoveryProtectGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1732,8 +1742,8 @@ export const createDisasterRecoverySitePair: API.OperationMethod<
   CreateDisasterRecoverySitePairError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<CreateDisasterRecoverySitePairRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<CreateDisasterRecoverySitePairResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<CreateDisasterRecoverySitePairRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<CreateDisasterRecoverySitePairResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1749,7 +1759,7 @@ export const createDisasterRecoveryVpcMapping: API.OperationMethod<
   CreateDisasterRecoveryVpcMappingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<CreateDisasterRecoveryVpcMappingRequest>,
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateDisasterRecoveryVpcMappingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateDisasterRecoveryVpcMappingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1766,8 +1776,8 @@ export const createFileBackup: API.OperationMethod<
   CreateFileBackupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CreateFileBackupRequest>,
-  output: __S(1377, __c86, 1) as any as S.Schema<CreateFileBackupResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<CreateFileBackupRequest>,
+  output: __S(1393, __c87, 1) as any as S.Schema<CreateFileBackupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1783,8 +1793,8 @@ export const createFileBackupPlan: API.OperationMethod<
   CreateFileBackupPlanError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1394, __c87, 2) as any as S.Schema<CreateFileBackupPlanRequest>,
-  output: __S(1395, __c87, 3) as any as S.Schema<CreateFileBackupPlanResponse>,
+  input: __S(1410, __c88, 2) as any as S.Schema<CreateFileBackupPlanRequest>,
+  output: __S(1411, __c88, 3) as any as S.Schema<CreateFileBackupPlanResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1818,7 +1828,7 @@ export const createInstanceCopyPair: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<CreateInstanceCopyPairRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<CreateInstanceCopyPairResponse>,
+  output: __S(160, __c10, 0) as any as S.Schema<CreateInstanceCopyPairResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1834,8 +1844,8 @@ export const createInstanceDrillPairs: API.OperationMethod<
   CreateInstanceDrillPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateInstanceDrillPairsRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<CreateInstanceDrillPairsResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateInstanceDrillPairsRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<CreateInstanceDrillPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1851,7 +1861,7 @@ export const createSecurityGroupMapping: API.OperationMethod<
   CreateSecurityGroupMappingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateSecurityGroupMappingRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<CreateSecurityGroupMappingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CreateSecurityGroupMappingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1868,7 +1878,7 @@ export const deleteAutoBackupPolicies: API.OperationMethod<
   DeleteAutoBackupPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteAutoBackupPoliciesRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteAutoBackupPoliciesRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteAutoBackupPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1885,7 +1895,7 @@ export const deleteBackupGroups: API.OperationMethod<
   DeleteBackupGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteBackupGroupsRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteBackupGroupsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteBackupGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1902,7 +1912,7 @@ export const deleteBackupVaults: API.OperationMethod<
   DeleteBackupVaultsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteBackupVaultsRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteBackupVaultsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteBackupVaultsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1919,7 +1929,7 @@ export const deleteCopyPairs: API.OperationMethod<
   DeleteCopyPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteCopyPairsRequest>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteCopyPairsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteCopyPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1936,7 +1946,7 @@ export const deleteDisasterRecoveryProtectGroups: API.OperationMethod<
   DeleteDisasterRecoveryProtectGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteDisasterRecoveryProtectGroupsRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteDisasterRecoveryProtectGroupsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteDisasterRecoveryProtectGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1953,7 +1963,7 @@ export const deleteDisasterRecoverySitePairs: API.OperationMethod<
   DeleteDisasterRecoverySitePairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteDisasterRecoverySitePairsRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteDisasterRecoverySitePairsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteDisasterRecoverySitePairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1970,7 +1980,7 @@ export const deleteDisasterRecoveryVpcMapping: API.OperationMethod<
   DeleteDisasterRecoveryVpcMappingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteDisasterRecoveryVpcMappingRequest>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteDisasterRecoveryVpcMappingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteDisasterRecoveryVpcMappingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1987,8 +1997,8 @@ export const deleteDrillPairs: API.OperationMethod<
   DeleteDrillPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteDrillPairsRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<DeleteDrillPairsResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteDrillPairsRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<DeleteDrillPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2004,7 +2014,7 @@ export const deleteFileBackupPlans: API.OperationMethod<
   DeleteFileBackupPlansError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteFileBackupPlansRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteFileBackupPlansRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteFileBackupPlansResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2021,7 +2031,7 @@ export const deleteFileBackups: API.OperationMethod<
   DeleteFileBackupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteFileBackupsRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteFileBackupsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteFileBackupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2038,7 +2048,7 @@ export const deleteSecurityGroupMapping: API.OperationMethod<
   DeleteSecurityGroupMappingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteSecurityGroupMappingRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteSecurityGroupMappingRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteSecurityGroupMappingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2055,8 +2065,8 @@ export const describeAutoBackupPolicies: API.OperationMethod<
   DescribeAutoBackupPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DescribeAutoBackupPoliciesRequest>,
-  output: __S(437, __c27, 5) as any as S.Schema<DescribeAutoBackupPoliciesResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DescribeAutoBackupPoliciesRequest>,
+  output: __S(453, __c28, 5) as any as S.Schema<DescribeAutoBackupPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2072,8 +2082,8 @@ export const describeBackupGroupRollbackTasks: API.OperationMethod<
   DescribeBackupGroupRollbackTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DescribeBackupGroupRollbackTasksRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<DescribeBackupGroupRollbackTasksResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DescribeBackupGroupRollbackTasksRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<DescribeBackupGroupRollbackTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2089,8 +2099,8 @@ export const describeBackupGroups: API.OperationMethod<
   DescribeBackupGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DescribeBackupGroupsRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<DescribeBackupGroupsResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DescribeBackupGroupsRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<DescribeBackupGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2106,8 +2116,8 @@ export const describeBackupGroupsDeniedActions: API.OperationMethod<
   DescribeBackupGroupsDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DescribeBackupGroupsDeniedActionsRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<DescribeBackupGroupsDeniedActionsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DescribeBackupGroupsDeniedActionsRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<DescribeBackupGroupsDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2123,8 +2133,8 @@ export const describeBackupInstances: API.OperationMethod<
   DescribeBackupInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DescribeBackupInstancesRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<DescribeBackupInstancesResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DescribeBackupInstancesRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<DescribeBackupInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2140,8 +2150,8 @@ export const describeBackupOverviewGeneral: API.OperationMethod<
   DescribeBackupOverviewGeneralError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DescribeBackupOverviewGeneralRequest>,
-  output: __S(566, __c35, 6) as any as S.Schema<DescribeBackupOverviewGeneralResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DescribeBackupOverviewGeneralRequest>,
+  output: __S(582, __c36, 6) as any as S.Schema<DescribeBackupOverviewGeneralResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2157,8 +2167,8 @@ export const describeBackupPlans: API.OperationMethod<
   DescribeBackupPlansError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DescribeBackupPlansRequest>,
-  output: __S(579, __c36, 3) as any as S.Schema<DescribeBackupPlansResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DescribeBackupPlansRequest>,
+  output: __S(595, __c37, 3) as any as S.Schema<DescribeBackupPlansResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2174,8 +2184,8 @@ export const describeBackupVaults: API.OperationMethod<
   DescribeBackupVaultsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<DescribeBackupVaultsRequest>,
-  output: __S(597, __c37, 5) as any as S.Schema<DescribeBackupVaultsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<DescribeBackupVaultsRequest>,
+  output: __S(613, __c38, 5) as any as S.Schema<DescribeBackupVaultsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2191,8 +2201,8 @@ export const describeBackupVaultsDeniedActions: API.OperationMethod<
   DescribeBackupVaultsDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<DescribeBackupVaultsDeniedActionsRequest>,
-  output: __S(611, __c38, 3) as any as S.Schema<DescribeBackupVaultsDeniedActionsResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DescribeBackupVaultsDeniedActionsRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<DescribeBackupVaultsDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2208,8 +2218,8 @@ export const describeCommonBackupPoints: API.OperationMethod<
   DescribeCommonBackupPointsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<DescribeCommonBackupPointsRequest>,
-  output: __S(629, __c39, 5) as any as S.Schema<DescribeCommonBackupPointsResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<DescribeCommonBackupPointsRequest>,
+  output: __S(645, __c40, 5) as any as S.Schema<DescribeCommonBackupPointsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2225,8 +2235,8 @@ export const describeCopyPairs: API.OperationMethod<
   DescribeCopyPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<DescribeCopyPairsRequest>,
-  output: __S(645, __c40, 5) as any as S.Schema<DescribeCopyPairsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<DescribeCopyPairsRequest>,
+  output: __S(661, __c41, 5) as any as S.Schema<DescribeCopyPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2242,8 +2252,8 @@ export const describeCopyPairsDeniedActions: API.OperationMethod<
   DescribeCopyPairsDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DescribeCopyPairsDeniedActionsRequest>,
-  output: __S(659, __c41, 3) as any as S.Schema<DescribeCopyPairsDeniedActionsResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<DescribeCopyPairsDeniedActionsRequest>,
+  output: __S(675, __c42, 3) as any as S.Schema<DescribeCopyPairsDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2259,8 +2269,8 @@ export const describeDisasterRecoveryDrillGroups: API.OperationMethod<
   DescribeDisasterRecoveryDrillGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<DescribeDisasterRecoveryDrillGroupsRequest>,
-  output: __S(677, __c42, 5) as any as S.Schema<DescribeDisasterRecoveryDrillGroupsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<DescribeDisasterRecoveryDrillGroupsRequest>,
+  output: __S(693, __c43, 5) as any as S.Schema<DescribeDisasterRecoveryDrillGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2276,8 +2286,8 @@ export const describeDisasterRecoveryOverview: API.OperationMethod<
   DescribeDisasterRecoveryOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<DescribeDisasterRecoveryOverviewRequest>,
-  output: __S(691, __c43, 3) as any as S.Schema<DescribeDisasterRecoveryOverviewResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<DescribeDisasterRecoveryOverviewRequest>,
+  output: __S(707, __c44, 3) as any as S.Schema<DescribeDisasterRecoveryOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2293,8 +2303,8 @@ export const describeDisasterRecoveryProtectGroups: API.OperationMethod<
   DescribeDisasterRecoveryProtectGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<DescribeDisasterRecoveryProtectGroupsRequest>,
-  output: __S(707, __c44, 3) as any as S.Schema<DescribeDisasterRecoveryProtectGroupsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<DescribeDisasterRecoveryProtectGroupsRequest>,
+  output: __S(723, __c45, 3) as any as S.Schema<DescribeDisasterRecoveryProtectGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2310,8 +2320,8 @@ export const describeDisasterRecoverySitePairs: API.OperationMethod<
   DescribeDisasterRecoverySitePairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DescribeDisasterRecoverySitePairsRequest>,
-  output: __S(758, __c47, 6) as any as S.Schema<DescribeDisasterRecoverySitePairsResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<DescribeDisasterRecoverySitePairsRequest>,
+  output: __S(774, __c48, 6) as any as S.Schema<DescribeDisasterRecoverySitePairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2328,13 +2338,13 @@ export const describeDisasterRecoverySitePairsDeniedActions: API.OperationMethod
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    768,
-    __c48,
+    784,
+    __c49,
     0,
   ) as any as S.Schema<DescribeDisasterRecoverySitePairsDeniedActionsRequest>,
   output: __S(
-    771,
-    __c48,
+    787,
+    __c49,
     3,
   ) as any as S.Schema<DescribeDisasterRecoverySitePairsDeniedActionsResponse>,
   errors: [],
@@ -2352,8 +2362,8 @@ export const describeDisasterRecoverySupportRegion: API.OperationMethod<
   DescribeDisasterRecoverySupportRegionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<DescribeDisasterRecoverySupportRegionRequest>,
-  output: __S(789, __c49, 5) as any as S.Schema<DescribeDisasterRecoverySupportRegionResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<DescribeDisasterRecoverySupportRegionRequest>,
+  output: __S(805, __c50, 5) as any as S.Schema<DescribeDisasterRecoverySupportRegionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2369,8 +2379,8 @@ export const describeDisks: API.OperationMethod<
   DescribeDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<DescribeDisksRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<DescribeDisksResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<DescribeDisksRequest>,
+  output: __S(819, __c51, 3) as any as S.Schema<DescribeDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2386,8 +2396,8 @@ export const describeDrillPairs: API.OperationMethod<
   DescribeDrillPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DescribeDrillPairsRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<DescribeDrillPairsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<DescribeDrillPairsRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<DescribeDrillPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2403,8 +2413,8 @@ export const describeDrillPairsDeniedActions: API.OperationMethod<
   DescribeDrillPairsDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<DescribeDrillPairsDeniedActionsRequest>,
-  output: __S(835, __c52, 3) as any as S.Schema<DescribeDrillPairsDeniedActionsResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<DescribeDrillPairsDeniedActionsRequest>,
+  output: __S(851, __c53, 3) as any as S.Schema<DescribeDrillPairsDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2420,8 +2430,8 @@ export const describeFileBackupObjects: API.OperationMethod<
   DescribeFileBackupObjectsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<DescribeFileBackupObjectsRequest>,
-  output: __S(851, __c53, 3) as any as S.Schema<DescribeFileBackupObjectsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<DescribeFileBackupObjectsRequest>,
+  output: __S(867, __c54, 3) as any as S.Schema<DescribeFileBackupObjectsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2437,8 +2447,8 @@ export const describeFileBackupPlans: API.OperationMethod<
   DescribeFileBackupPlansError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<DescribeFileBackupPlansRequest>,
-  output: __S(870, __c54, 6) as any as S.Schema<DescribeFileBackupPlansResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<DescribeFileBackupPlansRequest>,
+  output: __S(886, __c55, 6) as any as S.Schema<DescribeFileBackupPlansResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2454,8 +2464,8 @@ export const describeFileBackups: API.OperationMethod<
   DescribeFileBackupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DescribeFileBackupsRequest>,
-  output: __S(883, __c55, 3) as any as S.Schema<DescribeFileBackupsResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<DescribeFileBackupsRequest>,
+  output: __S(899, __c56, 3) as any as S.Schema<DescribeFileBackupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2471,8 +2481,8 @@ export const describeFileBackupsDeniedActions: API.OperationMethod<
   DescribeFileBackupsDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DescribeFileBackupsDeniedActionsRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<DescribeFileBackupsDeniedActionsResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<DescribeFileBackupsDeniedActionsRequest>,
+  output: __S(915, __c57, 3) as any as S.Schema<DescribeFileBackupsDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2488,8 +2498,8 @@ export const describeFileRestoreTasks: API.OperationMethod<
   DescribeFileRestoreTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<DescribeFileRestoreTasksRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<DescribeFileRestoreTasksResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<DescribeFileRestoreTasksRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<DescribeFileRestoreTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2505,7 +2515,7 @@ export const describeJobs: API.OperationMethod<
   DescribeJobsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<DescribeJobsRequest>,
+  input: __S(960, __c60, 0) as any as S.Schema<DescribeJobsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DescribeJobsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2522,8 +2532,8 @@ export const describePriceCreateCopyPairs: API.OperationMethod<
   DescribePriceCreateCopyPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DescribePriceCreateCopyPairsRequest>,
-  output: __S(965, __c60, 5) as any as S.Schema<DescribePriceCreateCopyPairsResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<DescribePriceCreateCopyPairsRequest>,
+  output: __S(981, __c61, 5) as any as S.Schema<DescribePriceCreateCopyPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2539,8 +2549,8 @@ export const describeProtectedInstances: API.OperationMethod<
   DescribeProtectedInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DescribeProtectedInstancesRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<DescribeProtectedInstancesResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<DescribeProtectedInstancesRequest>,
+  output: __S(995, __c62, 3) as any as S.Schema<DescribeProtectedInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2556,8 +2566,8 @@ export const describeProtectGroupsDeniedActions: API.OperationMethod<
   DescribeProtectGroupsDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<DescribeProtectGroupsDeniedActionsRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<DescribeProtectGroupsDeniedActionsResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<DescribeProtectGroupsDeniedActionsRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<DescribeProtectGroupsDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2573,8 +2583,8 @@ export const describeSecurityGroupMappings: API.OperationMethod<
   DescribeSecurityGroupMappingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<DescribeSecurityGroupMappingsRequest>,
-  output: __S(1011, __c63, 3) as any as S.Schema<DescribeSecurityGroupMappingsResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<DescribeSecurityGroupMappingsRequest>,
+  output: __S(1027, __c64, 3) as any as S.Schema<DescribeSecurityGroupMappingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2590,8 +2600,8 @@ export const describeVpcMappings: API.OperationMethod<
   DescribeVpcMappingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<DescribeVpcMappingsRequest>,
-  output: __S(1027, __c64, 3) as any as S.Schema<DescribeVpcMappingsResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<DescribeVpcMappingsRequest>,
+  output: __S(1043, __c65, 3) as any as S.Schema<DescribeVpcMappingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2607,7 +2617,7 @@ export const finishFailoverCopyPairs: API.OperationMethod<
   FinishFailoverCopyPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<FinishFailoverCopyPairsRequest>,
+  input: __S(1056, __c66, 0) as any as S.Schema<FinishFailoverCopyPairsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<FinishFailoverCopyPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2624,7 +2634,7 @@ export const modifyAutoBackupPolicyAttribute: API.OperationMethod<
   ModifyAutoBackupPolicyAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ModifyAutoBackupPolicyAttributeRequest>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ModifyAutoBackupPolicyAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyAutoBackupPolicyAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2641,7 +2651,7 @@ export const modifyBackupAttribute: API.OperationMethod<
   ModifyBackupAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ModifyBackupAttributeRequest>,
+  input: __S(1088, __c68, 0) as any as S.Schema<ModifyBackupAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBackupAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2658,7 +2668,7 @@ export const modifyBackupVaultAttribute: API.OperationMethod<
   ModifyBackupVaultAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<ModifyBackupVaultAttributeRequest>,
+  input: __S(1120, __c70, 0) as any as S.Schema<ModifyBackupVaultAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyBackupVaultAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2675,7 +2685,7 @@ export const modifyCopyPairAttribute: API.OperationMethod<
   ModifyCopyPairAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<ModifyCopyPairAttributeRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<ModifyCopyPairAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyCopyPairAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2692,7 +2702,7 @@ export const modifyDrillGroupAttribute: API.OperationMethod<
   ModifyDrillGroupAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<ModifyDrillGroupAttributeRequest>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ModifyDrillGroupAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDrillGroupAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2709,7 +2719,7 @@ export const modifyDrillPairAttribute: API.OperationMethod<
   ModifyDrillPairAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<ModifyDrillPairAttributeRequest>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ModifyDrillPairAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyDrillPairAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2726,7 +2736,7 @@ export const modifyFileBackupAttribute: API.OperationMethod<
   ModifyFileBackupAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ModifyFileBackupAttributeRequest>,
+  input: __S(1184, __c74, 0) as any as S.Schema<ModifyFileBackupAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyFileBackupAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2743,7 +2753,7 @@ export const modifyFileBackupPlan: API.OperationMethod<
   ModifyFileBackupPlanError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ModifyFileBackupPlanRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<ModifyFileBackupPlanRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyFileBackupPlanResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2760,7 +2770,7 @@ export const modifyProtectGroupAttribute: API.OperationMethod<
   ModifyProtectGroupAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<ModifyProtectGroupAttributeRequest>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ModifyProtectGroupAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyProtectGroupAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2777,7 +2787,7 @@ export const modifySitePairAttribute: API.OperationMethod<
   ModifySitePairAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ModifySitePairAttributeRequest>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ModifySitePairAttributeRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifySitePairAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2794,7 +2804,7 @@ export const reportAgentMetrics: API.OperationMethod<
   ReportAgentMetricsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ReportAgentMetricsRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<ReportAgentMetricsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ReportAgentMetricsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2811,7 +2821,7 @@ export const reportGatewayHeartbeat: API.OperationMethod<
   ReportGatewayHeartbeatError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ReportGatewayHeartbeatRequest>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ReportGatewayHeartbeatRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ReportGatewayHeartbeatResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2828,7 +2838,7 @@ export const reportJobProgress: API.OperationMethod<
   ReportJobProgressError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<ReportJobProgressRequest>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ReportJobProgressRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ReportJobProgressResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2845,8 +2855,8 @@ export const runCopyPairTasks: API.OperationMethod<
   RunCopyPairTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<RunCopyPairTasksRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<RunCopyPairTasksResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<RunCopyPairTasksRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<RunCopyPairTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2862,8 +2872,8 @@ export const runFailoverCopyPairs: API.OperationMethod<
   RunFailoverCopyPairsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<RunFailoverCopyPairsRequest>,
-  output: __S(1313, __c82, 1) as any as S.Schema<RunFailoverCopyPairsResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<RunFailoverCopyPairsRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<RunFailoverCopyPairsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2879,8 +2889,8 @@ export const runInstancesWithBackupGroup: API.OperationMethod<
   RunInstancesWithBackupGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<RunInstancesWithBackupGroupRequest>,
-  output: __S(1329, __c83, 1) as any as S.Schema<RunInstancesWithBackupGroupResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<RunInstancesWithBackupGroupRequest>,
+  output: __S(1345, __c84, 1) as any as S.Schema<RunInstancesWithBackupGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2896,7 +2906,7 @@ export const stopCopyPairTasks: API.OperationMethod<
   StopCopyPairTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<StopCopyPairTasksRequest>,
+  input: __S(1360, __c85, 0) as any as S.Schema<StopCopyPairTasksRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<StopCopyPairTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2913,7 +2923,7 @@ export const unbindAutoBackupPolicy: API.OperationMethod<
   UnbindAutoBackupPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<UnbindAutoBackupPolicyRequest>,
+  input: __S(1376, __c86, 0) as any as S.Schema<UnbindAutoBackupPolicyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<UnbindAutoBackupPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3011,7 +3021,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ProtectGroupId: S.String,
-          CreateTargetInstanceParameters: __S(121, __c7, 9),
+          CreateTargetInstanceParameters: __S(122, __c7, 10),
           InstanceCopyPairName: S.optional(S.String),
           ClientToken: S.optional(S.String),
           RecoveryPointObjective: S.optional(S.Number),
@@ -3066,28 +3076,28 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          InternetChargeType: S.optional(S.String),
-          InternetMaxBandwidthOut: S.optional(S.Number),
-          PublicIpAssigned: S.optional(S.Boolean),
-          InternetServiceProvider: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InternetAccessible" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           Enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RunSecurityServiceEnabled" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          SecurityService: S.optional(__S(117, __c7, 5)),
+          MonitorService: S.optional(__S(117, __c7, 5)),
+          AutomationService: S.optional(__S(117, __c7, 5)),
+          BasicService: S.optional(__S(117, __c7, 5)),
+        }),
+      ).annotate({ identifier: "EnhancedService" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          SecurityService: S.optional(__S(118, __c7, 6)),
-          MonitorService: S.optional(__S(118, __c7, 6)),
-          AutomationService: S.optional(__S(118, __c7, 6)),
-          BasicService: S.optional(__S(118, __c7, 6)),
+          SourceDiskId: S.optional(S.String),
+          TargetKmsKeyId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnhancedService" });
+      ).annotate({ identifier: "DiskKmsInfo" });
     case 8:
+      return S.Array(__S(119, __c7, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           SourceInstanceId: S.String,
@@ -3099,10 +3109,10 @@ function __c7(j: number): any {
           InstanceType: S.optional(S.String),
           DataDisks: S.optional(__S(115, __c7, 3)),
           VirtualPrivateCloud: S.optional(__S(116, __c7, 4)),
-          InternetAccessible: S.optional(__S(117, __c7, 5)),
+          InternetAccessible: S.optional(__S(144, __c9, 0)),
           InstanceName: S.optional(S.String),
           LoginSettings: S.optional(__S(128, __c8, 0)),
-          EnhancedService: S.optional(__S(119, __c7, 7)),
+          EnhancedService: S.optional(__S(118, __c7, 6)),
           SpotPrice: S.optional(S.String),
           HostName: S.optional(S.String),
           UserData: S.optional(S.String),
@@ -3110,10 +3120,12 @@ function __c7(j: number): any {
           StoppedMode: S.optional(S.String),
           CopyPairId: S.optional(S.String),
           RecoveryTime: S.optional(S.String),
+          DiskKmsInfos: S.optional(__S(120, __c7, 8)),
+          SecurityGroupIds: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "CreateInstanceModel" });
-    case 9:
-      return S.Array(__S(120, __c7, 8));
+    case 10:
+      return S.Array(__S(121, __c7, 9));
   }
 }
 function __c8(j: number): any {
@@ -3133,13 +3145,27 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InternetChargeType: S.optional(S.String),
+          InternetMaxBandwidthOut: S.optional(S.Number),
+          PublicIpAssigned: S.optional(S.Boolean),
+          InternetServiceProvider: S.optional(S.String),
+          BandwidthPackageId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InternetAccessible" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           CopyPairIds: S.optional(__S(64, __c4, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceCopyPairResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3149,7 +3175,7 @@ function __c10(j: number): any {
           DrillPairGroupName: S.optional(S.String),
           CreationToken: S.optional(S.String),
           DrillPairGroupId: S.optional(S.String),
-          CreateTargetInstanceParameters: S.optional(__S(121, __c7, 9)),
+          CreateTargetInstanceParameters: S.optional(__S(122, __c7, 10)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "bdrc", version: "2026-03-30", action: "CreateInstanceDrillPairs" }),
@@ -3164,7 +3190,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateInstanceDrillPairsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3183,7 +3209,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateSecurityGroupMappingRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3196,7 +3222,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteAutoBackupPoliciesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3207,7 +3233,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteBackupGroupsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3218,7 +3244,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteBackupVaultsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3231,7 +3257,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteCopyPairsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3248,7 +3274,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteDisasterRecoveryProtectGroupsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3265,12 +3291,12 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteDisasterRecoverySitePairsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Policy: __S(321, __c20, 1),
+          Policy: __S(337, __c21, 1),
           IsPermanent: S.optional(S.Boolean),
           AutoBackupPolicyName: S.optional(S.String),
           IsActivated: S.optional(S.Boolean),
@@ -3279,7 +3305,7 @@ function __c18(j: number): any {
           RetentionAmount: S.optional(S.Number),
           StorageType: S.optional(S.String),
           VaultId: S.optional(S.String),
-          AdvancedRetentionPolicy: S.optional(__S(336, __c21, 0)),
+          AdvancedRetentionPolicy: S.optional(__S(352, __c22, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "bdrc", version: "2026-03-30", action: "CreateAutoBackupPolicy" }),
@@ -3294,28 +3320,28 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateAutoBackupPolicyResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DayOfWeek: S.optional(__S(304, __c19, 0)),
-          Hour: S.optional(__S(304, __c19, 0)),
-          DayOfMonth: S.optional(__S(304, __c19, 0)),
+          DayOfWeek: S.optional(__S(320, __c20, 0)),
+          Hour: S.optional(__S(320, __c20, 0)),
+          DayOfMonth: S.optional(__S(320, __c20, 0)),
           IntervalDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
     case 1:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(336, __c21, 0));
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3328,12 +3354,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "AdvancedRetentionPolicy" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          VpcMappingIds: __S(304, __c19, 0),
+          VpcMappingIds: __S(320, __c20, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -3345,7 +3371,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteDisasterRecoveryVpcMappingRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3366,18 +3392,18 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "DeleteDrillPairResult" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DeleteDrillPairResultSet: S.optional(__S(370, __c23, 2)),
+          DeleteDrillPairResultSet: S.optional(__S(386, __c24, 2)),
           DeleteDrillPairGroupSet: S.optional(__S(64, __c4, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteDrillPairsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3390,7 +3416,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteFileBackupPlansRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,7 +3426,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteFileBackupsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3418,12 +3444,12 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteSecurityGroupMappingRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3445,7 +3471,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "BackupResourceInfo" });
     case 2:
-      return S.Array(__S(433, __c27, 1));
+      return S.Array(__S(449, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3454,7 +3480,7 @@ function __c27(j: number): any {
           NextTriggerTime: S.optional(S.String),
           AutoBackupPolicyState: S.optional(S.String),
           AutoBackupPolicyName: S.optional(S.String),
-          Policy: S.optional(__S(321, __c20, 1)),
+          Policy: S.optional(__S(337, __c21, 1)),
           AutoBackupPolicyId: S.optional(S.String),
           CreateTime: S.optional(S.String),
           RetentionDays: S.optional(S.Number),
@@ -3467,23 +3493,23 @@ function __c27(j: number): any {
           SubAccountUin: S.optional(S.NullOr(S.String)),
           StorageType: S.optional(S.String),
           VaultId: S.optional(S.NullOr(S.String)),
-          AdvancedRetentionPolicy: S.optional(__S(336, __c21, 0)),
-          BackupResourceInfos: S.optional(S.NullOr(__S(434, __c27, 2))),
+          AdvancedRetentionPolicy: S.optional(__S(352, __c22, 0)),
+          BackupResourceInfos: S.optional(S.NullOr(__S(450, __c28, 2))),
         }),
       ).annotate({ identifier: "AutoBackupPolicy" });
     case 4:
-      return S.Array(__S(435, __c27, 3));
+      return S.Array(__S(451, __c28, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AutoBackupPolicySet: S.optional(__S(436, __c27, 4)),
+          AutoBackupPolicySet: S.optional(__S(452, __c28, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAutoBackupPoliciesResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,15 +3519,15 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "FilterModel" });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(464, __c29, 0));
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3533,23 +3559,23 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "BackupGroupRollbackTask" });
     case 2:
-      return S.Array(__S(465, __c29, 1));
+      return S.Array(__S(481, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RollbackTaskSet: S.optional(__S(466, __c29, 2)),
+          RollbackTaskSet: S.optional(__S(482, __c30, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupGroupRollbackTasksResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3583,18 +3609,18 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "BackupGroup" });
     case 2:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupGroupSet: S.optional(__S(482, __c30, 2)),
+          BackupGroupSet: S.optional(__S(498, __c31, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupGroupsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3613,21 +3639,21 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           BackupGroupId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "BackupGroupDeniedAction" });
     case 2:
-      return S.Array(__S(497, __c31, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          BackupGroupDeniedActionSet: S.optional(__S(498, __c31, 2)),
+          BackupGroupDeniedActionSet: S.optional(__S(514, __c32, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupGroupsDeniedActionsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3638,15 +3664,15 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "DeniedAction" });
     case 1:
-      return S.Array(__S(512, __c32, 0));
+      return S.Array(__S(528, __c33, 0));
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3671,18 +3697,18 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "BackupInstance" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupInstanceSet: S.optional(__S(530, __c33, 2)),
+          BackupInstanceSet: S.optional(__S(546, __c34, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupInstancesResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3702,7 +3728,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "CreateBackupGroupResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3756,37 +3782,37 @@ function __c35(j: number): any {
         S.Struct({
           TotalProtectedCount: S.optional(S.Number),
           TotalResourceCount: S.optional(S.Number),
-          Cvm: S.optional(__S(564, __c35, 4)),
-          CFS: S.optional(__S(564, __c35, 4)),
-          CFSAgent: S.optional(S.NullOr(__S(564, __c35, 4))),
-          COSAgent: S.optional(S.NullOr(__S(564, __c35, 4))),
-          LocalCVMAgent: S.optional(S.NullOr(__S(564, __c35, 4))),
-          LocalCFSAgent: S.optional(S.NullOr(__S(564, __c35, 4))),
+          Cvm: S.optional(__S(580, __c36, 4)),
+          CFS: S.optional(__S(580, __c36, 4)),
+          CFSAgent: S.optional(S.NullOr(__S(580, __c36, 4))),
+          COSAgent: S.optional(S.NullOr(__S(580, __c36, 4))),
+          LocalCVMAgent: S.optional(S.NullOr(__S(580, __c36, 4))),
+          LocalCFSAgent: S.optional(S.NullOr(__S(580, __c36, 4))),
         }),
       ).annotate({ identifier: "ProtectedResourceOverview" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          InstanceBackupOverview: S.optional(__S(561, __c35, 1)),
-          FileBackupOverview: S.optional(__S(561, __c35, 1)),
-          BackupPolicyOverview: S.optional(__S(562, __c35, 2)),
-          BackupVaultOverview: S.optional(__S(563, __c35, 3)),
-          ProtectedResourceOverview: S.optional(__S(565, __c35, 5)),
-          CFSAgentBackupOverview: S.optional(__S(561, __c35, 1)),
-          COSAgentBackupOverview: S.optional(__S(561, __c35, 1)),
-          LocalCVMAgentBackupOverview: S.optional(S.NullOr(__S(561, __c35, 1))),
-          LocalCFSAgentBackupOverview: S.optional(S.NullOr(__S(561, __c35, 1))),
+          InstanceBackupOverview: S.optional(__S(577, __c36, 1)),
+          FileBackupOverview: S.optional(__S(577, __c36, 1)),
+          BackupPolicyOverview: S.optional(__S(578, __c36, 2)),
+          BackupVaultOverview: S.optional(__S(579, __c36, 3)),
+          ProtectedResourceOverview: S.optional(__S(581, __c36, 5)),
+          CFSAgentBackupOverview: S.optional(__S(577, __c36, 1)),
+          COSAgentBackupOverview: S.optional(__S(577, __c36, 1)),
+          LocalCVMAgentBackupOverview: S.optional(S.NullOr(__S(577, __c36, 1))),
+          LocalCFSAgentBackupOverview: S.optional(S.NullOr(__S(577, __c36, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupOverviewGeneralResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3811,24 +3837,24 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "BackupPlan" });
     case 2:
-      return S.Array(__S(577, __c36, 1));
+      return S.Array(__S(593, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupPlanSet: S.optional(__S(578, __c36, 2)),
+          BackupPlanSet: S.optional(__S(594, __c37, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupPlansResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           VaultIds: S.optional(__S(64, __c4, 0)),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3846,7 +3872,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "TypeCount" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(609, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3857,8 +3883,8 @@ function __c37(j: number): any {
           EncryptType: S.optional(S.NullOr(S.String)),
           KmsKeyId: S.optional(S.NullOr(S.String)),
           VaultType: S.optional(S.String),
-          BackupPolicySet: S.optional(__S(594, __c37, 2)),
-          BackupSet: S.optional(__S(594, __c37, 2)),
+          BackupPolicySet: S.optional(__S(610, __c38, 2)),
+          BackupSet: S.optional(__S(610, __c38, 2)),
           Region: S.optional(S.String),
           CreateTime: S.optional(S.String),
           SourceDataSize: S.optional(S.Number),
@@ -3866,18 +3892,18 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "BackupVault" });
     case 4:
-      return S.Array(__S(595, __c37, 3));
+      return S.Array(__S(611, __c38, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupVaultSet: S.optional(__S(596, __c37, 4)),
+          BackupVaultSet: S.optional(__S(612, __c38, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupVaultsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3896,21 +3922,21 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           VaultId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "VaultDeniedAction" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(625, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          BackupVaultDeniedActionSet: S.optional(__S(610, __c38, 2)),
+          BackupVaultDeniedActionSet: S.optional(__S(626, __c39, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupVaultsDeniedActionsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3936,34 +3962,34 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "BackupDetail" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           BackupCommonTime: S.optional(S.String),
-          BackupDetailSet: S.optional(__S(626, __c39, 2)),
+          BackupDetailSet: S.optional(__S(642, __c40, 2)),
         }),
       ).annotate({ identifier: "CommonBackupPoint" });
     case 4:
-      return S.Array(__S(627, __c39, 3));
+      return S.Array(__S(643, __c40, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          CommonBackupPointSet: S.optional(__S(628, __c39, 4)),
+          CommonBackupPointSet: S.optional(__S(644, __c40, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCommonBackupPointsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CopyPairType: S.String,
           CopyPairIds: S.optional(__S(64, __c4, 0)),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -3986,7 +4012,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "DiskCopyPairForCvm" });
     case 2:
-      return S.Array(__S(641, __c40, 1));
+      return S.Array(__S(657, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4023,25 +4049,25 @@ function __c40(j: number): any {
           SubAccountUin: S.optional(S.NullOr(S.String)),
           DrillGroupId: S.optional(S.NullOr(S.String)),
           ProtectionTimeSet: S.optional(S.NullOr(__S(64, __c4, 0))),
-          DiskCopyPairSet: S.optional(S.NullOr(__S(642, __c40, 2))),
+          DiskCopyPairSet: S.optional(S.NullOr(__S(658, __c41, 2))),
           DeferredCreate: S.optional(S.Boolean),
           TargetCvmCreated: S.optional(S.Boolean),
           CvmCreateParams: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CopyPair" });
     case 4:
-      return S.Array(__S(643, __c40, 3));
+      return S.Array(__S(659, __c41, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          CopyPairSet: S.optional(__S(644, __c40, 4)),
+          CopyPairSet: S.optional(__S(660, __c41, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCopyPairsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4061,28 +4087,28 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CopyPairId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "CopyPairDeniedAction" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CopyPairDeniedActionSet: S.optional(__S(658, __c41, 2)),
+          CopyPairDeniedActionSet: S.optional(__S(674, __c42, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCopyPairsDeniedActionsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DrillGroupType: S.String,
           DrillGroupIds: S.optional(__S(64, __c4, 0)),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -4104,7 +4130,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "DrilledResourceStatus" });
     case 2:
-      return S.Array(__S(673, __c42, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4134,22 +4160,22 @@ function __c42(j: number): any {
           DrillZone: S.optional(S.String),
           DataDirection: S.optional(S.String),
           BindDrilledResourceCount: S.optional(S.Number),
-          DrilledResourceStatusSet: S.optional(__S(674, __c42, 2)),
+          DrilledResourceStatusSet: S.optional(__S(690, __c43, 2)),
         }),
       ).annotate({ identifier: "DisasterRecoveryDrillGroup" });
     case 4:
-      return S.Array(__S(675, __c42, 3));
+      return S.Array(__S(691, __c43, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DrillGroupSet: S.optional(__S(676, __c42, 4)),
+          DrillGroupSet: S.optional(__S(692, __c43, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisasterRecoveryDrillGroupsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4190,25 +4216,25 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "DisasterRecoveryOverview" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(705, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DisasterRecoveryOverview: S.optional(__S(689, __c43, 1)),
-          OverviewInRegionSet: S.optional(__S(690, __c43, 2)),
+          DisasterRecoveryOverview: S.optional(__S(705, __c44, 1)),
+          OverviewInRegionSet: S.optional(__S(706, __c44, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisasterRecoveryOverviewResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ProtectGroupType: S.String,
           ProtectGroupIds: S.optional(__S(64, __c4, 0)),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -4250,22 +4276,22 @@ function __c44(j: number): any {
           ModifyTime: S.optional(S.String),
           BindProtectedResourceCount: S.optional(S.NullOr(S.Number)),
           ErrorRecoveryPointObjectiveCount: S.optional(S.NullOr(S.Number)),
-          ProtectedResourceStatusSet: S.optional(S.NullOr(__S(721, __c45, 1))),
+          ProtectedResourceStatusSet: S.optional(S.NullOr(__S(737, __c46, 1))),
         }),
       ).annotate({ identifier: "ProtectGroup" });
     case 2:
-      return S.Array(__S(705, __c44, 1));
+      return S.Array(__S(721, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ProtectGroupSet: S.optional(__S(706, __c44, 2)),
+          ProtectGroupSet: S.optional(__S(722, __c45, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisasterRecoveryProtectGroupsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4275,10 +4301,10 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ProtectedResourceStatus" });
     case 1:
-      return S.Array(__S(720, __c45, 0));
+      return S.Array(__S(736, __c46, 0));
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4299,14 +4325,14 @@ function __c46(j: number): any {
       ).annotate({ identifier: "CreateBackupVaultResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SitePairType: S.String,
           SitePairIds: S.optional(__S(64, __c4, 0)),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -4328,7 +4354,7 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "ProtectedResource" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4368,24 +4394,24 @@ function __c47(j: number): any {
           CreateTime: S.optional(S.String),
           BindProtectGroupCount: S.optional(S.Number),
           ErrorRecoveryPointObjectiveCopyPairSet: S.optional(S.NullOr(__S(64, __c4, 0))),
-          ProtectedResourceSet: S.optional(S.NullOr(__S(754, __c47, 2))),
-          ProtectedResourceStatusSet: S.optional(S.NullOr(__S(721, __c45, 1))),
-          CrossCloudDetails: S.optional(S.NullOr(__S(755, __c47, 3))),
+          ProtectedResourceSet: S.optional(S.NullOr(__S(770, __c48, 2))),
+          ProtectedResourceStatusSet: S.optional(S.NullOr(__S(737, __c46, 1))),
+          CrossCloudDetails: S.optional(S.NullOr(__S(771, __c48, 3))),
         }),
       ).annotate({ identifier: "SitePair" });
     case 5:
-      return S.Array(__S(756, __c47, 4));
+      return S.Array(__S(772, __c48, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SitePairSet: S.optional(__S(757, __c47, 5)),
+          SitePairSet: S.optional(__S(773, __c48, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisasterRecoverySitePairsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4404,21 +4430,21 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SitePairId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "SitePairDeniedAction" });
     case 2:
-      return S.Array(__S(769, __c48, 1));
+      return S.Array(__S(785, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SitePairDeniedActionSet: S.optional(__S(770, __c48, 2)),
+          SitePairDeniedActionSet: S.optional(__S(786, __c49, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisasterRecoverySitePairsDeniedActionsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4442,29 +4468,29 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "SupportZoneRule" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(801, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           SourceRegion: S.optional(S.String),
           SupportType: S.optional(S.String),
           Status: S.optional(S.String),
-          SupportZoneRules: S.optional(S.NullOr(__S(786, __c49, 2))),
+          SupportZoneRules: S.optional(S.NullOr(__S(802, __c50, 2))),
         }),
       ).annotate({ identifier: "SupportRegionInfo" });
     case 4:
-      return S.Array(__S(787, __c49, 3));
+      return S.Array(__S(803, __c50, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SupportRegionSet: S.optional(__S(788, __c49, 4)),
+          SupportRegionSet: S.optional(__S(804, __c50, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisasterRecoverySupportRegionResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4482,25 +4508,25 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "DiskInfo" });
     case 2:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(817, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DiskInfoSet: S.optional(__S(802, __c50, 2)),
+          DiskInfoSet: S.optional(__S(818, __c51, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisksResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DrillPairType: S.String,
           DrillPairIds: S.optional(__S(64, __c4, 0)),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -4539,18 +4565,18 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "DrillPair" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(833, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DrillPairSet: S.optional(__S(818, __c51, 2)),
+          DrillPairSet: S.optional(__S(834, __c52, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDrillPairsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4570,21 +4596,21 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DrillPairId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "DrillPairDeniedAction" });
     case 2:
-      return S.Array(__S(833, __c52, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DrillPairDeniedActionSet: S.optional(__S(834, __c52, 2)),
+          DrillPairDeniedActionSet: S.optional(__S(850, __c53, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDrillPairsDeniedActionsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4612,19 +4638,19 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "FileInfo" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DirList: S.optional(__S(850, __c53, 2)),
-          FileList: S.optional(__S(850, __c53, 2)),
+          DirList: S.optional(__S(866, __c54, 2)),
+          FileList: S.optional(__S(866, __c54, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeFileBackupObjectsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4633,7 +4659,7 @@ function __c54(j: number): any {
           Limit: S.optional(S.Number),
           OrderField: S.optional(S.String),
           Order: S.optional(S.String),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           ResourceType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -4646,7 +4672,7 @@ function __c54(j: number): any {
           AspId: S.optional(S.String),
           AspName: S.optional(S.String),
           AspState: S.optional(S.String),
-          Policy: S.optional(__S(321, __c20, 1)),
+          Policy: S.optional(__S(337, __c21, 1)),
           IsActivated: S.optional(S.Boolean),
           IsPermanent: S.optional(S.Boolean),
           RetentionDays: S.optional(S.NullOr(S.Number)),
@@ -4662,7 +4688,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "FlowControlRule" });
     case 3:
-      return S.Array(__S(866, __c54, 2));
+      return S.Array(__S(882, __c55, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4677,13 +4703,13 @@ function __c54(j: number): any {
           Status: S.optional(S.String),
           AspId: S.optional(S.String),
           AspName: S.optional(S.String),
-          AspPolicy: S.optional(__S(865, __c54, 1)),
+          AspPolicy: S.optional(__S(881, __c55, 1)),
           LastExecuteTime: S.optional(S.String),
           NextTriggerTime: S.optional(S.String),
           CreatedTime: S.optional(S.String),
           LastTriggerError: S.optional(S.String),
           BackupCount: S.optional(S.Number),
-          FlowControlSettings: S.optional(__S(867, __c54, 3)),
+          FlowControlSettings: S.optional(__S(883, __c55, 3)),
           EnableObjectAcl: S.optional(S.NullOr(S.Boolean)),
           EnableObjectTags: S.optional(S.NullOr(S.Boolean)),
           ProductType: S.optional(S.NullOr(S.String)),
@@ -4691,18 +4717,18 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "PlanInfo" });
     case 5:
-      return S.Array(__S(868, __c54, 4));
+      return S.Array(__S(884, __c55, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          PlanSet: S.optional(__S(869, __c54, 5)),
+          PlanSet: S.optional(__S(885, __c55, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeFileBackupPlansResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4711,7 +4737,7 @@ function __c55(j: number): any {
           Limit: S.optional(S.Number),
           OrderField: S.optional(S.String),
           Order: S.optional(S.String),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           ResourceType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -4759,18 +4785,18 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "BackupInfo" });
     case 2:
-      return S.Array(__S(881, __c55, 1));
+      return S.Array(__S(897, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupSet: S.optional(__S(882, __c55, 2)),
+          BackupSet: S.optional(__S(898, __c56, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeFileBackupsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4789,21 +4815,21 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           BackupId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "BackupDeniedAction" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(913, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          BackupDeniedActionSet: S.optional(__S(898, __c56, 2)),
+          BackupDeniedActionSet: S.optional(__S(914, __c57, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeFileBackupsDeniedActionsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4831,12 +4857,12 @@ function __c57(j: number): any {
       ).annotate({ identifier: "CreateDisasterRecoveryProtectGroupResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -4876,18 +4902,18 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "RestoreTask" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RestoreTaskSet: S.optional(__S(930, __c58, 2)),
+          RestoreTaskSet: S.optional(__S(946, __c59, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeFileRestoreTasksResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4897,12 +4923,12 @@ function __c59(j: number): any {
       ).annotate({ identifier: "DescribeJobsRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DataCapacities: __S(304, __c19, 0),
+          DataCapacities: __S(320, __c20, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4924,7 +4950,7 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "CopyPairPriceDetail" });
     case 2:
-      return S.Array(__S(961, __c60, 1));
+      return S.Array(__S(977, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4934,21 +4960,21 @@ function __c60(j: number): any {
           UnitPriceDiscountHigh: S.optional(S.NullOr(S.String)),
           Discount: S.optional(S.NullOr(S.Number)),
           ChargeUnit: S.optional(S.NullOr(S.String)),
-          DetailPrices: S.optional(S.NullOr(__S(962, __c60, 2))),
+          DetailPrices: S.optional(S.NullOr(__S(978, __c61, 2))),
         }),
       ).annotate({ identifier: "CopyPairPrice" });
     case 4:
-      return S.Array(__S(963, __c60, 3));
+      return S.Array(__S(979, __c61, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          CopyPairPrices: S.optional(__S(964, __c60, 4)),
+          CopyPairPrices: S.optional(__S(980, __c61, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePriceCreateCopyPairsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4957,7 +4983,7 @@ function __c61(j: number): any {
           Limit: S.optional(S.Number),
           OrderField: S.optional(S.String),
           Order: S.optional(S.String),
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4986,18 +5012,18 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "ProtectInstance" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(993, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceSet: S.optional(__S(978, __c61, 2)),
+          InstanceSet: S.optional(__S(994, __c62, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProtectedInstancesResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5016,27 +5042,27 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ProtectGroupId: S.optional(S.String),
-          DeniedActions: S.optional(__S(513, __c32, 1)),
+          DeniedActions: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "ProtectGroupDeniedAction" });
     case 2:
-      return S.Array(__S(993, __c62, 1));
+      return S.Array(__S(1009, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ProtectGroupDeniedActionSet: S.optional(__S(994, __c62, 2)),
+          ProtectGroupDeniedActionSet: S.optional(__S(1010, __c63, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProtectGroupsDeniedActionsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SitePairId: S.String,
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -5061,24 +5087,24 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "SecurityGroupMapping" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(1025, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SecurityGroupMappingSet: S.optional(__S(1010, __c63, 2)),
+          SecurityGroupMappingSet: S.optional(__S(1026, __c64, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecurityGroupMappingsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SitePairId: S.String,
-          Filters: S.optional(__S(449, __c28, 1)),
+          Filters: S.optional(__S(465, __c29, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -5100,18 +5126,18 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "VpcMapping" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(1041, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          VpcMappingSet: S.optional(__S(1026, __c64, 2)),
+          VpcMappingSet: S.optional(__S(1042, __c65, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVpcMappingsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5125,13 +5151,13 @@ function __c65(j: number): any {
       ).annotate({ identifier: "FinishFailoverCopyPairsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AutoBackupPolicyId: S.String,
-          Policy: S.optional(__S(321, __c20, 1)),
+          Policy: S.optional(__S(337, __c21, 1)),
           IsPermanent: S.optional(S.Boolean),
           AutoBackupPolicyName: S.optional(S.String),
           IsActivated: S.optional(S.Boolean),
@@ -5140,7 +5166,7 @@ function __c66(j: number): any {
           RetentionAmount: S.optional(S.Number),
           StorageType: S.optional(S.String),
           VaultId: S.optional(S.String),
-          AdvancedRetentionPolicy: S.optional(__S(336, __c21, 0)),
+          AdvancedRetentionPolicy: S.optional(__S(352, __c22, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -5152,7 +5178,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ModifyAutoBackupPolicyAttributeRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5168,7 +5194,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ModifyBackupAttributeRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5201,7 +5227,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateDisasterRecoverySitePairResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5220,7 +5246,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ModifyBackupVaultAttributeRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5233,6 +5259,7 @@ function __c70(j: number): any {
           UseDefaultPrivateIp: S.optional(S.Boolean),
           LoginSettings: S.optional(__S(128, __c8, 0)),
           UseDefaultPassword: S.optional(S.Boolean),
+          HostName: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "bdrc", version: "2026-03-30", action: "ModifyCopyPairAttribute" }),
@@ -5240,7 +5267,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ModifyCopyPairAttributeRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5254,7 +5281,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ModifyDrillGroupAttributeRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5268,7 +5295,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ModifyDrillPairAttributeRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5284,7 +5311,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ModifyFileBackupAttributeRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5305,7 +5332,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ModifyFileBackupPlanRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5323,7 +5350,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ModifyProtectGroupAttributeRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5337,7 +5364,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ModifySitePairAttributeRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5347,7 +5374,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ReportAgentMetricsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5359,7 +5386,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ReportGatewayHeartbeatRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5380,7 +5407,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "CreateDisasterRecoveryVpcMappingRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5390,7 +5417,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ReportJobProgressRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5402,7 +5429,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "RunCopyPairTasksRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5425,12 +5452,13 @@ function __c82(j: number): any {
       ).annotate({ identifier: "RunFailoverCopyPairsResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           BackupGroupId: S.String,
+          InternetAccessible: S.optional(__S(144, __c9, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -5449,7 +5477,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "RunInstancesWithBackupGroupResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5461,7 +5489,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "StopCopyPairTasksRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5473,7 +5501,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UnbindAutoBackupPolicyRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5502,7 +5530,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateFileBackupResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5518,14 +5546,14 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "ResourcePlan" });
     case 1:
-      return S.Array(__S(1392, __c87, 0));
+      return S.Array(__S(1408, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           PolicyId: S.String,
           BackupStorageId: S.optional(S.String),
           PlanName: S.optional(S.String),
-          Resources: S.optional(__S(1393, __c87, 1)),
+          Resources: S.optional(__S(1409, __c88, 1)),
           ResourceType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(

@@ -206,6 +206,8 @@ export interface CpuCatalogRegion {
   default_arch: CpuArchitecture;
   /** Default CPU type for an unhinted create, when configured. */
   default_type?: string | null | undefined;
+  /** Whether a DGX Spark host is live in this region, so a GPU create with `gpu_type` `gb10` can run here. A Spark host builds no images: an image for such a create is imported in another region of the same macro region. If this field is absent, DGX Spark availability is unknown. */
+  dgx_spark?: boolean | null | undefined;
   /** Region identifier. */
   id: string;
 }
@@ -219,6 +221,59 @@ export interface CpuCatalog {
   cpu_types: CpuCatalogCpuTypesList;
   /** Regions included in the catalog. */
   regions: CpuCatalogRegionsList;
+}
+export interface GetGpuCatalogRequest {
+  /** Comma-separated region IDs, as GET /regions lists them. A region that contains others stands for the regions inside it that a create naming it can land in. Defaults to every listed region. */
+  region_ids?: string | undefined;
+}
+/** How recent a region's GPU figures are. */
+export type GpuCatalogStatus = "reported" | "stale" | "unreported";
+/** Every `gpu` a create naming only this type is accepted for here. */
+export type GpuCatalogTypeAcceptedCountsList = Array<number>;
+/** Every `gpu` that recently could start with default resources; null unless `gpu_status` is `reported`. */
+export type GpuCatalogTypeFreeCountsList = Array<number>;
+/** One GPU type in one region. */
+export interface GpuCatalogType {
+  /** Every `gpu` a create naming only this type is accepted for here. */
+  accepted_counts: GpuCatalogTypeAcceptedCountsList;
+  /** Every `gpu` that recently could start with default resources; null unless `gpu_status` is `reported`. */
+  free_counts?: GpuCatalogTypeFreeCountsList | null | undefined;
+  /** The `gpu_type` value to send, for example `h100`, or `gb10` for a DGX Spark. */
+  id: string;
+  /** The largest `gpu` a create naming only this type is accepted for here; 0 when the region has no machine of the type. */
+  max_accepted: number;
+  /** The largest `gpu` that recently could start with default resources; 0 when none could; null unless `gpu_status` is `reported`. */
+  max_free?: number | null | undefined;
+  /** Display name. */
+  name: string;
+  /** Per-card memory in MiB, a catalog value. */
+  vram_mib?: number | null | undefined;
+}
+/** Every GPU type a create may name here, by ID. */
+export type GpuCatalogRegionGpuTypesList = Array<GpuCatalogType>;
+/** The regions this one is inside, outermost first, as `GET /regions` lists them. */
+export type GpuCatalogRegionParentRegionIdsList = Array<string>;
+/** One region's GPU types. */
+export interface GpuCatalogRegion {
+  /** Whether a create can land here without naming it. */
+  automatic_placement: boolean;
+  /** How recent this region's GPU figures are. */
+  gpu_status: GpuCatalogStatus;
+  /** Every GPU type a create may name here, by ID. */
+  gpu_types: GpuCatalogRegionGpuTypesList;
+  /** Region ID. */
+  id: string;
+  /** When the figures were observed; null when the region has not reported them. */
+  observed_at?: string | null | undefined;
+  /** The regions this one is inside, outermost first, as `GET /regions` lists them. */
+  parent_region_ids: GpuCatalogRegionParentRegionIdsList;
+}
+/** The included regions, in the order `GET /regions` lists them. */
+export type GpuCatalogRegionsList = Array<GpuCatalogRegion>;
+/** `GET /gpu-catalog` body. */
+export interface GpuCatalog {
+  /** The included regions, in the order `GET /regions` lists them. */
+  regions: GpuCatalogRegionsList;
 }
 export interface GetMacCatalogRequest {
   /** Comma-separated list of regions to include. Defaults to all regions. */
@@ -252,6 +307,17 @@ export interface MacModel {
   /** Disk space for sandboxes on one Mac of this model, in MiB. The disks and disk volumes of the sandboxes on one Mac must fit in it. 0 until this Mac model's disk space is known. */
   sandbox_disk_mib: number;
 }
+/** The price of one reservation term, in the price's currency. */
+export interface MacTermPrice {
+  /** The hourly rate of one Mac in cents for this term, which can be fractional. A term bills 24 hours per day. Multiply the rate by the hours of all the terms you buy and round up once to a whole cent to find the balance required. */
+  cents_per_hour: number;
+  /** The term length in days: 1 or 30. */
+  days: number;
+  /** Price of one term for one Mac in cents, rounded up to a whole cent. */
+  term_cents: number;
+}
+/** The price of each reservation term on sale for this model. Not set when no term is on sale. */
+export type MacPriceTermPricesList = Array<MacTermPrice>;
 /** One reservation's price. */
 export interface MacPrice {
   /** The hourly rate of one Mac in cents, which can be fractional. Multiply by total Mac-hours and round up to a whole cent to find the balance required. */
@@ -262,6 +328,8 @@ export interface MacPrice {
   period_cents: number;
   /** The reservation period in seconds. */
   period_seconds: number;
+  /** The price of each reservation term on sale for this model. Not set when no term is on sale. */
+  term_prices?: MacPriceTermPricesList | null | undefined;
 }
 /** One Mac model in one region. */
 export interface MacCatalogModel {
@@ -344,6 +412,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -378,6 +447,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -481,13 +551,37 @@ export const getCpuCatalog: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<GetCpuCatalogRequest>,
-  output: __S(24, __c1, 8) as any as S.Schema<CpuCatalog>,
+  output: __S(23, __c1, 7) as any as S.Schema<CpuCatalog>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCpuCatalog",
+}));
+
+export type GetGpuCatalogError =
+  | FeatureNotEnabled
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Get the GPU catalog Shows, per region and GPU type, which GPU counts a sandbox is accepted for and which recently could start with default resources. Availability is a recent observation, not a reservation. */
+export const getGpuCatalog: API.OperationMethod<
+  GetGpuCatalogRequest,
+  GpuCatalog,
+  GetGpuCatalogError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<GetGpuCatalogRequest>,
+  output: __S(54, __c3, 6) as any as S.Schema<GpuCatalog>,
+  errors: [FeatureNotEnabled, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetGpuCatalog",
 }));
 
 export type GetMacCatalogError =
@@ -504,8 +598,8 @@ export const getMacCatalog: API.OperationMethod<
   GetMacCatalogError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetMacCatalogRequest>,
-  output: __S(38, __c2, 6) as any as S.Schema<MacCatalog>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetMacCatalogRequest>,
+  output: __S(72, __c4, 8) as any as S.Schema<MacCatalog>,
   errors: [FeatureNotEnabled, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -527,8 +621,8 @@ export const listMacModels: API.OperationMethod<
   ListMacModelsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListMacModelsRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<MacModelList>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListMacModelsRequest>,
+  output: __S(98, __c6, 2) as any as S.Schema<MacModelList>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -569,53 +663,103 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/cpu-catalog", code: 200 })),
       ).annotate({ identifier: "GetCpuCatalogRequest" });
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
           id: S.String,
-          region_ids: __S(17, __c1, 1),
+          region_ids: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "CpuArchAvailability" });
+    case 2:
+      return S.Array(__S(17, __c1, 1));
     case 3:
-      return S.Array(__S(18, __c1, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
           cpu_arch: S.String,
-          exact_region_ids: __S(17, __c1, 1),
-          fallback_region_ids: __S(17, __c1, 1),
+          exact_region_ids: __S(32, __c2, 0),
+          fallback_region_ids: __S(32, __c2, 0),
           id: S.String,
           name: S.String,
           tier: S.Number,
         }),
       ).annotate({ identifier: "CpuType" });
+    case 4:
+      return S.Array(__S(19, __c1, 3));
     case 5:
-      return S.Array(__S(20, __c1, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           automatic_placement: S.Boolean,
           default_arch: S.String,
           default_type: S.optional(S.NullOr(S.String)),
+          dgx_spark: S.optional(S.NullOr(S.Boolean)),
           id: S.String,
         }),
       ).annotate({ identifier: "CpuCatalogRegion" });
+    case 6:
+      return S.Array(__S(21, __c1, 5));
     case 7:
-      return S.Array(__S(22, __c1, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          arches: __S(19, __c1, 3),
-          cpu_types: __S(21, __c1, 5),
-          regions: __S(23, __c1, 7),
+          arches: __S(18, __c1, 2),
+          cpu_types: __S(20, __c1, 4),
+          regions: __S(22, __c1, 6),
         }),
       ).annotate({ identifier: "CpuCatalog" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region_ids: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/gpu-catalog", code: 200 })),
+      ).annotate({ identifier: "GetGpuCatalogRequest" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accepted_counts: __S(49, __c3, 1),
+          free_counts: S.optional(S.NullOr(__S(49, __c3, 1))),
+          id: S.String,
+          max_accepted: S.Number,
+          max_free: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          vram_mib: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "GpuCatalogType" });
+    case 3:
+      return S.Array(__S(50, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          automatic_placement: S.Boolean,
+          gpu_status: S.String,
+          gpu_types: __S(51, __c3, 3),
+          id: S.String,
+          observed_at: S.optional(S.NullOr(S.String)),
+          parent_region_ids: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "GpuCatalogRegion" });
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          regions: __S(53, __c3, 5),
+        }),
+      ).annotate({ identifier: "GpuCatalog" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -627,41 +771,52 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cents_per_hour: S.Number,
+          days: S.Number,
+          term_cents: S.Number,
+        }),
+      ).annotate({ identifier: "MacTermPrice" });
+    case 2:
+      return S.Array(__S(65, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cents_per_hour: S.Number,
           currency: S.String,
           period_cents: S.Number,
           period_seconds: S.Number,
+          term_prices: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "MacPrice" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           available: S.Number,
-          model: __S(49, __c3, 1),
-          price: S.NullOr(__S(33, __c2, 1)),
+          model: __S(81, __c5, 1),
+          price: S.NullOr(__S(67, __c4, 3)),
         }),
       ).annotate({ identifier: "MacCatalogModel" });
-    case 3:
-      return S.Array(__S(34, __c2, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(68, __c4, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           default_model: S.String,
           id: S.String,
           max_reservation_periods: S.optional(S.Number),
-          models: __S(35, __c2, 3),
+          models: __S(69, __c4, 5),
         }),
       ).annotate({ identifier: "MacCatalogRegion" });
-    case 5:
-      return S.Array(__S(36, __c2, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(70, __c4, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          regions: __S(37, __c2, 5),
+          regions: __S(71, __c4, 7),
         }),
       ).annotate({ identifier: "MacCatalog" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -675,7 +830,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cores: S.Number,
-          default_size: S.NullOr(__S(48, __c3, 0)),
+          default_size: S.NullOr(__S(80, __c5, 0)),
           disk_mib: S.Number,
           id: S.String,
           max_sandboxes: S.Number,
@@ -686,18 +841,18 @@ function __c3(j: number): any {
       ).annotate({ identifier: "MacModel" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/mac-models", code: 200 })),
       ).annotate({ identifier: "ListMacModelsRequest" });
     case 1:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(81, __c5, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mac_models: __S(65, __c4, 1),
+          mac_models: __S(97, __c6, 1),
         }),
       ).annotate({ identifier: "MacModelList" });
   }

@@ -1,9 +1,30 @@
 {
-  "description": "The spec gives authorizeCoinbasePaymentSession `security: []`, but its own description says \"Requires a Coinbase OAuth Bearer token with the `coinbase:stablecoins:payment-create` scope\", and the Pay with Coinbase guide sends `Authorization: Bearer <access_token>` on it (https://docs.cdp.coinbase.com/api-reference/v2/rest-api/payment-sessions/authorize-a-payment-session-with-a-coinbase-account, https://docs.cdp.coinbase.com/payments/payment-acceptance/pay-with-coinbase). The endpoint is not public, so this removes the empty auth mark.",
+  "description": "authorizeCoinbasePaymentSession is sent with the payer's Coinbase OAuth access token, not the CDP API key JWT: \"Authentication: Customer's OAuth token, `Authorization: Bearer <access_token>`, not your CDP API key\", and its 403 says \"CDP API key tokens are not accepted\" (https://docs.cdp.coinbase.com/payments/payment-acceptance/pay-with-coinbase#submit-the-authorization, https://docs.cdp.coinbase.com/api-reference/v2/rest-api/payment-sessions/authorize-a-payment-session-with-a-coinbase-account). The spec's `security: []` keeps the CDP JWT off the call; this adds the `Authorization` header as a required sensitive input, and the required `cb-authz-id` header the converter drops with the other header parameters.",
   "patches": [
     {
-      "op": "remove",
-      "path": "/shapes/com.coinbase.cdp#AuthorizeCoinbasePaymentSession/traits/smithy.api#auth"
+      "op": "add",
+      "path": "/shapes/com.coinbase.cdp#AuthorizeCoinbasePaymentSessionRequest/members/authorization",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Authorization",
+          "smithy.api#required": {},
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The payer's Coinbase OAuth access token with the `coinbase:stablecoins:payment-create` scope, as `Bearer <access_token>`. A CDP API key JWT is not accepted."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinbase.cdp#AuthorizeCoinbasePaymentSessionRequest/members/cbAuthzId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "cb-authz-id",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The `authorizationId` returned from a successful `POST https://login.coinbase.com/api/v1/authorization-challenges` step. Identifies the MFA challenge that gates this authorization. Must be a lowercase UUID v4."
+        }
+      }
     }
   ]
 }

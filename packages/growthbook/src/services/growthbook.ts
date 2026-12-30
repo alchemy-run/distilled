@@ -818,8 +818,6 @@ export type DashboardBlockInputCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockInputCase12ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
 export interface DashboardBlockInputCase12ConfigChartSettings {
   categoryAxisLabel?: string | undefined;
   valueAxisLabel?: string | undefined;
@@ -827,11 +825,6 @@ export interface DashboardBlockInputCase12ConfigChartSettings {
   anchorYAxisToZero?: boolean | undefined;
   /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
   separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | DashboardBlockInputCase12ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
 }
 export type DashboardBlockInputCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
@@ -1100,21 +1093,8 @@ export type DashboardBlockInputCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockInputCase13ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockInputCase13ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | DashboardBlockInputCase13ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type DashboardBlockInputCase13ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockInputCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -1174,7 +1154,7 @@ export interface DashboardBlockInputCase13Config {
   dateRange: DashboardBlockInputCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase13ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase13ConfigDataset;
 }
@@ -1349,21 +1329,8 @@ export type DashboardBlockInputCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockInputCase14ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockInputCase14ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | DashboardBlockInputCase14ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type DashboardBlockInputCase14ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockInputCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -1435,7 +1402,7 @@ export interface DashboardBlockInputCase14Config {
   dateRange: DashboardBlockInputCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase14ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase14ConfigDataset;
 }
@@ -1610,21 +1577,8 @@ export type DashboardBlockInputCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockInputCase15ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockInputCase15ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | DashboardBlockInputCase15ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type DashboardBlockInputCase15ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockInputCase15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -1693,7 +1647,7 @@ export interface DashboardBlockInputCase15Config {
   dateRange: DashboardBlockInputCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase15ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase15ConfigDataset;
 }
@@ -1869,21 +1823,8 @@ export type DashboardBlockInputCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockInputCase16ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockInputCase16ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | DashboardBlockInputCase16ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type DashboardBlockInputCase16ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockInputCase16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -1956,7 +1897,7 @@ export interface DashboardBlockInputCase16Config {
   dateRange: DashboardBlockInputCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase16ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase16ConfigDataset;
 }
@@ -2650,18 +2591,7 @@ export type DashboardBlockCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockCase12ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockCase12ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlockCase12ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlockCase12ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -2725,7 +2655,7 @@ export interface DashboardBlockCase12Config {
   dateRange: DashboardBlockCase12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase12ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase12ConfigDataset;
 }
@@ -2884,18 +2814,7 @@ export type DashboardBlockCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockCase13ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockCase13ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlockCase13ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlockCase13ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -2951,7 +2870,7 @@ export interface DashboardBlockCase13Config {
   dateRange: DashboardBlockCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase13ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockCase13ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase13ConfigDataset;
 }
@@ -3110,18 +3029,7 @@ export type DashboardBlockCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockCase14ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockCase14ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlockCase14ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlockCase14ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -3189,7 +3097,7 @@ export interface DashboardBlockCase14Config {
   dateRange: DashboardBlockCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase14ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockCase14ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase14ConfigDataset;
 }
@@ -3348,18 +3256,7 @@ export type DashboardBlockCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockCase15ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockCase15ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlockCase15ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlockCase15ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockCase15ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -3428,7 +3325,7 @@ export interface DashboardBlockCase15Config {
   dateRange: DashboardBlockCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase15ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockCase15ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase15ConfigDataset;
 }
@@ -3587,18 +3484,7 @@ export type DashboardBlockCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlockCase16ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlockCase16ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlockCase16ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlockCase16ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlockCase16ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -3664,7 +3550,7 @@ export interface DashboardBlockCase16Config {
   dateRange: DashboardBlockCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase16ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockCase16ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase16ConfigDataset;
 }
@@ -5315,7 +5201,7 @@ export interface CreateCodeRefRequestRefsItem {
 }
 export type CreateCodeRefRequestRefsList = Array<CreateCodeRefRequestRefsItem>;
 export interface CreateCodeRefRequest {
-  /** Whether to delete code references that are no longer present in the submitted data */
+  /** Whether to delete code references that are no longer present in the submitted data. References for Feature Flags the API key can't manage are kept. */
   deleteMissing?: boolean | undefined;
   branch: string;
   repoName: string;
@@ -7280,23 +7166,8 @@ export type CreateDashboardV2RequestBlocksItemCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type CreateDashboardV2RequestBlocksItemCase12ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | CreateDashboardV2RequestBlocksItemCase12ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -7368,7 +7239,7 @@ export interface CreateDashboardV2RequestBlocksItemCase12Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase12ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase12ConfigDataset;
 }
@@ -7548,23 +7419,8 @@ export type CreateDashboardV2RequestBlocksItemCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type CreateDashboardV2RequestBlocksItemCase13ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | CreateDashboardV2RequestBlocksItemCase13ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -7630,7 +7486,7 @@ export interface CreateDashboardV2RequestBlocksItemCase13Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase13ConfigDataset;
 }
@@ -7810,23 +7666,8 @@ export type CreateDashboardV2RequestBlocksItemCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type CreateDashboardV2RequestBlocksItemCase14ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | CreateDashboardV2RequestBlocksItemCase14ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -7907,7 +7748,7 @@ export interface CreateDashboardV2RequestBlocksItemCase14Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase14ConfigDataset;
 }
@@ -8087,23 +7928,8 @@ export type CreateDashboardV2RequestBlocksItemCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type CreateDashboardV2RequestBlocksItemCase15ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | CreateDashboardV2RequestBlocksItemCase15ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -8182,7 +8008,7 @@ export interface CreateDashboardV2RequestBlocksItemCase15Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase15ConfigDataset;
 }
@@ -8363,23 +8189,8 @@ export type CreateDashboardV2RequestBlocksItemCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type CreateDashboardV2RequestBlocksItemCase16ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | CreateDashboardV2RequestBlocksItemCase16ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type CreateDashboardV2RequestBlocksItemCase16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -8463,7 +8274,7 @@ export interface CreateDashboardV2RequestBlocksItemCase16Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase16ConfigDataset;
 }
@@ -9241,18 +9052,8 @@ export type DashboardBlocksItemCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlocksItemCase12ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlocksItemCase12ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlocksItemCase12ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlocksItemCase12ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -9317,7 +9118,7 @@ export interface DashboardBlocksItemCase12Config {
   dateRange: DashboardBlocksItemCase12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase12ConfigShowAs | undefined;
-  chartSettings?: DashboardBlocksItemCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase12ConfigDataset;
 }
@@ -9485,18 +9286,8 @@ export type DashboardBlocksItemCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlocksItemCase13ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlocksItemCase13ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlocksItemCase13ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlocksItemCase13ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlocksItemCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -9556,7 +9347,7 @@ export interface DashboardBlocksItemCase13Config {
   dateRange: DashboardBlocksItemCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase13ConfigShowAs | undefined;
-  chartSettings?: DashboardBlocksItemCase13ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase13ConfigDataset;
 }
@@ -9724,18 +9515,8 @@ export type DashboardBlocksItemCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlocksItemCase14ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlocksItemCase14ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlocksItemCase14ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlocksItemCase14ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlocksItemCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -9807,7 +9588,7 @@ export interface DashboardBlocksItemCase14Config {
   dateRange: DashboardBlocksItemCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase14ConfigShowAs | undefined;
-  chartSettings?: DashboardBlocksItemCase14ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase14ConfigDataset;
 }
@@ -9975,18 +9756,8 @@ export type DashboardBlocksItemCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlocksItemCase15ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlocksItemCase15ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlocksItemCase15ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlocksItemCase15ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlocksItemCase15ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -10059,7 +9830,7 @@ export interface DashboardBlocksItemCase15Config {
   dateRange: DashboardBlocksItemCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase15ConfigShowAs | undefined;
-  chartSettings?: DashboardBlocksItemCase15ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase15ConfigDataset;
 }
@@ -10227,18 +9998,8 @@ export type DashboardBlocksItemCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type DashboardBlocksItemCase16ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface DashboardBlocksItemCase16ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: DashboardBlocksItemCase16ConfigChartSettingsBigNumberStyle | undefined;
-}
+export type DashboardBlocksItemCase16ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type DashboardBlocksItemCase16ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -10307,7 +10068,7 @@ export interface DashboardBlocksItemCase16Config {
   dateRange: DashboardBlocksItemCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase16ConfigShowAs | undefined;
-  chartSettings?: DashboardBlocksItemCase16ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase16ConfigDataset;
 }
@@ -10859,7 +10620,7 @@ export type DimensionSettingsDimensionsItemCase0AssignmentQueriesItemTrafficList
 export interface DimensionSettingsDimensionsItemCase0AssignmentQueriesItem {
   /** The assignment query's id */
   id: string;
-  /** Read-only for now. True when the dimension is pre-computed and has values on this assignment query. Experiments on the assignment query then try to post-stratify on it, and one that is over its cell limit can still drop it */
+  /** Read-only. Whether experiments on this assignment query post-stratify by the dimension. An experiment over its cell limit can still drop it */
   postStratified: boolean;
   /** `topValues`: the most common values from a refresh. `custom`: a list someone set */
   valuesSource: DimensionSettingsDimensionsItemCase0AssignmentQueriesItemValuesSource;
@@ -13150,15 +12911,15 @@ export interface Organization {
 export interface CreateOrganizationResponse {
   organization: Organization;
 }
-/** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
+/** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source, every fact table and every experiment must be in each of these Projects, or in all Projects */
 export type CreatePopulationRequestProjectsList = Array<string>;
-/** Identifier types the Population can be joined on. Every step's fact table must support all of them */
+/** Identifier types the Population can be joined on. Every step's fact table or experiment assignment query must support all of them */
 export type CreatePopulationRequestUserIdTypesList = Array<string>;
-export interface CreatePopulationRequestStepsItemSource {
+export interface CreatePopulationRequestStepsItemCase0Source {
   type: string;
   factTableId: string;
 }
-export type CreatePopulationRequestStepsItemRowFiltersItemOperator =
+export type CreatePopulationRequestStepsItemCase0RowFiltersItemOperator =
   | "="
   | "!="
   | "<"
@@ -13181,42 +12942,55 @@ export type CreatePopulationRequestStepsItemRowFiltersItemOperator =
   | "is_false"
   | "sql_expr"
   | "saved_filter";
-export type CreatePopulationRequestStepsItemRowFiltersItemValuesList = Array<string>;
-export interface CreatePopulationRequestStepsItemRowFiltersItem {
-  operator: CreatePopulationRequestStepsItemRowFiltersItemOperator | (string & {});
+export type CreatePopulationRequestStepsItemCase0RowFiltersItemValuesList = Array<string>;
+export interface CreatePopulationRequestStepsItemCase0RowFiltersItem {
+  operator: CreatePopulationRequestStepsItemCase0RowFiltersItemOperator | (string & {});
   column?: string | undefined;
-  values?: CreatePopulationRequestStepsItemRowFiltersItemValuesList | undefined;
+  values?: CreatePopulationRequestStepsItemCase0RowFiltersItemValuesList | undefined;
 }
-export type CreatePopulationRequestStepsItemRowFiltersList =
-  Array<CreatePopulationRequestStepsItemRowFiltersItem>;
-export interface CreatePopulationRequestStepsItem {
-  source: CreatePopulationRequestStepsItemSource;
-  rowFilters?: CreatePopulationRequestStepsItemRowFiltersList | undefined;
+export type CreatePopulationRequestStepsItemCase0RowFiltersList =
+  Array<CreatePopulationRequestStepsItemCase0RowFiltersItem>;
+export interface CreatePopulationRequestStepsItemCase0 {
+  source: CreatePopulationRequestStepsItemCase0Source;
+  rowFilters?: CreatePopulationRequestStepsItemCase0RowFiltersList | undefined;
   /** Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn */
   aggregateFilter?: string | undefined;
   /** Numeric column to total, or "$$count" to count rows. Requires aggregateFilter */
   aggregateFilterColumn?: string | undefined;
 }
-/** Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon. */
+export type CreatePopulationRequestStepsItemCase1Source = ExplorationPopulationCase1StepsItemSource;
+/** Limit members to these variations. Omit to include all */
+export type CreatePopulationRequestStepsItemCase1VariationIdsList = Array<string>;
+export interface CreatePopulationRequestStepsItemCase1 {
+  source: ExplorationPopulationCase1StepsItemSource;
+  /** Index of the experiment phase. Omit to follow the latest phase */
+  phase?: number | undefined;
+  /** Limit members to these variations. Omit to include all */
+  variationIds?: CreatePopulationRequestStepsItemCase1VariationIdsList | undefined;
+}
+export type CreatePopulationRequestStepsItem =
+  | CreatePopulationRequestStepsItemCase0
+  | CreatePopulationRequestStepsItemCase1;
+/** Steps a unit must complete, in order, to be included. A fact table step's members are the units with matching rows in each date bucket. An experiment exposure step's members are the units exposed to a standard experiment during one phase, from their first exposure on. Currently limited to 1 step with support for multiple steps coming soon. */
 export type CreatePopulationRequestStepsList = Array<CreatePopulationRequestStepsItem>;
 export interface CreatePopulationRequest {
   name: string;
   description?: string | undefined;
   /** The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. When omitted, it defaults to the requesting member: a personal access token's owner, or the member an organization API key assumes. An organization API key acting as itself must send it, or the request fails with a 400. */
   owner?: string | undefined;
-  /** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
+  /** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source, every fact table and every experiment must be in each of these Projects, or in all Projects */
   projects?: CreatePopulationRequestProjectsList | undefined;
   /** Id of the Data Source */
   datasource: string;
-  /** Identifier types the Population can be joined on. Every step's fact table must support all of them */
+  /** Identifier types the Population can be joined on. Every step's fact table or experiment assignment query must support all of them */
   userIdTypes: CreatePopulationRequestUserIdTypesList;
-  /** Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon. */
+  /** Steps a unit must complete, in order, to be included. A fact table step's members are the units with matching rows in each date bucket. An experiment exposure step's members are the units exposed to a standard experiment during one phase, from their first exposure on. Currently limited to 1 step with support for multiple steps coming soon. */
   steps: CreatePopulationRequestStepsList;
 }
 export type PopulationProjectsList = Array<string>;
 export type PopulationUserIdTypesList = Array<string>;
-export type PopulationStepsItemSource = CreatePopulationRequestStepsItemSource;
-export type PopulationStepsItemRowFiltersItemOperator =
+export type PopulationStepsItemCase0Source = CreatePopulationRequestStepsItemCase0Source;
+export type PopulationStepsItemCase0RowFiltersItemOperator =
   | "="
   | "!="
   | "<"
@@ -13239,21 +13013,34 @@ export type PopulationStepsItemRowFiltersItemOperator =
   | "is_false"
   | "sql_expr"
   | "saved_filter";
-export type PopulationStepsItemRowFiltersItemValuesList = Array<string>;
-export interface PopulationStepsItemRowFiltersItem {
-  operator: PopulationStepsItemRowFiltersItemOperator;
+export type PopulationStepsItemCase0RowFiltersItemValuesList = Array<string>;
+export interface PopulationStepsItemCase0RowFiltersItem {
+  operator: PopulationStepsItemCase0RowFiltersItemOperator;
   column?: string | undefined;
-  values?: PopulationStepsItemRowFiltersItemValuesList | undefined;
+  values?: PopulationStepsItemCase0RowFiltersItemValuesList | undefined;
 }
-export type PopulationStepsItemRowFiltersList = Array<PopulationStepsItemRowFiltersItem>;
-export interface PopulationStepsItem {
-  source: CreatePopulationRequestStepsItemSource;
-  rowFilters: PopulationStepsItemRowFiltersList;
+export type PopulationStepsItemCase0RowFiltersList = Array<PopulationStepsItemCase0RowFiltersItem>;
+export interface PopulationStepsItemCase0 {
+  source: CreatePopulationRequestStepsItemCase0Source;
+  rowFilters: PopulationStepsItemCase0RowFiltersList;
   /** Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn */
   aggregateFilter?: string | undefined;
   /** Numeric column to total, or "$$count" to count rows. Requires aggregateFilter */
   aggregateFilterColumn?: string | undefined;
 }
+export type PopulationStepsItemCase1Source = ExplorationPopulationCase1StepsItemSource;
+/** Index of the experiment phase, or "deleted" if that phase was deleted. Omit to follow the latest phase */
+export type PopulationStepsItemCase1Phase = number | string;
+/** Limit members to these variations. Omit to include all */
+export type PopulationStepsItemCase1VariationIdsList = Array<string>;
+export interface PopulationStepsItemCase1 {
+  source: ExplorationPopulationCase1StepsItemSource;
+  /** Index of the experiment phase, or "deleted" if that phase was deleted. Omit to follow the latest phase */
+  phase?: PopulationStepsItemCase1Phase | undefined;
+  /** Limit members to these variations. Omit to include all */
+  variationIds?: PopulationStepsItemCase1VariationIdsList | undefined;
+}
+export type PopulationStepsItem = PopulationStepsItemCase0 | PopulationStepsItemCase1;
 export type PopulationStepsList = Array<PopulationStepsItem>;
 export interface Population {
   id: string;
@@ -17458,6 +17245,7 @@ export interface GetContextualBanditResultsResponseResultsHealth {
   srm: GetContextualBanditResultsResponseResultsHealthSrm | null;
   multipleExposures: number | null;
 }
+export type GetContextualBanditResultsResponseResultsUnknownVariationsList = Array<string>;
 export interface GetContextualBanditResultsResponseResults {
   attributes: GetContextualBanditResultsResponseResultsAttributesList;
   sseTrajectory: GetContextualBanditResultsResponseResultsSseTrajectoryList;
@@ -17466,6 +17254,7 @@ export interface GetContextualBanditResultsResponseResults {
   snapshotId: string;
   dateCreated: string;
   health: GetContextualBanditResultsResponseResultsHealth | null;
+  unknownVariations: GetContextualBanditResultsResponseResultsUnknownVariationsList;
 }
 export type GetContextualBanditResultsResponseLatestStatus =
   | "queued"
@@ -19105,18 +18894,8 @@ export type AnalyticsExplorationConfigCase0ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type AnalyticsExplorationConfigCase0ChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface AnalyticsExplorationConfigCase0ChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: AnalyticsExplorationConfigCase0ChartSettingsBigNumberStyle | undefined;
-}
+export type AnalyticsExplorationConfigCase0ChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -19181,7 +18960,7 @@ export interface AnalyticsExplorationConfigCase0 {
   dateRange: AnalyticsExplorationConfigCase0DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase0ShowAs | undefined;
-  chartSettings?: AnalyticsExplorationConfigCase0ChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase0Dataset;
 }
@@ -19295,18 +19074,8 @@ export type AnalyticsExplorationConfigCase1ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type AnalyticsExplorationConfigCase1ChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface AnalyticsExplorationConfigCase1ChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: AnalyticsExplorationConfigCase1ChartSettingsBigNumberStyle | undefined;
-}
+export type AnalyticsExplorationConfigCase1ChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase1DatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -19366,7 +19135,7 @@ export interface AnalyticsExplorationConfigCase1 {
   dateRange: AnalyticsExplorationConfigCase1DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase1ShowAs | undefined;
-  chartSettings?: AnalyticsExplorationConfigCase1ChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase1Dataset;
 }
@@ -19480,18 +19249,8 @@ export type AnalyticsExplorationConfigCase2ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type AnalyticsExplorationConfigCase2ChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface AnalyticsExplorationConfigCase2ChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: AnalyticsExplorationConfigCase2ChartSettingsBigNumberStyle | undefined;
-}
+export type AnalyticsExplorationConfigCase2ChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase2DatasetColumnTypesValue =
   | "string"
   | "number"
@@ -19563,7 +19322,7 @@ export interface AnalyticsExplorationConfigCase2 {
   dateRange: AnalyticsExplorationConfigCase2DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase2ShowAs | undefined;
-  chartSettings?: AnalyticsExplorationConfigCase2ChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase2Dataset;
 }
@@ -19677,18 +19436,8 @@ export type AnalyticsExplorationConfigCase3ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type AnalyticsExplorationConfigCase3ChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface AnalyticsExplorationConfigCase3ChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: AnalyticsExplorationConfigCase3ChartSettingsBigNumberStyle | undefined;
-}
+export type AnalyticsExplorationConfigCase3ChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase3DatasetColumnTypesValue =
   | "string"
   | "number"
@@ -19761,7 +19510,7 @@ export interface AnalyticsExplorationConfigCase3 {
   dateRange: AnalyticsExplorationConfigCase3DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase3ShowAs | undefined;
-  chartSettings?: AnalyticsExplorationConfigCase3ChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase3Dataset;
 }
@@ -19875,18 +19624,8 @@ export type AnalyticsExplorationConfigCase4ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type AnalyticsExplorationConfigCase4ChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface AnalyticsExplorationConfigCase4ChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: AnalyticsExplorationConfigCase4ChartSettingsBigNumberStyle | undefined;
-}
+export type AnalyticsExplorationConfigCase4ChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase4DatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -19955,7 +19694,7 @@ export interface AnalyticsExplorationConfigCase4 {
   dateRange: AnalyticsExplorationConfigCase4DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase4ShowAs | undefined;
-  chartSettings?: AnalyticsExplorationConfigCase4ChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase4Dataset;
 }
@@ -20069,18 +19808,8 @@ export type AnalyticsExplorationConfigCase5ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type AnalyticsExplorationConfigCase5ChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface AnalyticsExplorationConfigCase5ChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: AnalyticsExplorationConfigCase5ChartSettingsBigNumberStyle | undefined;
-}
+export type AnalyticsExplorationConfigCase5ChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type AnalyticsExplorationConfigCase5DatasetStepColumnsList = Array<string>;
 export interface AnalyticsExplorationConfigCase5DatasetStepGroupsItem {
   column: string;
@@ -20150,7 +19879,7 @@ export interface AnalyticsExplorationConfigCase5 {
   dateRange: AnalyticsExplorationConfigCase5DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase5ShowAs | undefined;
-  chartSettings?: AnalyticsExplorationConfigCase5ChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase5Dataset;
 }
@@ -22187,21 +21916,8 @@ export type PostDataSourceExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostDataSourceExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface PostDataSourceExplorationRequestChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostDataSourceExplorationRequestChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type PostDataSourceExplorationRequestChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostDataSourceExplorationRequestDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -22278,7 +21994,7 @@ export interface PostDataSourceExplorationRequest {
   dateRange: PostDataSourceExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostDataSourceExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: PostDataSourceExplorationRequestChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostDataSourceExplorationRequestDataset;
 }
@@ -22457,22 +22173,8 @@ export type PostDataSourceExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostDataSourceExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface PostDataSourceExplorationResponseExplorationConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostDataSourceExplorationResponseExplorationConfigChartSettingsBigNumberStyle
-    | undefined;
-}
+export type PostDataSourceExplorationResponseExplorationConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostDataSourceExplorationResponseExplorationConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -22548,7 +22250,7 @@ export interface PostDataSourceExplorationResponseExplorationConfig {
   dateRange: PostDataSourceExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostDataSourceExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: PostDataSourceExplorationResponseExplorationConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostDataSourceExplorationResponseExplorationConfigDataset;
 }
@@ -23115,21 +22817,8 @@ export type PostFactTableExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostFactTableExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface PostFactTableExplorationRequestChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostFactTableExplorationRequestChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type PostFactTableExplorationRequestChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostFactTableExplorationRequestDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -23191,7 +22880,7 @@ export interface PostFactTableExplorationRequest {
   dateRange: PostFactTableExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFactTableExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: PostFactTableExplorationRequestChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostFactTableExplorationRequestDataset;
 }
@@ -23370,22 +23059,8 @@ export type PostFactTableExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostFactTableExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface PostFactTableExplorationResponseExplorationConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostFactTableExplorationResponseExplorationConfigChartSettingsBigNumberStyle
-    | undefined;
-}
+export type PostFactTableExplorationResponseExplorationConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostFactTableExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -23447,7 +23122,7 @@ export interface PostFactTableExplorationResponseExplorationConfig {
   dateRange: PostFactTableExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFactTableExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: PostFactTableExplorationResponseExplorationConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostFactTableExplorationResponseExplorationConfigDataset;
 }
@@ -24612,21 +24287,8 @@ export type PostFunnelExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostFunnelExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface PostFunnelExplorationRequestChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostFunnelExplorationRequestChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type PostFunnelExplorationRequestChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostFunnelExplorationRequestDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -24697,7 +24359,7 @@ export interface PostFunnelExplorationRequest {
   dateRange: PostFunnelExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFunnelExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: PostFunnelExplorationRequestChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostFunnelExplorationRequestDataset;
 }
@@ -24876,22 +24538,8 @@ export type PostFunnelExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostFunnelExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface PostFunnelExplorationResponseExplorationConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostFunnelExplorationResponseExplorationConfigChartSettingsBigNumberStyle
-    | undefined;
-}
+export type PostFunnelExplorationResponseExplorationConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostFunnelExplorationResponseExplorationConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -24963,7 +24611,7 @@ export interface PostFunnelExplorationResponseExplorationConfig {
   dateRange: PostFunnelExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFunnelExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: PostFunnelExplorationResponseExplorationConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostFunnelExplorationResponseExplorationConfigDataset;
 }
@@ -25101,21 +24749,8 @@ export type PostJourneyExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostJourneyExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface PostJourneyExplorationRequestChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostJourneyExplorationRequestChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type PostJourneyExplorationRequestChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostJourneyExplorationRequestDatasetStepColumnsList = Array<string>;
 export type PostJourneyExplorationRequestDatasetStepGroupsItem =
   AnalyticsExplorationConfigCase5DatasetStepGroupsItem;
@@ -25184,7 +24819,7 @@ export interface PostJourneyExplorationRequest {
   dateRange: PostJourneyExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostJourneyExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: PostJourneyExplorationRequestChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostJourneyExplorationRequestDataset;
 }
@@ -25363,22 +24998,8 @@ export type PostJourneyExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostJourneyExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface PostJourneyExplorationResponseExplorationConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostJourneyExplorationResponseExplorationConfigChartSettingsBigNumberStyle
-    | undefined;
-}
+export type PostJourneyExplorationResponseExplorationConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostJourneyExplorationResponseExplorationConfigDatasetStepColumnsList = Array<string>;
 export type PostJourneyExplorationResponseExplorationConfigDatasetStepGroupsItem =
   AnalyticsExplorationConfigCase5DatasetStepGroupsItem;
@@ -25454,7 +25075,7 @@ export interface PostJourneyExplorationResponseExplorationConfig {
   dateRange: PostJourneyExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostJourneyExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: PostJourneyExplorationResponseExplorationConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostJourneyExplorationResponseExplorationConfigDataset;
 }
@@ -25536,9 +25157,9 @@ export interface PostMetricRequestBehavior {
   capValue?: number | undefined;
   /** Controls the conversion window for the metric */
   windowSettings?: PostMetricRequestBehaviorWindowSettings | undefined;
-  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowStart?: number | undefined;
-  /** The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowEnd?: number | undefined;
   /** Controls the bayesian prior for the metric. If omitted, organization defaults will be used. */
   priorSettings?: CreateBulkImportFactRequestFactMetricsItemDataPriorSettings | undefined;
@@ -25561,7 +25182,7 @@ export interface PostMetricRequestSql {
   conversionSQL: string;
   /** Custom user level aggregation for your metric (default: `SUM(value)`) */
   userAggregationSQL?: string | undefined;
-  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics) */
+  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics) */
   denominatorMetricId?: string | undefined;
 }
 export type PostMetricRequestSqlBuilderIdentifierTypeColumnsItem =
@@ -25730,21 +25351,8 @@ export type PostMetricExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostMetricExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface PostMetricExplorationRequestChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostMetricExplorationRequestChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type PostMetricExplorationRequestChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostMetricExplorationRequestDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -25810,7 +25418,7 @@ export interface PostMetricExplorationRequest {
   dateRange: PostMetricExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostMetricExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: PostMetricExplorationRequestChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostMetricExplorationRequestDataset;
 }
@@ -25989,22 +25597,8 @@ export type PostMetricExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostMetricExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface PostMetricExplorationResponseExplorationConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostMetricExplorationResponseExplorationConfigChartSettingsBigNumberStyle
-    | undefined;
-}
+export type PostMetricExplorationResponseExplorationConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -26071,7 +25665,7 @@ export interface PostMetricExplorationResponseExplorationConfig {
   dateRange: PostMetricExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostMetricExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: PostMetricExplorationResponseExplorationConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostMetricExplorationResponseExplorationConfigDataset;
 }
@@ -26203,18 +25797,7 @@ export type PostSqlExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostSqlExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
-export interface PostSqlExplorationRequestChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?: PostSqlExplorationRequestChartSettingsBigNumberStyle | (string & {}) | undefined;
-}
+export type PostSqlExplorationRequestChartSettings = DashboardBlockInputCase12ConfigChartSettings;
 export type PostSqlExplorationRequestDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -26285,7 +25868,7 @@ export interface PostSqlExplorationRequest {
   dateRange: PostSqlExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostSqlExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: PostSqlExplorationRequestChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostSqlExplorationRequestDataset;
 }
@@ -26464,22 +26047,8 @@ export type PostSqlExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type PostSqlExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface PostSqlExplorationResponseExplorationConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | PostSqlExplorationResponseExplorationConfigChartSettingsBigNumberStyle
-    | undefined;
-}
+export type PostSqlExplorationResponseExplorationConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type PostSqlExplorationResponseExplorationConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -26554,7 +26123,7 @@ export interface PostSqlExplorationResponseExplorationConfig {
   dateRange: PostSqlExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostSqlExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: PostSqlExplorationResponseExplorationConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: PostSqlExplorationResponseExplorationConfigDataset;
 }
@@ -27927,9 +27496,9 @@ export interface PutMetricRequestBehavior {
   capValue?: number | undefined;
   /** Controls the conversion window for the metric */
   windowSettings?: PutMetricRequestBehaviorWindowSettings | undefined;
-  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The start of a Conversion Window relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowStart?: number | undefined;
-  /** The end of a [Conversion Window](/app/metrics/legacy/#conversion-window) relative to the exposure date, in hours. This is equivalent to the [Conversion Delay](/app/metrics/legacy/#conversion-delay) + Conversion Window Hours settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
+  /** The end of a [Conversion Window](/app/metrics/legacy#metric-windows) relative to the exposure date, in hours. This is equivalent to the [Metric Delay](/app/metrics/legacy#metric-delay) + Conversion Window settings in the UI. In other words, if you want a 48 hour window starting after 24 hours, you would set conversionWindowStart to 24 and conversionWindowEnd to 72 (24+48). <br/> Must specify both `behavior.conversionWindowStart` and `behavior.conversionWindowEnd` or neither. */
   conversionWindowEnd?: number | undefined;
   /** Controls the bayesian prior for the metric. If omitted, organization defaults will be used. */
   priorSettings?: CreateBulkImportFactRequestFactMetricsItemDataPriorSettings | undefined;
@@ -27952,7 +27521,7 @@ export interface PutMetricRequestSql {
   conversionSQL?: string | undefined;
   /** Custom user level aggregation for your metric (default: `SUM(value)`) */
   userAggregationSQL?: string | undefined;
-  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy/#denominator-ratio--funnel-metrics) */
+  /** The metric ID for a [denominator metric for funnel and ratio metrics](/app/metrics/legacy#denominator-ratio-funnel-metrics) */
   denominatorMetricId?: string | undefined;
 }
 export type PutMetricRequestSqlBuilderIdentifierTypeColumnsItem =
@@ -29002,7 +28571,7 @@ export interface StopInterleavingRequest {
 export interface StopInterleavingResponse {
   interleaving: Interleaving;
 }
-/** Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`) */
+/** Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`). A Feature Flag hook that reads `attributes`, `savedGroups`, `prerequisites`, `dependents` or `dependentExperiments` needs them here too. */
 export type TestCustomHookRequestFunctionArgsMap = { [key: string]: unknown | undefined };
 /** State before the change. When supplied, the hook also runs against it and Incremental Changes Only suppression is applied to the result. */
 export type TestCustomHookRequestOriginalFunctionArgsMap = { [key: string]: unknown | undefined };
@@ -29010,7 +28579,7 @@ export type TestCustomHookRequestEntityType = "feature" | "config" | "experiment
 export interface TestCustomHookRequest {
   /** JavaScript function body to execute in the sandbox */
   functionBody: string;
-  /** Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`) */
+  /** Arguments exposed to the function as named globals (e.g. `feature`, `config`, `revision`, `sdkConnection`, `sdkWebhooks`). A Feature Flag hook that reads `attributes`, `savedGroups`, `prerequisites`, `dependents` or `dependentExperiments` needs them here too. */
   functionArgs?: TestCustomHookRequestFunctionArgsMap | undefined;
   /** State before the change. When supplied, the hook also runs against it and Incremental Changes Only suppression is applied to the result. */
   originalFunctionArgs?: TestCustomHookRequestOriginalFunctionArgsMap | undefined;
@@ -30365,23 +29934,8 @@ export type UpdateDashboardRequestBlocksItemCase1Case12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -30453,7 +30007,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case12ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case12ConfigDataset;
 }
@@ -30636,23 +30190,8 @@ export type UpdateDashboardRequestBlocksItemCase1Case13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -30718,7 +30257,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case13Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case13ConfigDataset;
 }
@@ -30901,23 +30440,8 @@ export type UpdateDashboardRequestBlocksItemCase1Case14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -30998,7 +30522,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case14Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case14ConfigDataset;
 }
@@ -31181,23 +30705,8 @@ export type UpdateDashboardRequestBlocksItemCase1Case15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -31278,7 +30787,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case15Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case15ConfigDataset;
 }
@@ -31462,23 +30971,8 @@ export type UpdateDashboardRequestBlocksItemCase1Case16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase1Case16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -31563,7 +31057,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case16Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case16ConfigDataset;
 }
@@ -32339,23 +31833,8 @@ export type UpdateDashboardRequestBlocksItemCase2Case12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -32427,7 +31906,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case12ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case12ConfigDataset;
 }
@@ -32607,23 +32086,8 @@ export type UpdateDashboardRequestBlocksItemCase2Case13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -32689,7 +32153,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case13Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case13ConfigDataset;
 }
@@ -32869,23 +32333,8 @@ export type UpdateDashboardRequestBlocksItemCase2Case14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -32966,7 +32415,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case14Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case14ConfigDataset;
 }
@@ -33146,23 +32595,8 @@ export type UpdateDashboardRequestBlocksItemCase2Case15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -33243,7 +32677,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case15Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case15ConfigDataset;
 }
@@ -33424,23 +32858,8 @@ export type UpdateDashboardRequestBlocksItemCase2Case16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-export type UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettingsBigNumberStyle =
-  | "cards"
-  | "tiles";
-export interface UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings {
-  categoryAxisLabel?: string | undefined;
-  valueAxisLabel?: string | undefined;
-  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
-  anchorYAxisToZero?: boolean | undefined;
-  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
-  separateValueCharts?: boolean | undefined;
-  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
-  bigNumberStyle?:
-    | UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettingsBigNumberStyle
-    | (string & {})
-    | undefined;
-}
+export type UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings =
+  DashboardBlockInputCase12ConfigChartSettings;
 export type UpdateDashboardRequestBlocksItemCase2Case16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -33525,7 +32944,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case16Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case16ConfigDataset;
 }
@@ -33632,10 +33051,48 @@ export interface UpdateDashboardDraftRequestGlobalControls {
   projects?: UpdateDashboardDraftRequestGlobalControlsProjectsList | undefined;
   experimentSearchString?: string | undefined;
 }
+export type UpdateDashboardDraftRequestComparisonMode =
+  | "previousPeriod"
+  | "previousPeriodMatchDayOfWeek"
+  | "previousYear"
+  | "previousYearMatchDayOfWeek"
+  | "custom";
+export type UpdateDashboardDraftRequestComparisonPreviousTimeFramePredefined =
+  | "today"
+  | "yesterday"
+  | "last7Days"
+  | "last30Days"
+  | "last90Days"
+  | "last12Months"
+  | "lastCalendarYear"
+  | "customLookback"
+  | "customDateRange";
+export type UpdateDashboardDraftRequestComparisonPreviousTimeFrameLookbackUnit =
+  | "hour"
+  | "day"
+  | "week"
+  | "month";
+export interface UpdateDashboardDraftRequestComparisonPreviousTimeFrame {
+  predefined: UpdateDashboardDraftRequestComparisonPreviousTimeFramePredefined | (string & {});
+  lookbackValue?: number | null | undefined;
+  lookbackUnit?:
+    | UpdateDashboardDraftRequestComparisonPreviousTimeFrameLookbackUnit
+    | (string & {})
+    | null
+    | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
+}
+export interface UpdateDashboardDraftRequestComparison {
+  enabled: boolean;
+  mode?: UpdateDashboardDraftRequestComparisonMode | (string & {}) | undefined;
+  previousTimeFrame?: UpdateDashboardDraftRequestComparisonPreviousTimeFrame | undefined;
+}
 export interface UpdateDashboardDraftRequest {
   id: string;
   title?: string | undefined;
   globalControls?: UpdateDashboardDraftRequestGlobalControls | undefined;
+  comparison?: UpdateDashboardDraftRequestComparison | undefined;
 }
 export interface UpdateDashboardDraftResponse {
   draft: DashboardDraft;
@@ -35404,12 +34861,13 @@ export interface UpdateMetricGroupRequest {
 export interface UpdateMetricGroupResponse {
   metricGroup: MetricGroup;
 }
-/** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
+/** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source, every fact table and every experiment must be in each of these Projects, or in all Projects */
 export type UpdatePopulationRequestProjectsList = Array<string>;
-/** Identifier types the Population can be joined on. Every step's fact table must support all of them */
+/** Identifier types the Population can be joined on. Every step's fact table or experiment assignment query must support all of them */
 export type UpdatePopulationRequestUserIdTypesList = Array<string>;
-export type UpdatePopulationRequestStepsItemSource = CreatePopulationRequestStepsItemSource;
-export type UpdatePopulationRequestStepsItemRowFiltersItemOperator =
+export type UpdatePopulationRequestStepsItemCase0Source =
+  CreatePopulationRequestStepsItemCase0Source;
+export type UpdatePopulationRequestStepsItemCase0RowFiltersItemOperator =
   | "="
   | "!="
   | "<"
@@ -35432,33 +34890,46 @@ export type UpdatePopulationRequestStepsItemRowFiltersItemOperator =
   | "is_false"
   | "sql_expr"
   | "saved_filter";
-export type UpdatePopulationRequestStepsItemRowFiltersItemValuesList = Array<string>;
-export interface UpdatePopulationRequestStepsItemRowFiltersItem {
-  operator: UpdatePopulationRequestStepsItemRowFiltersItemOperator | (string & {});
+export type UpdatePopulationRequestStepsItemCase0RowFiltersItemValuesList = Array<string>;
+export interface UpdatePopulationRequestStepsItemCase0RowFiltersItem {
+  operator: UpdatePopulationRequestStepsItemCase0RowFiltersItemOperator | (string & {});
   column?: string | undefined;
-  values?: UpdatePopulationRequestStepsItemRowFiltersItemValuesList | undefined;
+  values?: UpdatePopulationRequestStepsItemCase0RowFiltersItemValuesList | undefined;
 }
-export type UpdatePopulationRequestStepsItemRowFiltersList =
-  Array<UpdatePopulationRequestStepsItemRowFiltersItem>;
-export interface UpdatePopulationRequestStepsItem {
-  source: CreatePopulationRequestStepsItemSource;
-  rowFilters?: UpdatePopulationRequestStepsItemRowFiltersList | undefined;
+export type UpdatePopulationRequestStepsItemCase0RowFiltersList =
+  Array<UpdatePopulationRequestStepsItemCase0RowFiltersItem>;
+export interface UpdatePopulationRequestStepsItemCase0 {
+  source: CreatePopulationRequestStepsItemCase0Source;
+  rowFilters?: UpdatePopulationRequestStepsItemCase0RowFiltersList | undefined;
   /** Conditions on each unit's total within the queried date range, such as ">=3" or ">=3,<10". Requires aggregateFilterColumn */
   aggregateFilter?: string | undefined;
   /** Numeric column to total, or "$$count" to count rows. Requires aggregateFilter */
   aggregateFilterColumn?: string | undefined;
 }
-/** Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon. */
+export type UpdatePopulationRequestStepsItemCase1Source = ExplorationPopulationCase1StepsItemSource;
+/** Limit members to these variations. Omit to include all */
+export type UpdatePopulationRequestStepsItemCase1VariationIdsList = Array<string>;
+export interface UpdatePopulationRequestStepsItemCase1 {
+  source: ExplorationPopulationCase1StepsItemSource;
+  /** Index of the experiment phase. Omit to follow the latest phase */
+  phase?: number | undefined;
+  /** Limit members to these variations. Omit to include all */
+  variationIds?: UpdatePopulationRequestStepsItemCase1VariationIdsList | undefined;
+}
+export type UpdatePopulationRequestStepsItem =
+  | UpdatePopulationRequestStepsItemCase0
+  | UpdatePopulationRequestStepsItemCase1;
+/** Steps a unit must complete, in order, to be included. A fact table step's members are the units with matching rows in each date bucket. An experiment exposure step's members are the units exposed to a standard experiment during one phase, from their first exposure on. Currently limited to 1 step with support for multiple steps coming soon. */
 export type UpdatePopulationRequestStepsList = Array<UpdatePopulationRequestStepsItem>;
 export interface UpdatePopulationRequest {
   id: string;
   name?: string | undefined;
   description?: string | undefined;
-  /** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source and every fact table must be in each of these Projects, or in all Projects */
+  /** Ids of the Projects the Population is in. An empty list means all Projects, which is the default for a new Population. The Data Source, every fact table and every experiment must be in each of these Projects, or in all Projects */
   projects?: UpdatePopulationRequestProjectsList | undefined;
-  /** Identifier types the Population can be joined on. Every step's fact table must support all of them */
+  /** Identifier types the Population can be joined on. Every step's fact table or experiment assignment query must support all of them */
   userIdTypes?: UpdatePopulationRequestUserIdTypesList | undefined;
-  /** Steps a unit must complete, in order, to be included. Currently limited to 1 step with support for multiple steps coming soon. */
+  /** Steps a unit must complete, in order, to be included. A fact table step's members are the units with matching rows in each date bucket. An experiment exposure step's members are the units exposed to a standard experiment during one phase, from their first exposure on. Currently limited to 1 step with support for multiple steps coming soon. */
   steps?: UpdatePopulationRequestStepsList | undefined;
   /** The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. */
   owner?: string | undefined;
@@ -36297,8 +35768,8 @@ export const addTargetRampSchedule: API.OperationMethod<
   AddTargetRampScheduleError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17792, __c556, 0) as any as S.Schema<AddTargetRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<AddTargetRampScheduleResponse>,
+  input: __S(17824, __c557, 0) as any as S.Schema<AddTargetRampScheduleRequest>,
+  output: __S(18048, __c564, 0) as any as S.Schema<AddTargetRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -36315,8 +35786,8 @@ export const addTeamMembers: API.OperationMethod<
   AddTeamMembersError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19008, __c594, 0) as any as S.Schema<AddTeamMembersRequest>,
-  output: __S(19040, __c595, 0) as any as S.Schema<AddTeamMembersResponse>,
+  input: __S(19040, __c595, 0) as any as S.Schema<AddTeamMembersRequest>,
+  output: __S(19072, __c596, 0) as any as S.Schema<AddTeamMembersResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -36333,8 +35804,8 @@ export const apiAdvanceRampSchedule: API.OperationMethod<
   ApiAdvanceRampScheduleError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19872, __c621, 0) as any as S.Schema<ApiAdvanceRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<ApiAdvanceRampScheduleResponse>,
+  input: __S(19904, __c622, 0) as any as S.Schema<ApiAdvanceRampScheduleRequest>,
+  output: __S(18048, __c564, 0) as any as S.Schema<ApiAdvanceRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -36351,8 +35822,8 @@ export const appendAutoRunArtifact: API.OperationMethod<
   AppendAutoRunArtifactError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20928, __c654, 0) as any as S.Schema<AppendAutoRunArtifactRequest>,
-  output: __S(20965, __c655, 5) as any as S.Schema<AutoRun>,
+  input: __S(20896, __c653, 0) as any as S.Schema<AppendAutoRunArtifactRequest>,
+  output: __S(20933, __c654, 5) as any as S.Schema<AutoRun>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -36369,8 +35840,8 @@ export const approveStepRampSchedule: API.OperationMethod<
   ApproveStepRampScheduleError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21696, __c678, 0) as any as S.Schema<ApproveStepRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<ApproveStepRampScheduleResponse>,
+  input: __S(21664, __c677, 0) as any as S.Schema<ApproveStepRampScheduleRequest>,
+  output: __S(18048, __c564, 0) as any as S.Schema<ApproveStepRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -36460,7 +35931,7 @@ export const cancelContextualBandit: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<CancelContextualBanditRequest>,
-  output: __S(19040, __c595, 0) as any as S.Schema<CancelContextualBanditResponse>,
+  output: __S(19072, __c596, 0) as any as S.Schema<CancelContextualBanditResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -36478,7 +35949,7 @@ export const completeRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<CompleteRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<CompleteRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<CompleteRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37072,7 +36543,7 @@ export const createDashboardV2: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17505, __c547, 1) as any as S.Schema<CreateDashboardV2Request>,
-  output: __S(17568, __c549, 0) as any as S.Schema<CreateDashboardV2Response>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CreateDashboardV2Response>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37089,8 +36560,8 @@ export const createDataSource: API.OperationMethod<
   CreateDataSourceError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17664, __c552, 0) as any as S.Schema<CreateDataSourceRequest>,
-  output: __S(17696, __c553, 0) as any as S.Schema<CreateDataSourceResponse>,
+  input: __S(17696, __c553, 0) as any as S.Schema<CreateDataSourceRequest>,
+  output: __S(17728, __c554, 0) as any as S.Schema<CreateDataSourceResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37100,15 +36571,15 @@ export const createDataSource: API.OperationMethod<
 }));
 
 export type CreateDataSourceDimensionSettingsError = BadRequest | GrowthBookOpError;
-/** Change a Data Source's dimension settings Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value. Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins. The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values. For now, post-stratification follows pre-compute and values: an Exposure Dimension is post-stratified on an assignment query when it's pre-computed and has values there. Results of running experiments change at their next update. Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field. */
+/** Change a Data Source's dimension settings Sets pre-compute for Exposure and SQL Dimensions, and the values of Exposure Dimensions per assignment query, in one call. Everything merges: anything not listed keeps its current value. Values are applied before pre-compute. An Exposure Dimension's first values on an assignment query turn its pre-compute on, unless it was turned off, so an explicit `precompute: false` in the same request wins. The first request that sets `precompute` on an Exposure Dimension saves the Data Source's settings, even when the flag matches the current one. After that, pre-compute flags are no longer derived from saved values. Turning an Exposure Dimension's pre-compute on also post-stratifies by it wherever it has values, and turning it off stops that everywhere. Results of running experiments change at their next update. Every problem is checked before anything is saved. If any change can't be made, nothing is saved and one 400 lists each problem by field. */
 export const createDataSourceDimensionSettings: API.OperationMethod<
   CreateDataSourceDimensionSettingsRequest,
   CreateDataSourceDimensionSettingsResponse,
   CreateDataSourceDimensionSettingsError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18081, __c565, 1) as any as S.Schema<CreateDataSourceDimensionSettingsRequest>,
-  output: __S(18084, __c565, 4) as any as S.Schema<CreateDataSourceDimensionSettingsResponse>,
+  input: __S(18113, __c566, 1) as any as S.Schema<CreateDataSourceDimensionSettingsRequest>,
+  output: __S(18116, __c566, 4) as any as S.Schema<CreateDataSourceDimensionSettingsResponse>,
   errors: [BadRequest],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37125,10 +36596,10 @@ export const createDataSourceInformationSchemaRefresh: API.OperationMethod<
   CreateDataSourceInformationSchemaRefreshError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18144, __c567, 0) as any as S.Schema<CreateDataSourceInformationSchemaRefreshRequest>,
+  input: __S(18176, __c568, 0) as any as S.Schema<CreateDataSourceInformationSchemaRefreshRequest>,
   output: __S(
-    18176,
-    __c568,
+    18208,
+    __c569,
     0,
   ) as any as S.Schema<CreateDataSourceInformationSchemaRefreshResponse>,
   errors: [],
@@ -37147,8 +36618,8 @@ export const createDimension: API.OperationMethod<
   CreateDimensionError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18208, __c569, 0) as any as S.Schema<CreateDimensionRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<CreateDimensionResponse>,
+  input: __S(18240, __c570, 0) as any as S.Schema<CreateDimensionRequest>,
+  output: __S(18304, __c572, 0) as any as S.Schema<CreateDimensionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37165,8 +36636,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18304, __c572, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(18368, __c574, 0) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(18336, __c573, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(18400, __c575, 0) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37183,8 +36654,8 @@ export const createEventWebhook: API.OperationMethod<
   CreateEventWebhookError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18400, __c575, 0) as any as S.Schema<CreateEventWebhookRequest>,
-  output: __S(18464, __c577, 0) as any as S.Schema<CreateEventWebhookResponse>,
+  input: __S(18432, __c576, 0) as any as S.Schema<CreateEventWebhookRequest>,
+  output: __S(18496, __c578, 0) as any as S.Schema<CreateEventWebhookResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37201,8 +36672,8 @@ export const createEventWebhookTest: API.OperationMethod<
   CreateEventWebhookTestError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18496, __c578, 0) as any as S.Schema<CreateEventWebhookTestRequest>,
-  output: __S(18176, __c568, 0) as any as S.Schema<CreateEventWebhookTestResponse>,
+  input: __S(18528, __c579, 0) as any as S.Schema<CreateEventWebhookTestRequest>,
+  output: __S(18208, __c569, 0) as any as S.Schema<CreateEventWebhookTestResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37219,8 +36690,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18529, __c579, 1) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(18530, __c579, 2) as any as S.Schema<CreateExperimentResponse>,
+  input: __S(18561, __c580, 1) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(18562, __c580, 2) as any as S.Schema<CreateExperimentResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37237,8 +36708,8 @@ export const createExperimentArchive: API.OperationMethod<
   CreateExperimentArchiveError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18848, __c589, 0) as any as S.Schema<CreateExperimentArchiveRequest>,
-  output: __S(18912, __c591, 0) as any as S.Schema<CreateExperimentArchiveResponse>,
+  input: __S(18880, __c590, 0) as any as S.Schema<CreateExperimentArchiveRequest>,
+  output: __S(18944, __c592, 0) as any as S.Schema<CreateExperimentArchiveResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37255,8 +36726,8 @@ export const createExperimentComment: API.OperationMethod<
   CreateExperimentCommentError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18944, __c592, 0) as any as S.Schema<CreateExperimentCommentRequest>,
-  output: __S(19040, __c595, 0) as any as S.Schema<CreateExperimentCommentResponse>,
+  input: __S(18976, __c593, 0) as any as S.Schema<CreateExperimentCommentRequest>,
+  output: __S(19072, __c596, 0) as any as S.Schema<CreateExperimentCommentResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37273,8 +36744,8 @@ export const createExperimentModifyTemporaryRollout: API.OperationMethod<
   CreateExperimentModifyTemporaryRolloutError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18976, __c593, 0) as any as S.Schema<CreateExperimentModifyTemporaryRolloutRequest>,
-  output: __S(18912, __c591, 0) as any as S.Schema<CreateExperimentModifyTemporaryRolloutResponse>,
+  input: __S(19008, __c594, 0) as any as S.Schema<CreateExperimentModifyTemporaryRolloutRequest>,
+  output: __S(18944, __c592, 0) as any as S.Schema<CreateExperimentModifyTemporaryRolloutResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37291,8 +36762,8 @@ export const createExperimentSnapshot: API.OperationMethod<
   CreateExperimentSnapshotError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19072, __c596, 0) as any as S.Schema<CreateExperimentSnapshotRequest>,
-  output: __S(19105, __c597, 1) as any as S.Schema<CreateExperimentSnapshotResponse>,
+  input: __S(19104, __c597, 0) as any as S.Schema<CreateExperimentSnapshotRequest>,
+  output: __S(19137, __c598, 1) as any as S.Schema<CreateExperimentSnapshotResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37309,8 +36780,8 @@ export const createExperimentStart: API.OperationMethod<
   CreateExperimentStartError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19136, __c598, 0) as any as S.Schema<CreateExperimentStartRequest>,
-  output: __S(19137, __c598, 1) as any as S.Schema<CreateExperimentStartResponse>,
+  input: __S(19168, __c599, 0) as any as S.Schema<CreateExperimentStartRequest>,
+  output: __S(19169, __c599, 1) as any as S.Schema<CreateExperimentStartResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37328,13 +36799,13 @@ export const createExperimentStartChecklistManualComplete: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    19200,
-    __c600,
+    19232,
+    __c601,
     0,
   ) as any as S.Schema<CreateExperimentStartChecklistManualCompleteRequest>,
   output: __S(
-    19236,
-    __c601,
+    19268,
+    __c602,
     4,
   ) as any as S.Schema<CreateExperimentStartChecklistManualCompleteResponse>,
   errors: [],
@@ -37353,8 +36824,8 @@ export const createExperimentStop: API.OperationMethod<
   CreateExperimentStopError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19296, __c603, 0) as any as S.Schema<CreateExperimentStopRequest>,
-  output: __S(18912, __c591, 0) as any as S.Schema<CreateExperimentStopResponse>,
+  input: __S(19328, __c604, 0) as any as S.Schema<CreateExperimentStopRequest>,
+  output: __S(18944, __c592, 0) as any as S.Schema<CreateExperimentStopResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37371,8 +36842,8 @@ export const createExperimentTemplate: API.OperationMethod<
   CreateExperimentTemplateError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19328, __c604, 0) as any as S.Schema<CreateExperimentTemplateRequest>,
-  output: __S(19392, __c606, 0) as any as S.Schema<CreateExperimentTemplateResponse>,
+  input: __S(19360, __c605, 0) as any as S.Schema<CreateExperimentTemplateRequest>,
+  output: __S(19424, __c607, 0) as any as S.Schema<CreateExperimentTemplateResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37389,8 +36860,8 @@ export const createExperimentUnarchive: API.OperationMethod<
   CreateExperimentUnarchiveError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19424, __c607, 0) as any as S.Schema<CreateExperimentUnarchiveRequest>,
-  output: __S(18912, __c591, 0) as any as S.Schema<CreateExperimentUnarchiveResponse>,
+  input: __S(19456, __c608, 0) as any as S.Schema<CreateExperimentUnarchiveRequest>,
+  output: __S(18944, __c592, 0) as any as S.Schema<CreateExperimentUnarchiveResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37407,8 +36878,8 @@ export const createFactTable: API.OperationMethod<
   CreateFactTableError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19456, __c608, 0) as any as S.Schema<CreateFactTableRequest>,
-  output: __S(19520, __c610, 0) as any as S.Schema<CreateFactTableResponse>,
+  input: __S(19488, __c609, 0) as any as S.Schema<CreateFactTableRequest>,
+  output: __S(19552, __c611, 0) as any as S.Schema<CreateFactTableResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37425,8 +36896,8 @@ export const createFactTableFilter: API.OperationMethod<
   CreateFactTableFilterError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19584, __c612, 0) as any as S.Schema<CreateFactTableFilterRequest>,
-  output: __S(19648, __c614, 0) as any as S.Schema<CreateFactTableFilterResponse>,
+  input: __S(19616, __c613, 0) as any as S.Schema<CreateFactTableFilterRequest>,
+  output: __S(19680, __c615, 0) as any as S.Schema<CreateFactTableFilterResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37443,8 +36914,8 @@ export const createFactTableVirtualColumn: API.OperationMethod<
   CreateFactTableVirtualColumnError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19680, __c615, 0) as any as S.Schema<CreateFactTableVirtualColumnRequest>,
-  output: __S(19712, __c616, 0) as any as S.Schema<CreateFactTableVirtualColumnResponse>,
+  input: __S(19712, __c616, 0) as any as S.Schema<CreateFactTableVirtualColumnRequest>,
+  output: __S(19744, __c617, 0) as any as S.Schema<CreateFactTableVirtualColumnResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37461,8 +36932,8 @@ export const createHoldout: API.OperationMethod<
   CreateHoldoutError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19744, __c617, 0) as any as S.Schema<CreateHoldoutRequest>,
-  output: __S(19808, __c619, 0) as any as S.Schema<CreateHoldoutResponse>,
+  input: __S(19776, __c618, 0) as any as S.Schema<CreateHoldoutRequest>,
+  output: __S(19840, __c620, 0) as any as S.Schema<CreateHoldoutResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37479,8 +36950,8 @@ export const createInformationSchemaTableRefresh: API.OperationMethod<
   CreateInformationSchemaTableRefreshError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19904, __c622, 0) as any as S.Schema<CreateInformationSchemaTableRefreshRequest>,
-  output: __S(19939, __c623, 3) as any as S.Schema<CreateInformationSchemaTableRefreshResponse>,
+  input: __S(19936, __c623, 0) as any as S.Schema<CreateInformationSchemaTableRefreshRequest>,
+  output: __S(19971, __c624, 3) as any as S.Schema<CreateInformationSchemaTableRefreshResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37497,8 +36968,8 @@ export const createInterleaving: API.OperationMethod<
   CreateInterleavingError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19971, __c624, 3) as any as S.Schema<CreateInterleavingRequest>,
-  output: __S(20064, __c627, 0) as any as S.Schema<CreateInterleavingResponse>,
+  input: __S(20003, __c625, 3) as any as S.Schema<CreateInterleavingRequest>,
+  output: __S(20096, __c628, 0) as any as S.Schema<CreateInterleavingResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37515,8 +36986,8 @@ export const createInterleavingExposureQuery: API.OperationMethod<
   CreateInterleavingExposureQueryError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20160, __c630, 0) as any as S.Schema<CreateInterleavingExposureQueryRequest>,
-  output: __S(20224, __c632, 0) as any as S.Schema<CreateInterleavingExposureQueryResponse>,
+  input: __S(20192, __c631, 0) as any as S.Schema<CreateInterleavingExposureQueryRequest>,
+  output: __S(20256, __c633, 0) as any as S.Schema<CreateInterleavingExposureQueryResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37533,8 +37004,8 @@ export const createLearning: API.OperationMethod<
   CreateLearningError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20256, __c633, 0) as any as S.Schema<CreateLearningRequest>,
-  output: __S(20320, __c635, 0) as any as S.Schema<CreateLearningResponse>,
+  input: __S(20288, __c634, 0) as any as S.Schema<CreateLearningRequest>,
+  output: __S(20352, __c636, 0) as any as S.Schema<CreateLearningResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37551,8 +37022,8 @@ export const createMetricGroup: API.OperationMethod<
   CreateMetricGroupError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20352, __c636, 0) as any as S.Schema<CreateMetricGroupRequest>,
-  output: __S(20416, __c638, 0) as any as S.Schema<CreateMetricGroupResponse>,
+  input: __S(20384, __c637, 0) as any as S.Schema<CreateMetricGroupRequest>,
+  output: __S(20448, __c639, 0) as any as S.Schema<CreateMetricGroupResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37569,8 +37040,8 @@ export const createNamespace: API.OperationMethod<
   CreateNamespaceError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20448, __c639, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(20512, __c641, 0) as any as S.Schema<CreateNamespaceResponse>,
+  input: __S(20480, __c640, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(20544, __c642, 0) as any as S.Schema<CreateNamespaceResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37587,8 +37058,8 @@ export const createNamespaceRotateSeed: API.OperationMethod<
   CreateNamespaceRotateSeedError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20544, __c642, 0) as any as S.Schema<CreateNamespaceRotateSeedRequest>,
-  output: __S(20512, __c641, 0) as any as S.Schema<CreateNamespaceRotateSeedResponse>,
+  input: __S(20576, __c643, 0) as any as S.Schema<CreateNamespaceRotateSeedRequest>,
+  output: __S(20544, __c642, 0) as any as S.Schema<CreateNamespaceRotateSeedResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37605,8 +37076,8 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20576, __c643, 0) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(20640, __c645, 0) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(20608, __c644, 0) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(20672, __c646, 0) as any as S.Schema<CreateOrganizationResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37623,7 +37094,7 @@ export const createPopulation: API.OperationMethod<
   CreatePopulationError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20672, __c646, 0) as any as S.Schema<CreatePopulationRequest>,
+  input: __S(20705, __c647, 1) as any as S.Schema<CreatePopulationRequest>,
   output: __S(20768, __c649, 0) as any as S.Schema<CreatePopulationResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
@@ -37641,8 +37112,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20832, __c651, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(20896, __c653, 0) as any as S.Schema<CreateProjectResponse>,
+  input: __S(20800, __c650, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(20864, __c652, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37659,8 +37130,8 @@ export const createQueryCancel: API.OperationMethod<
   CreateQueryCancelError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20992, __c656, 0) as any as S.Schema<CreateQueryCancelRequest>,
-  output: __S(21056, __c658, 0) as any as S.Schema<CreateQueryCancelResponse>,
+  input: __S(20960, __c655, 0) as any as S.Schema<CreateQueryCancelRequest>,
+  output: __S(21024, __c657, 0) as any as S.Schema<CreateQueryCancelResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37677,8 +37148,8 @@ export const createRampSchedule: API.OperationMethod<
   CreateRampScheduleError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21089, __c659, 1) as any as S.Schema<CreateRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<CreateRampScheduleResponse>,
+  input: __S(21057, __c658, 1) as any as S.Schema<CreateRampScheduleRequest>,
+  output: __S(18048, __c564, 0) as any as S.Schema<CreateRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37695,8 +37166,8 @@ export const createRampScheduleTemplate: API.OperationMethod<
   CreateRampScheduleTemplateError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21152, __c661, 0) as any as S.Schema<CreateRampScheduleTemplateRequest>,
-  output: __S(21216, __c663, 0) as any as S.Schema<CreateRampScheduleTemplateResponse>,
+  input: __S(21120, __c660, 0) as any as S.Schema<CreateRampScheduleTemplateRequest>,
+  output: __S(21184, __c662, 0) as any as S.Schema<CreateRampScheduleTemplateResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37713,8 +37184,8 @@ export const createReleasePublishRevision: API.OperationMethod<
   CreateReleasePublishRevisionError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21281, __c665, 1) as any as S.Schema<CreateReleasePublishRevisionRequest>,
-  output: __S(21288, __c665, 8) as any as S.Schema<CreateReleasePublishRevisionResponse>,
+  input: __S(21249, __c664, 1) as any as S.Schema<CreateReleasePublishRevisionRequest>,
+  output: __S(21256, __c664, 8) as any as S.Schema<CreateReleasePublishRevisionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37731,8 +37202,8 @@ export const createReport: API.OperationMethod<
   CreateReportError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21312, __c666, 0) as any as S.Schema<CreateReportRequest>,
-  output: __S(21408, __c669, 0) as any as S.Schema<CreateReportResponse>,
+  input: __S(21280, __c665, 0) as any as S.Schema<CreateReportRequest>,
+  output: __S(21376, __c668, 0) as any as S.Schema<CreateReportResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37749,8 +37220,8 @@ export const createReportRefresh: API.OperationMethod<
   CreateReportRefreshError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21440, __c670, 0) as any as S.Schema<CreateReportRefreshRequest>,
-  output: __S(21408, __c669, 0) as any as S.Schema<CreateReportRefreshResponse>,
+  input: __S(21408, __c669, 0) as any as S.Schema<CreateReportRefreshRequest>,
+  output: __S(21376, __c668, 0) as any as S.Schema<CreateReportRefreshResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37767,8 +37238,8 @@ export const createSavedGroup: API.OperationMethod<
   CreateSavedGroupError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21472, __c671, 0) as any as S.Schema<CreateSavedGroupRequest>,
-  output: __S(21504, __c672, 0) as any as S.Schema<CreateSavedGroupResponse>,
+  input: __S(21440, __c670, 0) as any as S.Schema<CreateSavedGroupRequest>,
+  output: __S(21472, __c671, 0) as any as S.Schema<CreateSavedGroupResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37785,8 +37256,8 @@ export const createSavedGroupRevisionDiscard: API.OperationMethod<
   CreateSavedGroupRevisionDiscardError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21536, __c673, 0) as any as S.Schema<CreateSavedGroupRevisionDiscardRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionDiscardResponse>,
+  input: __S(21504, __c672, 0) as any as S.Schema<CreateSavedGroupRevisionDiscardRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionDiscardResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37803,8 +37274,8 @@ export const createSavedGroupRevisionItemsAdd: API.OperationMethod<
   CreateSavedGroupRevisionItemsAddError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21632, __c676, 0) as any as S.Schema<CreateSavedGroupRevisionItemsAddRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionItemsAddResponse>,
+  input: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionItemsAddRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionItemsAddResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37821,8 +37292,8 @@ export const createSavedGroupRevisionItemsRemove: API.OperationMethod<
   CreateSavedGroupRevisionItemsRemoveError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21664, __c677, 0) as any as S.Schema<CreateSavedGroupRevisionItemsRemoveRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionItemsRemoveResponse>,
+  input: __S(21632, __c676, 0) as any as S.Schema<CreateSavedGroupRevisionItemsRemoveRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionItemsRemoveResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37839,8 +37310,8 @@ export const createSavedGroupRevisionPublish: API.OperationMethod<
   CreateSavedGroupRevisionPublishError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21728, __c679, 0) as any as S.Schema<CreateSavedGroupRevisionPublishRequest>,
-  output: __S(21760, __c680, 0) as any as S.Schema<CreateSavedGroupRevisionPublishResponse>,
+  input: __S(21696, __c678, 0) as any as S.Schema<CreateSavedGroupRevisionPublishRequest>,
+  output: __S(21728, __c679, 0) as any as S.Schema<CreateSavedGroupRevisionPublishResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37857,8 +37328,8 @@ export const createSavedGroupRevisionRebase: API.OperationMethod<
   CreateSavedGroupRevisionRebaseError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21792, __c681, 0) as any as S.Schema<CreateSavedGroupRevisionRebaseRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionRebaseResponse>,
+  input: __S(21760, __c680, 0) as any as S.Schema<CreateSavedGroupRevisionRebaseRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionRebaseResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37875,8 +37346,8 @@ export const createSavedGroupRevisionRecallReview: API.OperationMethod<
   CreateSavedGroupRevisionRecallReviewError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21824, __c682, 0) as any as S.Schema<CreateSavedGroupRevisionRecallReviewRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionRecallReviewResponse>,
+  input: __S(21792, __c681, 0) as any as S.Schema<CreateSavedGroupRevisionRecallReviewRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionRecallReviewResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37893,8 +37364,8 @@ export const createSavedGroupRevisionReopen: API.OperationMethod<
   CreateSavedGroupRevisionReopenError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21856, __c683, 0) as any as S.Schema<CreateSavedGroupRevisionReopenRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionReopenResponse>,
+  input: __S(21824, __c682, 0) as any as S.Schema<CreateSavedGroupRevisionReopenRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionReopenResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37911,8 +37382,8 @@ export const createSavedGroupRevisionRequestReview: API.OperationMethod<
   CreateSavedGroupRevisionRequestReviewError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21888, __c684, 0) as any as S.Schema<CreateSavedGroupRevisionRequestReviewRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionRequestReviewResponse>,
+  input: __S(21856, __c683, 0) as any as S.Schema<CreateSavedGroupRevisionRequestReviewRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionRequestReviewResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37929,8 +37400,8 @@ export const createSavedGroupRevisionRevert: API.OperationMethod<
   CreateSavedGroupRevisionRevertError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21920, __c685, 0) as any as S.Schema<CreateSavedGroupRevisionRevertRequest>,
-  output: __S(21760, __c680, 0) as any as S.Schema<CreateSavedGroupRevisionRevertResponse>,
+  input: __S(21888, __c684, 0) as any as S.Schema<CreateSavedGroupRevisionRevertRequest>,
+  output: __S(21728, __c679, 0) as any as S.Schema<CreateSavedGroupRevisionRevertResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37947,8 +37418,8 @@ export const createSavedGroupRevisionSchedulePublish: API.OperationMethod<
   CreateSavedGroupRevisionSchedulePublishError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21952, __c686, 0) as any as S.Schema<CreateSavedGroupRevisionSchedulePublishRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionSchedulePublishResponse>,
+  input: __S(21920, __c685, 0) as any as S.Schema<CreateSavedGroupRevisionSchedulePublishRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionSchedulePublishResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37965,8 +37436,8 @@ export const createSavedGroupRevisionSubmitReview: API.OperationMethod<
   CreateSavedGroupRevisionSubmitReviewError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21984, __c687, 0) as any as S.Schema<CreateSavedGroupRevisionSubmitReviewRequest>,
-  output: __S(21985, __c687, 1) as any as S.Schema<CreateSavedGroupRevisionSubmitReviewResponse>,
+  input: __S(21952, __c686, 0) as any as S.Schema<CreateSavedGroupRevisionSubmitReviewRequest>,
+  output: __S(21953, __c686, 1) as any as S.Schema<CreateSavedGroupRevisionSubmitReviewResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -37983,8 +37454,8 @@ export const createSavedGroupRevisionUndoReview: API.OperationMethod<
   CreateSavedGroupRevisionUndoReviewError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22016, __c688, 0) as any as S.Schema<CreateSavedGroupRevisionUndoReviewRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<CreateSavedGroupRevisionUndoReviewResponse>,
+  input: __S(21984, __c687, 0) as any as S.Schema<CreateSavedGroupRevisionUndoReviewRequest>,
+  output: __S(21568, __c674, 0) as any as S.Schema<CreateSavedGroupRevisionUndoReviewResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -38001,8 +37472,8 @@ export const createSavedGroupUpload: API.OperationMethod<
   CreateSavedGroupUploadError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22048, __c689, 0) as any as S.Schema<CreateSavedGroupUploadRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<CreateSavedGroupUploadResponse>,
+  input: __S(22016, __c688, 0) as any as S.Schema<CreateSavedGroupUploadRequest>,
+  output: __S(22048, __c689, 0) as any as S.Schema<CreateSavedGroupUploadResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -38020,7 +37491,7 @@ export const createSavedGroupUploadLoad: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<CreateSavedGroupUploadLoadRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<CreateSavedGroupUploadLoadResponse>,
+  output: __S(22048, __c689, 0) as any as S.Schema<CreateSavedGroupUploadLoadResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -38740,7 +38211,7 @@ export const deleteFeatureRevisionLogEntryV2: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<DeleteFeatureRevisionLogEntryV2Request>,
-  output: __S(19040, __c595, 0) as any as S.Schema<DeleteFeatureRevisionLogEntryV2Response>,
+  output: __S(19072, __c596, 0) as any as S.Schema<DeleteFeatureRevisionLogEntryV2Response>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -39770,7 +39241,7 @@ export const getDashboard: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5248, __c164, 0) as any as S.Schema<GetDashboardRequest>,
-  output: __S(17568, __c549, 0) as any as S.Schema<GetDashboardResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<GetDashboardResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -39824,7 +39295,7 @@ export const getDataSource: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5408, __c169, 0) as any as S.Schema<GetDataSourceRequest>,
-  output: __S(17696, __c553, 0) as any as S.Schema<GetDataSourceResponse>,
+  output: __S(17728, __c554, 0) as any as S.Schema<GetDataSourceResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -39860,7 +39331,7 @@ export const getDimension: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5536, __c173, 0) as any as S.Schema<GetDimensionRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<GetDimensionResponse>,
+  output: __S(18304, __c572, 0) as any as S.Schema<GetDimensionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -39914,7 +39385,7 @@ export const getEventWebhook: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5664, __c177, 0) as any as S.Schema<GetEventWebhookRequest>,
-  output: __S(18464, __c577, 0) as any as S.Schema<GetEventWebhookResponse>,
+  output: __S(18496, __c578, 0) as any as S.Schema<GetEventWebhookResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -39932,7 +39403,7 @@ export const getExperiment: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<GetExperimentRequest>,
-  output: __S(18912, __c591, 0) as any as S.Schema<GetExperimentResponse>,
+  output: __S(18944, __c592, 0) as any as S.Schema<GetExperimentResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -39986,7 +39457,7 @@ export const getExperimentSnapshot: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5792, __c181, 0) as any as S.Schema<GetExperimentSnapshotRequest>,
-  output: __S(19105, __c597, 1) as any as S.Schema<GetExperimentSnapshotResponse>,
+  output: __S(19137, __c598, 1) as any as S.Schema<GetExperimentSnapshotResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40004,7 +39475,7 @@ export const getExperimentStartChecklist: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5824, __c182, 0) as any as S.Schema<GetExperimentStartChecklistRequest>,
-  output: __S(19236, __c601, 4) as any as S.Schema<GetExperimentStartChecklistResponse>,
+  output: __S(19268, __c602, 4) as any as S.Schema<GetExperimentStartChecklistResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40022,7 +39493,7 @@ export const getExperimentTemplate: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<GetExperimentTemplateRequest>,
-  output: __S(19392, __c606, 0) as any as S.Schema<GetExperimentTemplateResponse>,
+  output: __S(19424, __c607, 0) as any as S.Schema<GetExperimentTemplateResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40058,7 +39529,7 @@ export const getFactTable: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6112, __c191, 0) as any as S.Schema<GetFactTableRequest>,
-  output: __S(19520, __c610, 0) as any as S.Schema<GetFactTableResponse>,
+  output: __S(19552, __c611, 0) as any as S.Schema<GetFactTableResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40076,7 +39547,7 @@ export const getFactTableFilter: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<GetFactTableFilterRequest>,
-  output: __S(19648, __c614, 0) as any as S.Schema<GetFactTableFilterResponse>,
+  output: __S(19680, __c615, 0) as any as S.Schema<GetFactTableFilterResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40267,7 +39738,7 @@ export const getHoldout: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6752, __c211, 0) as any as S.Schema<GetHoldoutRequest>,
-  output: __S(19808, __c619, 0) as any as S.Schema<GetHoldoutResponse>,
+  output: __S(19840, __c620, 0) as any as S.Schema<GetHoldoutResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40303,7 +39774,7 @@ export const getInformationSchemaTable: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6816, __c213, 0) as any as S.Schema<GetInformationSchemaTableRequest>,
-  output: __S(19939, __c623, 3) as any as S.Schema<GetInformationSchemaTableResponse>,
+  output: __S(19971, __c624, 3) as any as S.Schema<GetInformationSchemaTableResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40321,7 +39792,7 @@ export const getInterleaving: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6848, __c214, 0) as any as S.Schema<GetInterleavingRequest>,
-  output: __S(20064, __c627, 0) as any as S.Schema<GetInterleavingResponse>,
+  output: __S(20096, __c628, 0) as any as S.Schema<GetInterleavingResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40339,7 +39810,7 @@ export const getInterleavingExposureQuery: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6880, __c215, 0) as any as S.Schema<GetInterleavingExposureQueryRequest>,
-  output: __S(20224, __c632, 0) as any as S.Schema<GetInterleavingExposureQueryResponse>,
+  output: __S(20256, __c633, 0) as any as S.Schema<GetInterleavingExposureQueryResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40411,7 +39882,7 @@ export const getLearning: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7168, __c224, 0) as any as S.Schema<GetLearningRequest>,
-  output: __S(20320, __c635, 0) as any as S.Schema<GetLearningResponse>,
+  output: __S(20352, __c636, 0) as any as S.Schema<GetLearningResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40447,7 +39918,7 @@ export const getMetricGroup: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7296, __c228, 0) as any as S.Schema<GetMetricGroupRequest>,
-  output: __S(20416, __c638, 0) as any as S.Schema<GetMetricGroupResponse>,
+  output: __S(20448, __c639, 0) as any as S.Schema<GetMetricGroupResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40483,7 +39954,7 @@ export const getNamespace: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7360, __c230, 0) as any as S.Schema<GetNamespaceRequest>,
-  output: __S(20512, __c641, 0) as any as S.Schema<GetNamespaceResponse>,
+  output: __S(20544, __c642, 0) as any as S.Schema<GetNamespaceResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40602,7 +40073,7 @@ export const getProject: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7712, __c241, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(20896, __c653, 0) as any as S.Schema<GetProjectResponse>,
+  output: __S(20864, __c652, 0) as any as S.Schema<GetProjectResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40620,7 +40091,7 @@ export const getQuery: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7744, __c242, 0) as any as S.Schema<GetQueryRequest>,
-  output: __S(21056, __c658, 0) as any as S.Schema<GetQueryResponse>,
+  output: __S(21024, __c657, 0) as any as S.Schema<GetQueryResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40638,7 +40109,7 @@ export const getRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7776, __c243, 0) as any as S.Schema<GetRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<GetRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<GetRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40674,7 +40145,7 @@ export const getRampScheduleTemplate: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7840, __c245, 0) as any as S.Schema<GetRampScheduleTemplateRequest>,
-  output: __S(21216, __c663, 0) as any as S.Schema<GetRampScheduleTemplateResponse>,
+  output: __S(21184, __c662, 0) as any as S.Schema<GetRampScheduleTemplateResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40692,7 +40163,7 @@ export const getReport: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7872, __c246, 0) as any as S.Schema<GetReportRequest>,
-  output: __S(21408, __c669, 0) as any as S.Schema<GetReportResponse>,
+  output: __S(21376, __c668, 0) as any as S.Schema<GetReportResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40710,7 +40181,7 @@ export const getSavedGroup: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7904, __c247, 0) as any as S.Schema<GetSavedGroupRequest>,
-  output: __S(21504, __c672, 0) as any as S.Schema<GetSavedGroupResponse>,
+  output: __S(21472, __c671, 0) as any as S.Schema<GetSavedGroupResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40746,7 +40217,7 @@ export const getSavedGroupRevision: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7968, __c249, 0) as any as S.Schema<GetSavedGroupRevisionRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<GetSavedGroupRevisionResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<GetSavedGroupRevisionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40764,7 +40235,7 @@ export const getSavedGroupRevisionLatest: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8032, __c251, 0) as any as S.Schema<GetSavedGroupRevisionLatestRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<GetSavedGroupRevisionLatestResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<GetSavedGroupRevisionLatestResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -40829,7 +40300,7 @@ export const getSavedGroupUpload: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8160, __c255, 0) as any as S.Schema<GetSavedGroupUploadRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<GetSavedGroupUploadResponse>,
+  output: __S(22048, __c689, 0) as any as S.Schema<GetSavedGroupUploadResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -41110,7 +40581,7 @@ export const jumpRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8800, __c275, 0) as any as S.Schema<JumpRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<JumpRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<JumpRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -42643,7 +42114,7 @@ export const pauseRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11392, __c356, 0) as any as S.Schema<PauseRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<PauseRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<PauseRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -42688,7 +42159,7 @@ export const postDataSourceExploration: API.OperationMethod<
 }));
 
 export type PostFactMetricError = GrowthBookOpError;
-/** Create a single fact metric */
+/** Create a single fact metric Accepts some legacy metric field names. See [Legacy Names on the Fact Metrics API](/app/metrics/legacy#legacy-names-on-the-fact-metrics-api). */
 export const postFactMetric: API.OperationMethod<
   PostFactMetricRequest,
   PostFactMetricResponse,
@@ -43218,7 +42689,7 @@ export const publishDashboardDraft: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12800, __c400, 0) as any as S.Schema<PublishDashboardDraftRequest>,
-  output: __S(17568, __c549, 0) as any as S.Schema<PublishDashboardDraftResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<PublishDashboardDraftResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43452,7 +42923,7 @@ export const putEnvironment: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13280, __c415, 0) as any as S.Schema<PutEnvironmentRequest>,
-  output: __S(18368, __c574, 0) as any as S.Schema<PutEnvironmentResponse>,
+  output: __S(18400, __c575, 0) as any as S.Schema<PutEnvironmentResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43470,7 +42941,7 @@ export const putEventWebhook: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13312, __c416, 0) as any as S.Schema<PutEventWebhookRequest>,
-  output: __S(18464, __c577, 0) as any as S.Schema<PutEventWebhookResponse>,
+  output: __S(18496, __c578, 0) as any as S.Schema<PutEventWebhookResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43560,7 +43031,7 @@ export const putFeatureRevisionLogCommentV2: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13504, __c422, 0) as any as S.Schema<PutFeatureRevisionLogCommentV2Request>,
-  output: __S(19040, __c595, 0) as any as S.Schema<PutFeatureRevisionLogCommentV2Response>,
+  output: __S(19072, __c596, 0) as any as S.Schema<PutFeatureRevisionLogCommentV2Response>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43668,7 +43139,7 @@ export const putNamespace: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13728, __c429, 0) as any as S.Schema<PutNamespaceRequest>,
-  output: __S(20512, __c641, 0) as any as S.Schema<PutNamespaceResponse>,
+  output: __S(20544, __c642, 0) as any as S.Schema<PutNamespaceResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43686,7 +43157,7 @@ export const putOrganization: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13760, __c430, 0) as any as S.Schema<PutOrganizationRequest>,
-  output: __S(20640, __c645, 0) as any as S.Schema<PutOrganizationResponse>,
+  output: __S(20672, __c646, 0) as any as S.Schema<PutOrganizationResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43704,7 +43175,7 @@ export const putProject: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13792, __c431, 0) as any as S.Schema<PutProjectRequest>,
-  output: __S(20896, __c653, 0) as any as S.Schema<PutProjectResponse>,
+  output: __S(20864, __c652, 0) as any as S.Schema<PutProjectResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43722,7 +43193,7 @@ export const putReportMetadata: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13824, __c432, 0) as any as S.Schema<PutReportMetadataRequest>,
-  output: __S(21408, __c669, 0) as any as S.Schema<PutReportMetadataResponse>,
+  output: __S(21376, __c668, 0) as any as S.Schema<PutReportMetadataResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43740,7 +43211,7 @@ export const putReportSettings: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13858, __c433, 2) as any as S.Schema<PutReportSettingsRequest>,
-  output: __S(21408, __c669, 0) as any as S.Schema<PutReportSettingsResponse>,
+  output: __S(21376, __c668, 0) as any as S.Schema<PutReportSettingsResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43758,7 +43229,7 @@ export const putSavedGroupRevisionArchive: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13888, __c434, 0) as any as S.Schema<PutSavedGroupRevisionArchiveRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<PutSavedGroupRevisionArchiveResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<PutSavedGroupRevisionArchiveResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43776,7 +43247,7 @@ export const putSavedGroupRevisionCondition: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13920, __c435, 0) as any as S.Schema<PutSavedGroupRevisionConditionRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<PutSavedGroupRevisionConditionResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<PutSavedGroupRevisionConditionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43794,7 +43265,7 @@ export const putSavedGroupRevisionMetadata: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13952, __c436, 0) as any as S.Schema<PutSavedGroupRevisionMetadataRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<PutSavedGroupRevisionMetadataResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<PutSavedGroupRevisionMetadataResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43812,7 +43283,7 @@ export const putSavedGroupRevisionUploadVersion: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13984, __c437, 0) as any as S.Schema<PutSavedGroupRevisionUploadVersionRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<PutSavedGroupRevisionUploadVersionResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<PutSavedGroupRevisionUploadVersionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -43830,7 +43301,7 @@ export const putSavedGroupRevisionValues: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14016, __c438, 0) as any as S.Schema<PutSavedGroupRevisionValuesRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<PutSavedGroupRevisionValuesResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<PutSavedGroupRevisionValuesResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44028,7 +43499,7 @@ export const refreshMonitoringRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14592, __c456, 0) as any as S.Schema<RefreshMonitoringRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<RefreshMonitoringRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<RefreshMonitoringRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44064,7 +43535,7 @@ export const removeTeamMember: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14656, __c458, 0) as any as S.Schema<RemoveTeamMemberRequest>,
-  output: __S(19040, __c595, 0) as any as S.Schema<RemoveTeamMemberResponse>,
+  output: __S(19072, __c596, 0) as any as S.Schema<RemoveTeamMemberResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44100,7 +43571,7 @@ export const restartRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14720, __c460, 0) as any as S.Schema<RestartRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<RestartRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<RestartRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44118,7 +43589,7 @@ export const resumeRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14752, __c461, 0) as any as S.Schema<ResumeRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<ResumeRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<ResumeRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44136,7 +43607,7 @@ export const retryRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14784, __c462, 0) as any as S.Schema<RetryRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<RetryRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<RetryRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44208,7 +43679,7 @@ export const rollbackRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14976, __c468, 0) as any as S.Schema<RollbackRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<RollbackRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<RollbackRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44316,7 +43787,7 @@ export const setAutoUpdateRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15168, __c474, 0) as any as S.Schema<SetAutoUpdateRampScheduleRequest>,
-  output: __S(17998, __c562, 14) as any as S.Schema<RampSchedule>,
+  output: __S(18030, __c563, 14) as any as S.Schema<RampSchedule>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44334,7 +43805,7 @@ export const setMonitoringModeRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15200, __c475, 0) as any as S.Schema<SetMonitoringModeRampScheduleRequest>,
-  output: __S(17998, __c562, 14) as any as S.Schema<RampSchedule>,
+  output: __S(18030, __c563, 14) as any as S.Schema<RampSchedule>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44370,7 +43841,7 @@ export const startHoldout: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15264, __c477, 0) as any as S.Schema<StartHoldoutRequest>,
-  output: __S(19808, __c619, 0) as any as S.Schema<StartHoldoutResponse>,
+  output: __S(19840, __c620, 0) as any as S.Schema<StartHoldoutResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44388,7 +43859,7 @@ export const startHoldoutAnalysis: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15456, __c483, 0) as any as S.Schema<StartHoldoutAnalysisRequest>,
-  output: __S(19808, __c619, 0) as any as S.Schema<StartHoldoutAnalysisResponse>,
+  output: __S(19840, __c620, 0) as any as S.Schema<StartHoldoutAnalysisResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44406,7 +43877,7 @@ export const startInterleaving: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15488, __c484, 0) as any as S.Schema<StartInterleavingRequest>,
-  output: __S(20064, __c627, 0) as any as S.Schema<StartInterleavingResponse>,
+  output: __S(20096, __c628, 0) as any as S.Schema<StartInterleavingResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44424,7 +43895,7 @@ export const startRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15520, __c485, 0) as any as S.Schema<StartRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<StartRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<StartRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44460,7 +43931,7 @@ export const stopHoldout: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15584, __c487, 0) as any as S.Schema<StopHoldoutRequest>,
-  output: __S(19808, __c619, 0) as any as S.Schema<StopHoldoutResponse>,
+  output: __S(19840, __c620, 0) as any as S.Schema<StopHoldoutResponse>,
   errors: [Conflict],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44478,7 +43949,7 @@ export const stopInterleaving: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15616, __c488, 0) as any as S.Schema<StopInterleavingRequest>,
-  output: __S(20064, __c627, 0) as any as S.Schema<StopInterleavingResponse>,
+  output: __S(20096, __c628, 0) as any as S.Schema<StopInterleavingResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44802,7 +44273,7 @@ export const updateDashboard: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16417, __c513, 1) as any as S.Schema<UpdateDashboardRequest>,
-  output: __S(17568, __c549, 0) as any as S.Schema<UpdateDashboardResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<UpdateDashboardResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44856,7 +44327,7 @@ export const updateDimension: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16512, __c516, 0) as any as S.Schema<UpdateDimensionRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<UpdateDimensionResponse>,
+  output: __S(18304, __c572, 0) as any as S.Schema<UpdateDimensionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44892,7 +44363,7 @@ export const updateExperimentTemplate: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16576, __c518, 0) as any as S.Schema<UpdateExperimentTemplateRequest>,
-  output: __S(19392, __c606, 0) as any as S.Schema<UpdateExperimentTemplateResponse>,
+  output: __S(19424, __c607, 0) as any as S.Schema<UpdateExperimentTemplateResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44902,7 +44373,7 @@ export const updateExperimentTemplate: API.OperationMethod<
 }));
 
 export type UpdateFactMetricError = GrowthBookOpError;
-/** Update a single fact metric */
+/** Update a single fact metric Accepts some legacy metric field names. See [Legacy Names on the Fact Metrics API](/app/metrics/legacy#legacy-names-on-the-fact-metrics-api). */
 export const updateFactMetric: API.OperationMethod<
   UpdateFactMetricRequest,
   UpdateFactMetricResponse,
@@ -44928,7 +44399,7 @@ export const updateFactTable: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16768, __c524, 0) as any as S.Schema<UpdateFactTableRequest>,
-  output: __S(19520, __c610, 0) as any as S.Schema<UpdateFactTableResponse>,
+  output: __S(19552, __c611, 0) as any as S.Schema<UpdateFactTableResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44946,7 +44417,7 @@ export const updateFactTableFilter: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16800, __c525, 0) as any as S.Schema<UpdateFactTableFilterRequest>,
-  output: __S(19648, __c614, 0) as any as S.Schema<UpdateFactTableFilterResponse>,
+  output: __S(19680, __c615, 0) as any as S.Schema<UpdateFactTableFilterResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -44964,7 +44435,7 @@ export const updateFactTableVirtualColumn: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16832, __c526, 0) as any as S.Schema<UpdateFactTableVirtualColumnRequest>,
-  output: __S(19712, __c616, 0) as any as S.Schema<UpdateFactTableVirtualColumnResponse>,
+  output: __S(19744, __c617, 0) as any as S.Schema<UpdateFactTableVirtualColumnResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45000,7 +44471,7 @@ export const updateHoldout: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16896, __c528, 0) as any as S.Schema<UpdateHoldoutRequest>,
-  output: __S(19808, __c619, 0) as any as S.Schema<UpdateHoldoutResponse>,
+  output: __S(19840, __c620, 0) as any as S.Schema<UpdateHoldoutResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45018,7 +44489,7 @@ export const updateInterleaving: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16931, __c529, 3) as any as S.Schema<UpdateInterleavingRequest>,
-  output: __S(20064, __c627, 0) as any as S.Schema<UpdateInterleavingResponse>,
+  output: __S(20096, __c628, 0) as any as S.Schema<UpdateInterleavingResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45036,7 +44507,7 @@ export const updateInterleavingExposureQuery: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16960, __c530, 0) as any as S.Schema<UpdateInterleavingExposureQueryRequest>,
-  output: __S(20224, __c632, 0) as any as S.Schema<UpdateInterleavingExposureQueryResponse>,
+  output: __S(20256, __c633, 0) as any as S.Schema<UpdateInterleavingExposureQueryResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45054,7 +44525,7 @@ export const updateLearning: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16992, __c531, 0) as any as S.Schema<UpdateLearningRequest>,
-  output: __S(20320, __c635, 0) as any as S.Schema<UpdateLearningResponse>,
+  output: __S(20352, __c636, 0) as any as S.Schema<UpdateLearningResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45090,7 +44561,7 @@ export const updateMetricGroup: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17056, __c533, 0) as any as S.Schema<UpdateMetricGroupRequest>,
-  output: __S(20416, __c638, 0) as any as S.Schema<UpdateMetricGroupResponse>,
+  output: __S(20448, __c639, 0) as any as S.Schema<UpdateMetricGroupResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45107,7 +44578,7 @@ export const updatePopulation: API.OperationMethod<
   UpdatePopulationError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17184, __c537, 0) as any as S.Schema<UpdatePopulationRequest>,
+  input: __S(17185, __c537, 1) as any as S.Schema<UpdatePopulationRequest>,
   output: __S(20768, __c649, 0) as any as S.Schema<UpdatePopulationResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
@@ -45126,7 +44597,7 @@ export const updateRampSchedule: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17222, __c538, 6) as any as S.Schema<UpdateRampScheduleRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<UpdateRampScheduleResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<UpdateRampScheduleResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45144,7 +44615,7 @@ export const updateRampScheduleLockdown: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17248, __c539, 0) as any as S.Schema<UpdateRampScheduleLockdownRequest>,
-  output: __S(17998, __c562, 14) as any as S.Schema<RampSchedule>,
+  output: __S(18030, __c563, 14) as any as S.Schema<RampSchedule>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45162,7 +44633,7 @@ export const updateRampScheduleMonitoring: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17280, __c540, 0) as any as S.Schema<UpdateRampScheduleMonitoringRequest>,
-  output: __S(17998, __c562, 14) as any as S.Schema<RampSchedule>,
+  output: __S(18030, __c563, 14) as any as S.Schema<RampSchedule>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45180,7 +44651,7 @@ export const updateRampScheduleSteps: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17314, __c541, 2) as any as S.Schema<UpdateRampScheduleStepsRequest>,
-  output: __S(18016, __c563, 0) as any as S.Schema<UpdateRampScheduleStepsResponse>,
+  output: __S(18048, __c564, 0) as any as S.Schema<UpdateRampScheduleStepsResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45198,7 +44669,7 @@ export const updateRampScheduleTemplate: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17344, __c542, 0) as any as S.Schema<UpdateRampScheduleTemplateRequest>,
-  output: __S(21216, __c663, 0) as any as S.Schema<UpdateRampScheduleTemplateResponse>,
+  output: __S(21184, __c662, 0) as any as S.Schema<UpdateRampScheduleTemplateResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45234,7 +44705,7 @@ export const updateSavedGroupRevision: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(17408, __c544, 0) as any as S.Schema<UpdateSavedGroupRevisionRequest>,
-  output: __S(21600, __c675, 0) as any as S.Schema<UpdateSavedGroupRevisionResponse>,
+  output: __S(21568, __c674, 0) as any as S.Schema<UpdateSavedGroupRevisionResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45287,7 +44758,7 @@ export const updateTeam: API.OperationMethod<
   UpdateTeamError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17600, __c550, 0) as any as S.Schema<UpdateTeamRequest>,
+  input: __S(17632, __c551, 0) as any as S.Schema<UpdateTeamRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<UpdateTeamResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
@@ -45305,8 +44776,8 @@ export const verifyConfigSchema: API.OperationMethod<
   VerifyConfigSchemaError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17632, __c551, 0) as any as S.Schema<VerifyConfigSchemaRequest>,
-  output: __S(17638, __c551, 6) as any as S.Schema<ConfigSchemaVerify>,
+  input: __S(17664, __c552, 0) as any as S.Schema<VerifyConfigSchemaRequest>,
+  output: __S(17670, __c552, 6) as any as S.Schema<ConfigSchemaVerify>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -45652,7 +45123,7 @@ function __c14(j: number): any {
           proposedChangesSnapshot: S.optional(__S(448, __c14, 0)),
           targetSnapshot: S.optional(S.Unknown),
           dateCreated: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "SdkConnectionRevisionActivityLogEntry" });
     case 2:
@@ -45717,14 +45188,14 @@ function __c14(j: number): any {
           title: S.optional(S.String),
           status: S.String,
           authorId: S.String,
-          author: S.optional(__S(17920, __c560, 0)),
+          author: S.optional(__S(17952, __c561, 0)),
           contributors: S.optional(__S(32, __c1, 0)),
           revertedFrom: S.optional(S.String),
           reviews: __S(6561, __c205, 1),
           activityLog: __S(450, __c14, 2),
           autoPublishOnApproval: S.optional(S.Boolean),
           autoPublishEnabledBy: S.optional(S.String),
-          autoPublishEnabledByUser: S.optional(__S(17920, __c560, 0)),
+          autoPublishEnabledByUser: S.optional(__S(17952, __c561, 0)),
           scheduledPublishAt: S.optional(S.String),
           scheduledPublishLockEdits: S.optional(S.Boolean),
           scheduledPublishLockOthers: S.optional(S.Boolean),
@@ -46582,8 +46053,8 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           coverage: S.Number,
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           condition: S.String,
         }),
       ).annotate({ identifier: "BulkImportExperimentTemplatesRequestTemplatesItemDataTargeting" });
@@ -46775,7 +46246,7 @@ function __c74(j: number): any {
         S.Struct({
           enabled: S.Boolean,
           name: S.String,
-          range: __S(18784, __c587, 0),
+          range: __S(18816, __c588, 0),
         }),
       ).annotate({ identifier: "FeatureRuleV2Namespace" });
     case 3:
@@ -46798,8 +46269,8 @@ function __c74(j: number): any {
           scheduleRules: S.optional(__S(2369, __c74, 1)),
           scheduleType: S.optional(S.String),
           rampScheduleId: S.optional(S.String),
-          savedGroupTargeting: S.optional(__S(18657, __c583, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          savedGroupTargeting: S.optional(__S(18689, __c584, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           allProjects: S.optional(S.Boolean),
           projects: S.optional(__S(32, __c1, 0)),
           type: S.optional(S.String),
@@ -46874,7 +46345,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
           status: S.String,
           timestamp: S.String,
         }),
@@ -46891,8 +46362,8 @@ function __c75(j: number): any {
           comment: S.String,
           date: S.String,
           status: S.String,
-          createdBy: S.optional(__S(17920, __c560, 0)),
-          publishedBy: S.optional(__S(17920, __c560, 0)),
+          createdBy: S.optional(__S(17952, __c561, 0)),
+          publishedBy: S.optional(__S(17952, __c561, 0)),
           defaultValue: S.optional(S.String),
           defaultValueConfig: S.optional(S.NullOr(S.String)),
           rules: __S(2374, __c74, 6),
@@ -46909,7 +46380,7 @@ function __c75(j: number): any {
           scheduledPublishBypassApproval: S.optional(S.Boolean),
           scheduledPublishLastError: S.optional(S.String),
           autoPublishEnabledBy: S.optional(S.String),
-          autoPublishEnabledByUser: S.optional(__S(17920, __c560, 0)),
+          autoPublishEnabledByUser: S.optional(__S(17952, __c561, 0)),
           scheduledPublishAttempts: S.optional(S.Number),
           scheduledPublishGaveUpAt: S.optional(S.String),
           reviews: S.optional(__S(2407, __c75, 7)),
@@ -47811,7 +47282,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          autoRun: __S(20965, __c655, 5),
+          autoRun: __S(20933, __c654, 5),
         }),
       ).annotate({ identifier: "CreateAutoRunResponse" });
   }
@@ -48513,7 +47984,7 @@ function __c155(j: number): any {
         S.Struct({
           name: S.String,
           srm: S.Number,
-          variationUnits: __S(18784, __c587, 0),
+          variationUnits: __S(18816, __c588, 0),
         }),
       ).annotate({ identifier: "GetContextualBanditResultsResponseResultsHealthTrafficOverall" });
     case 23:
@@ -48532,8 +48003,8 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           leafId: S.String,
-          observed: __S(18784, __c587, 0),
-          expected: __S(18784, __c587, 0),
+          observed: __S(18816, __c588, 0),
+          expected: __S(18816, __c588, 0),
         }),
       ).annotate({
         identifier: "GetContextualBanditResultsResponseResultsHealthSrmLatestPeriodLeavesItem",
@@ -48575,6 +48046,7 @@ function __c155(j: number): any {
           snapshotId: S.String,
           dateCreated: S.String,
           health: S.NullOr(__S(4990, __c155, 30)),
+          unknownVariations: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "GetContextualBanditResultsResponseResults" });
   }
@@ -48744,7 +48216,7 @@ function __c167(j: number): any {
 function __c168(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(17539, __c548, 3));
+      return S.Array(__S(17538, __c548, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -48825,7 +48297,7 @@ function __c172(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dimensionSettings: __S(18113, __c566, 1),
+          dimensionSettings: __S(18145, __c567, 1),
         }),
       ).annotate({ identifier: "GetDataSourceDimensionSettingsResponse" });
   }
@@ -48972,9 +48444,9 @@ function __c180(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          experiment: __S(18884, __c590, 4),
+          experiment: __S(18916, __c591, 4),
           advisories: S.optional(__S(5763, __c180, 3)),
-          result: __S(21367, __c667, 23),
+          result: __S(21335, __c666, 23),
         }),
       ).annotate({ identifier: "GetExperimentResultsResponse" });
   }
@@ -49258,7 +48730,7 @@ function __c196(j: number): any {
           subject: S.String,
           value: S.String,
           timestamp: S.String,
-          user: S.NullOr(__S(17920, __c560, 0)),
+          user: S.NullOr(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "Log" });
     case 2:
@@ -49341,7 +48813,7 @@ function __c199(j: number): any {
           defaultValue: S.optional(S.String),
           rules: S.optional(__S(7584, __c237, 0)),
           environmentsEnabled: S.optional(__S(2336, __c73, 0)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           archived: S.optional(S.Boolean),
           metadata: S.optional(__S(6370, __c199, 2)),
           holdout: S.optional(S.NullOr(__S(6336, __c198, 0))),
@@ -49419,7 +48891,7 @@ function __c204(j: number): any {
           proposedChangesSnapshot: S.optional(__S(6528, __c204, 0)),
           targetSnapshot: S.optional(S.Unknown),
           dateCreated: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "ConfigRevisionActivityLogEntry" });
     case 2:
@@ -49434,7 +48906,7 @@ function __c204(j: number): any {
           title: S.optional(S.String),
           status: S.String,
           authorId: S.String,
-          author: S.optional(__S(17920, __c560, 0)),
+          author: S.optional(__S(17952, __c561, 0)),
           authorEmail: S.optional(S.String),
           contributors: S.optional(__S(32, __c1, 0)),
           revertedFrom: S.optional(S.String),
@@ -49442,7 +48914,7 @@ function __c204(j: number): any {
           activityLog: __S(6530, __c204, 2),
           autoPublishOnApproval: S.optional(S.Boolean),
           autoPublishEnabledBy: S.optional(S.String),
-          autoPublishEnabledByUser: S.optional(__S(17920, __c560, 0)),
+          autoPublishEnabledByUser: S.optional(__S(17952, __c561, 0)),
           scheduledPublishAt: S.optional(S.String),
           scheduledPublishLockEdits: S.optional(S.Boolean),
           scheduledPublishLockOthers: S.optional(S.Boolean),
@@ -49471,7 +48943,7 @@ function __c205(j: number): any {
           comment: S.optional(S.String),
           stale: S.optional(S.Boolean),
           dateCreated: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "ConfigRevisionReview" });
     case 1:
@@ -49481,7 +48953,7 @@ function __c205(j: number): any {
         S.Struct({
           action: S.String,
           userId: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
           dateCreated: S.String,
         }),
       ).annotate({ identifier: "ConfigRevisionResolution" });
@@ -49609,8 +49081,8 @@ function __c210(j: number): any {
           version: S.Number,
           comment: S.String,
           date: S.String,
-          createdBy: S.optional(__S(17920, __c560, 0)),
-          publishedBy: S.optional(__S(17920, __c560, 0)),
+          createdBy: S.optional(__S(17952, __c561, 0)),
+          publishedBy: S.optional(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "FeatureRevisionSummary" });
   }
@@ -50141,7 +49613,7 @@ function __c231(j: number): any {
           name: S.String,
           trackingKey: S.String,
           status: S.String,
-          ranges: __S(18688, __c584, 0),
+          ranges: __S(18720, __c585, 0),
         }),
       ).annotate({ identifier: "NamespaceExperimentMember" });
     case 2:
@@ -50320,7 +49792,7 @@ function __c239(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: __S(7652, __c239, 4),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.String,
         }),
       ).annotate({ identifier: "GetProductAnalyticsExplorationResponse" });
@@ -50434,7 +49906,7 @@ function __c244(j: number): any {
       return S.suspend(() =>
         S.Struct({
           totalUsers: S.Number,
-          variationUnits: __S(18784, __c587, 0),
+          variationUnits: __S(18816, __c588, 0),
           srm: S.optional(__S(7810, __c244, 2)),
           multipleExposures: S.optional(__S(7811, __c244, 3)),
         }),
@@ -50643,7 +50115,7 @@ function __c253(j: number): any {
 function __c254(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(21572, __c674, 4));
+      return S.Array(__S(21540, __c673, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -51285,7 +50757,7 @@ function __c280(j: number): any {
           email: S.optional(S.String),
           name: S.optional(S.String),
           apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          requestedBy: S.optional(__S(17888, __c559, 0)),
+          requestedBy: S.optional(__S(17920, __c560, 0)),
           assumedRole: S.optional(S.Boolean),
           system: S.optional(S.Boolean),
         }),
@@ -51321,7 +50793,7 @@ function __c281(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/auto-runs", code: 200 })),
       ).annotate({ identifier: "ListAutoRunsRequest" });
     case 1:
-      return S.Array(__S(20965, __c655, 5));
+      return S.Array(__S(20933, __c654, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51683,7 +51155,7 @@ function __c299(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/data-sources/{id}/queries", code: 200 })),
       ).annotate({ identifier: "ListDataSourceQueriesRequest" });
     case 1:
-      return S.Array(__S(21024, __c657, 0));
+      return S.Array(__S(20992, __c656, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51727,7 +51199,7 @@ function __c301(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/data-sources", code: 200 })),
       ).annotate({ identifier: "ListDataSourcesRequest" });
     case 1:
-      return S.Array(__S(17737, __c554, 9));
+      return S.Array(__S(17769, __c555, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51753,7 +51225,7 @@ function __c302(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/dimensions", code: 200 })),
       ).annotate({ identifier: "ListDimensionsRequest" });
     case 1:
-      return S.Array(__S(18240, __c570, 0));
+      return S.Array(__S(18272, __c571, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51775,7 +51247,7 @@ function __c303(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(18336, __c573, 0));
+      return S.Array(__S(18368, __c574, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51845,7 +51317,7 @@ function __c306(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/event-webhooks", code: 200 })),
       ).annotate({ identifier: "ListEventWebhooksRequest" });
     case 1:
-      return S.Array(__S(18433, __c576, 1));
+      return S.Array(__S(18465, __c577, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51868,7 +51340,7 @@ function __c307(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/experiments/results", code: 200 })),
       ).annotate({ identifier: "ListExperimentResultsRequest" });
     case 1:
-      return S.Array(__S(21367, __c667, 23));
+      return S.Array(__S(21335, __c666, 23));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51908,7 +51380,7 @@ function __c308(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/experiments", code: 200 })),
       ).annotate({ identifier: "ListExperimentsRequest" });
     case 1:
-      return S.Array(__S(18560, __c580, 0));
+      return S.Array(__S(18592, __c581, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51932,7 +51404,7 @@ function __c309(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/experiment-templates", code: 200 })),
       ).annotate({ identifier: "ListExperimentTemplatesRequest" });
     case 1:
-      return S.Array(__S(19360, __c605, 0));
+      return S.Array(__S(19392, __c606, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52057,7 +51529,7 @@ function __c314(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/fact-tables/{factTableId}/filters", code: 200 })),
       ).annotate({ identifier: "ListFactTableFiltersRequest" });
     case 1:
-      return S.Array(__S(19616, __c613, 0));
+      return S.Array(__S(19648, __c614, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52084,7 +51556,7 @@ function __c315(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/fact-tables", code: 200 })),
       ).annotate({ identifier: "ListFactTablesRequest" });
     case 1:
-      return S.Array(__S(19489, __c609, 1));
+      return S.Array(__S(19521, __c610, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52169,7 +51641,7 @@ function __c318(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/holdouts", code: 200 })),
       ).annotate({ identifier: "ListHoldoutsRequest" });
     case 1:
-      return S.Array(__S(19781, __c618, 5));
+      return S.Array(__S(19813, __c619, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52187,7 +51659,7 @@ function __c319(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/interleaving-exposure-queries", code: 200 })),
       ).annotate({ identifier: "ListInterleavingExposureQueriesRequest" });
     case 1:
-      return S.Array(__S(20192, __c631, 0));
+      return S.Array(__S(20224, __c632, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52208,7 +51680,7 @@ function __c320(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/interleavings", code: 200 })),
       ).annotate({ identifier: "ListInterleavingsRequest" });
     case 1:
-      return S.Array(__S(20038, __c626, 6));
+      return S.Array(__S(20070, __c627, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52248,7 +51720,7 @@ function __c322(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/learnings", code: 200 })),
       ).annotate({ identifier: "ListLearningsRequest" });
     case 1:
-      return S.Array(__S(20288, __c634, 0));
+      return S.Array(__S(20320, __c635, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52419,7 +51891,7 @@ function __c327(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/metric-groups", code: 200 })),
       ).annotate({ identifier: "ListMetricGroupsRequest" });
     case 1:
-      return S.Array(__S(20384, __c637, 0));
+      return S.Array(__S(20416, __c638, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52466,7 +51938,7 @@ function __c329(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/namespaces", code: 200 })),
       ).annotate({ identifier: "ListNamespacesRequest" });
     case 1:
-      return S.Array(__S(20480, __c640, 0));
+      return S.Array(__S(20512, __c641, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52492,7 +51964,7 @@ function __c330(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationsRequest" });
     case 1:
-      return S.Array(__S(20608, __c644, 0));
+      return S.Array(__S(20640, __c645, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52517,7 +51989,7 @@ function __c331(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/populations", code: 200 })),
       ).annotate({ identifier: "ListPopulationsRequest" });
     case 1:
-      return S.Array(__S(20739, __c648, 3));
+      return S.Array(__S(20737, __c648, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52542,7 +52014,7 @@ function __c332(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(20865, __c652, 1));
+      return S.Array(__S(20833, __c651, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52569,7 +52041,7 @@ function __c333(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/ramp-schedules", code: 200 })),
       ).annotate({ identifier: "ListRampSchedulesRequest" });
     case 1:
-      return S.Array(__S(17998, __c562, 14));
+      return S.Array(__S(18030, __c563, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52591,7 +52063,7 @@ function __c334(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/ramp-schedule-templates", code: 200 })),
       ).annotate({ identifier: "ListRampScheduleTemplatesRequest" });
     case 1:
-      return S.Array(__S(21191, __c662, 7));
+      return S.Array(__S(21159, __c661, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52611,7 +52083,7 @@ function __c335(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/reports", code: 200 })),
       ).annotate({ identifier: "ListReportsRequest" });
     case 1:
-      return S.Array(__S(21384, __c668, 8));
+      return S.Array(__S(21352, __c667, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52723,7 +52195,7 @@ function __c341(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/saved-groups/{id}/uploads", code: 200 })),
       ).annotate({ identifier: "ListSavedGroupUploadsRequest" });
     case 1:
-      return S.Array(__S(22115, __c691, 3));
+      return S.Array(__S(22083, __c690, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -52903,7 +52375,7 @@ function __c350(j: number): any {
           proposedChangesSnapshot: S.optional(__S(11200, __c350, 0)),
           targetSnapshot: S.optional(S.Unknown),
           dateCreated: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "ConstantRevisionActivityLogEntry" });
     case 2:
@@ -52918,7 +52390,7 @@ function __c350(j: number): any {
           title: S.optional(S.String),
           status: S.String,
           authorId: S.String,
-          author: S.optional(__S(17920, __c560, 0)),
+          author: S.optional(__S(17952, __c561, 0)),
           authorEmail: S.optional(S.String),
           contributors: S.optional(__S(32, __c1, 0)),
           revertedFrom: S.optional(S.String),
@@ -52926,7 +52398,7 @@ function __c350(j: number): any {
           activityLog: __S(11202, __c350, 2),
           autoPublishOnApproval: S.optional(S.Boolean),
           autoPublishEnabledBy: S.optional(S.String),
-          autoPublishEnabledByUser: S.optional(__S(17920, __c560, 0)),
+          autoPublishEnabledByUser: S.optional(__S(17952, __c561, 0)),
           scheduledPublishAt: S.optional(S.String),
           scheduledPublishLockEdits: S.optional(S.Boolean),
           scheduledPublishLockOthers: S.optional(S.Boolean),
@@ -53059,7 +52531,7 @@ function __c358(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(11456, __c358, 0),
         }).pipe(
@@ -53101,7 +52573,7 @@ function __c358(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(11456, __c358, 0),
         }),
@@ -53125,7 +52597,7 @@ function __c358(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: S.NullOr(__S(11464, __c358, 8)),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -53137,11 +52609,22 @@ function __c359(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          operator: S.String,
+          column: S.optional(S.String),
+          values: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({
+        identifier: "DashboardBlockInputCase12ConfigDimensionsItemCase3SlicesItemFiltersItem",
+      });
+    case 1:
+      return S.Array(__S(11488, __c359, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           categoryAxisLabel: S.optional(S.String),
           valueAxisLabel: S.optional(S.String),
           anchorYAxisToZero: S.optional(S.Boolean),
           separateValueCharts: S.optional(S.Boolean),
-          bigNumberStyle: S.optional(S.String),
         }),
       ).annotate({ identifier: "DashboardBlockInputCase12ConfigChartSettings" });
   }
@@ -53152,7 +52635,7 @@ function __c360(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          rowFilters: __S(20705, __c647, 1),
+          rowFilters: __S(11489, __c359, 1),
           type: S.String,
           valueType: S.String,
           valueColumn: S.NullOr(S.String),
@@ -53251,7 +52734,7 @@ function __c363(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(11616, __c363, 0),
         }).pipe(
@@ -53293,7 +52776,7 @@ function __c363(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(11616, __c363, 0),
         }),
@@ -53317,7 +52800,7 @@ function __c363(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: S.NullOr(__S(11624, __c363, 8)),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -53587,13 +53070,13 @@ function __c377(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           templateId: S.optional(S.String),
-          startActions: S.optional(__S(21127, __c660, 7)),
-          steps: S.optional(__S(21124, __c660, 4)),
-          endActions: S.optional(__S(21122, __c660, 2)),
+          startActions: S.optional(__S(21095, __c659, 7)),
+          steps: S.optional(__S(21092, __c659, 4)),
+          endActions: S.optional(__S(21090, __c659, 2)),
           startDate: S.optional(S.NullOr(S.String)),
           cutoffDate: S.optional(S.NullOr(S.String)),
           monitoringConfig: S.optional(__S(12032, __c376, 0)),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
           requiresStartApproval: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "PostFeatureRevisionRuleAddV2RequestRampSchedule" });
@@ -53807,7 +53290,7 @@ function __c387(j: number): any {
         S.Struct({
           name: S.String,
           factTableId: S.String,
-          rowFilters: __S(20705, __c647, 1),
+          rowFilters: __S(11489, __c359, 1),
           optional: S.Boolean,
           conversionWindow: S.optional(S.NullOr(__S(4704, __c147, 0))),
         }),
@@ -53835,7 +53318,7 @@ function __c387(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12386, __c387, 2),
         }).pipe(
@@ -53873,7 +53356,7 @@ function __c387(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12386, __c387, 2),
         }),
@@ -53897,7 +53380,7 @@ function __c387(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: S.NullOr(__S(12394, __c387, 10)),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -53933,10 +53416,10 @@ function __c388(j: number): any {
           stepGroups: S.optional(__S(12417, __c388, 1)),
           anchorStepValues: S.NullOr(__S(32, __c1, 0)),
           direction: S.String,
-          rowFilters: __S(20705, __c647, 1),
+          rowFilters: __S(11489, __c359, 1),
           path: __S(12419, __c388, 3),
           lookaheadDepth: S.Number,
-          optionsPerStep: __S(18784, __c587, 0),
+          optionsPerStep: __S(18816, __c588, 0),
           heightScale: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnalyticsExplorationConfigCase5Dataset" });
@@ -53951,7 +53434,7 @@ function __c388(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12420, __c388, 4),
         }).pipe(
@@ -53989,7 +53472,7 @@ function __c388(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12420, __c388, 4),
         }),
@@ -54013,7 +53496,7 @@ function __c388(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: S.NullOr(__S(12428, __c388, 12)),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -54108,7 +53591,7 @@ function __c391(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          rowFilters: __S(20705, __c647, 1),
+          rowFilters: __S(11489, __c359, 1),
           type: S.String,
           metricId: S.String,
           unit: S.NullOr(S.String),
@@ -54137,7 +53620,7 @@ function __c391(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12514, __c391, 2),
         }).pipe(
@@ -54175,7 +53658,7 @@ function __c391(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12514, __c391, 2),
         }),
@@ -54199,7 +53682,7 @@ function __c391(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: S.NullOr(__S(12522, __c391, 10)),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -54230,7 +53713,7 @@ function __c392(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12544, __c392, 0),
         }).pipe(
@@ -54268,7 +53751,7 @@ function __c392(j: number): any {
           chartType: S.String,
           dateRange: __S(14144, __c442, 0),
           showAs: S.optional(S.String),
-          chartSettings: S.optional(__S(11488, __c359, 0)),
+          chartSettings: S.optional(__S(11490, __c359, 2)),
           type: S.String,
           dataset: __S(12544, __c392, 0),
         }),
@@ -54292,7 +53775,7 @@ function __c392(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exploration: S.NullOr(__S(12552, __c392, 8)),
-          query: S.NullOr(__S(21024, __c657, 0)),
+          query: S.NullOr(__S(20992, __c656, 0)),
           explorationUrl: S.optional(S.String),
           message: S.optional(S.String),
         }),
@@ -54815,7 +54298,7 @@ function __c416(j: number): any {
           method: S.optional(S.String),
           headers: S.optional(__S(736, __c23, 0)),
           timeoutSeconds: S.optional(S.NullOr(S.Number)),
-          datadog: S.optional(__S(18432, __c576, 0)),
+          datadog: S.optional(__S(18464, __c577, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/event-webhooks/{id}", code: 200 })),
       ).annotate({ identifier: "PutEventWebhookRequest" });
   }
@@ -54849,14 +54332,14 @@ function __c418(j: number): any {
           id: S.String.pipe(T.Label()),
           startAt: S.optional(S.String),
           stopAt: S.optional(S.String),
-          stopAfter: S.optional(__S(18721, __c585, 1)),
-          scheduledStopPlan: S.optional(__S(18722, __c585, 2)),
+          stopAfter: S.optional(__S(18753, __c586, 1)),
+          scheduledStopPlan: S.optional(__S(18754, __c586, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/experiments/{id}/schedule", code: 200 })),
       ).annotate({ identifier: "PutExperimentScheduleRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          experiment: __S(18884, __c590, 4),
+          experiment: __S(18916, __c591, 4),
           warnings: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "PutExperimentScheduleResponse" });
@@ -54964,7 +54447,7 @@ function __c423(j: number): any {
           tags: S.optional(__S(32, __c1, 0)),
           neverStale: S.optional(S.Boolean),
           customFields: S.optional(__S(160, __c5, 0)),
-          jsonSchema: S.optional(__S(20096, __c628, 0)),
+          jsonSchema: S.optional(__S(20128, __c629, 0)),
           ignoreWarnings: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -55004,8 +54487,8 @@ function __c425(j: number): any {
         S.Struct({
           coverage: S.optional(S.NullOr(S.Number)),
           condition: S.optional(S.NullOr(S.String)),
-          savedGroups: S.optional(S.NullOr(__S(17857, __c558, 1))),
-          prerequisites: S.optional(S.NullOr(__S(17825, __c557, 1))),
+          savedGroups: S.optional(S.NullOr(__S(17889, __c559, 1))),
+          prerequisites: S.optional(S.NullOr(__S(17857, __c558, 1))),
           allEnvironments: S.optional(S.NullOr(S.Boolean)),
           environments: S.optional(S.NullOr(__S(32, __c1, 0))),
           force: S.optional(S.Unknown),
@@ -55023,13 +54506,13 @@ function __c425(j: number): any {
           ruleId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           templateId: S.optional(S.String),
-          startActions: S.optional(__S(21127, __c660, 7)),
-          steps: S.optional(__S(21124, __c660, 4)),
-          endActions: S.optional(__S(21122, __c660, 2)),
+          startActions: S.optional(__S(21095, __c659, 7)),
+          steps: S.optional(__S(21092, __c659, 4)),
+          endActions: S.optional(__S(21090, __c659, 2)),
           startDate: S.optional(S.NullOr(S.String)),
           cutoffDate: S.optional(S.NullOr(S.String)),
           monitoringConfig: S.optional(__S(12032, __c376, 0)),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
           requiresStartApproval: S.optional(S.NullOr(S.Boolean)),
           environment: S.optional(S.String),
           startState: S.optional(__S(13600, __c425, 0)),
@@ -55061,8 +54544,8 @@ function __c426(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           type: S.optional(S.String),
           value: S.optional(S.String),
           config: S.optional(S.NullOr(S.String)),
@@ -55221,7 +54704,7 @@ function __c431(j: number): any {
           owner: S.optional(S.String),
           description: S.optional(S.String),
           publicId: S.optional(S.String),
-          settings: S.optional(__S(20864, __c652, 0)),
+          settings: S.optional(__S(20832, __c651, 0)),
           restrictAccess: S.optional(S.Boolean),
           allowTargeting: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/projects/{id}", code: 200 })),
@@ -55265,7 +54748,7 @@ function __c433(j: number): any {
           secondaryMetrics: S.optional(__S(32, __c1, 0)),
           guardrailMetrics: S.optional(__S(32, __c1, 0)),
           activationMetric: S.optional(S.String),
-          metricOverrides: S.optional(__S(21377, __c668, 1)),
+          metricOverrides: S.optional(__S(21345, __c667, 1)),
           customMetricSlices: S.optional(__S(1827, __c57, 3)),
           dimension: S.optional(S.String),
           differenceType: S.optional(S.String),
@@ -56299,8 +55782,8 @@ function __c480(j: number): any {
           contextualBanditQueryId: S.String,
           coverage: S.optional(S.Number),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           seed: S.String,
           variationWeights: S.optional(__S(15425, __c482, 1)),
           currentLeafWeights: __S(15329, __c479, 1),
@@ -56561,7 +56044,7 @@ function __c498(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           metadata: S.optional(__S(15936, __c498, 0)),
-          checks: S.optional(__S(20964, __c655, 4)),
+          checks: S.optional(__S(20932, __c654, 4)),
           outcome: S.optional(S.String),
           failureReason: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/auto-runs/{id}", code: 200 })),
@@ -56678,8 +56161,8 @@ function __c503(j: number): any {
           status: S.optional(S.String),
           coverage: S.optional(S.Number),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           seed: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/contextual-bandits/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateContextualBanditRequest" });
@@ -56842,7 +56325,7 @@ function __c510(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           key: S.optional(S.String),
-          screenshots: S.optional(__S(18593, __c581, 1)),
+          screenshots: S.optional(__S(18625, __c582, 1)),
           values: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "UpdateContextualBanditVariationsRequestAddVariationsItem" });
@@ -56942,7 +56425,7 @@ function __c513(j: number): any {
           updateSchedule: S.optional(S.Unknown),
           projects: S.optional(__S(32, __c1, 0)),
           globalControls: S.optional(__S(14176, __c443, 0)),
-          comparison: S.optional(__S(17536, __c548, 0)),
+          comparison: S.optional(__S(17568, __c549, 0)),
           blocks: S.optional(__S(16416, __c513, 0)),
           owner: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/dashboards/{id}", code: 200 })),
@@ -56957,6 +56440,7 @@ function __c514(j: number): any {
           id: S.String.pipe(T.Label()),
           title: S.optional(S.String),
           globalControls: S.optional(__S(14176, __c443, 0)),
+          comparison: S.optional(__S(17568, __c549, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/dashboards/{id}/draft", code: 200 })),
       ).annotate({ identifier: "UpdateDashboardDraftRequest" });
   }
@@ -56972,11 +56456,11 @@ function __c515(j: number): any {
           projectIds: S.optional(__S(32, __c1, 0)),
           connection: S.optional(S.Unknown),
           eventTracker: S.optional(S.String),
-          identifierTypes: S.optional(__S(17761, __c555, 1)),
-          assignmentQueries: S.optional(__S(17763, __c555, 3)),
-          identifierJoinQueries: S.optional(__S(17730, __c554, 2)),
-          mixpanelSettings: S.optional(__S(17764, __c555, 4)),
-          pipelineSettings: S.optional(__S(17765, __c555, 5)),
+          identifierTypes: S.optional(__S(17793, __c556, 1)),
+          assignmentQueries: S.optional(__S(17795, __c556, 3)),
+          identifierJoinQueries: S.optional(__S(17762, __c555, 2)),
+          mixpanelSettings: S.optional(__S(17796, __c556, 4)),
+          pipelineSettings: S.optional(__S(17797, __c556, 5)),
           maxConcurrentQueries: S.optional(S.Number),
           queryCacheTTLMins: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/data-sources/{id}", code: 200 })),
@@ -56984,7 +56468,7 @@ function __c515(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataSource: __S(17737, __c554, 9),
+          dataSource: __S(17769, __c555, 9),
           eventForwarderWarning: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateDataSourceResponse" });
@@ -57064,8 +56548,8 @@ function __c517(j: number): any {
           attributionModel: S.optional(S.String),
           lookbackOverride: S.optional(__S(16544, __c517, 0)),
           statsEngine: S.optional(S.String),
-          variations: S.optional(__S(18625, __c582, 1)),
-          phases: S.optional(__S(18627, __c582, 3)),
+          variations: S.optional(__S(18657, __c583, 1)),
+          phases: S.optional(__S(18659, __c583, 3)),
           regressionAdjustmentEnabled: S.optional(S.Boolean),
           sequentialTestingEnabled: S.optional(S.Boolean),
           sequentialTestingTuningParameter: S.optional(S.Number),
@@ -57077,12 +56561,12 @@ function __c517(j: number): any {
           banditConversionWindowValue: S.optional(S.Number),
           banditConversionWindowUnit: S.optional(S.String),
           postStratificationEnabled: S.optional(S.NullOr(S.Boolean)),
-          decisionFrameworkSettings: S.optional(__S(18818, __c588, 2)),
-          metricOverrides: S.optional(__S(18820, __c588, 4)),
+          decisionFrameworkSettings: S.optional(__S(18850, __c589, 2)),
+          metricOverrides: S.optional(__S(18852, __c589, 4)),
           defaultDashboardId: S.optional(S.String),
           customFields: S.optional(__S(736, __c23, 0)),
           customMetricSlices: S.optional(__S(1827, __c57, 3)),
-          statusUpdateSchedule: S.optional(S.NullOr(__S(18723, __c585, 3))),
+          statusUpdateSchedule: S.optional(S.NullOr(__S(18755, __c586, 3))),
           precomputedUnitDimensionIds: S.optional(__S(32, __c1, 0)),
           overridePrecomputedUnitDimensions: S.optional(S.Boolean),
           ignoreWarnings: S.optional(S.Boolean),
@@ -57092,9 +56576,9 @@ function __c517(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          experiment: __S(18560, __c580, 0),
-          bypassedGates: S.optional(__S(19169, __c599, 1)),
-          publishedFeatureDrafts: S.optional(__S(19171, __c599, 3)),
+          experiment: __S(18592, __c581, 0),
+          bypassedGates: S.optional(__S(19201, __c600, 1)),
+          publishedFeatureDrafts: S.optional(__S(19203, __c600, 3)),
         }),
       ).annotate({ identifier: "UpdateExperimentResponse" });
   }
@@ -57344,15 +56828,15 @@ function __c528(j: number): any {
           measurementSize: S.optional(S.Number),
           hashAttribute: S.optional(S.String),
           targetingCondition: S.optional(S.String),
-          savedGroupTargeting: S.optional(__S(17857, __c558, 1)),
+          savedGroupTargeting: S.optional(__S(17889, __c559, 1)),
           datasourceId: S.optional(S.String),
           assignmentQuery: S.optional(__S(1856, __c58, 0)),
           assignmentQueryId: S.optional(S.String),
           goalMetrics: S.optional(__S(32, __c1, 0)),
           secondaryMetrics: S.optional(__S(32, __c1, 0)),
           statsEngine: S.optional(S.String),
-          environments: S.optional(__S(19841, __c620, 1)),
-          statusUpdateSchedule: S.optional(S.NullOr(__S(19776, __c618, 0))),
+          environments: S.optional(__S(19873, __c621, 1)),
+          statusUpdateSchedule: S.optional(S.NullOr(__S(19808, __c619, 0))),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/holdouts/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateHoldoutRequest" });
   }
@@ -57383,17 +56867,17 @@ function __c529(j: number): any {
           trackingKey: S.optional(S.String),
           hashAttribute: S.optional(S.String),
           seed: S.optional(S.String),
-          variations: S.optional(__S(20129, __c629, 1)),
-          jsonSchema: S.optional(S.NullOr(__S(20096, __c628, 0))),
+          variations: S.optional(__S(20161, __c630, 1)),
+          jsonSchema: S.optional(S.NullOr(__S(20128, __c629, 0))),
           datasourceId: S.optional(S.String),
           interleavingExposureQueryId: S.optional(S.String),
           userIdType: S.optional(S.String),
           metrics: S.optional(__S(16930, __c529, 2)),
           coverage: S.optional(S.Number),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
-          environmentSettings: S.optional(__S(19841, __c620, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
+          environmentSettings: S.optional(__S(19873, __c621, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/interleavings/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateInterleavingRequest" });
   }
@@ -57551,6 +57035,8 @@ function __c536(j: number): any {
 function __c537(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -57558,7 +57044,7 @@ function __c537(j: number): any {
           description: S.optional(S.String),
           projects: S.optional(__S(32, __c1, 0)),
           userIdTypes: S.optional(__S(32, __c1, 0)),
-          steps: S.optional(__S(20801, __c650, 1)),
+          steps: S.optional(__S(17184, __c537, 0)),
           owner: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/populations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdatePopulationRequest" });
@@ -57571,7 +57057,7 @@ function __c538(j: number): any {
         S.Struct({
           targetType: S.optional(S.String),
           targetId: S.optional(S.String),
-          patch: S.optional(__S(17989, __c562, 5)),
+          patch: S.optional(__S(18021, __c563, 5)),
         }),
       ).annotate({ identifier: "UpdateRampScheduleRequestStepsItemActionsItem" });
     case 1:
@@ -57583,7 +57069,7 @@ function __c538(j: number): any {
           actions: S.optional(__S(17217, __c538, 1)),
           approvalNotes: S.optional(S.NullOr(S.String)),
           monitored: S.optional(S.Boolean),
-          holdConditions: S.optional(__S(18048, __c564, 0)),
+          holdConditions: S.optional(__S(18080, __c565, 0)),
         }),
       ).annotate({ identifier: "UpdateRampScheduleRequestStepsItem" });
     case 3:
@@ -57593,7 +57079,7 @@ function __c538(j: number): any {
         S.Struct({
           targetType: S.optional(S.String),
           targetId: S.optional(S.String),
-          patch: S.optional(__S(17986, __c562, 2)),
+          patch: S.optional(__S(18018, __c563, 2)),
         }),
       ).annotate({ identifier: "UpdateRampScheduleRequestStartActionsItem" });
     case 5:
@@ -57610,7 +57096,7 @@ function __c538(j: number): any {
           cutoffDate: S.optional(S.NullOr(S.String)),
           monitoringConfig: S.optional(S.NullOr(__S(12032, __c376, 0))),
           experimentHealthAction: S.optional(S.String),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/ramp-schedules/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateRampScheduleRequest" });
   }
@@ -57656,7 +57142,7 @@ function __c541(j: number): any {
           actions: S.optional(S.Unknown),
           interval: S.NullOr(S.Number),
           monitored: S.optional(S.Boolean),
-          holdConditions: S.optional(__S(18048, __c564, 0)),
+          holdConditions: S.optional(__S(18080, __c565, 0)),
           approvalNotes: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateRampScheduleStepsRequestStepsItem" });
@@ -57678,11 +57164,11 @@ function __c542(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          steps: S.optional(__S(21188, __c662, 4)),
-          endPatch: S.optional(__S(21189, __c662, 5)),
+          steps: S.optional(__S(21156, __c661, 4)),
+          endPatch: S.optional(__S(21157, __c661, 5)),
           official: S.optional(S.Boolean),
-          monitoringConfig: S.optional(S.NullOr(__S(21248, __c664, 0))),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
+          monitoringConfig: S.optional(S.NullOr(__S(21216, __c663, 0))),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
           order: S.optional(S.Number),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/ramp-schedule-templates/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateRampScheduleTemplateRequest" });
@@ -57779,7 +57265,7 @@ function __c547(j: number): any {
           experimentId: S.optional(S.String),
           projects: S.optional(__S(32, __c1, 0)),
           globalControls: S.optional(__S(14176, __c443, 0)),
-          comparison: S.optional(__S(17536, __c548, 0)),
+          comparison: S.optional(__S(17568, __c549, 0)),
           blocks: __S(17504, __c547, 0),
           isDraft: S.optional(S.Boolean),
           owner: S.optional(S.String),
@@ -57792,21 +57278,13 @@ function __c548(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          mode: S.optional(S.String),
-          previousTimeFrame: S.optional(__S(14144, __c442, 0)),
-        }),
-      ).annotate({ identifier: "DashboardBlockInputCase4Comparison" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           cols: S.Number,
           rowHeight: S.Number,
         }),
       ).annotate({ identifier: "DashboardGrid" });
-    case 2:
+    case 1:
       return S.Array(S.Unknown);
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -57824,14 +57302,14 @@ function __c548(j: number): any {
           updateSchedule: S.optional(S.Unknown),
           title: S.String,
           globalControls: S.optional(__S(14176, __c443, 0)),
-          comparison: S.optional(__S(17536, __c548, 0)),
-          grid: S.optional(__S(17537, __c548, 1)),
+          comparison: S.optional(__S(17568, __c549, 0)),
+          grid: S.optional(__S(17536, __c548, 0)),
           projects: S.optional(__S(32, __c1, 0)),
           nextUpdate: S.optional(S.String),
           lastUpdated: S.optional(S.String),
           dateCreated: S.String,
           dateUpdated: S.String,
-          blocks: __S(17538, __c548, 2),
+          blocks: __S(17537, __c548, 1),
           owner: S.String,
           ownerEmail: S.optional(S.String),
         }),
@@ -57843,12 +57321,24 @@ function __c549(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dashboard: __S(17539, __c548, 3),
+          enabled: S.Boolean,
+          mode: S.optional(S.String),
+          previousTimeFrame: S.optional(__S(14144, __c442, 0)),
+        }),
+      ).annotate({ identifier: "DashboardBlockInputCase4Comparison" });
+  }
+}
+function __c550(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dashboard: __S(17538, __c548, 2),
         }),
       ).annotate({ identifier: "CreateDashboardV2Response" });
   }
 }
-function __c550(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57867,7 +57357,7 @@ function __c550(j: number): any {
       ).annotate({ identifier: "UpdateTeamRequest" });
   }
 }
-function __c551(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57884,12 +57374,12 @@ function __c551(j: number): any {
         }),
       ).annotate({ identifier: "ConfigSchemaVerifyDriftContractItem" });
     case 2:
-      return S.Array(__S(17633, __c551, 1));
+      return S.Array(__S(17665, __c552, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contract: __S(17634, __c551, 2),
-          docs: __S(17634, __c551, 2),
+          contract: __S(17666, __c552, 2),
+          docs: __S(17666, __c552, 2),
         }),
       ).annotate({ identifier: "ConfigSchemaVerifyDrift" });
     case 4:
@@ -57901,21 +57391,21 @@ function __c551(j: number): any {
         }),
       ).annotate({ identifier: "ConfigSchemaVerifyAncestorOwnedFieldsItem" });
     case 5:
-      return S.Array(__S(17636, __c551, 4));
+      return S.Array(__S(17668, __c552, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           inSync: S.Boolean,
           fingerprint: S.String,
           incomingFingerprint: S.String,
-          drift: S.optional(__S(17635, __c551, 3)),
-          ancestorOwnedFields: S.optional(__S(17637, __c551, 5)),
+          drift: S.optional(__S(17667, __c552, 3)),
+          ancestorOwnedFields: S.optional(__S(17669, __c552, 5)),
           warnings: S.optional(__S(5889, __c184, 1)),
         }),
       ).annotate({ identifier: "ConfigSchemaVerify" });
   }
 }
-function __c552(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57925,28 +57415,28 @@ function __c552(j: number): any {
           projectIds: S.optional(__S(32, __c1, 0)),
           connection: S.Unknown,
           eventTracker: S.optional(S.String),
-          identifierTypes: S.optional(__S(17761, __c555, 1)),
-          assignmentQueries: S.optional(__S(17763, __c555, 3)),
-          identifierJoinQueries: S.optional(__S(17730, __c554, 2)),
-          mixpanelSettings: S.optional(__S(17764, __c555, 4)),
-          pipelineSettings: S.optional(__S(17765, __c555, 5)),
+          identifierTypes: S.optional(__S(17793, __c556, 1)),
+          assignmentQueries: S.optional(__S(17795, __c556, 3)),
+          identifierJoinQueries: S.optional(__S(17762, __c555, 2)),
+          mixpanelSettings: S.optional(__S(17796, __c556, 4)),
+          pipelineSettings: S.optional(__S(17797, __c556, 5)),
           maxConcurrentQueries: S.optional(S.Number),
           queryCacheTTLMins: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/data-sources", code: 200 })),
       ).annotate({ identifier: "CreateDataSourceRequest" });
   }
 }
-function __c553(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataSource: __S(17737, __c554, 9),
+          dataSource: __S(17769, __c555, 9),
         }),
       ).annotate({ identifier: "CreateDataSourceResponse" });
   }
 }
-function __c554(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57967,7 +57457,7 @@ function __c554(j: number): any {
         }),
       ).annotate({ identifier: "CreateDataSourceRequestIdentifierJoinQueriesItem" });
     case 2:
-      return S.Array(__S(17729, __c554, 1));
+      return S.Array(__S(17761, __c555, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -57976,7 +57466,7 @@ function __c554(j: number): any {
         }),
       ).annotate({ identifier: "DataSourceIdentifierTypesItem" });
     case 4:
-      return S.Array(__S(17731, __c554, 3));
+      return S.Array(__S(17763, __c555, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -57989,12 +57479,12 @@ function __c554(j: number): any {
           includesNameColumns: S.Boolean,
           dimensionColumns: __S(32, __c1, 0),
           projects: __S(32, __c1, 0),
-          columnMapping: S.optional(__S(17728, __c554, 0)),
+          columnMapping: S.optional(__S(17760, __c555, 0)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataSourceAssignmentQueriesItem" });
     case 6:
-      return S.Array(__S(17733, __c554, 5));
+      return S.Array(__S(17765, __c555, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -58029,18 +57519,18 @@ function __c554(j: number): any {
           description: S.String,
           projectIds: __S(32, __c1, 0),
           eventTracker: S.String,
-          identifierTypes: __S(17732, __c554, 4),
-          assignmentQueries: __S(17734, __c554, 6),
-          identifierJoinQueries: __S(17730, __c554, 2),
-          mixpanelSettings: S.optional(__S(17735, __c554, 7)),
-          pipelineSettings: S.optional(__S(17736, __c554, 8)),
+          identifierTypes: __S(17764, __c555, 4),
+          assignmentQueries: __S(17766, __c555, 6),
+          identifierJoinQueries: __S(17762, __c555, 2),
+          mixpanelSettings: S.optional(__S(17767, __c555, 7)),
+          pipelineSettings: S.optional(__S(17768, __c555, 8)),
           maxConcurrentQueries: S.optional(S.Number),
           queryCacheTTLMins: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DataSource" });
   }
 }
-function __c555(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58050,7 +57540,7 @@ function __c555(j: number): any {
         }),
       ).annotate({ identifier: "CreateDataSourceRequestIdentifierTypesItem" });
     case 1:
-      return S.Array(__S(17760, __c555, 0));
+      return S.Array(__S(17792, __c556, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -58063,11 +57553,11 @@ function __c555(j: number): any {
           includesNameColumns: S.optional(S.Boolean),
           dimensionColumns: S.optional(__S(32, __c1, 0)),
           projects: S.optional(__S(32, __c1, 0)),
-          columnMapping: S.optional(__S(17728, __c554, 0)),
+          columnMapping: S.optional(__S(17760, __c555, 0)),
         }),
       ).annotate({ identifier: "CreateDataSourceRequestAssignmentQueriesItem" });
     case 3:
-      return S.Array(__S(17762, __c555, 2));
+      return S.Array(__S(17794, __c556, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -58093,7 +57583,7 @@ function __c555(j: number): any {
       ).annotate({ identifier: "CreateDataSourceRequestPipelineSettings" });
   }
 }
-function __c556(j: number): any {
+function __c557(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58108,7 +57598,7 @@ function __c556(j: number): any {
       ).annotate({ identifier: "AddTargetRampScheduleRequest" });
   }
 }
-function __c557(j: number): any {
+function __c558(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58118,10 +57608,10 @@ function __c557(j: number): any {
         }),
       ).annotate({ identifier: "RampScheduleStartActionsItemPatchPrerequisitesItem" });
     case 1:
-      return S.Array(__S(17824, __c557, 0));
+      return S.Array(__S(17856, __c558, 0));
   }
 }
-function __c558(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58131,10 +57621,10 @@ function __c558(j: number): any {
         }),
       ).annotate({ identifier: "RampScheduleStartActionsItemPatchSavedGroupsItem" });
     case 1:
-      return S.Array(__S(17856, __c558, 0));
+      return S.Array(__S(17888, __c559, 0));
   }
 }
-function __c559(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58146,7 +57636,7 @@ function __c559(j: number): any {
       ).annotate({ identifier: "EventUserRequestedBy" });
   }
 }
-function __c560(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58156,13 +57646,13 @@ function __c560(j: number): any {
           apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
           email: S.optional(S.String),
-          requestedBy: S.optional(__S(17888, __c559, 0)),
+          requestedBy: S.optional(__S(17920, __c560, 0)),
           assumedRole: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EventUser" });
   }
 }
-function __c561(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58173,7 +57663,7 @@ function __c561(j: number): any {
       ).annotate({ identifier: "RampScheduleMonitoringConfigExposureQuery" });
   }
 }
-function __c562(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58188,15 +57678,15 @@ function __c562(j: number): any {
         }),
       ).annotate({ identifier: "RampScheduleTargetsItem" });
     case 1:
-      return S.Array(__S(17984, __c562, 0));
+      return S.Array(__S(18016, __c563, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ruleId: S.String,
           coverage: S.optional(S.NullOr(S.Number)),
           condition: S.optional(S.NullOr(S.String)),
-          savedGroups: S.optional(S.NullOr(__S(17857, __c558, 1))),
-          prerequisites: S.optional(S.NullOr(__S(17825, __c557, 1))),
+          savedGroups: S.optional(S.NullOr(__S(17889, __c559, 1))),
+          prerequisites: S.optional(S.NullOr(__S(17857, __c558, 1))),
           allEnvironments: S.optional(S.NullOr(S.Boolean)),
           environments: S.optional(S.NullOr(__S(32, __c1, 0))),
           force: S.optional(S.Unknown),
@@ -58211,19 +57701,19 @@ function __c562(j: number): any {
         S.Struct({
           targetType: S.String,
           targetId: S.String,
-          patch: __S(17986, __c562, 2),
+          patch: __S(18018, __c563, 2),
         }),
       ).annotate({ identifier: "RampScheduleStartActionsItem" });
     case 4:
-      return S.Array(__S(17987, __c562, 3));
+      return S.Array(__S(18019, __c563, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ruleId: S.String,
           coverage: S.optional(S.NullOr(S.Number)),
           condition: S.optional(S.NullOr(S.String)),
-          savedGroups: S.optional(S.NullOr(__S(17857, __c558, 1))),
-          prerequisites: S.optional(S.NullOr(__S(17825, __c557, 1))),
+          savedGroups: S.optional(S.NullOr(__S(17889, __c559, 1))),
+          prerequisites: S.optional(S.NullOr(__S(17857, __c558, 1))),
           allEnvironments: S.optional(S.NullOr(S.Boolean)),
           environments: S.optional(S.NullOr(__S(32, __c1, 0))),
           force: S.optional(S.Unknown),
@@ -58235,23 +57725,23 @@ function __c562(j: number): any {
         S.Struct({
           targetType: S.String,
           targetId: S.String,
-          patch: __S(17989, __c562, 5),
+          patch: __S(18021, __c563, 5),
         }),
       ).annotate({ identifier: "RampScheduleStepsItemActionsItem" });
     case 7:
-      return S.Array(__S(17990, __c562, 6));
+      return S.Array(__S(18022, __c563, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           interval: S.NullOr(S.Number),
           approvalNotes: S.optional(S.NullOr(S.String)),
           monitored: S.optional(S.Boolean),
-          holdConditions: S.optional(__S(18048, __c564, 0)),
-          actions: __S(17991, __c562, 7),
+          holdConditions: S.optional(__S(18080, __c565, 0)),
+          actions: __S(18023, __c563, 7),
         }),
       ).annotate({ identifier: "RampScheduleStepsItem" });
     case 9:
-      return S.Array(__S(17992, __c562, 8));
+      return S.Array(__S(18024, __c563, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -58265,7 +57755,7 @@ function __c562(j: number): any {
           noTrafficAction: S.optional(S.String),
           noTrafficGracePeriodHours: S.optional(S.NullOr(S.Number)),
           multipleExposureAction: S.optional(S.String),
-          exposureQuery: __S(17952, __c561, 0),
+          exposureQuery: __S(17984, __c562, 0),
           exposureQueryId: S.String,
         }),
       ).annotate({ identifier: "RampScheduleMonitoringConfig" });
@@ -58275,7 +57765,7 @@ function __c562(j: number): any {
           stepIndex: S.Number,
           approvedAt: S.String,
           approvedBy: S.String,
-          approvedByUser: S.optional(__S(17920, __c560, 0)),
+          approvedByUser: S.optional(__S(17952, __c561, 0)),
           context: S.String,
         }),
       ).annotate({ identifier: "RampScheduleStepApproval" });
@@ -58308,10 +57798,10 @@ function __c562(j: number): any {
           name: S.String,
           entityType: S.String,
           entityId: S.String,
-          targets: __S(17985, __c562, 1),
-          startActions: S.optional(__S(17988, __c562, 4)),
-          steps: __S(17993, __c562, 9),
-          endActions: S.optional(__S(17991, __c562, 7)),
+          targets: __S(18017, __c563, 1),
+          startActions: S.optional(__S(18020, __c563, 4)),
+          steps: __S(18025, __c563, 9),
+          endActions: S.optional(__S(18023, __c563, 7)),
           startDate: S.optional(S.NullOr(S.String)),
           cutoffDate: S.optional(S.NullOr(S.String)),
           requiresStartApproval: S.optional(S.Boolean),
@@ -58324,32 +57814,32 @@ function __c562(j: number): any {
           nextStepAt: S.NullOr(S.String),
           nextProcessAt: S.optional(S.NullOr(S.String)),
           elapsedMs: S.optional(S.NullOr(S.Number)),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
-          monitoringConfig: S.optional(S.NullOr(__S(17994, __c562, 10))),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
+          monitoringConfig: S.optional(S.NullOr(__S(18026, __c563, 10))),
           experimentHealthAction: S.optional(S.String),
           currentStepEnteredAt: S.optional(S.NullOr(S.String)),
-          stepApproval: S.optional(S.NullOr(__S(17995, __c562, 11))),
+          stepApproval: S.optional(S.NullOr(__S(18027, __c563, 11))),
           awaitingApproval: S.Boolean,
           monitoringStartDate: S.optional(S.NullOr(S.String)),
           lastRollbackAt: S.optional(S.NullOr(S.String)),
           lastRollbackReason: S.optional(S.NullOr(S.String)),
-          stepFailure: S.optional(S.NullOr(__S(17996, __c562, 12))),
-          monitoringStatus: S.optional(S.NullOr(__S(17997, __c562, 13))),
+          stepFailure: S.optional(S.NullOr(__S(18028, __c563, 12))),
+          monitoringStatus: S.optional(S.NullOr(__S(18029, __c563, 13))),
         }),
       ).annotate({ identifier: "RampSchedule" });
   }
 }
-function __c563(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rampSchedule: __S(17998, __c562, 14),
+          rampSchedule: __S(18030, __c563, 14),
         }),
       ).annotate({ identifier: "AddTargetRampScheduleResponse" });
   }
 }
-function __c564(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58366,7 +57856,7 @@ function __c564(j: number): any {
       ).annotate({ identifier: "RampScheduleLockdownConfig" });
   }
 }
-function __c565(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -58374,7 +57864,7 @@ function __c565(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          dimensions: __S(18080, __c565, 0),
+          dimensions: __S(18112, __c566, 0),
           dryRun: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/data-sources/{id}/dimension-settings", code: 200 }),
@@ -58389,30 +57879,30 @@ function __c565(j: number): any {
         }),
       ).annotate({ identifier: "Warnings" });
     case 3:
-      return S.Array(__S(18082, __c565, 2));
+      return S.Array(__S(18114, __c566, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dimensionSettings: __S(18113, __c566, 1),
+          dimensionSettings: __S(18145, __c567, 1),
           dryRun: S.Boolean,
-          warnings: __S(18083, __c565, 3),
+          warnings: __S(18115, __c566, 3),
         }),
       ).annotate({ identifier: "CreateDataSourceDimensionSettingsResponse" });
   }
 }
-function __c566(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(18112, __c566, 0),
+          dimensions: __S(18144, __c567, 0),
         }),
       ).annotate({ identifier: "DimensionSettings" });
   }
 }
-function __c567(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58428,7 +57918,7 @@ function __c567(j: number): any {
       ).annotate({ identifier: "CreateDataSourceInformationSchemaRefreshRequest" });
   }
 }
-function __c568(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58438,7 +57928,7 @@ function __c568(j: number): any {
       ).annotate({ identifier: "CreateDataSourceInformationSchemaRefreshResponse" });
   }
 }
-function __c569(j: number): any {
+function __c570(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58456,7 +57946,7 @@ function __c569(j: number): any {
       ).annotate({ identifier: "CreateDimensionRequest" });
   }
 }
-function __c570(j: number): any {
+function __c571(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58478,17 +57968,17 @@ function __c570(j: number): any {
       ).annotate({ identifier: "Dimension" });
   }
 }
-function __c571(j: number): any {
+function __c572(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimension: __S(18240, __c570, 0),
+          dimension: __S(18272, __c571, 0),
         }),
       ).annotate({ identifier: "CreateDimensionResponse" });
   }
 }
-function __c572(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58504,7 +57994,7 @@ function __c572(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c573(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58520,17 +58010,17 @@ function __c573(j: number): any {
       ).annotate({ identifier: "Environment" });
   }
 }
-function __c574(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environment: __S(18336, __c573, 0),
+          environment: __S(18368, __c574, 0),
         }),
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
 }
-function __c575(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58546,12 +58036,12 @@ function __c575(j: number): any {
           method: S.optional(S.String),
           headers: S.optional(__S(736, __c23, 0)),
           timeoutSeconds: S.optional(S.NullOr(S.Number)),
-          datadog: S.optional(__S(18432, __c576, 0)),
+          datadog: S.optional(__S(18464, __c577, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/event-webhooks", code: 200 })),
       ).annotate({ identifier: "CreateEventWebhookRequest" });
   }
 }
-function __c576(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58574,7 +58064,7 @@ function __c576(j: number): any {
           method: S.String,
           headers: S.optional(__S(736, __c23, 0)),
           timeoutSeconds: S.NullOr(S.Number),
-          datadog: S.optional(__S(18432, __c576, 0)),
+          datadog: S.optional(__S(18464, __c577, 0)),
           signingKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           lastRunAt: S.NullOr(S.String),
           lastState: S.String,
@@ -58585,17 +58075,17 @@ function __c576(j: number): any {
       ).annotate({ identifier: "EventWebhook" });
   }
 }
-function __c577(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventWebhook: __S(18433, __c576, 1),
+          eventWebhook: __S(18465, __c577, 1),
         }),
       ).annotate({ identifier: "CreateEventWebhookResponse" });
   }
 }
-function __c578(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58605,7 +58095,7 @@ function __c578(j: number): any {
       ).annotate({ identifier: "CreateEventWebhookTestRequest" });
   }
 }
-function __c579(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58653,10 +58143,10 @@ function __c579(j: number): any {
           excludeFromPayload: S.optional(S.Boolean),
           inProgressConversions: S.optional(S.String),
           attributionModel: S.optional(S.String),
-          lookbackOverride: S.optional(__S(18528, __c579, 0)),
+          lookbackOverride: S.optional(__S(18560, __c580, 0)),
           statsEngine: S.optional(S.String),
-          variations: __S(18625, __c582, 1),
-          phases: S.optional(__S(18627, __c582, 3)),
+          variations: __S(18657, __c583, 1),
+          phases: S.optional(__S(18659, __c583, 3)),
           regressionAdjustmentEnabled: S.optional(S.Boolean),
           sequentialTestingEnabled: S.optional(S.Boolean),
           sequentialTestingTuningParameter: S.optional(S.Number),
@@ -58668,26 +58158,26 @@ function __c579(j: number): any {
           banditConversionWindowValue: S.optional(S.Number),
           banditConversionWindowUnit: S.optional(S.String),
           postStratificationEnabled: S.optional(S.NullOr(S.Boolean)),
-          decisionFrameworkSettings: S.optional(__S(18818, __c588, 2)),
-          metricOverrides: S.optional(__S(18820, __c588, 4)),
+          decisionFrameworkSettings: S.optional(__S(18850, __c589, 2)),
+          metricOverrides: S.optional(__S(18852, __c589, 4)),
           defaultDashboardId: S.optional(S.String),
           customFields: S.optional(__S(736, __c23, 0)),
           customMetricSlices: S.optional(__S(1827, __c57, 3)),
           precomputedUnitDimensionIds: S.optional(__S(32, __c1, 0)),
           overridePrecomputedUnitDimensions: S.optional(S.Boolean),
-          statusUpdateSchedule: S.optional(__S(18723, __c585, 3)),
+          statusUpdateSchedule: S.optional(__S(18755, __c586, 3)),
           ignoreWarnings: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/experiments", code: 200 })),
       ).annotate({ identifier: "CreateExperimentRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          experiment: __S(18560, __c580, 0),
+          experiment: __S(18592, __c581, 0),
         }),
       ).annotate({ identifier: "CreateExperimentResponse" });
   }
 }
-function __c580(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58713,10 +58203,10 @@ function __c580(j: number): any {
           disableStickyBucketing: S.optional(S.Boolean),
           bucketVersion: S.optional(S.Number),
           minBucketVersion: S.optional(S.Number),
-          variations: __S(18725, __c585, 5),
-          phases: __S(18727, __c585, 7),
-          settings: __S(18825, __c588, 9),
-          resultSummary: S.optional(__S(18728, __c585, 8)),
+          variations: __S(18757, __c586, 5),
+          phases: __S(18759, __c586, 7),
+          settings: __S(18857, __c589, 9),
+          resultSummary: S.optional(__S(18760, __c586, 8)),
           shareLevel: S.optional(S.String),
           publicUrl: S.optional(S.String),
           banditScheduleValue: S.optional(S.Number),
@@ -58735,13 +58225,13 @@ function __c580(j: number): any {
           overridePrecomputedUnitDimensions: S.optional(S.Boolean),
           defaultDashboardId: S.optional(S.String),
           templateId: S.optional(S.String),
-          statusUpdateSchedule: S.optional(S.NullOr(__S(18723, __c585, 3))),
-          nextScheduledStatusUpdate: S.optional(S.NullOr(__S(18752, __c586, 0))),
+          statusUpdateSchedule: S.optional(S.NullOr(__S(18755, __c586, 3))),
+          nextScheduledStatusUpdate: S.optional(S.NullOr(__S(18784, __c587, 0))),
         }),
       ).annotate({ identifier: "Experiment" });
   }
 }
-function __c581(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58753,10 +58243,10 @@ function __c581(j: number): any {
         }),
       ).annotate({ identifier: "CreateExperimentRequestVariationsItemScreenshotsItem" });
     case 1:
-      return S.Array(__S(18592, __c581, 0));
+      return S.Array(__S(18624, __c582, 0));
   }
 }
-function __c582(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58766,11 +58256,11 @@ function __c582(j: number): any {
           key: S.String,
           name: S.String,
           description: S.optional(S.String),
-          screenshots: S.optional(__S(18593, __c581, 1)),
+          screenshots: S.optional(__S(18625, __c582, 1)),
         }),
       ).annotate({ identifier: "CreateExperimentRequestVariationsItem" });
     case 1:
-      return S.Array(__S(18624, __c582, 0));
+      return S.Array(__S(18656, __c583, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -58780,23 +58270,23 @@ function __c582(j: number): any {
           reasonForStopping: S.optional(S.String),
           seed: S.optional(S.String),
           coverage: S.optional(S.Number),
-          namespace: S.optional(__S(18720, __c585, 0)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          namespace: S.optional(__S(18752, __c586, 0)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           reason: S.optional(S.String),
           condition: S.optional(S.String),
           targetingCondition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          savedGroupTargeting: S.optional(__S(18657, __c583, 1)),
-          variationWeights: S.optional(__S(18784, __c587, 0)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          savedGroupTargeting: S.optional(__S(18689, __c584, 1)),
+          variationWeights: S.optional(__S(18816, __c588, 0)),
           trafficSplit: S.optional(__S(15425, __c482, 1)),
           customFields: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "CreateExperimentRequestPhasesItem" });
     case 3:
-      return S.Array(__S(18626, __c582, 2));
+      return S.Array(__S(18658, __c583, 2));
   }
 }
-function __c583(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58806,24 +58296,24 @@ function __c583(j: number): any {
         }),
       ).annotate({ identifier: "CreateExperimentRequestPhasesItemSavedGroupTargetingItem" });
     case 1:
-      return S.Array(__S(18656, __c583, 0));
+      return S.Array(__S(18688, __c584, 0));
   }
 }
-function __c584(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(7584, __c237, 0));
   }
 }
-function __c585(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           namespaceId: S.String,
           enabled: S.optional(S.Boolean),
-          range: S.optional(__S(18784, __c587, 0)),
-          ranges: S.optional(__S(18688, __c584, 0)),
+          range: S.optional(__S(18816, __c588, 0)),
+          ranges: S.optional(__S(18720, __c585, 0)),
         }),
       ).annotate({ identifier: "CreateExperimentRequestPhasesItemNamespace" });
     case 1:
@@ -58847,8 +58337,8 @@ function __c585(j: number): any {
         S.Struct({
           startAt: S.optional(S.String),
           stopAt: S.optional(S.String),
-          stopAfter: S.optional(__S(18721, __c585, 1)),
-          scheduledStopPlan: S.optional(__S(18722, __c585, 2)),
+          stopAfter: S.optional(__S(18753, __c586, 1)),
+          scheduledStopPlan: S.optional(__S(18754, __c586, 2)),
         }),
       ).annotate({ identifier: "CreateExperimentRequestStatusUpdateSchedule" });
     case 4:
@@ -58862,7 +58352,7 @@ function __c585(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentVariationsItem" });
     case 5:
-      return S.Array(__S(18724, __c585, 4));
+      return S.Array(__S(18756, __c586, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -58873,15 +58363,15 @@ function __c585(j: number): any {
           seed: S.String,
           coverage: S.Number,
           trafficSplit: __S(15425, __c482, 1),
-          namespace: S.optional(__S(18720, __c585, 0)),
+          namespace: S.optional(__S(18752, __c586, 0)),
           targetingCondition: S.String,
-          prerequisites: S.optional(__S(17825, __c557, 1)),
-          savedGroupTargeting: S.optional(__S(18657, __c583, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
+          savedGroupTargeting: S.optional(__S(18689, __c584, 1)),
           customFields: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "ExperimentPhasesItem" });
     case 7:
-      return S.Array(__S(18726, __c585, 6));
+      return S.Array(__S(18758, __c586, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -58894,7 +58384,7 @@ function __c585(j: number): any {
       ).annotate({ identifier: "ExperimentResultSummary" });
   }
 }
-function __c586(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58905,13 +58395,13 @@ function __c586(j: number): any {
       ).annotate({ identifier: "ExperimentNextScheduledStatusUpdate" });
   }
 }
-function __c587(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c588(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -58924,12 +58414,12 @@ function __c588(j: number): any {
           "CreateExperimentRequestDecisionFrameworkSettingsDecisionFrameworkMetricOverridesItem",
       });
     case 1:
-      return S.Array(__S(18816, __c588, 0));
+      return S.Array(__S(18848, __c589, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           decisionCriteriaId: S.optional(S.String),
-          decisionFrameworkMetricOverrides: S.optional(__S(18817, __c588, 1)),
+          decisionFrameworkMetricOverrides: S.optional(__S(18849, __c589, 1)),
         }),
       ).annotate({ identifier: "CreateExperimentRequestDecisionFrameworkSettings" });
     case 3:
@@ -58949,7 +58439,7 @@ function __c588(j: number): any {
         }),
       ).annotate({ identifier: "CreateExperimentRequestMetricOverridesItem" });
     case 4:
-      return S.Array(__S(18819, __c588, 3));
+      return S.Array(__S(18851, __c589, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -58979,16 +58469,16 @@ function __c588(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metricId: S.String,
-          overrides: __S(18822, __c588, 6),
+          overrides: __S(18854, __c589, 6),
         }),
       ).annotate({ identifier: "ExperimentMetric" });
     case 8:
-      return S.Array(__S(18823, __c588, 7));
+      return S.Array(__S(18855, __c589, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           datasourceId: S.String,
-          assignmentQuery: __S(17952, __c561, 0),
+          assignmentQuery: __S(17984, __c562, 0),
           assignmentQueryId: S.String,
           isClusterExperiment: S.optional(S.Boolean),
           clusterSubUnitIdentifier: S.optional(S.String),
@@ -58997,23 +58487,23 @@ function __c588(j: number): any {
           queryFilter: S.String,
           inProgressConversions: S.String,
           attributionModel: S.String,
-          lookbackOverride: S.optional(__S(18821, __c588, 5)),
+          lookbackOverride: S.optional(__S(18853, __c589, 5)),
           statsEngine: S.String,
           regressionAdjustmentEnabled: S.optional(S.Boolean),
           sequentialTestingEnabled: S.optional(S.Boolean),
           sequentialTestingTuningParameter: S.optional(S.Number),
           postStratificationEnabled: S.optional(S.NullOr(S.Boolean)),
-          decisionFrameworkSettings: S.optional(__S(18818, __c588, 2)),
-          metricOverrides: S.optional(__S(18820, __c588, 4)),
-          goals: __S(18824, __c588, 8),
-          secondaryMetrics: __S(18824, __c588, 8),
-          guardrails: __S(18824, __c588, 8),
-          activationMetric: S.optional(__S(18823, __c588, 7)),
+          decisionFrameworkSettings: S.optional(__S(18850, __c589, 2)),
+          metricOverrides: S.optional(__S(18852, __c589, 4)),
+          goals: __S(18856, __c589, 8),
+          secondaryMetrics: __S(18856, __c589, 8),
+          guardrails: __S(18856, __c589, 8),
+          activationMetric: S.optional(__S(18855, __c589, 7)),
         }),
       ).annotate({ identifier: "ExperimentAnalysisSettings" });
   }
 }
-function __c589(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59024,7 +58514,7 @@ function __c589(j: number): any {
       ).annotate({ identifier: "CreateExperimentArchiveRequest" });
   }
 }
-function __c590(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59036,7 +58526,7 @@ function __c590(j: number): any {
         identifier: "ExperimentWithEnhancedStatusEnhancedStatusDecisionVariationsItem",
       });
     case 1:
-      return S.Array(__S(18880, __c590, 0));
+      return S.Array(__S(18912, __c591, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -59044,7 +58534,7 @@ function __c590(j: number): any {
           status: S.String,
           reason: S.optional(S.String),
           daysLeft: S.optional(S.NullOr(S.Number)),
-          variations: S.optional(__S(18881, __c590, 1)),
+          variations: S.optional(__S(18913, __c591, 1)),
           healthIssues: S.optional(__S(16736, __c523, 0)),
           erroredMetricIds: S.optional(__S(32, __c1, 0)),
         }),
@@ -59055,7 +58545,7 @@ function __c590(j: number): any {
           status: S.String,
           detailedStatus: S.optional(S.String),
           needsAttention: S.optional(S.Boolean),
-          decision: S.optional(__S(18882, __c590, 2)),
+          decision: S.optional(__S(18914, __c591, 2)),
         }),
       ).annotate({ identifier: "ExperimentWithEnhancedStatusEnhancedStatus" });
     case 4:
@@ -59082,10 +58572,10 @@ function __c590(j: number): any {
           disableStickyBucketing: S.optional(S.Boolean),
           bucketVersion: S.optional(S.Number),
           minBucketVersion: S.optional(S.Number),
-          variations: __S(18725, __c585, 5),
-          phases: __S(18727, __c585, 7),
-          settings: __S(18825, __c588, 9),
-          resultSummary: S.optional(__S(18728, __c585, 8)),
+          variations: __S(18757, __c586, 5),
+          phases: __S(18759, __c586, 7),
+          settings: __S(18857, __c589, 9),
+          resultSummary: S.optional(__S(18760, __c586, 8)),
           shareLevel: S.optional(S.String),
           publicUrl: S.optional(S.String),
           banditScheduleValue: S.optional(S.Number),
@@ -59104,24 +58594,24 @@ function __c590(j: number): any {
           overridePrecomputedUnitDimensions: S.optional(S.Boolean),
           defaultDashboardId: S.optional(S.String),
           templateId: S.optional(S.String),
-          statusUpdateSchedule: S.optional(S.NullOr(__S(18723, __c585, 3))),
-          nextScheduledStatusUpdate: S.optional(S.NullOr(__S(18752, __c586, 0))),
-          enhancedStatus: S.optional(__S(18883, __c590, 3)),
+          statusUpdateSchedule: S.optional(S.NullOr(__S(18755, __c586, 3))),
+          nextScheduledStatusUpdate: S.optional(S.NullOr(__S(18784, __c587, 0))),
+          enhancedStatus: S.optional(__S(18915, __c591, 3)),
         }),
       ).annotate({ identifier: "ExperimentWithEnhancedStatus" });
   }
 }
-function __c591(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          experiment: __S(18884, __c590, 4),
+          experiment: __S(18916, __c591, 4),
         }),
       ).annotate({ identifier: "CreateExperimentArchiveResponse" });
   }
 }
-function __c592(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59132,7 +58622,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "CreateExperimentCommentRequest" });
   }
 }
-function __c593(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59151,7 +58641,7 @@ function __c593(j: number): any {
       ).annotate({ identifier: "CreateExperimentModifyTemporaryRolloutRequest" });
   }
 }
-function __c594(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59162,7 +58652,7 @@ function __c594(j: number): any {
       ).annotate({ identifier: "AddTeamMembersRequest" });
   }
 }
-function __c595(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59172,7 +58662,7 @@ function __c595(j: number): any {
       ).annotate({ identifier: "AddTeamMembersResponse" });
   }
 }
-function __c596(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59187,7 +58677,7 @@ function __c596(j: number): any {
       ).annotate({ identifier: "CreateExperimentSnapshotRequest" });
   }
 }
-function __c597(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59202,12 +58692,12 @@ function __c597(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snapshot: __S(19104, __c597, 0),
+          snapshot: __S(19136, __c598, 0),
         }),
       ).annotate({ identifier: "CreateExperimentSnapshotResponse" });
   }
 }
-function __c598(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59221,15 +58711,15 @@ function __c598(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          experiment: __S(18884, __c590, 4),
+          experiment: __S(18916, __c591, 4),
           message: S.optional(S.String),
-          bypassedGates: S.optional(__S(19169, __c599, 1)),
-          publishedFeatureDrafts: S.optional(__S(19171, __c599, 3)),
+          bypassedGates: S.optional(__S(19201, __c600, 1)),
+          publishedFeatureDrafts: S.optional(__S(19203, __c600, 3)),
         }),
       ).annotate({ identifier: "CreateExperimentStartResponse" });
   }
 }
-function __c599(j: number): any {
+function __c600(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59241,7 +58731,7 @@ function __c599(j: number): any {
         }),
       ).annotate({ identifier: "CreateExperimentStartResponseBypassedGatesItem" });
     case 1:
-      return S.Array(__S(19168, __c599, 0));
+      return S.Array(__S(19200, __c600, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -59250,10 +58740,10 @@ function __c599(j: number): any {
         }),
       ).annotate({ identifier: "PublishedFeatureDrafts" });
     case 3:
-      return S.Array(__S(19170, __c599, 2));
+      return S.Array(__S(19202, __c600, 2));
   }
 }
-function __c600(j: number): any {
+function __c601(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59270,7 +58760,7 @@ function __c600(j: number): any {
       ).annotate({ identifier: "CreateExperimentStartChecklistManualCompleteRequest" });
   }
 }
-function __c601(j: number): any {
+function __c602(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59285,7 +58775,7 @@ function __c601(j: number): any {
         }),
       ).annotate({ identifier: "ChecklistItems" });
     case 1:
-      return S.Array(__S(19232, __c601, 0));
+      return S.Array(__S(19264, __c602, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -59296,22 +58786,22 @@ function __c601(j: number): any {
           messages: __S(32, __c1, 0),
           override: S.NullOr(S.String),
           requiresPermission: S.NullOr(S.String),
-          resolution: S.NullOr(__S(19264, __c602, 0)),
+          resolution: S.NullOr(__S(19296, __c603, 0)),
         }),
       ).annotate({ identifier: "Gates" });
     case 3:
-      return S.Array(__S(19234, __c601, 2));
+      return S.Array(__S(19266, __c602, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          checklistItems: __S(19233, __c601, 1),
+          checklistItems: __S(19265, __c602, 1),
           status: S.String,
-          gates: __S(19235, __c601, 3),
+          gates: __S(19267, __c602, 3),
         }),
       ).annotate({ identifier: "CreateExperimentStartChecklistManualCompleteResponse" });
   }
 }
-function __c602(j: number): any {
+function __c603(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59323,7 +58813,7 @@ function __c602(j: number): any {
       ).annotate({ identifier: "GatesResolution" });
   }
 }
-function __c603(j: number): any {
+function __c604(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59341,7 +58831,7 @@ function __c603(j: number): any {
       ).annotate({ identifier: "CreateExperimentStopRequest" });
   }
 }
-function __c604(j: number): any {
+function __c605(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59374,7 +58864,7 @@ function __c604(j: number): any {
       ).annotate({ identifier: "CreateExperimentTemplateRequest" });
   }
 }
-function __c605(j: number): any {
+function __c606(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59392,7 +58882,7 @@ function __c605(j: number): any {
           tags: S.optional(__S(32, __c1, 0)),
           customFields: S.optional(__S(736, __c23, 0)),
           datasource: S.String,
-          exposureQuery: __S(17952, __c561, 0),
+          exposureQuery: __S(17984, __c562, 0),
           exposureQueryId: S.String,
           isClusterExperiment: S.optional(S.Boolean),
           clusterSubUnitIdentifier: S.optional(S.String),
@@ -59412,17 +58902,17 @@ function __c605(j: number): any {
       ).annotate({ identifier: "ExperimentTemplate" });
   }
 }
-function __c606(j: number): any {
+function __c607(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          experimentTemplate: __S(19360, __c605, 0),
+          experimentTemplate: __S(19392, __c606, 0),
         }),
       ).annotate({ identifier: "CreateExperimentTemplateResponse" });
   }
 }
-function __c607(j: number): any {
+function __c608(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59432,7 +58922,7 @@ function __c607(j: number): any {
       ).annotate({ identifier: "CreateExperimentUnarchiveRequest" });
   }
 }
-function __c608(j: number): any {
+function __c609(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59455,10 +58945,10 @@ function __c608(j: number): any {
       ).annotate({ identifier: "CreateFactTableRequest" });
   }
 }
-function __c609(j: number): any {
+function __c610(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(19552, __c611, 0));
+      return S.Array(__S(19584, __c612, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -59476,7 +58966,7 @@ function __c609(j: number): any {
           sql: S.String,
           timestampColumn: S.optional(S.String),
           eventName: S.optional(S.String),
-          columns: S.optional(__S(19488, __c609, 0)),
+          columns: S.optional(__S(19520, __c610, 0)),
           columnsError: S.optional(S.NullOr(S.String)),
           columnRefreshPending: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
@@ -59488,17 +58978,17 @@ function __c609(j: number): any {
       ).annotate({ identifier: "FactTable" });
   }
 }
-function __c610(j: number): any {
+function __c611(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          factTable: __S(19489, __c609, 1),
+          factTable: __S(19521, __c610, 1),
         }),
       ).annotate({ identifier: "CreateFactTableResponse" });
   }
 }
-function __c611(j: number): any {
+function __c612(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59527,7 +59017,7 @@ function __c611(j: number): any {
       ).annotate({ identifier: "FactTableColumn" });
   }
 }
-function __c612(j: number): any {
+function __c613(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59543,7 +59033,7 @@ function __c612(j: number): any {
       ).annotate({ identifier: "CreateFactTableFilterRequest" });
   }
 }
-function __c613(j: number): any {
+function __c614(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59559,17 +59049,17 @@ function __c613(j: number): any {
       ).annotate({ identifier: "FactTableFilter" });
   }
 }
-function __c614(j: number): any {
+function __c615(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          factTableFilter: __S(19616, __c613, 0),
+          factTableFilter: __S(19648, __c614, 0),
         }),
       ).annotate({ identifier: "CreateFactTableFilterResponse" });
   }
 }
-function __c615(j: number): any {
+function __c616(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59591,17 +59081,17 @@ function __c615(j: number): any {
       ).annotate({ identifier: "CreateFactTableVirtualColumnRequest" });
   }
 }
-function __c616(j: number): any {
+function __c617(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          factTableColumn: __S(19552, __c611, 0),
+          factTableColumn: __S(19584, __c612, 0),
         }),
       ).annotate({ identifier: "CreateFactTableVirtualColumnResponse" });
   }
 }
-function __c617(j: number): any {
+function __c618(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59616,20 +59106,20 @@ function __c617(j: number): any {
           measurementSize: S.optional(S.Number),
           hashAttribute: S.optional(S.String),
           targetingCondition: S.optional(S.String),
-          savedGroupTargeting: S.optional(__S(17857, __c558, 1)),
+          savedGroupTargeting: S.optional(__S(17889, __c559, 1)),
           datasourceId: S.optional(S.String),
           assignmentQuery: S.optional(__S(1856, __c58, 0)),
           assignmentQueryId: S.optional(S.String),
           goalMetrics: S.optional(__S(32, __c1, 0)),
           secondaryMetrics: S.optional(__S(32, __c1, 0)),
           statsEngine: S.optional(S.String),
-          environments: S.optional(__S(19841, __c620, 1)),
-          statusUpdateSchedule: S.optional(__S(19776, __c618, 0)),
+          environments: S.optional(__S(19873, __c621, 1)),
+          statusUpdateSchedule: S.optional(__S(19808, __c619, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/holdouts", code: 200 })),
       ).annotate({ identifier: "CreateHoldoutRequest" });
   }
 }
-function __c618(j: number): any {
+function __c619(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59649,7 +59139,7 @@ function __c618(j: number): any {
         }),
       ).annotate({ identifier: "HoldoutVariationsItem" });
     case 2:
-      return S.Array(__S(19777, __c618, 1));
+      return S.Array(__S(19809, __c619, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -59658,7 +59148,7 @@ function __c618(j: number): any {
         }),
       ).annotate({ identifier: "HoldoutLinkedFeaturesItem" });
     case 4:
-      return S.Array(__S(19779, __c618, 3));
+      return S.Array(__S(19811, __c619, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -59684,37 +59174,37 @@ function __c618(j: number): any {
           coverage: S.Number,
           trafficSplit: __S(15425, __c482, 1),
           targetingCondition: S.String,
-          savedGroupTargeting: S.optional(__S(17857, __c558, 1)),
+          savedGroupTargeting: S.optional(__S(17889, __c559, 1)),
           datasourceId: S.String,
-          assignmentQuery: __S(17952, __c561, 0),
+          assignmentQuery: __S(17984, __c562, 0),
           assignmentQueryId: S.String,
           goalMetrics: __S(32, __c1, 0),
           secondaryMetrics: __S(32, __c1, 0),
           statsEngine: S.optional(S.String),
-          variations: __S(19778, __c618, 2),
-          environments: __S(19841, __c620, 1),
-          linkedFeatures: __S(19780, __c618, 4),
-          linkedExperiments: __S(19780, __c618, 4),
+          variations: __S(19810, __c619, 2),
+          environments: __S(19873, __c621, 1),
+          linkedFeatures: __S(19812, __c619, 4),
+          linkedExperiments: __S(19812, __c619, 4),
           dateStarted: S.optional(S.String),
           analysisStartDate: S.optional(S.String),
           dateStopped: S.optional(S.String),
-          statusUpdateSchedule: S.optional(S.NullOr(__S(19776, __c618, 0))),
-          nextScheduledStatusUpdate: S.optional(S.NullOr(__S(18752, __c586, 0))),
+          statusUpdateSchedule: S.optional(S.NullOr(__S(19808, __c619, 0))),
+          nextScheduledStatusUpdate: S.optional(S.NullOr(__S(18784, __c587, 0))),
         }),
       ).annotate({ identifier: "Holdout" });
   }
 }
-function __c619(j: number): any {
+function __c620(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          holdout: __S(19781, __c618, 5),
+          holdout: __S(19813, __c619, 5),
         }),
       ).annotate({ identifier: "CreateHoldoutResponse" });
   }
 }
-function __c620(j: number): any {
+function __c621(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59723,10 +59213,10 @@ function __c620(j: number): any {
         }),
       ).annotate({ identifier: "CreateHoldoutRequestEnvironmentsValue" });
     case 1:
-      return S.Record(S.String, __S(19840, __c620, 0));
+      return S.Record(S.String, __S(19872, __c621, 0));
   }
 }
-function __c621(j: number): any {
+function __c622(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59740,7 +59230,7 @@ function __c621(j: number): any {
       ).annotate({ identifier: "ApiAdvanceRampScheduleRequest" });
   }
 }
-function __c622(j: number): any {
+function __c623(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59756,7 +59246,7 @@ function __c622(j: number): any {
       ).annotate({ identifier: "CreateInformationSchemaTableRefreshRequest" });
   }
 }
-function __c623(j: number): any {
+function __c624(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59766,7 +59256,7 @@ function __c623(j: number): any {
         }),
       ).annotate({ identifier: "InformationSchemaTableColumnsItem" });
     case 1:
-      return S.Array(__S(19936, __c623, 0));
+      return S.Array(__S(19968, __c624, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -59776,7 +59266,7 @@ function __c623(j: number): any {
           tableName: S.String,
           tableSchema: S.String,
           databaseName: S.String,
-          columns: __S(19937, __c623, 1),
+          columns: __S(19969, __c624, 1),
           refreshMS: S.Number,
           dateCreated: S.String,
           dateUpdated: S.String,
@@ -59785,12 +59275,12 @@ function __c623(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          informationSchemaTable: __S(19938, __c623, 2),
+          informationSchemaTable: __S(19970, __c624, 2),
         }),
       ).annotate({ identifier: "CreateInformationSchemaTableRefreshResponse" });
   }
 }
-function __c624(j: number): any {
+function __c625(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -59798,11 +59288,11 @@ function __c624(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          analyses: __S(19968, __c624, 0),
+          analyses: __S(20000, __c625, 0),
         }),
       ).annotate({ identifier: "CreateInterleavingRequestMetricsItem" });
     case 2:
-      return S.Array(__S(19969, __c624, 1));
+      return S.Array(__S(20001, __c625, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -59814,22 +59304,22 @@ function __c624(j: number): any {
           key: S.String,
           trackingKey: S.optional(S.String),
           hashAttribute: S.optional(S.String),
-          variations: __S(20129, __c629, 1),
-          jsonSchema: S.optional(__S(20096, __c628, 0)),
+          variations: __S(20161, __c630, 1),
+          jsonSchema: S.optional(__S(20128, __c629, 0)),
           datasourceId: S.optional(S.String),
           interleavingExposureQueryId: S.optional(S.String),
           userIdType: S.optional(S.String),
-          metrics: S.optional(__S(19970, __c624, 2)),
+          metrics: S.optional(__S(20002, __c625, 2)),
           coverage: S.optional(S.Number),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
-          environmentSettings: S.optional(__S(19841, __c620, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
+          environmentSettings: S.optional(__S(19873, __c621, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/interleavings", code: 200 })),
       ).annotate({ identifier: "CreateInterleavingRequest" });
   }
 }
-function __c625(j: number): any {
+function __c626(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59847,7 +59337,7 @@ function __c625(j: number): any {
         }),
       ).annotate({ identifier: "CreateInterleavingRequestJsonSchemaSimpleFieldsItem" });
     case 1:
-      return S.Array(__S(20000, __c625, 0));
+      return S.Array(__S(20032, __c626, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -59857,19 +59347,19 @@ function __c625(j: number): any {
         }),
       ).annotate({ identifier: "CreateInterleavingRequestJsonSchemaSimpleInvariantsItem" });
     case 3:
-      return S.Array(__S(20002, __c625, 2));
+      return S.Array(__S(20034, __c626, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          fields: __S(20001, __c625, 1),
+          fields: __S(20033, __c626, 1),
           additionalProperties: S.optional(S.Boolean),
-          invariants: S.optional(__S(20003, __c625, 3)),
+          invariants: S.optional(__S(20035, __c626, 3)),
         }),
       ).annotate({ identifier: "CreateInterleavingRequestJsonSchemaSimple" });
   }
 }
-function __c626(j: number): any {
+function __c627(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59884,8 +59374,8 @@ function __c626(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          control: __S(20032, __c626, 0),
-          treatment: __S(20032, __c626, 0),
+          control: __S(20064, __c627, 0),
+          treatment: __S(20064, __c627, 0),
         }),
       ).annotate({ identifier: "InterleavingVariations" });
     case 2:
@@ -59893,7 +59383,7 @@ function __c626(j: number): any {
         S.Struct({
           schemaType: S.String,
           schema: S.String,
-          simple: __S(20004, __c625, 4),
+          simple: __S(20036, __c626, 4),
           enabled: S.Boolean,
           date: S.String,
         }),
@@ -59904,11 +59394,11 @@ function __c626(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          analyses: __S(20035, __c626, 3),
+          analyses: __S(20067, __c627, 3),
         }),
       ).annotate({ identifier: "InterleavingMetricsItem" });
     case 5:
-      return S.Array(__S(20036, __c626, 4));
+      return S.Array(__S(20068, __c627, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -59929,31 +59419,21 @@ function __c626(j: number): any {
           trackingKey: S.String,
           hashAttribute: S.String,
           seed: S.String,
-          variations: __S(20033, __c626, 1),
-          jsonSchema: S.NullOr(__S(20034, __c626, 2)),
+          variations: __S(20065, __c627, 1),
+          jsonSchema: S.NullOr(__S(20066, __c627, 2)),
           datasourceId: S.String,
           interleavingExposureQueryId: S.String,
           userIdType: S.String,
-          metrics: __S(20037, __c626, 5),
+          metrics: __S(20069, __c627, 5),
           coverage: S.optional(S.Number),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
-          environmentSettings: __S(19841, __c620, 1),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
+          environmentSettings: __S(19873, __c621, 1),
           autoSnapshots: S.optional(S.Boolean),
           nextSnapshotAttempt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interleaving" });
-  }
-}
-function __c627(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          interleaving: __S(20038, __c626, 6),
-        }),
-      ).annotate({ identifier: "CreateInterleavingResponse" });
   }
 }
 function __c628(j: number): any {
@@ -59961,15 +59441,25 @@ function __c628(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          interleaving: __S(20070, __c627, 6),
+        }),
+      ).annotate({ identifier: "CreateInterleavingResponse" });
+  }
+}
+function __c629(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           schemaType: S.String,
           schema: S.String,
-          simple: __S(20004, __c625, 4),
+          simple: __S(20036, __c626, 4),
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "CreateInterleavingRequestJsonSchema" });
   }
 }
-function __c629(j: number): any {
+function __c630(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -59983,13 +59473,13 @@ function __c629(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          control: __S(20128, __c629, 0),
-          treatment: __S(20128, __c629, 0),
+          control: __S(20160, __c630, 0),
+          treatment: __S(20160, __c630, 0),
         }),
       ).annotate({ identifier: "CreateInterleavingRequestVariations" });
   }
 }
-function __c630(j: number): any {
+function __c631(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60004,7 +59494,7 @@ function __c630(j: number): any {
       ).annotate({ identifier: "CreateInterleavingExposureQueryRequest" });
   }
 }
-function __c631(j: number): any {
+function __c632(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60023,17 +59513,17 @@ function __c631(j: number): any {
       ).annotate({ identifier: "InterleavingExposureQuery" });
   }
 }
-function __c632(j: number): any {
+function __c633(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          interleavingExposureQuery: __S(20192, __c631, 0),
+          interleavingExposureQuery: __S(20224, __c632, 0),
         }),
       ).annotate({ identifier: "CreateInterleavingExposureQueryResponse" });
   }
 }
-function __c633(j: number): any {
+function __c634(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60050,7 +59540,7 @@ function __c633(j: number): any {
       ).annotate({ identifier: "CreateLearningRequest" });
   }
 }
-function __c634(j: number): any {
+function __c635(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60073,17 +59563,17 @@ function __c634(j: number): any {
       ).annotate({ identifier: "Learning" });
   }
 }
-function __c635(j: number): any {
+function __c636(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          learning: __S(20288, __c634, 0),
+          learning: __S(20320, __c635, 0),
         }),
       ).annotate({ identifier: "CreateLearningResponse" });
   }
 }
-function __c636(j: number): any {
+function __c637(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60100,7 +59590,7 @@ function __c636(j: number): any {
       ).annotate({ identifier: "CreateMetricGroupRequest" });
   }
 }
-function __c637(j: number): any {
+function __c638(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60121,17 +59611,17 @@ function __c637(j: number): any {
       ).annotate({ identifier: "MetricGroup" });
   }
 }
-function __c638(j: number): any {
+function __c639(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metricGroup: __S(20384, __c637, 0),
+          metricGroup: __S(20416, __c638, 0),
         }),
       ).annotate({ identifier: "CreateMetricGroupResponse" });
   }
 }
-function __c639(j: number): any {
+function __c640(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60145,7 +59635,7 @@ function __c639(j: number): any {
       ).annotate({ identifier: "CreateNamespaceRequest" });
   }
 }
-function __c640(j: number): any {
+function __c641(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60161,17 +59651,17 @@ function __c640(j: number): any {
       ).annotate({ identifier: "Namespace" });
   }
 }
-function __c641(j: number): any {
+function __c642(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: __S(20480, __c640, 0),
+          namespace: __S(20512, __c641, 0),
         }),
       ).annotate({ identifier: "CreateNamespaceResponse" });
   }
 }
-function __c642(j: number): any {
+function __c643(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60182,7 +59672,7 @@ function __c642(j: number): any {
       ).annotate({ identifier: "CreateNamespaceRotateSeedRequest" });
   }
 }
-function __c643(j: number): any {
+function __c644(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60194,7 +59684,7 @@ function __c643(j: number): any {
       ).annotate({ identifier: "CreateOrganizationRequest" });
   }
 }
-function __c644(j: number): any {
+function __c645(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60208,19 +59698,21 @@ function __c644(j: number): any {
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c645(j: number): any {
+function __c646(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization: __S(20608, __c644, 0),
+          organization: __S(20640, __c645, 0),
         }),
       ).annotate({ identifier: "CreateOrganizationResponse" });
   }
 }
-function __c646(j: number): any {
+function __c647(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -60229,48 +59721,16 @@ function __c646(j: number): any {
           projects: S.optional(__S(32, __c1, 0)),
           datasource: S.String,
           userIdTypes: __S(32, __c1, 0),
-          steps: __S(20801, __c650, 1),
+          steps: __S(20704, __c647, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/populations", code: 200 })),
       ).annotate({ identifier: "CreatePopulationRequest" });
-  }
-}
-function __c647(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operator: S.String,
-          column: S.optional(S.String),
-          values: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({
-        identifier: "DashboardBlockInputCase12ConfigDimensionsItemCase3SlicesItemFiltersItem",
-      });
-    case 1:
-      return S.Array(__S(20704, __c647, 0));
   }
 }
 function __c648(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          factTableId: S.String,
-        }),
-      ).annotate({ identifier: "CreatePopulationRequestStepsItemSource" });
+      return S.Array(S.Unknown);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          source: __S(20736, __c648, 0),
-          rowFilters: __S(20705, __c647, 1),
-          aggregateFilter: S.optional(S.String),
-          aggregateFilterColumn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PopulationStepsItem" });
-    case 2:
-      return S.Array(__S(20737, __c648, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -60283,7 +59743,7 @@ function __c648(j: number): any {
           description: S.String,
           datasource: S.String,
           userIdTypes: __S(32, __c1, 0),
-          steps: __S(20738, __c648, 2),
+          steps: __S(20736, __c648, 0),
         }),
       ).annotate({ identifier: "Population" });
   }
@@ -60293,7 +59753,7 @@ function __c649(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          population: __S(20739, __c648, 3),
+          population: __S(20737, __c648, 1),
         }),
       ).annotate({ identifier: "CreatePopulationResponse" });
   }
@@ -60303,33 +59763,18 @@ function __c650(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: __S(20736, __c648, 0),
-          rowFilters: S.optional(__S(20705, __c647, 1)),
-          aggregateFilter: S.optional(S.String),
-          aggregateFilterColumn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePopulationRequestStepsItem" });
-    case 1:
-      return S.Array(__S(20800, __c650, 0));
-  }
-}
-function __c651(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           name: S.String,
           owner: S.optional(S.String),
           description: S.optional(S.String),
           publicId: S.optional(S.String),
-          settings: S.optional(__S(20864, __c652, 0)),
+          settings: S.optional(__S(20832, __c651, 0)),
           restrictAccess: S.optional(S.Boolean),
           allowTargeting: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c652(j: number): any {
+function __c651(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60352,22 +59797,22 @@ function __c652(j: number): any {
           allowTargeting: S.optional(S.Boolean),
           owner: S.String,
           ownerEmail: S.optional(S.String),
-          settings: S.optional(__S(20864, __c652, 0)),
+          settings: S.optional(__S(20832, __c651, 0)),
         }),
       ).annotate({ identifier: "Project" });
   }
 }
-function __c653(j: number): any {
+function __c652(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project: __S(20865, __c652, 1),
+          project: __S(20833, __c651, 1),
         }),
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c654(j: number): any {
+function __c653(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60383,7 +59828,7 @@ function __c654(j: number): any {
       ).annotate({ identifier: "AppendAutoRunArtifactRequest" });
   }
 }
-function __c655(j: number): any {
+function __c654(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -60401,7 +59846,7 @@ function __c655(j: number): any {
         }),
       ).annotate({ identifier: "AutoRunArtifactsItem" });
     case 2:
-      return S.Array(__S(20961, __c655, 1));
+      return S.Array(__S(20929, __c654, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -60411,7 +59856,7 @@ function __c655(j: number): any {
         }),
       ).annotate({ identifier: "AutoRunChecksItem" });
     case 4:
-      return S.Array(__S(20963, __c655, 3));
+      return S.Array(__S(20931, __c654, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -60421,9 +59866,9 @@ function __c655(j: number): any {
           source: S.String,
           agent: S.NullOr(S.String),
           createdBy: S.NullOr(S.String),
-          metadata: __S(20960, __c655, 0),
-          artifacts: __S(20962, __c655, 2),
-          checks: __S(20964, __c655, 4),
+          metadata: __S(20928, __c654, 0),
+          artifacts: __S(20930, __c654, 2),
+          checks: __S(20932, __c654, 4),
           outcome: S.NullOr(S.String),
           failureReason: S.NullOr(S.String),
           dateCompleted: S.NullOr(S.String),
@@ -60432,7 +59877,7 @@ function __c655(j: number): any {
       ).annotate({ identifier: "AutoRun" });
   }
 }
-function __c656(j: number): any {
+function __c655(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60442,7 +59887,7 @@ function __c656(j: number): any {
       ).annotate({ identifier: "CreateQueryCancelRequest" });
   }
 }
-function __c657(j: number): any {
+function __c656(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60465,17 +59910,17 @@ function __c657(j: number): any {
       ).annotate({ identifier: "Query" });
   }
 }
-function __c658(j: number): any {
+function __c657(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: __S(21024, __c657, 0),
+          query: __S(20992, __c656, 0),
         }),
       ).annotate({ identifier: "CreateQueryCancelResponse" });
   }
 }
-function __c659(j: number): any {
+function __c658(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60501,14 +59946,14 @@ function __c659(j: number): any {
           featureId: S.optional(S.String),
           ruleId: S.optional(S.String),
           environment: S.optional(S.String),
-          steps: S.optional(__S(21124, __c660, 4)),
-          startActions: S.optional(__S(21127, __c660, 7)),
-          endActions: S.optional(__S(21122, __c660, 2)),
+          steps: S.optional(__S(21092, __c659, 4)),
+          startActions: S.optional(__S(21095, __c659, 7)),
+          endActions: S.optional(__S(21090, __c659, 2)),
           startDate: S.optional(S.NullOr(S.String)),
           cutoffDate: S.optional(S.NullOr(S.String)),
           requiresStartApproval: S.optional(S.NullOr(S.Boolean)),
-          monitoringConfig: S.optional(S.NullOr(__S(21088, __c659, 0))),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
+          monitoringConfig: S.optional(S.NullOr(__S(21056, __c658, 0))),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
           experimentHealthAction: S.optional(S.String),
           templateId: S.optional(S.String),
           ignoreWarnings: S.optional(S.Boolean),
@@ -60516,7 +59961,7 @@ function __c659(j: number): any {
       ).annotate({ identifier: "CreateRampScheduleRequest" });
   }
 }
-function __c660(j: number): any {
+function __c659(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60524,8 +59969,8 @@ function __c660(j: number): any {
           ruleId: S.optional(S.String),
           coverage: S.optional(S.NullOr(S.Number)),
           condition: S.optional(S.NullOr(S.String)),
-          savedGroups: S.optional(S.NullOr(__S(17857, __c558, 1))),
-          prerequisites: S.optional(S.NullOr(__S(17825, __c557, 1))),
+          savedGroups: S.optional(S.NullOr(__S(17889, __c559, 1))),
+          prerequisites: S.optional(S.NullOr(__S(17857, __c558, 1))),
           allEnvironments: S.optional(S.NullOr(S.Boolean)),
           environments: S.optional(S.NullOr(__S(32, __c1, 0))),
           force: S.optional(S.Unknown),
@@ -60537,31 +59982,31 @@ function __c660(j: number): any {
         S.Struct({
           targetType: S.optional(S.String),
           targetId: S.optional(S.String),
-          patch: __S(21120, __c660, 0),
+          patch: __S(21088, __c659, 0),
         }),
       ).annotate({ identifier: "CreateRampScheduleRequestStepsItemActionsItem" });
     case 2:
-      return S.Array(__S(21121, __c660, 1));
+      return S.Array(__S(21089, __c659, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           interval: S.NullOr(S.Number),
-          actions: S.optional(__S(21122, __c660, 2)),
+          actions: S.optional(__S(21090, __c659, 2)),
           approvalNotes: S.optional(S.NullOr(S.String)),
           monitored: S.optional(S.Boolean),
-          holdConditions: S.optional(__S(18048, __c564, 0)),
+          holdConditions: S.optional(__S(18080, __c565, 0)),
         }),
       ).annotate({ identifier: "CreateRampScheduleRequestStepsItem" });
     case 4:
-      return S.Array(__S(21123, __c660, 3));
+      return S.Array(__S(21091, __c659, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ruleId: S.optional(S.String),
           coverage: S.optional(S.NullOr(S.Number)),
           condition: S.optional(S.NullOr(S.String)),
-          savedGroups: S.optional(S.NullOr(__S(17857, __c558, 1))),
-          prerequisites: S.optional(S.NullOr(__S(17825, __c557, 1))),
+          savedGroups: S.optional(S.NullOr(__S(17889, __c559, 1))),
+          prerequisites: S.optional(S.NullOr(__S(17857, __c558, 1))),
           allEnvironments: S.optional(S.NullOr(S.Boolean)),
           environments: S.optional(S.NullOr(__S(32, __c1, 0))),
           force: S.optional(S.Unknown),
@@ -60576,11 +60021,27 @@ function __c660(j: number): any {
         S.Struct({
           targetType: S.optional(S.String),
           targetId: S.optional(S.String),
-          patch: __S(21125, __c660, 5),
+          patch: __S(21093, __c659, 5),
         }),
       ).annotate({ identifier: "CreateRampScheduleRequestStartActionsItem" });
     case 7:
-      return S.Array(__S(21126, __c660, 6));
+      return S.Array(__S(21094, __c659, 6));
+  }
+}
+function __c660(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          steps: __S(21156, __c661, 4),
+          endPatch: S.optional(__S(21157, __c661, 5)),
+          official: S.optional(S.Boolean),
+          monitoringConfig: S.optional(S.NullOr(__S(21216, __c663, 0))),
+          lockdownConfig: S.optional(__S(18081, __c565, 1)),
+          order: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/ramp-schedule-templates", code: 200 })),
+      ).annotate({ identifier: "CreateRampScheduleTemplateRequest" });
   }
 }
 function __c661(j: number): any {
@@ -60588,27 +60049,11 @@ function __c661(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          steps: __S(21188, __c662, 4),
-          endPatch: S.optional(__S(21189, __c662, 5)),
-          official: S.optional(S.Boolean),
-          monitoringConfig: S.optional(S.NullOr(__S(21248, __c664, 0))),
-          lockdownConfig: S.optional(__S(18049, __c564, 1)),
-          order: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/ramp-schedule-templates", code: 200 })),
-      ).annotate({ identifier: "CreateRampScheduleTemplateRequest" });
-  }
-}
-function __c662(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           ruleId: S.String,
           coverage: S.optional(S.NullOr(S.Number)),
           condition: S.optional(S.NullOr(S.String)),
-          savedGroups: S.optional(S.NullOr(__S(17857, __c558, 1))),
-          prerequisites: S.optional(S.NullOr(__S(17825, __c557, 1))),
+          savedGroups: S.optional(S.NullOr(__S(17889, __c559, 1))),
+          prerequisites: S.optional(S.NullOr(__S(17857, __c558, 1))),
           allEnvironments: S.optional(S.NullOr(S.Boolean)),
           environments: S.optional(S.NullOr(__S(32, __c1, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
@@ -60620,30 +60065,30 @@ function __c662(j: number): any {
         S.Struct({
           targetType: S.String,
           targetId: S.String,
-          patch: __S(21184, __c662, 0),
+          patch: __S(21152, __c661, 0),
         }),
       ).annotate({ identifier: "CreateRampScheduleTemplateRequestStepsItemActionsItem" });
     case 2:
-      return S.Array(__S(21185, __c662, 1));
+      return S.Array(__S(21153, __c661, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           interval: S.NullOr(S.Number),
           approvalNotes: S.optional(S.NullOr(S.String)),
           monitored: S.optional(S.Boolean),
-          holdConditions: S.optional(__S(18048, __c564, 0)),
-          actions: __S(21186, __c662, 2),
+          holdConditions: S.optional(__S(18080, __c565, 0)),
+          actions: __S(21154, __c661, 2),
         }),
       ).annotate({ identifier: "CreateRampScheduleTemplateRequestStepsItem" });
     case 4:
-      return S.Array(__S(21187, __c662, 3));
+      return S.Array(__S(21155, __c661, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           coverage: S.optional(S.Number),
           condition: S.optional(S.String),
-          savedGroups: S.optional(__S(17857, __c558, 1)),
-          prerequisites: S.optional(__S(17825, __c557, 1)),
+          savedGroups: S.optional(__S(17889, __c559, 1)),
+          prerequisites: S.optional(__S(17857, __c558, 1)),
           allEnvironments: S.optional(S.Boolean),
           environments: S.optional(__S(32, __c1, 0)),
         }),
@@ -60661,7 +60106,7 @@ function __c662(j: number): any {
           noTrafficAction: S.optional(S.String),
           noTrafficGracePeriodHours: S.optional(S.NullOr(S.Number)),
           multipleExposureAction: S.optional(S.String),
-          exposureQuery: __S(17952, __c561, 0),
+          exposureQuery: __S(17984, __c562, 0),
           exposureQueryId: S.String,
           identifierFromHashAttribute: S.optional(S.Boolean),
         }),
@@ -60673,27 +60118,27 @@ function __c662(j: number): any {
           dateCreated: S.String,
           dateUpdated: S.String,
           name: S.String,
-          steps: __S(21188, __c662, 4),
-          endPatch: S.optional(__S(21189, __c662, 5)),
+          steps: __S(21156, __c661, 4),
+          endPatch: S.optional(__S(21157, __c661, 5)),
           official: S.optional(S.Boolean),
-          monitoringConfig: S.optional(S.NullOr(__S(21190, __c662, 6))),
-          lockdownConfig: S.optional(S.NullOr(__S(18049, __c564, 1))),
+          monitoringConfig: S.optional(S.NullOr(__S(21158, __c661, 6))),
+          lockdownConfig: S.optional(S.NullOr(__S(18081, __c565, 1))),
           order: S.Number,
         }),
       ).annotate({ identifier: "RampScheduleTemplate" });
   }
 }
-function __c663(j: number): any {
+function __c662(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rampScheduleTemplate: __S(21191, __c662, 7),
+          rampScheduleTemplate: __S(21159, __c661, 7),
         }),
       ).annotate({ identifier: "CreateRampScheduleTemplateResponse" });
   }
 }
-function __c664(j: number): any {
+function __c663(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60715,14 +60160,14 @@ function __c664(j: number): any {
       ).annotate({ identifier: "CreateRampScheduleTemplateRequestMonitoringConfig" });
   }
 }
-function __c665(j: number): any {
+function __c664(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revisions: __S(21280, __c665, 0),
+          revisions: __S(21248, __c664, 0),
           dryRun: S.optional(S.Boolean),
           ignoreWarnings: S.optional(S.Boolean),
           skipSchemaValidation: S.optional(S.Boolean),
@@ -60741,7 +60186,7 @@ function __c665(j: number): any {
         }),
       ).annotate({ identifier: "Results" });
     case 3:
-      return S.Array(__S(21282, __c665, 2));
+      return S.Array(__S(21250, __c664, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -60753,11 +60198,11 @@ function __c665(j: number): any {
           messages: __S(32, __c1, 0),
           override: S.NullOr(S.String),
           requiresPermission: S.NullOr(S.String),
-          resolution: S.NullOr(__S(19264, __c602, 0)),
+          resolution: S.NullOr(__S(19296, __c603, 0)),
         }),
       ).annotate({ identifier: "CreateReleasePublishRevisionResponseGatesItem" });
     case 5:
-      return S.Array(__S(21284, __c665, 4));
+      return S.Array(__S(21252, __c664, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -60769,21 +60214,21 @@ function __c665(j: number): any {
         }),
       ).annotate({ identifier: "CreateReleasePublishRevisionResponseBypassedGatesItem" });
     case 7:
-      return S.Array(__S(21286, __c665, 6));
+      return S.Array(__S(21254, __c664, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           dryRun: S.Boolean,
           bulkPublishId: S.optional(S.String),
-          results: __S(21283, __c665, 3),
-          gates: __S(21285, __c665, 5),
-          bypassedGates: __S(21287, __c665, 7),
+          results: __S(21251, __c664, 3),
+          gates: __S(21253, __c664, 5),
+          bypassedGates: __S(21255, __c664, 7),
           warnings: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CreateReleasePublishRevisionResponse" });
   }
 }
-function __c666(j: number): any {
+function __c665(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60806,7 +60251,7 @@ function __c666(j: number): any {
           differenceType: S.optional(S.String),
           attributionModel: S.optional(S.String),
           lookbackOverride: S.optional(S.Unknown),
-          metricOverrides: S.optional(__S(21377, __c668, 1)),
+          metricOverrides: S.optional(__S(21345, __c667, 1)),
           customMetricSlices: S.optional(__S(1827, __c57, 3)),
           segment: S.optional(S.String),
           queryFilter: S.optional(S.String),
@@ -60816,7 +60261,7 @@ function __c666(j: number): any {
       ).annotate({ identifier: "CreateReportRequest" });
   }
 }
-function __c667(j: number): any {
+function __c666(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60826,13 +60271,13 @@ function __c667(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentResultsDimensionDimensionsItem" });
     case 1:
-      return S.Array(__S(21344, __c667, 0));
+      return S.Array(__S(21312, __c666, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.optional(S.String),
-          dimensions: S.optional(__S(21345, __c667, 1)),
+          dimensions: S.optional(__S(21313, __c666, 1)),
         }),
       ).annotate({ identifier: "ExperimentResultsDimension" });
     case 3:
@@ -60842,7 +60287,7 @@ function __c667(j: number): any {
           status: S.String,
           threshold: S.Number,
           totalUnits: S.NullOr(S.Number),
-          variationUnits: S.NullOr(__S(18784, __c587, 0)),
+          variationUnits: S.NullOr(__S(18816, __c588, 0)),
         }),
       ).annotate({ identifier: "ExperimentResultsHealthSrm" });
     case 4:
@@ -60911,27 +60356,27 @@ function __c667(j: number): any {
           status: S.String,
           minClustersPerVariation: S.Number,
           maxClusterShare: S.Number,
-          tooFewClusters: S.NullOr(__S(21353, __c667, 9)),
-          oversizedCluster: S.NullOr(__S(21354, __c667, 10)),
+          tooFewClusters: S.NullOr(__S(21321, __c666, 9)),
+          oversizedCluster: S.NullOr(__S(21322, __c666, 10)),
         }),
       ).annotate({ identifier: "ExperimentResultsHealthClusterReliability" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          mixedAssignment: S.NullOr(__S(21351, __c667, 7)),
-          unitsInMultipleClusters: S.NullOr(__S(21352, __c667, 8)),
-          reliability: S.NullOr(__S(21355, __c667, 11)),
+          mixedAssignment: S.NullOr(__S(21319, __c666, 7)),
+          unitsInMultipleClusters: S.NullOr(__S(21320, __c666, 8)),
+          reliability: S.NullOr(__S(21323, __c666, 11)),
         }),
       ).annotate({ identifier: "ExperimentResultsHealthCluster" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          srm: S.NullOr(__S(21347, __c667, 3)),
-          multipleExposures: S.NullOr(__S(21348, __c667, 4)),
+          srm: S.NullOr(__S(21315, __c666, 3)),
+          multipleExposures: S.NullOr(__S(21316, __c666, 4)),
           unknownVariations: __S(32, __c1, 0),
-          power: S.NullOr(__S(21349, __c667, 5)),
-          covariateImbalance: S.NullOr(__S(21350, __c667, 6)),
-          cluster: S.optional(__S(21356, __c667, 12)),
+          power: S.NullOr(__S(21317, __c666, 5)),
+          covariateImbalance: S.NullOr(__S(21318, __c666, 6)),
+          cluster: S.optional(__S(21324, __c666, 12)),
         }),
       ).annotate({ identifier: "ExperimentResultsHealth" });
     case 14:
@@ -60961,39 +60406,39 @@ function __c667(j: number): any {
         identifier: "ExperimentResultsResultsItemMetricsItemVariationsItemAnalysesItem",
       });
     case 16:
-      return S.Array(__S(21359, __c667, 15));
+      return S.Array(__S(21327, __c666, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           variationId: S.String,
           variationName: S.optional(S.String),
           users: S.optional(S.Number),
-          analyses: __S(21360, __c667, 16),
+          analyses: __S(21328, __c666, 16),
         }),
       ).annotate({ identifier: "ExperimentResultsResultsItemMetricsItemVariationsItem" });
     case 18:
-      return S.Array(__S(21361, __c667, 17));
+      return S.Array(__S(21329, __c666, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           metricId: S.String,
           metricName: S.optional(S.String),
-          variations: __S(21362, __c667, 18),
+          variations: __S(21330, __c666, 18),
         }),
       ).annotate({ identifier: "ExperimentResultsResultsItemMetricsItem" });
     case 20:
-      return S.Array(__S(21363, __c667, 19));
+      return S.Array(__S(21331, __c666, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String,
           totalUsers: S.Number,
-          checks: __S(21358, __c667, 14),
-          metrics: __S(21364, __c667, 20),
+          checks: __S(21326, __c666, 14),
+          metrics: __S(21332, __c666, 20),
         }),
       ).annotate({ identifier: "ExperimentResultsResultsItem" });
     case 22:
-      return S.Array(__S(21365, __c667, 21));
+      return S.Array(__S(21333, __c666, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -61003,16 +60448,16 @@ function __c667(j: number): any {
           phase: S.String,
           dateStart: S.String,
           dateEnd: S.String,
-          dimension: __S(21346, __c667, 2),
-          settings: __S(18825, __c588, 9),
+          dimension: __S(21314, __c666, 2),
+          settings: __S(18857, __c589, 9),
           queryIds: __S(32, __c1, 0),
-          health: S.optional(__S(21357, __c667, 13)),
-          results: __S(21366, __c667, 22),
+          health: S.optional(__S(21325, __c666, 13)),
+          results: __S(21334, __c666, 22),
         }),
       ).annotate({ identifier: "ExperimentResults" });
   }
 }
-function __c668(j: number): any {
+function __c667(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61033,7 +60478,7 @@ function __c668(j: number): any {
         }),
       ).annotate({ identifier: "CreateReportRequestMetricOverridesItem" });
     case 1:
-      return S.Array(__S(21376, __c668, 0));
+      return S.Array(__S(21344, __c667, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -61042,7 +60487,7 @@ function __c668(j: number): any {
           secondaryMetrics: S.optional(__S(32, __c1, 0)),
           guardrailMetrics: S.optional(__S(32, __c1, 0)),
           activationMetric: S.optional(S.String),
-          metricOverrides: S.optional(__S(21377, __c668, 1)),
+          metricOverrides: S.optional(__S(21345, __c667, 1)),
           customMetricSlices: S.optional(__S(1827, __c57, 3)),
           dimension: S.optional(S.String),
           differenceType: S.optional(S.String),
@@ -61054,7 +60499,7 @@ function __c668(j: number): any {
           attributionModel: S.optional(S.String),
           lookbackOverride: S.optional(S.Unknown),
           trackingKey: S.optional(S.String),
-          exposureQuery: S.optional(__S(17952, __c561, 0)),
+          exposureQuery: S.optional(__S(17984, __c562, 0)),
           exposureQueryId: S.optional(S.String),
           segment: S.optional(S.String),
           queryFilter: S.optional(S.String),
@@ -61071,7 +60516,7 @@ function __c668(j: number): any {
         }),
       ).annotate({ identifier: "ReportExperimentMetadataVariationsItem" });
     case 4:
-      return S.Array(__S(21379, __c668, 3));
+      return S.Array(__S(21347, __c667, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -61082,13 +60527,13 @@ function __c668(j: number): any {
         }),
       ).annotate({ identifier: "ReportExperimentMetadataPhasesItem" });
     case 6:
-      return S.Array(__S(21381, __c668, 5));
+      return S.Array(__S(21349, __c667, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          variations: S.optional(__S(21380, __c668, 4)),
-          phases: S.optional(__S(21382, __c668, 6)),
+          variations: S.optional(__S(21348, __c667, 4)),
+          phases: S.optional(__S(21350, __c667, 6)),
         }),
       ).annotate({ identifier: "ReportExperimentMetadata" });
     case 8:
@@ -61109,24 +60554,24 @@ function __c668(j: number): any {
           snapshotId: S.optional(S.String),
           snapshotStatus: S.optional(S.String),
           snapshotError: S.optional(S.String),
-          analysisSettings: S.optional(__S(21378, __c668, 2)),
-          experimentMetadata: S.optional(__S(21383, __c668, 7)),
-          results: S.optional(__S(21367, __c667, 23)),
+          analysisSettings: S.optional(__S(21346, __c667, 2)),
+          experimentMetadata: S.optional(__S(21351, __c667, 7)),
+          results: S.optional(__S(21335, __c666, 23)),
         }),
       ).annotate({ identifier: "Report" });
   }
 }
-function __c669(j: number): any {
+function __c668(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          report: __S(21384, __c668, 8),
+          report: __S(21352, __c667, 8),
         }),
       ).annotate({ identifier: "CreateReportResponse" });
   }
 }
-function __c670(j: number): any {
+function __c669(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61136,7 +60581,7 @@ function __c670(j: number): any {
       ).annotate({ identifier: "CreateReportRefreshRequest" });
   }
 }
-function __c671(j: number): any {
+function __c670(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61154,7 +60599,7 @@ function __c671(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRequest" });
   }
 }
-function __c672(j: number): any {
+function __c671(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61164,7 +60609,7 @@ function __c672(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupResponse" });
   }
 }
-function __c673(j: number): any {
+function __c672(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61182,7 +60627,7 @@ function __c673(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionDiscardRequest" });
   }
 }
-function __c674(j: number): any {
+function __c673(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -61193,14 +60638,14 @@ function __c674(j: number): any {
           userId: S.String,
           action: S.String,
           description: S.optional(S.NullOr(S.String)),
-          proposedChangesSnapshot: S.optional(__S(21568, __c674, 0)),
+          proposedChangesSnapshot: S.optional(__S(21536, __c673, 0)),
           targetSnapshot: S.optional(S.Unknown),
           dateCreated: S.String,
-          user: S.optional(__S(17920, __c560, 0)),
+          user: S.optional(__S(17952, __c561, 0)),
         }),
       ).annotate({ identifier: "SavedGroupRevisionActivityLogEntry" });
     case 2:
-      return S.Array(__S(21569, __c674, 1));
+      return S.Array(__S(21537, __c673, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -61211,15 +60656,15 @@ function __c674(j: number): any {
           title: S.optional(S.String),
           status: S.String,
           authorId: S.String,
-          author: S.optional(__S(17920, __c560, 0)),
+          author: S.optional(__S(17952, __c561, 0)),
           authorEmail: S.optional(S.String),
           contributors: S.optional(__S(32, __c1, 0)),
           revertedFrom: S.optional(S.String),
           reviews: __S(6561, __c205, 1),
-          activityLog: __S(21570, __c674, 2),
+          activityLog: __S(21538, __c673, 2),
           autoPublishOnApproval: S.optional(S.Boolean),
           autoPublishEnabledBy: S.optional(S.String),
-          autoPublishEnabledByUser: S.optional(__S(17920, __c560, 0)),
+          autoPublishEnabledByUser: S.optional(__S(17952, __c561, 0)),
           scheduledPublishAt: S.optional(S.String),
           scheduledPublishLockEdits: S.optional(S.Boolean),
           scheduledPublishLockOthers: S.optional(S.Boolean),
@@ -61232,22 +60677,22 @@ function __c674(j: number): any {
           dateUpdated: S.String,
           baseSavedGroup: __S(1443, __c45, 3),
           proposedSavedGroup: __S(1443, __c45, 3),
-          proposedChanges: __S(21571, __c674, 3),
+          proposedChanges: __S(21539, __c673, 3),
         }),
       ).annotate({ identifier: "SavedGroupRevision" });
   }
 }
-function __c675(j: number): any {
+function __c674(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: __S(21572, __c674, 4),
+          revision: __S(21540, __c673, 4),
         }),
       ).annotate({ identifier: "CreateSavedGroupRevisionDiscardResponse" });
   }
 }
-function __c676(j: number): any {
+function __c675(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61267,7 +60712,7 @@ function __c676(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionItemsAddRequest" });
   }
 }
-function __c677(j: number): any {
+function __c676(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61287,7 +60732,7 @@ function __c677(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionItemsRemoveRequest" });
   }
 }
-function __c678(j: number): any {
+function __c677(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61303,7 +60748,7 @@ function __c678(j: number): any {
       ).annotate({ identifier: "ApproveStepRampScheduleRequest" });
   }
 }
-function __c679(j: number): any {
+function __c678(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61322,18 +60767,18 @@ function __c679(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionPublishRequest" });
   }
 }
-function __c680(j: number): any {
+function __c679(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: __S(21572, __c674, 4),
+          revision: __S(21540, __c673, 4),
           bypassedGates: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "CreateSavedGroupRevisionPublishResponse" });
   }
 }
-function __c681(j: number): any {
+function __c680(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61352,7 +60797,7 @@ function __c681(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionRebaseRequest" });
   }
 }
-function __c682(j: number): any {
+function __c681(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61369,7 +60814,7 @@ function __c682(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionRecallReviewRequest" });
   }
 }
-function __c683(j: number): any {
+function __c682(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61386,7 +60831,7 @@ function __c683(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionReopenRequest" });
   }
 }
-function __c684(j: number): any {
+function __c683(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61405,7 +60850,7 @@ function __c684(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionRequestReviewRequest" });
   }
 }
-function __c685(j: number): any {
+function __c684(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61426,7 +60871,7 @@ function __c685(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionRevertRequest" });
   }
 }
-function __c686(j: number): any {
+function __c685(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61448,7 +60893,7 @@ function __c686(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionSchedulePublishRequest" });
   }
 }
-function __c687(j: number): any {
+function __c686(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61469,13 +60914,13 @@ function __c687(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revision: __S(21572, __c674, 4),
+          revision: __S(21540, __c673, 4),
           autoPublished: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateSavedGroupRevisionSubmitReviewResponse" });
   }
 }
-function __c688(j: number): any {
+function __c687(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61492,7 +60937,7 @@ function __c688(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupRevisionUndoReviewRequest" });
   }
 }
-function __c689(j: number): any {
+function __c688(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61504,17 +60949,17 @@ function __c689(j: number): any {
       ).annotate({ identifier: "CreateSavedGroupUploadRequest" });
   }
 }
-function __c690(j: number): any {
+function __c689(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          upload: __S(22115, __c691, 3),
+          upload: __S(22083, __c690, 3),
         }),
       ).annotate({ identifier: "CreateSavedGroupUploadResponse" });
   }
 }
-function __c691(j: number): any {
+function __c690(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61526,7 +60971,7 @@ function __c691(j: number): any {
         }),
       ).annotate({ identifier: "SavedGroupUploadLoadsItem" });
     case 1:
-      return S.Array(__S(22112, __c691, 0));
+      return S.Array(__S(22080, __c690, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -61545,8 +60990,8 @@ function __c691(j: number): any {
           dateCreated: S.String,
           createdBy: S.String,
           status: S.Unknown,
-          loads: __S(22113, __c691, 1),
-          source: S.NullOr(__S(22114, __c691, 2)),
+          loads: __S(22081, __c690, 1),
+          source: S.NullOr(__S(22082, __c690, 2)),
         }),
       ).annotate({ identifier: "SavedGroupUpload" });
   }

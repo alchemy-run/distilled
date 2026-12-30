@@ -453,7 +453,6 @@ export interface GetRedeemTransactionRequest {
   signedMessages?: SignedMessages | undefined;
   chargebackProtectionData?: RedeemCartItems | undefined;
   rent?: LamportsAmount | undefined;
-  nativeSolToConvert?: LamportsAmount | undefined;
   skipBalanceCheck?: boolean | undefined;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
@@ -704,7 +703,6 @@ function __c5(j: number): any {
           signedMessages: S.optional(__S(50, __c6, 2)),
           chargebackProtectionData: S.optional(__S(38, __c4, 6)),
           rent: S.optional(__S(40, __c5, 0)),
-          nativeSolToConvert: S.optional(__S(40, __c5, 0)),
           skipBalanceCheck: S.optional(S.Boolean),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),

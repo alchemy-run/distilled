@@ -1,0 +1,10 @@
+{
+  "description": "`data: null` detaches the build from a version. Apple's page for PATCH /v1/appStoreVersions/{id}/relationships/build shows it as an example request, while its document does not allow null: https://developer.apple.com/documentation/appstoreconnectapi/patch-v1-appstoreversions-_id_-relationships-build",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.apple.appstoreconnect.appStoreVersions#AppStoreVersionsBuildUpdateToOneRelationshipRequest/members/data/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}
