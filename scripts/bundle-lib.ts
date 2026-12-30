@@ -793,8 +793,10 @@ const buildPackage = async (
         }
       // Rolldown's helpers (`__exportAll` for namespace objects) go in the
       // first group's chunk, which every chunk of the package already imports,
-      // instead of a chunk of their own.
-      if (g === groupNames[0]) lines.unshift(`import "${RUNTIME_MODULE_ID}";`);
+      // instead of a chunk of their own. An SDK without a service directory
+      // groups only its credentials, so rolldown places the helpers there.
+      if (g === groupNames[0] && (!core || plan.serviceDirs.length > 0))
+        lines.unshift(`import "${RUNTIME_MODULE_ID}";`);
       for (const m of plan.groups.get(g)!) {
         const names = exportsOf.get(m)!;
         const file = JSON.stringify(join(src, `${m}.ts`));
