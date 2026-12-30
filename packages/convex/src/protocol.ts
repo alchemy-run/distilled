@@ -1,5 +1,5 @@
 /**
- * The three Convex protocols -- hand-written.
+ * The Convex protocols -- hand-written.
  *
  * Convex is plain JSON REST with no response envelope, and failures are
  * `{ code, message }`, which the factory's default extractor reads. Each API
@@ -11,6 +11,10 @@
  * | `management` | `apiBaseUrl`             | `Bearer <token>`  |
  * | `deployment` | `{deploymentUrl}/api/v1` | `Convex <token>`  |
  * | `functions`  | `{deploymentUrl}/api`    | explicit per call |
+ *
+ * CLI and dashboard management use the management host without /v1.
+ * Admin calls use deployment credentials. Public version, login and
+ * diagnostic routes never forward a bearer token or deployment key.
  *
  * Each API refuses the other's scheme: the Management API answers 401
  * `MissingAccessToken` to `Convex`, the Deployment API answers 401
@@ -26,6 +30,7 @@ import {
   type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -42,7 +47,13 @@ import { ConvexParseError, UnknownConvexError, type ConvexServiceError } from ".
 export type ConvexOpError =
   | ConvexServiceError
   | ErrorOf<
-      typeof ConvexProtocol | typeof ConvexDeploymentProtocol | typeof ConvexFunctionsProtocol
+      | typeof ConvexProtocol
+      | typeof ConvexDeploymentProtocol
+      | typeof ConvexFunctionsProtocol
+      | typeof ConvexCliProtocol
+      | typeof ConvexAdminProtocol
+      | typeof ConvexPublicCliProtocol
+      | typeof ConvexDiagnosticProtocol
     >;
 
 /** Context (requirements) shared by every generated Convex operation. */
@@ -97,6 +108,47 @@ export const ConvexDeploymentProtocol = /*@__PURE__*/ restProtocol({
 export const ConvexFunctionsProtocol = /*@__PURE__*/ restProtocol({
   credentials: resolveCredentials,
   baseUrl: (creds) => deploymentBaseUrl(creds, "/api"),
+  headers: () => ({}),
+  ...shared,
+});
+
+/** The CLI and dashboard use the management host without the platform /v1 suffix. */
+export const ConvexCliProtocol = /*@__PURE__*/ restProtocol({
+  credentials: withToken,
+  // Like bigBrainAPIMaybeThrows, send {} on POST even with no input fields.
+  emptyJsonBody: true,
+  baseUrl: (creds) => creds.apiBaseUrl.replace(/\/v1\/?$/, ""),
+  headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
+  ...shared,
+});
+
+/** Public version, login and self-hosted telemetry calls never receive a management token. */
+export type PublicCliContext = HttpClient.HttpClient;
+export const ConvexPublicCliProtocol = /*@__PURE__*/ restProtocol({
+  credentials: Effect.void,
+  baseUrl: (_, { server }) =>
+    server === "api.convex.dev" ||
+    server === "version.convex.dev" ||
+    server === "apiauth.convex.dev"
+      ? "https://" + server
+      : Effect.fail(new SdkError({ message: "Unknown public Convex CLI host" })),
+  headers: () => ({}),
+  ...shared,
+});
+
+/** Component administration, logs, and snapshots on a deployment. */
+export const ConvexAdminProtocol = /*@__PURE__*/ restProtocol({
+  credentials: withToken,
+  baseUrl: (creds) => deploymentBaseUrl(creds, ""),
+  headers: (creds) => ({ Authorization: `Convex ${Redacted.value(creds.token)}` }),
+  ...shared,
+});
+
+/** Network checks and local dashboard discovery need the URL alone. */
+export type DiagnosticContext = ConvexOpContext;
+export const ConvexDiagnosticProtocol = /*@__PURE__*/ restProtocol({
+  credentials: resolveCredentials,
+  baseUrl: (creds) => deploymentBaseUrl(creds, ""),
   headers: () => ({}),
   ...shared,
 });

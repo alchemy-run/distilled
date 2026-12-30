@@ -1,0 +1,302 @@
+{
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/env.ts defines the name and nullable value change list. lib/logs.ts and lib/generatedFunctionLogsApi.ts describe cursor polling and both completion and progress entries. Log lines vary with the client version.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#EnvironmentChange",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "value": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#EnvironmentChanges",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.admin#EnvironmentChange"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#UpdateEnvironmentVariablesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "changes": {
+            "target": "com.convex.admin#EnvironmentChanges",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#UpdateEnvironmentVariables",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#UpdateEnvironmentVariablesRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/update_environment_variables",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Apply the CLI change list. A null value deletes the variable."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#UpdateEnvironmentVariables"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#LogEntry",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "udfType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "componentPath": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "identifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "timestamp": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "requestId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "executionId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "logLines": {
+            "target": "com.convex.admin#LogLines",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "cachedResult": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "caller": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "parentExecutionId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "executionTime": {
+            "target": "smithy.api#Double",
+            "traits": {}
+          },
+          "userExecutionTime": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "success": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "usageStats": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "returnBytes": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "occInfo": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "willRetry": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "executionTimestamp": {
+            "target": "smithy.api#Double",
+            "traits": {}
+          },
+          "identityType": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "environment": {
+            "target": "smithy.api#String",
+            "traits": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#LogLines",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#LogEntries",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.admin#LogEntry"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "cursor": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpQuery": "cursor"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "entries": {
+            "target": "com.convex.admin#LogEntries",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "newCursor": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogs",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#StreamFunctionLogsRequest"
+        },
+        "output": {
+          "target": "com.convex.admin#StreamFunctionLogsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/stream_function_logs",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Read one batch of function logs. Pass newCursor on the next poll."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#StreamFunctionLogs"
+      }
+    }
+  ]
+}

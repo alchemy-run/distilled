@@ -1,0 +1,95 @@
+{
+  "description": "The dashboard management spec describes a local deployment admin key, one-use codes, authorization state, integration sessions, payment identifiers, invoice URLs and portal links. These can grant access or complete a pending action. Mark them sensitive and omit the two path codes from telemetry attributes.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#LocalDeploymentAuthResponse/members/adminKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#VerifyProfileEmailRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AcceptInvitationRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AuthorizeCodeResponse/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AuthorizeDiscordAccountRequest/members/authorizationCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#DiscordLoginUrlResponse/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#LinkAgentClaimResponse/members/userCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#StartIntegrationAuthorizationResponse/members/authorizeUrl/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#StartIntegrationAuthorizationResponse/members/sessionBinding/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CompleteIntegrationAuthorizationRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CompleteIntegrationAuthorizationRequest/members/state/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CompleteIntegrationAuthorizationRequest/members/sessionBinding/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateSubscriptionRequest/members/paymentMethod/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#UpdatePaymentMethodRequest/members/paymentMethod/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#InvoiceResponse/members/hostedInvoiceUrl/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GenerateSSOConfigurationLinkResponse/members/link/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GenerateDomainPortalLinkResponse/members/link/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GenerateDirectorySyncConfigurationLinkResponse/members/link/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

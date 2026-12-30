@@ -1,7 +1,7 @@
 # @distilled.cloud/convex
 
-Effect-native SDK for [Convex](https://www.convex.dev), generated from the
-[Management, Deployment and public HTTP API specs](https://github.com/convex/convex-backend/tree/main/npm-packages/%40convex-dev/platform).
+Effect-native SDK for [Convex](https://www.convex.dev), generated from Convex’s
+[platform, CLI and dashboard specifications](https://github.com/convex/convex-backend/tree/main/npm-packages).
 
 ## Installation
 
@@ -110,6 +110,79 @@ For the CLI's inline queries, `runTestFunction` in
 `query` with admin authorization, `path: "_system/frontend/components:list"`
 and `args: [{}]`. Match the component's mount path to its ID in the result.
 Check `status` even on HTTP 200.
+
+## CLI and dashboard APIs
+
+Convex publishes separate specifications for the [CLI](https://github.com/convex/convex-backend/tree/main/npm-packages/convex)
+and [dashboard](https://github.com/convex/convex-backend/tree/main/npm-packages/dashboard).
+These routes can change independently of the public platform API. The SDK
+also covers calls in Convex CLI 1.52.0 that the specifications omit, including
+preview authorization, snapshot transfers and local deployment management.
+
+| Import under `@distilled.cloud/convex` | Use | Credentials |
+| --- | --- | --- |
+| `unstable/cli` | Select, provision and authorize deployments, manage CLI accounts | Bearer token for management. Public version, sign-in and self-hosted event calls omit it. |
+| `unstable/dashboard` | Manage teams, projects, integrations and usage | Bearer token |
+| `unstable/admin` | Deployment indexes, logs, imports, exports and diagnostics | Deployment URL and key. Diagnostics only need the URL. |
+
+For an existing preview, authorize the branch by name. Use the returned
+deployment URL and key to read its indexes. Supply an HTTP client as in the
+quick start.
+
+```ts
+import { Effect, Redacted } from "effect";
+import * as Convex from "@distilled.cloud/convex";
+import * as Cli from "@distilled.cloud/convex/unstable/cli";
+import * as Admin from "@distilled.cloud/convex/unstable/admin";
+
+const previewIndexes = (token: Redacted.Redacted<string>) =>
+  Effect.gen(function* () {
+    const { url, adminKey } = yield* Cli.authorizePreview({
+      previewName: "pr-42",
+      projectSelection: {
+        kind: "teamAndProjectSlugs",
+        teamSlug: "my-team",
+        projectSlug: "my-project",
+      },
+    }).pipe(Effect.provide(Convex.fromToken(token)));
+
+    return yield* Admin.getIndexes({}).pipe(
+      Effect.provide(Convex.fromDeployment({ url, token: adminKey })),
+    );
+  });
+```
+
+`Cli.claimPreviewDeployment` can create a preview. Check the outcome before
+repeating a create request after a lost reply. Use `Convex.Retry.none` to
+disable automatic retries. Your application chooses the project and handles
+sign-in and credential storage.
+
+### Reading CLI system queries over HTTP
+
+The CLI uses subscriptions for live updates. For a single read, use the
+admin-authorized `Functions.query` example above with one argument object
+inside the `args` array. These are the system queries used by CLI 1.52.0.
+Start a page with `paginationOpts = { cursor: null, numItems: 50 }` and
+pass `continueCursor` as the next cursor until `isDone`.
+
+| Function path | Argument object |
+| --- | --- |
+| `_system/cli/convexUrl:cloudUrl` | `{}` |
+| `_system/cli/modules:paginatedApiSpec` | `{ paginationOpts }` |
+| `_system/cli/tables` | `{ paginationOpts }` |
+| `_system/cli/tableData` | `{ table, order: "desc", paginationOpts }` |
+| `_system/cli/tableSize:default` | `{ tableName }` |
+| `_system/cli/queryTable` | `{ tableName }` |
+| `_system/cli/queryEnvironmentVariables` | `{}` |
+| `_system/cli/queryEnvironmentVariables:get` | `{ name }` |
+| `_system/cli/queryImport:list` | `{}` |
+| `_system/cli/queryImport` | `{ importId }` |
+| `_system/cli/exports:getLatest` | `{}` |
+| `_system/frontend/components:list` | `{}` |
+| `_system/frontend/getSchemas` | `{}` |
+
+Treat query results as sensitive, especially environment variables. The
+generic function response cannot tell which fields contain secrets.
 
 ## Code push
 

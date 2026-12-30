@@ -2,7 +2,7 @@
 /**
  * generate — turn the Smithy models from scripts/convert.ts into an Effect SDK.
  *
- * Output: src/services/{management,deployment,functions}.ts + src/services/index.ts
+ * Output: src/services and src/unstable-services
  *
  * Patches apply in convert, so this script only compiles. Each service uses
  * its own protocol (see src/protocol.ts).
@@ -24,6 +24,9 @@ const KEY_DICTIONARY_TRAIT = "com.convex.protocols#keyDictionary";
 
 /** The protocol each service's operations run on, by Smithy namespace. */
 const PROTOCOLS: Record<string, string> = {
+  "com.convex.cli": "ConvexCliProtocol",
+  "com.convex.dashboard": "ConvexCliProtocol",
+  "com.convex.admin": "ConvexAdminProtocol",
   "com.convex.api": "ConvexProtocol",
   "com.convex.deployment": "ConvexDeploymentProtocol",
   "com.convex.functions": "ConvexFunctionsProtocol",
@@ -143,6 +146,12 @@ const makeSpec = (protocol: string): SdkSpec => ({
     commonErrorClasses: [],
     serviceErrors: "ConvexServiceErrors",
     protocol,
+    noAuth:
+      protocol === "ConvexCliProtocol"
+        ? { protocol: "ConvexPublicCliProtocol", contextType: "PublicCliContext" }
+        : protocol === "ConvexAdminProtocol"
+          ? { protocol: "ConvexDiagnosticProtocol", contextType: "DiagnosticContext" }
+          : undefined,
     retry: "Retry.Retry",
   },
 

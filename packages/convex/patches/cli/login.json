@@ -1,0 +1,114 @@
+{
+  "description": "Convex CLI 1.52.0 src/cli/lib/login.ts performPasswordAuthentication uses the Convex-hosted WorkOS endpoint on apiauth.convex.dev for an explicit password grant. It sends snake_case JSON without a bearer header and reads access_token. The default interactive device flow uses OpenID Connect separately.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PasswordGrant",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PASSWORD": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "password"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthenticateWithPasswordRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "com.convex.cli#PasswordGrant",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "email": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "password": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthenticateWithPasswordResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthenticateWithPassword",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#AuthenticateWithPasswordRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#AuthenticateWithPasswordResponse"
+        },
+        "traits": {
+          "smithy.api#unstable": {},
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/user_management/authenticate",
+            "server": "apiauth.convex.dev",
+            "code": 200
+          },
+          "smithy.api#documentation": "The CLI password grant for callers with their own WorkOS client secret. No management credential is forwarded."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#AuthenticateWithPassword"
+      }
+    }
+  ]
+}

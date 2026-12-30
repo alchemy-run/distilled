@@ -4,15 +4,16 @@
  * The `Credentials` service holds an *effect* that resolves the current
  * credentials, so the protocol picks up rotations per request.
  *
- * Convex speaks from two places. The Management API lives at
+ * The Management API lives at
  * `https://api.convex.dev/v1`. The Deployment API and the public HTTP API
  * live on each deployment's own URL, so the deployment is part of the client
  * configuration, not of any operation input: set `deploymentUrl` to call the
- * `deployment` and `functions` services.
+ * `deployment`, `functions` and `unstable/admin` services.
+ * CLI and dashboard management use the management host without /v1.
  *
  * `token` is a team access token for the Management API, and a team access
  * token, deploy key or self-hosted admin key for the Deployment API. The
- * public API takes no token.
+ * functions service takes authorization explicitly per request.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
@@ -64,13 +65,13 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   ),
 );
 
-/** Credentials for the Management API from a team access token. */
+/** Bearer credentials for management, CLI and dashboard operations. */
 export const fromToken = (token: Redacted.Redacted<string>) =>
   Layer.succeed(Credentials, Effect.succeed({ token, apiBaseUrl: DEFAULT_API_BASE_URL }));
 
 /**
- * Credentials for one deployment's `deployment` and `functions` services. The
- * public API needs only `url`.
+ * Credentials for one deployment. Anonymous queries and network diagnostics
+ * need only the URL.
  */
 export const fromDeployment = (input: {
   readonly url: string;

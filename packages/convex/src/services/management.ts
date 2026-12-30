@@ -512,6 +512,7 @@ export interface CreatePersonalAccessTokenRequest {
   name: string;
   /** Timestamp in milliseconds when this personal access token will expire. Must be at least 30 minutes in the future. */
   expiresAt?: number | null | undefined;
+  anonymousId?: Redacted.Redacted<string> | undefined;
 }
 export interface CreatePersonalAccessTokenResponse {
   /** The generated personal access token. */
@@ -3020,6 +3021,7 @@ function __c9(j: number): any {
         S.Struct({
           name: S.String,
           expiresAt: S.optional(S.NullOr(S.Number)),
+          anonymousId: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/create_personal_access_token", code: 200 })),
       ).annotate({ identifier: "CreatePersonalAccessTokenRequest" });
     case 1:

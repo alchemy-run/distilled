@@ -2,8 +2,7 @@
 /**
  * convert — turn Convex's OpenAPI specs into Smithy JSON models.
  *
- * Input:  specs/spec-mirror-convex/specs/{management,deployment,public-deployment}-openapi.json
- * Output: .generated-specs/{management,deployment,functions}.json
+ * Uses the platform, CLI and dashboard documents in the Convex mirror.
  *
  * Each document becomes one service, because each API has its own base URL and
  * auth scheme (see src/protocol.ts). Patches live in `patches/<model>/` and
@@ -25,9 +24,24 @@ import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 const isBeta = (op: Record<string, any>): boolean =>
   Array.isArray(op.tags) && op.tags.includes("beta");
 
+// The CLI and dashboard use separate API roots. Keep their routes out of the stable API.
+const internal = (name: string, file: string, serviceName: string, prefix: string) => ({
+  name,
+  specPath: `specs/spec-mirror-convex/specs/${file}-openapi.json`,
+  options: { namespace: "com.convex." + name, serviceName, unstableOperation: () => true },
+  preprocess(spec: { paths: Record<string, unknown> }) {
+    spec.paths = Object.fromEntries(
+      Object.entries(spec.paths).map(([path, item]) => [prefix + path, item]),
+    );
+  },
+});
+
 await runOpenApiConvert({
   root: `${import.meta.dirname}/..`,
   specs: [
+    internal("cli", "cli-management", "ConvexCli", "/api"),
+    internal("dashboard", "dashboard-management", "ConvexDashboard", "/api/dashboard"),
+    internal("admin", "dashboard-deployment", "ConvexAdmin", "/api"),
     {
       name: "management",
       specPath: "specs/spec-mirror-convex/specs/management-openapi.json",

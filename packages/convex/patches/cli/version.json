@@ -1,0 +1,360 @@
+{
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/versionApi.ts defines public calls to version.convex.dev with client metadata. lib/localDeployment/download.ts queries the backend version on the same host. None use management credentials. GET https://version.convex.dev/v1/version also returned cursorRulesHash alongside guidelinesHash.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetCliVersionRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "convexClient": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpHeader": "Convex-Client"
+            }
+          },
+          "interactive": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpHeader": "Convex-Interactive"
+            }
+          },
+          "agentMode": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Convex-Agent-Mode"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetCliVersionResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "guidelinesHash": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "agentSkillsSha": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "disableSkillsCli": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "disableSkillsCliMessage": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "cursorRulesHash": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetCliVersion",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetCliVersionRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetCliVersionResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v1/version",
+            "code": 200,
+            "server": "version.convex.dev"
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Check CLI release metadata at version.convex.dev.",
+          "smithy.api#auth": []
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetCliVersion"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#SkillStatusKind",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ACTIVE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "active"
+            }
+          },
+          "DELETED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "deleted"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#SkillStatus",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.convex.cli#SkillStatusKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deletedAt": {
+            "target": "smithy.api#Double",
+            "traits": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#SkillEntry",
+      "value": {
+        "type": "structure",
+        "members": {
+          "skillName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "status": {
+            "target": "com.convex.cli#SkillStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "hash": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "lastSeenRepoSha": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "lastSeenAt": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#SkillCatalog",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.cli#SkillEntry"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetAgentSkillsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "convexClient": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpHeader": "Convex-Client"
+            }
+          },
+          "interactive": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpHeader": "Convex-Interactive"
+            }
+          },
+          "agentMode": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Convex-Agent-Mode"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetAgentSkillsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "latestRepoSha": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "skills": {
+            "target": "com.convex.cli#SkillCatalog",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetAgentSkills",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetAgentSkillsRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetAgentSkillsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v1/agent_skills",
+            "code": 200,
+            "server": "version.convex.dev"
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Read the CLI skill catalog from version.convex.dev.",
+          "smithy.api#auth": []
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetAgentSkills"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetLocalBackendVersionRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "convexClient": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpHeader": "Convex-Client"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetLocalBackendVersionResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetLocalBackendVersion",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetLocalBackendVersionRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetLocalBackendVersionResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v1/local_backend_version",
+            "code": 200,
+            "server": "version.convex.dev"
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Check the local backend version at version.convex.dev.",
+          "smithy.api#auth": []
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetLocalBackendVersion"
+      }
+    }
+  ]
+}
