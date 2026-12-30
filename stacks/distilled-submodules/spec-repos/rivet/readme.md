@@ -3,7 +3,7 @@
 A git mirror of the [Rivet](https://github.com/rivet-dev/rivet) engine's OpenAPI spec, reduced to exactly the file the
 [`@distilled.cloud/rivet`](https://github.com/alchemy-run/distilled) generator reads:
 
-- `specs/openapi.json` — `engine/artifacts/openapi.json` at the `v3.0.0-preview.4` tag
+- `specs/openapi.json` — `engine/artifacts/openapi.json` at the highest stable release tag
 
 Nothing else from `rivet-dev/rivet` is mirrored, so this repository stays small
 enough to use as a git submodule — the upstream repository is never cloned.
