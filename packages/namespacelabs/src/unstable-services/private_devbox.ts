@@ -198,9 +198,19 @@ export interface IntegrationsClaudeIntegration {
   integrationId?: string | undefined;
   claudeSessionId?: string | undefined;
 }
+export type IntegrationsCursorIntegrationIdentitySocketMode =
+  | "IDENTITY_SOCKET_UNSPECIFIED"
+  | "IDENTITY_SOCKET_DISABLED"
+  | "IDENTITY_SOCKET_ENABLED"
+  | (string & {});
+export interface IntegrationsCursorIntegration {
+  /** Only explicit opt-in lets processes running as the worker user request Cursor OIDC tokens. */
+  identitySocket?: IntegrationsCursorIntegrationIdentitySocketMode | undefined;
+}
 export interface Integrations {
   tailscale?: IntegrationsTailscaleIntegration | undefined;
   claude?: IntegrationsClaudeIntegration | undefined;
+  cursor?: IntegrationsCursorIntegration | undefined;
 }
 export interface EphemeralSpec {
   /** How long a stopped instance is retained before it is eligible for expiry. Overrides the devbox app policy default: unset inherit the app policy default < 0 never expire (cleanup disabled) = 0 expire as soon as it is stopped > 0 expire after being stopped for at least this long Expiry is not immediate once the duration has elapsed. */
@@ -297,6 +307,7 @@ export interface ActivateRequestExperimentalCursorWorker {
   workerId?: string | undefined;
   poolName?: string | undefined;
   requestId?: string | undefined;
+  repositories?: StringList | undefined;
 }
 export interface ActivateRequestExperimentalClaudeAgent {}
 export interface ActivateRequestExperimental {
@@ -596,8 +607,13 @@ export interface DevboxTemplateSpecExperimentalDevinOutpostSpec {
   endpoint?: string | undefined;
   outpostId?: string | undefined;
 }
+export type DevboxTemplateSpecExperimentalCursorWorkerSpecPoolMode =
+  | "ANY_REPOSITORY"
+  | "BLUEPRINT_REPOSITORY"
+  | (string & {});
 export interface DevboxTemplateSpecExperimentalCursorWorkerSpec {
   poolName?: string | undefined;
+  poolMode?: DevboxTemplateSpecExperimentalCursorWorkerSpecPoolMode | undefined;
 }
 export interface DevboxTemplateSpecExperimentalClaudeEnvironmentSpec {
   environmentId?: string | undefined;
@@ -2637,19 +2653,19 @@ function __c0(j: number): any {
           busyEnsureMinimumDuration: S.optional(S.String),
           accessMode: S.optional(S.String),
           sessions: S.optional(__S(897, __c56, 1)),
-          integrations: S.optional(__S(920, __c57, 8)),
+          integrations: S.optional(__S(921, __c57, 9)),
           documentedPurpose: S.optional(S.String),
           ephemeral: S.optional(__S(928, __c58, 0)),
           privileged: S.optional(S.Boolean),
           environment: S.optional(__S(899, __c56, 3)),
-          networkPolicy: S.optional(__S(923, __c57, 11)),
+          networkPolicy: S.optional(__S(924, __c57, 12)),
           ports: S.optional(__S(866, __c54, 2)),
           labels: S.optional(__S(913, __c57, 1)),
           initScript: S.optional(S.String),
           instanceEventCallback: S.optional(__S(851, __c53, 3)),
           persistenceMode: S.optional(S.String),
           services: S.optional(__S(870, __c54, 6)),
-          workloadToken: S.optional(__S(924, __c57, 12)),
+          workloadToken: S.optional(__S(925, __c57, 13)),
           activate: S.optional(S.Boolean),
           activateExperimental: S.optional(__S(946, __c59, 2)),
         }).pipe(
@@ -2717,6 +2733,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           poolName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          poolMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("ANY_REPOSITORY")),
         }),
       ).annotate({ identifier: "DevboxTemplateSpecExperimentalCursorWorkerSpec" });
     case 4:
@@ -2744,8 +2761,8 @@ function __c3(j: number): any {
           versionControl: S.optional(__S(917, __c57, 5)),
           environment: S.optional(__S(899, __c56, 3)).pipe(S.withDecodingDefaultKey([])),
           busyEnsureMinimumDuration: S.optional(S.String),
-          integrations: S.optional(__S(920, __c57, 8)),
-          networkPolicy: S.optional(__S(923, __c57, 11)),
+          integrations: S.optional(__S(921, __c57, 9)),
+          networkPolicy: S.optional(__S(924, __c57, 12)),
           volumeSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
             S.withDecodingDefaultKey("0"),
           ),
@@ -2764,7 +2781,7 @@ function __c3(j: number): any {
           ),
           services: S.optional(__S(870, __c54, 6)).pipe(S.withDecodingDefaultKey([])),
           privileged: S.optional(S.Boolean),
-          workloadToken: S.optional(__S(924, __c57, 12)),
+          workloadToken: S.optional(__S(925, __c57, 13)),
         }),
       ).annotate({ identifier: "DevboxTemplateSpec" });
     case 7:
@@ -3215,13 +3232,13 @@ function __c28(j: number): any {
           accessMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("ACCESS_MODE_UNSPECIFIED"),
           ),
-          integrations: S.optional(__S(920, __c57, 8)),
+          integrations: S.optional(__S(921, __c57, 9)),
           enabledFeatures: S.optional(__S(880, __c55, 0)).pipe(S.withDecodingDefaultKey([])),
           volumeSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
             S.withDecodingDefaultKey("0"),
           ),
-          networkPolicy: S.optional(__S(923, __c57, 11)),
-          workloadToken: S.optional(__S(924, __c57, 12)),
+          networkPolicy: S.optional(__S(924, __c57, 12)),
+          workloadToken: S.optional(__S(925, __c57, 13)),
         }),
       ).annotate({ identifier: "DevboxDefaults" });
   }
@@ -3719,10 +3736,10 @@ function __c47(j: number): any {
           name: S.optional(S.String),
           instanceShape: S.optional(__S(914, __c57, 2)),
           busyEnsureMinimumDuration: S.optional(S.String),
-          integrations: S.optional(__S(920, __c57, 8)),
+          integrations: S.optional(__S(921, __c57, 9)),
           volumeSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           privileged: S.optional(S.Boolean),
-          networkPolicy: S.optional(__S(923, __c57, 11)),
+          networkPolicy: S.optional(__S(924, __c57, 12)),
           httpAccessMode: S.optional(__S(994, __c62, 2)),
         }).pipe(
           T.Http({
@@ -3840,19 +3857,19 @@ function __c52(j: number): any {
           busyEnsureMinimumDuration: S.optional(S.String),
           accessMode: S.optional(S.String),
           sessions: S.optional(__S(897, __c56, 1)),
-          integrations: S.optional(__S(920, __c57, 8)),
+          integrations: S.optional(__S(921, __c57, 9)),
           documentedPurpose: S.optional(S.String),
           ephemeral: S.optional(__S(928, __c58, 0)),
           privileged: S.optional(S.Boolean),
           environment: S.optional(__S(899, __c56, 3)),
-          networkPolicy: S.optional(__S(923, __c57, 11)),
+          networkPolicy: S.optional(__S(924, __c57, 12)),
           ports: S.optional(__S(866, __c54, 2)),
           labels: S.optional(__S(913, __c57, 1)),
           initScript: S.optional(S.String),
           instanceEventCallback: S.optional(__S(851, __c53, 3)),
           persistenceMode: S.optional(S.String),
           services: S.optional(__S(870, __c54, 6)),
-          workloadToken: S.optional(__S(924, __c57, 12)),
+          workloadToken: S.optional(__S(925, __c57, 13)),
           activate: S.optional(S.Boolean),
           activateExperimental: S.optional(__S(946, __c59, 2)),
         }),
@@ -4045,31 +4062,40 @@ function __c57(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          identitySocket: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("IDENTITY_SOCKET_UNSPECIFIED"),
+          ),
+        }),
+      ).annotate({ identifier: "IntegrationsCursorIntegration" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           tailscale: S.optional(__S(918, __c57, 6)),
           claude: S.optional(__S(919, __c57, 7)),
+          cursor: S.optional(__S(920, __c57, 8)),
         }),
       ).annotate({ identifier: "Integrations" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           allowed: S.optional(__S(880, __c55, 0)).pipe(S.withDecodingDefaultKey([])),
           advisory: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "NetworkPolicySpecEgressDomains" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           tag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "NetworkPolicySpecEgressPolicy" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          egressDomains: S.optional(__S(921, __c57, 9)),
-          egressPolicy: S.optional(__S(922, __c57, 10)),
+          egressDomains: S.optional(__S(922, __c57, 10)),
+          egressPolicy: S.optional(__S(923, __c57, 11)),
         }),
       ).annotate({ identifier: "NetworkPolicySpec" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           accessLevel: S.optional(S.String).pipe(
@@ -4107,6 +4133,7 @@ function __c59(j: number): any {
           workerId: S.optional(S.String),
           poolName: S.optional(S.String),
           requestId: S.optional(S.String),
+          repositories: S.optional(__S(880, __c55, 0)),
         }),
       ).annotate({ identifier: "ActivateRequestExperimentalCursorWorker" });
     case 2:
@@ -4272,14 +4299,14 @@ function __c62(j: number): any {
           accessMode: S.String.pipe(S.withDecodingDefaultKey("ACCESS_MODE_UNSPECIFIED")),
           httpAccessMode: S.optional(__S(994, __c62, 2)),
           permanentSessions: __S(897, __c56, 1).pipe(S.withDecodingDefaultKey([])),
-          integrations: S.optional(__S(920, __c57, 8)),
+          integrations: S.optional(__S(921, __c57, 9)),
           documentedPurpose: S.String.pipe(S.withDecodingDefaultKey("")),
           ephemeral: S.optional(__S(928, __c58, 0)),
           poolLease: S.optional(__S(995, __c62, 3)),
-          networkPolicy: S.optional(__S(923, __c57, 11)),
+          networkPolicy: S.optional(__S(924, __c57, 12)),
           labels: __S(913, __c57, 1).pipe(S.withDecodingDefaultKey([])),
           versionControl: S.optional(__S(917, __c57, 5)),
-          workloadToken: S.optional(__S(924, __c57, 12)),
+          workloadToken: S.optional(__S(925, __c57, 13)),
         }),
       ).annotate({ identifier: "DevBox" });
   }
