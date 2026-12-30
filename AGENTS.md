@@ -187,6 +187,11 @@ number.
     `loadModule(() => import("./token-operation.ts"))`; #2645 moved 9 such
     calls in 7 SDKs and lists what changed for callers. A hand-built
     `POST /oauth/token` in `credentials.ts` is not accepted.
+21. **Support only the latest version.** An SDK supports the latest version
+    of its provider's API and server. Do not add version negotiation, a
+    fallback or a compatibility branch for an older one. Example: #4173 made
+    the Docker SDK ask the daemon for its API version, so that older Docker
+    releases worked, and was closed.
 
 ## Getting the repo
 
