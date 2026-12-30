@@ -171,6 +171,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "onepassword" },
   { package: "openai" },
   { package: "opencode" },
+  { package: "openrouter" },
   { package: "opensearch" },
   { package: "ovh" },
   { package: "paypal" },

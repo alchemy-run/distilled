@@ -987,6 +987,8 @@
     { "path": "./packages/keenable/tsconfig.scripts.json" },
     { "path": "./packages/openai/tsconfig.json" },
     { "path": "./packages/openai/tsconfig.scripts.json" },
+    { "path": "./packages/openrouter/tsconfig.json" },
+    { "path": "./packages/openrouter/tsconfig.scripts.json" },
     { "path": "./packages/hydradb/tsconfig.json" },
     { "path": "./packages/hydradb/tsconfig.scripts.json" },
     { "path": "./packages/tinybird/tsconfig.json" },

@@ -1,0 +1,77 @@
+{
+  "description": "The guides to buying credits answer `text/markdown`, \"Markdown document, readable without a key.\" (https://openrouter.ai/openapi.json), which the converter does not read. On 2026-12-30 `GET /api/v1/credits/purchases/setup` answered \"# Buy OpenRouter credits with MPP\".",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#GetCreditPurchasesSetupGuideResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#GetCreditPurchasesSetupGuide/output/target",
+      "value": "com.openrouter.api#GetCreditPurchasesSetupGuideResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ListCreditsPurchasesSetupResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#ListCreditsPurchasesSetup/output/target",
+      "value": "com.openrouter.api#ListCreditsPurchasesSetupResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ListCreditsPurchasesSKILLMdResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openrouter.api#ListCreditsPurchasesSKILLMd/output/target",
+      "value": "com.openrouter.api#ListCreditsPurchasesSKILLMdResponse"
+    }
+  ]
+}
