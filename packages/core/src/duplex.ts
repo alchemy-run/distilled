@@ -9,8 +9,8 @@
  *   {@link events}   the peer sends, no answer   a `Stream`
  *   {@link Ask}      the peer asks, we answer    a handler given to {@link open}
  *
- * A {@link Wire} turns messages into frames and back; {@link jsonRpc} is the
- * one for JSON-RPC 2.0. A {@link Transport} moves the frames.
+ * A {@link Wire} turns messages into frames and back: {@link jsonRpc} for
+ * JSON-RPC 2.0, {@link typedJson} for JSON objects named by their `type`. A {@link Transport} moves the frames.
  *
  * `effect/rpc` matches replies to requests and runs the handlers. It decodes
  * nothing here: it turns a value that does not match its schema into a defect,
@@ -656,6 +656,79 @@ export const jsonRpc = <E>(options: {
           onSuccess: (json) =>
             Array.isArray(json) && json.length > 0 ? json.map(decodeOne) : [decodeOne(json)],
         }),
+      );
+    },
+  };
+};
+
+//#endregion
+
+//#region Typed JSON
+
+/** A JSON message as the peer sent it. */
+export type TypedMessage = { readonly type: string } & Readonly<Record<string, any>>;
+
+export interface TypedJsonOptions<E> {
+  /** Sorts a message from the peer into a reply, an event or an ask. */
+  readonly read: (message: TypedMessage) => Effect.Effect<ReadonlyArray<IncomingMessage<E>>, E>;
+  /** Reads a binary frame. Without it, a binary frame is JSON in UTF-8. */
+  readonly readBinary?: (bytes: Uint8Array) => Effect.Effect<ReadonlyArray<IncomingMessage<E>>, E>;
+  /** What to send when it is not the message's fields and `type`: another object, or bytes. */
+  readonly write?: (message: OutgoingMessage) => object | undefined;
+  /** Requests carry their `id`. */
+  readonly ids?: boolean;
+  /** A frame that can't be read fails the waiting requests only. @default false: it ends the connection */
+  readonly surviveUnreadable?: boolean;
+  /** The failure for a frame that is not a JSON object with a `type`, or a message that is not JSON. */
+  readonly onUnreadable: (unreadable: { readonly body: unknown; readonly cause: unknown }) => E;
+}
+
+/** JSON objects named by their `type`, one in each text frame. */
+export const typedJson = <E>(options: TypedJsonOptions<E>): Wire<E> => {
+  const { onUnreadable } = options;
+  const decoder = new TextDecoder();
+  return {
+    encode: (message) =>
+      Effect.suspend((): Effect.Effect<Frame, E> => {
+        const body =
+          options.write?.(message) ??
+          (message._tag === "Answer"
+            ? undefined
+            : {
+                ...(message.payload as object | null),
+                type: message.method,
+                ...(message._tag === "Request" && options.ids === true ? { id: message.id } : {}),
+              });
+        if (body === undefined) {
+          return Effect.fail(onUnreadable({ body, cause: "this connection has no answers" }));
+        }
+        return body instanceof Uint8Array
+          ? Effect.succeed(body)
+          : Effect.try({
+              try: () => JSON.stringify(body),
+              catch: (cause) => onUnreadable({ body: undefined, cause }),
+            });
+      }),
+    decode: (frame) => {
+      if (typeof frame !== "string" && options.readBinary !== undefined) {
+        return options.readBinary(frame);
+      }
+      const text = typeof frame === "string" ? frame : decoder.decode(frame);
+      const unreadable = (cause: unknown) => {
+        const error = onUnreadable({ body: text, cause });
+        return options.surviveUnreadable === true
+          ? Effect.succeed<ReadonlyArray<IncomingMessage<E>>>([{ _tag: "Unreadable", error }])
+          : Effect.fail(error);
+      };
+      return Effect.matchEffect(
+        Effect.try({ try: () => JSON.parse(text) as unknown, catch: (cause) => cause }),
+        {
+          onFailure: unreadable,
+          onSuccess: (json) =>
+            isObject(json) && typeof json.type === "string"
+              ? options.read(json as TypedMessage)
+              : unreadable("not a JSON object with a `type`"),
+        },
       );
     },
   };

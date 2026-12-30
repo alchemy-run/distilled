@@ -39,55 +39,35 @@ import { type SignalingOpError, SignalingSession } from "./signaling-protocol.ts
 export * from "./services/signaling.ts";
 export { SignalingRequestFailed, SignalingTimeout } from "./signaling-protocol.ts";
 
-const decoder = /*@__PURE__*/ new TextDecoder();
-
 /** `onRefusal` hears why the instance is about to close the session. */
 const wire = (
   sessionId: string,
   onRefusal: (message: string) => void,
-): Duplex.Wire<SignalingOpError> => ({
-  encode: (message) =>
-    Effect.try({
-      try: () =>
-        JSON.stringify(
-          message._tag === "Answer"
-            ? { id: message.id }
-            : {
-                ...(message.payload as object | null),
-                ...(message.method === "keepAlive" ? { sessionId } : {}),
-                type: message.method,
-                ...(message._tag === "Request" ? { id: message.id } : {}),
-              },
-        ),
-      catch: (cause) => new LimrunParseError({ body: undefined, cause }),
-    }),
-  decode: (frame) => {
-    const text = typeof frame === "string" ? frame : decoder.decode(frame);
-    const unreadable = (cause: unknown) => [
-      { _tag: "Unreadable" as const, error: new LimrunParseError({ body: text, cause }) },
-    ];
-    return Effect.try({ try: () => JSON.parse(text) as unknown, catch: (cause) => cause }).pipe(
-      Effect.match({
-        onFailure: unreadable,
-        onSuccess: (json): ReadonlyArray<Duplex.IncomingMessage<SignalingOpError>> => {
-          if (typeof json !== "object" || json === null) return unreadable("not a JSON object");
-          const { id, type, error, message } = json as Readonly<Record<string, unknown>>;
-          if (typeof id === "string") {
-            return [
-              {
-                _tag: "Reply",
-                id,
-                reply: error ? { _tag: "Failure", error } : { _tag: "Success", value: json },
-              },
-            ];
-          }
-          if (type === "error" && typeof message === "string") onRefusal(message);
-          return [];
-        },
+): Duplex.Wire<SignalingOpError> =>
+  Duplex.typedJson({
+    ids: true,
+    surviveUnreadable: true,
+    onUnreadable: ({ body, cause }) => new LimrunParseError({ body, cause }),
+    write: (message) =>
+      message._tag === "Notification" && message.method === "keepAlive"
+        ? { type: "keepAlive", sessionId }
+        : undefined,
+    read: (body) =>
+      Effect.sync(() => {
+        const { id, type, error, message } = body;
+        if (typeof id === "string") {
+          return [
+            {
+              _tag: "Reply",
+              id,
+              reply: error ? { _tag: "Failure", error } : { _tag: "Success", value: body },
+            },
+          ];
+        }
+        if (type === "error" && typeof message === "string") onRefusal(message);
+        return [];
       }),
-    );
-  },
-});
+  });
 
 /**
  * A signaling session with the instance on the fiber's `InstanceConnection`.

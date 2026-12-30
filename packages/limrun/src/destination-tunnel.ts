@@ -204,55 +204,38 @@ const FRAME_TYPES: ReadonlySet<string> = /*@__PURE__*/ new Set<TunnelFrame["type
   "error",
 ]);
 
+const frame = (payload: unknown): ReadonlyArray<Duplex.IncomingMessage<DestinationTunnelError>> => [
+  { _tag: "Notification", method: "frame", payload },
+];
+
 /** Control messages are JSON text; `data` is a binary frame, after its connection's id. */
-const wire: Duplex.Wire<DestinationTunnelError> = {
-  encode: (message) => {
-    if (message._tag !== "Answer" && message.method === "data") {
-      const { connId, data } = message.payload as { connId: number; data: Uint8Array };
-      const frame = new Uint8Array(4 + data.length);
-      new DataView(frame.buffer).setUint32(0, connId, false);
-      frame.set(data, 4);
-      return Effect.succeed(frame);
-    }
-    return Effect.try({
-      try: () =>
-        JSON.stringify(
-          message._tag === "Answer"
-            ? {}
-            : { type: message.method, ...(message.payload as object | null) },
+const wire: Duplex.Wire<DestinationTunnelError> = /*@__PURE__*/ Duplex.typedJson({
+  onUnreadable: ({ body, cause }) => new LimrunParseError({ body, cause }),
+  write: (message) => {
+    if (message._tag !== "Notification" || message.method !== "data") return undefined;
+    const { connId, data } = message.payload as { connId: number; data: Uint8Array };
+    const bytes = new Uint8Array(4 + data.length);
+    new DataView(bytes.buffer).setUint32(0, connId, false);
+    bytes.set(data, 4);
+    return bytes;
+  },
+  read: (message) =>
+    FRAME_TYPES.has(message.type)
+      ? Effect.succeed(frame(message))
+      : Effect.fail(new LimrunParseError({ body: message, cause: "not a tunnel message" })),
+  readBinary: (bytes) =>
+    bytes.length <= 4
+      ? Effect.fail(
+          new LimrunParseError({ body: bytes.length, cause: "unexpected tunnel data frame" }),
+        )
+      : Effect.succeed(
+          frame({
+            type: "data",
+            connId: new DataView(bytes.buffer, bytes.byteOffset, 4).getUint32(0, false),
+            data: bytes.subarray(4),
+          }),
         ),
-      catch: (cause) => new LimrunParseError({ body: undefined, cause }),
-    });
-  },
-  decode: (data) => {
-    const frame = (payload: unknown) => [
-      { _tag: "Notification" as const, method: "frame", payload },
-    ];
-    if (typeof data !== "string") {
-      return data.length <= 4
-        ? Effect.fail(
-            new LimrunParseError({ body: data.length, cause: "unexpected tunnel data frame" }),
-          )
-        : Effect.succeed(
-            frame({
-              type: "data",
-              connId: new DataView(data.buffer, data.byteOffset, 4).getUint32(0, false),
-              data: data.subarray(4),
-            }),
-          );
-    }
-    return Effect.try({
-      try: () => JSON.parse(data) as { readonly type?: string } | null,
-      catch: (cause) => new LimrunParseError({ body: data, cause }),
-    }).pipe(
-      Effect.flatMap((message) =>
-        FRAME_TYPES.has(message?.type ?? "")
-          ? Effect.succeed(frame(message))
-          : Effect.fail(new LimrunParseError({ body: data, cause: "not a tunnel message" })),
-      ),
-    );
-  },
-};
+});
 
 const start = (
   request: DestinationTunnelRequest,

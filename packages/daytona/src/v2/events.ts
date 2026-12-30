@@ -230,7 +230,6 @@ export type ConnectSandboxEventsError =
   | ConfigError
   | TokenRequestFailed;
 
-const textDecoder = /*@__PURE__*/ new TextDecoder();
 const textEncoder = /*@__PURE__*/ new TextEncoder();
 
 const socketFailure = (error: Socket.SocketError): SandboxEventsError => {
@@ -307,67 +306,51 @@ const hasControl = (value: string): boolean => {
 /** `accept` drops a frame that is older than one already seen. */
 const wire = (accept: (frame: ServerFrame) => boolean): Duplex.Wire<SandboxEventsError> => {
   let pings = 0;
-  return {
-    encode: (message) =>
-      Effect.try({
-        try: () =>
-          JSON.stringify(
-            message._tag === "Answer"
-              ? { type: "pong" }
-              : { ...(message.payload as object | null), type: message.method },
-          ),
-        catch: (cause) =>
-          new SandboxEventsError({
+  return Duplex.typedJson({
+    onUnreadable: ({ body, cause }) =>
+      body === undefined
+        ? new SandboxEventsError({
             message: `Cannot encode a sandbox events frame: ${String(cause)}`,
             code: "INVALID_FRAME",
+          })
+        : new SandboxEventsError({
+            message: "Daytona sent a sandbox events frame that is not a JSON object with a `type`",
           }),
-      }),
-    decode: (data) =>
-      Effect.map(
-        decodeFrame(typeof data === "string" ? data : textDecoder.decode(data)),
-        (frame): ReadonlyArray<Duplex.IncomingMessage<SandboxEventsError>> => {
-          if (frame === undefined) return [];
-          if (frame.type === "ping") {
-            pings += 1;
-            return [{ _tag: "Request", id: pings, method: "ping", payload: null }];
+    write: (message) => (message._tag === "Answer" ? { type: "pong" } : undefined),
+    read: (frame) => {
+      switch (frame.type) {
+        case "ping":
+          pings += 1;
+          return Effect.succeed([
+            { _tag: "Request", id: pings, method: "ping", payload: null } as const,
+          ]);
+        case "snapshot":
+        case "event":
+          // The version rule reads these two, whatever the `ResponseValidation` mode.
+          if (typeof frame.id !== "string" || typeof frame.version !== "number") {
+            return Effect.fail(
+              new SandboxEventsError({
+                message: `Daytona sent a malformed \`${frame.type}\` frame: no \`id\` or \`version\``,
+              }),
+            );
           }
-          return accept(frame) ? [{ _tag: "Notification", method: "frame", payload: frame }] : [];
-        },
-      ),
-  };
+          break;
+        case "error":
+        case "pong":
+          break;
+        default:
+          return Effect.succeed([]);
+      }
+      return Effect.succeed(
+        accept(frame as unknown as ServerFrame)
+          ? [{ _tag: "Notification", method: "frame", payload: frame } as const]
+          : [],
+      );
+    },
+  });
 };
 
 const PONG = { onServerPing: () => Effect.void } satisfies Handlers;
-
-const FRAME_TYPES: ReadonlySet<string> = /*@__PURE__*/ new Set([
-  "snapshot",
-  "event",
-  "error",
-  "ping",
-  "pong",
-]);
-
-/** A server frame, or `undefined` for a type this SDK does not know (the protocol may add some). */
-const decodeFrame = (
-  text: string,
-): Effect.Effect<ServerFrame | { readonly type: "ping" } | undefined, SandboxEventsError> => {
-  const failure = (message: string) => new SandboxEventsError({ message });
-  const notAFrame = () =>
-    failure("Daytona sent a sandbox events frame that is not a JSON object with a `type`");
-  return Effect.try({ try: () => JSON.parse(text) as any, catch: notAFrame }).pipe(
-    Effect.flatMap((frame) => {
-      if (typeof frame?.type !== "string") return Effect.fail(notAFrame());
-      if (!FRAME_TYPES.has(frame.type)) return Effect.succeed(undefined);
-      // The version rule reads these two, whatever the `ResponseValidation` mode.
-      return (frame.type === "snapshot" || frame.type === "event") &&
-        (typeof frame.id !== "string" || typeof frame.version !== "number")
-        ? Effect.fail(
-            failure(`Daytona sent a malformed \`${frame.type}\` frame: no \`id\` or \`version\``),
-          )
-        : Effect.succeed(frame);
-    }),
-  );
-};
 
 const openSandboxEvents = (
   options: ConnectSandboxEventsOptions,

@@ -160,48 +160,43 @@ const wire = (cursor: number): Duplex.Wire<ProcessError> => {
       }),
     );
   };
-  const onMessage = (text: string): Effect.Effect<Incoming, ProcessError> => {
-    const invalid = () =>
-      new ProcessError({ message: `Invalid process event frame: ${text.slice(0, 200)}` });
-    return Effect.try({ try: () => JSON.parse(text) as any, catch: invalid }).pipe(
-      Effect.flatMap((message) => {
-        switch (typeof message?.type === "string" ? message.type : undefined) {
-          case undefined:
-            return Effect.fail(invalid());
-          case "started":
-          case "attached":
-          case "killed":
-          case "resized":
-            return Effect.succeed(answer({ _tag: "Success", value: message }));
-          case "exit":
-            return Effect.succeed(
-              frame({ ...message, cursor: Math.max(cursor, message.cursor) } as ProcessExited),
-            );
-          case "error":
-            return waiting === undefined
-              ? Effect.fail(new ProcessError({ message: message.message, error: message.error }))
-              : Effect.succeed(answer({ _tag: "Failure", error: message }));
-          default:
-            return Effect.succeed([]);
-        }
+  const onMessage = (message: Duplex.TypedMessage): Effect.Effect<Incoming, ProcessError> => {
+    switch (message.type) {
+      case "started":
+      case "attached":
+      case "killed":
+      case "resized":
+        return Effect.succeed(answer({ _tag: "Success", value: message }));
+      case "exit":
+        return Effect.succeed(
+          frame({
+            ...message,
+            cursor: Math.max(cursor, message.cursor),
+          } as unknown as ProcessExited),
+        );
+      case "error":
+        return waiting === undefined
+          ? Effect.fail(new ProcessError({ message: message.message, error: message.error }))
+          : Effect.succeed(answer({ _tag: "Failure", error: message }));
+      default:
+        return Effect.succeed([]);
+    }
+  };
+  return Duplex.typedJson({
+    onUnreadable: ({ body }) =>
+      new ProcessError({
+        message:
+          typeof body === "string"
+            ? `Invalid process event frame: ${body.slice(0, 200)}`
+            : "Process message can't be sent",
       }),
-    );
-  };
-  return {
-    encode: (message) => {
+    write: (message) => {
       if (message._tag === "Request") waiting = message.id;
-      return Effect.try({
-        try: () =>
-          JSON.stringify(
-            message._tag === "Answer"
-              ? {}
-              : { type: message.method, ...(message.payload as object | null) },
-          ),
-        catch: () => new ProcessError({ message: "Process message can't be sent" }),
-      });
+      return undefined;
     },
-    decode: (data) => (typeof data === "string" ? onMessage(data) : onOutput(data)),
-  };
+    read: onMessage,
+    readBinary: onOutput,
+  });
 };
 
 type Incoming = ReadonlyArray<Duplex.IncomingMessage<ProcessError>>;
