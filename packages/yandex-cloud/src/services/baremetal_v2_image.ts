@@ -155,6 +155,8 @@ export interface UserConfiguration {
   deviceId?: string | undefined;
   /** Type of server determined by the selected configuration. Ignored on input. */
   serverType?: ServerType | undefined;
+  /** ID of the product selected for the server order. Use the key of a configuration label of type `server_product`. Leave empty to order a general-purpose server. */
+  serverProductId?: string | undefined;
 }
 export interface ListCompatibleImagesRequest {
   /** Folder of the server being configured. Used to check configuration access. */
@@ -430,6 +432,7 @@ function __c2(j: number): any {
           mountingAvailability: S.optional(S.String),
           deviceId: S.optional(S.String),
           serverType: S.optional(S.String),
+          serverProductId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserConfiguration" });
     case 9:

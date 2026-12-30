@@ -1990,6 +1990,8 @@ export interface MongosConfigSetParameter {
   shardingTaskExecutorPoolMinSizeForConfigServers?: string | undefined;
   /** Enables redacting any message accompanying a given log event before logging. This prevents the mongod or mongos from writing potentially sensitive data stored on the database to the diagnostic log. https://mongo-db.ru/reference/configuration-options/index.html#mongodb-setting-security.redactClientLogData */
   redactClientLogData?: boolean | undefined;
+  /** The interval in milliseconds at which mongos monitors replica set members. The default is 10000. Changing this setting requires a restart. */
+  heartbeatFrequencyMs?: string | undefined;
 }
 export type MongosConfigAuditLog = MongoCfgConfigAuditLog;
 export interface MongosConfigOperationProfiling {
@@ -2275,7 +2277,7 @@ export interface CreateClusterRequest {
   securityGroupIds?: StringList | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
-  /** Maintenance window settings for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window settings for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** ID of the key to encrypt cluster disks. */
   diskEncryptionKeyId?: string | undefined;
@@ -3205,7 +3207,7 @@ export interface GetClusterResponse {
   status: ClusterStatus;
   /** Indicates current sharding status of the cluster. */
   sharded: boolean;
-  /** Maintenance window for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Planned maintenance operation to be started for the cluster within the nearest [maintenance_window]. */
   plannedOperation?: MaintenanceOperation | undefined;
@@ -3339,7 +3341,7 @@ export interface Cluster {
   status: ClusterStatus;
   /** Indicates current sharding status of the cluster. */
   sharded: boolean;
-  /** Maintenance window for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Planned maintenance operation to be started for the cluster within the nearest [maintenance_window]. */
   plannedOperation?: MaintenanceOperation | undefined;
@@ -3552,6 +3554,32 @@ export interface MoveClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export interface PromoteHostsRequest {
+  /** ID of the StoreDoc cluster. */
+  clusterId: string;
+  /** Target hosts for primary promotion. Currently exactly one host is supported. */
+  hostNames?: StringList | undefined;
+}
+export interface PromoteHostsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
@@ -3673,7 +3701,7 @@ export interface RestoreClusterRequest {
   securityGroupIds?: StringList | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
-  /** Maintenance window settings for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. Maintenance window settings for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** ID of the key to encrypt cluster disks. */
   diskEncryptionKeyId?: string | undefined;
@@ -3881,7 +3909,7 @@ export interface UpdateClusterRequest {
   configSpec?: ConfigSpec | undefined;
   /** New name for the cluster. */
   name?: string | undefined;
-  /** New maintenance window settings for the cluster. */
+  /** Deprecated. Use maintenance_windows instead. New maintenance window settings for the cluster. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** User security groups */
   securityGroupIds?: StringList | undefined;
@@ -4037,7 +4065,7 @@ export const deleteCluster: API.OperationMethod<
   DeleteClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteClusterRequest>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4055,7 +4083,7 @@ export const deleteHosts: API.OperationMethod<
   DeleteHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteHostsRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeleteHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4073,7 +4101,7 @@ export const deleteShard: API.OperationMethod<
   DeleteShardError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteShardRequest>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DeleteShardRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteShardResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4091,7 +4119,7 @@ export const enableSharding: API.OperationMethod<
   EnableShardingError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c38, 1) as any as S.Schema<EnableShardingRequest>,
+  input: __S(1249, __c39, 1) as any as S.Schema<EnableShardingRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<EnableShardingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4109,8 +4137,8 @@ export const getCluster: API.OperationMethod<
   GetClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetClusterRequest>,
-  output: __S(1318, __c41, 6) as any as S.Schema<GetClusterResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetClusterRequest>,
+  output: __S(1350, __c42, 6) as any as S.Schema<GetClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -4127,8 +4155,8 @@ export const getShard: API.OperationMethod<
   GetShardError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetShardRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<GetShardResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetShardRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<GetShardResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -4351,6 +4379,24 @@ export const moveCluster: API.OperationMethod<
   span: "MoveCluster",
 }));
 
+export type PromoteHostsError = YandexCloudOpError;
+/** Switches primary to the specified hosts. (-- api-linter: yc::1702::method-verb-prefix=disabled --) */
+export const promoteHosts: API.OperationMethod<
+  PromoteHostsRequest,
+  PromoteHostsResponse,
+  PromoteHostsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<PromoteHostsRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<PromoteHostsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PromoteHosts",
+}));
+
 export type RescheduleMaintenanceError = YandexCloudOpError;
 /** Reschedules planned maintenance operation. */
 export const rescheduleMaintenance: API.OperationMethod<
@@ -4359,7 +4405,7 @@ export const rescheduleMaintenance: API.OperationMethod<
   RescheduleMaintenanceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<RescheduleMaintenanceRequest>,
+  input: __S(512, __c16, 0) as any as S.Schema<RescheduleMaintenanceRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<RescheduleMaintenanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4377,7 +4423,7 @@ export const resetupHosts: API.OperationMethod<
   ResetupHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<ResetupHostsRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<ResetupHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<ResetupHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4395,7 +4441,7 @@ export const restartHosts: API.OperationMethod<
   RestartHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<RestartHostsRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<RestartHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<RestartHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4413,7 +4459,7 @@ export const restoreCluster: API.OperationMethod<
   RestoreClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(610, __c19, 2) as any as S.Schema<RestoreClusterRequest>,
+  input: __S(642, __c20, 2) as any as S.Schema<RestoreClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<RestoreClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4431,7 +4477,7 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<SetAccessBindingsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4449,7 +4495,7 @@ export const setBalancerStatus: API.OperationMethod<
   SetBalancerStatusError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<SetBalancerStatusRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<SetBalancerStatusRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<SetBalancerStatusResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4467,7 +4513,7 @@ export const startCluster: API.OperationMethod<
   StartClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<StartClusterRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<StartClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<StartClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4485,7 +4531,7 @@ export const stepdownHosts: API.OperationMethod<
   StepdownHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<StepdownHostsRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<StepdownHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<StepdownHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4503,7 +4549,7 @@ export const stopCluster: API.OperationMethod<
   StopClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<StopClusterRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<StopClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<StopClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4521,7 +4567,7 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(802, __c25, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  input: __S(834, __c26, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4539,7 +4585,7 @@ export const updateCluster: API.OperationMethod<
   UpdateClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateClusterRequest>,
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4557,7 +4603,7 @@ export const updateHosts: API.OperationMethod<
   UpdateHostsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(866, __c27, 2) as any as S.Schema<UpdateHostsRequest>,
+  input: __S(1122, __c35, 2) as any as S.Schema<UpdateHostsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateHostsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -4772,7 +4818,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListClustersRequest" });
     case 1:
-      return S.Array(__S(1318, __c41, 6));
+      return S.Array(__S(1350, __c42, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4934,7 +4980,7 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListShardsRequest" });
     case 1:
-      return S.Array(__S(1376, __c43, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4968,6 +5014,24 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
+          hostNames: S.optional(__S(960, __c30, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/managed-mongodb/v1/clusters/{clusterId}:promoteHosts",
+            code: 200,
+            server: "mdb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "PromoteHostsRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.String.pipe(T.Label()),
           rescheduleType: S.optional(S.String),
           delayedUntil: S.optional(S.String),
         }).pipe(
@@ -4979,24 +5043,6 @@ function __c15(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RescheduleMaintenanceRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clusterId: S.String.pipe(T.Label()),
-          hostNames: S.optional(__S(960, __c30, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/managed-mongodb/v1/clusters/{clusterId}:resetupHosts",
-            code: 200,
-            server: "mdb.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ResetupHostsRequest" });
   }
 }
 function __c17(j: number): any {
@@ -5026,6 +5072,24 @@ function __c18(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
+            uri: "/managed-mongodb/v1/clusters/{clusterId}:resetupHosts",
+            code: 200,
+            server: "mdb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ResetupHostsRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.String.pipe(T.Label()),
+          hostNames: S.optional(__S(960, __c30, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
             uri: "/managed-mongodb/v1/clusters/{clusterId}:restartHosts",
             code: 200,
             server: "mdb.api.cloud.yandex.net",
@@ -5034,7 +5098,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "RestartHostsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5061,12 +5125,12 @@ function __c19(j: number): any {
           hostSpecs: S.optional(__S(65, __c2, 1)),
           networkId: S.optional(S.String),
           folderId: S.optional(S.String),
-          recoveryTargetSpec: S.optional(__S(608, __c19, 0)),
+          recoveryTargetSpec: S.optional(__S(640, __c20, 0)),
           securityGroupIds: S.optional(__S(960, __c30, 0)),
           deletionProtection: S.optional(S.Boolean),
           maintenanceWindow: S.optional(__S(1089, __c34, 1)),
           diskEncryptionKeyId: S.optional(S.String),
-          partialRestoreSpec: S.optional(__S(609, __c19, 1)),
+          partialRestoreSpec: S.optional(__S(641, __c20, 1)),
           maintenanceWindows: S.optional(__S(1093, __c34, 5)),
         }).pipe(
           T.Http({
@@ -5079,7 +5143,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RestoreClusterRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5097,7 +5161,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SetAccessBindingsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5115,7 +5179,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SetBalancerStatusRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5132,7 +5196,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "StartClusterRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5151,7 +5215,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "StepdownHostsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5168,7 +5232,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "StopClusterRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5178,12 +5242,12 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(832, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(801, __c25, 1)),
+          accessBindingDeltas: S.optional(__S(833, __c26, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5195,7 +5259,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5220,39 +5284,6 @@ function __c26(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateClusterRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          hostName: S.optional(S.String),
-          hidden: S.optional(S.Boolean),
-          secondaryDelaySecs: S.optional(S.String),
-          priority: S.optional(S.Number),
-          assignPublicIp: S.optional(S.Boolean),
-          updateMask: S.optional(S.String),
-          tags: S.optional(__S(96, __c3, 0)),
-          votes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateHostSpec" });
-    case 1:
-      return S.Array(__S(864, __c27, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          clusterId: S.String.pipe(T.Label()),
-          updateHostSpecs: S.optional(__S(865, __c27, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/managed-mongodb/v1/clusters/{clusterId}/hosts:batchUpdate",
-            code: 200,
-            server: "mdb.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateHostsRequest" });
   }
 }
 function __c28(j: number): any {
@@ -6011,6 +6042,7 @@ function __c33(j: number): any {
           shardingTaskExecutorPoolMaxSizeForConfigServers: S.optional(S.String),
           shardingTaskExecutorPoolMinSizeForConfigServers: S.optional(S.String),
           redactClientLogData: S.optional(S.Boolean),
+          heartbeatFrequencyMs: S.optional(S.String),
         }),
       ).annotate({ identifier: "MongosConfigSetParameter" });
     case 23:
@@ -6132,6 +6164,39 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          hostName: S.optional(S.String),
+          hidden: S.optional(S.Boolean),
+          secondaryDelaySecs: S.optional(S.String),
+          priority: S.optional(S.Number),
+          assignPublicIp: S.optional(S.Boolean),
+          updateMask: S.optional(S.String),
+          tags: S.optional(__S(96, __c3, 0)),
+          votes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateHostSpec" });
+    case 1:
+      return S.Array(__S(1120, __c35, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.String.pipe(T.Label()),
+          updateHostSpecs: S.optional(__S(1121, __c35, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/managed-mongodb/v1/clusters/{clusterId}/hosts:batchUpdate",
+            code: 200,
+            server: "mdb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateHostsRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           clusterId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6144,7 +6209,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteClusterRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6162,7 +6227,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteHostsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6180,7 +6245,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteShardRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6192,10 +6257,10 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          mongocfg: S.optional(__S(1216, __c38, 0)),
-          mongos: S.optional(__S(1216, __c38, 0)),
+          mongocfg: S.optional(__S(1248, __c39, 0)),
+          mongos: S.optional(__S(1248, __c39, 0)),
           hostSpecs: S.optional(__S(65, __c2, 1)),
-          mongoinfra: S.optional(__S(1216, __c38, 0)),
+          mongoinfra: S.optional(__S(1248, __c39, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6207,7 +6272,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "EnableShardingRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6224,7 +6289,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetClusterRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6235,7 +6300,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
-      return S.Array(__S(1280, __c40, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6247,7 +6312,7 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1282, __c40, 2)),
+          config: S.optional(__S(1314, __c41, 2)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6263,7 +6328,7 @@ function __c40(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1284, __c40, 4)),
+          config: S.optional(__S(1316, __c41, 4)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6279,7 +6344,7 @@ function __c40(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1286, __c40, 6)),
+          config: S.optional(__S(1318, __c41, 6)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6287,8 +6352,8 @@ function __c40(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          configMongos: S.optional(__S(1286, __c40, 6)),
-          configMongocfg: S.optional(__S(1284, __c40, 4)),
+          configMongos: S.optional(__S(1318, __c41, 6)),
+          configMongocfg: S.optional(__S(1316, __c41, 4)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6296,10 +6361,10 @@ function __c40(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1283, __c40, 3)),
-          mongocfg: S.optional(__S(1285, __c40, 5)),
-          mongos: S.optional(__S(1287, __c40, 7)),
-          mongoinfra: S.optional(__S(1288, __c40, 8)),
+          mongod: S.optional(__S(1315, __c41, 3)),
+          mongocfg: S.optional(__S(1317, __c41, 5)),
+          mongos: S.optional(__S(1319, __c41, 7)),
+          mongoinfra: S.optional(__S(1320, __c41, 8)),
         }),
       ).annotate({ identifier: "Mongodb3_6" });
     case 10:
@@ -6313,7 +6378,7 @@ function __c40(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1290, __c40, 10)),
+          config: S.optional(__S(1322, __c41, 10)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6321,10 +6386,10 @@ function __c40(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1291, __c40, 11)),
-          mongocfg: S.optional(__S(1285, __c40, 5)),
-          mongos: S.optional(__S(1287, __c40, 7)),
-          mongoinfra: S.optional(__S(1288, __c40, 8)),
+          mongod: S.optional(__S(1323, __c41, 11)),
+          mongocfg: S.optional(__S(1317, __c41, 5)),
+          mongos: S.optional(__S(1319, __c41, 7)),
+          mongoinfra: S.optional(__S(1320, __c41, 8)),
         }),
       ).annotate({ identifier: "Mongodb4_0" });
     case 13:
@@ -6338,7 +6403,7 @@ function __c40(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1293, __c40, 13)),
+          config: S.optional(__S(1325, __c41, 13)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6354,7 +6419,7 @@ function __c40(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1295, __c40, 15)),
+          config: S.optional(__S(1327, __c41, 15)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6362,8 +6427,8 @@ function __c40(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          configMongos: S.optional(__S(1295, __c40, 15)),
-          configMongocfg: S.optional(__S(1284, __c40, 4)),
+          configMongos: S.optional(__S(1327, __c41, 15)),
+          configMongocfg: S.optional(__S(1316, __c41, 4)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6371,10 +6436,10 @@ function __c40(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1294, __c40, 14)),
-          mongocfg: S.optional(__S(1285, __c40, 5)),
-          mongos: S.optional(__S(1296, __c40, 16)),
-          mongoinfra: S.optional(__S(1297, __c40, 17)),
+          mongod: S.optional(__S(1326, __c41, 14)),
+          mongocfg: S.optional(__S(1317, __c41, 5)),
+          mongos: S.optional(__S(1328, __c41, 16)),
+          mongoinfra: S.optional(__S(1329, __c41, 17)),
         }),
       ).annotate({ identifier: "Mongodb4_2" });
     case 19:
@@ -6388,7 +6453,7 @@ function __c40(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1299, __c40, 19)),
+          config: S.optional(__S(1331, __c41, 19)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6396,10 +6461,10 @@ function __c40(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1300, __c40, 20)),
-          mongocfg: S.optional(__S(1285, __c40, 5)),
-          mongos: S.optional(__S(1296, __c40, 16)),
-          mongoinfra: S.optional(__S(1297, __c40, 17)),
+          mongod: S.optional(__S(1332, __c41, 20)),
+          mongocfg: S.optional(__S(1317, __c41, 5)),
+          mongos: S.optional(__S(1328, __c41, 16)),
+          mongoinfra: S.optional(__S(1329, __c41, 17)),
         }),
       ).annotate({ identifier: "Mongodb5_0" });
     case 22:
@@ -6413,7 +6478,7 @@ function __c40(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1302, __c40, 22)),
+          config: S.optional(__S(1334, __c41, 22)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6421,10 +6486,10 @@ function __c40(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1303, __c40, 23)),
-          mongocfg: S.optional(__S(1285, __c40, 5)),
-          mongos: S.optional(__S(1296, __c40, 16)),
-          mongoinfra: S.optional(__S(1297, __c40, 17)),
+          mongod: S.optional(__S(1335, __c41, 23)),
+          mongocfg: S.optional(__S(1317, __c41, 5)),
+          mongos: S.optional(__S(1328, __c41, 16)),
+          mongoinfra: S.optional(__S(1329, __c41, 17)),
         }),
       ).annotate({ identifier: "Mongodb4_4_enterprise" });
     case 25:
@@ -6438,7 +6503,7 @@ function __c40(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1305, __c40, 25)),
+          config: S.optional(__S(1337, __c41, 25)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6446,10 +6511,10 @@ function __c40(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1306, __c40, 26)),
-          mongocfg: S.optional(__S(1285, __c40, 5)),
-          mongos: S.optional(__S(1296, __c40, 16)),
-          mongoinfra: S.optional(__S(1297, __c40, 17)),
+          mongod: S.optional(__S(1338, __c41, 26)),
+          mongocfg: S.optional(__S(1317, __c41, 5)),
+          mongos: S.optional(__S(1328, __c41, 16)),
+          mongoinfra: S.optional(__S(1329, __c41, 17)),
         }),
       ).annotate({ identifier: "Mongodb5_0_enterprise" });
     case 28:
@@ -6463,7 +6528,7 @@ function __c40(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1308, __c40, 28)),
+          config: S.optional(__S(1340, __c41, 28)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6479,14 +6544,14 @@ function __c40(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1310, __c40, 30)),
+          config: S.optional(__S(1342, __c41, 30)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
       ).annotate({ identifier: "MongodbMongoCfg" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6499,7 +6564,7 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1312, __c41, 0)),
+          config: S.optional(__S(1344, __c42, 0)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6507,8 +6572,8 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          configMongos: S.optional(__S(1312, __c41, 0)),
-          configMongocfg: S.optional(__S(1310, __c40, 30)),
+          configMongos: S.optional(__S(1344, __c42, 0)),
+          configMongocfg: S.optional(__S(1342, __c41, 30)),
           resources: S.optional(__S(992, __c31, 0)),
           diskSizeAutoscaling: S.optional(__S(1032, __c32, 8)),
         }),
@@ -6516,10 +6581,10 @@ function __c41(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          mongod: S.optional(__S(1309, __c40, 29)),
-          mongocfg: S.optional(__S(1311, __c40, 31)),
-          mongos: S.optional(__S(1313, __c41, 1)),
-          mongoinfra: S.optional(__S(1314, __c41, 2)),
+          mongod: S.optional(__S(1341, __c41, 29)),
+          mongocfg: S.optional(__S(1343, __c41, 31)),
+          mongos: S.optional(__S(1345, __c42, 1)),
+          mongoinfra: S.optional(__S(1346, __c42, 2)),
         }),
       ).annotate({ identifier: "Mongodb" });
     case 4:
@@ -6527,26 +6592,26 @@ function __c41(j: number): any {
         S.Struct({
           version: S.String.pipe(S.withDecodingDefaultKey("")),
           featureCompatibilityVersion: S.String.pipe(S.withDecodingDefaultKey("")),
-          mongodb36: S.optional(__S(1289, __c40, 9).pipe(T.Body("mongodb_3_6"))),
-          mongodb40: S.optional(__S(1292, __c40, 12).pipe(T.Body("mongodb_4_0"))),
-          mongodb42: S.optional(__S(1298, __c40, 18).pipe(T.Body("mongodb_4_2"))),
-          mongodb44: S.optional(__S(1298, __c40, 18).pipe(T.Body("mongodb_4_4"))),
-          mongodb50: S.optional(__S(1301, __c40, 21).pipe(T.Body("mongodb_5_0"))),
-          mongodb60: S.optional(__S(1301, __c40, 21).pipe(T.Body("mongodb_6_0"))),
+          mongodb36: S.optional(__S(1321, __c41, 9).pipe(T.Body("mongodb_3_6"))),
+          mongodb40: S.optional(__S(1324, __c41, 12).pipe(T.Body("mongodb_4_0"))),
+          mongodb42: S.optional(__S(1330, __c41, 18).pipe(T.Body("mongodb_4_2"))),
+          mongodb44: S.optional(__S(1330, __c41, 18).pipe(T.Body("mongodb_4_4"))),
+          mongodb50: S.optional(__S(1333, __c41, 21).pipe(T.Body("mongodb_5_0"))),
+          mongodb60: S.optional(__S(1333, __c41, 21).pipe(T.Body("mongodb_6_0"))),
           mongodb44Enterprise: S.optional(
-            __S(1304, __c40, 24).pipe(T.Body("mongodb_4_4_enterprise")),
+            __S(1336, __c41, 24).pipe(T.Body("mongodb_4_4_enterprise")),
           ),
           mongodb50Enterprise: S.optional(
-            __S(1307, __c40, 27).pipe(T.Body("mongodb_5_0_enterprise")),
+            __S(1339, __c41, 27).pipe(T.Body("mongodb_5_0_enterprise")),
           ),
           mongodb60Enterprise: S.optional(
-            __S(1307, __c40, 27).pipe(T.Body("mongodb_6_0_enterprise")),
+            __S(1339, __c41, 27).pipe(T.Body("mongodb_6_0_enterprise")),
           ),
           backupWindowStart: S.optional(__S(1060, __c33, 4)),
           backupRetainPeriodDays: S.optional(S.String),
           performanceDiagnostics: S.optional(__S(1061, __c33, 5)),
           access: S.optional(__S(1062, __c33, 6)),
-          mongodbConfig: S.optional(__S(1315, __c41, 3)),
+          mongodbConfig: S.optional(__S(1347, __c42, 3)),
           fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           autocompactConfig: S.optional(__S(1085, __c33, 29)),
           balancerEnabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
@@ -6570,14 +6635,14 @@ function __c41(j: number): any {
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           labels: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
-          monitoring: __S(1281, __c40, 1).pipe(S.withDecodingDefaultKey([])),
-          config: S.optional(__S(1316, __c41, 4)),
+          monitoring: __S(1313, __c41, 1).pipe(S.withDecodingDefaultKey([])),
+          config: S.optional(__S(1348, __c42, 4)),
           networkId: S.String.pipe(S.withDecodingDefaultKey("")),
           health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           sharded: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(1089, __c34, 1)),
-          plannedOperation: S.optional(__S(1317, __c41, 5)),
+          plannedOperation: S.optional(__S(1349, __c42, 5)),
           securityGroupIds: __S(960, __c30, 0).pipe(S.withDecodingDefaultKey([])),
           deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           diskEncryptionKeyId: S.optional(S.String),
@@ -6587,7 +6652,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetClusterResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6605,7 +6670,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetShardRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -493,7 +493,7 @@ export interface UserSettings {
   transformNullIn?: boolean | undefined;
   /** Enables or disables the insertion of default values instead of **NULL** into columns with not nullable data type. If column type is not nullable and this setting is disabled, then inserting NULL causes an exception. If column type is nullable, then NULL values are inserted as is, regardless of this setting. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_null_as_default). */
   insertNullAsDefault?: boolean | undefined;
-  /** Specifies which JOIN algorithm to use. Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions 24.12 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_algorithm). */
+  /** Specifies which JOIN algorithm to use. Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_HASH** for versions 26.11 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions from 24.12 to 26.10, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_algorithm). */
   joinAlgorithm?: UserSettingsJoinAlgorithmList | undefined;
   /** Enables legacy ClickHouse server behaviour in **ANY INNER|LEFT JOIN** operations. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#any_join_distinct_right_table_keys). */
   anyJoinDistinctRightTableKeys?: boolean | undefined;
@@ -577,6 +577,16 @@ export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_ENABLED"
   | "DELETION_PROTECTION_MODE_INHERITED"
   | (string & {});
+/** Constraints on changes to a user setting. */
+export interface SettingConstraint {
+  /** Inclusive lower bound for a numeric setting, as a decimal string in the setting's API units. */
+  min?: string | undefined;
+  /** Inclusive upper bound for a numeric setting, as a decimal string in the setting's API units. */
+  max?: string | undefined;
+  /** Whether the user is prevented from changing this setting. */
+  readonly?: boolean | undefined;
+}
+export type SettingConstraintMap = { [key: string]: SettingConstraint | undefined };
 export interface UserSpec {
   /** User name. */
   name?: string | undefined;
@@ -596,6 +606,8 @@ export interface UserSpec {
   userConnectionManager?: UserConnectionManager | undefined;
   /** Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`. */
   deletionProtectionMode?: DeletionProtectionMode | undefined;
+  /** Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime). */
+  constraints?: SettingConstraintMap | undefined;
 }
 export interface CreateUserRequest {
   /** ID of the ClickHouse cluster to create a user in. To get the cluster ID, use a [ClusterService.List] request. */
@@ -689,6 +701,8 @@ export interface GetUserResponse {
   userConnectionManager?: UserConnectionManager | undefined;
   /** Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`. */
   deletionProtectionMode: DeletionProtectionMode;
+  /** Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime). */
+  constraints: SettingConstraintMap;
 }
 export interface GrantPermissionRequest {
   /** ID of the ClickHouse cluster the user belongs to. To get the cluster ID, use a [ClusterService.List] request. */
@@ -746,6 +760,8 @@ export interface User {
   userConnectionManager?: UserConnectionManager | undefined;
   /** Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`. */
   deletionProtectionMode: DeletionProtectionMode;
+  /** Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime). */
+  constraints: SettingConstraintMap;
 }
 export type UserList = Array<User>;
 export interface ListUsersResponse {
@@ -805,6 +821,8 @@ export interface UpdateUserRequest {
   userConnectionManager?: UserConnectionManager | undefined;
   /** Deletion protection mode. */
   deletionProtectionMode?: DeletionProtectionMode | undefined;
+  /** Constraints keyed by the REST field name in UserSettings. Including constraints in update_mask replaces all rules. An empty map clears them. */
+  constraints?: SettingConstraintMap | undefined;
 }
 export interface UpdateUserResponse {
   /** ID of the operation. */
@@ -977,6 +995,7 @@ function __c0(j: number): any {
           authMethod: S.optional(S.String),
           userConnectionManager: S.optional(__S(29, __c3, 5)),
           deletionProtectionMode: S.optional(S.String),
+          constraints: S.optional(__S(31, __c3, 7)),
         }),
       ).annotate({ identifier: "UserSpec" });
     case 1:
@@ -1295,6 +1314,16 @@ function __c3(j: number): any {
           secretFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UserConnectionManager" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          min: S.optional(S.String),
+          max: S.optional(S.String),
+          readonly: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+        }),
+      ).annotate({ identifier: "SettingConstraint" });
+    case 7:
+      return S.Record(S.String, __S(30, __c3, 6));
   }
 }
 function __c4(j: number): any {
@@ -1355,6 +1384,7 @@ function __c6(j: number): any {
           deletionProtectionMode: S.String.pipe(
             S.withDecodingDefaultKey("DELETION_PROTECTION_MODE_UNSPECIFIED"),
           ),
+          constraints: __S(31, __c3, 7).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
@@ -1441,6 +1471,7 @@ function __c10(j: number): any {
           authMethod: S.optional(S.String),
           userConnectionManager: S.optional(__S(29, __c3, 5)),
           deletionProtectionMode: S.optional(S.String),
+          constraints: S.optional(__S(31, __c3, 7)),
         }).pipe(
           T.Http({
             method: "PATCH",

@@ -59,4 +59,4 @@ Each Yandex Cloud service has its own host, such as `compute.api.cloud.yandex.ne
 
 - RPCs without a REST route (gRPC only, such as log ingestion and streaming speech recognition) and streaming RPCs.
 - RPCs whose REST route binds a nested field (`{cluster.folder_id}`), mostly in BareMetal v2.
-- Services the endpoint list has no host for: Managed Elasticsearch and SQL Server (discontinued), Load Testing, SpeechSense, Cloud Desktop, MCP Gateway, Foundation Models, OCR, TTS v3, datasets, tuning, batch inference, and the endpoint list service itself.
+- Services the endpoint list has no host for: Managed Elasticsearch and SQL Server (discontinued), Load Testing, SpeechSense, Cloud Desktop, IoT Core, MDB Proxy, Foundation Models, OCR, TTS v3, datasets, tuning, batch inference, and the endpoint list service itself.

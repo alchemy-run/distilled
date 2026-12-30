@@ -1174,6 +1174,8 @@ export interface RestoreClusterRequest {
   restoreHba?: boolean | undefined;
   /** Service account that will be used to access a Yandex Cloud resources */
   serviceAccountId?: string | undefined;
+  /** Logging configuration for the restored cluster. */
+  logging?: LoggingConfig | undefined;
   /** ID of the key to encrypt cluster disks. */
   diskEncryptionKeyId?: string | undefined;
 }
@@ -1872,7 +1874,7 @@ function __c2(j: number): any {
           masterHostGroupIds: S.optional(__S(97, __c6, 1)),
           segmentHostGroupIds: S.optional(__S(97, __c6, 1)),
           serviceAccountId: S.optional(S.String),
-          logging: S.optional(__S(94, __c5, 14)),
+          logging: S.optional(__S(73, __c4, 9)),
           diskEncryptionKeyId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1960,6 +1962,17 @@ function __c4(j: number): any {
           weeklyMaintenanceSchedule: S.optional(__S(71, __c4, 7)),
         }),
       ).annotate({ identifier: "MaintenanceWindows" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          folderId: S.optional(S.String),
+          logGroupId: S.optional(S.String),
+          commandCenterEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          greenplumEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          poolerEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+        }),
+      ).annotate({ identifier: "LoggingConfig" });
   }
 }
 function __c5(j: number): any {
@@ -2154,17 +2167,6 @@ function __c5(j: number): any {
           enable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "CloudStorage" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          folderId: S.optional(S.String),
-          logGroupId: S.optional(S.String),
-          commandCenterEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          greenplumEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          poolerEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-        }),
-      ).annotate({ identifier: "LoggingConfig" });
   }
 }
 function __c6(j: number): any {
@@ -2310,6 +2312,7 @@ function __c12(j: number): any {
           restorePxf: S.optional(S.Boolean),
           restoreHba: S.optional(S.Boolean),
           serviceAccountId: S.optional(S.String),
+          logging: S.optional(__S(73, __c4, 9)),
           diskEncryptionKeyId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2423,7 +2426,7 @@ function __c17(j: number): any {
           cloudStorage: S.optional(__S(93, __c5, 13)),
           maintenanceWindows: S.optional(__S(72, __c4, 8)),
           serviceAccountId: S.optional(S.String),
-          logging: S.optional(__S(94, __c5, 14)),
+          logging: S.optional(__S(73, __c4, 9)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2584,7 +2587,7 @@ function __c21(j: number): any {
           masterHostGroupIds: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
           segmentHostGroupIds: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
           serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
-          logging: S.optional(__S(94, __c5, 14)),
+          logging: S.optional(__S(73, __c4, 9)),
           isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindows: S.optional(__S(72, __c4, 8)),
         }),
