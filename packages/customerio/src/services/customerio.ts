@@ -420,7 +420,7 @@ export interface BatchLiveNotificationsRequestOperationsItemCase0Start {
   deep_link?: string | undefined;
   /** The device token identifying the device to start the activity on. */
   device_id?: string | undefined;
-  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 8 hours in the future--values outside the range between now and that 8-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 8 hours after it starts. */
+  /** A unix timestamp (in seconds) for when Customer.io marks the activity `expired`, up to 8 hours in the future. After that, Customer.io doesn't send any more updates or ends for the activity. The expiration doesn't change or remove anything on the person's phone. To tell an iPhone when the content is out of date, use `stale_date`. If you omit `expiration`, or send `0` or a time in the past, the activity expires 8 hours after it starts. */
   expiration?: number | undefined;
   /** The device platform. */
   platform?:
@@ -429,6 +429,8 @@ export interface BatchLiveNotificationsRequestOperationsItemCase0Start {
     | undefined;
   /** The alert shown when the activity starts. Required for iOS. */
   push_payload?: BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload | undefined;
+  /** A unix timestamp (in seconds) for when the activity's content goes out of date on an iPhone, like when a delivery should have arrived. It must be in the future, and no more than 8 hours away. At about that time, iOS tells your app's widget, and your widget [chooses what to show](/integrations/sdk/ios/live-activities/start/#stale-date). This works even if the person hasn't allowed live notifications from your app. Set it at least a few minutes ahead, because an iPhone doesn't show an activity that arrives after its `stale_date`. Android ignores this field. */
+  stale_date?: number | undefined;
 }
 export interface BatchLiveNotificationsRequestOperationsItemCase0 {
   start: BatchLiveNotificationsRequestOperationsItemCase0Start;
@@ -475,6 +477,8 @@ export interface BatchLiveNotificationsRequestOperationsItemCase1Update {
   deep_link?: string | undefined;
   /** The alert to accompany the update. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
   push_payload?: BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayload | undefined;
+  /** A unix timestamp (in seconds) for when the new content goes out of date on an iPhone, up to 8 hours in the future. At about that time, iOS tells your app's widget, and your widget [chooses what to show](/integrations/sdk/ios/live-activities/start/#stale-date). If the time has already passed, the content is out of date as soon as it arrives. An update without `stale_date` clears the earlier one, so send it with every update. Android ignores this field. */
+  stale_date?: number | undefined;
 }
 export interface BatchLiveNotificationsRequestOperationsItemCase1 {
   update: BatchLiveNotificationsRequestOperationsItemCase1Update;
@@ -13352,7 +13356,7 @@ export interface StartLiveNotificationRequest {
   deep_link?: string | undefined;
   /** The device token identifying the device to start the activity on. */
   device_id?: string | undefined;
-  /** A unix timestamp (in seconds) for when the activity should expire. Must be no more than 8 hours in the future--values outside the range between now and that 8-hour maximum are rejected with a `400`. If you omit it (or pass `0`), the activity expires 8 hours after it starts. */
+  /** A unix timestamp (in seconds) for when Customer.io marks the activity `expired`, up to 8 hours in the future. After that, Customer.io doesn't send any more updates or ends for the activity. The expiration doesn't change or remove anything on the person's phone. To tell an iPhone when the content is out of date, use `stale_date`. If you omit `expiration`, or send `0` or a time in the past, the activity expires 8 hours after it starts. */
   expiration?: number | undefined;
   /** Your own ID for the activity, a [ULID](https://github.com/ulid/spec) that you generated in the last 24 hours. Use a new one for each person and each activity. If you repeat a start with the same `instance_id`, Customer.io returns a `200` and doesn't start a second activity, even if the first start failed. If you leave out `instance_id`, Customer.io generates one. */
   instance_id?: string | undefined;
@@ -13360,6 +13364,8 @@ export interface StartLiveNotificationRequest {
   platform?: StartLiveNotificationRequestPlatform | (string & {}) | undefined;
   /** The alert shown when the activity starts. Required for iOS. */
   push_payload?: BatchLiveNotificationsRequestOperationsItemCase0StartPushPayload | undefined;
+  /** A unix timestamp (in seconds) for when the activity's content goes out of date on an iPhone, like when a delivery should have arrived. It must be in the future, and no more than 8 hours away. At about that time, iOS tells your app's widget, and your widget [chooses what to show](/integrations/sdk/ios/live-activities/start/#stale-date). This works even if the person hasn't allowed live notifications from your app. Set it at least a few minutes ahead, because an iPhone doesn't show an activity that arrives after its `stale_date`. Android ignores this field. */
+  stale_date?: number | undefined;
 }
 export interface StartLiveNotificationResponse {
   /** The activity's unique identifier (ULID), either the one you sent or the one Customer.io generated. Use it to update, end, or check the status of the activity. */
@@ -34746,6 +34752,8 @@ export interface UpdateLiveNotificationRequest {
   deep_link?: string | undefined;
   /** The alert to accompany the update. Optional whether Customer.io delivers directly through APNs or relays through Firebase Cloud Messaging (FCM). If you include an alert, provide both its `title` and `body`. */
   push_payload?: BatchLiveNotificationsRequestOperationsItemCase1UpdatePushPayload | undefined;
+  /** A unix timestamp (in seconds) for when the new content goes out of date on an iPhone, up to 8 hours in the future. At about that time, iOS tells your app's widget, and your widget [chooses what to show](/integrations/sdk/ios/live-activities/start/#stale-date). If the time has already passed, the content is out of date as soon as it arrives. An update without `stale_date` clears the earlier one, so send it with every update. Android ignores this field. */
+  stale_date?: number | undefined;
 }
 export interface UpdateLiveNotificationResponse {
   /** The activity's instance ID. */
@@ -40580,6 +40588,7 @@ function __c79(j: number): any {
           instance_id: S.optional(S.String),
           platform: S.optional(S.String),
           push_payload: S.optional(__S(2449, __c153, 1)),
+          stale_date: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/start", code: 200 })),
       ).annotate({ identifier: "StartLiveNotificationRequest" });
   }
@@ -40900,6 +40909,7 @@ function __c98(j: number): any {
           attributes: S.optional(__S(16, __c1, 0)),
           deep_link: S.optional(S.String),
           push_payload: S.optional(__S(2449, __c153, 1)),
+          stale_date: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/live_notifications/update", code: 200 })),
       ).annotate({ identifier: "UpdateLiveNotificationRequest" });
   }
