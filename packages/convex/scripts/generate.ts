@@ -10,6 +10,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import { camel, lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -24,6 +25,7 @@ const KEY_DICTIONARY_TRAIT = "com.convex.protocols#keyDictionary";
 
 /** The protocol each service's operations run on, by Smithy namespace. */
 const PROTOCOLS: Record<string, string> = {
+  "com.convex.sync": "SyncProtocol",
   "com.convex.cli": "ConvexCliProtocol",
   "com.convex.dashboard": "ConvexCliProtocol",
   "com.convex.admin": "ConvexAdminProtocol",
@@ -176,8 +178,24 @@ runGeneratorCli({
   patchesDir: false,
   unstableOutDir: "src/unstable-services",
   spec: (model) => {
+    const protocol = protocolFor(model);
+    const spec = makeSpec(protocol);
+    if (protocol === "SyncProtocol") {
+      const messages = messageEmission({
+        protocol,
+        connection: "SyncConnection",
+        commonErrorType: "SyncError",
+        from: "../sync-protocol.ts",
+        sourceNote: ".generated-specs (manual-specs/sync.messages.json)",
+      });
+      return {
+        ...spec,
+        ...messages,
+        postProcess: (code: string) => spec.postProcess!(messages.postProcess(code)),
+      };
+    }
     stampPagination((model.shapes ?? {}) as Record<string, any>);
     stampUnionKeys((model.shapes ?? {}) as Record<string, any>);
-    return makeSpec(protocolFor(model));
+    return spec;
   },
 });

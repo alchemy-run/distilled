@@ -207,6 +207,54 @@ pass `continueCursor` as the next cursor until `isDone`.
 Treat query results as sensitive, especially environment variables. The
 generic function response cannot tell which fields contain secrets.
 
+### Live queries over WebSocket
+
+Use `@distilled.cloud/convex/unstable/sync` to follow a query as its result
+changes. One `connect()` layer opens one session. This example watches a
+public query named `todos:list` and stops after two results.
+
+```ts
+import { Effect, Stream } from "effect";
+import * as Socket from "effect/socket/Socket";
+import * as Convex from "@distilled.cloud/convex";
+import * as Sync from "@distilled.cloud/convex/unstable/sync";
+
+const watch = Effect.gen(function* () {
+  yield* Sync.modifyQuerySet({
+    modifications: [{ type: "Add", queryId: 0, udfPath: "todos:list", args: [{}] }],
+  });
+
+  yield* Sync.transitions().pipe(
+    Stream.flatMap((change) => Stream.fromIterable(change.modifications)),
+    Stream.filter((result) => result.queryId === 0),
+    Stream.take(2),
+    Stream.runForEach((result) => Effect.log(result.type)),
+  );
+}).pipe(
+  Effect.provide(Sync.connect()),
+  Effect.provide(Convex.fromDeployment({ url: "https://happy-otter-123.convex.cloud" })),
+  Effect.provide(Socket.layerWebSocketConstructorGlobal),
+);
+```
+
+Use one reader for the session. Each transition groups query updates,
+failures and removals by query ID. Send `{ type: "Remove", queryId: 0 }`
+in `modifications` to stop one subscription while keeping the others.
+Arguments and results use Convex's JSON encoding. Use `mutation` and
+`action` for calls with one reply. Check `success` before using `result`.
+A mutation's reply can arrive before its changes reach the stream.
+
+The session starts anonymously, even when the deployment layer holds a token.
+Before adding a system query, call
+`yield* Sync.authenticate({ tokenType: "Admin", value: adminKey })` with a
+redacted deployment key. Use `"User"` with a redacted JWT or `"None"` to
+sign out. Authentication takes effect on the server asynchronously.
+
+The scope closes the socket. A dropped connection fails the session.
+To resume a read, open a new session, authenticate and subscribe again.
+The SDK never replays a mutation or action after a disconnect. A missing
+reply leaves its outcome unknown.
+
 ## Code push
 
 `@distilled.cloud/convex/unstable/functions` has the routes `npx convex deploy`

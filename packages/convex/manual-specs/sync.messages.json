@@ -1,0 +1,312 @@
+{
+  "description": "Convex 1.52.0, src/browser/sync/protocol.ts (ClientMessage and WireServerMessage). The session supplies Connect, version counters and request IDs, handles Ping, assembles TransitionChunk and surfaces AuthError and FatalError as failures.",
+  "schemas": {
+    "StateVersion": {
+      "type": "object",
+      "properties": {
+        "querySet": {
+          "type": "integer"
+        },
+        "identity": {
+          "type": "integer"
+        },
+        "ts": {
+          "type": "string"
+        }
+      },
+      "required": ["querySet", "identity", "ts"]
+    },
+    "AddQuery": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["Add"]
+        },
+        "queryId": {
+          "type": "integer"
+        },
+        "udfPath": {
+          "type": "string"
+        },
+        "args": {
+          "type": "array",
+          "items": {}
+        },
+        "componentPath": {
+          "type": "string"
+        },
+        "journal": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "required": ["type", "queryId", "udfPath", "args"]
+    },
+    "RemoveQuery": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["Remove"]
+        },
+        "queryId": {
+          "type": "integer"
+        }
+      },
+      "required": ["type", "queryId"]
+    },
+    "QueryUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["QueryUpdated"]
+        },
+        "queryId": {
+          "type": "integer"
+        },
+        "value": {},
+        "logLines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "journal": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "required": ["type", "queryId", "value", "logLines", "journal"]
+    },
+    "QueryFailed": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["QueryFailed"]
+        },
+        "queryId": {
+          "type": "integer"
+        },
+        "errorMessage": {
+          "type": "string"
+        },
+        "errorData": {},
+        "logLines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "journal": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "required": ["type", "queryId", "errorMessage", "logLines", "journal"]
+    },
+    "QueryRemoved": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["QueryRemoved"]
+        },
+        "queryId": {
+          "type": "integer"
+        }
+      },
+      "required": ["type", "queryId"]
+    }
+  },
+  "messages": [
+    {
+      "name": "Authenticate",
+      "type": "Authenticate",
+      "kind": "notification",
+      "description": "Set the identity for this socket. Use None to clear it. The next transition confirms the identity change.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "tokenType": {
+            "type": "string",
+            "enum": ["User", "Admin", "None"]
+          },
+          "value": {
+            "type": "string"
+          },
+          "impersonating": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": ["tokenType"]
+      }
+    },
+    {
+      "name": "ModifyQuerySet",
+      "type": "ModifyQuerySet",
+      "kind": "notification",
+      "description": "Add or remove subscriptions by numeric query ID. Read results from transitions.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "modifications": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/schemas/AddQuery"
+                },
+                {
+                  "$ref": "#/schemas/RemoveQuery"
+                }
+              ]
+            }
+          }
+        },
+        "required": ["modifications"]
+      }
+    },
+    {
+      "name": "Mutation",
+      "kind": "request",
+      "type": "Mutation",
+      "description": "Run a mutation once. Check success before using result. Function errors arrive as data.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "udfPath": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {}
+          },
+          "componentPath": {
+            "type": "string"
+          }
+        },
+        "required": ["udfPath", "args"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "result": {},
+          "logLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errorData": {},
+          "ts": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": ["success", "result", "logLines"]
+      }
+    },
+    {
+      "name": "Action",
+      "kind": "request",
+      "type": "Action",
+      "description": "Run a action once. Check success before using result. Function errors arrive as data.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "udfPath": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {}
+          },
+          "componentPath": {
+            "type": "string"
+          }
+        },
+        "required": ["udfPath", "args"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "result": {},
+          "logLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errorData": {}
+        },
+        "required": ["success", "result", "logLines"]
+      }
+    },
+    {
+      "name": "SendEvent",
+      "type": "Event",
+      "kind": "notification",
+      "description": "Send a client event without waiting for a reply.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "eventType": {
+            "type": "string"
+          },
+          "event": {}
+        },
+        "required": ["eventType", "event"]
+      }
+    },
+    {
+      "name": "Transitions",
+      "kind": "event",
+      "type": "Transition",
+      "description": "Ordered query results, removals and version changes for this connection. Use one reader per session.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "startVersion": {
+            "$ref": "#/schemas/StateVersion"
+          },
+          "endVersion": {
+            "$ref": "#/schemas/StateVersion"
+          },
+          "modifications": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/schemas/QueryUpdated"
+                },
+                {
+                  "$ref": "#/schemas/QueryFailed"
+                },
+                {
+                  "$ref": "#/schemas/QueryRemoved"
+                }
+              ]
+            }
+          },
+          "clientClockSkew": {
+            "type": "integer"
+          },
+          "serverTs": {
+            "type": "integer"
+          }
+        },
+        "required": ["startVersion", "endVersion", "modifications"]
+      }
+    }
+  ]
+}

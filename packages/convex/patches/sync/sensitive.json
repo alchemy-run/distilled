@@ -1,0 +1,10 @@
+{
+  "description": "In convex@1.52.0 src/browser/sync/protocol.ts, Authenticate carries the user's JWT or an administrator's key in value.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.sync#AuthenticateRequest/members/value/traits",
+      "value": { "smithy.api#sensitive": {} }
+    }
+  ]
+}
