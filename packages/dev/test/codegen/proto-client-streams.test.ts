@@ -133,11 +133,61 @@ describe("generator: bidirectional operations", () => {
     const { code } = generateService(only(["Unary", "Server", "Bidi"]), {
       ...spec,
       clientStreams: true,
+      operationDecl: {
+        ...spec.operationDecl!,
+        callInput: {
+          type: "MaxMessageBytesInput",
+          from: "@distilled.cloud/core/max-message-bytes",
+          member: "maxMessageBytes",
+        },
+      },
     });
-    expect(code).toMatch(/export const bidi: API\.BidiStreamingOperationMethod</);
+    expect(code).toMatch(/export const bidi: API\.BidiStreamingOperationMethod<\s*\w+,/);
     expect(code).toContain("API.makeBidiStreaming(");
-    expect(code).toMatch(/export const server: API\.StreamingOperationMethod</);
-    expect(code).toMatch(/export const unary: API\.OperationMethod</);
+    expect(code).toMatch(
+      /export const server: API\.StreamingOperationMethod<\s*\w+ & MaxMessageBytesInput,/,
+    );
+    expect(code).toMatch(/export const unary: API\.OperationMethod<\s*\w+ & MaxMessageBytesInput,/);
+  });
+
+  test("a bidirectional RPC cannot also be paginated", () => {
+    const model = (traits: Record<string, unknown>) => ({
+      smithy: "2.0",
+      shapes: {
+        "com.card#Card": {
+          type: "service",
+          version: "1",
+          operations: [{ target: "com.card#Bidi" }],
+        },
+        "com.card#Bidi": {
+          type: "operation",
+          input: { target: "com.card#Request" },
+          output: { target: "com.card#Response" },
+          traits: {
+            "smithy.api#http": { method: "POST", uri: "/card.v1.Card/Bidi" },
+            ...traits,
+          },
+        },
+        "com.card#Request": { type: "structure", members: {} },
+        "com.card#Response": {
+          type: "structure",
+          members: { items: { target: "com.card#Items" } },
+        },
+        "com.card#Items": { type: "list", member: { target: "smithy.api#String" } },
+      },
+    });
+    const pagination = { "smithy.api#paginated": { mode: "single", items: "items" } };
+    const bidi = { [CLIENT_STREAMING_TRAIT]: {}, [SERVER_STREAMING_TRAIT]: {} };
+    const options = {
+      ...spec,
+      clientStreams: true,
+      paginationProfiles: { default: { itemsFallback: "items" } },
+    };
+    expect(generateService(model(pagination), options).code).toContain("API.makePaginated(");
+    expect(generateService(model(bidi), options).code).toContain("API.makeBidiStreaming(");
+    expect(() => generateService(model({ ...pagination, ...bidi }), options)).toThrow(
+      /com\.card#Bidi.*pagination/,
+    );
   });
 
   test("a bidirectional RPC gets no retry or retryPolicy, which it never uses", () => {

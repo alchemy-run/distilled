@@ -1878,6 +1878,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             "only bidirectional streaming operations can be generated",
         );
       }
+      if (streamsRequests && paginated) {
+        throw new Error(`${ctx.op.id}: bidirectional streaming is incompatible with pagination`);
+      }
       const kind: keyof typeof OPERATION_TYPE = paginated
         ? "paginated"
         : streamsRequests
