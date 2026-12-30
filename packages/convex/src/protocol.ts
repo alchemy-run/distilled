@@ -22,7 +22,7 @@
  * JWT.
  */
 
-import { ConfigError } from "@distilled.cloud/core/errors";
+import { BadRequest, ConfigError } from "@distilled.cloud/core/errors";
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
@@ -96,8 +96,15 @@ export const ConvexProtocol = /*@__PURE__*/ restProtocol({
   ...shared,
 });
 
+// A rejected environment change can echo the value in a thrown auth.config error.
+const authConfigFailure = ({ status, code }: RestErrorInfo) =>
+  status === 400 && code === "InvalidAuthConfig"
+    ? new BadRequest({ message: "Convex rejected the auth configuration.", body: { code } })
+    : undefined;
+
 /** The Deployment API, for the `deployment` service. */
 export const ConvexDeploymentProtocol = /*@__PURE__*/ restProtocol({
+  classifyError: authConfigFailure,
   credentials: withToken,
   baseUrl: (creds) => deploymentBaseUrl(creds, "/api/v1"),
   headers: (creds) => ({ Authorization: `Convex ${Redacted.value(creds.token)}` }),
@@ -145,6 +152,7 @@ export const ConvexPublicCliProtocol = /*@__PURE__*/ restProtocol({
 
 /** Component administration, logs, and snapshots on a deployment. */
 export const ConvexAdminProtocol = /*@__PURE__*/ restProtocol({
+  classifyError: authConfigFailure,
   credentials: withToken,
   baseUrl: (creds) => deploymentBaseUrl(creds, ""),
   headers: (creds) => ({ Authorization: `Convex ${Redacted.value(creds.token)}` }),

@@ -164,6 +164,11 @@ consider creating a preview with `Cli.claimPreviewDeployment`. Use
 `Convex.Retry.none` to disable automatic retries and check the outcome
 before repeating a create request after a lost reply.
 
+`Admin.startImportUpload`, `Admin.finishImportUpload` and
+`Admin.requestZipExport` make one attempt by default. If you lose the
+reply, check the deployment before trying again. Convex may already have
+started the import or export.
+
 ### Device login and Vercel deployments
 
 The SDK exposes individual requests. The application handles browser

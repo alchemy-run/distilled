@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler.",
+  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
   "patches": [
     {
       "op": "add",
@@ -218,6 +218,11 @@
           "target": "com.convex.admin#EnvironmentVariableNameInvalid"
         }
       ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#GetIndexesRequest/members/component_id/traits/smithy.api#httpQuery",
+      "value": "componentId"
     }
   ]
 }

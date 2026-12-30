@@ -469,6 +469,7 @@ export const finishImportUpload: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FinishImportUpload",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GetIndexesError = ConvexOpError;
@@ -539,6 +540,7 @@ export const requestZipExport: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RequestZipExport",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type Shapes2Error = ConvexOpError;
@@ -574,6 +576,7 @@ export const startImportUpload: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartImportUpload",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type StreamFunctionLogsError = ConvexOpError;
@@ -750,7 +753,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          componentId: S.optional(S.String.pipe(T.Query("component_id"))),
+          componentId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/get_indexes", code: 200 })),
       ).annotate({ identifier: "GetIndexesRequest" });
     case 1:
