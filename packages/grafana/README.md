@@ -14,9 +14,10 @@ npm install @distilled.cloud/grafana effect
 import { Effect, Layer } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Grafana from "@distilled.cloud/grafana";
+import * as Legacy from "@distilled.cloud/grafana/legacy";
 
 const program = Effect.gen(function* () {
-  const result = yield* Grafana.getDataSources({});
+  const result = yield* Legacy.getDataSources({});
   return result;
 });
 
@@ -27,6 +28,10 @@ const Live = Layer.mergeAll(
 
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
+
+## The legacy `/api`
+
+`@distilled.cloud/grafana/legacy` holds Grafana's legacy `/api` routes. Grafana is moving them to versioned `/apis` groups (below), but data sources, service accounts and their tokens, users, annotations, correlations, public dashboards and the Prometheus rule import are only in `/api` today.
 
 ## Folders, dashboards, playlists and preferences
 
