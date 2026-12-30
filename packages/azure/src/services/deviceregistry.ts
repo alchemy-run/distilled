@@ -48,6 +48,7 @@ export class SchemaRegistryStorageAccessDenied
     [
       { status: 403, body: { "/error/code": "AuthorizationPermissionMismatch" } },
       { status: 403, body: { "/code": "AuthorizationPermissionMismatch" } },
+      { status: 403, body: { "/error/details/0/code": "AuthorizationPermissionMismatch" } },
     ],
   )
 {

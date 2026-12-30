@@ -28,6 +28,11 @@
               "body": {
                 "/code": "RequestConflict"
               }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "RequestConflict"
+              }
             }
           ]
         }

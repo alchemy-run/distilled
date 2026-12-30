@@ -30,6 +30,12 @@
               "body": {
                 "/error/code": "OperationInProgress"
               }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/error/details/0/code": "OperationInProgress"
+              }
             }
           ],
           "distilled.errors#categories": ["ConflictError"]

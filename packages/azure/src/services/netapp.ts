@@ -45,6 +45,7 @@ export class NetAppCreationRestricted
     [
       { status: 409, body: { "/error/code": "ResourceRestriction" } },
       { status: 409, body: { "/code": "ResourceRestriction" } },
+      { status: 409, body: { "/error/details/0/code": "ResourceRestriction" } },
     ],
   )
 {

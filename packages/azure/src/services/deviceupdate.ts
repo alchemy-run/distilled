@@ -48,6 +48,7 @@ export class DeviceUpdateOperationInProgress
     [
       { status: 400, body: { "/code": "OperationInProgress" } },
       { status: 400, body: { "/error/code": "OperationInProgress" } },
+      { status: 400, body: { "/error/details/0/code": "OperationInProgress" } },
     ],
   )
 {

@@ -30,6 +30,12 @@
               "body": {
                 "/code": "ResourceCreationValidateFailed"
               }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/error/details/0/code": "ResourceCreationValidateFailed"
+              }
             }
           ]
         }

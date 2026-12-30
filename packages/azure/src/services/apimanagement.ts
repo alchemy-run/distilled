@@ -42,7 +42,11 @@ export class ApiManagementServiceNotFound
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
-    [{ body: { "/error/code": "ServiceNotFound" } }, { body: { "/code": "ServiceNotFound" } }],
+    [
+      { body: { "/error/code": "ServiceNotFound" } },
+      { body: { "/code": "ServiceNotFound" } },
+      { body: { "/error/details/0/code": "ServiceNotFound" } },
+    ],
   )
 {
   declare readonly message: string;

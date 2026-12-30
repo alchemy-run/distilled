@@ -48,6 +48,16 @@
               "message": {
                 "includes": "Previous request in-progress"
               }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "AnotherOperationInProgress"
+              }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "RetryableError"
+              }
             }
           ]
         }

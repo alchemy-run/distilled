@@ -48,6 +48,7 @@ export class DatadogMonitorCreationValidateFailed
     [
       { status: 400, body: { "/error/code": "ResourceCreationValidateFailed" } },
       { status: 400, body: { "/code": "ResourceCreationValidateFailed" } },
+      { status: 400, body: { "/error/details/0/code": "ResourceCreationValidateFailed" } },
     ],
   )
 {

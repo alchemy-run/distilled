@@ -28,6 +28,11 @@
               "body": {
                 "/code": "ServiceNotFound"
               }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "ServiceNotFound"
+              }
             }
           ]
         }

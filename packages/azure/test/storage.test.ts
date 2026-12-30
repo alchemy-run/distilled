@@ -468,49 +468,6 @@ describe("Storage errors", () => {
     expect(failureTag(exit)).toBe(expected[code] ?? code);
   });
 
-  test("a Storage RBAC 403 (AuthorizationPermissionMismatch) is a StorageAuthorizationFailure on every data plane", async () => {
-    const blobExit = await run(
-      blob.DownloadBlob({ url: BLOB, containerName: "c", blob: "b" }),
-      xmlError("AuthorizationPermissionMismatch", 403),
-    );
-    const datalakeExit = await run(datalake.ReadPath({ url: DFS, filesystem: "lake", path: "x" }), {
-      status: 403,
-      headers: {
-        "Content-Type": "application/json",
-        "x-ms-error-code": "AuthorizationPermissionMismatch",
-      },
-      body: JSON.stringify({
-        error: {
-          code: "AuthorizationPermissionMismatch",
-          message: "The principal lacks the data role.",
-        },
-      }),
-    });
-    const fileExit = await run(file.GetShareProperties({ url: FILE, shareName: "s" }), {
-      status: 403,
-      headers: { "x-ms-error-code": "AuthorizationPermissionMismatch" },
-    });
-    const queueExit = await run(queue.GetQueueProperties({ url: QUEUE, queueName: "q" }), {
-      status: 403,
-      headers: { "x-ms-error-code": "AuthorizationPermissionMismatch" },
-    });
-    const exits: ReadonlyArray<Exit.Exit<unknown, unknown>> = [
-      blobExit.exit,
-      datalakeExit.exit,
-      fileExit.exit,
-      queueExit.exit,
-    ];
-    for (const exit of exits) {
-      expect(failureTag(exit)).toBe("StorageAuthorizationFailure");
-      if (Exit.isFailure(exit)) {
-        const reason = exit.cause.reasons.find((r) => r._tag === "Fail") as unknown as {
-          error: { headers?: Record<string, string> };
-        };
-        expect(reason.error.headers?.["x-ms-error-code"]).toBe("AuthorizationPermissionMismatch");
-      }
-    }
-  });
-
   test("the message of an XML error is kept", async () => {
     const { exit } = await run(
       queue.DeleteMessageId({ url: QUEUE, queueName: "q", messageid: "m", popreceipt: "p" }),

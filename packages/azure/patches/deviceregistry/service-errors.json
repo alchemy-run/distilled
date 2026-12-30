@@ -30,6 +30,12 @@
               "body": {
                 "/code": "AuthorizationPermissionMismatch"
               }
+            },
+            {
+              "status": 403,
+              "body": {
+                "/error/details/0/code": "AuthorizationPermissionMismatch"
+              }
             }
           ]
         }
