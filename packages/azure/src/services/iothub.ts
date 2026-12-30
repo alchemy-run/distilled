@@ -207,9 +207,9 @@ export interface SharedAccessSignatureAuthorizationRule {
   /** The name of the shared access policy. */
   keyName: string;
   /** The primary key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary key. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** The permissions assigned to the shared access policy. */
   rights: AccessRights | (string & {});
 }
@@ -3926,8 +3926,8 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           keyName: S.String,
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           rights: S.String,
         }),
       ).annotate({ identifier: "SharedAccessSignatureAuthorizationRule" });

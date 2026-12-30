@@ -805,7 +805,7 @@ export interface EdifactEnvelopeSettings {
   /** The recipient reference password value. */
   recipientReferencePasswordValue?: Redacted.Redacted<string> | undefined;
   /** The recipient reference password qualifier. */
-  recipientReferencePasswordQualifier?: Redacted.Redacted<string> | undefined;
+  recipientReferencePasswordQualifier?: string | undefined;
   /** The application reference id. */
   applicationReferenceId?: string | undefined;
   /** The processing priority code. */
@@ -8034,7 +8034,7 @@ function __c23(j: number): any {
           createGroupingSegments: S.Boolean,
           enableDefaultGroupHeaders: S.Boolean,
           recipientReferencePasswordValue: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          recipientReferencePasswordQualifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          recipientReferencePasswordQualifier: S.optional(S.String),
           applicationReferenceId: S.optional(S.String),
           processingPriorityCode: S.optional(S.String),
           interchangeControlNumberLowerBound: S.Number,

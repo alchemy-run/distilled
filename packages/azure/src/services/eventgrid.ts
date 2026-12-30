@@ -4790,9 +4790,9 @@ export interface ListDomainSharedAccessKeysRequest {
 /** Shared access keys of the Domain. */
 export interface DomainSharedAccessKeys {
   /** Shared access key1 for the domain. */
-  key1?: string | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the domain. */
-  key2?: string | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListDomainTopicByDomainRequest {
   /** Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call. */
@@ -5240,9 +5240,9 @@ export interface ListNamespaceTopicSharedAccessKeysRequest {
 /** Shared access keys of the Topic */
 export interface TopicSharedAccessKeys {
   /** Shared access key1 for the topic. */
-  key1?: string | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the topic. */
-  key2?: string | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListOperationsRequest {}
 /** Information about an operation */
@@ -5435,9 +5435,9 @@ export interface ListPartnerNamespaceSharedAccessKeysRequest {
 /** Shared access keys of the partner namespace. */
 export interface PartnerNamespaceSharedAccessKeys {
   /** Shared access key1 for the partner namespace. */
-  key1?: string | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the partner namespace. */
-  key2?: string | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListPartnerRegistrationByResourceGroupRequest {
   /** Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call. */
@@ -6927,9 +6927,9 @@ export interface RegenerateNamespaceTopicKeyRequest {
 /** Shared access keys of the Topic */
 export interface RegenerateNamespaceTopicKeyResponse {
   /** Shared access key1 for the topic. */
-  key1?: string | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the topic. */
-  key2?: string | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
   location?: string | undefined;
 }
 export interface RegeneratePartnerNamespaceKeyRequest {
@@ -6955,9 +6955,9 @@ export interface RegenerateTopicKeyRequest {
 /** Shared access keys of the Topic */
 export interface RegenerateTopicKeyResponse {
   /** Shared access key1 for the topic. */
-  key1?: string | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the topic. */
-  key2?: string | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
   location?: string | undefined;
 }
 export interface SystemTopicEventSubscriptionsCreateOrUpdateRequest {
@@ -10448,7 +10448,7 @@ export const ListNamespaceSharedAccessKeys: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListNamespaceSharedAccessKeysRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<NamespaceSharedAccessKeys>,
+  output: __S(6848, __c214, 0) as any as S.Schema<NamespaceSharedAccessKeys>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11371,7 +11371,7 @@ export const RegenerateNamespaceKey: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<RegenerateNamespaceKeyRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<RegenerateNamespaceKeyResponse>,
+  output: __S(2112, __c66, 0) as any as S.Schema<RegenerateNamespaceKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11388,8 +11388,8 @@ export const RegenerateNamespaceTopicKey: API.OperationMethod<
   RegenerateNamespaceTopicKeyError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<RegenerateNamespaceTopicKeyRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<RegenerateNamespaceTopicKeyResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<RegenerateNamespaceTopicKeyRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<RegenerateNamespaceTopicKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -11425,7 +11425,7 @@ export const RegenerateTopicKey: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<RegenerateTopicKeyRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<RegenerateTopicKeyResponse>,
+  output: __S(2112, __c66, 0) as any as S.Schema<RegenerateTopicKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12114,13 +12114,6 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListNamespaceSharedAccessKeysRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key1: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          key2: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "NamespaceSharedAccessKeys" });
   }
 }
 function __c12(j: number): any {
@@ -13392,7 +13385,11 @@ function __c65(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RegenerateNamespaceKeyRequest" });
-    case 1:
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           key1: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -13402,7 +13399,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "RegenerateNamespaceKeyResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13421,18 +13418,6 @@ function __c66(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RegenerateNamespaceTopicKeyRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key1: S.optional(S.String),
-          key2: S.optional(S.String),
-          location: S.optional(S.String.pipe(T.Header("Location"))),
-        }),
-      ).annotate({ identifier: "RegenerateNamespaceTopicKeyResponse" });
   }
 }
 function __c68(j: number): any {
@@ -17007,8 +16992,8 @@ function __c214(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key1: S.optional(S.String),
-          key2: S.optional(S.String),
+          key1: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          key2: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "DomainSharedAccessKeys" });
   }
