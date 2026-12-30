@@ -128,3 +128,49 @@ Closing stdin leaves the read side open. Closing the layer releases the
 connection, not necessarily the remote process. EOF does not imply exit
 code zero: inspect the exact exec ID; if it is still running, arrange a
 bounded inspection policy yourself.
+
+### WebSocket attachment
+
+For the Engine's WebSocket attach endpoint, use the separate
+`@distilled.cloud/docker/WebSocketAttach` layer. It uses the generated
+request and the native Effect WebSocket constructor. Unlike `Session`,
+the WebSocket transports raw frames without stdcopy channel multiplexing
+and has no stdin half-close. `close()` closes the whole connection.
+
+```ts
+import * as Docker from "@distilled.cloud/docker";
+import * as WebSocketAttach from "@distilled.cloud/docker/WebSocketAttach";
+import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
+import * as NodeWS from "@effect/platform-node/NodeWS";
+import { Effect, Layer } from "effect";
+
+// An existing, trusted TCP endpoint, not a Unix-domain socket.
+const WebSocketLive = Layer.mergeAll(
+  Docker.fromApiKey({ apiBaseUrl: "http://127.0.0.1:2375/v1.57" }),
+  NodeHttpClient.layerNodeHttp,
+  NodeWS.layerWebSocketConstructor,
+);
+
+const read = WebSocketAttach.read().pipe(
+  Effect.provide(WebSocketAttach.attach({ id: "container-id", stdout: true, logs: true })),
+  Effect.provide(WebSocketLive),
+);
+```
+
+Read successive batches from one consumer within the same attachment
+scope; `write({ data })` sends a binary or text frame. Reads are serialized.
+After an explicit close or an observed socket failure, further writes fail
+rather than silently discarding data. A successful write does not acknowledge
+delivery by the daemon. The layer releases the socket without stopping the
+container. There is no automatic reconnect; reads retain the peer's close
+code when available and deliver any buffered prefix before failing.
+
+The WebSocket constructor controls its own routing and TLS; HTTP-client
+Unix sockets, SSH forwarding and TLS/mTLS options are not inherited.
+Use an HTTPS endpoint (converted to WSS) and a header-capable constructor
+for bearer credentials. The global Effect constructor rejects custom
+handshake headers; use it only without such credentials. The supplied
+constructor must honor headers and not follow redirects.
+The core WebSocket buffering semantics apply: prefer the pausable NodeWS
+constructor for continuous output. Non-pausable global WebSocket clients
+can buffer incoming frames without a fixed limit.

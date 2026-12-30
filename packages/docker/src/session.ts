@@ -3,10 +3,8 @@
  * upgraded HTTP connection; ordinary operations use the session it provides.
  */
 
-import * as API from "@distilled.cloud/core/api";
-import { ConfigError } from "@distilled.cloud/core/config";
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { loadModule, SdkError } from "@distilled.cloud/core/sdk-error";
+import type * as API from "@distilled.cloud/core/api";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { execute, withoutCredentials } from "@distilled.cloud/core/send";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
@@ -17,12 +15,9 @@ import * as Exit from "effect/Exit";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Headers from "effect/http/Headers";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as Url from "effect/http/Url";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
@@ -35,6 +30,7 @@ import type {
   ExecInspectRequest,
   ExecStartRequest,
 } from "./services/docker.ts";
+import { prepareSessionRequest } from "./session-request.ts";
 import * as StdCopy from "./stdcopy.ts";
 
 /** Bytes from the Engine, with the stdcopy channel or raw TTY output. */
@@ -70,17 +66,6 @@ export class Session
     }
   >()("DockerSession") {}
 
-// The encoder does not distinguish pre-send failures in its declared error
-// channel. Preserve known tags and never put unknown material in an error.
-const encodeRequest = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, input: I) =>
-  API.encodeRequest(operation, input).pipe(
-    Effect.mapError((error) => {
-      if (error instanceof InvalidInput || error instanceof ConfigError) return error;
-      if (HttpClientError.isHttpClientError(error)) return withoutCredentials(error);
-      return new SdkError({ message: "Could not encode Docker session request" });
-    }),
-  );
-
 const openUpgrade = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, input: I) =>
   Effect.gen(function* () {
     const client = yield* HttpClient.HttpClient;
@@ -88,28 +73,8 @@ const openUpgrade = <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>, inp
     const scoped = HttpClient.transformResponse(HttpClient.withScope(client), (response) =>
       Effect.provideService(response, Scope.Scope, scope),
     );
-    const request = HttpClientRequest.upgrade(yield* encodeRequest(operation, input), "tcp");
-    const url = Url.fromString(request.url);
-    if (
-      Result.isFailure(url) ||
-      (url.success.protocol !== "http:" && url.success.protocol !== "https:") ||
-      url.success.username ||
-      url.success.password
-    ) {
-      return yield* new SdkError({ message: "Invalid Docker session endpoint" });
-    }
-    // The only caller-configured header on these generated requests is the
-    // bearer token. Refuse invalid HTTP field bytes before native I/O.
-    if (/[^\t\x20-\x7e\x80-\xff]/.test(request.headers.authorization ?? "")) {
-      return yield* withoutCredentials(
-        new HttpClientError.HttpClientError({
-          reason: new HttpClientError.EncodeError({
-            request,
-            description: "Invalid Docker authorization header",
-          }),
-        }),
-      );
-    }
+    const prepared = yield* prepareSessionRequest(operation, input);
+    const request = HttpClientRequest.upgrade(prepared.request, "tcp");
     // Only these generated requests are used here. The caller supplies the
     // native client and it must not independently follow redirects or retry.
     // Keep opt-in tracing but always redact the credential headers.

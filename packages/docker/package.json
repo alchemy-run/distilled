@@ -63,6 +63,12 @@
       "worker": "./src/session.ts",
       "default": "./lib/session.js"
     },
+    "./WebSocketAttach": {
+      "types": "./lib/websocket-attach.d.ts",
+      "bun": "./src/websocket-attach.ts",
+      "worker": "./src/websocket-attach.ts",
+      "default": "./lib/websocket-attach.js"
+    },
     "./StdCopy": {
       "types": "./lib/stdcopy.d.ts",
       "bun": "./src/stdcopy.ts",
