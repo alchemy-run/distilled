@@ -3,11 +3,11 @@
  * generate -- turn the Smithy JSON model in .generated-specs into the
  * Grafana Cloud Effect SDK.
  *
- * Input:  .generated-specs/grafana-cloud.json  (written by scripts/convert.ts)
- * Output: src/services/grafana-cloud.ts  +  src/services/index.ts
+ * Input:  .generated-specs/cloud/cloud.json  (written by scripts/convert.ts)
+ * Output: src/cloud/services/cloud.ts  +  src/cloud/services/index.ts
  *
- * The RFC-6902 patches in patches/*.json apply to the Smithy model via
- * finalizeConvert in scripts/convert.ts -- never here.
+ * The RFC-6902 patches in patches/cloud/*.json apply to the Smithy model via
+ * finalizeConvert in scripts/cloud/convert.ts -- never here.
  */
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
@@ -65,7 +65,7 @@ const grafanaCloudSpec: SdkSpec = {
     },
   },
 
-  sourceNote: ".generated-specs (specs/spec-mirror-grafana-cloud/specs/openapi.json)",
+  sourceNote: ".generated-specs/cloud (specs/spec-mirror-grafana-cloud/specs/openapi.json)",
 
   operationDecl: {
     contextType: "GrafanaCloudOpContext",
@@ -88,8 +88,9 @@ const grafanaCloudSpec: SdkSpec = {
 runGeneratorCli({
   description: "Generate the Grafana Cloud Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
-  root: `${import.meta.dirname}/..`,
+  root: `${import.meta.dirname}/../..`,
+  smithyDir: ".generated-specs/cloud",
+  outDir: "src/cloud/services",
   patchesDir: false,
-  barrelExportName: (slug) => slug.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()),
   spec: () => grafanaCloudSpec,
 });
