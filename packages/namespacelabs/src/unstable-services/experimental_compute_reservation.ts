@@ -301,7 +301,7 @@ export interface AWSCredentials {
   assumeRoleArn?: string | undefined;
 }
 export interface ContainerRequestExperimentalFeaturesImagePullCredentials {
-  /** Namespace will federate with AWS to obtain an [ECR authorization token](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_GetAuthorizationToken.html). Make sure to grant the required `ecr:*` permissions to the federated IAM role. */
+  /** Unsupported. Configure ecr_token_from_aws_federation in additional_registries instead. */
   awsEcr?: AWSCredentials | undefined;
 }
 export interface ContainerRequestExperimentalFeaturesPushEphemeralDiskAsImage {
@@ -325,7 +325,7 @@ export interface ContainerRequestExperimentalFeatures {
   privileged?: boolean | undefined;
   /** Reach out to the Namespace team to learn more about this capability. */
   exportedUnixSockets?: StringMap | undefined;
-  /** Additional credentials that can be used to pull the image used to back this container. Prefer using `CreateInstanceRequest.additional_registries` to provide persistent pull credentials for the instance. */
+  /** Deprecated: use CreateInstanceRequest.additional_registries instead. */
   imagePullCredentials?: ContainerRequestExperimentalFeaturesImagePullCredentials | undefined;
   /** Store the contents of the run (and only the contents of the ephemeral disk) as a new container image. Can only push to `nscr.io`. */
   pushEphemeralDiskAsImage?:
@@ -695,7 +695,7 @@ export interface EgressPolicySpec {
   deepPacketInspection?: boolean | undefined;
   /** Rules applied in order to outbound connections. */
   rules?: EgressPolicySpecRuleList | undefined;
-  /** Tags of Namespace-managed egress rulesets appended to rules. */
+  /** Tags or aliases of Namespace-managed egress rulesets appended to rules. */
   additionalRulesets?: StringList | undefined;
   /** Deprecated. Only supported in inline egress policies during instance creation. Use `ALLOW` rules instead. */
   allowedEgressDomains?: StringList | undefined;
