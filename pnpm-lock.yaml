@@ -199,8 +199,8 @@ catalogs:
       specifier: https://pkg.alchemy.run/@alchemy.run/github/branch:main
       version: https://pkg.alchemy.run/@alchemy.run/github/branch:main
     '@effect/platform-node':
-      specifier: ~4.2.0
-      version: 4.2.0
+      specifier: ~4.2.2
+      version: 4.2.2
     '@oxc-project/types':
       specifier: ^0.164.0
       version: 0.164.0
@@ -214,8 +214,8 @@ catalogs:
       specifier: ^13.16.1
       version: 13.16.1
     effect:
-      specifier: ~4.2.0
-      version: 4.2.0
+      specifier: ~4.2.2
+      version: 4.2.2
     esbuild:
       specifier: ^0.28.2
       version: 0.28.2
@@ -287,10 +287,10 @@ importers:
     devDependencies:
       '@alchemy.run/pkg':
         specifier: 2.0.0-beta.85
-        version: 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+        version: 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -299,7 +299,7 @@ importers:
         version: 13.16.1
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
       husky:
         specifier: 'catalog:'
         version: 9.1.7
@@ -332,7 +332,7 @@ importers:
         version: link:../../packages/core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@oxc-project/types':
         specifier: 'catalog:'
@@ -423,7 +423,7 @@ importers:
         version: link:../../packages/vercel
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -442,7 +442,7 @@ importers:
         version: link:../../packages/core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
       mitata:
         specifier: 'catalog:'
         version: 1.0.34
@@ -470,7 +470,7 @@ importers:
         version: link:../../packages/stripe
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
       rolldown:
         specifier: 'catalog:'
         version: 1.6.0
@@ -492,7 +492,7 @@ importers:
     dependencies:
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@aws-sdk/client-dynamodb':
         specifier: 3.1147.0
@@ -547,7 +547,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -563,7 +563,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -579,7 +579,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -595,7 +595,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -611,7 +611,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -627,7 +627,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -643,7 +643,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -662,7 +662,7 @@ importers:
         version: link:../s3
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -678,7 +678,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -694,7 +694,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -710,7 +710,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -729,7 +729,7 @@ importers:
         version: link:../s3
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -752,7 +752,7 @@ importers:
         version: 1.0.20
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
 
   packages/axiom:
     dependencies:
@@ -761,7 +761,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -777,7 +777,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -793,7 +793,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -809,7 +809,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -825,7 +825,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -841,7 +841,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -857,7 +857,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -873,7 +873,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -892,7 +892,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -908,7 +908,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -924,7 +924,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -940,7 +940,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -956,7 +956,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -972,7 +972,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -988,7 +988,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1007,14 +1007,14 @@ importers:
         version: link:../s3
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
         version: link:../dev
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -1026,7 +1026,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1042,7 +1042,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1061,7 +1061,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1077,7 +1077,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1093,7 +1093,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1109,7 +1109,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1125,7 +1125,7 @@ importers:
         version: 26.6.5
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
       vitest:
         specifier: 'catalog:'
         version: 5.0.4(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
@@ -1137,7 +1137,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1153,7 +1153,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1169,7 +1169,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1185,7 +1185,7 @@ importers:
         version: link:../core
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       rolldown:
         specifier: 'catalog:'
         version: 1.6.0
@@ -1195,7 +1195,7 @@ importers:
         version: 26.6.5
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
       vitest:
         specifier: 'catalog:'
         version: 5.0.4(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
@@ -1207,7 +1207,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1226,7 +1226,7 @@ importers:
         version: link:../s3
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1242,7 +1242,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1258,7 +1258,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1274,7 +1274,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1290,7 +1290,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1306,7 +1306,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1325,7 +1325,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1347,7 +1347,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1363,7 +1363,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1379,7 +1379,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1398,7 +1398,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1414,7 +1414,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1430,7 +1430,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1446,7 +1446,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1462,7 +1462,7 @@ importers:
         version: link:../google
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -1475,7 +1475,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1491,7 +1491,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1513,7 +1513,7 @@ importers:
         version: link:../upload
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1529,7 +1529,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1545,7 +1545,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1561,7 +1561,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1577,7 +1577,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1593,7 +1593,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1609,7 +1609,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1625,7 +1625,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1641,7 +1641,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1657,7 +1657,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1676,7 +1676,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1692,7 +1692,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1708,7 +1708,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1724,7 +1724,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1740,7 +1740,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1759,7 +1759,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1775,7 +1775,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1791,7 +1791,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1807,7 +1807,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1826,7 +1826,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1845,7 +1845,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1861,7 +1861,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1877,7 +1877,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1893,7 +1893,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1909,7 +1909,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1925,7 +1925,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1941,7 +1941,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1960,7 +1960,7 @@ importers:
         version: link:../upload
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1979,7 +1979,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -1995,7 +1995,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2014,7 +2014,7 @@ importers:
         version: link:../microsoft
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -2027,7 +2027,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2043,7 +2043,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2059,7 +2059,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2078,7 +2078,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2094,7 +2094,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2110,7 +2110,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2129,7 +2129,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2145,7 +2145,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2164,7 +2164,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2180,7 +2180,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2196,7 +2196,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2212,7 +2212,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2231,7 +2231,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2247,7 +2247,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2266,7 +2266,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2282,7 +2282,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2298,7 +2298,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2314,7 +2314,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2330,7 +2330,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2349,7 +2349,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2368,7 +2368,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2384,7 +2384,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2400,7 +2400,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2416,7 +2416,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2435,7 +2435,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2451,7 +2451,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2467,7 +2467,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2486,7 +2486,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2502,7 +2502,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2521,7 +2521,7 @@ importers:
         version: link:../s3
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2537,7 +2537,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2553,7 +2553,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2569,7 +2569,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2585,7 +2585,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2601,7 +2601,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2617,7 +2617,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2633,7 +2633,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2649,7 +2649,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2665,7 +2665,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2681,7 +2681,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2700,7 +2700,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2716,7 +2716,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2732,7 +2732,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2754,7 +2754,7 @@ importers:
         version: link:../upload
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -2767,7 +2767,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2783,7 +2783,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2799,7 +2799,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2818,7 +2818,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2834,7 +2834,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2850,14 +2850,14 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
         version: link:../dev
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -2869,7 +2869,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2888,7 +2888,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2904,7 +2904,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2923,7 +2923,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2939,7 +2939,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2955,7 +2955,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2971,7 +2971,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -2987,7 +2987,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3003,7 +3003,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3019,7 +3019,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3035,7 +3035,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3054,7 +3054,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3070,7 +3070,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3086,7 +3086,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3102,7 +3102,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3118,7 +3118,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3134,7 +3134,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3153,7 +3153,7 @@ importers:
         version: link:../upload
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3169,7 +3169,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3188,7 +3188,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3204,7 +3204,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3220,7 +3220,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3236,7 +3236,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3252,7 +3252,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3268,7 +3268,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3287,7 +3287,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3303,7 +3303,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3319,7 +3319,7 @@ importers:
         version: 26.6.5
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
 
   packages/vanta:
     dependencies:
@@ -3328,7 +3328,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3344,7 +3344,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3360,7 +3360,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3376,7 +3376,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3392,7 +3392,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3408,7 +3408,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3424,14 +3424,14 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
         version: link:../dev
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -3443,7 +3443,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3462,7 +3462,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3481,7 +3481,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3497,7 +3497,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3513,7 +3513,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3529,7 +3529,7 @@ importers:
         version: link:../core
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/dev':
         specifier: workspace:*
@@ -3542,22 +3542,22 @@ importers:
     dependencies:
       '@alchemy.run/aws':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/aws/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@effect/sql-d1@4.2.0(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
+        version: https://pkg.alchemy.run/@alchemy.run/aws/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@effect/sql-d1@4.2.0(effect@4.2.2))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
       '@alchemy.run/cloudflare':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
       '@alchemy.run/github':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
+        version: https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       alchemy:
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+        version: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       tsrs:
         specifier: 'catalog:'
@@ -3567,23 +3567,23 @@ importers:
     dependencies:
       '@alchemy.run/cloudflare':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
       '@alchemy.run/github':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
+        version: https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       alchemy:
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+        version: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
     devDependencies:
       '@distilled.cloud/aws':
         specifier: 1.0.0-rc.18
-        version: 1.0.0-rc.18(effect@4.2.0)
+        version: 1.0.0-rc.18(effect@4.2.2)
       graphql:
         specifier: 'catalog:'
         version: 16.11.0
@@ -3601,13 +3601,13 @@ importers:
     dependencies:
       '@alchemy.run/cloudflare':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
       '@alchemy.run/github':
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
+        version: https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
+        version: 4.2.2(effect@4.2.2)(redis@6.2.1)
       '@solidjs/meta':
         specifier: 0.29.4
         version: 0.29.4(solid-js@1.9.17)
@@ -3619,10 +3619,10 @@ importers:
         version: 2.0.6(@solidjs/router@1.0.0(solid-js@1.9.17))(crossws@0.4.12(srvx@1.0.5))(ocache@0.3.0)(supports-color@8.1.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
       alchemy:
         specifier: 'catalog:'
-        version: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+        version: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
       effect:
         specifier: 'catalog:'
-        version: 4.2.0
+        version: 4.2.2
       solid-js:
         specifier: 1.9.17
         version: 1.9.17
@@ -4266,17 +4266,17 @@ packages:
     peerDependencies:
       effect: ~4.2.0
 
-  '@effect/platform-node-shared@4.2.0':
-    resolution: {integrity: sha512-jDUwIMXXv+K0cGVg/3P/rFeDNbmPZw1gMwLBXIl8YWo4tExNtE2BI6fSpiFG2ivF8vQ80ee9IZZ0D2YMoTXIEg==}
+  '@effect/platform-node-shared@4.2.2':
+    resolution: {integrity: sha512-Q61yhwkWlxfDVQnkl32talb9ZXkeE+Y9TL3l/3iOrpeaSyAz+s2m3HBKlcj9dREdtcaXc4C2IXmWpWkXw3HC5A==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.2
 
-  '@effect/platform-node@4.2.0':
-    resolution: {integrity: sha512-WkG7WrPHMqwt4qEZJ7areQD3jrCqErPsfcwpi/qqgC2aw5ylkIf5iabNxKxzVyyqkkrM6Dmp5BKwZZ+9SXQKHw==}
+  '@effect/platform-node@4.2.2':
+    resolution: {integrity: sha512-oZq3tVjlIdZrpBq7ZJs1t/HJwCXRqEWb9p3RI1rfNMiWCmiaohq2hSmXmTo3YxmvfFPfBWteCaJccdRuFJ86mQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.2
       redis: '>=5.1.0 <7.0.0'
 
   '@effect/sql-d1@4.1.5':
@@ -6230,8 +6230,8 @@ packages:
   ecdsa-sig-formatter@1.0.11:
     resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
 
-  effect@4.2.0:
-    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
   electron-to-chromium@1.5.429:
     resolution: {integrity: sha512-/1ENIE3cx4HTIx4IfPZFaOunJmsrSVTnj6coXoRVbiJUbkeTyFkJvBeWGkdgh08OhFbxYLMT1kbkwFVSarq6Ow==}
@@ -7686,31 +7686,31 @@ packages:
 
 snapshots:
 
-  '@alchemy.run/acme@2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/acme@2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/acme': 1.0.0-rc.18(effect@4.2.0)
-      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@distilled.cloud/acme': 1.0.0-rc.18(effect@4.2.2)
+      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
 
-  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/95877a211fb4d9eb75dc667ce68ccbaeded194455b1eefdf6b197a51ddbf0a60.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/95877a211fb4d9eb75dc667ce68ccbaeded194455b1eefdf6b197a51ddbf0a60.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/acme': https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz(effect@4.2.0)
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@distilled.cloud/acme': https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz(effect@4.2.2)
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
 
-  '@alchemy.run/aws@https://pkg.alchemy.run/@alchemy.run/aws/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@effect/sql-d1@4.2.0(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/aws@https://pkg.alchemy.run/@alchemy.run/aws/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@effect/sql-d1@4.2.0(effect@4.2.2))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@alchemy.run/kubernetes': https://pkg.alchemy.run/@alchemy.run/kubernetes/-/75ab8c40fb8b5e4889e613bab83fa9d0230664fcc371681592f36fc2e1d38066.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/8be1316765839a97636066992d88ed0c1f036d3e8cc635b5a52162cc4106de09.tgz(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.0)
-      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)
+      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@alchemy.run/kubernetes': https://pkg.alchemy.run/@alchemy.run/kubernetes/-/75ab8c40fb8b5e4889e613bab83fa9d0230664fcc371681592f36fc2e1d38066.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/8be1316765839a97636066992d88ed0c1f036d3e8cc635b5a52162cc4106de09.tgz(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.2))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.2)
+      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.2)
       '@types/aws-lambda': 8.10.164
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       rolldown: 1.2.16
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@effect/sql-d1'
@@ -7721,14 +7721,14 @@ snapshots:
       - mysql2
       - tedious
 
-  '@alchemy.run/cloudflare-runtime@2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare-runtime@2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.2.2))(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.2)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
       '@alchemy.run/node-utils': 2.0.0-beta.85
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261026.1)
-      '@distilled.cloud/cloudflare': 1.0.0-rc.18(effect@4.2.0)
+      '@distilled.cloud/cloudflare': 1.0.0-rc.18(effect@4.2.2)
       '@puppeteer/browsers': 3.2.6(yauzl@3.4.0)
       capnp-es: 0.0.16
-      effect: 4.2.0
+      effect: 4.2.2
       magic-string: 0.30.21
       mime: 4.1.2
       sharp: 0.35.5(@types/node@26.6.5)
@@ -7736,7 +7736,7 @@ snapshots:
       workerd: 1.20261026.1
       yauzl: 3.4.0
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
       rolldown: 1.2.13
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -7744,14 +7744,14 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ca6eedc2bffb3faa7d95f3bef39c53ce5478ea2ae469ca5e4765fd234e712d3c.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.0)(rolldown@1.2.16)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ca6eedc2bffb3faa7d95f3bef39c53ce5478ea2ae469ca5e4765fd234e712d3c.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.2))(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.2)(rolldown@1.2.16)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
-      '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/a4ee4d82b561db2122fe19b43bfd8d52251d53bb1565a57dc61eb76c41d493ad.tgz(effect@4.2.0)
+      '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/a4ee4d82b561db2122fe19b43bfd8d52251d53bb1565a57dc61eb76c41d493ad.tgz(effect@4.2.2)
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261117.1)
-      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0)
+      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.2)
       '@puppeteer/browsers': 3.2.6(yauzl@3.4.0)
       capnp-es: 0.0.17
-      effect: 4.2.0
+      effect: 4.2.2
       magic-string: 0.30.21
       mime: 4.1.2
       sharp: 0.35.5(@types/node@26.6.5)
@@ -7759,7 +7759,7 @@ snapshots:
       workerd: 1.20261117.1
       yauzl: 3.4.0
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
       rolldown: 1.2.16
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -7767,26 +7767,26 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/cloudflare@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
-      '@alchemy.run/acme': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@alchemy.run/docker': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@alchemy.run/sql': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@distilled.cloud/aws': 1.0.0-rc.18(effect@4.2.0)
-      '@distilled.cloud/aws4signer': 1.0.0-rc.18(effect@4.2.0)
-      '@distilled.cloud/cloudflare': 1.0.0-rc.18(effect@4.2.0)
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      '@distilled.cloud/iceberg': 1.0.0-rc.18(effect@4.2.0)
-      '@effect/sql-d1': 4.1.5(effect@4.2.0)
-      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@alchemy.run/acme': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.2.2))(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.2)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+      '@alchemy.run/docker': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@alchemy.run/sql': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@distilled.cloud/aws': 1.0.0-rc.18(effect@4.2.2)
+      '@distilled.cloud/aws4signer': 1.0.0-rc.18(effect@4.2.2)
+      '@distilled.cloud/cloudflare': 1.0.0-rc.18(effect@4.2.2)
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      '@distilled.cloud/iceberg': 1.0.0-rc.18(effect@4.2.2)
+      '@effect/sql-d1': 4.1.5(effect@4.2.2)
+      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       pathe: 2.0.3
       picomatch: 4.0.7
       rolldown: 1.2.13
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@effect/sql-libsql'
@@ -7798,28 +7798,28 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main(@cloudflare/workers-types@5.20261201.1)(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
-      '@alchemy.run/acme': https://pkg.alchemy.run/@alchemy.run/acme/-/95877a211fb4d9eb75dc667ce68ccbaeded194455b1eefdf6b197a51ddbf0a60.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ca6eedc2bffb3faa7d95f3bef39c53ce5478ea2ae469ca5e4765fd234e712d3c.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.0)(rolldown@1.2.16)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/8be1316765839a97636066992d88ed0c1f036d3e8cc635b5a52162cc4106de09.tgz(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
+      '@alchemy.run/acme': https://pkg.alchemy.run/@alchemy.run/acme/-/95877a211fb4d9eb75dc667ce68ccbaeded194455b1eefdf6b197a51ddbf0a60.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ca6eedc2bffb3faa7d95f3bef39c53ce5478ea2ae469ca5e4765fd234e712d3c.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.2))(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(effect@4.2.2)(rolldown@1.2.16)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/8be1316765839a97636066992d88ed0c1f036d3e8cc635b5a52162cc4106de09.tgz(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.2))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
       '@cloudflare/workers-types': 5.20261201.1
-      '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.0)
-      '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.0)
-      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0)
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      '@distilled.cloud/iceberg': https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz(effect@4.2.0)
-      '@effect/sql-d1': 4.2.0(effect@4.2.0)
-      '@effect/sql-sqlite-do': 4.2.1(effect@4.2.0)
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.2)
+      '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.2)
+      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.2)
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      '@distilled.cloud/iceberg': https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz(effect@4.2.2)
+      '@effect/sql-d1': 4.2.0(effect@4.2.2)
+      '@effect/sql-sqlite-do': 4.2.1(effect@4.2.2)
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       pathe: 2.0.3
       picomatch: 4.0.7
       rolldown: 1.2.16
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@effect/sql-libsql'
@@ -7833,31 +7833,31 @@ snapshots:
       - tedious
       - typescript
 
-  '@alchemy.run/docker@2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/docker@2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       rolldown: 1.2.13
 
-  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       rolldown: 1.2.16
 
-  '@alchemy.run/github@https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/github@https://pkg.alchemy.run/@alchemy.run/github/branch:main(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      '@distilled.cloud/github': https://pkg.alchemy.run/@distilled.cloud/github/-/3d45bfbd568ab879e2c2951b293b97667f06ce3ce0292652cda94f847c7664a1.tgz(effect@4.2.0)
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      '@distilled.cloud/github': https://pkg.alchemy.run/@distilled.cloud/github/-/3d45bfbd568ab879e2c2951b293b97667f06ce3ce0292652cda94f847c7664a1.tgz(effect@4.2.2)
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       libsodium-wrappers: 0.8.4
 
-  '@alchemy.run/kubernetes@https://pkg.alchemy.run/@alchemy.run/kubernetes/-/75ab8c40fb8b5e4889e613bab83fa9d0230664fcc371681592f36fc2e1d38066.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/kubernetes@https://pkg.alchemy.run/@alchemy.run/kubernetes/-/75ab8c40fb8b5e4889e613bab83fa9d0230664fcc371681592f36fc2e1d38066.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/a67ee8cab7ae2bd96aa9976932a30bc8a0f7797676e8ef0fb602d757cfb94b8e.tgz(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       yaml: 2.9.1
 
   '@alchemy.run/node-utils@2.0.0-beta.85':
@@ -7865,21 +7865,21 @@ snapshots:
       chokidar: 5.0.0
       rolldown: 1.2.13
 
-  '@alchemy.run/node-utils@https://pkg.alchemy.run/@alchemy.run/node-utils/-/a4ee4d82b561db2122fe19b43bfd8d52251d53bb1565a57dc61eb76c41d493ad.tgz(effect@4.2.0)':
+  '@alchemy.run/node-utils@https://pkg.alchemy.run/@alchemy.run/node-utils/-/a4ee4d82b561db2122fe19b43bfd8d52251d53bb1565a57dc61eb76c41d493ad.tgz(effect@4.2.2)':
     dependencies:
       chokidar: 5.0.0
-      effect: 4.2.0
+      effect: 4.2.2
       rolldown: 1.2.16
 
-  '@alchemy.run/pkg@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)':
+  '@alchemy.run/pkg@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)':
     dependencies:
-      '@alchemy.run/cloudflare': 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(@types/node@26.6.5)(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
-      '@distilled.cloud/github': 1.0.0-rc.18(effect@4.2.0)
-      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      '@alchemy.run/cloudflare': 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(@types/node@26.6.5)(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+      '@distilled.cloud/github': 1.0.0-rc.18(effect@4.2.2)
+      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
       modern-tar: 0.8.6
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
     transitivePeerDependencies:
       - '@alchemy.run/domain'
       - '@alchemy.run/frontend-frameworks'
@@ -7900,18 +7900,18 @@ snapshots:
 
   '@alchemy.run/sigil@0.1.0-alpha.5': {}
 
-  '@alchemy.run/sql@2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/sql@2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      alchemy: 2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
 
-  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/8be1316765839a97636066992d88ed0c1f036d3e8cc635b5a52162cc4106de09.tgz(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0)':
+  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/8be1316765839a97636066992d88ed0c1f036d3e8cc635b5a52162cc4106de09.tgz(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.2))(alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.2)':
     dependencies:
-      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0
+      alchemy: https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.2
     optionalDependencies:
       '@cloudflare/workers-types': 5.20261201.1
-      '@effect/sql-d1': 4.2.0(effect@4.2.0)
+      '@effect/sql-d1': 4.2.0(effect@4.2.2)
 
   '@aws-sdk/checksums@3.1001.1':
     dependencies:
@@ -8323,120 +8323,120 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261201.1': {}
 
-  '@distilled.cloud/acme@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/acme@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/acme@https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz(effect@4.2.0)':
+  '@distilled.cloud/acme@https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/aws4signer@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/aws4signer@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/aws4signer@https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.0)':
+  '@distilled.cloud/aws4signer@https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/aws@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/aws@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/aws4signer': 1.0.0-rc.18(effect@4.2.0)
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/aws4signer': 1.0.0-rc.18(effect@4.2.2)
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/aws@https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.0)':
+  '@distilled.cloud/aws@https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0)':
+  '@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/core@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/core@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      effect: 4.2.0
+      effect: 4.2.2
 
-  '@distilled.cloud/core@https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)':
+  '@distilled.cloud/core@https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)':
     dependencies:
-      effect: 4.2.0
+      effect: 4.2.2
 
-  '@distilled.cloud/github@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/github@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/github@https://pkg.alchemy.run/@distilled.cloud/github/-/3d45bfbd568ab879e2c2951b293b97667f06ce3ce0292652cda94f847c7664a1.tgz(effect@4.2.0)':
+  '@distilled.cloud/github@https://pkg.alchemy.run/@distilled.cloud/github/-/3d45bfbd568ab879e2c2951b293b97667f06ce3ce0292652cda94f847c7664a1.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/iceberg@1.0.0-rc.18(effect@4.2.0)':
+  '@distilled.cloud/iceberg@1.0.0-rc.18(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': 1.0.0-rc.18(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/iceberg@https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz(effect@4.2.0)':
+  '@distilled.cloud/iceberg@https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/s3@https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)':
+  '@distilled.cloud/s3@https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.2)':
     dependencies:
-      '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.0)
-      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
-      '@distilled.cloud/upload': https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz(effect@4.2.0)
-      effect: 4.2.0
+      '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.2)
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.2)
+      '@distilled.cloud/upload': https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz(effect@4.2.2)
+      effect: 4.2.2
 
-  '@distilled.cloud/upload@https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz(effect@4.2.0)':
+  '@distilled.cloud/upload@https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz(effect@4.2.2)':
     dependencies:
-      effect: 4.2.0
+      effect: 4.2.2
 
-  '@effect/platform-node-shared@4.2.0(effect@4.2.0)':
+  '@effect/platform-node-shared@4.2.2(effect@4.2.2)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.2.0
+      effect: 4.2.2
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1)':
+  '@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1)':
     dependencies:
-      '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
-      effect: 4.2.0
+      '@effect/platform-node-shared': 4.2.2(effect@4.2.2)
+      effect: 4.2.2
       redis: 6.2.1
       undici: 8.14.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/sql-d1@4.1.5(effect@4.2.0)':
+  '@effect/sql-d1@4.1.5(effect@4.2.2)':
     dependencies:
       '@cloudflare/workers-types': 5.20261120.1
-      effect: 4.2.0
+      effect: 4.2.2
 
-  '@effect/sql-d1@4.2.0(effect@4.2.0)':
+  '@effect/sql-d1@4.2.0(effect@4.2.2)':
     dependencies:
       '@cloudflare/workers-types': 5.20261201.1
-      effect: 4.2.0
+      effect: 4.2.2
 
-  '@effect/sql-sqlite-do@4.2.1(effect@4.2.0)':
+  '@effect/sql-sqlite-do@4.2.1(effect@4.2.2)':
     dependencies:
-      effect: 4.2.0
+      effect: 4.2.2
 
   '@emnapi/core@1.11.2':
     dependencies:
@@ -9526,12 +9526,12 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  alchemy@2.0.0-beta.85(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1):
+  alchemy@2.0.0-beta.85(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1):
     dependencies:
       '@alchemy.run/node-utils': 2.0.0-beta.85
       '@alchemy.run/sigil': 0.1.0-alpha.1
       capnweb: 0.12.0
-      effect: 4.2.0
+      effect: 4.2.2
       fflate: 0.8.3
       pathe: 2.0.3
       picomatch: 4.0.7
@@ -9539,19 +9539,19 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
       ws: 8.23.1
     transitivePeerDependencies:
       - '@types/react'
       - react-devtools-core
 
-  alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1))(effect@4.2.0)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1):
+  alchemy@https://pkg.alchemy.run/alchemy/branch:main(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.2.1))(effect@4.2.2)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(ws@8.23.1):
     dependencies:
-      '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/a4ee4d82b561db2122fe19b43bfd8d52251d53bb1565a57dc61eb76c41d493ad.tgz(effect@4.2.0)
+      '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/a4ee4d82b561db2122fe19b43bfd8d52251d53bb1565a57dc61eb76c41d493ad.tgz(effect@4.2.2)
       '@alchemy.run/sigil': 0.1.0-alpha.5
       capnweb: 0.12.0
-      effect: 4.2.0
+      effect: 4.2.2
       fflate: 0.8.3
       pathe: 2.0.3
       picomatch: 4.0.7
@@ -9559,7 +9559,7 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1)
+      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.2.1)
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1)
       ws: 8.23.1
     transitivePeerDependencies:
@@ -9824,7 +9824,7 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
-  effect@4.2.0: {}
+  effect@4.2.2: {}
 
   electron-to-chromium@1.5.429: {}
 
