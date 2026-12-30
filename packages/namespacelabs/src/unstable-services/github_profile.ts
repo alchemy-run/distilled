@@ -312,7 +312,7 @@ export interface RunnerProfileWithStatus {
   /** Profile specification. */
   spec?: RunnerProfileSpec | undefined;
   /** Version number incremented on each update. Used for optimistic concurrency control. */
-  version: string;
+  version: bigint;
   /** Timestamp when the profile was created. */
   createdAt?: string | undefined;
   /** Timestamp when the profile was last updated. */
@@ -347,7 +347,7 @@ export interface UpdateProfileRequest {
   /** Updated profile specification. */
   spec?: RunnerProfileSpec | undefined;
   /** If set, the update only succeeds if the stored version matches this value. This provides optimistic concurrency control. */
-  updateVersion?: string | undefined;
+  updateVersion?: bigint | undefined;
 }
 export interface UpdateProfileResponse {
   /** The updated profile with runtime status. */
@@ -553,7 +553,7 @@ function __c1(j: number): any {
         S.Struct({
           profileId: S.optional(S.String),
           spec: S.optional(__S(88, __c5, 8)),
-          updateVersion: S.optional(S.String),
+          updateVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -724,7 +724,7 @@ function __c5(j: number): any {
         S.Struct({
           profileId: S.String.pipe(S.withDecodingDefaultKey("")),
           spec: S.optional(__S(88, __c5, 8)),
-          version: S.String.pipe(S.withDecodingDefaultKey("0")),
+          version: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           status: S.optional(__S(71, __c4, 7)),

@@ -1600,6 +1600,8 @@ export interface QueryBatchQuery {
   swr?: boolean | undefined;
   /** Answer from the cache only, stale or not. Never runs or refreshes the query. */
   cacheOnly?: boolean | undefined;
+  /** When the cached result is stale, send it first on a line with `interim` set, then run the query and send its answer on a second line. With `swr` or `cacheOnly` the stale result is the only line, and has `requested`. */
+  interim?: boolean | undefined;
   /** The tile this target belongs to. Only labels the query's run in the query log. */
   tile?: string | undefined;
   /** Property filters around the panel, such as a dashboard's. They apply to query targets as dashboard filters do, and to hogql targets through `{filters}`. Ignored by promql and logql targets. */
@@ -3202,6 +3204,7 @@ function __c32(j: number): any {
           maxDataPoints: S.optional(S.Number),
           swr: S.optional(S.Boolean),
           cacheOnly: S.optional(S.Boolean),
+          interim: S.optional(S.Boolean),
           tile: S.optional(S.String),
           properties: S.optional(__S(515, __c32, 3)),
         }),

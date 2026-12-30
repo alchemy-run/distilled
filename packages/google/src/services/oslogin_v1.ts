@@ -142,7 +142,7 @@ export interface SshPublicKey {
   /** Output only. The canonical resource name. */
   name?: string | undefined;
   /** An expiration time in microseconds since epoch. */
-  expirationTimeUsec?: string | undefined;
+  expirationTimeUsec?: bigint | undefined;
   /** Output only. The SHA-256 fingerprint of the SSH public key. */
   fingerprint?: string | undefined;
   /** Required. Public key text in SSH format, defined by [RFC4253](https://www.ietf.org/rfc/rfc4253.txt) section 6.6. */
@@ -199,9 +199,9 @@ export interface PosixAccount {
   /** The username of the POSIX account. */
   username?: string | undefined;
   /** The default group ID. */
-  gid?: string | undefined;
+  gid?: bigint | undefined;
   /** The user ID. */
-  uid?: string | undefined;
+  uid?: bigint | undefined;
   /** The path to the logic shell for this account. */
   shell?: string | undefined;
   /** The path to the home directory for this account. */
@@ -630,7 +630,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          expirationTimeUsec: S.optional(S.String),
+          expirationTimeUsec: S.optional(S.BigInt.pipe(T.BigIntString())),
           fingerprint: S.optional(S.String),
           key: S.optional(S.String),
         }),
@@ -724,8 +724,8 @@ function __c12(j: number): any {
           operatingSystemType: S.optional(S.String),
           accountId: S.optional(S.String),
           username: S.optional(S.String),
-          gid: S.optional(S.String),
-          uid: S.optional(S.String),
+          gid: S.optional(S.BigInt.pipe(T.BigIntString())),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
           shell: S.optional(S.String),
           homeDirectory: S.optional(S.String),
         }),

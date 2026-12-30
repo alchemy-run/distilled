@@ -104,6 +104,7 @@ export type CivicinfoSchemaElectionVoterInfoStatusEnum =
 export type StringList = Array<string>;
 export type CivicinfoSchemaElectionTypeEnum = "streetAddress" | "nationalId";
 export type CivicinfoSchemaElectionDataSourceTypeEnum = "electionsFeed" | "static" | "apiProxy";
+export type LongList = Array<bigint>;
 export type CivicinfoSchemaSurfaceScopeSurfaceItemEnum =
   | "surfaceUnspecified"
   | "surfaceApi"
@@ -183,7 +184,7 @@ export interface CivicinfoSchemaEntityAllowlist {
   /** Whether to serve regions. */
   regions?: boolean | undefined;
   /** The dataset(s) to which this allowlist applies. If unset, applies to all datasets. Datasets control which entities are served, *not* which street segments are looked up. So you don't need to include the Targetsmart dataset ID to get voter-file-based objects. As a special case, 0 means "all positive-numbered datasets," to allow allowlisting all VIP data at once without having to worry about specific dataset IDs. */
-  entityDatasetId?: StringList | undefined;
+  entityDatasetId?: LongList | undefined;
   /** The surfaces to which this allowlist applies. */
   surfaceScope?: CivicinfoSchemaSurfaceScope | undefined;
   /** The US state(s) to which this allowlist applies. If unset, applies to all states. */
@@ -207,13 +208,13 @@ export interface CivicinfoSchemaElection {
   apiProxyQpsLimit?: number | undefined;
   name?: string | undefined;
   /** Last updated */
-  lastUpdated?: string | undefined;
+  lastUpdated?: bigint | undefined;
   /** What is the default language for responses for this election */
   defaultLanguage?: string | undefined;
   /** Voter registration deadline. Only populated if there is a consistent deadline for all regions covered by this election. */
   voterRegistrationDeadline?: CivicinfoSchemaDeadlineList | undefined;
   shapeLookupBehavior?: CivicinfoSchemaElectionShapeLookupBehaviorEnum | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** What is the status of the voter information for this election. */
   voterInfoStatus?: CivicinfoSchemaElectionVoterInfoStatusEnum | undefined;
   /** If set, restrict the referers to these allowed URLs. */
@@ -314,7 +315,7 @@ export interface KeGovernanceTypedRegions {
 /** Metadata fields for LMS. See go/lms-online-restrictions for details. */
 export interface StorageGraphBfgLmsPolicyMetadata {
   /** Int values corresponds to the values of image_repository.licensed.api.restrictions.Modification enum. */
-  modificationsAllowed?: StringList | undefined;
+  modificationsAllowed?: LongList | undefined;
   regionsAllowed?: KeGovernanceTypedRegions | undefined;
   requiresLinkback?: boolean | undefined;
   requiresFirstPartyOnly?: boolean | undefined;
@@ -337,7 +338,7 @@ export interface StorageGraphBfgLlmPolicyMetadata {
 /** Metadata fields for Real World Journey. See go/rwj-kg-dg for details. */
 export interface StorageGraphBfgRwjPolicyMetadata {
   /** Int values correspond to the usecases used in CDS. See: google3/googlebase/verticals/model/usecase_id.proto. */
-  eligibleSurfaces?: StringList | undefined;
+  eligibleSurfaces?: LongList | undefined;
 }
 export type StorageGraphBfgPolicyMetadataPolicySourceTypeEnum =
   | "unknown"
@@ -382,11 +383,11 @@ export interface StorageGraphBfgPolicyMetadata {
 export interface StorageGraphBfgAuthorityFeedbackMetadata {}
 export interface StorageGraphBfgLegalRequestMetadata {
   /** The buganizer ID associated with this legal request. This is required. */
-  bugId?: string | undefined;
+  bugId?: bigint | undefined;
 }
 export interface StorageGraphBfgPublicInformationMetadata {
   /** Most recent date at which 'attribution_url's were verified, as UNIX epoch time in milliseconds. This is required. */
-  lastVerifiedDate?: string | undefined;
+  lastVerifiedDate?: bigint | undefined;
   /** Publicly-visible URLs claiming this fact. Can not be empty -- at least one URL must be provided. */
   attributionUrl?: StringList | undefined;
 }
@@ -618,7 +619,7 @@ export interface StorageGraphBfgLivegraphProvenanceMetadata {
   /** WARNING! The feature is still under active development and the exact semantics may be subject to change pending KE Design Review. Data marked as weak will be less preferred to regular data which does not have the marker. This allows ingesting data with a lower chance of negatively affecting existing features and products, at the cost of potentially not showing the data when competing data is available. Specifically, weak data is less preferred by conflict resolution inside of Livegraph composition. Additionally, RefX triggering will prefer to trigger based on signals computed from regular data. Aside from data providers choosing to mark their data as weak, Livegraph and RefX are the only horizontal systems expected to use this information. Please contact livegraph-team@ if you see a need for this to change. See go/weak-data for more information. */
   weakData?: boolean | undefined;
   /** Identifies the LG internal writers that asserted the triple. This is the same as 'origin_id' in LG. This will only be populated by the LG writers to FactStore */
-  lgInternalWriterId?: string | undefined;
+  lgInternalWriterId?: bigint | undefined;
   /** Whether this provenance is a provenance only addition or not. A provenance is considered an "addition" if it belongs to a triple that we expect FactStore to contain on its own (i.e through some inference), and thus we will *not* attempt to write it explicitly. This is a composer only populated field. Clients are not expected to populate this field. */
   provenanceOnlyAddition?: boolean | undefined;
 }
@@ -645,7 +646,7 @@ export interface StorageGraphBfgProvenance {
   accessRequiredInt?: number | undefined;
   spiiCertification?: StorageGraphBfgSpiiCertification | undefined;
   extractionPattern?: string | undefined;
-  sourceDocId?: StringList | undefined;
+  sourceDocId?: LongList | undefined;
   /** Below are deprecated Provenance fields. They are not indexed or served in KE infrastructure (they are stripped at ingress in Livegraph). */
   freebaseAttribution?: string | undefined;
   sourceCategory?: StorageGraphBfgProvenanceSourceCategoryItemEnumList | undefined;
@@ -653,7 +654,7 @@ export interface StorageGraphBfgProvenance {
   source?: string | undefined;
   /** 'ranking_token' (which must be accompanied by the 'process' field above or will be ignored) is used to distinguish subsets of data within a single process, solely for the purposes of composition in Livegraph. This field is useful when partitioning of data is needed, but using a separate process is intractable due to organizational or infrastructure limitations. For example, if a process such as "geo" wishes to distinguish some of their /type/object/name triples as higher priority in Composer's conflict resolution rules, then they can add a config entry with a dedicated ranking_token and tag the relevant triples with that ranking_token. This field should only be used in conjunction with a Composer-side configuration to use it for value selection. It is not appropriate to use this field as free-form metadata. This value must match [[:alnum:]][[:alnum:]_-]{0,127} (i.e., [a-zA-Z0-9]+[a-zA-Z0-9_-]* and must be less than 128 characters in length) , or else its containing triple will be considered malformed and will be rejected by Livegraph at ingress. As of 2018-02-14, this field is used within Livegraph's Composer and is exposed in Livegraph's Lookup APIs to aid debugging, but it is not indexed or served by TopicServer. */
   rankingToken?: string | undefined;
-  extractionTimestamp?: string | undefined;
+  extractionTimestamp?: bigint | undefined;
   provenanceExtension?: Proto2BridgeMessageSet | undefined;
   /** Data providers shall use this to specify access requirement. */
   accessRequired?: StorageGraphBfgProvenanceAccessRequiredEnum | undefined;
@@ -663,7 +664,7 @@ export interface StorageGraphBfgProvenance {
   lgMetadata?: StorageGraphBfgLivegraphProvenanceMetadata | undefined;
   /** Client provided reference to the particular piece of source data content this triple is linked to. It is intended to provide generic data linage support between client source data and triples in SCP. WARNING: This field is WIP and please do not populate or consume it without consulting ke-data-governance@. */
   sourceContentReference?: KnowledgeGraphSourceContentReference | undefined;
-  authoringTimestamp?: string | undefined;
+  authoringTimestamp?: bigint | undefined;
 }
 export type CivicinfoSchemaOfficeLevelsItemEnum =
   | "international"
@@ -1054,9 +1055,9 @@ export interface GeostoreFeatureIdProto {
   /** A place for clients to attach arbitrary data to a feature ID. Never set in MapFacts. */
   temporaryData?: Proto2BridgeMessageSet | undefined;
   /** The S2CellId corresponding to the approximate location of this feature as of when it was first created. This can be of variable accuracy, ranging from the exact centroid of the feature at creation, a very large S2 Cell, or even being completely randomized for locationless features. Cell ids have the nice property that they follow a space-filling curve over the surface of the earth. (See s2cellid.h for details.) WARNING: Clients should only use cell IDs to perform spatial locality optimizations. There is no strict guarantee that the cell ID of a feature is related to the current geometry of the feature in any way. */
-  cellId?: string | undefined;
+  cellId?: bigint | undefined;
   /** A 64-bit fingerprint used to identify features. Most clients should rely on MapFacts or OneRing to choose fingerprints. If creating new fprints, the strategy should be chosen so that the chance of collision is remote or non-existent, and the distribution should be reasonably uniform. For example, if the source data assigns unique ids to features, then a fingerprint of the provider name, version, and source id is sufficient. */
-  fprint?: string | undefined;
+  fprint?: bigint | undefined;
 }
 /** Detailed summary of the result from geocoding an address */
 export interface CivicinfoCommonGeocodingSummary {
@@ -1185,7 +1186,7 @@ export interface CivicinfoSchemaGeographicDivision {
   /** If this is present, the division has been blocklisted, and will never be returned in API responses. */
   blocklisted?: CivicinfoSchemaBlocklistEntry | undefined;
   /** This field is used for indexing */
-  datasetId?: string | undefined;
+  datasetId?: bigint | undefined;
   /** The name of the division. */
   name?: string | undefined;
   /** Only present in query responses. List of indices in the offices array, one for each office elected from this division. Will only be present if includeOffices was true (or absent) in the request. */
@@ -1251,16 +1252,16 @@ export interface VoterInfoQueryElectionsRequest {
   /** Whether to include data that has not been vetted yet. Should only be made available to internal IPs or trusted partners. This is a non-discoverable parameter in the One Platform API config. */
   productionDataOnly?: boolean | undefined;
   /** The unique ID of the election to look up. A list of election IDs can be obtained at https://www.googleapis.com/civicinfo/{version}/elections. If no election ID is specified in the query and there is more than one election with data for the given voter, the additional elections are provided in the otherElections response field. */
-  electionId?: string | undefined;
+  electionId?: bigint | undefined;
 }
 /** Information pertaining to the version/history of an entity */
 export interface CivicinfoSchemaVersion {
   /** Epoch millis when the data feed that contains the entity was last processed by the pipeline */
-  lastProcessedAtMillis?: string | undefined;
+  lastProcessedAtMillis?: bigint | undefined;
   /** Epoch millis when the entity was last modified */
-  lastModifiedAtMillis?: string | undefined;
+  lastModifiedAtMillis?: bigint | undefined;
   /** Epoch millis when the entity was first created */
-  createdAtMillis?: string | undefined;
+  createdAtMillis?: bigint | undefined;
 }
 /** Information about individual election officials. */
 export interface CivicinfoSchemaElectionOfficial {
@@ -1325,9 +1326,9 @@ export interface CivicinfoSchemaAdministrationRegion {
   /** A list of sources for this area. If multiple sources are listed the data has been aggregated from those sources. */
   sources?: CivicinfoSchemaSourceList | undefined;
   /** These fields are used for indexing */
-  datasetId?: string | undefined;
+  datasetId?: bigint | undefined;
   /** TODO(csabnis) Remove this as we shouldn't need it. */
-  electionId?: string | undefined;
+  electionId?: bigint | undefined;
   encompassingRegionCode?: string | undefined;
   version?: CivicinfoSchemaVersion | undefined;
   /** The list of unofficial early vote site IDs for this region, if any. */
@@ -1355,7 +1356,7 @@ export interface CivicinfoSchemaVoterProximityStats {
   /** Mean distance between each street segment and the polling location */
   meanDistanceMiles?: number | undefined;
   /** Number of segments that map to the polling location */
-  streetSegmentCount?: string | undefined;
+  streetSegmentCount?: bigint | undefined;
   /** Min distance between any street segment and the polling location */
   minDistanceMiles?: number | undefined;
 }
@@ -1409,7 +1410,7 @@ export interface CivicinfoSchemaPollingLocation {
   startDate?: string | undefined;
   /** The address of the polling location as a list of address lines. These come from the source data in VIP 5.0 and are geocoded to populate the structured address field above that is ultimately returned in the API. */
   addressLine?: StringList | undefined;
-  datasetId?: string | undefined;
+  datasetId?: bigint | undefined;
   /** The address of the location. */
   address?: CivicinfoSchemaSimpleAddressType | undefined;
   /** Lat/Lng provided by the raw data source. */
@@ -1446,7 +1447,7 @@ export interface CivicinfoSchemaPollingLocation {
   manuallyUpdated?: boolean | undefined;
   /** OCD IDs for this polling location constructed from the geocoding result */
   geocodedOcdId?: StringList | undefined;
-  electionId?: string | undefined;
+  electionId?: bigint | undefined;
   /** Polling hours in structured form. */
   structuredPollingHours?: CivicinfoSchemaPollingHoursList | undefined;
   /** Detailed summary about the polling location's geocoding */
@@ -1474,7 +1475,7 @@ export interface CivicinfoSchemaCandidate {
   /** The voice phone number for the candidate's campaign office. */
   phone?: string | undefined;
   /** The order the candidate appears on the ballot for this contest. */
-  orderOnBallot?: string | undefined;
+  orderOnBallot?: bigint | undefined;
   /** A list of known (social) media channels for this candidate. */
   channels?: CivicinfoSchemaChannelList | undefined;
   /** The officially filed mailing address of the candidate. */
@@ -1487,7 +1488,7 @@ export interface CivicinfoSchemaCandidate {
   unofficiallySourcedField?: StringList | undefined;
   /** The full name of the party the candidate is a member of. */
   party?: string | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   name?: string | undefined;
   /** A URL for a photo of the candidate. */
   photoUrl?: string | undefined;
@@ -1577,7 +1578,7 @@ export type CivicinfoSchemaContestLevelItemEnumList = Array<CivicinfoSchemaConte
 /** Information about a contest that appears on a voter's ballot. */
 export interface CivicinfoSchemaContest {
   /** The number of candidates that a voter may vote for in this contest. */
-  numberVotingFor?: string | undefined;
+  numberVotingFor?: bigint | undefined;
   /** The KG MID (type:/government/election) of this contest. */
   contestMid?: string | undefined;
   /** A brief description of the referendum. This field is only populated for contests of type 'Referendum'. */
@@ -1585,7 +1586,7 @@ export interface CivicinfoSchemaContest {
   /** The level of office for this contest. One of: federal, state, county, city, other */
   level_v1?: CivicinfoSchemaContestLevel_v1Enum | undefined;
   /** A number specifying the position of this contest on the voter's ballot. */
-  ballotPlacement?: string | undefined;
+  ballotPlacement?: bigint | undefined;
   contestExt?: CivicinfoSchemaContest | undefined;
   /** A list of topics of a referendum. This field is only populated for contests of the type 'Referendum'. */
   referendumTopic?: CivicinfoSchemaReferendumTopicList | undefined;
@@ -1609,12 +1610,12 @@ export interface CivicinfoSchemaContest {
   /** A statement in opposition to the referendum. It does not necessarily appear on the ballot. This field is only populated for contests of type 'Referendum'. */
   referendumConStatement?: string | undefined;
   /** The number of candidates that will be elected to office in this contest. */
-  numberElected?: string | undefined;
+  numberElected?: bigint | undefined;
   /** The contest id for the general election. This is a vendor-specific identifier that doesn't correspond to a CIS identifier. */
   generalElectionContestId?: string | undefined;
   /** Localized descriptions of the office this candidate is running for in 300 characters or less. The entries should be treated as a map. The same locale should not occur more than once. */
   localizedOfficeDescription?: CivicinfoSchemaLocalizedStringList | undefined;
-  electionId?: string | undefined;
+  electionId?: bigint | undefined;
   /** Information about the jurisdiction that this office has (as opposed to the set of voters that elect the office). */
   jurisdiction?: CivicinfoSchemaElectoralDistrict | undefined;
   version?: CivicinfoSchemaVersion | undefined;
@@ -1652,7 +1653,7 @@ export interface CivicinfoSchemaContest {
   special?: string | undefined;
   /** A description of the office this candidate is running for in 300 characters or less. The language is in the user's locale (obtained from the request). If the locale cannot be determined, an available English description is returned. */
   officeDescription?: string | undefined;
-  datasetId?: string | undefined;
+  datasetId?: bigint | undefined;
   /** A statement in favor of the referendum. It does not necessarily appear on the ballot. This field is only populated for contests of type 'Referendum'. */
   referendumProStatement?: string | undefined;
   /** The levels of government of the office for this contest. There may be more than one in cases where a jurisdiction effectively acts at two different levels of government; for example, the mayor of the District of Columbia acts at "locality" level, but also effectively at both "administrative-area-2" and "administrative-area-1". */
@@ -1681,7 +1682,7 @@ export interface CivicinfoSchemaPrecinct {
   /** ID(s) of the SpatialBoundary message(s) for this precinct. Used to specify a geometrical boundary of the precinct. */
   spatialBoundaryId?: StringList | undefined;
   /** Required. Dataset ID. What datasets our Precincts come from. */
-  datasetId?: string | undefined;
+  datasetId?: bigint | undefined;
   /** Required. The name of the precinct. */
   name?: string | undefined;
   /** Specifies if the precinct runs mail-only elections. */
@@ -1826,6 +1827,8 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.Array(S.String);
   }
 }
@@ -1865,7 +1868,7 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          surface: S.optional(__S(64, __c2, 0)),
+          surface: S.optional(__S(65, __c2, 1)),
           startDate: S.optional(__S(99, __c3, 3)),
           endDate: S.optional(__S(99, __c3, 3)),
         }),
@@ -1877,12 +1880,12 @@ function __c3(j: number): any {
           contests: S.optional(S.Boolean),
           dropOff: S.optional(S.Boolean),
           regions: S.optional(S.Boolean),
-          entityDatasetId: S.optional(__S(32, __c1, 0)),
+          entityDatasetId: S.optional(__S(64, __c2, 0)),
           surfaceScope: S.optional(__S(100, __c3, 4)),
           state: S.optional(__S(32, __c1, 0)),
-          expectLowCoverage: S.optional(__S(64, __c2, 0)),
+          expectLowCoverage: S.optional(__S(65, __c2, 1)),
           earlyVote: S.optional(S.Boolean),
-          contestScope: S.optional(__S(64, __c2, 0)),
+          contestScope: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "CivicinfoSchemaEntityAllowlist" });
     case 6:
@@ -1898,11 +1901,11 @@ function __c3(j: number): any {
         S.Struct({
           apiProxyQpsLimit: S.optional(S.Number),
           name: S.optional(S.String),
-          lastUpdated: S.optional(S.String),
+          lastUpdated: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultLanguage: S.optional(S.String),
           voterRegistrationDeadline: S.optional(__S(97, __c3, 1)),
           shapeLookupBehavior: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           voterInfoStatus: S.optional(S.String),
           allowedReferer: S.optional(__S(32, __c1, 0)),
           ocdDivisionId: S.optional(S.String),
@@ -1949,7 +1952,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          modificationsAllowed: S.optional(__S(32, __c1, 0)),
+          modificationsAllowed: S.optional(__S(64, __c2, 0)),
           regionsAllowed: S.optional(__S(130, __c4, 2)),
           requiresLinkback: S.optional(S.Boolean),
           requiresFirstPartyOnly: S.optional(S.Boolean),
@@ -1971,7 +1974,7 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          eligibleSurfaces: S.optional(__S(32, __c1, 0)),
+          eligibleSurfaces: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "StorageGraphBfgRwjPolicyMetadata" });
     case 7:
@@ -2005,13 +2008,13 @@ function __c4(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bugId: S.optional(S.String),
+          bugId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StorageGraphBfgLegalRequestMetadata" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          lastVerifiedDate: S.optional(S.String),
+          lastVerifiedDate: S.optional(S.BigInt.pipe(T.BigIntString())),
           attributionUrl: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "StorageGraphBfgPublicInformationMetadata" });
@@ -2029,7 +2032,7 @@ function __c4(j: number): any {
           directWriteRecordIds: S.optional(__S(32, __c1, 0)),
           triangulationKey: S.optional(__S(32, __c1, 0)),
           weakData: S.optional(S.Boolean),
-          lgInternalWriterId: S.optional(S.String),
+          lgInternalWriterId: S.optional(S.BigInt.pipe(T.BigIntString())),
           provenanceOnlyAddition: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StorageGraphBfgLivegraphProvenanceMetadata" });
@@ -2045,25 +2048,25 @@ function __c4(j: number): any {
         S.Struct({
           dataset: S.optional(S.String),
           process: S.optional(S.String),
-          restrictions: S.optional(__S(64, __c2, 0)),
+          restrictions: S.optional(__S(65, __c2, 1)),
           policyMetadata: S.optional(__S(136, __c4, 8)),
           isSupportingData: S.optional(S.Boolean),
           creator: S.optional(S.String),
           accessRequiredInt: S.optional(S.Number),
           spiiCertification: S.optional(__S(140, __c4, 12)),
           extractionPattern: S.optional(S.String),
-          sourceDocId: S.optional(__S(32, __c1, 0)),
+          sourceDocId: S.optional(__S(64, __c2, 0)),
           freebaseAttribution: S.optional(S.String),
-          sourceCategory: S.optional(__S(64, __c2, 0)),
+          sourceCategory: S.optional(__S(65, __c2, 1)),
           source: S.optional(S.String),
           rankingToken: S.optional(S.String),
-          extractionTimestamp: S.optional(S.String),
+          extractionTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           provenanceExtension: S.optional(__S(163, __c5, 3)),
           accessRequired: S.optional(S.String),
           requiresTriangulation: S.optional(S.Boolean),
           lgMetadata: S.optional(__S(141, __c4, 13)),
           sourceContentReference: S.optional(__S(142, __c4, 14)),
-          authoringTimestamp: S.optional(S.String),
+          authoringTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StorageGraphBfgProvenance" });
     case 16:
@@ -2100,7 +2103,7 @@ function __c4(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          levels: S.optional(__S(64, __c2, 0)),
+          levels: S.optional(__S(65, __c2, 1)),
           name: S.optional(S.String),
           official: S.optional(__S(147, __c4, 19)),
           sources: S.optional(__S(169, __c5, 9)),
@@ -2114,7 +2117,7 @@ function __c4(j: number): any {
           id: S.optional(S.String),
           divisionId: S.optional(S.String),
           beforeManualUpdate: S.optional(__S(148, __c4, 20)),
-          roles: S.optional(__S(64, __c2, 0)),
+          roles: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "CivicinfoSchemaOffice" });
     case 21:
@@ -2124,7 +2127,7 @@ function __c4(j: number): any {
         S.Struct({
           officeId: S.optional(__S(32, __c1, 0)),
           blocklisted: S.optional(__S(161, __c5, 1)),
-          datasetId: S.optional(S.String),
+          datasetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           officeIndices: S.optional(__S(129, __c4, 1)),
           geographicDivisionExt: S.optional(__S(150, __c4, 22)),
@@ -2190,8 +2193,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           temporaryData: S.optional(__S(163, __c5, 3)),
-          cellId: S.optional(S.String),
-          fprint: S.optional(S.String),
+          cellId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fprint: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GeostoreFeatureIdProto" });
     case 5:
@@ -2270,7 +2273,7 @@ function __c7(j: number): any {
           address: S.optional(S.String.pipe(T.Query())),
           returnAllAvailableData: S.optional(S.Boolean.pipe(T.Query())),
           productionDataOnly: S.optional(S.Boolean.pipe(T.Query())),
-          electionId: S.optional(S.String.pipe(T.Query())),
+          electionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2282,9 +2285,9 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lastProcessedAtMillis: S.optional(S.String),
-          lastModifiedAtMillis: S.optional(S.String),
-          createdAtMillis: S.optional(S.String),
+          lastProcessedAtMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedAtMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          createdAtMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CivicinfoSchemaVersion" });
     case 2:
@@ -2330,8 +2333,8 @@ function __c7(j: number): any {
           encompassingRegionId: S.optional(S.String),
           pollingLocationId: S.optional(__S(32, __c1, 0)),
           sources: S.optional(__S(169, __c5, 9)),
-          datasetId: S.optional(S.String),
-          electionId: S.optional(S.String),
+          datasetId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          electionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           encompassingRegionCode: S.optional(S.String),
           version: S.optional(__S(225, __c7, 1)),
           earlyVoteSiteId: S.optional(__S(32, __c1, 0)),
@@ -2352,7 +2355,7 @@ function __c7(j: number): any {
           maxDistanceMiles: S.optional(S.Number),
           normalizedDistanceByPopulationDensity: S.optional(S.Number),
           meanDistanceMiles: S.optional(S.Number),
-          streetSegmentCount: S.optional(S.String),
+          streetSegmentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           minDistanceMiles: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CivicinfoSchemaVoterProximityStats" });
@@ -2393,7 +2396,7 @@ function __c7(j: number): any {
           geocodingValidationStatus: S.optional(S.String),
           startDate: S.optional(S.String),
           addressLine: S.optional(__S(32, __c1, 0)),
-          datasetId: S.optional(S.String),
+          datasetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           address: S.optional(__S(160, __c5, 0)),
           thirdPartyPoint: S.optional(__S(232, __c7, 8)),
           notes: S.optional(S.String),
@@ -2413,7 +2416,7 @@ function __c7(j: number): any {
           sources: S.optional(__S(169, __c5, 9)),
           manuallyUpdated: S.optional(S.Boolean),
           geocodedOcdId: S.optional(__S(32, __c1, 0)),
-          electionId: S.optional(S.String),
+          electionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           structuredPollingHours: S.optional(__S(236, __c7, 12)),
           geocodingSummary: S.optional(__S(165, __c5, 5)),
         }),
@@ -2437,14 +2440,14 @@ function __c7(j: number): any {
           profession: S.optional(S.String),
           candidateUrl: S.optional(S.String),
           phone: S.optional(S.String),
-          orderOnBallot: S.optional(S.String),
+          orderOnBallot: S.optional(S.BigInt.pipe(T.BigIntString())),
           channels: S.optional(__S(167, __c5, 7)),
           filedMailingAddress: S.optional(__S(160, __c5, 0)),
           runningMate: S.optional(__S(241, __c7, 17)),
           searchImageUrl: S.optional(S.String),
           unofficiallySourcedField: S.optional(__S(32, __c1, 0)),
           party: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           photoUrl: S.optional(S.String),
           sourceId: S.optional(S.String),
@@ -2488,27 +2491,27 @@ function __c7(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          numberVotingFor: S.optional(S.String),
+          numberVotingFor: S.optional(S.BigInt.pipe(T.BigIntString())),
           contestMid: S.optional(S.String),
           referendumSubtitle: S.optional(S.String),
           level_v1: S.optional(S.String),
-          ballotPlacement: S.optional(S.String),
+          ballotPlacement: S.optional(S.BigInt.pipe(T.BigIntString())),
           contestExt: S.optional(__S(247, __c7, 23)),
           referendumTopic: S.optional(__S(240, __c7, 16)),
           referendumUrl: S.optional(S.String),
           referendumEffectOfAbstain: S.optional(S.String),
           referendumBrief: S.optional(S.String),
           ballot: S.optional(__S(243, __c7, 19)),
-          roles: S.optional(__S(64, __c2, 0)),
+          roles: S.optional(__S(65, __c2, 1)),
           sources: S.optional(__S(169, __c5, 9)),
           office: S.optional(S.String),
           candidates: S.optional(__S(242, __c7, 18)),
           isRetention: S.optional(S.Boolean),
           referendumConStatement: S.optional(S.String),
-          numberElected: S.optional(S.String),
+          numberElected: S.optional(S.BigInt.pipe(T.BigIntString())),
           generalElectionContestId: S.optional(S.String),
           localizedOfficeDescription: S.optional(__S(245, __c7, 21)),
-          electionId: S.optional(S.String),
+          electionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           jurisdiction: S.optional(__S(246, __c7, 22)),
           version: S.optional(__S(225, __c7, 1)),
           referendumPassageThreshold: S.optional(S.String),
@@ -2529,9 +2532,9 @@ function __c7(j: number): any {
           manuallyUpdated: S.optional(S.Boolean),
           special: S.optional(S.String),
           officeDescription: S.optional(S.String),
-          datasetId: S.optional(S.String),
+          datasetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           referendumProStatement: S.optional(S.String),
-          level: S.optional(__S(64, __c2, 0)),
+          level: S.optional(__S(65, __c2, 1)),
           referendumBallotResponses: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CivicinfoSchemaContest" });
@@ -2549,7 +2552,7 @@ function __c7(j: number): any {
           administrationRegionId: S.optional(S.String),
           earlyVoteSiteId: S.optional(__S(32, __c1, 0)),
           spatialBoundaryId: S.optional(__S(32, __c1, 0)),
-          datasetId: S.optional(S.String),
+          datasetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           mailOnly: S.optional(S.Boolean),
           pollingLocationId: S.optional(__S(32, __c1, 0)),

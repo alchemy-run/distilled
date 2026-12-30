@@ -1561,9 +1561,15 @@ class Operations {
   private body(name: string, arg: Node, fn: Fn): string | { schema: Schema; required: boolean } {
     if (arg.type === "ConditionalExpression") {
       const read = this.body(name, unwrapExpression(arg.consequent), fn);
-      return typeof read === "string"
-        ? read
-        : { schema: optionalize(read.schema), required: false };
+      if (typeof read === "string") return read;
+      // `cond ? { a, b, c } : { a, b }` always sends `a` and `b`.
+      const alternate = unwrapExpression(arg.alternate);
+      const other =
+        alternate.type === "ObjectExpression" ? this.body(name, alternate, fn) : undefined;
+      if (other && typeof other !== "string") {
+        return { schema: eitherObject(read.schema, other.schema), required: true };
+      }
+      return { schema: optionalize(read.schema), required: false };
     }
     if (arg.type === "Identifier" && !fn.localTypes.has(arg.name)) {
       const resolved = fn.resolve(arg);
@@ -1630,6 +1636,17 @@ const literalValueSchema = (value: unknown): Schema =>
 const optionalize = (schema: Schema): Schema => {
   const { required: _, ...rest } = schema;
   return rest;
+};
+
+/** One object schema for a body that is `a` or `b`: required is what both require. */
+const eitherObject = (a: Schema, b: Schema): Schema => {
+  const inBoth = new Set((b.required as string[] | undefined) ?? []);
+  const required = ((a.required as string[] | undefined) ?? []).filter((key) => inBoth.has(key));
+  return {
+    ...optionalize(a),
+    properties: { ...(b.properties as Schema), ...(a.properties as Schema) },
+    ...(required.length > 0 ? { required } : {}),
+  };
 };
 
 /** The scalar a path label or a query value is sent as. */

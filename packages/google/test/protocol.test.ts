@@ -36,7 +36,11 @@ import {
   NotFound,
   SecretVersionNotEnabled,
 } from "../src/services/secretmanager_v1.ts";
-import { getObjects, testIamPermissionsBuckets } from "../src/services/storage_v1.ts";
+import {
+  getObjects,
+  insertBuckets,
+  testIamPermissionsBuckets,
+} from "../src/services/storage_v1.ts";
 
 interface Captured {
   readonly method: string;
@@ -505,5 +509,32 @@ describe("success decoding", () => {
     expect(
       (await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/s" }), layer)) as unknown,
     ).toBe("plain");
+  });
+});
+
+describe("64-bit integers", () => {
+  const generation = 1777031138824767043n;
+
+  test("go out as strings of digits, in the URL and in the body", async () => {
+    const { calls, layer } = fakeGoogle();
+    await run(getObjects({ bucket: "b", object: "o", generation }), layer);
+    await run(
+      insertBuckets({ project: "p", retentionPolicy: { retentionPeriod: generation } }),
+      layer,
+    );
+    expect(calls[0]!.url.searchParams.get("generation")).toBe(String(generation));
+    expect(JSON.parse(calls[1]!.body!)).toEqual({
+      retentionPolicy: { retentionPeriod: String(generation) },
+    });
+  });
+
+  test("come back as bigint, in every validation mode", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify({ name: "o", generation: `${generation}` }));
+    const call = getObjects({ bucket: "b", object: "o" });
+    expect(await run(call, layer)).toEqual({ name: "o", generation });
+    expect(await run(Effect.provide(call, ResponseValidation.strict), layer)).toEqual({
+      name: "o",
+      generation,
+    });
   });
 });

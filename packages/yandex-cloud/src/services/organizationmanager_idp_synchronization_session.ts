@@ -104,9 +104,9 @@ export interface ChangeInfo {
   /** Type of change. */
   changeType?: ChangeType | undefined;
   /** Number of successful changes. */
-  successful?: string | undefined;
+  successful?: bigint | undefined;
   /** Number of failed changes. */
-  failed?: string | undefined;
+  failed?: bigint | undefined;
 }
 export type ChangeInfoList = Array<ChangeInfo>;
 /** Progress entry for synchronization. */
@@ -180,7 +180,7 @@ export interface ListSessionsRequest {
   /** ID of the subject container. */
   subjectContainerId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -463,8 +463,10 @@ function __c4(j: number): any {
           changeType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("CHANGE_TYPE_UNSPECIFIED"),
           ),
-          successful: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          failed: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          successful: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          failed: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ChangeInfo" });
     case 1:
@@ -505,7 +507,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subjectContainerId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

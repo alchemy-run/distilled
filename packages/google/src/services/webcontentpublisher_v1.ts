@@ -171,7 +171,7 @@ export interface ContentPolicyStatus {
 /** Subscription Linking (SL) product settings and status. */
 export interface SlProduct {
   /** Optional. The Google Cloud Project number associated with the publication. */
-  gcpProjectNumber?: string | undefined;
+  gcpProjectNumber?: bigint | undefined;
   /** Optional. Whether the Subscription Linking product is enabled. */
   enabled?: boolean | undefined;
 }
@@ -1325,7 +1325,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gcpProjectNumber: S.optional(S.String),
+          gcpProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SlProduct" });

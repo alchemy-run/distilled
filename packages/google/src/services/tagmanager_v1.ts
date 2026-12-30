@@ -284,7 +284,7 @@ export interface Environment {
   /** Default preview page url for the environment. */
   url?: string | undefined;
   /** The last update time-stamp for the authorization code. */
-  authorizationTimestampMs?: string | undefined;
+  authorizationTimestampMs?: bigint | undefined;
   /** The type of this environment. */
   type?: EnvironmentTypeEnum | (string & {}) | undefined;
   /** The environment authorization code. */
@@ -377,7 +377,7 @@ export interface Tag {
   /** The list of setup tags. Currently we only allow one. */
   setupTag?: SetupTagList | undefined;
   /** The end timestamp in milliseconds to schedule a tag. */
-  scheduleEndMs?: string | undefined;
+  scheduleEndMs?: bigint | undefined;
   /** The list of teardown tags. Currently we only allow one. */
   teardownTag?: TeardownTagList | undefined;
   /** Option to fire this tag. */
@@ -395,7 +395,7 @@ export interface Tag {
   /** GTM Tag Type. */
   type?: string | undefined;
   /** The start timestamp in milliseconds to schedule a tag. */
-  scheduleStartMs?: string | undefined;
+  scheduleStartMs?: bigint | undefined;
   /** Blocking trigger IDs. If any of the listed triggers evaluate to true, the tag will not fire. */
   blockingTriggerId?: StringList | undefined;
   /** Firing trigger IDs. A tag will fire when any of the listed triggers are true and all of its blockingTriggerIds (if any specified) are false. */
@@ -543,9 +543,9 @@ export interface Variable {
   /** GTM Account ID. */
   accountId?: string | undefined;
   /** The end timestamp in milliseconds to schedule a variable. */
-  scheduleEndMs?: string | undefined;
+  scheduleEndMs?: bigint | undefined;
   /** The start timestamp in milliseconds to schedule a variable. */
-  scheduleStartMs?: string | undefined;
+  scheduleStartMs?: bigint | undefined;
   /** The Variable ID uniquely identifies the GTM Variable. */
   variableId?: string | undefined;
   /** GTM Variable Type. */
@@ -3302,7 +3302,7 @@ function __c54(j: number): any {
           enableDebug: S.optional(S.Boolean),
           accountId: S.optional(S.String),
           url: S.optional(S.String),
-          authorizationTimestampMs: S.optional(S.String),
+          authorizationTimestampMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           authorizationCode: S.optional(S.String),
           description: S.optional(S.String),
@@ -3461,7 +3461,7 @@ function __c61(j: number): any {
           liveOnly: S.optional(S.Boolean),
           parameter: S.optional(__S(497, __c62, 1)),
           setupTag: S.optional(__S(489, __c61, 1)),
-          scheduleEndMs: S.optional(S.String),
+          scheduleEndMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           teardownTag: S.optional(__S(491, __c61, 3)),
           tagFiringOption: S.optional(S.String),
           name: S.optional(S.String),
@@ -3470,7 +3470,7 @@ function __c61(j: number): any {
           priority: S.optional(__S(496, __c62, 0)),
           notes: S.optional(S.String),
           type: S.optional(S.String),
-          scheduleStartMs: S.optional(S.String),
+          scheduleStartMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           blockingTriggerId: S.optional(__S(336, __c42, 0)),
           firingTriggerId: S.optional(__S(336, __c42, 0)),
           fingerprint: S.optional(S.String),
@@ -3595,8 +3595,8 @@ function __c66(j: number): any {
           disablingTriggerId: S.optional(__S(336, __c42, 0)),
           enablingTriggerId: S.optional(__S(336, __c42, 0)),
           accountId: S.optional(S.String),
-          scheduleEndMs: S.optional(S.String),
-          scheduleStartMs: S.optional(S.String),
+          scheduleEndMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          scheduleStartMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           variableId: S.optional(S.String),
           type: S.optional(S.String),
           containerId: S.optional(S.String),

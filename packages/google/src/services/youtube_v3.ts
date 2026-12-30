@@ -136,11 +136,11 @@ export interface VideoStatsContentDetails {
 /** Statistics about the video, such as the number of times the video was viewed or liked. */
 export interface VideoStatsStatistics {
   /** Output only. The number of times the video has been viewed. For all video formats (long-form, Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a television screen. */
-  viewCount?: string | undefined;
+  viewCount?: bigint | undefined;
   /** Output only. The number of comments for the video. */
-  commentCount?: string | undefined;
+  commentCount?: bigint | undefined;
   /** Output only. The number of users who have indicated that they liked the video by giving it a positive rating. */
-  likeCount?: string | undefined;
+  likeCount?: bigint | undefined;
 }
 /** Basic details about a video. This is a subset of the information in VideoSnippet. */
 export interface VideoStatsSnippet {
@@ -189,7 +189,7 @@ export interface BindLiveBroadcastsRequest {
 /** Statistics about a live broadcast, representing a snapshot at the time of the request. */
 export interface LiveBroadcastStatistics {
   /** Output only. Number of viewers watching the broadcast. Defaults to `0` when the broadcast isn't live or when view counts are hidden or unavailable. YouTube stops tracking concurrent viewers when the broadcast ends, so this property doesn't reflect viewers watching an archived replay. */
-  concurrentViewers?: string | undefined;
+  concurrentViewers?: bigint | undefined;
 }
 export type CuepointScheduleScheduleStrategyEnum =
   | "scheduleStrategyUnspecified"
@@ -930,13 +930,13 @@ export interface Cuepoint {
   /** Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break). */
   cueType?: CuepointCueTypeEnum | (string & {}) | undefined;
   /** Non-negative offset in milliseconds from the beginning of the broadcast's monitor stream (including the `testing` phase, if applicable) at which to insert the cuepoint; see [Setting time offsets](https://developers.google.com/youtube/data/live/getting-started#Setting_Time_Offsets). Setting this field (including `0`) requires `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and `walltimeMs` to insert the cuepoint immediately without requiring a monitor stream. Mutually exclusive with `walltimeMs`. */
-  insertionOffsetTimeMs?: string | undefined;
+  insertionOffsetTimeMs?: bigint | undefined;
   /** Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with fixed-duration ad breaks and `60` otherwise. */
   durationSecs?: number | undefined;
   /** Output only. Unique identifier assigned by YouTube for the inserted cuepoint resource. */
   id?: string | undefined;
   /** Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint. Mutually exclusive with `insertionOffsetTimeMs`. */
-  walltimeMs?: string | undefined;
+  walltimeMs?: bigint | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
 }
@@ -979,7 +979,7 @@ export interface LiveChatBanSnippet {
   /** Required. The type of ban. */
   type?: LiveChatBanSnippetTypeEnum | (string & {}) | undefined;
   /** Optional. Input only. The duration of the ban, in seconds. Set a value for this property only if the ban's type is `temporary`; the property is ignored for `permanent` bans. Acceptable values are up to `86400` (24 hours). The default value is `300` (5 minutes). */
-  banDurationSeconds?: string | undefined;
+  banDurationSeconds?: bigint | undefined;
   /** Required. Identifies the banned user. In `liveChatBans.insert` requests, set only `channelId`; the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response. */
   bannedUserDetails?: ChannelProfileDetails | undefined;
 }
@@ -1005,7 +1005,7 @@ export interface LiveChatPollDetailsPollMetadataPollOption {
   /** The text displayed for this poll choice. Maximum length is 35 characters. */
   optionText?: string | undefined;
   /** Output only. The vote count for this poll option. For an active poll, present only when the request is authorized by the channel owner or a user who has voted; for a closed poll, present with the final vote count. Do not set this field when creating a poll. */
-  tally?: string | undefined;
+  tally?: bigint | undefined;
 }
 export type LiveChatPollDetailsPollMetadataPollOptionList =
   Array<LiveChatPollDetailsPollMetadataPollOption>;
@@ -1079,7 +1079,7 @@ export interface LiveChatFanFundingEventDetails {
   /** A rendered string that displays the contribution amount and currency to the user. */
   amountDisplayString?: string | undefined;
   /** The amount of the fan funding contribution, in micros of the contribution currency. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** The comment added by the user to this fan funding event. */
   userComment?: string | undefined;
 }
@@ -1099,7 +1099,7 @@ export interface LiveChatUserBannedMessageDetails {
   /** The type of ban. Valid values are `permanent` and `temporary`. */
   banType?: LiveChatUserBannedMessageDetailsBanTypeEnum | (string & {}) | undefined;
   /** The duration of the ban, in seconds. This property is only present if `banType` is `temporary`. */
-  banDurationSeconds?: string | undefined;
+  banDurationSeconds?: bigint | undefined;
   /** The details of the user that was banned. */
   bannedUserDetails?: ChannelProfileDetails | undefined;
 }
@@ -1111,7 +1111,7 @@ export interface LiveChatSuperChatDetails {
   /** The tier for the paid message, matching the `snippet.messageType` property in a [superChatEvent](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent) resource. The tier is based on the purchase amount and determines the highlight color in the live chat UI, maximum message length, and ticker pin duration. Super Chat tiers are documented in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest purchase amount is tier `1`. */
   tier?: number | undefined;
   /** The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the user. */
   amountDisplayString?: string | undefined;
 }
@@ -1135,7 +1135,7 @@ export interface SuperStickerMetadata {
 }
 export interface LiveChatSuperStickerDetails {
   /** The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75). */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the user. */
   amountDisplayString?: string | undefined;
   /** The currency in which the purchase was made, specified as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code. */
@@ -1349,7 +1349,7 @@ export interface LiveStreamHealthStatus {
   /** Output only. A list of configuration issues affecting the stream. */
   configurationIssues?: LiveStreamConfigurationIssueList | undefined;
   /** Output only. The last time that the stream's health status was updated, as a UNIX timestamp in seconds. The API doesn't populate this field. */
-  lastUpdateTimeSeconds?: string | undefined;
+  lastUpdateTimeSeconds?: bigint | undefined;
 }
 export type LiveStreamStatusStreamStatusEnum =
   | "created"
@@ -1651,7 +1651,7 @@ export interface TestItem {
   /** Etag for the resource. See https://en.wikipedia.org/wiki/HTTP_ETag. */
   etag?: string | undefined;
   featuredPart?: boolean | undefined;
-  gaia?: string | undefined;
+  gaia?: bigint | undefined;
   id?: string | undefined;
   snippet?: TestItemTestItemSnippet | undefined;
 }
@@ -1700,7 +1700,7 @@ export interface ChannelToStoreLinkDetailsBillingDetails {
 /** Information specific to a store on a merchandising platform linked to a YouTube channel. */
 export interface ChannelToStoreLinkDetails {
   /** Google Merchant Center id of the store. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Landing page of the store. */
   storeUrl?: string | undefined;
   /** Name of the store. */
@@ -1725,7 +1725,7 @@ export interface ChannelToAffiliateProgramLinkDetails {
   /** Optional. Reason for the last update of the affiliate program status. */
   statusUpdateReason?: string | undefined;
   /** Required. Google Merchant Center ID of the partner. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
 }
 /** Basic information about a third party account link, including its type and type-specific information. */
 export interface ThirdPartyLinkSnippet {
@@ -2645,15 +2645,15 @@ export interface VideoContentDetails {
 /** Statistics about the video, such as the number of times the video was viewed or liked. */
 export interface VideoStatistics {
   /** Deprecated: Effective August 28, 2015, the property value is always `0`. */
-  favoriteCount?: string | undefined;
+  favoriteCount?: bigint | undefined;
   /** The number of users who have indicated that they disliked the video by giving it a negative rating. The `statistics.dislikeCount` property was made private as of December 13, 2021. This property is included in an API response only if the API request is authenticated by the video owner. See the [revision history](https://developers.google.com/youtube/data/revision_history#release_notes_12_15_2021) for details. */
-  dislikeCount?: string | undefined;
+  dislikeCount?: bigint | undefined;
   /** The number of users who have indicated that they liked the video by giving it a positive rating. */
-  likeCount?: string | undefined;
+  likeCount?: bigint | undefined;
   /** The number of times the video has been viewed. For all video formats (long-form, Live, and Shorts), `viewCount` counts views the moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a television screen. */
-  viewCount?: string | undefined;
+  viewCount?: bigint | undefined;
   /** The number of comments for the video. */
-  commentCount?: string | undefined;
+  commentCount?: bigint | undefined;
 }
 /** Details about paid content, such as paid product placement, sponsorships, or endorsement, contained in a YouTube video and a method to inform viewers of paid promotion. */
 export interface VideoPaidProductPlacementDetails {
@@ -2675,9 +2675,9 @@ export interface VideoPlayer {
   /** An `` tag that embeds a player that plays the video. * If the request specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), the embedded player scales proportionally to fit within those dimensions. * If the video's aspect ratio is unknown, the embedded player defaults to a 4:3 format. */
   embedHtml?: string | undefined;
   /** The width of the embedded player returned in `player.embedHtml`. Returned only if the request specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and the video's aspect ratio is known. */
-  embedWidth?: string | undefined;
+  embedWidth?: bigint | undefined;
   /** The height of the embedded player returned in `player.embedHtml`. Returned only if the request specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and the video's aspect ratio is known. */
-  embedHeight?: string | undefined;
+  embedHeight?: bigint | undefined;
 }
 /** Details about the brand partner linked to the video for Creator Initiated Brand Partner Access (CI BPA). */
 export interface BrandPartner {
@@ -2705,7 +2705,7 @@ export interface VideoFileDetailsVideoStream {
   /** The encoded video content's width in pixels. You can calculate the video's encoding aspect ratio as `widthPixels` / `heightPixels`. */
   widthPixels?: number | undefined;
   /** The video stream's bitrate, in bits per second. */
-  bitrateBps?: string | undefined;
+  bitrateBps?: bigint | undefined;
   /** The video stream's frame rate, in frames per second. */
   frameRateFps?: number | undefined;
   /** The video codec that the stream uses. */
@@ -2723,7 +2723,7 @@ export type VideoFileDetailsFileTypeEnum =
 /** Information about an audio stream. */
 export interface VideoFileDetailsAudioStream {
   /** The audio stream's bitrate, in bits per second. */
-  bitrateBps?: string | undefined;
+  bitrateBps?: bigint | undefined;
   /** A value that uniquely identifies an audio vendor. Typically, the value is a four-letter vendor code. */
   vendor?: string | undefined;
   /** The number of audio channels that the stream contains. */
@@ -2735,15 +2735,15 @@ export type VideoFileDetailsAudioStreamList = Array<VideoFileDetailsAudioStream>
 /** Describes original video file properties, including technical details about audio and video streams, but also metadata information like content length, digitization time, or geotagging information. */
 export interface VideoFileDetails {
   /** The uploaded video file's combined (video and audio) bitrate in bits per second. */
-  bitrateBps?: string | undefined;
+  bitrateBps?: bigint | undefined;
   /** The date and time when the uploaded video file was created. The value is specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-DDTHH:MM:SS+HH:MM` */
   creationTime?: string | undefined;
   /** The length of the uploaded video in milliseconds. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** A list of video streams contained in the uploaded video file. Each item in the list contains detailed metadata about a video stream. */
   videoStreams?: VideoFileDetailsVideoStreamList | undefined;
   /** The uploaded file's size in bytes. This field is present whether a video file or another type of file was uploaded. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** The uploaded file's type as detected by YouTube's video processing engine. YouTube only processes video files, though this field is present whether a video file or another type of file was uploaded. */
   fileType?: VideoFileDetailsFileTypeEnum | (string & {}) | undefined;
   /** The uploaded file's name. This field is present whether a video file or another type of file was uploaded. */
@@ -2766,11 +2766,11 @@ export type VideoProcessingDetailsProcessingStatusEnum =
 /** Video processing progress and completion time estimate. */
 export interface VideoProcessingDetailsProcessingProgress {
   /** An estimate of the total number of parts that need to be processed for the video. The number may be updated with more precise estimates while YouTube processes the video. */
-  partsTotal?: string | undefined;
+  partsTotal?: bigint | undefined;
   /** The number of parts of the video that YouTube has already processed. You can estimate the percentage of the video that YouTube has already processed by calculating `100 * partsProcessed / partsTotal`. Since the estimated number of parts could increase without a corresponding increase in the number of parts that have already been processed, the calculated progress could periodically decrease while YouTube processes a video. */
-  partsProcessed?: string | undefined;
+  partsProcessed?: bigint | undefined;
   /** An estimate of the amount of time, in milliseconds, that YouTube needs to finish processing the video. */
-  timeLeftMs?: string | undefined;
+  timeLeftMs?: bigint | undefined;
 }
 /** Describes processing status and progress and availability of some other Video resource parts. */
 export interface VideoProcessingDetails {
@@ -2805,7 +2805,7 @@ export interface VideoLiveStreamingDetails {
   /** The time that the broadcast actually ended. This value will not be available until the broadcast is over. */
   actualEndTime?: string | undefined;
   /** The number of viewers watching the broadcast at the time of the request. This count includes co-viewers when multiple people watch together on a television screen. The property and its value are present if the broadcast has active viewers and the broadcast owner hasn't hidden the viewcount for the video. YouTube stops tracking concurrent viewers when a broadcast ends, so this property isn't present for archived videos of completed broadcasts. The concurrent viewer counts that the YouTube Data API returns might differ from the processed, despammed concurrent viewer counts available through YouTube Analytics. Learn more about live streaming metrics in the [YouTube Help Center](https://support.google.com/youtube/answer/2853833). */
-  concurrentViewers?: string | undefined;
+  concurrentViewers?: bigint | undefined;
   /** The time that the broadcast actually started. This value will not be available until the broadcast begins. */
   actualStartTime?: string | undefined;
 }
@@ -3441,15 +3441,15 @@ export interface ChannelBrandingSettings {
 /** Statistics about a channel: number of subscribers, number of videos in the channel, etc. */
 export interface ChannelStatistics {
   /** The number of subscribers that the channel has. This value is rounded down to three significant figures, as explained in the [API revision history](https://developers.google.com/youtube/data/revision_history#release_notes_09_10_2019) and the [YouTube Help Center](https://support.google.com/youtube/answer/6051134). If `hiddenSubscriberCount` is `true`, this value is returned only to the channel owner. */
-  subscriberCount?: string | undefined;
+  subscriberCount?: bigint | undefined;
   /** Deprecated: This property isn't populated. */
-  commentCount?: string | undefined;
+  commentCount?: bigint | undefined;
   /** Indicates whether the channel's subscriber count is hidden from public view (`true` means the subscriber count is hidden). */
   hiddenSubscriberCount?: boolean | undefined;
   /** The number of public videos uploaded to the channel. Private and unlisted videos aren't included, even when requested by the channel owner. */
-  videoCount?: string | undefined;
+  videoCount?: bigint | undefined;
   /** The sum of the number of times all the videos in all formats have been viewed for a channel. For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` counts views the moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` includes co-views when multiple people watch together on a television screen. */
-  viewCount?: string | undefined;
+  viewCount?: bigint | undefined;
 }
 /** Channel localization setting. */
 export interface ChannelLocalization {
@@ -4359,7 +4359,7 @@ export interface ListSuperChatEventsRequest {
 }
 export interface SuperChatEventSnippet {
   /** The purchase amount, in micros of the purchase currency. For example, if the purchase amount is one dollar, the `snippet.amountMicros` property value is `1000000`. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
   /** The currency in which the purchase was made. The value is an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code. */
   currency?: string | undefined;
   /** The tier for the paid message, based on the purchase amount. In a [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages) resource, this value appears in `snippet.superChatDetails.tier` (for Super Chats) or `snippet.superStickerDetails.tier` (for Super Stickers). The tier determines the highlight color in live chat, the maximum message length, and how long the message stays pinned in the ticker. For tier details, see the [YouTube Help Center](https://support.google.com/youtube/answer/9178268). */
@@ -4675,9 +4675,9 @@ export interface InvideoTiming {
   /** Required. The timing method that determines when the watermark image appears during video playback. If the value is `offsetFromStart`, `offsetMs` represents an offset from the start of the video. If the value is `offsetFromEnd`, `offsetMs` represents an offset from the end of the video. */
   type?: InvideoTimingTypeEnum | (string & {}) | undefined;
   /** The length of time, in milliseconds, that the watermark image displays. If specified, the value must be at least `1000` milliseconds, and when `type` is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted, the watermark remains visible until the end of the video. If the video has end screens, the watermark is hidden before they appear, even when `durationMs` is set. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** Required. The time offset, in milliseconds, that determines when the watermark image appears during video playback. Depending on `type`, this value represents an offset from the start (`offsetFromStart`) or end (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs` must be at least `1000` milliseconds. */
-  offsetMs?: string | undefined;
+  offsetMs?: bigint | undefined;
 }
 /** A `watermark` resource (`InvideoBranding`) identifies an image that displays during playbacks of a channel's videos, along with the timing details that control when and how long it appears and an optional target channel that it links to. */
 export interface InvideoBranding {
@@ -7033,10 +7033,10 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cueType: S.optional(S.String),
-          insertionOffsetTimeMs: S.optional(S.String),
+          insertionOffsetTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           durationSecs: S.optional(S.Number),
           id: S.optional(S.String),
-          walltimeMs: S.optional(S.String),
+          walltimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Cuepoint" });
@@ -7090,7 +7090,7 @@ function __c27(j: number): any {
         S.Struct({
           liveChatId: S.optional(S.String),
           type: S.optional(S.String),
-          banDurationSeconds: S.optional(S.String),
+          banDurationSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           bannedUserDetails: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "LiveChatBanSnippet" });
@@ -7172,7 +7172,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           optionText: S.optional(S.String),
-          tally: S.optional(S.String),
+          tally: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LiveChatPollDetailsPollMetadataPollOption" });
     case 1:
@@ -7224,7 +7224,7 @@ function __c31(j: number): any {
         S.Struct({
           currency: S.optional(S.String),
           amountDisplayString: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           userComment: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatFanFundingEventDetails" });
@@ -7246,7 +7246,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           banType: S.optional(S.String),
-          banDurationSeconds: S.optional(S.String),
+          banDurationSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           bannedUserDetails: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "LiveChatUserBannedMessageDetails" });
@@ -7256,7 +7256,7 @@ function __c31(j: number): any {
           userComment: S.optional(S.String),
           currency: S.optional(S.String),
           tier: S.optional(S.Number),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           amountDisplayString: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatSuperChatDetails" });
@@ -7276,7 +7276,7 @@ function __c31(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           amountDisplayString: S.optional(S.String),
           currency: S.optional(S.String),
           superStickerMetadata: S.optional(__S(960, __c30, 0)),
@@ -7448,7 +7448,7 @@ function __c35(j: number): any {
         S.Struct({
           status: S.optional(S.String),
           configurationIssues: S.optional(__S(1124, __c35, 4)),
-          lastUpdateTimeSeconds: S.optional(S.String),
+          lastUpdateTimeSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LiveStreamHealthStatus" });
     case 6:
@@ -7766,7 +7766,7 @@ function __c46(j: number): any {
         S.Struct({
           etag: S.optional(S.String),
           featuredPart: S.optional(S.Boolean),
-          gaia: S.optional(S.String),
+          gaia: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
           snippet: S.optional(__S(2496, __c78, 0)),
         }),
@@ -7817,9 +7817,9 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          viewCount: S.optional(S.String),
-          commentCount: S.optional(S.String),
-          likeCount: S.optional(S.String),
+          viewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          likeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoStatsStatistics" });
     case 3:
@@ -7901,7 +7901,7 @@ function __c50(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           storeUrl: S.optional(S.String),
           storeName: S.optional(S.String),
           merchantAffiliateProgramDetails: S.optional(__S(1601, __c50, 1)),
@@ -7914,7 +7914,7 @@ function __c50(j: number): any {
           statusUpdateTime: S.optional(S.String),
           programStatus: S.optional(S.String),
           statusUpdateReason: S.optional(S.String),
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ChannelToAffiliateProgramLinkDetails" });
     case 5:
@@ -8104,11 +8104,11 @@ function __c52(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          favoriteCount: S.optional(S.String),
-          dislikeCount: S.optional(S.String),
-          likeCount: S.optional(S.String),
-          viewCount: S.optional(S.String),
-          commentCount: S.optional(S.String),
+          favoriteCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dislikeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          likeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          viewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoStatistics" });
     case 8:
@@ -8129,8 +8129,8 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           embedHtml: S.optional(S.String),
-          embedWidth: S.optional(S.String),
-          embedHeight: S.optional(S.String),
+          embedWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          embedHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoPlayer" });
     case 11:
@@ -8148,7 +8148,7 @@ function __c52(j: number): any {
           rotation: S.optional(S.String),
           vendor: S.optional(S.String),
           widthPixels: S.optional(S.Number),
-          bitrateBps: S.optional(S.String),
+          bitrateBps: S.optional(S.BigInt.pipe(T.BigIntString())),
           frameRateFps: S.optional(S.Number),
           codec: S.optional(S.String),
         }),
@@ -8158,7 +8158,7 @@ function __c52(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          bitrateBps: S.optional(S.String),
+          bitrateBps: S.optional(S.BigInt.pipe(T.BigIntString())),
           vendor: S.optional(S.String),
           channelCount: S.optional(S.Number),
           codec: S.optional(S.String),
@@ -8169,11 +8169,11 @@ function __c52(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          bitrateBps: S.optional(S.String),
+          bitrateBps: S.optional(S.BigInt.pipe(T.BigIntString())),
           creationTime: S.optional(S.String),
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           videoStreams: S.optional(__S(1677, __c52, 13)),
-          fileSize: S.optional(S.String),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileType: S.optional(S.String),
           fileName: S.optional(S.String),
           container: S.optional(S.String),
@@ -8183,9 +8183,9 @@ function __c52(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          partsTotal: S.optional(S.String),
-          partsProcessed: S.optional(S.String),
-          timeLeftMs: S.optional(S.String),
+          partsTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
+          partsProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          timeLeftMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoProcessingDetailsProcessingProgress" });
     case 18:
@@ -8208,7 +8208,7 @@ function __c52(j: number): any {
           scheduledStartTime: S.optional(S.String),
           activeLiveChatId: S.optional(S.String),
           actualEndTime: S.optional(S.String),
-          concurrentViewers: S.optional(S.String),
+          concurrentViewers: S.optional(S.BigInt.pipe(T.BigIntString())),
           actualStartTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoLiveStreamingDetails" });
@@ -8645,11 +8645,11 @@ function __c57(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          subscriberCount: S.optional(S.String),
-          commentCount: S.optional(S.String),
+          subscriberCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           hiddenSubscriberCount: S.optional(S.Boolean),
-          videoCount: S.optional(S.String),
-          viewCount: S.optional(S.String),
+          videoCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          viewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ChannelStatistics" });
     case 14:
@@ -8970,7 +8970,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          concurrentViewers: S.optional(S.String),
+          concurrentViewers: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LiveBroadcastStatistics" });
     case 1:
@@ -9678,7 +9678,7 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           currency: S.optional(S.String),
           messageType: S.optional(S.Number),
           commentText: S.optional(S.String),
@@ -10051,8 +10051,8 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          durationMs: S.optional(S.String),
-          offsetMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          offsetMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "InvideoTiming" });
     case 2:

@@ -170,7 +170,7 @@ export interface ListBootImageOperationsRequest {
   /** ID of the boot image to list operations for. To get the boot image ID, use a [BootImageService.List] request. */
   bootImageId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListBootImageOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListBootImageOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -208,7 +208,7 @@ export interface ListBootImagesRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListBootImagesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListBootImagesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `bootImageId`, `createTime`, `updateTime`. Default order: `bootImageId asc`. */
@@ -469,7 +469,7 @@ function __c6(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           bootImageId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -498,7 +498,7 @@ function __c7(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

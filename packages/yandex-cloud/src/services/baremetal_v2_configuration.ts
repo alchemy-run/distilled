@@ -33,7 +33,7 @@ export interface ListConfigurationRentalPeriodsRequest {
   /** ID of the Configuration resource to return. To get the configuration ID, use a [ConfigurationService.List] request. */
   configurationId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListConfigurationRentalPeriodsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListConfigurationRentalPeriodsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -65,7 +65,7 @@ export interface StoragePartition {
   /** Partition type. */
   type: StoragePartitionType;
   /** Size of the storage partition. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** Storage mount point. */
   mountPoint: string;
 }
@@ -79,7 +79,7 @@ export interface Disk {
   /** Type of the disk drive. */
   type: DiskDriveType;
   /** Size of the disk. */
-  sizeBytes: string;
+  sizeBytes: bigint;
 }
 /** RaidType represents different RAID configurations. */
 export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
@@ -194,7 +194,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           configurationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -245,7 +245,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String.pipe(S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED")),
-          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           mountPoint: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StoragePartition" });
@@ -256,7 +256,7 @@ function __c2(j: number): any {
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           type: S.String.pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
-          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Disk" });
     case 3:

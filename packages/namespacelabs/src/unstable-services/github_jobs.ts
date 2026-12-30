@@ -139,12 +139,12 @@ export class Unauthenticated
 
 export interface DescribeJobRequest {
   /** The GitHub Actions job ID to describe. This is the numeric identifier visible in the GitHub job URL (e.g., ".../job/1234567890"). */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
 }
 /** RunnerInfo contains information about the runner executing the job. */
 export interface RunnerInfo {
   /** Unique identifier for the runner. */
-  runnerId: string;
+  runnerId: bigint;
   /** Name of the runner. */
   runnerName: string;
   /** Instance ID of the underlying compute instance. */
@@ -162,11 +162,11 @@ export interface Job {
   /** Tenant ID that owns this job. */
   tenantId: string;
   /** Unique identifier for the job. */
-  jobId: string;
+  jobId: bigint;
   /** Repository in "owner/repo" format. */
   repository: string;
   /** GitHub workflow run ID. */
-  runId: string;
+  runId: bigint;
   /** Name of the workflow as defined in the workflow file. */
   workflowName: string;
   /** Name of the job as defined in the workflow file. */
@@ -210,7 +210,7 @@ export interface ListJobsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Filter jobs by time range (based on created_at timestamp). */
   timeRange?: TimestampRange | undefined;
   /** Filter jobs by conclusion (e.g., "success", "failure", "cancelled"). Only applies to completed jobs. */
@@ -315,7 +315,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobId: S.optional(S.String),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -337,7 +337,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          runnerId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          runnerId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           runnerName: S.String.pipe(S.withDecodingDefaultKey("")),
           instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           containerName: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -353,9 +353,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
-          jobId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          jobId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           repository: S.String.pipe(S.withDecodingDefaultKey("")),
-          runId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          runId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           workflowName: S.String.pipe(S.withDecodingDefaultKey("")),
           jobName: S.String.pipe(S.withDecodingDefaultKey("")),
           conclusion: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -394,7 +394,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeRange: S.optional(__S(16, __c2, 0)),
           conclusion: S.optional(__S(18, __c2, 2)),
           repository: S.optional(__S(18, __c2, 2)),

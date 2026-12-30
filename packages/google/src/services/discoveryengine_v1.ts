@@ -628,11 +628,11 @@ export type GoogleCloudDiscoveryengineV1AnswerCitationSourceList =
 /** Citation info for a segment. */
 export interface GoogleCloudDiscoveryengineV1AnswerCitation {
   /** End of the attributed segment, exclusive. Measured in bytes (UTF-8 unicode). If there are multi-byte characters,such as non-ASCII characters, the index measurement is longer than the string length. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
   /** Citation sources for the attributed segment. */
   sources?: GoogleCloudDiscoveryengineV1AnswerCitationSourceList | undefined;
   /** Index indicates the start of the segment, measured in bytes (UTF-8 unicode). If there are multi-byte characters,such as non-ASCII characters, the index measurement is longer than the string length. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
 }
 export type GoogleCloudDiscoveryengineV1AnswerCitationList =
   Array<GoogleCloudDiscoveryengineV1AnswerCitation>;
@@ -720,13 +720,13 @@ export interface GoogleCloudDiscoveryengineV1AnswerGroundingSupport {
   /** A score in the range of [0, 1] describing how grounded is a specific claim by the references. Higher value means that the claim is better supported by the reference chunks. */
   groundingScore?: number | undefined;
   /** Required. Index indicates the start of the claim, measured in bytes (UTF-8 unicode). */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
   /** Optional. Citation sources for the claim. */
   sources?: GoogleCloudDiscoveryengineV1AnswerCitationSourceList | undefined;
   /** Indicates that this claim required grounding check. When the system decided this claim didn't require attribution/grounding check, this field is set to false. In that case, no grounding check was done for the claim and therefore `grounding_score`, `sources` is not returned. */
   groundingCheckRequired?: boolean | undefined;
   /** Required. End of the claim, exclusive. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
 }
 export type GoogleCloudDiscoveryengineV1AnswerGroundingSupportList =
   Array<GoogleCloudDiscoveryengineV1AnswerGroundingSupport>;
@@ -945,11 +945,11 @@ export interface GoogleCloudDiscoveryengineV1AssistantGroundedContentTextGroundi
   /** Score for the segment. */
   groundingScore?: number | undefined;
   /** End of the segment, exclusive. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
   /** References for the segment. */
   referenceIndices?: IntegerList | undefined;
   /** Zero-based index indicating the start of the segment, measured in bytes of a UTF-8 string (i.e. characters encoded on multiple bytes have a length of more than one). */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
 }
 export type GoogleCloudDiscoveryengineV1AssistantGroundedContentTextGroundingMetadataSegmentList =
   Array<GoogleCloudDiscoveryengineV1AssistantGroundedContentTextGroundingMetadataSegment>;
@@ -1275,7 +1275,7 @@ export type GoogleCloudDiscoveryengineV1TargetSiteIndexingStatusEnum =
 /** Failed due to insufficient quota. */
 export interface GoogleCloudDiscoveryengineV1TargetSiteFailureReasonQuotaFailure {
   /** This number is an estimation on how much total quota this project needs to successfully complete indexing. */
-  totalRequiredQuota?: string | undefined;
+  totalRequiredQuota?: bigint | undefined;
 }
 /** Site search indexing failure reasons. */
 export interface GoogleCloudDiscoveryengineV1TargetSiteFailureReason {
@@ -1713,7 +1713,7 @@ export interface CollectProjectsLocationsCollectionsDataStoresUserEventsRequest 
   /** Required. The parent resource name. If the collect user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the collect user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
   /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
   userEvent?: string | undefined;
   /** The URL including cgi-parameters but excluding the hash fragment with a length limit of 5,000 characters. This is often more useful than the referer URL, because many browsers only send the domain for third-party requests. */
@@ -1736,7 +1736,7 @@ export interface CollectProjectsLocationsDataStoresUserEventsRequest {
   /** Required. The parent resource name. If the collect user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the collect user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
   /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
   /** The URL including cgi-parameters but excluding the hash fragment with a length limit of 5,000 characters. This is often more useful than the referer URL, because many browsers only send the domain for third-party requests. */
   uri?: string | undefined;
 }
@@ -1748,7 +1748,7 @@ export interface CollectProjectsLocationsUserEventsRequest {
   /** Required. The parent resource name. If the collect user event action is applied in DataStore level, the format is: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`. If the collect user event action is applied in Location level, for example, the event with Document across multiple DataStore, the format is: `projects/{project}/locations/{location}`. */
   parent: string;
   /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
   userEvent?: string | undefined;
 }
@@ -2075,16 +2075,16 @@ export type GoogleCloudDiscoveryengineV1SearchResponseSummarySummarySkippedReaso
 /** Citation source. */
 export interface GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource {
   /** Document reference index from SummaryWithMetadata.references. It is 0-indexed and the value will be zero if the reference_index is not set explicitly. */
-  referenceIndex?: string | undefined;
+  referenceIndex?: bigint | undefined;
 }
 export type GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSourceList =
   Array<GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource>;
 /** Citation info for a segment. */
 export interface GoogleCloudDiscoveryengineV1SearchResponseSummaryCitation {
   /** End of the attributed segment, exclusive. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
   /** Index indicates the start of the segment, measured in bytes/unicode. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
   /** Citation sources for the attributed segment. */
   sources?: GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSourceList | undefined;
 }
@@ -2572,17 +2572,17 @@ export interface GoogleCloudDiscoveryengineV1DataStoreServingConfigDataStore {
 /** Estimation of data size per data store. */
 export interface GoogleCloudDiscoveryengineV1DataStoreBillingEstimation {
   /** Data size for unstructured data in terms of bytes. */
-  unstructuredDataSize?: string | undefined;
+  unstructuredDataSize?: bigint | undefined;
   /** Last updated timestamp for structured data. */
   structuredDataUpdateTime?: string | undefined;
   /** Data size for websites in terms of bytes. */
-  websiteDataSize?: string | undefined;
+  websiteDataSize?: bigint | undefined;
   /** Last updated timestamp for websites. */
   websiteDataUpdateTime?: string | undefined;
   /** Last updated timestamp for unstructured data. */
   unstructuredDataUpdateTime?: string | undefined;
   /** Data size for structured data in terms of bytes. */
-  structuredDataSize?: string | undefined;
+  structuredDataSize?: bigint | undefined;
 }
 /** Defines the structure and layout of a type of document data. */
 export interface GoogleCloudDiscoveryengineV1Schema {
@@ -2653,7 +2653,7 @@ export interface GoogleCloudDiscoveryengineV1CmekConfig {
   /** Output only. The states of the CmekConfig. */
   state?: GoogleCloudDiscoveryengineV1CmekConfigStateEnum | (string & {}) | undefined;
   /** Output only. The timestamp of the last key rotation. */
-  lastRotationTimestampMicros?: string | undefined;
+  lastRotationTimestampMicros?: bigint | undefined;
   /** Output only. The default CmekConfig for the Customer. */
   isDefault?: boolean | undefined;
   /** Output only. Whether the NotebookLM Corpus is ready to be used. */
@@ -3020,7 +3020,7 @@ export interface GoogleCloudDiscoveryengineV1AnswerGenerationSpecUserDefinedClas
   /** Optional. Whether or not to enable and include user defined classifier. */
   enableUserDefinedClassifier?: boolean | undefined;
   /** Optional. The top-k value to be used for the user defined classifier. */
-  topK?: string | undefined;
+  topK?: bigint | undefined;
   /** Optional. The seed value to be used for the user defined classifier. */
   seed?: number | undefined;
 }
@@ -3214,7 +3214,7 @@ export interface GoogleCloudDiscoveryengineV1EngineMediaRecommendationEngineConf
 /** Feature configurations that are required for creating a Most Popular engine. */
 export interface GoogleCloudDiscoveryengineV1EngineMediaRecommendationEngineConfigMostPopularFeatureConfig {
   /** The time window of which the engine is queried at training and prediction time. Positive integers only. The value translates to the last X days of events. Currently required for the `most-popular-items` engine. */
-  timeWindowDays?: string | undefined;
+  timeWindowDays?: bigint | undefined;
 }
 /** More feature configs of the selected engine type. */
 export interface GoogleCloudDiscoveryengineV1EngineMediaRecommendationEngineConfigEngineFeaturesConfig {
@@ -3880,7 +3880,7 @@ export interface GoogleCloudDiscoveryengineV1LicenseConfig {
   /** Optional. Whether the license config should be auto renewed when it reaches the end date. */
   autoRenew?: boolean | undefined;
   /** Required. Number of licenses purchased. */
-  licenseCount?: string | undefined;
+  licenseCount?: bigint | undefined;
   /** Output only. The date when the subscription is terminated earlier than the expiration date. */
   earlyTerminationDate?: GoogleTypeDate | undefined;
   /** Output only. Indication of whether the subscription is terminated earlier than the expiration date. */
@@ -4110,13 +4110,13 @@ export interface DisableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchE
 /** Request message for LicenseConfigService.DistributeLicenseConfig method. */
 export interface GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest {
   /** Required. The number of licenses to distribute. */
-  licenseCount?: string | undefined;
+  licenseCount?: bigint | undefined;
   /** Required. The target GCP project region to distribute the license config to. */
   location?: string | undefined;
   /** Optional. Distribute seats to this license config instead of creating a new one. If not specified, a new license config will be created from the billing account license config. */
   licenseConfigId?: string | undefined;
   /** Required. The target GCP project number to distribute the license config to. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
 }
 export interface DistributeLicenseConfigBillingAccountsBillingAccountLicenseConfigsRequest extends GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -6153,7 +6153,7 @@ export interface GoogleCloudDiscoveryengineV1CompletionSuggestion {
   /** Required. The suggestion text. */
   suggestion?: string | undefined;
   /** Frequency of this suggestion. Will be used to rank suggestions when score is not available. */
-  frequency?: string | undefined;
+  frequency?: bigint | undefined;
   /** If two suggestions have the same groupId, they will not be returned together. Instead the one ranked higher will be returned. This can be used to deduplicate semantically identical suggestions. */
   groupId?: string | undefined;
   /** Global score of this suggestion. Control how this suggestion would be scored / ranked. */
@@ -6355,7 +6355,7 @@ export interface GoogleCloudDiscoveryengineV1FeedbackConversationInfo {
   /** Optional. The full resource name of the Sobi task if the conversation was handled by a long-running agent task. Format (canonical, or the short alias the Task API also accepts): projects/{project}/locations/{location}/agents/{agent}/tasks/{task} projects/{project}/locations/{location}/tasks/{task} */
   taskName?: string | undefined;
   /** Optional. The `TaskServerEvent.seq_num` of the step that opened the rated agent task reply. */
-  stepSeqNum?: string | undefined;
+  stepSeqNum?: bigint | undefined;
   /** Optional. The token which could be used to fetch the answer log. */
   answerQueryToken?: string | undefined;
   /** The index of the user input within the conversation messages. */
@@ -6674,7 +6674,7 @@ export type DoubleMap = { [key: string]: number | undefined };
 /** Metadata that describes a custom tuned model. */
 export interface GoogleCloudDiscoveryengineV1CustomTuningModel {
   /** The version of the model. */
-  modelVersion?: string | undefined;
+  modelVersion?: bigint | undefined;
   /** The state that the model is in (e.g.`TRAINING` or `TRAINING_FAILED`). */
   modelState?: GoogleCloudDiscoveryengineV1CustomTuningModelModelStateEnum | undefined;
   /** The display name of the model. */
@@ -7192,7 +7192,7 @@ export interface ListProjectsLocationsUserStoresLicenseConfigsUsageStatsRequest 
 /** Stats about users' licenses. */
 export interface GoogleCloudDiscoveryengineV1LicenseConfigUsageStats {
   /** Required. The number of licenses used. */
-  usedLicenseCount?: string | undefined;
+  usedLicenseCount?: bigint | undefined;
   /** Required. The LicenseConfig name. */
   licenseConfig?: string | undefined;
 }
@@ -7832,7 +7832,7 @@ export interface GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest {
   /** Optional. If set to true, retract the entire license config. Otherwise, retract the specified license count. */
   fullRetract?: boolean | undefined;
   /** Optional. The number of licenses to retract. Only used when full_retract is false. */
-  licenseCount?: string | undefined;
+  licenseCount?: bigint | undefined;
 }
 export interface RetractLicenseConfigBillingAccountsBillingAccountLicenseConfigsRequest extends GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -8171,7 +8171,7 @@ export interface GoogleCloudDiscoveryengineV1SearchResponseFacetFacetValue {
   /** Text value of a facet, such as "Black" for facet "colors". */
   value?: string | undefined;
   /** Number of items that have this facet value. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type GoogleCloudDiscoveryengineV1SearchResponseFacetFacetValueList =
   Array<GoogleCloudDiscoveryengineV1SearchResponseFacetFacetValue>;
@@ -8193,7 +8193,7 @@ export type GoogleCloudDiscoveryengineV1SearchResponseSemanticStateEnum =
 /** Information describing query expansion including whether expansion has occurred. */
 export interface GoogleCloudDiscoveryengineV1SearchResponseQueryExpansionInfo {
   /** Number of pinned results. This field will only be set when expansion happens and SearchRequest.QueryExpansionSpec.pin_unexpanded_results is set to true. */
-  pinnedResultCount?: string | undefined;
+  pinnedResultCount?: bigint | undefined;
   /** Bool describing whether query expansion has occurred. */
   expandedQuery?: boolean | undefined;
 }
@@ -15907,7 +15907,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalRequiredQuota: S.optional(S.String),
+          totalRequiredQuota: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1TargetSiteFailureReasonQuotaFailure" });
     case 1:
@@ -17783,7 +17783,7 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           suggestion: S.optional(S.String),
-          frequency: S.optional(S.String),
+          frequency: S.optional(S.BigInt.pipe(T.BigIntString())),
           groupId: S.optional(S.String),
           globalScore: S.optional(S.Number),
           languageCode: S.optional(S.String),
@@ -18013,7 +18013,7 @@ function __c89(j: number): any {
           query: S.optional(__S(10528, __c329, 0)),
           session: S.optional(S.String),
           taskName: S.optional(S.String),
-          stepSeqNum: S.optional(S.String),
+          stepSeqNum: S.optional(S.BigInt.pipe(T.BigIntString())),
           answerQueryToken: S.optional(S.String),
           questionIndex: S.optional(S.Number),
         }),
@@ -18533,7 +18533,7 @@ function __c110(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          modelVersion: S.optional(S.String),
+          modelVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           modelState: S.optional(S.String),
           displayName: S.optional(S.String),
           trainingStartTime: S.optional(S.String),
@@ -19404,7 +19404,7 @@ function __c151(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          usedLicenseCount: S.optional(S.String),
+          usedLicenseCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           licenseConfig: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1LicenseConfigUsageStats" });
@@ -19739,7 +19739,7 @@ function __c163(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          ets: S.optional(S.String.pipe(T.Query())),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           userEvent: S.optional(S.String.pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -19983,7 +19983,7 @@ function __c175(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           userEvent: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          ets: S.optional(S.String.pipe(T.Query())),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20215,7 +20215,7 @@ function __c186(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          ets: S.optional(S.String.pipe(T.Query())),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           userEvent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20782,7 +20782,7 @@ function __c212(j: number): any {
         S.Struct({
           licenseConfig: S.optional(S.String),
           fullRetract: S.optional(S.Boolean),
-          licenseCount: S.optional(S.String),
+          licenseCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest" });
     case 1:
@@ -21018,7 +21018,7 @@ function __c214(j: number): any {
         S.Struct({
           interval: S.optional(__S(6849, __c214, 1)),
           value: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1SearchResponseFacetFacetValue" });
     case 23:
@@ -21036,7 +21036,7 @@ function __c214(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          pinnedResultCount: S.optional(S.String),
+          pinnedResultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandedQuery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1SearchResponseQueryExpansionInfo" });
@@ -22355,7 +22355,7 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceIndex: S.optional(S.String),
+          referenceIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource" });
     case 1:
@@ -22363,8 +22363,8 @@ function __c255(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endIndex: S.optional(S.String),
-          startIndex: S.optional(S.String),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           sources: S.optional(__S(8161, __c255, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1SearchResponseSummaryCitation" });
@@ -22555,7 +22555,7 @@ function __c261(j: number): any {
           kmsKeyVersion: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          lastRotationTimestampMicros: S.optional(S.String),
+          lastRotationTimestampMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           isDefault: S.optional(S.Boolean),
           notebooklmState: S.optional(S.String),
         }),
@@ -22672,12 +22672,12 @@ function __c263(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          unstructuredDataSize: S.optional(S.String),
+          unstructuredDataSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           structuredDataUpdateTime: S.optional(S.String),
-          websiteDataSize: S.optional(S.String),
+          websiteDataSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           websiteDataUpdateTime: S.optional(S.String),
           unstructuredDataUpdateTime: S.optional(S.String),
-          structuredDataSize: S.optional(S.String),
+          structuredDataSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1DataStoreBillingEstimation" });
     case 11:
@@ -23092,7 +23092,7 @@ function __c274(j: number): any {
           temperature: S.optional(S.Number),
           taskMarker: S.optional(S.String),
           enableUserDefinedClassifier: S.optional(S.Boolean),
-          topK: S.optional(S.String),
+          topK: S.optional(S.BigInt.pipe(T.BigIntString())),
           seed: S.optional(S.Number),
         }),
       ).annotate({
@@ -23288,7 +23288,7 @@ function __c282(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timeWindowDays: S.optional(S.String),
+          timeWindowDays: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -23957,7 +23957,7 @@ function __c304(j: number): any {
       return S.suspend(() =>
         S.Struct({
           autoRenew: S.optional(S.Boolean),
-          licenseCount: S.optional(S.String),
+          licenseCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           earlyTerminationDate: S.optional(__S(10624, __c332, 0)),
           earlyTerminated: S.optional(S.Boolean),
           lastUserUpdateTime: S.optional(S.String),
@@ -24582,9 +24582,9 @@ function __c328(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endIndex: S.optional(S.String),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           sources: S.optional(__S(10497, __c328, 1)),
-          startIndex: S.optional(S.String),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1AnswerCitation" });
     case 3:
@@ -24660,10 +24660,10 @@ function __c328(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groundingScore: S.optional(S.Number),
-          startIndex: S.optional(S.String),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           sources: S.optional(__S(10497, __c328, 1)),
           groundingCheckRequired: S.optional(S.Boolean),
-          endIndex: S.optional(S.String),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1AnswerGroundingSupport" });
     case 13:
@@ -24853,9 +24853,9 @@ function __c331(j: number): any {
         S.Struct({
           text: S.optional(S.String),
           groundingScore: S.optional(S.Number),
-          endIndex: S.optional(S.String),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           referenceIndices: S.optional(__S(10240, __c320, 0)),
-          startIndex: S.optional(S.String),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -25447,10 +25447,10 @@ function __c355(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          licenseCount: S.optional(S.String),
+          licenseCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
           licenseConfigId: S.optional(S.String),
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest" });
     case 1:

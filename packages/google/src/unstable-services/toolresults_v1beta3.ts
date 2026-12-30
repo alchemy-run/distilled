@@ -187,7 +187,7 @@ export interface ListStepAccessibilityClustersResponse {
 /** A Timestamp represents a point in time independent of any time zone or local calendar, encoded as a count of seconds and fractions of seconds at nanosecond resolution. The count is relative to an epoch at UTC midnight on January 1, 1970, in the proleptic Gregorian calendar which extends the Gregorian calendar backwards to year one. All minutes are 60 seconds long. Leap seconds are "smeared" so that no leap second table is needed for interpretation, using a [24-hour linear smear](https://developers.google.com/time/smear). The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By restricting to that range, we ensure that we can convert to and from [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) date strings. */
 export interface Timestamp {
   /** Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive. */
-  seconds?: string | undefined;
+  seconds?: bigint | undefined;
   /** Non-negative fractions of a second at nanosecond resolution. Negative second values with fractions must still have non-negative nanos values that count forward in time. Must be from 0 to 999,999,999 inclusive. */
   nanos?: number | undefined;
 }
@@ -314,7 +314,7 @@ export interface Duration {
   /** Signed fractions of a second at nanosecond resolution of the span of time. Durations less than one second are represented with a 0 `seconds` field and a positive or negative `nanos` field. For durations of one second or more, a non-zero value for the `nanos` field must be of the same sign as the `seconds` field. Must be from -999,999,999 to +999,999,999 inclusive. */
   nanos?: number | undefined;
   /** Signed seconds of the span of time. Must be from -315,576,000,000 to +315,576,000,000 inclusive. Note: these bounds are computed from: 60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years */
-  seconds?: string | undefined;
+  seconds?: bigint | undefined;
 }
 /** iOS app information */
 export interface IosAppInfo {
@@ -698,9 +698,9 @@ export interface CPUInfo {
 }
 export interface MemoryInfo {
   /** Total memory available on the device in KiB */
-  memoryTotalInKibibyte?: string | undefined;
+  memoryTotalInKibibyte?: bigint | undefined;
   /** Maximum memory that can be allocated to the process in KiB */
-  memoryCapInKibibyte?: string | undefined;
+  memoryCapInKibibyte?: bigint | undefined;
 }
 /** Encapsulates performance environment info */
 export interface PerfEnvironment {
@@ -711,37 +711,37 @@ export interface PerfEnvironment {
 }
 export interface GraphicsStatsBucket {
   /** Number of frames in the bucket. */
-  frameCount?: string | undefined;
+  frameCount?: bigint | undefined;
   /** Lower bound of render time in milliseconds. */
-  renderMillis?: string | undefined;
+  renderMillis?: bigint | undefined;
 }
 export type GraphicsStatsBucketList = Array<GraphicsStatsBucket>;
 /** Graphics statistics for the App. The information is collected from 'adb shell dumpsys graphicsstats'. For more info see: https://developer.android.com/training/testing/performance.html Statistics will only be present for API 23+. */
 export interface GraphicsStats {
   /** Total "slow UI thread" events. */
-  slowUiThreadCount?: string | undefined;
+  slowUiThreadCount?: bigint | undefined;
   /** 50th percentile frame render time in milliseconds. */
-  p50Millis?: string | undefined;
+  p50Millis?: bigint | undefined;
   /** Total frames with slow render time. Should be <= total_frames. */
-  jankyFrames?: string | undefined;
+  jankyFrames?: bigint | undefined;
   /** Total "slow bitmap upload" events. */
-  slowBitmapUploadCount?: string | undefined;
+  slowBitmapUploadCount?: bigint | undefined;
   /** Histogram of frame render times. There should be 154 buckets ranging from [5ms, 6ms) to [4950ms, infinity) */
   buckets?: GraphicsStatsBucketList | undefined;
   /** 95th percentile frame render time in milliseconds. */
-  p95Millis?: string | undefined;
+  p95Millis?: bigint | undefined;
   /** Total "slow draw" events. */
-  slowDrawCount?: string | undefined;
+  slowDrawCount?: bigint | undefined;
   /** 99th percentile frame render time in milliseconds. */
-  p99Millis?: string | undefined;
+  p99Millis?: bigint | undefined;
   /** Total frames rendered by package. */
-  totalFrames?: string | undefined;
+  totalFrames?: bigint | undefined;
   /** Total "missed vsync" events. */
-  missedVsyncCount?: string | undefined;
+  missedVsyncCount?: bigint | undefined;
   /** 90th percentile frame render time in milliseconds. */
-  p90Millis?: string | undefined;
+  p90Millis?: bigint | undefined;
   /** Total "high input latency" events. */
-  highInputLatencyCount?: string | undefined;
+  highInputLatencyCount?: bigint | undefined;
 }
 export interface AppStartTime {
   /** Optional. The time from app start to reaching the developer-reported "fully drawn" time. This is only stored if the app includes a call to Activity.reportFullyDrawn(). See https://developer.android.com/topic/performance/launch-time.html#time-full */
@@ -2823,7 +2823,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.String),
+          seconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Timestamp" });
@@ -3045,7 +3045,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nanos: S.optional(S.Number),
-          seconds: S.optional(S.String),
+          seconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Duration" });
   }
@@ -3287,8 +3287,8 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          memoryTotalInKibibyte: S.optional(S.String),
-          memoryCapInKibibyte: S.optional(S.String),
+          memoryTotalInKibibyte: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryCapInKibibyte: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MemoryInfo" });
     case 2:
@@ -3301,8 +3301,8 @@ function __c47(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          frameCount: S.optional(S.String),
-          renderMillis: S.optional(S.String),
+          frameCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          renderMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GraphicsStatsBucket" });
     case 4:
@@ -3310,18 +3310,18 @@ function __c47(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          slowUiThreadCount: S.optional(S.String),
-          p50Millis: S.optional(S.String),
-          jankyFrames: S.optional(S.String),
-          slowBitmapUploadCount: S.optional(S.String),
+          slowUiThreadCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          p50Millis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          jankyFrames: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowBitmapUploadCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           buckets: S.optional(__S(756, __c47, 4)),
-          p95Millis: S.optional(S.String),
-          slowDrawCount: S.optional(S.String),
-          p99Millis: S.optional(S.String),
-          totalFrames: S.optional(S.String),
-          missedVsyncCount: S.optional(S.String),
-          p90Millis: S.optional(S.String),
-          highInputLatencyCount: S.optional(S.String),
+          p95Millis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slowDrawCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          p99Millis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalFrames: S.optional(S.BigInt.pipe(T.BigIntString())),
+          missedVsyncCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          p90Millis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          highInputLatencyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GraphicsStats" });
     case 6:

@@ -129,7 +129,7 @@ export interface Size {
   /** Height of this size. Acceptable values are 0 to 32767, inclusive. */
   height?: number | undefined;
   /** ID of this size. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#size". */
   kind?: string | undefined;
   /** Width of this size. Acceptable values are 0 to 32767, inclusive. */
@@ -178,7 +178,7 @@ export interface CreativeClickThroughUrl {
   /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If landingPageId is specified then that landing page's URL is assigned to this field. - Otherwise, the customClickThroughUrl is assigned to this field. */
   computedClickThroughUrl?: string | undefined;
   /** ID of the landing page for the click-through URL. */
-  landingPageId?: string | undefined;
+  landingPageId?: bigint | undefined;
   /** Custom click-through URL. Applicable if the landingPageId field is left unset. */
   customClickThroughUrl?: string | undefined;
 }
@@ -193,11 +193,11 @@ export interface CreativeCustomEvent {
   /** Artwork type used by the creative.This is a read-only field. */
   artworkType?: CreativeCustomEventArtworkTypeEnum | (string & {}) | undefined;
   /** Unique ID of this event used by Reporting and Data Transfer. This is a read-only field. */
-  advertiserCustomEventId?: string | undefined;
+  advertiserCustomEventId?: bigint | undefined;
   /** User-entered name for the event. */
   advertiserCustomEventName?: string | undefined;
   /** ID of this event. This is a required field and should not be modified after insertion. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Type of the event. This is a read-only field. */
   advertiserCustomEventType?:
     | CreativeCustomEventAdvertiserCustomEventTypeEnum
@@ -356,7 +356,7 @@ export interface CreativeAssetMetadata {
   /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. */
   detectedFeatures?: CreativeAssetMetadataDetectedFeaturesItemEnumList | undefined;
   /** Numeric ID of the asset. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** List of timer events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
   timerCustomEvents?: CreativeCustomEventList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeAssetMetadata". */
@@ -376,9 +376,9 @@ export interface UploadMediaRequest extends CreativeAssetMetadata {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Advertiser ID of this creative. This is a required field. */
-  advertiserId: string;
+  advertiserId: bigint;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 1073741824 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -410,7 +410,7 @@ function __c0(j: number): any {
         S.Struct({
           iab: S.optional(S.Boolean),
           height: S.optional(S.Number),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           width: S.optional(S.Number),
         }),
@@ -440,7 +440,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computedClickThroughUrl: S.optional(S.String),
-          landingPageId: S.optional(S.String),
+          landingPageId: S.optional(S.BigInt.pipe(T.BigIntString())),
           customClickThroughUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeClickThroughUrl" });
@@ -451,9 +451,9 @@ function __c0(j: number): any {
           videoReportingId: S.optional(S.String),
           popupWindowProperties: S.optional(__S(2, __c0, 2)),
           artworkType: S.optional(S.String),
-          advertiserCustomEventId: S.optional(S.String),
+          advertiserCustomEventId: S.optional(S.BigInt.pipe(T.BigIntString())),
           advertiserCustomEventName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           advertiserCustomEventType: S.optional(S.String),
           artworkLabel: S.optional(S.String),
           exitClickThroughUrl: S.optional(__S(3, __c0, 3)),
@@ -497,7 +497,7 @@ function __c0(j: number): any {
           richMedia: S.optional(S.Boolean),
           exitCustomEvents: S.optional(__S(5, __c0, 5)),
           detectedFeatures: S.optional(__S(6, __c0, 6)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           timerCustomEvents: S.optional(__S(5, __c0, 5)),
           kind: S.optional(S.String),
           counterCustomEvents: S.optional(__S(5, __c0, 5)),
@@ -513,8 +513,8 @@ function __c0(j: number): any {
           __S(11, __c0, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            advertiserId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),

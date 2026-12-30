@@ -33,13 +33,13 @@ export type StringMap = { [key: string]: string | undefined };
 /** Layout item for widget item positioning. */
 export interface WidgetLayoutPosition {
   /** Required. X-axis top-left corner coordinate. */
-  x?: string | undefined;
+  x?: bigint | undefined;
   /** Required. Y-axis top-left corner coordinate. */
-  y?: string | undefined;
+  y?: bigint | undefined;
   /** Required. Weight. */
-  w?: string | undefined;
+  w?: bigint | undefined;
   /** Required. Height. */
-  h?: string | undefined;
+  h?: bigint | undefined;
 }
 /** Text widget. */
 export interface TextWidget {
@@ -93,9 +93,9 @@ export type DownsamplingGapFilling =
 /** List of available aggregate functions for downsampling. */
 export interface Downsampling {
   /** Maximum number of points to be returned. */
-  maxPoints?: string | undefined;
+  maxPoints?: bigint | undefined;
   /** Time interval (grid) for downsampling in milliseconds. Points in the specified range are aggregated into one time point. */
-  gridInterval?: string | undefined;
+  gridInterval?: bigint | undefined;
   /** Disable downsampling. */
   disabled?: boolean | undefined;
   /** Function that is used for downsampling. */
@@ -326,7 +326,7 @@ export interface ChartWidgetVisualizationSettingsYaxis {
   /** Unit format. */
   unitFormat?: UnitFormat | undefined;
   /** Tick value precision (null as default, 0-7 in other cases). */
-  precision?: string | undefined;
+  precision?: bigint | undefined;
 }
 export interface ChartWidgetVisualizationSettingsYaxisSettings {
   /** Left Y axis settings. */
@@ -426,7 +426,7 @@ export interface BarChartSettings {
   /** Relative bar width, [0..1]; 0 - minimal width; unset - renderer default (0.97). */
   barWidth?: number | undefined;
   /** Category tick label rotation in degrees, [-90..90]; unset - automatic label handling (fit, rotate, hide). */
-  labelRotation?: string | undefined;
+  labelRotation?: bigint | undefined;
   /** Minimum spacing between category labels. */
   labelSpacing?: BarChartSettingsLabelSpacing | undefined;
   /** Display order of categories. */
@@ -534,7 +534,7 @@ export interface ChartWidgetVisualizationSettings {
   /** Fill of the area under a series. Defined for line series; for other visualization types the behaviour is not defined yet. */
   fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the renderer uses the default opacity for the selected fill. Zero means fully transparent. */
-  fillOpacity?: string | undefined;
+  fillOpacity?: bigint | undefined;
   /** Table visualization settings. */
   tableSettings?: TableSettings | undefined;
 }
@@ -599,7 +599,7 @@ export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Yaxis position. */
   yaxisPosition?: ChartWidgetSeriesOverridesYaxisPosition | undefined;
   /** Line Border Width */
-  lineWidth?: string | undefined;
+  lineWidth?: bigint | undefined;
   /** Linet style settings. */
   lineStyle?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | undefined;
   /** Line hiding settings. */
@@ -625,7 +625,7 @@ export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Fill for this series. FILL_UNSPECIFIED leaves the widget setting in force, any other value overrides it. */
   fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the widget setting remains in force. Zero means fully transparent. */
-  fillOpacity?: string | undefined;
+  fillOpacity?: bigint | undefined;
   /** Unit of the series values; for a table column matched by ColumnMatcher, the unit of the column values. UNIT_FORMAT_UNSPECIFIED leaves the widget setting in force. */
   unitFormat?: UnitFormat | undefined;
   /** Color scheme of the series. For a table column matched by ColumnMatcher, the color scheme of the column cells. If unset, the widget setting remains in force. */
@@ -705,7 +705,7 @@ export interface ChartWidgetRepeatSettings {
   /** Parameters to repeat by. */
   repeatBy?: StringList | undefined;
   /** Max number of chart in one row. */
-  maxChartsInRow?: string | undefined;
+  maxChartsInRow?: bigint | undefined;
 }
 export type TitleVisibility =
   | "TITLE_VISIBILITY_UNSPECIFIED"
@@ -785,7 +785,7 @@ export interface MultiSourceChartWidgetDataSourcePrometheusDataSource {
   /** Required. Data source ID. */
   id?: string | undefined;
   /** Required. Grid step in milliseconds. */
-  step?: string | undefined;
+  step?: bigint | undefined;
 }
 /** Data source settings. */
 export interface MultiSourceChartWidgetDataSource {
@@ -887,7 +887,7 @@ export interface MultiSourceChartWidgetVisualizationSettingsYaxis {
   /** Unit format. */
   unitFormat?: UnitFormat | undefined;
   /** Tick value precision (null as default, 0-7 in other cases). */
-  precision?: string | undefined;
+  precision?: bigint | undefined;
 }
 export interface MultiSourceChartWidgetVisualizationSettingsYaxisSettings {
   /** Left Y axis settings. */
@@ -943,7 +943,7 @@ export interface MultiSourceChartWidgetVisualizationSettings {
   /** Fill of the area under a series. Defined for line series; for other visualization types the behaviour is not defined yet. */
   fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the renderer uses the default opacity for the selected fill. Zero means fully transparent. */
-  fillOpacity?: string | undefined;
+  fillOpacity?: bigint | undefined;
   /** Table visualization settings. */
   tableSettings?: TableSettings | undefined;
 }
@@ -991,7 +991,7 @@ export interface MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Yaxis position. */
   yaxisPosition?: MultiSourceChartWidgetSeriesOverridesYaxisPosition | undefined;
   /** Line Border Width */
-  lineWidth?: string | undefined;
+  lineWidth?: bigint | undefined;
   /** Linet style settings. */
   lineStyle?: MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | undefined;
   /** Line hiding settings. */
@@ -1019,7 +1019,7 @@ export interface MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Fill for this series. FILL_UNSPECIFIED leaves the widget setting in force, any other value overrides it. */
   fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the widget setting remains in force. Zero means fully transparent. */
-  fillOpacity?: string | undefined;
+  fillOpacity?: bigint | undefined;
   /** Unit of the series values; for a table column matched by ColumnMatcher, the unit of the column values. UNIT_FORMAT_UNSPECIFIED leaves the widget setting in force. */
   unitFormat?: UnitFormat | undefined;
   /** Color scheme of the series. For a table column matched by ColumnMatcher, the color scheme of the column cells. If unset, the widget setting remains in force. */
@@ -1205,7 +1205,7 @@ export interface TextParameter {
 /** Integer parameter. */
 export interface IntegerParameter {
   /** Default value. */
-  defaultValue?: string | undefined;
+  defaultValue?: bigint | undefined;
   /** Parameter unit. */
   unitFormat?: UnitFormat | undefined;
 }
@@ -1320,7 +1320,7 @@ export interface Timeline {
   /** default time window */
   period?: string | undefined;
   /** default refresh interval */
-  refreshInterval?: string | undefined;
+  refreshInterval?: bigint | undefined;
 }
 /** Selected infra event value */
 export interface InfraPresetValue {
@@ -1501,7 +1501,7 @@ export interface ListDashboardsRequest {
   /** Required. Folder ID. */
   folderId?: string | undefined;
   /** The maximum number of dashboards to return. If unspecified, at most 100 dashboards will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDashboardResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Text substring to find in any of dashboard fields: id, name, etc result will include dashboards that meet BOTH filter and selector (see below) criteria */
@@ -1565,7 +1565,7 @@ export interface ListOperationsRequest {
   /** ID of the dashboard to list operations for. */
   dashboardId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListDashboardOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListDashboardOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -1845,10 +1845,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          x: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          y: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          w: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          h: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          x: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          y: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          w: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          h: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WidgetLayoutPosition" });
     case 2:
@@ -1878,8 +1878,8 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maxPoints: S.optional(S.String),
-          gridInterval: S.optional(S.String),
+          maxPoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gridInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
           disabled: S.optional(S.Boolean),
           gridAggregation: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("GRID_AGGREGATION_UNSPECIFIED"),
@@ -1950,7 +1950,7 @@ function __c2(j: number): any {
           unitFormat: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
           ),
-          precision: S.optional(S.String),
+          precision: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ChartWidgetVisualizationSettingsYaxis" });
     case 14:
@@ -1995,7 +1995,7 @@ function __c2(j: number): any {
             S.withDecodingDefaultKey("SHOW_VALUES_UNSPECIFIED"),
           ),
           barWidth: S.optional(S.Number),
-          labelRotation: S.optional(S.String),
+          labelRotation: S.optional(S.BigInt.pipe(T.BigIntString())),
           labelSpacing: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LABEL_SPACING_UNSPECIFIED"),
           ),
@@ -2078,7 +2078,7 @@ function __c2(j: number): any {
           hidePartialData: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           barChartSettings: S.optional(__S(81, __c2, 17)),
           fill: S.optional(S.String).pipe(S.withDecodingDefaultKey("FILL_UNSPECIFIED")),
-          fillOpacity: S.optional(S.String),
+          fillOpacity: S.optional(S.BigInt.pipe(T.BigIntString())),
           tableSettings: S.optional(__S(89, __c2, 25)),
         }),
       ).annotate({ identifier: "ChartWidgetVisualizationSettings" });
@@ -2111,7 +2111,9 @@ function __c2(j: number): any {
           yaxisPosition: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("YAXIS_POSITION_UNSPECIFIED"),
           ),
-          lineWidth: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          lineWidth: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           lineStyle: S.optional(S.String).pipe(S.withDecodingDefaultKey("LINE_STYLE_UNSPECIFIED")),
           lineHidingType: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LINE_HIDING_TYPE_UNSPECIFIED"),
@@ -2129,7 +2131,7 @@ function __c2(j: number): any {
             S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
           ),
           fill: S.optional(S.String).pipe(S.withDecodingDefaultKey("FILL_UNSPECIFIED")),
-          fillOpacity: S.optional(S.String),
+          fillOpacity: S.optional(S.BigInt.pipe(T.BigIntString())),
           unitFormat: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
           ),
@@ -2207,7 +2209,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repeatBy: S.optional(__S(88, __c2, 24)).pipe(S.withDecodingDefaultKey([])),
-          maxChartsInRow: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxChartsInRow: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ChartWidgetRepeatSettings" });
     case 9:
@@ -2273,7 +2277,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          step: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          step: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetDataSourcePrometheusDataSource" });
     case 16:
@@ -2417,7 +2421,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          defaultValue: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           unitFormat: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
           ),
@@ -2522,7 +2528,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           period: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          refreshInterval: S.optional(S.String),
+          refreshInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Timeline" });
     case 16:
@@ -2642,7 +2648,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           selectors: S.optional(S.String.pipe(T.Query())),
@@ -2673,7 +2679,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dashboardId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

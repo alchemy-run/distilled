@@ -419,9 +419,9 @@ export interface Variable {
   /** The variable's parameters. */
   parameter?: ParameterList | undefined;
   /** The start timestamp in milliseconds to schedule a variable. */
-  scheduleStartMs?: string | undefined;
+  scheduleStartMs?: bigint | undefined;
   /** The end timestamp in milliseconds to schedule a variable. */
-  scheduleEndMs?: string | undefined;
+  scheduleEndMs?: bigint | undefined;
   /** For mobile containers only: A list of trigger IDs for disabling conditional variables; the variable is enabled if one of the enabling trigger is true while all the disabling trigger are false. Treated as an unordered set. */
   disablingTriggerId?: StringList | undefined;
   /** Auto generated link to the tag manager UI */
@@ -525,7 +525,7 @@ export interface Tag {
   /** User notes on how to apply this tag in the container. */
   notes?: string | undefined;
   /** The end timestamp in milliseconds to schedule a tag. */
-  scheduleEndMs?: string | undefined;
+  scheduleEndMs?: bigint | undefined;
   /** GTM Workspace ID. */
   workspaceId?: string | undefined;
   /** If non-empty, then the tag display name will be included in the monitoring metadata map using the key specified. */
@@ -545,7 +545,7 @@ export interface Tag {
   /** Blocking trigger IDs. If any of the listed triggers evaluate to true, the tag will not fire. */
   blockingTriggerId?: StringList | undefined;
   /** The start timestamp in milliseconds to schedule a tag. */
-  scheduleStartMs?: string | undefined;
+  scheduleStartMs?: bigint | undefined;
   /** GTM Container ID. */
   containerId?: string | undefined;
   /** Consent settings of a tag. */
@@ -6402,7 +6402,7 @@ function __c73(j: number): any {
           firingTriggerId: S.optional(__S(656, __c82, 0)),
           parentFolderId: S.optional(S.String),
           notes: S.optional(S.String),
-          scheduleEndMs: S.optional(S.String),
+          scheduleEndMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           workspaceId: S.optional(S.String),
           monitoringMetadataTagNameKey: S.optional(S.String),
           type: S.optional(S.String),
@@ -6412,7 +6412,7 @@ function __c73(j: number): any {
           monitoringMetadata: S.optional(__S(552, __c69, 0)),
           tagManagerUrl: S.optional(S.String),
           blockingTriggerId: S.optional(__S(656, __c82, 0)),
-          scheduleStartMs: S.optional(S.String),
+          scheduleStartMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           containerId: S.optional(S.String),
           consentSettings: S.optional(__S(588, __c73, 4)),
         }),
@@ -6545,8 +6545,8 @@ function __c78(j: number): any {
         S.Struct({
           accountId: S.optional(S.String),
           parameter: S.optional(__S(553, __c69, 1)),
-          scheduleStartMs: S.optional(S.String),
-          scheduleEndMs: S.optional(S.String),
+          scheduleStartMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          scheduleEndMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           disablingTriggerId: S.optional(__S(656, __c82, 0)),
           tagManagerUrl: S.optional(S.String),
           containerId: S.optional(S.String),

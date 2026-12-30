@@ -108,9 +108,9 @@ export type ClusterEnvironment =
 /** Options and structure of `MysqlConfig5_7` reflects MySQL 5.7 configuration file */
 export interface MysqlConfig5_7 {
   /** Size of the InnoDB buffer pool used for caching table and index data. For details, see [MySQL documentation for the parameter](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size). */
-  innodbBufferPoolSize?: string | undefined;
+  innodbBufferPoolSize?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_connections). */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Time that it takes to process a query before it is considered slow. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_long_query_time). */
   longQueryTime?: number | undefined;
 }
@@ -118,7 +118,7 @@ export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory etc.). All available presets are listed in the [documentation](/docs/managed-mysql/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage available to a host. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage environment for the host. Possible values: * network-ssd - network SSD drive, * local-ssd - local SSD storage. */
   diskTypeId?: string | undefined;
 }
@@ -350,7 +350,7 @@ export interface ListBackupsRequest {
   /** ID of the MySQL cluster. To get the MySQL cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -378,7 +378,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list MySQL clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -421,7 +421,7 @@ export interface ListHostsRequest {
   /** ID of the MySQL cluster. To get the MySQL cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -484,7 +484,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Always return `next_page_token`, even if current page is empty. */
@@ -507,7 +507,7 @@ export interface ListOperationsRequest {
   /** ID of the MySQL cluster to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1065,7 +1065,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1241,8 +1241,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          innodbBufferPoolSize: S.optional(S.String),
-          maxConnections: S.optional(S.String),
+          innodbBufferPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
           longQueryTime: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MysqlConfig5_7" });
@@ -1263,7 +1263,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
@@ -1387,7 +1387,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1425,7 +1425,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1454,7 +1454,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1509,7 +1509,7 @@ function __c22(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(

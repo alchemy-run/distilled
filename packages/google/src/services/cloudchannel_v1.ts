@@ -175,7 +175,7 @@ export interface GoogleProtobufEmpty {}
 /** Data type and value of a parameter. */
 export interface GoogleCloudChannelV1Value {
   /** Represents an int64 value. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** Represents a boolean value. */
   boolValue?: boolean | undefined;
   /** Represents a string value. */
@@ -731,7 +731,7 @@ export interface FetchReportResultsAccountsReportJobsRequest extends GoogleCloud
 /** Represents an amount of money with its currency type. */
 export interface GoogleTypeMoney {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
   /** The three-letter currency code defined in ISO 4217. */
@@ -776,7 +776,7 @@ export interface GoogleCloudChannelV1ReportValue {
   /** A value of type `google.type.Decimal`, representing non-integer numeric values. */
   decimalValue?: GoogleTypeDecimal | undefined;
   /** A value of type `int`. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** A value of type `google.type.Date` (year, month, day). */
   dateValue?: GoogleTypeDate | undefined;
 }
@@ -834,7 +834,7 @@ export interface GoogleCloudChannelV1ReportResultsMetadata {
   /** The date range of reported usage. */
   dateRange?: GoogleCloudChannelV1DateRange | undefined;
   /** The total number of rows of data in the final report. */
-  rowCount?: string | undefined;
+  rowCount?: bigint | undefined;
   /** The usage dates immediately preceding `date_range` with the same duration. Use this to calculate trending usage and costs. This is only populated if you request trending data. For example, if `date_range` is July 1-15, `preceding_date_range` will be June 16-30. */
   precedingDateRange?: GoogleCloudChannelV1DateRange | undefined;
   /** Details of the completed report. */
@@ -3987,7 +3987,7 @@ function __c24(j: number): any {
           stringValue: S.optional(S.String),
           dateTimeValue: S.optional(__S(433, __c27, 1)),
           decimalValue: S.optional(__S(80, __c5, 0)),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           dateValue: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudChannelV1ReportValue" });
@@ -4006,7 +4006,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dateRange: S.optional(__S(434, __c27, 2)),
-          rowCount: S.optional(S.String),
+          rowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           precedingDateRange: S.optional(__S(434, __c27, 2)),
           report: S.optional(__S(418, __c26, 2)),
         }),
@@ -4026,7 +4026,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
         }),
@@ -5673,7 +5673,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
           protoValue: S.optional(__S(848, __c53, 0)),

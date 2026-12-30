@@ -930,7 +930,7 @@ export interface CloudStorageConfig {
   /** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the [datetime format guidance](https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names). */
   filenameDatetimeFormat?: string | undefined;
   /** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. */
-  maxBytes?: string | undefined;
+  maxBytes?: bigint | undefined;
   /** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
   serviceAccountEmail?: string | undefined;
   /** Optional. If set, message data will be written to Cloud Storage in text format. */
@@ -938,7 +938,7 @@ export interface CloudStorageConfig {
   /** Optional. File batching settings. If no max_duration setting is specified, a max_duration of 5 minutes will be set by default. max_duration is required regardless of whether other file batching settings are specified. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgement deadline. */
   maxDuration?: string | undefined;
   /** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. */
-  maxMessages?: string | undefined;
+  maxMessages?: bigint | undefined;
   /** Optional. User-provided prefix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). */
   filenamePrefix?: string | undefined;
   /** Optional. User-provided suffix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). Must not end in "/". */
@@ -2792,11 +2792,11 @@ function __c37(j: number): any {
           bucket: S.optional(S.String),
           avroConfig: S.optional(__S(1184, __c37, 0)),
           filenameDatetimeFormat: S.optional(S.String),
-          maxBytes: S.optional(S.String),
+          maxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           serviceAccountEmail: S.optional(S.String),
           textConfig: S.optional(__S(1344, __c42, 0)),
           maxDuration: S.optional(S.String),
-          maxMessages: S.optional(S.String),
+          maxMessages: S.optional(S.BigInt.pipe(T.BigIntString())),
           filenamePrefix: S.optional(S.String),
           filenameSuffix: S.optional(S.String),
         }),

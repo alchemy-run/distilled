@@ -216,7 +216,7 @@ export interface AclPolicyRevisionStatus {
   /** Output only. AclPolicyRevision state. */
   state?: AclPolicyRevisionStatusStateEnum | (string & {}) | undefined;
   /** Output only. The revision number of the ACL policy revision this status refers to. */
-  aclPolicyRevisionNumber?: string | undefined;
+  aclPolicyRevisionNumber?: bigint | undefined;
   /** Output only. Human-readable error message providing more details for FAILED states. */
   errorMessage?: string | undefined;
 }
@@ -246,7 +246,7 @@ export interface AclPolicy {
   /** Output only. The timestamp that the ACL policy was last updated. */
   updateTime?: string | undefined;
   /** Output only. Deprecated: Used in drift resolution. */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export interface CreateProjectsLocationsAclPoliciesRequest extends AclPolicy {
   /** Selector specifying which fields to include in a partial response. */
@@ -349,7 +349,7 @@ export interface AclPolicyInfo {
   /** Output only. The resource name of the applied ACL policy. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}" */
   appliedAclPolicy?: string | undefined;
   /** Output only. The revision number of the applied ACL policy revision. */
-  appliedAclPolicyRevisionNumber?: string | undefined;
+  appliedAclPolicyRevisionNumber?: bigint | undefined;
   /** Output only. A list of status for various revisions of this ACL policy on the cluster. */
   aclPolicyRevisionStatuses?: AclPolicyRevisionStatusList | undefined;
 }
@@ -1074,7 +1074,7 @@ export interface GetProjectsLocationsAclPoliciesRevisionsRequest {
 /** The ACL policy revision resource. */
 export interface AclPolicyRevision {
   /** Output only. The revision number of the ACL policy revision. */
-  revisionNumber?: string | undefined;
+  revisionNumber?: bigint | undefined;
   /** Output only. The timestamp that the revision was created. */
   createTime?: string | undefined;
   /** Output only. The snapshot of the ACL policy at the time of revision creation. */
@@ -1099,11 +1099,11 @@ export interface BackupCollection {
   /** Output only. The cluster uid of the backup collection. */
   clusterUid?: string | undefined;
   /** Output only. Total number of backups in the backup collection. */
-  totalBackupCount?: string | undefined;
+  totalBackupCount?: bigint | undefined;
   /** Output only. System assigned unique identifier of the backup collection. */
   uid?: string | undefined;
   /** Output only. Total size of all backups in the backup collection. */
-  totalBackupSizeBytes?: string | undefined;
+  totalBackupSizeBytes?: bigint | undefined;
   /** Output only. The KMS key used to encrypt the backups under this backup collection. */
   kmsKey?: string | undefined;
   /** Output only. The full resource path of the cluster the backup collection belongs to. Example: projects/{project}/locations/{location}/clusters/{cluster} */
@@ -1133,7 +1133,7 @@ export interface BackupFile {
   /** Output only. e.g: .rdb */
   fileName?: string | undefined;
   /** Output only. Size of the backup file in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type BackupFileList = Array<BackupFile>;
 export type BackupStateEnum =
@@ -1146,7 +1146,7 @@ export type BackupBackupTypeEnum = "BACKUP_TYPE_UNSPECIFIED" | "ON_DEMAND" | "AU
 /** Backup of a cluster. */
 export interface Backup {
   /** Output only. Total size of the backup in bytes. */
-  totalSizeBytes?: string | undefined;
+  totalSizeBytes?: bigint | undefined;
   /** Output only. Number of replicas for the cluster. */
   replicaCount?: number | undefined;
   /** Output only. Encryption information of the backup. */
@@ -3033,7 +3033,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revisionNumber: S.optional(S.String),
+          revisionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           snapshot: S.optional(__S(1892, __c59, 4)),
           name: S.optional(S.String),
@@ -3063,9 +3063,9 @@ function __c22(j: number): any {
           createTime: S.optional(S.String),
           lastBackupTime: S.optional(S.String),
           clusterUid: S.optional(S.String),
-          totalBackupCount: S.optional(S.String),
+          totalBackupCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           uid: S.optional(S.String),
-          totalBackupSizeBytes: S.optional(S.String),
+          totalBackupSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           kmsKey: S.optional(S.String),
           cluster: S.optional(S.String),
           name: S.optional(S.String),
@@ -3093,7 +3093,7 @@ function __c24(j: number): any {
         S.Struct({
           createTime: S.optional(S.String),
           fileName: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BackupFile" });
     case 1:
@@ -3101,7 +3101,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalSizeBytes: S.optional(S.String),
+          totalSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicaCount: S.optional(S.Number),
           encryptionInfo: S.optional(__S(2080, __c65, 0)),
           name: S.optional(S.String),
@@ -3872,7 +3872,7 @@ function __c59(j: number): any {
           clusterAclPolicyAttachments: S.optional(__S(1891, __c59, 3)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AclPolicy" });
   }
@@ -3884,7 +3884,7 @@ function __c60(j: number): any {
         S.Struct({
           aclPolicyRevision: S.optional(S.String),
           state: S.optional(S.String),
-          aclPolicyRevisionNumber: S.optional(S.String),
+          aclPolicyRevisionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclPolicyRevisionStatus" });
@@ -4009,7 +4009,7 @@ function __c66(j: number): any {
         S.Struct({
           appliedAclPolicyRevision: S.optional(S.String),
           appliedAclPolicy: S.optional(S.String),
-          appliedAclPolicyRevisionNumber: S.optional(S.String),
+          appliedAclPolicyRevisionNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           aclPolicyRevisionStatuses: S.optional(__S(1921, __c60, 1)),
         }),
       ).annotate({ identifier: "AclPolicyInfo" });

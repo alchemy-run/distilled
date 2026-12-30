@@ -281,7 +281,7 @@ export interface CustomerEncryptionKey {
 /** Boot disk configurations. */
 export interface BootDiskConfig {
   /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. */
-  provisionedThroughput?: string | undefined;
+  provisionedThroughput?: bigint | undefined;
   /** Optional. Whether the boot disk will be created with confidential compute mode. */
   enableConfidentialCompute?: boolean | undefined;
   /** Optional. Image from which boot disk is to be created. If not specified, the default image for the runtime version will be used. Example: `projects/$PROJECT_ID/global/images/$IMAGE_NAME`. */
@@ -291,9 +291,9 @@ export interface BootDiskConfig {
   /** Optional. Customer encryption key for boot disk. */
   customerEncryptionKey?: CustomerEncryptionKey | undefined;
   /** Optional. Size of the boot disk in GB. It must be larger than or equal to the size of the image. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
   /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. To learn more about IOPS, see [Provisioning persistent disk performance](https://cloud.google.com/compute/docs/disks/performance#provisioned-iops). */
-  provisionedIops?: string | undefined;
+  provisionedIops?: bigint | undefined;
 }
 /** A TPU instance. */
 export interface Node {
@@ -336,7 +336,7 @@ export interface Node {
   /** The CIDR block that the TPU node will use when selecting an IP address. This CIDR block must be a /29 block; the Compute Engine networks API forbids a smaller block, and using a larger block would be wasteful (a node can only consume one IP address). Errors will occur if the CIDR block has already been used for a currently existing TPU node, the CIDR block conflicts with any subnetworks in the user's provided network, or the provided network is peered with another network that is using that CIDR block. */
   cidrBlock?: string | undefined;
   /** Output only. The unique identifier for the TPU Node. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The qualified name of the QueuedResource that requested this Node. */
   queuedResource?: string | undefined;
   /** The AccleratorConfig for the TPU Node. */
@@ -652,7 +652,7 @@ export interface NodeUpcomingMaintenanceInfo {
   /** Upcoming maintenance info for this node. */
   upcomingMaintenance?: UpcomingMaintenance | undefined;
   /** UID of this node. */
-  nodeUid?: string | undefined;
+  nodeUid?: bigint | undefined;
 }
 export type NodeUpcomingMaintenanceInfoList = Array<NodeUpcomingMaintenanceInfo>;
 /** Response for GetMaintenanceInfo. */
@@ -850,7 +850,7 @@ export type StandardCapacityUnitsEnum = "CAPACITY_UNITS_UNSPECIFIED" | "CORES" |
 /** Usage details of a reservation. */
 export interface Usage {
   /** The real-time value of usage within the reservation, with the unit specified in field capacity_units. */
-  total?: string | undefined;
+  total?: bigint | undefined;
 }
 /** Details of a standard reservation. */
 export interface Standard {
@@ -1719,7 +1719,7 @@ function __c2(j: number): any {
         S.Struct({
           nodeName: S.optional(S.String),
           upcomingMaintenance: S.optional(__S(480, __c30, 0)),
-          nodeUid: S.optional(S.String),
+          nodeUid: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NodeUpcomingMaintenanceInfo" });
     case 2:
@@ -2043,7 +2043,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.String),
+          total: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Usage" });
     case 2:
@@ -2420,13 +2420,13 @@ function __c33(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          provisionedThroughput: S.optional(S.String),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableConfidentialCompute: S.optional(S.Boolean),
           sourceImage: S.optional(S.String),
           storagePool: S.optional(S.String),
           customerEncryptionKey: S.optional(__S(540, __c33, 12)),
-          diskSizeGb: S.optional(S.String),
-          provisionedIops: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BootDiskConfig" });
     case 14:
@@ -2451,7 +2451,7 @@ function __c33(j: number): any {
           state: S.optional(S.String),
           createTime: S.optional(S.String),
           cidrBlock: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           queuedResource: S.optional(S.String),
           acceleratorConfig: S.optional(__S(512, __c32, 0)),
           serviceAccount: S.optional(__S(533, __c33, 5)),

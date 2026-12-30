@@ -163,7 +163,7 @@ export interface Instance {
   /** Optional. Immutable. The name of the Compute Engine [VPC network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. */
   network?: string | undefined;
   /** Required. Immutable. The instance's storage capacity in Gibibytes (GiB). Allowed values are between 12000 and 100000, in multiples of 4000; e.g., 12000, 16000, 20000, ... */
-  capacityGib?: string | undefined;
+  capacityGib?: bigint | undefined;
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
   /** Identifier. The resource name of the instance, in the format `projects/{project}/locations/{location}/instances/{instance_id}`. */
@@ -921,7 +921,7 @@ function __c11(j: number): any {
           fileStripeLevel: S.optional(S.String),
           reservedIpRange: S.optional(S.String),
           network: S.optional(S.String),
-          capacityGib: S.optional(S.String),
+          capacityGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           directoryStripeLevel: S.optional(S.String),

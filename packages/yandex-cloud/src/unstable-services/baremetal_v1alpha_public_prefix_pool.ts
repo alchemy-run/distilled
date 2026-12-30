@@ -48,7 +48,7 @@ export interface GetPublicPrefixPoolResponse {
   /** CIDR block of the public prefix pool. */
   cidr: string;
   /** Minimal prefix that could be used for subnet creation Read only. */
-  minAvailablePrefix?: string | undefined;
+  minAvailablePrefix?: bigint | undefined;
   /** Creation timestamp. */
   createdAt?: string | undefined;
   /** Resource labels as `key:value` pairs. */
@@ -58,7 +58,7 @@ export interface ListOperationsRequest {
   /** ID of the PublicPrefixPool resource to list operations for. */
   publicPrefixPoolId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicPrefixPoolOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicPrefixPoolOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -104,7 +104,7 @@ export interface ListPublicPrefixPoolRequest {
   /** ID of the folder to list public prefix pools in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicPrefixPoolResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicPrefixPoolResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction, format is "createdAt desc". "id asc" if omitted. Supported fields: ["id", "createdAt", "updatedAt"]. Both snake_case and camelCase are supported for fields. */
@@ -126,7 +126,7 @@ export interface PublicPrefixPool {
   /** CIDR block of the public prefix pool. */
   cidr: string;
   /** Minimal prefix that could be used for subnet creation Read only. */
-  minAvailablePrefix?: string | undefined;
+  minAvailablePrefix?: bigint | undefined;
   /** Creation timestamp. */
   createdAt?: string | undefined;
   /** Resource labels as `key:value` pairs. */
@@ -292,7 +292,7 @@ function __c1(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           cidr: S.String.pipe(S.withDecodingDefaultKey("")),
-          minAvailablePrefix: S.optional(S.String),
+          minAvailablePrefix: S.optional(S.BigInt.pipe(T.BigIntString())),
           createdAt: S.optional(S.String),
           labels: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey({})),
         }),
@@ -311,7 +311,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           publicPrefixPoolId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -367,7 +367,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

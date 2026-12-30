@@ -606,7 +606,7 @@ export interface ConfigManagementGitConfig {
   /** Required. Type of secret configured for access to the Git repo. Must be one of `ssh`, `cookiefile`, `gcenode`, `token`, `gcpserviceaccount`, `githubapp` or `none`. The validation of this is case-sensitive. */
   secretType?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
   /** Optional. Git revision (tag or hash) or branch to sync from. Default `HEAD`. If not `HEAD`, takes precedence over `sync_branch` field. When using a hash, must be a full hash, and not an abbreviated form. */
   syncRev?: string | undefined;
 }
@@ -619,7 +619,7 @@ export interface ConfigManagementOciConfig {
   /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
   gcpServiceAccountEmail?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
   /** Required. Type of secret configured for access to the OCI repo. Must be one of `gcenode`, `gcpserviceaccount`, `k8sserviceaccount` or `none`. The validation of this is case-sensitive. */
   secretType?: string | undefined;
 }
@@ -701,7 +701,7 @@ export interface ConfigManagementPolicyController {
   /** Output only. Last time this membership spec was updated. */
   updateTime?: string | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** Installs the default template library along with Policy Controller. */
   templateLibraryInstalled?: boolean | undefined;
   /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
@@ -1230,7 +1230,7 @@ export interface PolicyControllerPolicyControllerDeploymentConfig {
     | (string & {})
     | undefined;
   /** Pod replica count. */
-  replicaCount?: string | undefined;
+  replicaCount?: bigint | undefined;
   /** Container resource requirements. */
   containerResources?: PolicyControllerResourceRequirements | undefined;
   /** Pod tolerations of node taints. */
@@ -1260,9 +1260,9 @@ export interface PolicyControllerMonitoringConfig {
 /** Configuration for Policy Controller */
 export interface PolicyControllerHubConfig {
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used. */
-  constraintViolationLimit?: string | undefined;
+  constraintViolationLimit?: bigint | undefined;
   /** Enables the ability to mutate resources using Policy Controller. */
   mutationEnabled?: boolean | undefined;
   /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
@@ -1392,10 +1392,11 @@ export interface ClusterUpgradeGKEUpgradeFeatureCondition {
 }
 export type ClusterUpgradeGKEUpgradeFeatureConditionList =
   Array<ClusterUpgradeGKEUpgradeFeatureCondition>;
+export type LongMap = { [key: string]: bigint | undefined };
 /** GKEUpgradeState is a GKEUpgrade and its state at the scope and fleet level. */
 export interface ClusterUpgradeGKEUpgradeState {
   /** Number of GKE clusters in each status code. */
-  stats?: StringMap | undefined;
+  stats?: LongMap | undefined;
   /** Which upgrade to track the state. */
   upgrade?: ClusterUpgradeGKEUpgrade | undefined;
   /** Status of the upgrade. */
@@ -3908,7 +3909,7 @@ export const getProjectsLocationsFeatures: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetProjectsLocationsFeaturesRequest>,
-  output: __S(2366, __c73, 30) as any as S.Schema<Feature>,
+  output: __S(2367, __c73, 31) as any as S.Schema<Feature>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5887,7 +5888,7 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsFeaturesRequest" });
     case 1:
-      return S.Array(__S(2366, __c73, 30));
+      return S.Array(__S(2367, __c73, 31));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6230,7 +6231,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2366, __c73, 30),
+          __S(2367, __c73, 31),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6248,7 +6249,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2366, __c73, 30),
+          __S(2367, __c73, 31),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -6473,7 +6474,7 @@ function __c70(j: number): any {
           syncBranch: S.optional(S.String),
           gcpServiceAccountEmail: S.optional(S.String),
           secretType: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           syncRev: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigManagementGitConfig" });
@@ -6483,7 +6484,7 @@ function __c70(j: number): any {
           syncRepo: S.optional(S.String),
           policyDir: S.optional(S.String),
           gcpServiceAccountEmail: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           secretType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigManagementOciConfig" });
@@ -6548,7 +6549,7 @@ function __c71(j: number): any {
           monitoring: S.optional(__S(2274, __c71, 2)),
           logDeniesEnabled: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           templateLibraryInstalled: S.optional(S.Boolean),
           referentialRulesEnabled: S.optional(S.Boolean),
           mutationEnabled: S.optional(S.Boolean),
@@ -6905,7 +6906,7 @@ function __c72(j: number): any {
         S.Struct({
           podAntiAffinity: S.optional(S.Boolean),
           podAffinity: S.optional(S.String),
-          replicaCount: S.optional(S.String),
+          replicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           containerResources: S.optional(__S(2318, __c72, 14)),
           podTolerations: S.optional(__S(2320, __c72, 16)),
         }),
@@ -6915,8 +6916,8 @@ function __c72(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          auditIntervalSeconds: S.optional(S.String),
-          constraintViolationLimit: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          constraintViolationLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           mutationEnabled: S.optional(S.Boolean),
           referentialRulesEnabled: S.optional(S.Boolean),
           policyContent: S.optional(__S(2316, __c72, 12)),
@@ -6993,67 +6994,69 @@ function __c72(j: number): any {
 function __c73(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          stats: S.optional(__S(2368, __c74, 0)),
+          stats: S.optional(__S(2336, __c73, 0)),
           upgrade: S.optional(__S(2243, __c70, 3)),
           status: S.optional(__S(2244, __c70, 4)),
         }),
       ).annotate({ identifier: "ClusterUpgradeGKEUpgradeState" });
-    case 1:
-      return S.Array(__S(2336, __c73, 0));
     case 2:
+      return S.Array(__S(2337, __c73, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           conditions: S.optional(__S(2335, __c72, 31)),
-          upgradeState: S.optional(__S(2337, __c73, 1)),
+          upgradeState: S.optional(__S(2338, __c73, 2)),
         }),
       ).annotate({ identifier: "ClusterUpgradeGKEUpgradeFeatureState" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           downstreamFleets: S.optional(__S(2176, __c68, 0)),
           ignored: S.optional(__S(2333, __c72, 29)),
-          gkeState: S.optional(__S(2338, __c73, 2)),
+          gkeState: S.optional(__S(2339, __c73, 3)),
         }),
       ).annotate({ identifier: "ClusterUpgradeFleetState" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "FleetObservabilityFeatureError" });
-    case 5:
-      return S.Array(__S(2340, __c73, 4));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(2341, __c73, 5)),
-          code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FleetObservabilityFleetObservabilityBaseFeatureState" });
+      return S.Array(__S(2341, __c73, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          scopeLog: S.optional(__S(2342, __c73, 6)),
-          defaultLog: S.optional(__S(2342, __c73, 6)),
+          errors: S.optional(__S(2342, __c73, 6)),
+          code: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FleetObservabilityFleetObservabilityLoggingState" });
+      ).annotate({ identifier: "FleetObservabilityFleetObservabilityBaseFeatureState" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(__S(2342, __c73, 6)),
+          scopeLog: S.optional(__S(2343, __c73, 7)),
+          defaultLog: S.optional(__S(2343, __c73, 7)),
         }),
-      ).annotate({ identifier: "FleetObservabilityFleetObservabilityMonitoringState" });
+      ).annotate({ identifier: "FleetObservabilityFleetObservabilityLoggingState" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          logging: S.optional(__S(2343, __c73, 7)),
-          monitoring: S.optional(__S(2344, __c73, 8)),
+          state: S.optional(__S(2343, __c73, 7)),
+        }),
+      ).annotate({ identifier: "FleetObservabilityFleetObservabilityMonitoringState" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          logging: S.optional(__S(2344, __c73, 8)),
+          monitoring: S.optional(__S(2345, __c73, 9)),
         }),
       ).annotate({ identifier: "FleetObservabilityFeatureState" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           documentationLink: S.optional(S.String),
@@ -7062,113 +7065,113 @@ function __c73(j: number): any {
           details: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceMeshFeatureCondition" });
-    case 11:
-      return S.Array(__S(2346, __c73, 10));
     case 12:
+      return S.Array(__S(2347, __c73, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(2347, __c73, 11)),
+          conditions: S.optional(__S(2348, __c73, 12)),
         }),
       ).annotate({ identifier: "ServiceMeshFeatureState" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           rbacrolebindingactuation: S.optional(__S(1248, __c39, 0)),
           workloadidentity: S.optional(__S(2332, __c72, 28)),
-          clusterupgrade: S.optional(__S(2339, __c73, 3)),
-          fleetobservability: S.optional(__S(2345, __c73, 9)),
+          clusterupgrade: S.optional(__S(2340, __c73, 4)),
+          fleetobservability: S.optional(__S(2346, __c73, 10)),
           appdevexperience: S.optional(__S(2241, __c70, 1)),
-          servicemesh: S.optional(__S(2348, __c73, 12)),
+          servicemesh: S.optional(__S(2349, __c73, 13)),
           state: S.optional(__S(2309, __c72, 5)),
         }),
       ).annotate({ identifier: "CommonFeatureState" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           allowedCustomRoles: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "RBACRoleBindingActuationFeatureSpec" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "FleetObservabilityRoutingConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          defaultConfig: S.optional(__S(2351, __c73, 15)),
-          fleetScopeLogsConfig: S.optional(__S(2351, __c73, 15)),
-        }),
-      ).annotate({ identifier: "FleetObservabilityLoggingConfig" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          loggingConfig: S.optional(__S(2352, __c73, 16)),
+          defaultConfig: S.optional(__S(2352, __c73, 16)),
+          fleetScopeLogsConfig: S.optional(__S(2352, __c73, 16)),
+        }),
+      ).annotate({ identifier: "FleetObservabilityLoggingConfig" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          loggingConfig: S.optional(__S(2353, __c73, 17)),
         }),
       ).annotate({ identifier: "FleetObservabilityFeatureSpec" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           modernizationCompatibility: S.optional(S.String),
           modernizationStrategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceMeshFeatureSpec" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           soaking: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterUpgradePostConditions" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           upgrade: S.optional(__S(2243, __c70, 3)),
-          postConditions: S.optional(__S(2355, __c73, 19)),
+          postConditions: S.optional(__S(2356, __c73, 20)),
         }),
       ).annotate({ identifier: "ClusterUpgradeGKEUpgradeOverride" });
-    case 21:
-      return S.Array(__S(2356, __c73, 20));
     case 22:
+      return S.Array(__S(2357, __c73, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           upstreamFleets: S.optional(__S(2176, __c68, 0)),
-          gkeUpgradeOverrides: S.optional(__S(2357, __c73, 21)),
-          postConditions: S.optional(__S(2355, __c73, 19)),
+          gkeUpgradeOverrides: S.optional(__S(2358, __c73, 22)),
+          postConditions: S.optional(__S(2356, __c73, 20)),
         }),
       ).annotate({ identifier: "ClusterUpgradeFleetSpec" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           enableEncryption: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataplaneV2FeatureSpec" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           scopeTenancyPool: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityFeatureSpec" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           configMembership: S.optional(S.String),
         }),
       ).annotate({ identifier: "MultiClusterIngressFeatureSpec" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          rbacrolebindingactuation: S.optional(__S(2350, __c73, 14)),
-          fleetobservability: S.optional(__S(2353, __c73, 17)),
-          mesh: S.optional(__S(2354, __c73, 18)),
-          clusterupgrade: S.optional(__S(2358, __c73, 22)),
-          dataplanev2: S.optional(__S(2359, __c73, 23)),
+          rbacrolebindingactuation: S.optional(__S(2351, __c73, 15)),
+          fleetobservability: S.optional(__S(2354, __c73, 18)),
+          mesh: S.optional(__S(2355, __c73, 19)),
+          clusterupgrade: S.optional(__S(2359, __c73, 23)),
+          dataplanev2: S.optional(__S(2360, __c73, 24)),
           appdevexperience: S.optional(__S(1248, __c39, 0)),
-          workloadidentity: S.optional(__S(2360, __c73, 24)),
-          multiclusteringress: S.optional(__S(2361, __c73, 25)),
+          workloadidentity: S.optional(__S(2361, __c73, 25)),
+          multiclusteringress: S.optional(__S(2362, __c73, 26)),
         }),
       ).annotate({ identifier: "CommonFeatureSpec" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           configmanagement: S.optional(__S(2276, __c71, 4)),
@@ -7177,15 +7180,15 @@ function __c73(j: number): any {
           mesh: S.optional(__S(2312, __c72, 8)),
         }),
       ).annotate({ identifier: "CommonFleetDefaultMemberConfigSpec" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(__S(2309, __c72, 5)),
         }),
       ).annotate({ identifier: "ScopeFeatureState" });
-    case 29:
-      return S.Record(S.String, __S(2364, __c73, 28));
     case 30:
+      return S.Record(S.String, __S(2365, __c73, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           membershipStates: S.optional(__S(2311, __c72, 7)),
@@ -7197,10 +7200,10 @@ function __c73(j: number): any {
           labels: S.optional(__S(2368, __c74, 0)),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          state: S.optional(__S(2349, __c73, 13)),
-          spec: S.optional(__S(2362, __c73, 26)),
-          fleetDefaultMemberConfig: S.optional(__S(2363, __c73, 27)),
-          scopeStates: S.optional(__S(2365, __c73, 29)),
+          state: S.optional(__S(2350, __c73, 14)),
+          spec: S.optional(__S(2363, __c73, 27)),
+          fleetDefaultMemberConfig: S.optional(__S(2364, __c73, 28)),
+          scopeStates: S.optional(__S(2366, __c73, 30)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Feature" });

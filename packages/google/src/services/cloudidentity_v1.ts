@@ -915,7 +915,7 @@ export interface UserInvitation {
   /** Time when the `UserInvitation` was last updated. */
   updateTime?: string | undefined;
   /** Number of invitation emails sent to the user. */
-  mailsSentCount?: string | undefined;
+  mailsSentCount?: bigint | undefined;
   /** Shall be of the form `customers/{customer}/userinvitations/{user_email_address}`. */
   name?: string | undefined;
   /** State of the `UserInvitation`. */
@@ -4268,7 +4268,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          mailsSentCount: S.optional(S.String),
+          mailsSentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           state: S.optional(S.String),
         }),

@@ -108,7 +108,7 @@ export interface DeleteOriginGroupRequest {
   /** ID of the folder that the origin group belongs to. */
   folderId?: string | undefined;
   /** ID of the origin group. */
-  originGroupId: string;
+  originGroupId: bigint;
 }
 export interface DeleteOriginGroupResponse {
   /** ID of the operation. */
@@ -134,14 +134,14 @@ export interface GetOriginGroupRequest {
   /** ID of the folder that the origin group belongs to. */
   folderId?: string | undefined;
   /** ID of the origin group to return. To get a origin group ID, make a [OriginGroupService.List] request. */
-  originGroupId: string;
+  originGroupId: bigint;
 }
 /** An origin. For details about the concept, see [documentation](/docs/cdn/concepts/origins). */
 export interface Origin {
   /** ID of the origin. */
-  id: string;
+  id: bigint;
   /** ID of the parent origin group. */
-  originGroupId: string;
+  originGroupId: bigint;
   /** IP address or Domain name of your origin and the port (if custom). Used if [meta] variant is `common`. */
   source: string;
   /** The setting allows to enable or disable an Origin source in the Origins group. It has two possible values: True - The origin is enabled and used as a source for the CDN. An origins group must contain at least one enabled origin. False - The origin is disabled and the CDN is not using it to pull content. */
@@ -164,7 +164,7 @@ export interface ResourceMetadata {
 export type ResourceMetadataList = Array<ResourceMetadata>;
 export interface GetOriginGroupResponse {
   /** ID of the origin group. Generated at creation time. */
-  id: string;
+  id: bigint;
   /** ID of the folder that the origin group belongs to. */
   folderId: string;
   /** Name of the origin group. */
@@ -182,14 +182,14 @@ export interface ListOriginGroupsRequest {
   /** ID of the folder that the origin group belongs to.. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListOriginGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListOriginGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
 /** Origin group parameters. For details about the concept, see [documentation](/docs/cdn/concepts/origins#groups). */
 export interface OriginGroup {
   /** ID of the origin group. Generated at creation time. */
-  id: string;
+  id: bigint;
   /** ID of the folder that the origin group belongs to. */
   folderId: string;
   /** Name of the origin group. */
@@ -214,7 +214,7 @@ export interface UpdateOriginGroupRequest {
   /** ID of the folder that the origin group belongs to. */
   folderId?: string | undefined;
   /** ID of the origin group. */
-  originGroupId?: string | undefined;
+  originGroupId?: bigint | undefined;
   /** Name of the origin group. */
   groupName?: string | undefined;
   /** This option have two possible values: True - The option is active. In case the origin responds with 4XX or 5XX codes, use the next origin from the list. False - The option is disabled. */
@@ -438,7 +438,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          originGroupId: S.String.pipe(T.Label()),
+          originGroupId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -456,7 +456,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          originGroupId: S.String.pipe(T.Label()),
+          originGroupId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -473,8 +473,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("0")),
-          originGroupId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          originGroupId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           source: S.String.pipe(S.withDecodingDefaultKey("")),
           enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           backup: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
@@ -496,7 +496,7 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           useNext: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
@@ -513,7 +513,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -541,7 +541,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          originGroupId: S.optional(S.String),
+          originGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           groupName: S.optional(S.String),
           useNext: S.optional(S.Boolean),
           origins: S.optional(__S(25, __c3, 1)),

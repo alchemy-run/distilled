@@ -36,7 +36,7 @@ export type MaintenancePolicy =
   | "MIGRATE"
   | (string & {});
 export interface ScalePolicyFixedScale {
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export interface ScalePolicy {
   fixedScale?: ScalePolicyFixedScale | undefined;
@@ -152,7 +152,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -182,7 +182,7 @@ export interface ListHostGroupsRequest {
   /** ID of the folder to list host groups in. To get the folder ID, use [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListHostGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListHostGroupsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression consists of one or more conditions united by `AND` operator: `<condition1> [AND <condition2> [<...> AND <conditionN>]]`. Each condition has the form `<field> <operator> <value>`, where: 1. `<field>` is the field name. Currently you can use filtering only on the limited number of fields. 2. `<operator>` is a logical operator, one of `=`, `!=`, `IN`, `NOT IN`. 3. `<value>` represents a value. String values should be written in double (`"`) or single (`'`) quotes. C-style escape sequences are supported (`\"` turns to `"`, `\'` to `'`, `\\` to backslash). The length must be less than or equal to 1000. */
@@ -226,7 +226,7 @@ export interface ListHostsRequest {
   /** ID of the host group to list hosts for. To get the host group ID, use [HostGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   hostGroupId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListHostGroupHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListHostGroupHostsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -259,7 +259,7 @@ export interface ListInstancesRequest {
   /** ID of the host group to list instances for. To get the host group ID, use [HostGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   hostGroupId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListHostGroupInstancesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListHostGroupInstancesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression consists of one or more conditions united by `AND` operator: `<condition1> [AND <condition2> [<...> AND <conditionN>]]`. Each condition has the form `<field> <operator> <value>`, where: 1. `<field>` is the field name. Currently you can use filtering only on the limited number of fields. 2. `<operator>` is a logical operator, one of `=`, `!=`, `IN`, `NOT IN`. 3. `<value>` represents a value. String values should be written in double (`"`) or single (`'`) quotes. C-style escape sequences are supported (`\"` turns to `"`, `\'` to `'`, `\\` to backslash). Currently you can use filtering only on the [Host.id] field. To get the host ID, use [HostGroupService.ListHosts] request. The length must be less than or equal to 1000. */
@@ -267,13 +267,13 @@ export interface ListInstancesRequest {
 }
 export interface Resources {
   /** The amount of memory available to the instance, specified in bytes. */
-  memory: string;
+  memory: bigint;
   /** The number of cores available to the instance. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** The number of GPUs available to the instance. */
-  gpus: string;
+  gpus: bigint;
 }
 export type InstanceStatus =
   | "STATUS_UNSPECIFIED"
@@ -307,7 +307,7 @@ export interface DnsRecord {
   /** DNS zone id for the record (optional, if not set, some private zone is used). */
   dnsZoneId: string;
   /** DNS record ttl (optional, if not set, a reasonable default is used.) */
-  ttl: string;
+  ttl: bigint;
   /** When true, indicates there is a corresponding auto-created PTR DNS record. */
   ptr: boolean;
 }
@@ -387,7 +387,7 @@ export interface PlacementPolicy {
   /** Placement group ID. */
   placementGroupId: string;
   /** Placement group partition */
-  placementGroupPartition: string;
+  placementGroupPartition: bigint;
   /** List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. */
   hostAffinityRules: PlacementPolicyHostAffinityRuleList;
 }
@@ -417,7 +417,7 @@ export interface PhysicalLocalDisk {
 }
 export interface AttachedLocalDisk {
   /** Size of the disk, specified in bytes. */
-  size: string;
+  size: bigint;
   /** Serial number that is reflected into the /dev/disk/by-id/ tree of a Linux operating system running within the instance. This value can be used to reference the device for mounting, resizing, and so on, from within the instance. */
   deviceName: string;
   /** Local disk configuration */
@@ -588,7 +588,7 @@ export interface ListOperationsRequest {
   /** ID of the host group to list operations for. To get the host group ID, use [HostGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   hostGroupId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListHostGroupOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListHostGroupOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -1074,7 +1074,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 1:
@@ -1196,7 +1196,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1247,7 +1247,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -1277,7 +1277,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1321,7 +1321,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1336,10 +1336,10 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.String.pipe(S.withDecodingDefaultKey("0")),
-          gpus: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          gpus: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Resources" });
     case 2:
@@ -1358,7 +1358,7 @@ function __c14(j: number): any {
         S.Struct({
           fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
-          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
@@ -1431,7 +1431,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           placementGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
-          placementGroupPartition: S.String.pipe(S.withDecodingDefaultKey("0")),
+          placementGroupPartition: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           hostAffinityRules: __S(464, __c14, 16).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PlacementPolicy" });
@@ -1461,7 +1463,7 @@ function __c14(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           deviceName: S.String.pipe(S.withDecodingDefaultKey("")),
           physicalLocalDisk: S.optional(__S(469, __c14, 21)),
         }),
@@ -1607,7 +1609,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hostGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

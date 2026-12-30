@@ -152,7 +152,7 @@ export type LoyaltyCustomerLoyaltyTierEnum =
 /** Represents a customer's loyalty information. Represents loyalty customer data in `ManageLoyaltyCustomerMatch` API, but is not a resource that can be retrieved or listed by other methods. */
 export interface LoyaltyCustomer {
   /** Optional. The point balance of the loyalty customer. */
-  pointBalance?: string | undefined;
+  pointBalance?: bigint | undefined;
   /** Required. The identifiers for the customer. */
   userIdentifier?: UserIdentifier | undefined;
   /** Required. The tier label of the loyalty tier the customer belongs to. */
@@ -222,7 +222,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pointBalance: S.optional(S.String),
+          pointBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
           userIdentifier: S.optional(__S(1, __c0, 1)),
           loyaltyTier: S.optional(S.String),
         }),

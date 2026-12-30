@@ -437,13 +437,13 @@ export type ReplicationCycleStateEnum =
 /** ReplicatingStep contains specific step details. */
 export interface ReplicatingStep {
   /** The source disks replication rate for the last 2 minutes in bytes per second. */
-  lastTwoMinutesAverageBytesPerSecond?: string | undefined;
+  lastTwoMinutesAverageBytesPerSecond?: bigint | undefined;
   /** Total bytes to be handled in the step. */
-  totalBytes?: string | undefined;
+  totalBytes?: bigint | undefined;
   /** The source disks replication rate for the last 30 minutes in bytes per second. */
-  lastThirtyMinutesAverageBytesPerSecond?: string | undefined;
+  lastThirtyMinutesAverageBytesPerSecond?: bigint | undefined;
   /** Replicated bytes in the step. */
-  replicatedBytes?: string | undefined;
+  replicatedBytes?: bigint | undefined;
 }
 /** InitializingReplicationStep contains specific step details. */
 export type InitializingReplicationStep = DisksMigrationDisksTargetDetails;
@@ -705,7 +705,7 @@ export type AwsSourceVmDetailsFirmwareEnum = "FIRMWARE_UNSPECIFIED" | "EFI" | "B
 /** The details of an AWS instance disk. */
 export interface AwsDiskDetails {
   /** Output only. Size in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Output only. AWS volume ID. */
   volumeId?: string | undefined;
   /** Output only. The ordinal number of the disk. */
@@ -721,7 +721,7 @@ export interface AwsSourceVmDetails {
   /** Output only. Information about VM capabilities needed for some Compute Engine features. */
   vmCapabilitiesInfo?: VmCapabilities | undefined;
   /** Output only. The total size of the disks being migrated in bytes. */
-  committedStorageBytes?: string | undefined;
+  committedStorageBytes?: bigint | undefined;
   /** Output only. The firmware type of the source VM. */
   firmware?: AwsSourceVmDetailsFirmwareEnum | (string & {}) | undefined;
   /** Output only. The disks attached to the source VM. */
@@ -749,7 +749,7 @@ export interface VmwareDiskDetails {
   /** Output only. The ordinal number of the disk. */
   diskNumber?: number | undefined;
   /** Output only. Size in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Output only. The disk label. */
   label?: string | undefined;
 }
@@ -768,7 +768,7 @@ export interface VmwareSourceVmDetails {
   /** Output only. Information about VM capabilities needed for some Compute Engine features. */
   vmCapabilitiesInfo?: VmCapabilities | undefined;
   /** Output only. The total size of the disks being migrated in bytes. */
-  committedStorageBytes?: string | undefined;
+  committedStorageBytes?: bigint | undefined;
   /** Output only. The firmware type of the source VM. */
   firmware?: VmwareSourceVmDetailsFirmwareEnum | (string & {}) | undefined;
 }
@@ -778,7 +778,7 @@ export interface AzureDiskDetails {
   /** Output only. Azure disk ID. */
   diskId?: string | undefined;
   /** Output only. Size in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Output only. The ordinal number of the disk. */
   diskNumber?: number | undefined;
 }
@@ -798,7 +798,7 @@ export interface AzureSourceVmDetails {
   /** Output only. The VM architecture. */
   architecture?: AzureSourceVmDetailsArchitectureEnum | (string & {}) | undefined;
   /** Output only. The total size of the disks being migrated in bytes. */
-  committedStorageBytes?: string | undefined;
+  committedStorageBytes?: bigint | undefined;
 }
 /** CutoverForecast holds information about future CutoverJobs of a MigratingVm. */
 export interface CutoverForecast {
@@ -1543,7 +1543,7 @@ export interface AwsSourceDiskDetails {
   /** Optional. Output only. Disk type. */
   diskType?: AwsSourceDiskDetailsDiskTypeEnum | (string & {}) | undefined;
   /** Output only. Size in GiB. */
-  sizeGib?: string | undefined;
+  sizeGib?: bigint | undefined;
 }
 /** ProvisioningTargetDiskStep contains specific step details. */
 export type ProvisioningTargetDiskStep = DisksMigrationDisksTargetDetails;
@@ -1660,35 +1660,35 @@ export interface VmUtilizationMetrics {
   /** Max memory usage, percent. */
   memoryMaxPercent?: number | undefined;
   /** Max network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
-  networkThroughputMax?: string | undefined;
+  networkThroughputMax?: bigint | undefined;
   /** Max CPU usage, percent. */
   cpuMaxPercent?: number | undefined;
   /** Max CPU usage, percent. */
   cpuMax?: number | undefined;
   /** Average network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
-  networkThroughputAverageKbps?: string | undefined;
+  networkThroughputAverageKbps?: bigint | undefined;
   /** Average memory usage, percent. */
   memoryAverage?: number | undefined;
   /** Average disk IO rate, in kilobytes per second. */
-  diskIoRateAverageKbps?: string | undefined;
+  diskIoRateAverageKbps?: bigint | undefined;
   /** Max disk IO rate, in kilobytes per second. */
-  diskIoRateMax?: string | undefined;
+  diskIoRateMax?: bigint | undefined;
   /** Max memory usage, percent. */
   memoryMax?: number | undefined;
   /** Average network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
-  networkThroughputAverage?: string | undefined;
+  networkThroughputAverage?: bigint | undefined;
   /** Average CPU usage, percent. */
   cpuAverage?: number | undefined;
   /** Max disk IO rate, in kilobytes per second. */
-  diskIoRateMaxKbps?: string | undefined;
+  diskIoRateMaxKbps?: bigint | undefined;
   /** Average disk IO rate, in kilobytes per second. */
-  diskIoRateAverage?: string | undefined;
+  diskIoRateAverage?: bigint | undefined;
   /** Average memory usage, percent. */
   memoryAveragePercent?: number | undefined;
   /** Average CPU usage, percent. */
   cpuAveragePercent?: number | undefined;
   /** Max network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
-  networkThroughputMaxKbps?: string | undefined;
+  networkThroughputMaxKbps?: bigint | undefined;
 }
 export type VmwareVmDetailsArchitectureEnum =
   | "VM_ARCHITECTURE_UNSPECIFIED"
@@ -1705,9 +1705,9 @@ export interface VmwareVmDetails {
   /** Output only. The CPU architecture. */
   architecture?: VmwareVmDetailsArchitectureEnum | (string & {}) | undefined;
   /** The total size of the storage allocated to the VM in MB. */
-  committedStorageMb?: string | undefined;
+  committedStorageMb?: bigint | undefined;
   /** The total size of the storage allocated to the VM in MB. */
-  committedStorage?: string | undefined;
+  committedStorage?: bigint | undefined;
   /** The VM's OS. See for example https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html for types of strings this might hold. */
   guestDescription?: string | undefined;
   /** The VM's id in the source (note that this is not the MigratingVm's id). This is the moref id of the VM. */
@@ -1946,7 +1946,7 @@ export interface AzureVmDetails {
   /** The VM Boot Option. */
   bootOption?: AzureVmDetailsBootOptionEnum | undefined;
   /** The total size of the storage allocated to the VM in MB. */
-  committedStorageMb?: string | undefined;
+  committedStorageMb?: bigint | undefined;
   /** The tags of the VM. */
   tags?: StringMap | undefined;
   /** The CPU architecture. */
@@ -2018,7 +2018,7 @@ export interface AwsVmDetails {
   /** The CPU architecture. */
   architecture?: AwsVmDetailsArchitectureEnum | undefined;
   /** The total size of the storage allocated to the VM in MB. */
-  committedStorageMb?: string | undefined;
+  committedStorageMb?: bigint | undefined;
   /** The number of CPU cores the VM has. */
   cpuCount?: number | undefined;
   /** The descriptive name of the AWS's source this VM is connected to. */
@@ -4900,7 +4900,7 @@ function __c17(j: number): any {
           volumeId: S.optional(S.String),
           tags: S.optional(__S(2048, __c64, 0)),
           diskType: S.optional(S.String),
-          sizeGib: S.optional(S.String),
+          sizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AwsSourceDiskDetails" });
   }
@@ -5048,8 +5048,8 @@ function __c23(j: number): any {
           datacenterId: S.optional(S.String),
           displayName: S.optional(S.String),
           architecture: S.optional(S.String),
-          committedStorageMb: S.optional(S.String),
-          committedStorage: S.optional(S.String),
+          committedStorageMb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          committedStorage: S.optional(S.BigInt.pipe(T.BigIntString())),
           guestDescription: S.optional(S.String),
           vmId: S.optional(S.String),
           datacenterDescription: S.optional(S.String),
@@ -5069,21 +5069,21 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           memoryMaxPercent: S.optional(S.Number),
-          networkThroughputMax: S.optional(S.String),
+          networkThroughputMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpuMaxPercent: S.optional(S.Number),
           cpuMax: S.optional(S.Number),
-          networkThroughputAverageKbps: S.optional(S.String),
+          networkThroughputAverageKbps: S.optional(S.BigInt.pipe(T.BigIntString())),
           memoryAverage: S.optional(S.Number),
-          diskIoRateAverageKbps: S.optional(S.String),
-          diskIoRateMax: S.optional(S.String),
+          diskIoRateAverageKbps: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskIoRateMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           memoryMax: S.optional(S.Number),
-          networkThroughputAverage: S.optional(S.String),
+          networkThroughputAverage: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpuAverage: S.optional(S.Number),
-          diskIoRateMaxKbps: S.optional(S.String),
-          diskIoRateAverage: S.optional(S.String),
+          diskIoRateMaxKbps: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskIoRateAverage: S.optional(S.BigInt.pipe(T.BigIntString())),
           memoryAveragePercent: S.optional(S.Number),
           cpuAveragePercent: S.optional(S.Number),
-          networkThroughputMaxKbps: S.optional(S.String),
+          networkThroughputMaxKbps: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VmUtilizationMetrics" });
     case 1:
@@ -5388,7 +5388,7 @@ function __c37(j: number): any {
           computerName: S.optional(S.String),
           vmSize: S.optional(S.String),
           bootOption: S.optional(S.String),
-          committedStorageMb: S.optional(S.String),
+          committedStorageMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           tags: S.optional(__S(2048, __c64, 0)),
           architecture: S.optional(S.String),
           powerState: S.optional(S.String),
@@ -5429,7 +5429,7 @@ function __c37(j: number): any {
           vpcId: S.optional(S.String),
           sourceId: S.optional(S.String),
           architecture: S.optional(S.String),
-          committedStorageMb: S.optional(S.String),
+          committedStorageMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpuCount: S.optional(S.Number),
           sourceDescription: S.optional(S.String),
           diskCount: S.optional(S.Number),
@@ -5920,7 +5920,7 @@ function __c61(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          sizeGb: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           volumeId: S.optional(S.String),
           diskNumber: S.optional(S.Number),
         }),
@@ -5931,7 +5931,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vmCapabilitiesInfo: S.optional(__S(1958, __c61, 6)),
-          committedStorageBytes: S.optional(S.String),
+          committedStorageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           firmware: S.optional(S.String),
           disks: S.optional(__S(1960, __c61, 8)),
           architecture: S.optional(S.String),
@@ -5941,7 +5941,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           diskNumber: S.optional(S.Number),
-          sizeGb: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           label: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareDiskDetails" });
@@ -5953,7 +5953,7 @@ function __c61(j: number): any {
           disks: S.optional(__S(1963, __c61, 11)),
           architecture: S.optional(S.String),
           vmCapabilitiesInfo: S.optional(__S(1958, __c61, 6)),
-          committedStorageBytes: S.optional(S.String),
+          committedStorageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           firmware: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareSourceVmDetails" });
@@ -5961,7 +5961,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           diskId: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AzureDiskDetails" });
@@ -5974,7 +5974,7 @@ function __c61(j: number): any {
           disks: S.optional(__S(1966, __c61, 14)),
           vmCapabilitiesInfo: S.optional(__S(1958, __c61, 6)),
           architecture: S.optional(S.String),
-          committedStorageBytes: S.optional(S.String),
+          committedStorageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AzureSourceVmDetails" });
     case 16:
@@ -6312,10 +6312,10 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastTwoMinutesAverageBytesPerSecond: S.optional(S.String),
-          totalBytes: S.optional(S.String),
-          lastThirtyMinutesAverageBytesPerSecond: S.optional(S.String),
-          replicatedBytes: S.optional(S.String),
+          lastTwoMinutesAverageBytesPerSecond: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastThirtyMinutesAverageBytesPerSecond: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicatedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReplicatingStep" });
     case 1:

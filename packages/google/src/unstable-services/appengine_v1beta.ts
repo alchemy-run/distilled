@@ -860,7 +860,7 @@ export interface Version {
   /** The path or name of the app's main executable. */
   runtimeMainExecutablePath?: string | undefined;
   /** Output only. Total size in bytes of all the files that are included in this version and currently hosted on the App Engine disk.@OutputOnly */
-  diskUsageBytes?: string | undefined;
+  diskUsageBytes?: bigint | undefined;
   /** Machine resources for this version. Only applicable in the App Engine flexible environment. */
   resources?: Resources | undefined;
   /** Automatic scaling is based on request rate, response latencies, and other application metrics. Instances are dynamically created and destroyed as needed in order to handle traffic. */
@@ -1285,7 +1285,7 @@ export interface Instance {
   /** Output only. Time that this instance was started.@OutputOnly */
   startTime?: string | undefined;
   /** Output only. Total memory in use (bytes). */
-  memoryUsage?: string | undefined;
+  memoryUsage?: bigint | undefined;
   /** Output only. Name of the virtual machine where this instance lives. Only applicable for instances in App Engine flexible environment. */
   vmName?: string | undefined;
   /** Output only. Full path to the Instance resource in the API. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
@@ -3821,7 +3821,7 @@ function __c31(j: number): any {
           qps: S.optional(S.Number),
           requests: S.optional(S.Number),
           startTime: S.optional(S.String),
-          memoryUsage: S.optional(S.String),
+          memoryUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
           vmName: S.optional(S.String),
           name: S.optional(S.String),
           vmStatus: S.optional(S.String),
@@ -5277,7 +5277,7 @@ function __c84(j: number): any {
           runtimeApiVersion: S.optional(S.String),
           zones: S.optional(__S(2240, __c70, 0)),
           runtimeMainExecutablePath: S.optional(S.String),
-          diskUsageBytes: S.optional(S.String),
+          diskUsageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           resources: S.optional(__S(2680, __c83, 24)),
           automaticScaling: S.optional(__S(2688, __c84, 0)),
           envVariables: S.optional(__S(2624, __c82, 0)),

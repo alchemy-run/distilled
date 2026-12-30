@@ -134,7 +134,7 @@ export interface V1Beta1QuotaOverride {
   /** The resource name of the ancestor that requested the override. For example: "organizations/12345" or "folders/67890". Used by admin overrides only. */
   adminOverrideAncestor?: string | undefined;
   /** The overriding quota limit value. Can be any nonnegative integer, or -1 (unlimited quota). */
-  overrideValue?: string | undefined;
+  overrideValue?: bigint | undefined;
   /** If this map is nonempty, then this override applies only to specific values for dimensions defined in the limit unit. For example, an override on a limit with the unit 1/{project}/{region} could contain an entry with the key "region" and the value "us-east-1"; the override is only applied to quota consumed in that region. This map has the following restrictions: * Keys that are not defined in the limit's unit are not valid keys. Any string appearing in {brackets} in the unit (besides {project} or {user}) is a defined key. * "project" is not a valid key; the project is already specified in the parent resource name. * "user" is not a valid key; the API does not support quota overrides that apply only to a specific user. * If "region" appears as a key, its value must be a valid Cloud region. * If "zone" appears as a key, its value must be a valid Cloud zone. * If any valid key other than "region" or "zone" appears in the map, then all valid keys other than "region" or "zone" must also appear in the map. */
   dimensions?: StringMap | undefined;
 }
@@ -179,7 +179,7 @@ export interface Operation {
 /** Quota policy created by service producer. */
 export interface V1Beta1ProducerQuotaPolicy {
   /** The quota policy value. Can be any nonnegative integer, or -1 (unlimited quota). */
-  policyValue?: string | undefined;
+  policyValue?: bigint | undefined;
   /** If this map is nonempty, then this policy applies only to specific values for dimensions defined in the limit unit. For example, a policy on a limit with the unit 1/{project}/{region} could contain an entry with the key "region" and the value "us-east-1"; the policy is only applied to quota consumed in that region. This map has the following restrictions: * Keys that are not defined in the limit's unit are not valid keys. Any string appearing in {brackets} in the unit (besides {project} or {user}) is a defined key. * "project" is not a valid key; the project is already specified in the parent resource name. * "user" is not a valid key; the API does not support quota polcies that apply only to a specific user. * If "region" appears as a key, its value must be a valid Cloud region. * If "zone" appears as a key, its value must be a valid Cloud zone. * If any valid key other than "region" or "zone" appears in the map, then all valid keys other than "region" or "zone" must also appear in the map. */
   dimensions?: StringMap | undefined;
   /** The resource name of the producer policy. An example name would be: `services/compute.googleapis.com/organizations/123/consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion/producerQuotaPolicies/4a3f2c1d` */
@@ -267,9 +267,9 @@ export interface V1Beta1QuotaBucket {
   /** Producer override on this quota bucket. */
   producerOverride?: V1Beta1QuotaOverride | undefined;
   /** The default limit of this quota bucket, as specified by the service configuration. */
-  defaultLimit?: string | undefined;
+  defaultLimit?: bigint | undefined;
   /** The effective limit of this quota bucket. Equal to default_limit if there are no overrides. */
-  effectiveLimit?: string | undefined;
+  effectiveLimit?: bigint | undefined;
   /** Producer policy inherited from the closet ancestor of the current consumer. */
   producerQuotaPolicy?: V1Beta1ProducerQuotaPolicy | undefined;
   /** Rollout information of this quota bucket. This field is present only if the effective limit will change due to the ongoing rollout of the service config. */
@@ -1122,7 +1122,7 @@ function __c14(j: number): any {
           unit: S.optional(S.String),
           metric: S.optional(S.String),
           adminOverrideAncestor: S.optional(S.String),
-          overrideValue: S.optional(S.String),
+          overrideValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           dimensions: S.optional(__S(96, __c12, 0)),
         }),
       ).annotate({ identifier: "V1Beta1QuotaOverride" });
@@ -1158,7 +1158,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policyValue: S.optional(S.String),
+          policyValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           dimensions: S.optional(__S(96, __c12, 0)),
           name: S.optional(S.String),
           unit: S.optional(S.String),
@@ -1262,8 +1262,8 @@ function __c21(j: number): any {
           adminOverride: S.optional(__S(112, __c14, 0)),
           consumerOverride: S.optional(__S(112, __c14, 0)),
           producerOverride: S.optional(__S(112, __c14, 0)),
-          defaultLimit: S.optional(S.String),
-          effectiveLimit: S.optional(S.String),
+          defaultLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          effectiveLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           producerQuotaPolicy: S.optional(__S(128, __c16, 0)),
           rolloutInfo: S.optional(__S(168, __c21, 0)),
         }),

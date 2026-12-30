@@ -124,7 +124,7 @@ export interface AdUnitMapping {
   /** Resource name of this ad unit mapping. Format is: accounts/{publisher_id}/adUnits/{ad_unit_id_fragment}/adUnitMappings/{ad_unit_mapping_id} Example: accounts/pub-1234567890123456/adUnits/0123456789/adUnitMappings/987654321 */
   name?: string | undefined;
   /** The ID of mediation ad source adapter used by this ad unit mapping. The adapter determines the information needed in the ad_network_settings. */
-  adapterId?: string | undefined;
+  adapterId?: bigint | undefined;
   /** Optional. The display name of this ad unit mapping instance. */
   displayName?: string | undefined;
   /** Settings for the specified ad unit to make an ad request to 3rd party ad network. Key-value pairs with values set by the user for the keys requested by the ad network. Please see https://support.google.com/admob/answer/3245073 for details on how to configure the network settings. */
@@ -159,7 +159,7 @@ export type StringList_ = Array<string>;
 /** Settings for a rewarded ad unit. */
 export interface AdUnitRewardSettings {
   /** Reward amount for this ad unit. */
-  unitAmount?: string | undefined;
+  unitAmount?: bigint | undefined;
   /** Reward item for this ad unit. */
   unitType?: string | undefined;
 }
@@ -294,7 +294,7 @@ export interface MediationGroupMediationGroupLine {
   /** References of the ad unit mappings for each ad unit associated with this mediation line. Key is the ad unit ID, value is resource name of the ad unit mapping. For mediation lines where the ad source id is the AdMob Network, ad unit mappings will be ignored. */
   adUnitMappings?: StringMap | undefined;
   /** The CPM for this allocation line. $0.01 is the minimum allowed amount. For LIVE CPM modes, the default amount is $0.01. This value is ignored if `cpm_mode` is `LIVE`. **Warning:** "USD" is the only supported currency at the moment. The unit is in micros. */
-  cpmMicros?: string | undefined;
+  cpmMicros?: bigint | undefined;
   /** The 16 digit ID for this mediation line e.g. 0123456789012345. When creating a new mediation group line, use a distinct negative integer as the ID place holder. */
   id?: string | undefined;
   /** The status of the mediation group line. Only enabled mediation group lines will be served. */
@@ -362,7 +362,7 @@ export interface MediationAbExperiment {
   /** Output only. The variant leader for the experiment according to some key metrics. */
   variantLeader?: MediationAbExperimentVariantLeaderEnum | (string & {}) | undefined;
   /** The percentage of the mediation A/B experiment traffic that will be send to the treatment (variant B). The remainder is sent to the control (variant A). The percentage is expressed as an integer in the inclusive range of [1,99]. See https://support.google.com/admob/answer/9572326 for details. */
-  treatmentTrafficPercentage?: string | undefined;
+  treatmentTrafficPercentage?: bigint | undefined;
   /** Output only. The mediation group id this experiment belongs to. This can be used for filtering the experiments in the list experiments API. */
   mediationGroupId?: string | undefined;
   /** Output only. The experiment mediation lines for control. They are inherited from the parent mediation group. It is an output only field. */
@@ -460,11 +460,11 @@ export type ReportRowDimensionValueMap = { [key: string]: ReportRowDimensionValu
 /** Representation of a metric value. */
 export interface ReportRowMetricValue {
   /** Metric integer value. */
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
   /** Double precision (approximate) decimal values. Rates are from 0 to 1. */
   doubleValue?: number | undefined;
   /** Amount in micros. One million is equivalent to one unit. Currency value is in the unit (USD, EUR or other) specified by the request. For example, $6.50 whould be represented as 6500000 micros. */
-  microsValue?: string | undefined;
+  microsValue?: bigint | undefined;
 }
 export type ReportRowMetricValueMap = { [key: string]: ReportRowMetricValue | undefined };
 /** A row of the returning report. */
@@ -642,7 +642,7 @@ export interface ReportFooter {
   /** Warnings associated with generation of the report. */
   warnings?: ReportWarningList | undefined;
   /** Total number of rows that matched the request. Warning: This count does NOT always match the number of rows in the response. Do not make that assumption when processing the response. */
-  matchingRowCount?: string | undefined;
+  matchingRowCount?: bigint | undefined;
 }
 /** Groups data helps to treat the generated report. Always sent as a first message in the stream response. */
 export interface ReportHeader {
@@ -1479,9 +1479,9 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          integerValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           doubleValue: S.optional(S.Number),
-          microsValue: S.optional(S.String),
+          microsValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportRowMetricValue" });
     case 5:
@@ -1589,7 +1589,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           warnings: S.optional(__S(29, __c3, 5)),
-          matchingRowCount: S.optional(S.String),
+          matchingRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportFooter" });
     case 7:
@@ -2014,7 +2014,7 @@ function __c18(j: number): any {
         S.Struct({
           state: S.optional(S.String),
           name: S.optional(S.String),
-          adapterId: S.optional(S.String),
+          adapterId: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           adUnitConfigurations: S.optional(__S(152, __c19, 0)),
         }),
@@ -2052,7 +2052,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          unitAmount: S.optional(S.String),
+          unitAmount: S.optional(S.BigInt.pipe(T.BigIntString())),
           unitType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdUnitRewardSettings" });
@@ -2208,7 +2208,7 @@ function __c29(j: number): any {
           displayName: S.optional(S.String),
           experimentVariant: S.optional(S.String),
           adUnitMappings: S.optional(__S(152, __c19, 0)),
-          cpmMicros: S.optional(S.String),
+          cpmMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
           state: S.optional(S.String),
           adSourceId: S.optional(S.String),
@@ -2253,7 +2253,7 @@ function __c31(j: number): any {
           experimentId: S.optional(S.String),
           startTime: S.optional(S.String),
           variantLeader: S.optional(S.String),
-          treatmentTrafficPercentage: S.optional(S.String),
+          treatmentTrafficPercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
           mediationGroupId: S.optional(S.String),
           controlMediationLines: S.optional(__S(249, __c31, 1)),
           treatmentMediationLines: S.optional(__S(249, __c31, 1)),

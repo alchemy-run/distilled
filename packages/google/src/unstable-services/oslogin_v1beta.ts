@@ -119,7 +119,7 @@ export class NotFound
 /** The SSH public key information associated with a Google account. */
 export interface SshPublicKey {
   /** An expiration time in microseconds since epoch. */
-  expirationTimeUsec?: string | undefined;
+  expirationTimeUsec?: bigint | undefined;
   /** Output only. The canonical resource name. */
   name?: string | undefined;
   /** Output only. The SHA-256 fingerprint of the SSH public key. */
@@ -200,11 +200,11 @@ export interface PosixAccount {
   /** The path to the logic shell for this account. */
   shell?: string | undefined;
   /** The user ID. */
-  uid?: string | undefined;
+  uid?: bigint | undefined;
   /** Output only. The canonical resource name. */
   name?: string | undefined;
   /** The default group ID. */
-  gid?: string | undefined;
+  gid?: bigint | undefined;
   /** Output only. A POSIX account identifier. */
   accountId?: string | undefined;
   /** System identifier for which account the username or uid applies to. By default, the empty value is used. */
@@ -731,7 +731,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expirationTimeUsec: S.optional(S.String),
+          expirationTimeUsec: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           fingerprint: S.optional(S.String),
           key: S.optional(S.String),
@@ -848,9 +848,9 @@ function __c14(j: number): any {
           operatingSystemType: S.optional(S.String),
           primary: S.optional(S.Boolean),
           shell: S.optional(S.String),
-          uid: S.optional(S.String),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          gid: S.optional(S.String),
+          gid: S.optional(S.BigInt.pipe(T.BigIntString())),
           accountId: S.optional(S.String),
           systemId: S.optional(S.String),
           gecos: S.optional(S.String),

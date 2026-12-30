@@ -438,7 +438,7 @@ export interface CheckResult {
   /** If the image was exempted by an allow_pattern in the check, contains the pattern that the image name matched. */
   allowlistResult?: AllowlistResult | undefined;
   /** The index of the check. */
-  index?: string | undefined;
+  index?: bigint | undefined;
   /** The type of the check. */
   type?: string | undefined;
   /** Explanation of this check result. */
@@ -461,7 +461,7 @@ export interface CheckSetResult {
   /** The name of the check set. */
   displayName?: string | undefined;
   /** The index of the check set. */
-  index?: string | undefined;
+  index?: bigint | undefined;
   /** If checks were evaluated, contains the results of evaluating each check. */
   checkResults?: CheckResults | undefined;
 }
@@ -1967,7 +1967,7 @@ function __c28(j: number): any {
           evaluationResult: S.optional(__S(900, __c28, 4)),
           displayName: S.optional(S.String),
           allowlistResult: S.optional(__S(899, __c28, 3)),
-          index: S.optional(S.String),
+          index: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           explanation: S.optional(S.String),
         }),
@@ -1987,7 +1987,7 @@ function __c28(j: number): any {
           scope: S.optional(__S(736, __c23, 0)),
           allowlistResult: S.optional(__S(899, __c28, 3)),
           displayName: S.optional(S.String),
-          index: S.optional(S.String),
+          index: S.optional(S.BigInt.pipe(T.BigIntString())),
           checkResults: S.optional(__S(903, __c28, 7)),
         }),
       ).annotate({ identifier: "CheckSetResult" });

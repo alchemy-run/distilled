@@ -400,7 +400,7 @@ export interface Ces_Schema {
   /** Optional. The description of the data. */
   description?: string | undefined;
   /** Optional. Maximum number of the elements for Type.ARRAY. */
-  maxItems?: string | undefined;
+  maxItems?: bigint | undefined;
   /** Optional. Properties of Type.OBJECT. */
   properties?: Ces_SchemaMap | undefined;
   /** Optional. Schemas of initial elements of Type.ARRAY. */
@@ -422,7 +422,7 @@ export interface Ces_Schema {
   /** Optional. Maximum value for Type.INTEGER and Type.NUMBER. */
   maximum?: number | undefined;
   /** Optional. Minimum number of the elements for Type.ARRAY. */
-  minItems?: string | undefined;
+  minItems?: bigint | undefined;
   /** Optional. Indicate the items in the array must be unique. Only applies to TYPE.ARRAY. */
   uniqueItems?: boolean | undefined;
   /** Optional. Allows indirect references between schema nodes. The value should be a valid reference to a child of the root `defs`. For example, the following schema defines a reference to a schema node named "Pet": ``` type: object properties: pet: ref: #/defs/Pet defs: Pet: type: object properties: name: type: string ``` The value of the "pet" property is a reference to the schema node named "Pet". See details in https://json-schema.org/understanding-json-schema/structuring. */
@@ -2733,7 +2733,7 @@ export interface Changelog {
   /** Output only. Email address of the change author. */
   author?: string | undefined;
   /** Output only. The monotonically increasing sequence number of the changelog. */
-  sequenceNumber?: string | undefined;
+  sequenceNumber?: bigint | undefined;
   /** Output only. The resource that was changed. */
   resource?: string | undefined;
   /** Output only. The type of the resource that was changed. */
@@ -3675,7 +3675,7 @@ export interface StreamChatAiAssistantRequest {
   /** Optional. The message to send to the assistant agent. May be empty when `confirmation_response` is set (answering a pending confirmation without adding a new message); at least one of the two must be provided. */
   message?: string | undefined;
   /** Optional. Optional cursor to resume and replay events from an in-flight or completed turn. */
-  resumeFromSequenceNumber?: string | undefined;
+  resumeFromSequenceNumber?: bigint | undefined;
   /** Optional. Resumes an assistant session paused waiting for a client-managed long-running operation to complete. */
   operationCompletedEvent?: OperationCompletedEvent | undefined;
   /** Optional. Opaque onboarding context token returned by SessionService.GenerateOnboardingSuggestions. When set and still fresh, the server reuses the onboarding snapshot computed for the zero state instead of recomputing it for the first conversation turn. */
@@ -3797,7 +3797,7 @@ export type StreamChatAiAssistantResponseList = Array<StreamChatAiAssistantRespo
 /** A compacted replay of an in-flight turn: everything needed to render the turn's visible output so far, plus the position live events continue from. */
 export interface TurnResumeSnapshot {
   /** The position this snapshot represents. Live events follow with sequence_number strictly greater than this. When lower than the resume_from_sequence_number the client requested, flushed progress lags what the client already rendered: the client must discard its rendered content of this turn beyond this position before applying the snapshot. */
-  resolvedSequenceNumber?: string | undefined;
+  resolvedSequenceNumber?: bigint | undefined;
   /** Compacted events reconstructing the turn's visible output, in render order, using the same event shapes as live streaming. */
   events?: StreamChatAiAssistantResponseList | undefined;
   /** Identifies the turn being attached to. */
@@ -3828,7 +3828,7 @@ export type TurnCompletedEventReasonEnum =
 /** Terminal event of a turn (see StreamChatAiAssistantResponse.turn_completed). */
 export interface TurnCompletedEvent {
   /** Sequence number of the last event the turn produced. A client whose cursor is lower missed content and should reload the session to see it. */
-  finalSequenceNumber?: string | undefined;
+  finalSequenceNumber?: bigint | undefined;
   /** Apps this turn targeted or changed, so the console can refresh exactly those apps' stores. Project-scoped sessions only. Format: `projects/{project}/locations/{location}/apps/{app}` */
   touchedApps?: StringList | undefined;
   /** Identifier of the turn that ended; matches TurnResumeSnapshot.turn_id and ActiveTurnInfo.turn_id. */
@@ -3839,7 +3839,7 @@ export interface TurnCompletedEvent {
 /** Response message for SessionService.StreamChatAiAssistant. */
 export interface StreamChatAiAssistantResponse {
   /** Optional. Monotonically increasing sequence number for this session turn. */
-  sequenceNumber?: string | undefined;
+  sequenceNumber?: bigint | undefined;
   /** Unique identifier for the event. */
   eventId?: string | undefined;
   /** Tool call execution event. */
@@ -7205,7 +7205,7 @@ function __c46(j: number): any {
           originalResource: S.optional(__S(2048, __c64, 0)),
           name: S.optional(S.String),
           author: S.optional(S.String),
-          sequenceNumber: S.optional(S.String),
+          sequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           resource: S.optional(S.String),
           resourceType: S.optional(S.String),
           displayName: S.optional(S.String),
@@ -8465,7 +8465,7 @@ function __c98(j: number): any {
         S.Struct({
           attachedGcsUris: S.optional(__S(2176, __c68, 0)),
           message: S.optional(S.String),
-          resumeFromSequenceNumber: S.optional(S.String),
+          resumeFromSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           operationCompletedEvent: S.optional(__S(3136, __c98, 0)),
           contextToken: S.optional(S.String),
           confirmationResponse: S.optional(__S(3137, __c98, 1)),
@@ -8578,7 +8578,7 @@ function __c98(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          resolvedSequenceNumber: S.optional(S.String),
+          resolvedSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           events: S.optional(__S(3152, __c98, 16)),
           turnId: S.optional(S.String),
           orphanDeadlineTime: S.optional(S.String),
@@ -8596,7 +8596,7 @@ function __c98(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          finalSequenceNumber: S.optional(S.String),
+          finalSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           touchedApps: S.optional(__S(2176, __c68, 0)),
           turnId: S.optional(S.String),
           reason: S.optional(S.String),
@@ -8605,7 +8605,7 @@ function __c98(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          sequenceNumber: S.optional(S.String),
+          sequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventId: S.optional(S.String),
           toolCall: S.optional(__S(128, __c4, 0)),
           textChunk: S.optional(S.String),
@@ -8856,7 +8856,7 @@ function __c106(j: number): any {
           title: S.optional(S.String),
           default: S.optional(S.Unknown),
           description: S.optional(S.String),
-          maxItems: S.optional(S.String),
+          maxItems: S.optional(S.BigInt.pipe(T.BigIntString())),
           properties: S.optional(__S(3392, __c106, 0)),
           prefixItems: S.optional(__S(3393, __c106, 1)),
           additionalProperties: S.optional(__S(3394, __c106, 2)),
@@ -8867,7 +8867,7 @@ function __c106(j: number): any {
           minimum: S.optional(S.Number),
           items: S.optional(__S(3394, __c106, 2)),
           maximum: S.optional(S.Number),
-          minItems: S.optional(S.String),
+          minItems: S.optional(S.BigInt.pipe(T.BigIntString())),
           uniqueItems: S.optional(S.Boolean),
           ref: S.optional(S.String),
           type: S.optional(S.String),

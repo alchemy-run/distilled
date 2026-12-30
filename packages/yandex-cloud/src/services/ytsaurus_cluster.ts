@@ -33,21 +33,21 @@ export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
 export interface StorageSpecHddSpec {
   /** Size of a single HDD disk in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Total amount of HDD disks. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface StorageSpecSsdSpecChangelogs {
   /** Size of changelogs disk in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
 }
 export interface StorageSpecSsdSpec {
   /** Size of a single SSD disk in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Type of a SSD disk. */
   type?: string | undefined;
   /** Total amount of SSD disks. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Configuration of dynamic table changelogs. */
   changelogs?: StorageSpecSsdSpecChangelogs | undefined;
 }
@@ -57,20 +57,21 @@ export interface StorageSpec {
   /** Configuration of cluster SSD strorage */
   ssd?: StorageSpecSsdSpec | undefined;
 }
+export type LongList = Array<bigint>;
 export interface ComputeSpecDiskSpec {
   /** Type of a disk. */
   type?: string | undefined;
   /** Size of a single disk in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Locations on a disk. */
   locations?: StringList | undefined;
   /** Quotas for each location. Must be the same length as locations or empty. Zero value will disable quota for location. */
-  locationQuotasGb?: StringList | undefined;
+  locationQuotasGb?: LongList | undefined;
 }
 export type ComputeSpecDiskSpecList = Array<ComputeSpecDiskSpec>;
 export interface ComputeSpecScalePolicyFixedScale {
   /** Amount of exec nodes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export interface LinearScalingStrategy {
   /** Cooldown interval. */
@@ -84,11 +85,11 @@ export interface LinearScalingStrategy {
 }
 export interface ComputeSpecScalePolicyAutoScale {
   /** Minimal amount of exec nodes. */
-  minSize?: string | undefined;
+  minSize?: bigint | undefined;
   /** Maximum amount of exec nodes. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
   /** Initial amount of exec nodes. */
-  initialSize?: string | undefined;
+  initialSize?: bigint | undefined;
   /** Linear scaling strategy. */
   linear?: LinearScalingStrategy | undefined;
 }
@@ -113,19 +114,19 @@ export interface TabletSpec {
   /** VM configuration preset name. */
   preset?: string | undefined;
   /** Total amount of tablet nodes. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface HttpProxySpec {
   /** Total amount of HTTP proxies. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface RpcProxySpec {
   /** Total amount of RPC proxies. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface TaskProxySpec {
   /** Total amount of task proxies. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export interface ProxySpec {
   /** Configuration of HTTP proxies. */
@@ -148,7 +149,7 @@ export interface ClearTmpCronSpec {
   /** Per account max space usage ratio. */
   accountUsageRatioSavePerOwner?: number | undefined;
   /** Max nodes in every directory. */
-  maxDirNodeCount?: string | undefined;
+  maxDirNodeCount?: bigint | undefined;
 }
 export interface CronSpec {
   /** Cluster regular tmp-account cleaning settings. */
@@ -203,7 +204,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week when maintenance can occur. */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC when the maintenance window starts. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 export interface MaintenanceWindow {
   /** Maintenance can be scheduled anytime. */
@@ -359,7 +360,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list clusters in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters clusters listed in the response. */
@@ -649,9 +650,9 @@ function __c0(j: number): any {
           labels: S.optional(__S(64, __c2, 0)),
           subnetId: S.optional(S.String),
           securityGroupIds: S.optional(__S(65, __c2, 1)),
-          spec: S.optional(__S(86, __c2, 22)),
-          maintenanceWindow: S.optional(__S(89, __c2, 25)),
-          cidrBlocksWhitelist: S.optional(__S(90, __c2, 26)),
+          spec: S.optional(__S(87, __c2, 23)),
+          maintenanceWindow: S.optional(__S(90, __c2, 26)),
+          cidrBlocksWhitelist: S.optional(__S(91, __c2, 27)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -700,22 +701,22 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sizeGb: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StorageSpecHddSpec" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sizeGb: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StorageSpecSsdSpecChangelogs" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sizeGb: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           changelogs: S.optional(__S(67, __c2, 3)),
         }),
       ).annotate({ identifier: "StorageSpecSsdSpec" });
@@ -727,23 +728,25 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "StorageSpec" });
     case 6:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          sizeGb: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           locations: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
-          locationQuotasGb: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
+          locationQuotasGb: S.optional(__S(70, __c2, 6)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ComputeSpecDiskSpec" });
-    case 7:
-      return S.Array(__S(70, __c2, 6));
     case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ComputeSpecScalePolicyFixedScale" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           cooldownInterval: S.optional(S.String),
@@ -752,76 +755,80 @@ function __c2(j: number): any {
           underloadCoefficient: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "LinearScalingStrategy" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          minSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          initialSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          linear: S.optional(__S(73, __c2, 9)),
-        }),
-      ).annotate({ identifier: "ComputeSpecScalePolicyAutoScale" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          fixed: S.optional(__S(72, __c2, 8)),
-          auto: S.optional(__S(74, __c2, 10)),
+          minSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          initialSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          linear: S.optional(__S(74, __c2, 10)),
         }),
-      ).annotate({ identifier: "ComputeSpecScalePolicy" });
+      ).annotate({ identifier: "ComputeSpecScalePolicyAutoScale" });
     case 12:
       return S.suspend(() =>
         S.Struct({
+          fixed: S.optional(__S(73, __c2, 9)),
+          auto: S.optional(__S(75, __c2, 11)),
+        }),
+      ).annotate({ identifier: "ComputeSpecScalePolicy" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
           preset: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          disks: S.optional(__S(71, __c2, 7)).pipe(S.withDecodingDefaultKey([])),
-          scalePolicy: S.optional(__S(75, __c2, 11)),
+          disks: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          scalePolicy: S.optional(__S(76, __c2, 12)),
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ComputeSpec" });
-    case 13:
-      return S.Array(__S(76, __c2, 12));
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          preset: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-        }),
-      ).annotate({ identifier: "TabletSpec" });
+      return S.Array(__S(77, __c2, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          preset: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
-      ).annotate({ identifier: "HttpProxySpec" });
+      ).annotate({ identifier: "TabletSpec" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          http: S.optional(__S(79, __c2, 15)),
-          rpc: S.optional(__S(79, __c2, 15)),
-          task: S.optional(__S(79, __c2, 15)),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+        }),
+      ).annotate({ identifier: "HttpProxySpec" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          http: S.optional(__S(80, __c2, 16)),
+          rpc: S.optional(__S(80, __c2, 16)),
+          task: S.optional(__S(80, __c2, 16)),
         }),
       ).annotate({ identifier: "ProxySpec" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           checksTtl: S.optional(S.String),
         }),
       ).annotate({ identifier: "OdinSpec" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(S.String),
           accountUsageRatioSaveTotal: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
           accountUsageRatioSavePerOwner: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
-          maxDirNodeCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxDirNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ClearTmpCronSpec" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          clearTmp: S.optional(__S(82, __c2, 18)),
+          clearTmp: S.optional(__S(83, __c2, 19)),
         }),
       ).annotate({ identifier: "CronSpec" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           logGroupId: S.optional(S.String),
@@ -830,43 +837,43 @@ function __c2(j: number): any {
           auditLogsEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ClientLogging" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ExcelSpec" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           storage: S.optional(__S(69, __c2, 5)),
-          compute: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
-          tablet: S.optional(__S(78, __c2, 14)),
-          proxy: S.optional(__S(80, __c2, 16)),
-          odin: S.optional(__S(81, __c2, 17)),
+          compute: S.optional(__S(78, __c2, 14)).pipe(S.withDecodingDefaultKey([])),
+          tablet: S.optional(__S(79, __c2, 15)),
+          proxy: S.optional(__S(81, __c2, 17)),
+          odin: S.optional(__S(82, __c2, 18)),
           flavor: S.optional(S.String).pipe(S.withDecodingDefaultKey("FLAVOR_UNSPECIFIED")),
-          cron: S.optional(__S(83, __c2, 19)),
-          clientLogging: S.optional(__S(84, __c2, 20)),
-          excel: S.optional(__S(85, __c2, 21)),
+          cron: S.optional(__S(84, __c2, 20)),
+          clientLogging: S.optional(__S(85, __c2, 21)),
+          excel: S.optional(__S(86, __c2, 22)),
         }),
       ).annotate({ identifier: "ClusterSpec" });
-    case 23:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AnytimeMaintenanceWindow" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-        }),
-      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AnytimeMaintenanceWindow" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          anytime: S.optional(__S(87, __c2, 23)),
-          weeklyMaintenanceWindow: S.optional(__S(88, __c2, 24)),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+        }),
+      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          anytime: S.optional(__S(88, __c2, 24)),
+          weeklyMaintenanceWindow: S.optional(__S(89, __c2, 25)),
         }),
       ).annotate({ identifier: "MaintenanceWindow" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           v4CidrBlocks: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
@@ -930,16 +937,16 @@ function __c5(j: number): any {
           labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           securityGroupIds: __S(65, __c2, 1).pipe(S.withDecodingDefaultKey([])),
-          spec: S.optional(__S(86, __c2, 22)),
+          spec: S.optional(__S(87, __c2, 23)),
           createdAt: S.optional(S.String),
           createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
-          cidrBlocksWhitelist: S.optional(__S(90, __c2, 26)),
+          cidrBlocksWhitelist: S.optional(__S(91, __c2, 27)),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
           endpoints: S.optional(__S(160, __c5, 0)),
-          maintenanceWindow: S.optional(__S(89, __c2, 25)),
+          maintenanceWindow: S.optional(__S(90, __c2, 26)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -950,7 +957,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(__S(65, __c2, 1).pipe(T.Query())),
         }).pipe(
@@ -1019,9 +1026,9 @@ function __c9(j: number): any {
           labels: S.optional(__S(64, __c2, 0)),
           subnetId: S.optional(S.String),
           securityGroupIds: S.optional(__S(65, __c2, 1)),
-          spec: S.optional(__S(86, __c2, 22)),
-          maintenanceWindow: S.optional(__S(89, __c2, 25)),
-          cidrBlocksWhitelist: S.optional(__S(90, __c2, 26)),
+          spec: S.optional(__S(87, __c2, 23)),
+          maintenanceWindow: S.optional(__S(90, __c2, 26)),
+          cidrBlocksWhitelist: S.optional(__S(91, __c2, 27)),
         }).pipe(
           T.Http({
             method: "PATCH",

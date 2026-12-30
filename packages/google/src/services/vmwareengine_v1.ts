@@ -1277,7 +1277,7 @@ export interface Node {
   /** Output only. The canonical identifier of the node type (corresponds to the `NodeType`). For example: standard-72. */
   nodeTypeId?: string | undefined;
   /** Output only. Customized number of cores */
-  customCoreCount?: string | undefined;
+  customCoreCount?: bigint | undefined;
   /** Output only. The version number of the VMware ESXi management component in this cluster. */
   version?: string | undefined;
   /** Output only. The resource name of this node. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster/nodes/my-node */
@@ -1711,7 +1711,7 @@ export interface PeeringRoute {
   /** Output only. True if the peering route has been imported from a peered VPC network; false otherwise. The import happens if the field `NetworkPeering.importCustomRoutes` is true for this network, `NetworkPeering.exportCustomRoutes` is true for the peer VPC network, and the import does not result in a route conflict. */
   imported?: boolean | undefined;
   /** Output only. The priority of the peering route. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Output only. Destination range of the peering route in CIDR notation. */
   destRange?: string | undefined;
   /** Output only. Type of the route in the peer VPC network. */
@@ -6137,7 +6137,7 @@ function __c65(j: number): any {
           state: S.optional(S.String),
           fqdn: S.optional(S.String),
           nodeTypeId: S.optional(S.String),
-          customCoreCount: S.optional(S.String),
+          customCoreCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           version: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -6721,7 +6721,7 @@ function __c88(j: number): any {
           nextHopRegion: S.optional(S.String),
           direction: S.optional(S.String),
           imported: S.optional(S.Boolean),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
           destRange: S.optional(S.String),
           type: S.optional(S.String),
         }),

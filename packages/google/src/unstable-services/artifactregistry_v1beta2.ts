@@ -140,7 +140,7 @@ export type StringMap = { [key: string]: string | undefined };
 /** A Repository for storing artifacts with a specific format. */
 export interface Repository {
   /** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. The time when the repository was last updated. */
   updateTime?: string | undefined;
   /** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. This value may not be changed after the Repository has been created. */
@@ -355,7 +355,7 @@ export type HashList = Array<Hash>;
 /** Files store content that is potentially associated with Packages or Versions. */
 export interface GoogleDevtoolsArtifactregistryV1beta2File {
   /** The size of the File in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. The time when the File was last updated. */
   updateTime?: string | undefined;
   /** The name of the Package or Version that owns this file, if any. */
@@ -1598,7 +1598,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           owner: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -2161,7 +2161,7 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           kmsKeyName: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),

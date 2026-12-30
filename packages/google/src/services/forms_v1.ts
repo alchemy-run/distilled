@@ -238,7 +238,7 @@ export interface FileUploadQuestion {
   /** Required. The ID of the Drive folder where uploaded files are stored. */
   folderId?: string | undefined;
   /** Maximum number of bytes allowed for any single file uploaded to this question. */
-  maxFileSize?: string | undefined;
+  maxFileSize?: bigint | undefined;
   /** File types accepted by this question. */
   types?: FileUploadQuestionTypesItemEnumList | undefined;
 }
@@ -1241,7 +1241,7 @@ function __c6(j: number): any {
         S.Struct({
           maxFiles: S.optional(S.Number),
           folderId: S.optional(S.String),
-          maxFileSize: S.optional(S.String),
+          maxFileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           types: S.optional(__S(201, __c6, 9)),
         }),
       ).annotate({ identifier: "FileUploadQuestion" });

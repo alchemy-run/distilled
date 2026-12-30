@@ -337,11 +337,11 @@ export type VolumeList = Array<Volume>;
 /** Compute resource requirements. ComputeResource defines the amount of resources required for each task. Make sure your tasks have enough resources to successfully run. If you also define the types of resources for a job to use with the [InstancePolicyOrTemplate](https://cloud.google.com/batch/docs/reference/rest/v1/projects.locations.jobs#instancepolicyortemplate) field, make sure both fields are compatible with each other. */
 export interface ComputeResource {
   /** The milliCPU count. `cpuMilli` defines the amount of CPU resources per task in milliCPU units. For example, `1000` corresponds to 1 vCPU per task. If undefined, the default value is `2000`. If you also define the VM's machine type using the `machineType` in [InstancePolicy](https://cloud.google.com/batch/docs/reference/rest/v1/projects.locations.jobs#instancepolicy) field or inside the `instanceTemplate` in the [InstancePolicyOrTemplate](https://cloud.google.com/batch/docs/reference/rest/v1/projects.locations.jobs#instancepolicyortemplate) field, make sure the CPU resources for both fields are compatible with each other and with how many tasks you want to allow to run on the same VM at the same time. For example, if you specify the `n2-standard-2` machine type, which has 2 vCPUs each, you are recommended to set `cpuMilli` no more than `2000`, or you are recommended to run two tasks on the same VM if you set `cpuMilli` to `1000` or less. */
-  cpuMilli?: string | undefined;
+  cpuMilli?: bigint | undefined;
   /** Memory in MiB. `memoryMib` defines the amount of memory per task in MiB units. If undefined, the default value is `2000`. If you also define the VM's machine type using the `machineType` in [InstancePolicy](https://cloud.google.com/batch/docs/reference/rest/v1/projects.locations.jobs#instancepolicy) field or inside the `instanceTemplate` in the [InstancePolicyOrTemplate](https://cloud.google.com/batch/docs/reference/rest/v1/projects.locations.jobs#instancepolicyortemplate) field, make sure the memory resources for both fields are compatible with each other and with how many tasks you want to allow to run on the same VM at the same time. For example, if you specify the `n2-standard-2` machine type, which has 8 GiB each, you are recommended to set `memoryMib` to no more than `8192`, or you are recommended to run two tasks on the same VM if you set `memoryMib` to `4096` or less. */
-  memoryMib?: string | undefined;
+  memoryMib?: bigint | undefined;
   /** Extra boot disk size in MiB for each task. */
-  bootDiskMib?: string | undefined;
+  bootDiskMib?: bigint | undefined;
 }
 /** Spec of a task */
 export interface TaskSpec {
@@ -373,11 +373,11 @@ export interface TaskGroup {
   /** Output only. TaskGroup name. The system generates this field based on parent Job name. For example: "projects/123456/locations/us-west1/jobs/job01/taskGroups/group01". */
   name?: string | undefined;
   /** Number of Tasks in the TaskGroup. Default is 1. */
-  taskCount?: string | undefined;
+  taskCount?: bigint | undefined;
   /** Max number of tasks that can be run on a VM at the same time. If not specified, the system will decide a value based on available compute resources on a VM and task requirements. */
-  taskCountPerNode?: string | undefined;
+  taskCountPerNode?: bigint | undefined;
   /** Max number of tasks that can run in parallel. Default to min(task_count, parallel tasks per job limit). See: [Job Limits](https://cloud.google.com/batch/quotas#job_limits). Field parallelism must be 1 if the scheduling_policy is IN_ORDER. */
-  parallelism?: string | undefined;
+  parallelism?: bigint | undefined;
   /** Required. Tasks in the group share the same task spec. */
   taskSpec?: TaskSpec | undefined;
   /** When true, Batch will configure SSH to allow passwordless login between VMs running the Batch tasks in the same TaskGroup. */
@@ -391,7 +391,7 @@ export interface Disk {
   /** URL for a VM image to use as the data source for this disk. For example, the following are all valid URLs: * Specify the image by its family name: projects/{project}/global/images/family/{image_family} * Specify the image version: projects/{project}/global/images/{image_version} You can also use Batch customized image in short names. The following image values are supported for a boot disk: * `batch-debian`: use Batch Debian images. * `batch-cos`: use Batch Container-Optimized images. * `batch-hpc-rocky`: use Batch HPC Rocky Linux images. */
   image?: string | undefined;
   /** Disk size in GB. **Non-Boot Disk**: If the `type` specifies a persistent disk, this field is ignored if `data_source` is set as `image` or `snapshot`. If the `type` specifies a local SSD, this field should be a multiple of 375 GB, otherwise, the final size will be the next greater multiple of 375 GB. **Boot Disk**: Batch will calculate the boot disk size based on source image and task requirements if you do not speicify the size. If both this field and the `boot_disk_mib` field in task spec's `compute_resource` are defined, Batch will only honor this field. Also, this field should be no smaller than the source disk's size when the `data_source` is set as `snapshot` or `image`. For example, if you set an image as the `data_source` field and the image's default disk size 30 GB, you can only use this field to make the disk larger or equal to 30 GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Name of a snapshot used as the data source. Snapshot is not supported as boot disk now. */
   snapshot?: string | undefined;
   /** Local SSDs are available through both "SCSI" and "NVMe" interfaces. If not indicated, "NVMe" will be the default one for local ssds. This field is ignored for persistent disks as the interface is chosen automatically. See https://cloud.google.com/compute/docs/disks/persistent-disks#choose_an_interface. */
@@ -464,7 +464,7 @@ export type InstancePolicyProvisioningModelEnum =
 /** Accelerator describes Compute Engine accelerators to be attached to the VM. */
 export interface Accelerator {
   /** The number of accelerators of this type. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The accelerator type. For example, "nvidia-tesla-t4". See `gcloud compute accelerator-types list`. */
   type?: string | undefined;
   /** Deprecated: please use instances[0].install_gpu_drivers instead. */
@@ -509,7 +509,7 @@ export interface PlacementPolicy {
   /** UNSPECIFIED vs. COLLOCATED (default UNSPECIFIED). Use COLLOCATED when you want VMs to be located close to each other for low network latency between the VMs. No placement policy will be generated when collocation is UNSPECIFIED. */
   collocation?: string | undefined;
   /** When specified, causes the job to fail if more than max_distance logical switches are required between VMs. Batch uses the most compact possible placement of VMs even when max_distance is not specified. An explicit max_distance makes that level of compactness a strict requirement. Not yet implemented */
-  maxDistance?: string | undefined;
+  maxDistance?: bigint | undefined;
 }
 /** A Job's resource allocation policy describes when, where, and how compute resources should be allocated for the Job. */
 export interface AllocationPolicy {
@@ -530,6 +530,7 @@ export interface AllocationPolicy {
   /** Custom labels to apply to the job and all the Compute Engine resources that both are created by this allocation policy and support labels. Use labels to group and describe the resources they are applied to. Batch automatically applies predefined labels and supports multiple `labels` fields for each job, which each let you apply custom labels to various resources. Label names that start with "goog-" or "google-" are reserved for predefined labels. For more information about labels with Batch, see [Organize resources using labels](https://cloud.google.com/batch/docs/organize-resources-using-labels). */
   labels?: StringMap | undefined;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 export type InstanceStatusProvisioningModelEnum =
   | "PROVISIONING_MODEL_UNSPECIFIED"
   | "STANDARD"
@@ -546,13 +547,13 @@ export interface InstanceStatus {
   /** The Compute Engine machine type. */
   machineType?: string | undefined;
   /** The max number of tasks can be assigned to this instance type. */
-  taskPack?: string | undefined;
+  taskPack?: bigint | undefined;
 }
 export type InstanceStatusList = Array<InstanceStatus>;
 /** Aggregated task status for a TaskGroup. */
 export interface TaskGroupStatus {
   /** Count of task in each state in the TaskGroup. The map key is task state name. */
-  counts?: StringMap | undefined;
+  counts?: LongMap | undefined;
   /** Status of instances allocated for the TaskGroup. */
   instances?: InstanceStatusList | undefined;
 }
@@ -610,7 +611,7 @@ export interface Job {
   /** Log preservation policy for the Job. */
   logsPolicy?: LogsPolicy | undefined;
   /** Priority of the Job. The valid value range is [0, 100). Default value is 0. Higher value indicates higher priority. A job with higher priority value is more likely to run earlier if all other requirements are satisfied. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Output only. The last time the Job was updated. */
   updateTime?: string | undefined;
   /** Notification configurations. */
@@ -817,7 +818,7 @@ export interface AgentTaskInfo {
   /** ID of the Task */
   taskId?: string | undefined;
   /** The highest index of a runnable started by the agent for this task. The runnables are indexed from 1. Value 0 is undefined. */
-  runnable?: string | undefined;
+  runnable?: bigint | undefined;
   /** The status of the Task. If we need agent specific fields we should fork the public TaskStatus into an agent specific one. Or add them below. */
   taskStatus?: TaskStatus | undefined;
 }
@@ -848,7 +849,7 @@ export interface AgentMetadata {
   /** Optional. machine type of the VM */
   machineType?: string | undefined;
   /** GCP instance ID (go/instance-id). */
-  instanceId?: string | undefined;
+  instanceId?: bigint | undefined;
   /** If the GCP instance has received preemption notice. */
   instancePreemptionNoticeReceived?: boolean | undefined;
   /** Full name of the entity that created this vm. For MIG, this path is: projects/{project}/regions/{region}/InstanceGroupManagers/{igm} The value is retrieved from the vm metadata key of "created-by". */
@@ -911,9 +912,9 @@ export interface AgentEnvironment {
 /** AgentTaskUserAccount contains the information of a POSIX account on the guest os which is used to execute the runnables. */
 export interface AgentTaskUserAccount {
   /** gid id an unique identifier of the POSIX account group corresponding to the user account. */
-  gid?: string | undefined;
+  gid?: bigint | undefined;
   /** uid is an unique identifier of the POSIX account corresponding to the user account. */
-  uid?: string | undefined;
+  uid?: bigint | undefined;
 }
 /** Container runnable representation on the agent side. */
 export interface AgentContainer {
@@ -982,7 +983,7 @@ export interface AgentTask {
   /** Task name. */
   task?: string | undefined;
   /** The highest barrier reached by all tasks in the task's TaskGroup. */
-  reachedBarrier?: string | undefined;
+  reachedBarrier?: bigint | undefined;
 }
 export type AgentTaskList = Array<AgentTask>;
 /** Response to ReportAgentStateRequest. */
@@ -1057,7 +1058,7 @@ export const createProjectsLocationsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<CreateProjectsLocationsJobsRequest>,
-  output: __S(607, __c18, 31) as any as S.Schema<Job>,
+  output: __S(608, __c19, 0) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1080,7 +1081,7 @@ export const deleteProjectsLocationsJobs: API.OperationMethod<
   DeleteProjectsLocationsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteProjectsLocationsJobsRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteProjectsLocationsJobsRequest>,
   output: __S(354, __c11, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1104,7 +1105,7 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
   output: __S(448, __c14, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1122,8 +1123,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<Location>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1141,7 +1142,7 @@ export const getProjectsLocationsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetProjectsLocationsJobsRequest>,
-  output: __S(607, __c18, 31) as any as S.Schema<Job>,
+  output: __S(608, __c19, 0) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1371,7 +1372,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1401,7 +1402,7 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsJobsRequest" });
     case 1:
-      return S.Array(__S(607, __c18, 31));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1479,7 +1480,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           taskId: S.optional(S.String),
-          runnable: S.optional(S.String),
+          runnable: S.optional(S.BigInt.pipe(T.BigIntString())),
           taskStatus: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "AgentTaskInfo" });
@@ -1500,10 +1501,10 @@ function __c9(j: number): any {
         S.Struct({
           imageVersion: S.optional(S.String),
           creationTime: S.optional(S.String),
-          osRelease: S.optional(__S(640, __c20, 0)),
+          osRelease: S.optional(__S(672, __c21, 0)),
           version: S.optional(S.String),
           machineType: S.optional(S.String),
-          instanceId: S.optional(S.String),
+          instanceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           instancePreemptionNoticeReceived: S.optional(S.Boolean),
           creator: S.optional(S.String),
           instance: S.optional(S.String),
@@ -1545,7 +1546,7 @@ function __c9(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(640, __c20, 0)),
+          labels: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "AgentTaskLoggingOption" });
     case 8:
@@ -1559,15 +1560,15 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           encryptedVariables: S.optional(__S(296, __c9, 8)),
-          secretVariables: S.optional(__S(640, __c20, 0)),
-          variables: S.optional(__S(640, __c20, 0)),
+          secretVariables: S.optional(__S(672, __c21, 0)),
+          variables: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "AgentEnvironment" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          gid: S.optional(S.String),
-          uid: S.optional(S.String),
+          gid: S.optional(S.BigInt.pipe(T.BigIntString())),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AgentTaskUserAccount" });
     case 11:
@@ -1585,7 +1586,7 @@ function __c9(j: number): any {
         S.Struct({
           container: S.optional(__S(299, __c9, 11)),
           background: S.optional(S.Boolean),
-          script: S.optional(__S(612, __c19, 4)),
+          script: S.optional(__S(644, __c20, 4)),
           ignoreExitStatus: S.optional(S.Boolean),
           timeout: S.optional(S.String),
           environment: S.optional(__S(297, __c9, 9)),
@@ -1611,9 +1612,9 @@ function __c9(j: number): any {
           agentTaskSpec: S.optional(__S(302, __c9, 14)),
           status: S.optional(__S(96, __c3, 0)),
           taskSource: S.optional(S.String),
-          spec: S.optional(__S(624, __c19, 16)),
+          spec: S.optional(__S(656, __c20, 16)),
           task: S.optional(S.String),
-          reachedBarrier: S.optional(S.String),
+          reachedBarrier: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AgentTask" });
     case 16:
@@ -1714,7 +1715,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(607, __c18, 31),
+          __S(608, __c19, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.optional(S.String.pipe(T.Query())),
@@ -1793,7 +1794,7 @@ function __c18(j: number): any {
     case 4:
       return S.Array(__S(579, __c18, 3));
     case 5:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(641, __c20, 1));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1801,10 +1802,10 @@ function __c18(j: number): any {
           requireHostsFile: S.optional(S.Boolean),
           taskEnvironments: S.optional(__S(581, __c18, 5)),
           name: S.optional(S.String),
-          taskCount: S.optional(S.String),
-          taskCountPerNode: S.optional(S.String),
-          parallelism: S.optional(S.String),
-          taskSpec: S.optional(__S(624, __c19, 16)),
+          taskCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          taskCountPerNode: S.optional(S.BigInt.pipe(T.BigIntString())),
+          parallelism: S.optional(S.BigInt.pipe(T.BigIntString())),
+          taskSpec: S.optional(__S(656, __c20, 16)),
           permissiveSsh: S.optional(S.Boolean),
           runAsNonRoot: S.optional(S.Boolean),
         }),
@@ -1815,7 +1816,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           image: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           snapshot: S.optional(S.String),
           diskInterface: S.optional(S.String),
           type: S.optional(S.String),
@@ -1881,7 +1882,7 @@ function __c18(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           installGpuDrivers: S.optional(S.Boolean),
           driverVersion: S.optional(S.String),
@@ -1917,7 +1918,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collocation: S.optional(S.String),
-          maxDistance: S.optional(S.String),
+          maxDistance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PlacementPolicy" });
     case 25:
@@ -1930,43 +1931,49 @@ function __c18(j: number): any {
           location: S.optional(__S(594, __c18, 18)),
           instances: S.optional(__S(599, __c18, 23)),
           placement: S.optional(__S(600, __c18, 24)),
-          labels: S.optional(__S(640, __c20, 0)),
+          labels: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "AllocationPolicy" });
     case 26:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           provisioningModel: S.optional(S.String),
           bootDisk: S.optional(__S(584, __c18, 8)),
           machineType: S.optional(S.String),
-          taskPack: S.optional(S.String),
+          taskPack: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "InstanceStatus" });
-    case 27:
-      return S.Array(__S(602, __c18, 26));
     case 28:
+      return S.Array(__S(603, __c18, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(640, __c20, 0)),
-          instances: S.optional(__S(603, __c18, 27)),
+          counts: S.optional(__S(602, __c18, 26)),
+          instances: S.optional(__S(604, __c18, 28)),
         }),
       ).annotate({ identifier: "TaskGroupStatus" });
-    case 29:
-      return S.Record(S.String, __S(604, __c18, 28));
     case 30:
+      return S.Record(S.String, __S(605, __c18, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           runDuration: S.optional(S.String),
-          taskGroups: S.optional(__S(605, __c18, 29)),
+          taskGroups: S.optional(__S(606, __c18, 30)),
           statusEvents: S.optional(__S(514, __c16, 2)),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobStatus" });
-    case 31:
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           logsPolicy: S.optional(__S(577, __c18, 1)),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           notifications: S.optional(__S(580, __c18, 4)),
           uid: S.optional(S.String),
@@ -1974,13 +1981,13 @@ function __c18(j: number): any {
           taskGroups: S.optional(__S(583, __c18, 7)),
           createTime: S.optional(S.String),
           allocationPolicy: S.optional(__S(601, __c18, 25)),
-          status: S.optional(__S(606, __c18, 30)),
-          labels: S.optional(__S(640, __c20, 0)),
+          status: S.optional(__S(607, __c18, 31)),
+          labels: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "Job" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1992,9 +1999,9 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          variables: S.optional(__S(640, __c20, 0)),
-          secretVariables: S.optional(__S(640, __c20, 0)),
-          encryptedVariables: S.optional(__S(608, __c19, 0)),
+          variables: S.optional(__S(672, __c21, 0)),
+          secretVariables: S.optional(__S(672, __c21, 0)),
+          encryptedVariables: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "Environment" });
     case 2:
@@ -2027,37 +2034,37 @@ function __c19(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(640, __c20, 0)),
-          container: S.optional(__S(610, __c19, 2)),
+          labels: S.optional(__S(672, __c21, 0)),
+          container: S.optional(__S(642, __c20, 2)),
           displayName: S.optional(S.String),
           timeout: S.optional(S.String),
           alwaysRun: S.optional(S.Boolean),
           background: S.optional(S.Boolean),
-          barrier: S.optional(__S(611, __c19, 3)),
-          script: S.optional(__S(612, __c19, 4)),
+          barrier: S.optional(__S(643, __c20, 3)),
+          script: S.optional(__S(644, __c20, 4)),
           ignoreExitStatus: S.optional(S.Boolean),
-          environment: S.optional(__S(609, __c19, 1)),
+          environment: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "Runnable" });
     case 6:
-      return S.Array(__S(613, __c19, 5));
+      return S.Array(__S(645, __c20, 5));
     case 7:
       return S.Array(S.Number);
     case 8:
       return S.suspend(() =>
         S.Struct({
-          exitCodes: S.optional(__S(615, __c19, 7)),
+          exitCodes: S.optional(__S(647, __c20, 7)),
         }),
       ).annotate({ identifier: "ActionCondition" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          actionCondition: S.optional(__S(616, __c19, 8)),
+          actionCondition: S.optional(__S(648, __c20, 8)),
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "LifecyclePolicy" });
     case 10:
-      return S.Array(__S(617, __c19, 9));
+      return S.Array(__S(649, __c20, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -2074,45 +2081,45 @@ function __c19(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          gcs: S.optional(__S(619, __c19, 11)),
-          nfs: S.optional(__S(620, __c19, 12)),
+          gcs: S.optional(__S(651, __c20, 11)),
+          nfs: S.optional(__S(652, __c20, 12)),
           deviceName: S.optional(S.String),
           mountOptions: S.optional(__S(544, __c17, 0)),
           mountPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "Volume" });
     case 14:
-      return S.Array(__S(621, __c19, 13));
+      return S.Array(__S(653, __c20, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          cpuMilli: S.optional(S.String),
-          memoryMib: S.optional(S.String),
-          bootDiskMib: S.optional(S.String),
+          cpuMilli: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryMib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bootDiskMib: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ComputeResource" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          environments: S.optional(__S(640, __c20, 0)),
-          runnables: S.optional(__S(614, __c19, 6)),
-          lifecyclePolicies: S.optional(__S(618, __c19, 10)),
-          environment: S.optional(__S(609, __c19, 1)),
-          volumes: S.optional(__S(622, __c19, 14)),
+          environments: S.optional(__S(672, __c21, 0)),
+          runnables: S.optional(__S(646, __c20, 6)),
+          lifecyclePolicies: S.optional(__S(650, __c20, 10)),
+          environment: S.optional(__S(641, __c20, 1)),
+          volumes: S.optional(__S(654, __c20, 14)),
           maxRunDuration: S.optional(S.String),
-          computeResource: S.optional(__S(623, __c19, 15)),
+          computeResource: S.optional(__S(655, __c20, 15)),
           maxRetryCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TaskSpec" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2127,7 +2134,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsJobsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2140,7 +2147,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2153,7 +2160,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2162,7 +2169,7 @@ function __c24(j: number): any {
           locationId: S.optional(S.String),
           metadata: S.optional(__S(384, __c12, 0)),
           name: S.optional(S.String),
-          labels: S.optional(__S(640, __c20, 0)),
+          labels: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }

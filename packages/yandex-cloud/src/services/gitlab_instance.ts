@@ -43,7 +43,7 @@ export interface CreateInstanceRequest {
   /** ID of the resource preset for computational resources. */
   resourcePresetId?: string | undefined;
   /** Disk size in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Admin user login. */
   adminLogin?: string | undefined;
   /** Admin user email. */
@@ -53,7 +53,7 @@ export interface CreateInstanceRequest {
   /** ID of the subnet where instance will be created. */
   subnetId?: string | undefined;
   /** Number of days to retain backups. */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Whether to delete untagged resources during maintenance. */
   maintenanceDeleteUntagged?: boolean | undefined;
   /** Whether deletion protection is enabled. */
@@ -177,7 +177,7 @@ export interface GetInstanceResponse {
   /** Resource preset ID. */
   resourcePresetId: string;
   /** Disk size in bytes. */
-  diskSize: string;
+  diskSize: bigint;
   /** Current instance status. */
   status: InstanceStatus;
   /** Admin username. */
@@ -191,7 +191,7 @@ export interface GetInstanceResponse {
   /** Planned maintenance operation. */
   plannedOperation?: MaintenanceOperation | undefined;
   /** How long to keep backups (days). */
-  backupRetainPeriodDays: string;
+  backupRetainPeriodDays: bigint;
   /** Delete untagged resources during maintenance. */
   maintenanceDeleteUntagged: boolean;
   /** Protect from accidental deletion. */
@@ -205,7 +205,7 @@ export interface ListBackupsRequest {
   /** ID of the GitLab instance to list backups for. */
   instanceId: string;
   /** Maximum number of results per page. If unspecified, the service uses its default page size. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token returned by a previous ListBackups request for the same instance. */
   pageToken?: string | undefined;
 }
@@ -231,7 +231,7 @@ export interface Backup {
   /** Time when backup creation completed. */
   createdAt?: string | undefined;
   /** Size of the backup in bytes. */
-  size: string;
+  size: bigint;
   /** Time when backup creation started. */
   startedAt?: string | undefined;
   /** Current status of the backup. */
@@ -252,7 +252,7 @@ export interface ListInstancesRequest {
   /** ID of the folder to list instances in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListInstancesRequest.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstancesRequest.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -275,7 +275,7 @@ export interface Instance {
   /** Resource preset ID. */
   resourcePresetId: string;
   /** Disk size in bytes. */
-  diskSize: string;
+  diskSize: bigint;
   /** Current instance status. */
   status: InstanceStatus;
   /** Admin username. */
@@ -289,7 +289,7 @@ export interface Instance {
   /** Planned maintenance operation. */
   plannedOperation?: MaintenanceOperation | undefined;
   /** How long to keep backups (days). */
-  backupRetainPeriodDays: string;
+  backupRetainPeriodDays: bigint;
   /** Delete untagged resources during maintenance. */
   maintenanceDeleteUntagged: boolean;
   /** Protect from accidental deletion. */
@@ -364,7 +364,7 @@ export interface UpdateInstanceRequest {
   /** Custom labels for the instance as `` key:value `` pairs. For example, "env": "prod" */
   labels?: StringMap | undefined;
   /** Number of days to retain backups. */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** ID of the resource preset for computational resources. */
   resourcePresetId?: string | undefined;
   /** Whether to delete untagged resources during maintenance. */
@@ -376,7 +376,7 @@ export interface UpdateInstanceRequest {
   /** Token of approval rules for the instance. */
   approvalRulesToken?: Redacted.Redacted<string> | undefined;
   /** Disk size in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Field mask that specifies which attributes of the trail are going to be updated. */
   updateMask?: string | undefined;
 }
@@ -637,12 +637,12 @@ function __c0(j: number): any {
           description: S.optional(S.String),
           labels: S.optional(__S(8, __c2, 0)),
           resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           adminLogin: S.optional(S.String),
           adminEmail: S.optional(S.String),
           domainPrefix: S.optional(S.String),
           subnetId: S.optional(S.String),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           maintenanceDeleteUntagged: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
           approvalRulesId: S.optional(S.String),
@@ -773,14 +773,16 @@ function __c6(j: number): any {
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           labels: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           resourcePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           adminLogin: S.String.pipe(S.withDecodingDefaultKey("")),
           adminEmail: S.String.pipe(S.withDecodingDefaultKey("")),
           domain: S.String.pipe(S.withDecodingDefaultKey("")),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           plannedOperation: S.optional(__S(24, __c6, 0)),
-          backupRetainPeriodDays: S.String.pipe(S.withDecodingDefaultKey("0")),
+          backupRetainPeriodDays: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           maintenanceDeleteUntagged: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           approvalRulesId: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -795,7 +797,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -813,7 +815,7 @@ function __c7(j: number): any {
           folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           startedAt: S.optional(S.String),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           creationType: S.String.pipe(S.withDecodingDefaultKey("CREATION_TYPE_UNSPECIFIED")),
@@ -837,7 +839,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -902,13 +904,13 @@ function __c11(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(8, __c2, 0)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourcePresetId: S.optional(S.String),
           maintenanceDeleteUntagged: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
           approvalRulesId: S.optional(S.String),
           approvalRulesToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          diskSize: S.optional(S.String),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateMask: S.optional(S.String),
         }).pipe(
           T.Http({

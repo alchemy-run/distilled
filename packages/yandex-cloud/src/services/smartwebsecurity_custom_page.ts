@@ -195,7 +195,7 @@ export interface ListCustomPagesRequest {
   /** ID of the folder to list custom pages in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set to the `next_page_token` returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters custom pages listed in the response. */
@@ -497,7 +497,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),

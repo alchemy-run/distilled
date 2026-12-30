@@ -51,11 +51,11 @@ export interface GetUsedResponse {
   /** Clean-up timestamp of the obsolete network. */
   willBeCleanedUpAt?: string | undefined;
   /** Number of serverless resources connected to the network. */
-  connectionsCount: string;
+  connectionsCount: bigint;
 }
 export interface ListConnectedResourcesRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListConnectedResourcesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListConnectedResourcesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** ID of the network to list serverless resources connected to it. */
@@ -92,7 +92,7 @@ export interface ListConnectedResourcesResponse {
 }
 export interface ListUsedRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListUsedNetworksResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListUsedNetworksResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** ID of the cloud to list used networks in. */
@@ -113,7 +113,7 @@ export interface UsedNetwork {
   /** Clean-up timestamp of the obsolete network. */
   willBeCleanedUpAt?: string | undefined;
   /** Number of serverless resources connected to the network. */
-  connectionsCount: string;
+  connectionsCount: bigint;
 }
 export type UsedNetworkList = Array<UsedNetwork>;
 export interface ListUsedResponse {
@@ -250,7 +250,7 @@ function __c1(j: number): any {
           folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           willBeCleanedUpAt: S.optional(S.String),
-          connectionsCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          connectionsCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetUsedResponse" });
   }
@@ -260,7 +260,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           networkId: S.optional(S.String.pipe(T.Query())),
           cloudId: S.optional(S.String.pipe(T.Query())),
@@ -302,7 +302,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           cloudId: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),

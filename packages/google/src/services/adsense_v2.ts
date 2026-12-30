@@ -390,7 +390,7 @@ export type HeaderList = Array<Header>;
 /** Result of a generated report. */
 export interface ReportResult {
   /** The total number of rows matched by the report request. */
-  totalMatchedRows?: string | undefined;
+  totalMatchedRows?: bigint | undefined;
   /** The output rows of the report. Each row is a list of cells; one for each dimension in the request, followed by one for each metric in the request. */
   rows?: RowList | undefined;
   /** Required. End date of the range (inclusive). */
@@ -761,7 +761,7 @@ export type PolicyIssueActionEnum =
 /** Representation of a policy issue for a single entity (site, site-section, or page). All issues for a single entity are represented by a single PolicyIssue resource, though that PolicyIssue can have multiple causes (or "topics") that can change over time. Policy issues are removed if there are no issues detected recently or if there's a recent successful appeal for the entity. */
 export interface PolicyIssue {
   /** Required. Total number of ad requests affected by the policy violations over the past seven days. */
-  adRequestCount?: string | undefined;
+  adRequestCount?: bigint | undefined;
   /** Optional. URI of the page having policy violations (for example "foo.com/bar" or "www.foo.com/bar"). This will be present if the `entity_type` is `PAGE` and will be absent for other entity types. */
   uri?: string | undefined;
   /** Required. Hostname/domain of the entity (for example "foo.com" or "www.foo.com"). This _should_ be a bare domain/host name without any protocol. This will be present for all policy issues. */
@@ -2045,7 +2045,7 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adRequestCount: S.optional(S.String),
+          adRequestCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           uri: S.optional(S.String),
           site: S.optional(S.String),
           adClients: S.optional(__S(368, __c46, 0)),
@@ -2762,7 +2762,7 @@ function __c45(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalMatchedRows: S.optional(S.String),
+          totalMatchedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           rows: S.optional(__S(363, __c45, 3)),
           endDate: S.optional(__S(376, __c47, 0)),
           averages: S.optional(__S(362, __c45, 2)),

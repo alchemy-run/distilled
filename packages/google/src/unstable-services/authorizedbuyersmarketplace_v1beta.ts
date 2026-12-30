@@ -131,7 +131,7 @@ export interface Money {
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
 }
@@ -150,13 +150,13 @@ export type PackageTargetingIncludedEnvironmentEnum =
   | "ENVIRONMENT_UNSPECIFIED"
   | "ENVIRONMENT_SITE"
   | "ENVIRONMENT_APP";
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. This cannot be filtered using list filter syntax. */
 export interface CriteriaTargeting {
   /** A list of numeric IDs to be included. */
-  targetedCriteriaIds?: StringList | undefined;
+  targetedCriteriaIds?: LongList | undefined;
   /** A list of numeric IDs to be excluded. */
-  excludedCriteriaIds?: StringList | undefined;
+  excludedCriteriaIds?: LongList | undefined;
 }
 export type PackageTargetingIncludedRewardedTypeEnum =
   | "REWARDED_TYPE_UNSPECIFIED"
@@ -201,9 +201,9 @@ export interface VideoPlcmtTargeting {
 /** Represents the size of the video player that can be targeted. Both width and height are required to be set to non-zero values. */
 export interface VideoPlayerSizeTargeting {
   /** Required. The minimum height of the video player in pixels. */
-  minimumHeight?: string | undefined;
+  minimumHeight?: bigint | undefined;
   /** Required. The minimum width of the video player in pixels. */
-  minimumWidth?: string | undefined;
+  minimumWidth?: bigint | undefined;
 }
 export type PackageVideoTargetingIncludedContentDeliveryMethodEnum =
   | "CONTENT_DELIVERY_METHOD_UNSPECIFIED"
@@ -235,7 +235,7 @@ export interface PackageVideoTargeting {
   /** Optional. The targeted video ad position types. If empty, inventory will be targeted regardless of video ad position type. */
   includedPositionTypes?: PackageVideoTargetingIncludedPositionTypesItemEnumList | undefined;
   /** Optional. The targeted minimum predicted completion rate percentage. This value must be a multiple of 10 between 10 and 90 (inclusive). For example, 10 is valid, but 0, 15, and 100 are not. A value of 10 means that the configuration will only match adslots for which we predict at least 10% completion rate. An unset value indicates inventory will be targeted regardless of predicted completion rate. */
-  minimumPredictedCompletionRatePercentage?: string | undefined;
+  minimumPredictedCompletionRatePercentage?: bigint | undefined;
   /** Optional. The targeted video plcmt types. If unset, inventory will be targeted regardless of video plcmt type. */
   plcmtTargeting?: VideoPlcmtTargeting | undefined;
   /** Optional. The targeted video player size. If unset, inventory will be targeted regardless of video player size. */
@@ -253,6 +253,7 @@ export interface PackageVideoTargeting {
     | (string & {})
     | undefined;
 }
+export type StringList = Array<string>;
 export type StringTargetingDimensionSelectionTypeEnum =
   | "SELECTION_TYPE_UNSPECIFIED"
   | "SELECTION_TYPE_INCLUDE"
@@ -271,7 +272,7 @@ export interface PackagePlacementTargeting {
   /** Optional. The list of targeted or excluded URLs. The domains should have the http/https stripped (for example, google.com), and can contain a max of 5 paths per url. */
   uriTargeting?: StringTargetingDimension | undefined;
   /** Optional. The list of targeted mobile app categories. */
-  includedMobileAppCategoryTargeting?: StringList | undefined;
+  includedMobileAppCategoryTargeting?: LongList | undefined;
 }
 export type PackageTargetingIncludedOpenMeasurementTypesItemEnum =
   | "OPEN_MEASUREMENT_TYPE_UNSPECIFIED"
@@ -283,11 +284,11 @@ export type AdSizeTypeEnum = "TYPE_UNSPECIFIED" | "PIXEL" | "INTERSTITIAL" | "NA
 /** Represents size of a single ad slot, or a creative. */
 export interface AdSize {
   /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  height?: string | undefined;
+  height?: bigint | undefined;
   /** The type of the ad slot size. */
   type?: AdSizeTypeEnum | (string & {}) | undefined;
   /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  width?: string | undefined;
+  width?: bigint | undefined;
 }
 export type AdSizeList = Array<AdSize>;
 export type PackageTargetingIncludedAuthorizedSellerStatusesItemEnum =
@@ -358,7 +359,7 @@ export interface PackageTargeting {
   /** Optional. Placement targeting information, for example, URL, mobile applications. */
   placementTargeting?: PackagePlacementTargeting | undefined;
   /** Optional. The targeted minimum predicted viewability percentage. This value must be a multiple of 10 between 10 and 90 (inclusive). For example, 10 is valid, but 0, 15, and 100 are not. A value of 10 means that the configuration will only match adslots for which we predict at least 10% viewability. An unset value indicates inventory will be targeted regardless of predicted viewability. */
-  minimumPredictedViewabilityPercentage?: string | undefined;
+  minimumPredictedViewabilityPercentage?: bigint | undefined;
   /** Optional. The list of targeted open measurement types. If empty, inventory will be targeted regardless of Open Measurement support. */
   includedOpenMeasurementTypes?:
     | PackageTargetingIncludedOpenMeasurementTypesItemEnumList
@@ -386,7 +387,7 @@ export interface PackageTargeting {
   /** Optional. The publisher provided signals to target. If unset, inventory will be targeted regardless of publisher provided signals. */
   publisherProvidedSignalsTargeting?: PackagePublisherProvidedSignalsTargeting | undefined;
   /** Optional. The targeted minimum predicted click through rate, ranging in values [10, 10000] (0.01% - 10%). A value of 50 means that the configuration will only match adslots for which we predict at least 0.05% click through rate. An unset value indicates inventory will be targeted regardless of predicted click through rate. */
-  minimumPredictedClickThroughRatePercentageMillis?: string | undefined;
+  minimumPredictedClickThroughRatePercentageMillis?: bigint | undefined;
   /** Optional. The targeted accelerated mobile page type. If unset, inventory will be targeted regardless of AMP status. */
   includedAcceleratedMobilePageType?:
     | PackageTargetingIncludedAcceleratedMobilePageTypeEnum
@@ -409,7 +410,7 @@ export interface CuratedPackage {
   /** Optional. The CPM fee charged by the curator to buyers using this curated package. Can be used to filter the response of the curatedPackages.list method. */
   feeCpm?: Money | undefined;
   /** Optional. The fee will be charged as a percentage of the impression cost, represented in millipercent. For example, 1% is represented as 1000. */
-  millipercentOfMediaFee?: string | undefined;
+  millipercentOfMediaFee?: bigint | undefined;
   /** Optional. A description of the curated package, provided by the curator. */
   description?: string | undefined;
   /** Required. The display name assigned to the curated package by the curator. Can be used to filter the response of the curatedPackages.list method. */
@@ -447,7 +448,7 @@ export interface DataSegment {
   /** Optional. Immutable. The ID of the User List wrapped by this Data Segment. Curators with a linked Data Partner account can create a data segment that wraps a user list owned by the linked Data Partner account. User lists can be uploaded and managed using the [Data Manager API](https://developers.google.com/data-manager/api/data-partners/audiences). Linking a user list to a data segment lets you define a segment of inventory that is based on an audience you create. */
   userListId?: string | undefined;
   /** Optional. The fee will be charged as a percentage of the impression cost, represented in millipercent. For example, 1% is represented as 1000. */
-  millipercentOfMediaFee?: string | undefined;
+  millipercentOfMediaFee?: bigint | undefined;
   /** Output only. Time the data segment was created. */
   createTime?: string | undefined;
   /** Optional. A fixed fee charged per thousand impressions. Once set, the currency code cannot be changed. */
@@ -611,7 +612,7 @@ export const activateCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<ActivateCuratorsCuratedPackagesRequest>,
-  output: __S(221, __c13, 13) as any as S.Schema<CuratedPackage>,
+  output: __S(222, __c13, 14) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -657,7 +658,7 @@ export const createCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<CreateCuratorsCuratedPackagesRequest>,
-  output: __S(221, __c13, 13) as any as S.Schema<CuratedPackage>,
+  output: __S(222, __c13, 14) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -703,7 +704,7 @@ export const deactivateCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<DeactivateCuratorsCuratedPackagesRequest>,
-  output: __S(221, __c13, 13) as any as S.Schema<CuratedPackage>,
+  output: __S(222, __c13, 14) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -744,7 +745,7 @@ export const getCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetCuratorsCuratedPackagesRequest>,
-  output: __S(221, __c13, 13) as any as S.Schema<CuratedPackage>,
+  output: __S(222, __c13, 14) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -845,7 +846,7 @@ export const patchCuratorsCuratedPackages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<PatchCuratorsCuratedPackagesRequest>,
-  output: __S(221, __c13, 13) as any as S.Schema<CuratedPackage>,
+  output: __S(222, __c13, 14) as any as S.Schema<CuratedPackage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -951,7 +952,7 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListCuratorsCuratedPackagesRequest" });
     case 1:
-      return S.Array(__S(221, __c13, 13));
+      return S.Array(__S(222, __c13, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1035,7 +1036,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(221, __c13, 13),
+          __S(222, __c13, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1115,7 +1116,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nanos: S.optional(S.Number),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Money" });
@@ -1140,125 +1141,129 @@ function __c13(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          targetedCriteriaIds: S.optional(__S(192, __c12, 0)),
-          excludedCriteriaIds: S.optional(__S(192, __c12, 0)),
+          targetedCriteriaIds: S.optional(__S(209, __c13, 1)),
+          excludedCriteriaIds: S.optional(__S(209, __c13, 1)),
         }),
       ).annotate({ identifier: "CriteriaTargeting" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           selectionType: S.optional(S.String),
           videoPlcmtTypes: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "VideoPlcmtTargeting" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          minimumHeight: S.optional(S.String),
-          minimumWidth: S.optional(S.String),
+          minimumHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minimumWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoPlayerSizeTargeting" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           includedPlaybackMethods: S.optional(__S(208, __c13, 0)),
           includedPositionTypes: S.optional(__S(208, __c13, 0)),
-          minimumPredictedCompletionRatePercentage: S.optional(S.String),
-          plcmtTargeting: S.optional(__S(210, __c13, 2)),
-          includedPlayerSizeTargeting: S.optional(__S(211, __c13, 3)),
+          minimumPredictedCompletionRatePercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          plcmtTargeting: S.optional(__S(211, __c13, 3)),
+          includedPlayerSizeTargeting: S.optional(__S(212, __c13, 4)),
           includedContentDeliveryMethod: S.optional(S.String),
           includedMimeTypes: S.optional(__S(208, __c13, 0)),
           includedMaximumAdDurationTargeting: S.optional(S.String),
         }),
       ).annotate({ identifier: "PackageVideoTargeting" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           values: S.optional(__S(192, __c12, 0)),
           selectionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "StringTargetingDimension" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          mobileAppTargeting: S.optional(__S(213, __c13, 5)),
-          uriTargeting: S.optional(__S(213, __c13, 5)),
-          includedMobileAppCategoryTargeting: S.optional(__S(192, __c12, 0)),
-        }),
-      ).annotate({ identifier: "PackagePlacementTargeting" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          height: S.optional(S.String),
+          mobileAppTargeting: S.optional(__S(214, __c13, 6)),
+          uriTargeting: S.optional(__S(214, __c13, 6)),
+          includedMobileAppCategoryTargeting: S.optional(__S(209, __c13, 1)),
+        }),
+      ).annotate({ identifier: "PackagePlacementTargeting" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          height: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          width: S.optional(S.String),
+          width: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AdSize" });
-    case 8:
-      return S.Array(__S(215, __c13, 7));
     case 9:
+      return S.Array(__S(216, __c13, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           targetedTaxonomyIds: S.optional(__S(192, __c12, 0)),
           excludedTaxonomyIds: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "TaxonomyTargeting" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          videoAndAudioSignalsTargeting: S.optional(__S(213, __c13, 5)),
-          contentTargeting: S.optional(__S(217, __c13, 9)),
-          audienceTargeting: S.optional(__S(217, __c13, 9)),
+          videoAndAudioSignalsTargeting: S.optional(__S(214, __c13, 6)),
+          contentTargeting: S.optional(__S(218, __c13, 10)),
+          audienceTargeting: S.optional(__S(218, __c13, 10)),
         }),
       ).annotate({ identifier: "PackagePublisherProvidedSignalsTargeting" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           includedNativeInventoryTypes: S.optional(__S(208, __c13, 0)),
           includedEnvironment: S.optional(S.String),
-          verticalTargeting: S.optional(__S(209, __c13, 1)),
+          verticalTargeting: S.optional(__S(210, __c13, 2)),
           includedRewardedType: S.optional(S.String),
-          videoTargeting: S.optional(__S(212, __c13, 4)),
-          geoTargeting: S.optional(__S(209, __c13, 1)),
-          placementTargeting: S.optional(__S(214, __c13, 6)),
-          minimumPredictedViewabilityPercentage: S.optional(S.String),
+          videoTargeting: S.optional(__S(213, __c13, 5)),
+          geoTargeting: S.optional(__S(210, __c13, 2)),
+          placementTargeting: S.optional(__S(215, __c13, 7)),
+          minimumPredictedViewabilityPercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
           includedOpenMeasurementTypes: S.optional(__S(208, __c13, 0)),
           includedDataSegments: S.optional(__S(192, __c12, 0)),
-          languageTargeting: S.optional(__S(213, __c13, 5)),
-          includedAdSizes: S.optional(__S(216, __c13, 8)),
+          languageTargeting: S.optional(__S(214, __c13, 6)),
+          includedAdSizes: S.optional(__S(217, __c13, 9)),
           includedAuthorizedSellerStatuses: S.optional(__S(208, __c13, 0)),
           includedDeviceTypes: S.optional(__S(208, __c13, 0)),
           includedCreativeFormat: S.optional(S.String),
           includedRestrictedCategories: S.optional(__S(208, __c13, 0)),
-          publisherTargeting: S.optional(__S(213, __c13, 5)),
-          publisherProvidedSignalsTargeting: S.optional(__S(218, __c13, 10)),
-          minimumPredictedClickThroughRatePercentageMillis: S.optional(S.String),
+          publisherTargeting: S.optional(__S(214, __c13, 6)),
+          publisherProvidedSignalsTargeting: S.optional(__S(219, __c13, 11)),
+          minimumPredictedClickThroughRatePercentageMillis: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
           includedAcceleratedMobilePageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "PackageTargeting" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           allowlistedMediaPlanners: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "AccessControlSettings" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
           state: S.optional(S.String),
           floorPriceCpm: S.optional(__S(160, __c10, 0)),
           feeCpm: S.optional(__S(160, __c10, 0)),
-          millipercentOfMediaFee: S.optional(S.String),
+          millipercentOfMediaFee: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           displayName: S.optional(S.String),
           curationFeeVisibility: S.optional(S.String),
-          targeting: S.optional(__S(219, __c13, 11)),
+          targeting: S.optional(__S(220, __c13, 12)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          accessSettings: S.optional(__S(220, __c13, 12)),
+          accessSettings: S.optional(__S(221, __c13, 13)),
         }),
       ).annotate({ identifier: "CuratedPackage" });
   }
@@ -1290,7 +1295,7 @@ function __c15(j: number): any {
           state: S.optional(S.String),
           updateTime: S.optional(S.String),
           userListId: S.optional(S.String),
-          millipercentOfMediaFee: S.optional(S.String),
+          millipercentOfMediaFee: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           cpmFee: S.optional(__S(160, __c10, 0)),
         }),
@@ -1302,7 +1307,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(221, __c13, 13),
+          __S(222, __c13, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),

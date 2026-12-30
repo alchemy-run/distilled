@@ -36,11 +36,11 @@ export interface Resources {
   /** Type of the storage environment for the host. Possible values: * network-hdd - network HDD drive, * network-ssd - network SSD drive. */
   diskTypeId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
 }
 export interface AutoscalingConfig {
   /** Upper limit for total instance subcluster count. */
-  maxHostsCount?: string | undefined;
+  maxHostsCount?: bigint | undefined;
   /** Preemptible instances are stopped at least once every 24 hours, and can be stopped at any time if their resources are needed by Compute. For more information, see [Preemptible Virtual Machines](/docs/compute/concepts/preemptible-vm). */
   preemptible?: boolean | undefined;
   /** Time in seconds allotted for averaging metrics. */
@@ -52,7 +52,7 @@ export interface AutoscalingConfig {
   /** Defines an autoscaling rule based on the average CPU utilization of the instance group. */
   cpuUtilizationTarget?: number | undefined;
   /** Timeout to gracefully decommission nodes during downscaling. In seconds. Default value: 120 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
 }
 export interface CreateSubclusterRequest {
   /** ID of the Yandex Data Processing cluster to create a subcluster in. To get a cluster ID, make a [ClusterService.List] request. */
@@ -66,7 +66,7 @@ export interface CreateSubclusterRequest {
   /** ID of the VPC subnet used for hosts in the subcluster. */
   subnetId?: string | undefined;
   /** Number of hosts in the subcluster. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** Configuration for instance group based subclusters */
   autoscalingConfig?: AutoscalingConfig | undefined;
 }
@@ -106,7 +106,7 @@ export interface DeleteSubclusterRequest {
   /** ID of the subcluster to delete. */
   subclusterId: string;
   /** Timeout to gracefully decommission nodes. In seconds. Default value: 0 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
 }
 export interface DeleteSubclusterResponse {
   /** ID of the operation. */
@@ -150,7 +150,7 @@ export interface GetSubclusterResponse {
   /** ID of the VPC subnet used for hosts in the subcluster. */
   subnetId: string;
   /** Number of hosts in the subcluster. */
-  hostsCount: string;
+  hostsCount: bigint;
   /** Assign public ip addresses for all hosts in subcluter. */
   assignPublicIp: boolean;
   /** Configuration for instance group based subclusters */
@@ -162,7 +162,7 @@ export interface ListSubclustersRequest {
   /** ID of the Yandex Data Processing cluster to list subclusters in. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListSubclustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListSubclustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters subclusters listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Subcluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=dataproc123_subcluster456`. */
@@ -185,7 +185,7 @@ export interface Subcluster {
   /** ID of the VPC subnet used for hosts in the subcluster. */
   subnetId: string;
   /** Number of hosts in the subcluster. */
-  hostsCount: string;
+  hostsCount: bigint;
   /** Assign public ip addresses for all hosts in subcluter. */
   assignPublicIp: boolean;
   /** Configuration for instance group based subclusters */
@@ -212,9 +212,9 @@ export interface UpdateSubclusterRequest {
   /** New name for the subcluster. The name must be unique within the cluster. */
   name?: string | undefined;
   /** New number of hosts in the subcluster. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** Timeout to gracefully decommission nodes. In seconds. Default value: 0 */
-  decommissionTimeout?: string | undefined;
+  decommissionTimeout?: bigint | undefined;
   /** Configuration for instance group based subclusters */
   autoscalingConfig?: AutoscalingConfig | undefined;
 }
@@ -349,7 +349,7 @@ function __c0(j: number): any {
           role: S.optional(S.String),
           resources: S.optional(__S(8, __c2, 0)),
           subnetId: S.optional(S.String),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoscalingConfig: S.optional(__S(9, __c2, 1)),
         }).pipe(
           T.Http({
@@ -397,19 +397,23 @@ function __c2(j: number): any {
         S.Struct({
           resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxHostsCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxHostsCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           preemptible: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           measurementDuration: S.optional(S.String),
           warmupDuration: S.optional(S.String),
           stabilizationDuration: S.optional(S.String),
           cpuUtilizationTarget: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
-          decommissionTimeout: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "AutoscalingConfig" });
   }
@@ -421,7 +425,7 @@ function __c3(j: number): any {
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
           subclusterId: S.String.pipe(T.Label()),
-          decommissionTimeout: S.optional(S.String.pipe(T.Query())),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -463,7 +467,7 @@ function __c5(j: number): any {
           role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
           resources: S.optional(__S(8, __c2, 0)),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
-          hostsCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          hostsCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           autoscalingConfig: S.optional(__S(9, __c2, 1)),
           instanceGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -477,7 +481,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -510,8 +514,8 @@ function __c7(j: number): any {
           updateMask: S.optional(S.String),
           resources: S.optional(__S(8, __c2, 0)),
           name: S.optional(S.String),
-          hostsCount: S.optional(S.String),
-          decommissionTimeout: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          decommissionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoscalingConfig: S.optional(__S(9, __c2, 1)),
         }).pipe(
           T.Http({

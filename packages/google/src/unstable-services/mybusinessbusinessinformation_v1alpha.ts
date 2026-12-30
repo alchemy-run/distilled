@@ -235,7 +235,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
 }
 /** Label to be used when displaying the price list, section, or item. */
 export interface Label {
@@ -1671,7 +1671,7 @@ function __c15(j: number): any {
         S.Struct({
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Money" });
     case 11:

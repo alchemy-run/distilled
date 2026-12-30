@@ -193,7 +193,7 @@ export interface Money {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
@@ -376,6 +376,7 @@ export interface JobDerivedInfo {
   /** Structured locations of the job, resolved from Job.addresses. locations are exactly matched to Job.addresses in the same order. */
   locations?: LocationList | undefined;
 }
+export type LongList = Array<bigint>;
 /** Custom attribute values that are either filterable or non-filterable. */
 export interface CustomAttribute {
   /** If the `filterable` flag is true, the custom field values may be used for custom attribute filters JobQuery.custom_attribute_filter. If false, these values may not be used for custom attribute filters. Default is false. */
@@ -383,7 +384,7 @@ export interface CustomAttribute {
   /** If the `keyword_searchable` flag is true, the keywords in custom fields are searchable by keyword match. If false, the values are not searchable by keyword match. Default is false. */
   keywordSearchable?: boolean | undefined;
   /** Exactly one of string_values or long_values must be specified. This field is used to perform number range search. (`EQ`, `GT`, `GE`, `LE`, `LT`) over filterable `long_value`. Currently at most 1 long_values is supported. */
-  longValues?: StringList | undefined;
+  longValues?: LongList | undefined;
   /** Exactly one of string_values or long_values must be specified. This field is used to perform a string match (`CASE_SENSITIVE_MATCH` or `CASE_INSENSITIVE_MATCH`) search. For filterable `string_value`s, a maximum total number of 200 values is allowed, with each `string_value` has a byte size of no more than 500B. For unfilterable `string_values`, the maximum total byte size of unfilterable `string_values` is 50KB. Empty string isn't allowed. */
   stringValues?: StringList | undefined;
 }
@@ -1135,13 +1136,13 @@ export interface MatchingJob {
   job?: Job | undefined;
 }
 export type MatchingJobList = Array<MatchingJob>;
-export type StringMap = { [key: string]: string | undefined };
+export type LongMap = { [key: string]: bigint | undefined };
 /** Histogram result that matches HistogramQuery specified in searches. */
 export interface HistogramQueryResult {
   /** Requested histogram expression. */
   histogramQuery?: string | undefined;
   /** A map from the values of the facet associated with distinct values to the number of matching entries with corresponding value. The key format is: * (for string histogram) string values stored in the field. * (for named numeric bucket) name specified in `bucket()` function, like for `bucket(0, MAX, "non-negative")`, the key will be `non-negative`. * (for anonymous numeric bucket) range formatted as `-`, for example, `0-1000`, `MIN-0`, and `0-MAX`. */
-  histogram?: StringMap | undefined;
+  histogram?: LongMap | undefined;
 }
 export type HistogramQueryResultList = Array<HistogramQueryResult>;
 /** Response for SearchJob method. */
@@ -1348,7 +1349,7 @@ export const createProjectsTenantsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<CreateProjectsTenantsJobsRequest>,
-  output: __S(812, __c25, 12) as any as S.Schema<Job>,
+  output: __S(813, __c25, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, TalentDataPermissionRequired],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1497,7 +1498,7 @@ export const getProjectsTenantsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetProjectsTenantsJobsRequest>,
-  output: __S(812, __c25, 12) as any as S.Schema<Job>,
+  output: __S(813, __c25, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, TalentDataPermissionRequired],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1643,7 +1644,7 @@ export const patchProjectsTenantsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<PatchProjectsTenantsJobsRequest>,
-  output: __S(812, __c25, 12) as any as S.Schema<Job>,
+  output: __S(813, __c25, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, TalentDataPermissionRequired],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1791,7 +1792,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(812, __c25, 12),
+          __S(813, __c25, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2030,7 +2031,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(812, __c25, 12),
+          __S(813, __c25, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -2205,13 +2206,13 @@ function __c19(j: number): any {
           searchTextSnippet: S.optional(S.String),
           jobSummary: S.optional(S.String),
           jobTitleSnippet: S.optional(S.String),
-          job: S.optional(__S(812, __c25, 12)),
+          job: S.optional(__S(813, __c25, 13)),
         }),
       ).annotate({ identifier: "MatchingJob" });
     case 16:
       return S.Array(__S(623, __c19, 15));
     case 17:
-      return S.Record(S.String, S.String);
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -2373,7 +2374,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
@@ -2415,17 +2416,19 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "JobDerivedInfo" });
     case 10:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           filterable: S.optional(S.Boolean),
           keywordSearchable: S.optional(S.Boolean),
-          longValues: S.optional(__S(736, __c23, 0)),
+          longValues: S.optional(__S(810, __c25, 10)),
           stringValues: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "CustomAttribute" });
-    case 11:
-      return S.Record(S.String, __S(810, __c25, 10));
     case 12:
+      return S.Record(S.String, __S(811, __c25, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           jobBenefits: S.optional(__S(800, __c25, 0)),
@@ -2457,7 +2460,7 @@ function __c25(j: number): any {
           company: S.optional(S.String),
           derivedInfo: S.optional(__S(809, __c25, 9)),
           jobEndTime: S.optional(S.String),
-          customAttributes: S.optional(__S(811, __c25, 11)),
+          customAttributes: S.optional(__S(812, __c25, 12)),
         }),
       ).annotate({ identifier: "Job" });
   }
@@ -2465,7 +2468,7 @@ function __c25(j: number): any {
 function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(812, __c25, 12));
+      return S.Array(__S(813, __c25, 13));
   }
 }
 function __c27(j: number): any {

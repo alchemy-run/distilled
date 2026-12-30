@@ -133,7 +133,7 @@ export type NumericFilterOperationEnum =
 /** To represent a number. */
 export interface NumericValue {
   /** Integer value */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** Double value */
   doubleValue?: number | undefined;
 }
@@ -355,13 +355,13 @@ export type OrderByList = Array<OrderBy>;
 /** Describes the visible dimension columns and rows in the report response. */
 export interface Pivot {
   /** The number of unique combinations of dimension values to return in this pivot. The `limit` parameter is required. A `limit` of 10,000 is common for single pivot requests. The product of the `limit` for each `pivot` in a `RunPivotReportRequest` must not exceed 250,000. For example, a two pivot request with `limit: 1000` in each pivot will fail because the product is `1,000,000`. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** Aggregate the metrics by dimensions in this pivot using the specified metric_aggregations. */
   metricAggregations?: PivotMetricAggregationsItemEnumList | undefined;
   /** Dimension names for visible columns in the report response. Including "dateRange" produces a date range column; for each row in the response, dimension values in the date range column will indicate the corresponding date range from the request. */
   fieldNames?: StringList | undefined;
   /** The row count of the start row. The first row is counted as row 0. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** Specifies how dimensions are ordered in the pivot. In the first Pivot, the OrderBys determine Row and PivotDimensionHeader ordering; in subsequent Pivots, the OrderBys determine only PivotDimensionHeader ordering. Dimensions specified in these OrderBys must be a subset of Pivot.field_names. */
   orderBys?: OrderByList | undefined;
 }
@@ -475,9 +475,9 @@ export interface SchemaRestrictionResponse {
 /** If this report results is [sampled](https://support.google.com/analytics/answer/13331292), this describes the percentage of events used in this report. Sampling is the practice of analyzing a subset of all data in order to uncover the meaningful information in the larger data set. */
 export interface SamplingMetadata {
   /** The total number of events read in this sampled report for a date range. This is the size of the subset this property's data that was analyzed in this report. */
-  samplesReadCount?: string | undefined;
+  samplesReadCount?: bigint | undefined;
   /** The total number of events present in this property's data that could have been analyzed in this report for a date range. Sampling uncovers the meaningful information about the larger data set, and this is the size of the larger data set. To calculate the percentage of available data that was used in this report, compute `samplesReadCount/samplingSpaceSize`. */
-  samplingSpaceSize?: string | undefined;
+  samplingSpaceSize?: bigint | undefined;
 }
 export type SamplingMetadataList = Array<SamplingMetadata>;
 /** Define the truncated date range from start_date to end_date. */
@@ -618,9 +618,9 @@ export interface RunReportRequest {
   /** If false or unspecified, each row with all metrics equal to 0 will not be returned. If true, these rows will be returned if they are not separately removed by a filter. Regardless of this `keep_empty_rows` setting, only data recorded by the Google Analytics property can be displayed in a report. For example if a property never logs a `purchase` event, then a query for the `eventName` dimension and `eventCount` metric will not have a row eventName: "purchase" and eventCount: 0. */
   keepEmptyRows?: boolean | undefined;
   /** The row count of the start row. The first row is counted as row 0. When paging, the first request does not specify offset; or equivalently, sets offset to 0; the first request returns the first `limit` of rows. The second request sets offset to the `limit` of the first request; the second request returns the second `limit` of rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** The metrics requested and displayed. */
   metrics?: MetricList | undefined;
   /** Specifies how rows are ordered in the response. Requests including both comparisons and multiple date ranges will have order bys applied on the comparisons. */
@@ -907,9 +907,9 @@ export interface ListAudienceExportsResponse {
 /** A request to list users in an audience export. */
 export interface QueryAudienceExportRequest {
   /** Optional. The row count of the start row. The first row is counted as row 0. When paging, the first request does not specify offset; or equivalently, sets offset to 0; the first request returns the first `limit` of rows. The second request sets offset to the `limit` of the first request; the second request returns the second `limit` of rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** Optional. The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 export interface QueryPropertiesAudienceExportsRequest extends QueryAudienceExportRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -979,7 +979,7 @@ export interface RunRealtimeReportRequest {
   /** The filter clause of dimensions. Metrics cannot be used in this filter. */
   dimensionFilter?: FilterExpression | undefined;
   /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 export interface RunRealtimeReportPropertiesRequest extends RunRealtimeReportRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1289,8 +1289,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          offset: S.optional(S.String),
-          limit: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QueryAudienceExportRequest" });
     case 1:
@@ -1362,7 +1362,7 @@ function __c3(j: number): any {
           returnPropertyQuota: S.optional(S.Boolean),
           metricAggregations: S.optional(__S(417, __c13, 1)),
           dimensionFilter: S.optional(__S(361, __c11, 9)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RunRealtimeReportRequest" });
     case 3:
@@ -1471,10 +1471,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           metricAggregations: S.optional(__S(417, __c13, 1)),
           fieldNames: S.optional(__S(416, __c13, 0)),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           orderBys: S.optional(__S(294, __c9, 6)),
         }),
       ).annotate({ identifier: "Pivot" });
@@ -1693,8 +1693,8 @@ function __c10(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          samplesReadCount: S.optional(S.String),
-          samplingSpaceSize: S.optional(S.String),
+          samplesReadCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          samplingSpaceSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SamplingMetadata" });
     case 13:
@@ -1749,7 +1749,7 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           doubleValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NumericValue" });
@@ -1904,8 +1904,8 @@ function __c15(j: number): any {
           comparisons: S.optional(__S(327, __c10, 7)),
           returnPropertyQuota: S.optional(S.Boolean),
           keepEmptyRows: S.optional(S.Boolean),
-          offset: S.optional(S.String),
-          limit: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           metrics: S.optional(__S(363, __c11, 11)),
           orderBys: S.optional(__S(294, __c9, 6)),
           dateRanges: S.optional(__S(328, __c10, 8)),

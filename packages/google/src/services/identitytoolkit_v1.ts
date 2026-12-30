@@ -186,7 +186,7 @@ export interface GoogleCloudIdentitytoolkitV1SignUpResponse {
   /** The created user's email. */
   email?: string | undefined;
   /** The number of seconds until the ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   kind?: string | undefined;
   /** An Identity Platform ID token for the created user. This field is only set for non-admin requests. */
   idToken?: Redacted.Redacted<string> | undefined;
@@ -258,13 +258,13 @@ export interface GoogleCloudIdentitytoolkitV1UserInfo {
   /** Output only. The date of birth set for the account. This account attribute is not used by Identity Platform. It is available for informational purposes only. */
   dateOfBirth?: string | undefined;
   /** The last time, in milliseconds from epoch, this account was logged into. */
-  lastLoginAt?: string | undefined;
+  lastLoginAt?: bigint | undefined;
   /** Output only. Whether this account has been authenticated using SignInWithCustomToken. */
   customAuth?: boolean | undefined;
   /** The timestamp, in milliseconds from the epoch of 1970-01-01T00:00:00Z, when the account's password was last updated. */
   passwordUpdatedAt?: number | undefined;
   /** The time, in milliseconds from epoch, when the account was created. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** The version of the account's password. Only accessible by requests bearing a Google OAuth2 credential with proper permissions. */
   version?: number | undefined;
   /** Information about the user as provided by various Identity Providers. */
@@ -284,7 +284,7 @@ export interface GoogleCloudIdentitytoolkitV1UserInfo {
   /** Whether the account's email address has been verified. */
   emailVerified?: boolean | undefined;
   /** Oldest timestamp, in seconds since epoch, that an ID token should be considered valid. All ID tokens issued before this time are considered invalid. */
-  validSince?: string | undefined;
+  validSince?: bigint | undefined;
   /** The account's email address. The length of the email should be less than 256 characters and in the format of `name@domain.tld`. The email should also match the [RFC 822](https://tools.ietf.org/html/rfc822) addr-spec. */
   email?: string | undefined;
   /** The account's hashed password. Only accessible by requests bearing a Google OAuth2 credential with proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). */
@@ -361,7 +361,7 @@ export interface GoogleCloudIdentitytoolkitV1UploadAccountRequest {
   memoryCost?: number | undefined;
   /** The desired key length for the STANDARD_SCRYPT hashing function. Must be at least 1. */
   dkLen?: number | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** Password and salt order when verify password. */
   passwordHashOrder?:
     | GoogleCloudIdentitytoolkitV1UploadAccountRequestPasswordHashOrderEnum
@@ -460,7 +460,7 @@ export interface BatchGetProjectsAccountsRequest {
   targetProjectId: string;
   /** The maximum number of results to return. Must be at least 1 and no greater than 1000. By default, it is 20. */
   maxResults?: number | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** The pagination token from the response of a previous request. */
   nextPageToken?: string | undefined;
   /** The ID of the Identity Platform tenant the accounts belongs to. If not specified, accounts on the Identity Platform project are returned. */
@@ -483,7 +483,7 @@ export interface BatchGetProjectsTenantsAccountsRequest {
   tenantId: string;
   /** If `tenant_id` is specified, the ID of the Google Cloud project that the Identity Platform tenant belongs to. Otherwise, the ID of the Google Cloud project that the accounts belong to. */
   targetProjectId: string;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** The pagination token from the response of a previous request. */
   nextPageToken?: string | undefined;
 }
@@ -545,7 +545,7 @@ export interface GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest {
   /** Required. A valid Identity Platform ID token. */
   idToken?: Redacted.Redacted<string> | undefined;
   /** The number of seconds until the session cookie expires. Specify a duration in seconds, between five minutes and fourteen days, inclusively. */
-  validDuration?: string | undefined;
+  validDuration?: bigint | undefined;
 }
 export interface CreateSessionCookieProjectsRequest extends GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -575,7 +575,7 @@ export interface GoogleCloudIdentitytoolkitV1DeleteAccountRequest {
   localId?: string | undefined;
   /** The Identity Platform ID token of the account to delete. Require to be specified for requests from end users that lack Google OAuth 2.0 credential. Authenticated requests bearing a Google OAuth2 credential with proper permissions may pass local_id to specify the account to delete alternatively. */
   idToken?: Redacted.Redacted<string> | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** The ID of the tenant that the account belongs to, if applicable. Only require to be specified for authenticated requests bearing a Google OAuth 2.0 credential that specify local_id of an account that belongs to an Identity Platform tenant. */
   tenantId?: string | undefined;
   /** The ID of the project which the account belongs to. Should only be specified in authenticated requests that specify local_id of an account. */
@@ -615,7 +615,7 @@ export interface GetProjectsV1Request {
   /** iOS bundle id to check against the real ios bundle id. If this field is provided, the action will throw an error if this does not match the real iOS bundle id. */
   iosBundleId?: string | undefined;
   /** Project Number of the delegated project request. This field should only be used as part of the Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** SHA-1 Android application cert hash. If set, a check will be performed to ensure that the cert hash is valid for the retrieved project and android_package_name. */
   sha1Cert?: string | undefined;
   /** Whether dynamic link should be returned. */
@@ -623,7 +623,7 @@ export interface GetProjectsV1Request {
   /** The RP OAuth client ID. If set, a check will be performed to ensure that the OAuth client is valid for the retrieved project and the request rejected with a client error if not valid. */
   clientId?: string | undefined;
   /** Project number of the configuration to retrieve. This field is deprecated and should not be used by new integrations. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
   /** The Firebase app ID, for applications that use Firebase. This can be found in the Firebase console for your project. If set, a check will be performed to ensure that the app ID is valid for the retrieved project. If not valid, the request will be rejected with a client error. */
   firebaseAppId?: string | undefined;
   /** Android package name to check against the real android package name. If this field is provided, and sha1_cert_hash is not provided, the action will throw an error if this does not match the real android package name. */
@@ -803,7 +803,7 @@ export interface GoogleCloudIdentitytoolkitV1GetAccountInfoRequest {
   idToken?: Redacted.Redacted<string> | undefined;
   /** The email address of one or more accounts to fetch. The length of email should be less than 256 characters and in the format of `name@domain.tld`. The email should also match the [RFC 822](https://tools.ietf.org/html/rfc822) addr-spec production. Should only be specified by authenticated requests from a developer. */
   email?: StringList | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** The ID of the Google Cloud project that the account or the Identity Platform tenant specified by `tenant_id` belongs to. Should only be specified by authenticated requests bearing a Google OAuth 2.0 credential with proper [permissions](https://cloud.google.com/identity-platform/docs/access-control). */
   targetProjectId?: string | undefined;
   /** The initial email of one or more accounts to fetch. The length of email should be less than 256 characters and in the format of `name@domain.tld`. The email should also match the [RFC 822](https://tools.ietf.org/html/rfc822) addr-spec production. Should only be specified by authenticated requests from a developer. */
@@ -882,9 +882,9 @@ export interface GoogleCloudIdentitytoolkitV1QueryUserInfoRequest {
   /** If `true`, this request will return the accounts matching the query. If `false`, only the __count__ of accounts matching the query will be returned. Defaults to `true`. */
   returnUserInfo?: boolean | undefined;
   /** The maximum number of accounts to return with an upper limit of __500__. Defaults to _500_. Only valid when `return_user_info` is set to `true`. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** The number of accounts to skip from the beginning of matching records. Only valid when `return_user_info` is set to `true`. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
 }
 export interface QueryAccountsProjectsRequest extends GoogleCloudIdentitytoolkitV1QueryUserInfoRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -897,7 +897,7 @@ export interface GoogleCloudIdentitytoolkitV1QueryUserInfoResponse {
   /** If `return_user_info` in the request is true, this is the accounts matching the query. */
   userInfo?: GoogleCloudIdentitytoolkitV1UserInfoList | undefined;
   /** If `return_user_info` in the request is true, this is the number of returned accounts in this message. Otherwise, this is the total number of accounts matching the query. */
-  recordsCount?: string | undefined;
+  recordsCount?: bigint | undefined;
 }
 export interface QueryProjectsAccountsRequest extends GoogleCloudIdentitytoolkitV1QueryUserInfoRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1114,7 +1114,7 @@ export interface GoogleCloudIdentitytoolkitV1SendVerificationCodeResponse {
 export interface GoogleCloudIdentitytoolkitV1SignInWithCustomTokenRequest {
   /** The ID of the Identity Platform tenant the user is signing in to. If present, the ID should match the tenant_id in the token. */
   tenantId?: string | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** Should always be true. */
   returnSecureToken?: boolean | undefined;
   /** Required. The custom Auth token asserted by the developer. The token should be a [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519) that includes the claims listed in the [API reference](https://cloud.google.com/identity-platform/docs/reference/rest/client/) under the "Custom Token Claims" section. */
@@ -1129,7 +1129,7 @@ export interface SignInWithCustomTokenAccountsRequest extends GoogleCloudIdentit
 export interface GoogleCloudIdentitytoolkitV1SignInWithCustomTokenResponse {
   kind?: string | undefined;
   /** The number of seconds until the ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   /** An Identity Platform ID token for the authenticated user. */
   idToken?: Redacted.Redacted<string> | undefined;
   /** Whether the authenticated user was created by this request. */
@@ -1159,7 +1159,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithEmailLinkResponse {
   /** Info on which multi-factor authentication providers are enabled. Present if the user needs to complete the sign-in using multi-factor authentication. */
   mfaInfo?: GoogleCloudIdentitytoolkitV1MfaEnrollmentList | undefined;
   /** The number of seconds until the ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   /** The ID of the authenticated user. Always present in the response. */
   localId?: string | undefined;
   /** Whether the authenticated user was created by this request. */
@@ -1181,7 +1181,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithGameCenterRequest {
   /** The ID of the Identity Platform tenant the user is signing in to. */
   tenantId?: string | undefined;
   /** Required. The time when the signature was created by Apple, in milliseconds since the epoch. */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** Required. The user's Game Center player ID. Deprecated by Apple. Pass `playerID` along with `gamePlayerID` and `teamPlayerID` to initiate the migration of a user's Game Center player ID to `gamePlayerID`. */
   playerId?: string | undefined;
   /** Required. The URL to fetch the Apple public key in order to verify the given signature is signed by Apple. */
@@ -1218,7 +1218,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithGameCenterResponse {
   /** Display name of the authenticated user. */
   displayName?: string | undefined;
   /** The number of seconds until the ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
 }
 /** Request message for SignInWithIdp. */
 export interface GoogleCloudIdentitytoolkitV1SignInWithIdpRequest {
@@ -1233,7 +1233,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpRequest {
   tenantId?: string | undefined;
   /** The session ID returned from a previous CreateAuthUri call. This field is verified against that session ID to prevent session fixation attacks. Required if the user is signing in with an authorization response from a previous CreateAuthUri authorization request. */
   sessionId?: string | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** Whether or not to return OAuth credentials from the IdP on the following errors: `FEDERATED_USER_ID_ALREADY_LINKED` and `EMAIL_EXISTS`. */
   returnIdpCredential?: boolean | undefined;
   pendingIdToken?: Redacted.Redacted<string> | undefined;
@@ -1319,7 +1319,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpResponse {
   /** The display name for the user's account at the IdP. */
   displayName?: string | undefined;
   /** The number of seconds until the Identity Platform ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   /** Whether or not there is an existing Identity Platform user account with the same email address as the current account signed in at the IdP, and the account's email address is not verified at the IdP. The user will need to sign in to the existing Identity Platform account and then link the current credential from the IdP to it. Only present if the "One account per email address" setting is enabled. */
   needConfirmation?: boolean | undefined;
   kind?: string | undefined;
@@ -1336,7 +1336,7 @@ export type GoogleCloudIdentitytoolkitV1SignInWithPasswordRequestRecaptchaVersio
   | "RECAPTCHA_ENTERPRISE";
 /** Request message for SignInWithPassword. */
 export interface GoogleCloudIdentitytoolkitV1SignInWithPasswordRequest {
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** Required. The password the user provides to sign in to the account. */
   password?: Redacted.Redacted<string> | undefined;
   /** Should always be true. */
@@ -1398,7 +1398,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPasswordResponse {
   /** An opaque string that functions as proof that the user has successfully passed the first factor authentication. */
   mfaPendingCredential?: Redacted.Redacted<string> | undefined;
   /** The number of seconds until the Identity Platform ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   oauthAuthorizationCode?: string | undefined;
   /** The ID of the authenticated user. Always present in the response. */
   localId?: string | undefined;
@@ -1460,13 +1460,13 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberResponse {
   /** The id of the authenticated user. Present in the case of a successful authentication. In the case when the phone could be verified but the account operation could not be performed, a temporary proof will be returned instead. */
   localId?: string | undefined;
   /** The number of seconds until the temporary proof expires. */
-  temporaryProofExpiresIn?: string | undefined;
+  temporaryProofExpiresIn?: bigint | undefined;
   /** Phone number of the authenticated user. Always present in the response. */
   phoneNumber?: string | undefined;
   /** The number of seconds until the ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   /** Do not use. */
-  verificationProofExpiresIn?: string | undefined;
+  verificationProofExpiresIn?: bigint | undefined;
 }
 export interface SignUpAccountsRequest extends GoogleCloudIdentitytoolkitV1SignUpRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1492,11 +1492,11 @@ export interface GoogleCloudIdentitytoolkitV1MfaInfo {
 export interface GoogleCloudIdentitytoolkitV1SetAccountInfoRequest {
   /** The Identity Providers to unlink from the user's account. */
   deleteProvider?: StringList | undefined;
-  delegatedProjectNumber?: string | undefined;
+  delegatedProjectNumber?: bigint | undefined;
   /** The tenant ID of the Identity Platform tenant that the account belongs to. Requests from end users should pass an Identity Platform ID token rather than setting this field. */
   tenantId?: string | undefined;
   /** The timestamp in milliseconds when the account last logged in. */
-  lastLoginAt?: string | undefined;
+  lastLoginAt?: bigint | undefined;
   /** If true, marks the account as disabled, meaning the user will no longer be able to sign-in. */
   disableUser?: boolean | undefined;
   /** The Identity Providers that the account should be associated with. */
@@ -1531,12 +1531,12 @@ export interface GoogleCloudIdentitytoolkitV1SetAccountInfoRequest {
   /** Whether the account should be restricted to only using federated login. */
   upgradeToFederatedLogin?: boolean | undefined;
   /** Specifies the minimum timestamp in seconds for an Identity Platform ID token to be considered valid. */
-  validSince?: string | undefined;
+  validSince?: bigint | undefined;
   /** The ID of the user. Specifying this field requires a Google OAuth 2.0 credential with proper [permissions] (https://cloud.google.com/identity-platform/docs/access-control). For requests from end-users, an ID token should be passed instead. */
   localId?: string | undefined;
   captchaChallenge?: string | undefined;
   /** The timestamp in milliseconds when the account was created. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** The out-of-band code to be applied on the user's account. The following out-of-band code types are supported: * VERIFY_EMAIL * RECOVER_EMAIL * REVERT_SECOND_FACTOR_ADDITION * VERIFY_AND_CHANGE_EMAIL */
   oobCode?: string | undefined;
   /** A valid Identity Platform ID token. Required when attempting to change user-related information. */
@@ -1557,7 +1557,7 @@ export interface GoogleCloudIdentitytoolkitV1SetAccountInfoResponse {
   /** The new email that has been set on the user's account attributes. */
   newEmail?: string | undefined;
   /** The number of seconds until the Identity Platform ID token expires. */
-  expiresIn?: string | undefined;
+  expiresIn?: bigint | undefined;
   /** Deprecated. No actual password hash is currently returned. */
   passwordHash?: Redacted.Redacted<string> | undefined;
   /** The account's email address. */
@@ -1610,7 +1610,7 @@ export interface GoogleCloudIdentitytoolkitV1VerifyIosClientResponse {
   /** Receipt of successful app token validation. */
   receipt?: string | undefined;
   /** Suggested time that the client should wait in seconds for delivery of the push notification. */
-  suggestedTimeout?: string | undefined;
+  suggestedTimeout?: bigint | undefined;
 }
 export type AccountsProjectsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Signs up a new email and password user or anonymous user, or upgrades an anonymous user to email and password. For an admin request with a Google OAuth 2.0 credential with the proper [permissions](https://cloud.google.com/identity-platform/docs/access-control), creates a new anonymous, email and password, or phone number user. An [API key](https://cloud.google.com/docs/authentication/api-keys) is required in the request in order to identify the Google Cloud project. */
@@ -2524,7 +2524,7 @@ function __c0(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           targetProjectId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          delegatedProjectNumber: S.optional(S.String.pipe(T.Query())),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           nextPageToken: S.optional(S.String.pipe(T.Query())),
           tenantId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2558,7 +2558,7 @@ function __c2(j: number): any {
           maxResults: S.optional(S.Number.pipe(T.Query())),
           tenantId: S.String.pipe(T.Label()),
           targetProjectId: S.String.pipe(T.Label()),
-          delegatedProjectNumber: S.optional(S.String.pipe(T.Query())),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           nextPageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2651,7 +2651,7 @@ function __c5(j: number): any {
         S.Struct({
           tenantId: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          validDuration: S.optional(S.String),
+          validDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest" });
     case 1:
@@ -2709,7 +2709,7 @@ function __c8(j: number): any {
         S.Struct({
           localId: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           tenantId: S.optional(S.String),
           targetProjectId: S.optional(S.String),
         }),
@@ -2770,11 +2770,11 @@ function __c11(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           iosBundleId: S.optional(S.String.pipe(T.Query())),
-          delegatedProjectNumber: S.optional(S.String.pipe(T.Query())),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           sha1Cert: S.optional(S.String.pipe(T.Query())),
           returnDynamicLink: S.optional(S.Boolean.pipe(T.Query())),
           clientId: S.optional(S.String.pipe(T.Query())),
-          projectNumber: S.optional(S.String.pipe(T.Query())),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           firebaseAppId: S.optional(S.String.pipe(T.Query())),
           androidPackageName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2983,7 +2983,7 @@ function __c17(j: number): any {
         S.Struct({
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           email: S.optional(__S(440, __c55, 0)),
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           targetProjectId: S.optional(S.String),
           initialEmail: S.optional(__S(440, __c55, 0)),
           tenantId: S.optional(S.String),
@@ -3082,15 +3082,15 @@ function __c21(j: number): any {
           tenantId: S.optional(S.String),
           sortBy: S.optional(S.String),
           returnUserInfo: S.optional(S.Boolean),
-          limit: S.optional(S.String),
-          offset: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1QueryUserInfoRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           userInfo: S.optional(__S(385, __c48, 1)),
-          recordsCount: S.optional(S.String),
+          recordsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1QueryUserInfoResponse" });
   }
@@ -3327,7 +3327,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tenantId: S.optional(S.String),
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           returnSecureToken: S.optional(S.Boolean),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           instanceId: S.optional(S.String),
@@ -3352,7 +3352,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isNewUser: S.optional(S.Boolean),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3391,7 +3391,7 @@ function __c31(j: number): any {
         S.Struct({
           mfaPendingCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
           mfaInfo: S.optional(__S(400, __c50, 0)),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           localId: S.optional(S.String),
           isNewUser: S.optional(S.Boolean),
           email: S.optional(S.String),
@@ -3410,7 +3410,7 @@ function __c32(j: number): any {
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           teamPlayerId: S.optional(S.String),
           tenantId: S.optional(S.String),
-          timestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           playerId: S.optional(S.String),
           publicKeyUrl: S.optional(S.String),
           gamePlayerId: S.optional(S.String),
@@ -3445,7 +3445,7 @@ function __c32(j: number): any {
           playerId: S.optional(S.String),
           localId: S.optional(S.String),
           displayName: S.optional(S.String),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1SignInWithGameCenterResponse" });
   }
@@ -3461,7 +3461,7 @@ function __c33(j: number): any {
           postBody: S.optional(S.String),
           tenantId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           returnIdpCredential: S.optional(S.Boolean),
           pendingIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3522,7 +3522,7 @@ function __c33(j: number): any {
           providerId: S.optional(S.String),
           email: S.optional(S.String),
           displayName: S.optional(S.String),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           needConfirmation: S.optional(S.Boolean),
           kind: S.optional(S.String),
           originalEmail: S.optional(S.String),
@@ -3535,7 +3535,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           returnSecureToken: S.optional(S.Boolean),
           instanceId: S.optional(S.String),
@@ -3582,7 +3582,7 @@ function __c34(j: number): any {
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           mfaPendingCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           oauthAuthorizationCode: S.optional(S.String),
           localId: S.optional(S.String),
           mfaInfo: S.optional(__S(400, __c50, 0)),
@@ -3634,10 +3634,10 @@ function __c35(j: number): any {
           verificationProof: S.optional(S.String),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           localId: S.optional(S.String),
-          temporaryProofExpiresIn: S.optional(S.String),
+          temporaryProofExpiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           phoneNumber: S.optional(S.String),
-          expiresIn: S.optional(S.String),
-          verificationProofExpiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
+          verificationProofExpiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberResponse" });
   }
@@ -3700,7 +3700,7 @@ function __c37(j: number): any {
         S.Struct({
           displayName: S.optional(S.String),
           email: S.optional(S.String),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3761,9 +3761,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deleteProvider: S.optional(__S(440, __c55, 0)),
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           tenantId: S.optional(S.String),
-          lastLoginAt: S.optional(S.String),
+          lastLoginAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           disableUser: S.optional(S.Boolean),
           provider: S.optional(__S(440, __c55, 0)),
           phoneNumber: S.optional(S.String),
@@ -3780,10 +3780,10 @@ function __c40(j: number): any {
           email: S.optional(S.String),
           displayName: S.optional(S.String),
           upgradeToFederatedLogin: S.optional(S.Boolean),
-          validSince: S.optional(S.String),
+          validSince: S.optional(S.BigInt.pipe(T.BigIntString())),
           localId: S.optional(S.String),
           captchaChallenge: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           oobCode: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           linkProviderUserInfo: S.optional(__S(408, __c51, 0)),
@@ -3795,7 +3795,7 @@ function __c40(j: number): any {
           providerUserInfo: S.optional(__S(409, __c51, 1)),
           displayName: S.optional(S.String),
           newEmail: S.optional(S.String),
-          expiresIn: S.optional(S.String),
+          expiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           passwordHash: S.optional(S.String.pipe(T.SensitiveValue({}))),
           email: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3877,7 +3877,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           receipt: S.optional(S.String),
-          suggestedTimeout: S.optional(S.String),
+          suggestedTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudIdentitytoolkitV1VerifyIosClientResponse" });
   }
@@ -3949,7 +3949,7 @@ function __c46(j: number): any {
           hashAlgorithm: S.optional(S.String),
           memoryCost: S.optional(S.Number),
           dkLen: S.optional(S.Number),
-          delegatedProjectNumber: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           passwordHashOrder: S.optional(S.String),
           saltSeparator: S.optional(S.String),
           argon2Parameters: S.optional(__S(368, __c46, 0)),
@@ -3990,10 +3990,10 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dateOfBirth: S.optional(S.String),
-          lastLoginAt: S.optional(S.String),
+          lastLoginAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           customAuth: S.optional(S.Boolean),
           passwordUpdatedAt: S.optional(S.Number),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           version: S.optional(S.Number),
           providerUserInfo: S.optional(__S(409, __c51, 1)),
           customAttributes: S.optional(S.String),
@@ -4003,7 +4003,7 @@ function __c48(j: number): any {
           rawPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           phoneNumber: S.optional(S.String),
           emailVerified: S.optional(S.Boolean),
-          validSince: S.optional(S.String),
+          validSince: S.optional(S.BigInt.pipe(T.BigIntString())),
           email: S.optional(S.String),
           passwordHash: S.optional(S.String.pipe(T.SensitiveValue({}))),
           salt: S.optional(S.String),

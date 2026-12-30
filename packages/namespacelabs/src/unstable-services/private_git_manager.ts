@@ -154,17 +154,17 @@ export interface GitSnapshotRepositoryStatus {
 }
 export type GitSnapshotRepositoryStatusList = Array<GitSnapshotRepositoryStatus>;
 export interface GetGitSnapshotsConfigurationResponse {
-  metadataVersion: string;
+  metadataVersion: bigint;
   configuration?: GitSnapshotsConfiguration | undefined;
   repositoryStatuses: GitSnapshotRepositoryStatusList;
 }
 export interface UpdateGitSnapshotsConfigurationRequest {
   /** Required optimistic concurrency token returned by GetGitSnapshotsConfiguration. */
-  matchMetadataVersion?: string | undefined;
+  matchMetadataVersion?: bigint | undefined;
   configuration?: GitSnapshotsConfiguration | undefined;
 }
 export interface UpdateGitSnapshotsConfigurationResponse {
-  metadataVersion: string;
+  metadataVersion: bigint;
   configuration?: GitSnapshotsConfiguration | undefined;
   repositoryStatuses: GitSnapshotRepositoryStatusList;
 }
@@ -271,7 +271,7 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadataVersion: S.String.pipe(S.withDecodingDefaultKey("0")),
+          metadataVersion: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           configuration: S.optional(__S(9, __c1, 1)),
           repositoryStatuses: __S(11, __c1, 3).pipe(S.withDecodingDefaultKey([])),
         }),
@@ -283,7 +283,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matchMetadataVersion: S.optional(S.String),
+          matchMetadataVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           configuration: S.optional(__S(9, __c1, 1)),
         }).pipe(
           T.Http({

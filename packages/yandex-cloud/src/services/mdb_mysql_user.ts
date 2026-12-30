@@ -72,13 +72,13 @@ export type GlobalPermission =
 export type GlobalPermissionList = Array<GlobalPermission>;
 export interface ConnectionLimits {
   /** The maximum permitted number of user questions per hour. */
-  maxQuestionsPerHour?: string | undefined;
+  maxQuestionsPerHour?: bigint | undefined;
   /** The maximum permitted number of user updates per hour. */
-  maxUpdatesPerHour?: string | undefined;
+  maxUpdatesPerHour?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections per hour. */
-  maxConnectionsPerHour?: string | undefined;
+  maxConnectionsPerHour?: bigint | undefined;
   /** The maximum number of simultaneous connections permitted to any given MySQL user account. */
-  maxUserConnections?: string | undefined;
+  maxUserConnections?: bigint | undefined;
 }
 export type AuthPlugin =
   | "AUTH_PLUGIN_UNSPECIFIED"
@@ -248,7 +248,7 @@ export interface ListUsersRequest {
   /** ID of the cluster to list the users in. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListUsersResponse.next_page_token] that can be used to get the next page of results in the subsequent [UserService.List] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListUsersResponse.next_page_token] returned by the previous [UserService.List] request. */
   pageToken?: string | undefined;
 }
@@ -579,10 +579,10 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxQuestionsPerHour: S.optional(S.String),
-          maxUpdatesPerHour: S.optional(S.String),
-          maxConnectionsPerHour: S.optional(S.String),
-          maxUserConnections: S.optional(S.String),
+          maxQuestionsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUpdatesPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnectionsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUserConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConnectionLimits" });
   }
@@ -674,7 +674,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -269,7 +269,7 @@ export interface CloudFunction {
   /** The amount of memory in MB available for a function. Defaults to 256MB. */
   availableMemoryMb?: number | undefined;
   /** Output only. The version identifier of the Cloud Function. Each deployment attempt results in a new version of a function being created. */
-  versionId?: string | undefined;
+  versionId?: bigint | undefined;
   /** The VPC Network Connector that this cloud function can connect to. It can be either the fully-qualified URI, or the short name of the network connector resource. The format of this field is `projects/*\/locations/*\/connectors/*` This field is mutually exclusive with `network` field and will eventually replace it. See [the VPC documentation](https://cloud.google.com/compute/docs/vpc) for more information on connecting Cloud projects. */
   vpcConnector?: string | undefined;
   /** An HTTPS endpoint type of source that can be triggered via URL. */
@@ -350,7 +350,7 @@ export interface DeleteProjectsLocationsFunctionsRequest {
 /** Request of `GenerateDownloadUrl` method. */
 export interface GenerateDownloadUrlRequest {
   /** The optional version of function. If not set, default, current version is used. */
-  versionId?: string | undefined;
+  versionId?: bigint | undefined;
 }
 export interface GenerateDownloadUrlProjectsLocationsFunctionsRequest extends GenerateDownloadUrlRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -451,7 +451,7 @@ export interface GetProjectsLocationsFunctionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. The optional version of the function whose details should be obtained. The version of a 1st Gen function is an integer that starts from 1 and gets incremented on redeployments. Each deployment creates a config version of the underlying function. GCF may keep historical configs for old versions. This field can be specified to fetch the historical configs. Leave it blank or set to 0 to get the latest version of the function. */
-  versionId?: string | undefined;
+  versionId?: bigint | undefined;
   /** Required. The name of the function which details should be obtained. */
   name: string;
 }
@@ -899,7 +899,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          versionId: S.optional(S.String.pipe(T.Query())),
+          versionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1235,7 +1235,7 @@ function __c11(j: number): any {
           labels: S.optional(__S(160, __c10, 0)),
           minInstances: S.optional(S.Number),
           availableMemoryMb: S.optional(S.Number),
-          versionId: S.optional(S.String),
+          versionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           vpcConnector: S.optional(S.String),
           httpsTrigger: S.optional(__S(180, __c11, 4)),
           buildId: S.optional(S.String),
@@ -1312,7 +1312,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionId: S.optional(S.String),
+          versionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GenerateDownloadUrlRequest" });
     case 1:

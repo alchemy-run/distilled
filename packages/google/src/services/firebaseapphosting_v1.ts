@@ -422,7 +422,7 @@ export interface Redirect {
   /** Required. The URI of the redirect's intended destination. This URI will be prepended to the original request path. URI without a scheme are assumed to be HTTPS. */
   uri?: string | undefined;
   /** Optional. The status code to use in a redirect response. Must be a valid HTTP 3XX status code. Defaults to 302 if not present. */
-  status?: string | undefined;
+  status?: bigint | undefined;
 }
 /** Indicates whether App Hosting will serve content on the domain. */
 export interface ServingBehavior {
@@ -2297,7 +2297,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
-          status: S.optional(S.String),
+          status: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Redirect" });
     case 1:
