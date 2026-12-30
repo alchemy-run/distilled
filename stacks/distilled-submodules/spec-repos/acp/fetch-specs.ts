@@ -27,10 +27,18 @@ const SPECS_DIR = "../specs";
 
 mkdirSync(SPECS_DIR, { recursive: true });
 
-const headers = { "user-agent": "distilled.cloud-acp-spec-mirror" };
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
 async function fetchJson(url: string): Promise<any> {
-  const response = await fetch(url, { headers });
+  const response = await fetch(url, {
+    headers: {
+      "user-agent": "distilled.cloud-acp-spec-mirror",
+      // Shared runners exhaust the unauthenticated API limit; the workflow sets GITHUB_TOKEN.
+      ...(GITHUB_TOKEN && url.startsWith("https://api.github.com/")
+        ? { authorization: `Bearer ${GITHUB_TOKEN}` }
+        : {}),
+    },
+  });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
   }
