@@ -44,7 +44,7 @@ runtime with a global `WebSocket`).
 import * as Signaling from "@distilled.cloud/limrun/Signaling";
 
 const pid = Effect.gen(function* () {
-  const app = yield* Signaling.launchApp({ app: "com.apple.Safari" });
+  const app = yield* Signaling.launchApp({ bundleId: "com.apple.Safari" });
   yield* Signaling.typeText({ text: "limrun.com" });
   yield* Signaling.pressKey({ key: "enter" });
   return app.pid;

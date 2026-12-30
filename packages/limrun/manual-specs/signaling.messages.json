@@ -1,0 +1,553 @@
+{
+  "description": "The messages of a macOS instance's `/signaling` WebSocket, which Limrun publishes no description of. Taken from this SDK's earlier hand-written module, which followed `MacosClient` in limrun-inc/typescript-sdk.",
+  "schemas": {
+    "RecordingUpload": {
+      "type": "object",
+      "properties": {
+        "presignedUrl": {
+          "type": "string",
+          "description": "An HTTPS presigned PUT URL the instance uploads the MP4 to before answering."
+        }
+      },
+      "required": ["presignedUrl"]
+    }
+  },
+  "messages": [
+    {
+      "name": "EnableSsh",
+      "kind": "request",
+      "type": "enableSsh",
+      "description": "Turns on the guest's SSH server for one OpenSSH public key line; password logins stay off.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "publicKey": {
+            "type": "string"
+          }
+        },
+        "required": ["publicKey"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "The guest account the key logs in as."
+          },
+          "port": {
+            "type": "number",
+            "description": "The guest port sshd listens on; reach it with a port forward."
+          }
+        },
+        "required": ["user", "port"]
+      }
+    },
+    {
+      "name": "Screenshot",
+      "kind": "request",
+      "type": "screenshot",
+      "description": "A JPEG of the screen. Its pixels are the coordinates the input requests take.",
+      "output": {
+        "type": "object",
+        "properties": {
+          "base64": {
+            "type": "string",
+            "description": "The JPEG, base64-encoded."
+          },
+          "width": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          }
+        },
+        "required": ["base64", "width", "height"]
+      }
+    },
+    {
+      "name": "Tap",
+      "kind": "request",
+      "type": "tap",
+      "description": "Clicks a point, in pixels of a screenshot from the top-left corner.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "button": {
+            "type": "string",
+            "enum": ["left", "right"]
+          }
+        },
+        "required": ["x", "y"]
+      }
+    },
+    {
+      "name": "TypeText",
+      "kind": "request",
+      "type": "typeText",
+      "description": "Types text with key presses on the US layout.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "PressKey",
+      "kind": "request",
+      "type": "pressKey",
+      "description": "Presses one key while holding the modifiers.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "`enter`, `tab`, `escape`, `up`, `f5`, `a`, ..."
+          },
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["shift", "control", "option", "command"]
+            }
+          }
+        },
+        "required": ["key"]
+      }
+    },
+    {
+      "name": "Scroll",
+      "kind": "request",
+      "type": "scroll",
+      "description": "Scrolls by `dy` (positive is down) and `dx` (positive is right) pixels.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "dx": {
+            "type": "number"
+          },
+          "dy": {
+            "type": "number"
+          },
+          "coordinate": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "The `[x, y]` to scroll over. Defaults to the pointer."
+          }
+        },
+        "required": ["dx", "dy"]
+      }
+    },
+    {
+      "name": "Drag",
+      "kind": "request",
+      "type": "drag",
+      "description": "Presses at the first point, moves to the second over `durationMs`, and releases.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "fromX": {
+            "type": "number"
+          },
+          "fromY": {
+            "type": "number"
+          },
+          "toX": {
+            "type": "number"
+          },
+          "toY": {
+            "type": "number"
+          },
+          "durationMs": {
+            "type": "number"
+          }
+        },
+        "required": ["fromX", "fromY", "toX", "toY"]
+      }
+    },
+    {
+      "name": "ListApps",
+      "kind": "request",
+      "type": "listApps",
+      "description": "The apps the guest user can open.",
+      "output": {
+        "type": "object",
+        "properties": {
+          "apps": {
+            "type": "string",
+            "description": "A JSON array of `{ bundleId, name, installType, pid?, icon?, installedAt? }`."
+          }
+        },
+        "required": ["apps"]
+      }
+    },
+    {
+      "name": "LaunchApp",
+      "kind": "request",
+      "type": "launchApp",
+      "timeout": "90 seconds",
+      "description": "Launches an app and brings it to the front.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string",
+            "description": "A bundle ID, name or path."
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["ForegroundIfRunning", "RelaunchIfRunning"],
+            "description": "What a launch does to an app that already runs."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["bundleId"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "number"
+          },
+          "launched": {
+            "type": "boolean",
+            "description": "False when the app already ran and was brought to the front."
+          }
+        },
+        "required": ["bundleId", "pid", "launched"]
+      }
+    },
+    {
+      "name": "InstallApp",
+      "kind": "request",
+      "type": "appInstallation",
+      "timeout": "10 minutes",
+      "description": "Installs a Mac app into `~/Applications` from a tar.gz or zip of one `.app` bundle.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "A download URL. Give this or `assetName`."
+          },
+          "assetName": {
+            "type": "string",
+            "description": "An asset the instance's role may read."
+          },
+          "md5": {
+            "type": "string"
+          },
+          "launchMode": {
+            "type": "string",
+            "enum": ["ForegroundIfRunning", "RelaunchIfRunning"],
+            "description": "What a launch does to an app that already runs."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "assetName": {
+            "type": "string"
+          }
+        },
+        "required": ["bundleId"]
+      }
+    },
+    {
+      "name": "TerminateApp",
+      "kind": "request",
+      "type": "terminateApp",
+      "description": "Stops every process of an app; succeeds when it does not run.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string"
+          }
+        },
+        "required": ["bundleId"]
+      }
+    },
+    {
+      "name": "AppLogTail",
+      "kind": "request",
+      "type": "appLogTail",
+      "description": "The last `lines` lines of an app's log.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "number"
+          }
+        },
+        "required": ["bundleId", "lines"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "logs": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "StartRecording",
+      "kind": "request",
+      "type": "startVideoRecordingSession",
+      "description": "Starts recording the screen.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string",
+            "description": "The recording. Omit it to name a new one, or to stop the latest."
+          },
+          "quality": {
+            "type": "number"
+          },
+          "audio": {
+            "type": "boolean"
+          },
+          "persist": {
+            "type": "boolean",
+            "description": "Upload the capture to Limrun's bucket once it stops."
+          },
+          "ttlSeconds": {
+            "type": "number",
+            "description": "How long the bucket keeps it. The server default is 72 hours."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string"
+          }
+        },
+        "required": ["recordingId"]
+      }
+    },
+    {
+      "name": "StopRecording",
+      "kind": "request",
+      "type": "stopVideoRecordingSession",
+      "timeout": "3 minutes",
+      "description": "Stops a recording. The MP4 is then at `{apiUrl}/files?name=recording_<id>.mp4`.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string",
+            "description": "The recording. Omit it to name a new one, or to stop the latest."
+          },
+          "upload": {
+            "$ref": "#/schemas/RecordingUpload"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "StartSpeakerRecording",
+      "kind": "request",
+      "type": "startSpeakerRecording",
+      "description": "Starts recording the guest's speaker into a WAV file.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string",
+            "description": "The recording. Omit it to name a new one, or to stop the latest."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string"
+          }
+        },
+        "required": ["recordingId"]
+      }
+    },
+    {
+      "name": "StopSpeakerRecording",
+      "kind": "request",
+      "type": "stopSpeakerRecording",
+      "description": "Stops a speaker recording. The WAV is then at `{apiUrl}/files?name=speaker_<id>.wav`.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string",
+            "description": "The recording. Omit it to name a new one, or to stop the latest."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "recordingId": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "StartAppLogCapture",
+      "kind": "request",
+      "type": "startAppLogCapture",
+      "description": "Starts capturing an app's logs; one capture runs at a time.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string"
+          },
+          "persist": {
+            "type": "boolean",
+            "description": "Upload the capture to Limrun's bucket once it stops."
+          },
+          "ttlSeconds": {
+            "type": "number",
+            "description": "How long the bucket keeps it. The server default is 72 hours."
+          }
+        },
+        "required": ["bundleId"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "captureId": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "StopAppLogCapture",
+      "kind": "request",
+      "type": "stopAppLogCapture",
+      "timeout": "5 minutes",
+      "description": "Stops the app log capture."
+    },
+    {
+      "name": "StartEventCapture",
+      "kind": "request",
+      "type": "startEventCapture",
+      "description": "Starts capturing clicks, scrolls and keys sent to the screen.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "persist": {
+            "type": "boolean",
+            "description": "Upload the capture to Limrun's bucket once it stops."
+          },
+          "ttlSeconds": {
+            "type": "number",
+            "description": "How long the bucket keeps it. The server default is 72 hours."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "captureId": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "StopEventCapture",
+      "kind": "request",
+      "type": "stopEventCapture",
+      "timeout": "5 minutes",
+      "description": "Stops the event capture."
+    },
+    {
+      "name": "StartPerformanceCapture",
+      "kind": "request",
+      "type": "startPerformanceCapture",
+      "description": "Starts saving the running apps' performance samples; the capture always persists.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "ttlSeconds": {
+            "type": "number"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "StopPerformanceCapture",
+      "kind": "request",
+      "type": "stopPerformanceCapture",
+      "timeout": "5 minutes",
+      "description": "Stops the performance capture."
+    },
+    {
+      "name": "KeepAlive",
+      "kind": "notification",
+      "type": "keepAlive",
+      "description": "Keeps the session open; the instance does not answer it."
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import {
 } from "../json-patch.ts";
 import { addBinaryContentType } from "./binary-response.ts";
 import { markIdempotencyKeyHeaders } from "./idempotency.ts";
+import { MESSAGE_TRAIT } from "./message-trait.ts";
 import { diffModels } from "./model-diff.ts";
 import { listModels, modelText, readModelText, writeModelText } from "./models.ts";
 import {
@@ -366,7 +367,10 @@ const finalizeModel = (
     return { ok: false, stage: "rename", error };
   }
 
-  if ((o.operationNaming ?? "verbNoun") === "verbNoun") {
+  // A message is named by the package, and has no HTTP request to describe in a span.
+  const messages = Object.values<any>(model.shapes).some((d) => d.traits?.[MESSAGE_TRAIT]);
+
+  if (!messages && (o.operationNaming ?? "verbNoun") === "verbNoun") {
     const { renamed, collisions } = verbNounSmithyModel(model);
     if (renamed > 0) log(`   verbNoun ${resource}: renamed ${renamed} operation(s)`);
     if (!quiet) {
@@ -379,7 +383,7 @@ const finalizeModel = (
   const note = o.transform?.(model, resource);
   if (note) log(`   ${note}`);
 
-  if (o.telemetry !== false) {
+  if (!messages && o.telemetry !== false) {
     applyTelemetryTraits(model, resource, providerDefaults(o.root, o.telemetry));
   }
 

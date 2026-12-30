@@ -25,10 +25,18 @@
  * (`manual-specs/sts.openapi.json`) is also undescribed upstream; it shares
  * `POST /v1/access_tokens` with the JSON access-token request, so it cannot
  * live in the mirrored model.
+ *
+ * The messages of a macOS instance's signaling and tunnel WebSockets are
+ * listed in `manual-specs/<name>.messages.json` and become a model each, with
+ * its patches in `patches/<name>/`.
  */
 
+import * as fs from "node:fs";
 import * as path from "node:path";
+import { convertMessagesToSmithy } from "@distilled.cloud/dev/codegen/messages";
+import { writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import { parse as parseYaml } from "yaml";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -89,3 +97,17 @@ await runOpenApiConvert({
     },
   },
 });
+
+const MESSAGES = {
+  signaling: { namespace: "com.limrun.signaling", serviceName: "LimrunSignaling" },
+  tunnel: { namespace: "com.limrun.tunnel", serviceName: "LimrunTunnel" },
+} as const;
+
+for (const [name, options] of Object.entries(MESSAGES)) {
+  const document = fs.readFileSync(path.join(root, `manual-specs/${name}.messages.json`), "utf8");
+  writeModel(
+    path.join(root, `.generated-specs/${name}.json`),
+    convertMessagesToSmithy(JSON.parse(document), options),
+  );
+}
+await finalizeConvert({ root, include: (resource) => resource in MESSAGES });

@@ -1,18 +1,16 @@
 /**
  * A connection on which both sides send messages, and either side may ask the
- * other for a reply. An SDK opens one in its `connect` layer and builds its
- * operations on it, so callers see ordinary operations.
+ * other for a reply. A generated module describes the messages, as it does
+ * REST operations, so a patch on the model changes them; an SDK writes only
+ * how to connect and how a message looks on the wire.
  *
- * A {@link Protocol} lists the messages, as `effect/rpc` definitions, by who
- * sends them and whether they are answered:
+ *   {@link request}  we ask, the peer answers    an `Effect` of the reply
+ *   {@link notify}   we send, no answer          an `Effect<void>`
+ *   {@link events}   the peer sends, no answer   a `Stream`
+ *   {@link Ask}      the peer asks, we answer    a handler given to {@link open}
  *
- *   `requests`       we ask, the peer answers    {@link Connection.request}
- *   `notifications`  we send, no answer          {@link Connection.notify}
- *   `events`         the peer sends, no answer   {@link Connection.events}
- *   `asks`           the peer asks, we answer    a handler given to {@link open}
- *
- * A {@link Wire} turns messages into frames and back; {@link jsonRpc} is the
- * one for JSON-RPC 2.0. A {@link Transport} moves the frames.
+ * A {@link Wire} turns messages into frames and back: {@link jsonRpc} for
+ * JSON-RPC 2.0, {@link typedJson} for JSON objects named by their `type`. A {@link Transport} moves the frames.
  *
  * `effect/rpc` matches replies to requests and runs the handlers. It decodes
  * nothing here: it turns a value that does not match its schema into a defect,
@@ -20,6 +18,8 @@
  */
 
 import * as Cause from "effect/Cause";
+import type * as Context from "effect/Context";
+import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Rpc from "effect/rpc/Rpc";
@@ -30,36 +30,44 @@ import type { FromClientEncoded, FromServerEncoded } from "effect/rpc/RpcMessage
 import { RequestId } from "effect/rpc/RpcMessage";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schema from "effect/Schema";
+import type * as AST from "effect/SchemaAST";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
+import { unwrapRedactedDeep } from "./plain-values.ts";
+import { mapKeys, matchTypedError } from "./protocol-http.ts";
+import { checkResponse } from "./response-validation.ts";
+import * as Lite from "./schema-lite-typed.ts";
+import { wrapSensitive } from "./sensitive.ts";
 import type { Frame } from "./websocket.ts";
 
-//#region Protocol
+//#region Messages
 
-type Group<Rpcs extends Rpc.Any> = RpcGroup.RpcGroup<Rpcs>;
+type SchemaLike = { readonly ast: AST.AST };
+type ErrorClass = new (...args: any[]) => { readonly _tag: string };
 
-/**
- * The messages of one connection. Leave out a kind the API does not have.
- * Every schema must encode to JSON values.
- */
-export interface Protocol<
-  Requests extends Rpc.Any = never,
-  Notifications extends Rpc.Any = never,
-  Events extends Rpc.Any = never,
-  Asks extends Rpc.Any = never,
-> {
-  readonly requests?: Group<Requests>;
-  readonly notifications?: Group<Notifications>;
-  readonly events?: Group<Events>;
-  readonly asks?: Group<Asks>;
+/** A message the peer sends unasked. `type` is its name on the wire. */
+export interface Event {
+  readonly type: string;
+  readonly input: SchemaLike;
 }
 
-/** Answers to what the peer asks. An ask with no handler is answered "method not found". */
-export type Handlers<Asks extends Rpc.Any, R = never> = {
-  readonly [Ask in Asks as Ask["_tag"]]?: (
-    payload: Rpc.Payload<Ask>,
-  ) => Effect.Effect<Rpc.Success<Ask>, Rpc.Error<Ask>, R>;
-};
+/** A question the peer asks. `key` is its handler's name. */
+export interface Ask extends Event {
+  readonly key: string;
+  readonly output?: SchemaLike;
+}
+
+/** A handler's refusal: what the peer gets in place of an answer. */
+export class AskRefused
+  extends /*@__PURE__*/ Lite.TaggedError<AskRefused>()("AskRefused", {
+    message: Lite.String,
+    code: /*@__PURE__*/ Lite.optional(Lite.Number),
+  }) {}
+
+/** Answers to what the peer asks, by {@link Ask.key}. */
+export type Handlers<R = never> = Readonly<
+  Record<string, ((input: any) => Effect.Effect<unknown, AskRefused, R>) | undefined>
+>;
 
 //#endregion
 
@@ -70,7 +78,7 @@ export type MessageId = string | number;
 /** Our answer to an ask. The last three say why no handler answered it. */
 export type Answer =
   | { readonly _tag: "Success"; readonly value: unknown }
-  | { readonly _tag: "Failure"; readonly error: unknown }
+  | { readonly _tag: "Failure"; readonly code: number | undefined; readonly message: string }
   | { readonly _tag: "MethodNotFound" }
   | { readonly _tag: "InvalidPayload"; readonly message: string }
   | { readonly _tag: "HandlerCrashed" };
@@ -124,57 +132,44 @@ export interface Transport<E> {
 
 //#region Connection
 
-export interface Connection<
-  Requests extends Rpc.Any,
-  Notifications extends Rpc.Any,
-  Events extends Rpc.Any,
-  E,
-> {
-  /** Sends a request and waits for the peer's reply to it. */
-  readonly request: <const Tag extends Requests["_tag"]>(
-    method: Tag,
-    payload: Rpc.Payload<Rpc.ExtractTag<Requests, Tag>>,
-  ) => Effect.Effect<
-    Rpc.Success<Rpc.ExtractTag<Requests, Tag>>,
-    Rpc.Error<Rpc.ExtractTag<Requests, Tag>> | E
-  >;
+export interface Connection<E> {
+  /** Sends a request and waits for the reply to it, as the wire carries both. */
+  readonly request: (
+    type: string,
+    payload: unknown,
+  ) => Effect.Effect<Extract<IncomingMessage<E>, { _tag: "Reply" }>["reply"], E>;
   /** Sends a message the peer does not answer. Succeeds once the transport has it. */
-  readonly notify: <const Tag extends Notifications["_tag"]>(
-    method: Tag,
-    payload: Rpc.Payload<Rpc.ExtractTag<Notifications, Tag>>,
-  ) => Effect.Effect<void, E>;
+  readonly notify: (type: string, payload: unknown) => Effect.Effect<void, E>;
   /**
-   * The peer's messages of one kind, from the start of the connection, until
-   * it ends. Each message goes to one reader, so read a kind once.
+   * The peer's messages of one type, from the start of the connection, until
+   * it ends. Each message goes to one reader, so read a type once.
    */
-  readonly events: <const Tag extends Events["_tag"]>(
-    method: Tag,
-  ) => Stream.Stream<Rpc.Payload<Rpc.ExtractTag<Events, Tag>>, E>;
+  readonly events: (type: string) => Stream.Stream<unknown, E>;
+  /** The failure for a value that does not match its schema. */
+  readonly invalid: (invalid: InvalidMessage) => E;
 }
 
-export interface OpenOptions<
-  Requests extends Rpc.Any,
-  Notifications extends Rpc.Any,
-  Events extends Rpc.Any,
-  Asks extends Rpc.Any,
-  E,
-  R,
-> {
-  readonly protocol: Protocol<Requests, Notifications, Events, Asks>;
+export interface InvalidMessage {
+  readonly type: string;
+  readonly body: unknown;
+  readonly cause: unknown;
+}
+
+export interface OpenOptions<E, R> {
+  /** The events the API can send, from its generated module. Any other is skipped. */
+  readonly events?: ReadonlyArray<Event>;
+  /** What the peer can ask, from its generated module. */
+  readonly asks?: ReadonlyArray<Ask>;
+  /** An ask with no handler is answered "method not found". */
+  readonly handlers?: Handlers<R>;
   readonly wire: Wire<E>;
   readonly transport: Transport<E>;
-  readonly handlers?: Handlers<Asks, R>;
-  /** The failure for a value that does not match its schema. */
-  readonly onInvalid: (invalid: {
-    readonly method: string;
-    readonly body: unknown;
-    readonly cause: unknown;
-  }) => E;
+  readonly onInvalid: (invalid: InvalidMessage) => E;
   /** The failure for a request on a connection that closed cleanly. */
   readonly onClosed: () => E;
   /** The failure of an event stream whose reader fell {@link eventBuffer} messages behind. */
-  readonly onOverflow: (method: string) => E;
-  /** Messages of one kind held until they are read. @default 1024 */
+  readonly onOverflow: (type: string) => E;
+  /** Messages of one type held until they are read. @default 1024 */
   readonly eventBuffer?: number;
   /** Ends the connection when an event stream overflows. @default false: only that stream fails */
   readonly closeOnOverflow?: boolean;
@@ -184,58 +179,40 @@ export interface OpenOptions<
 
 const PEER = 0;
 
-interface Codec {
-  readonly encode: (value: unknown) => Effect.Effect<unknown, Schema.SchemaError>;
-  readonly decode: (value: unknown) => Effect.Effect<unknown, Schema.SchemaError>;
-}
+/** A value as the wire has it: wire names, secrets unwrapped, unset members left out. */
+const encode = <E>(
+  schema: SchemaLike,
+  type: string,
+  value: unknown,
+  onInvalid: (invalid: InvalidMessage) => E,
+): Effect.Effect<unknown, E> =>
+  value === undefined
+    ? Effect.succeed(null)
+    : Effect.try({
+        try: () => mapKeys(schema.ast, unwrapRedactedDeep(value), "encode", undefined, true),
+        catch: (cause) => onInvalid({ type, body: undefined, cause }),
+      });
 
-const isPlainObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" &&
-  value !== null &&
-  (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+/** A wire value as the caller sees it, checked under the fiber's `ResponseValidation`. */
+const decode = <E>(
+  schema: SchemaLike,
+  type: string,
+  body: unknown,
+  onInvalid: (invalid: InvalidMessage) => E,
+): Effect.Effect<unknown, E> =>
+  Effect.withFiber((fiber) => {
+    const value = mapKeys(schema.ast, body, "decode", undefined, true);
+    const cause = checkResponse(fiber.context as Context.Context<any>, schema.ast, value);
+    return cause === undefined
+      ? Effect.succeed(wrapSensitive(schema.ast, value))
+      : Effect.fail(onInvalid({ type, body, cause }));
+  });
 
-/** Effect's JSON codec writes an unset field as `null`; `JSON.stringify` leaves it out. */
-const withoutUnset = (value: unknown): unknown =>
-  Array.isArray(value)
-    ? value.map(withoutUnset)
-    : isPlainObject(value)
-      ? Object.fromEntries(
-          Object.entries(value)
-            .filter(([, member]) => member !== undefined)
-            .map(([key, member]) => [key, withoutUnset(member)]),
-        )
-      : value;
+const passThrough = (tag: string) =>
+  Rpc.make(tag, { payload: Schema.Unknown, success: Schema.Unknown, error: Schema.Unknown });
 
-const codecOf = (schema: Schema.Top): Codec => {
-  // The peer may send anything in place of a payload or result that is not there.
-  if ((schema as unknown) === Schema.Void) {
-    return {
-      encode: () => Effect.succeed(null),
-      decode: () => Effect.succeed(undefined),
-    };
-  }
-  const codec = schema as unknown as Schema.Codec<unknown, unknown>;
-  const encode = Schema.encodeEffect(codec);
-  return {
-    encode: (value) => Effect.map(encode(value), withoutUnset),
-    decode: Schema.decodeUnknownEffect(codec),
-  };
-};
-
-const rpcsOf = (group: Group<any> | undefined): ReadonlyArray<Rpc.AnyWithProps> =>
-  group === undefined ? [] : [...group.requests.values()];
-
-/** The same methods, with every schema opened up to `Unknown`. */
-const untyped = (rpcs: ReadonlyArray<Rpc.AnyWithProps>) =>
-  RpcGroup.make(
-    ...rpcs.map((rpc) =>
-      Rpc.make(rpc._tag, {
-        payload: Schema.Unknown,
-        success: Schema.Unknown,
-        error: Schema.Unknown,
-      }),
-    ),
-  );
+/** Every request goes through one RPC, whose payload names the message. */
+const REQUEST = "request";
 
 const answerOf = (response: FromServerEncoded): Answer | undefined => {
   if (response._tag !== "Exit") return undefined;
@@ -248,44 +225,23 @@ const answerOf = (response: FromServerEncoded): Answer | undefined => {
  * it. When the connection ends, waiting requests fail, event streams end or
  * fail, and running handlers are interrupted.
  */
-export const open = <
-  Requests extends Rpc.Any = never,
-  Notifications extends Rpc.Any = never,
-  Events extends Rpc.Any = never,
-  Asks extends Rpc.Any = never,
-  E = never,
-  R = never,
->(
-  options: OpenOptions<Requests, Notifications, Events, Asks, E, R>,
-): Effect.Effect<Connection<Requests, Notifications, Events, E>, never, Scope.Scope | R> =>
+export const open = <E, R = never>(
+  options: OpenOptions<E, R>,
+): Effect.Effect<Connection<E>, never, Scope.Scope | R> =>
   Effect.gen(function* () {
-    const { protocol, transport, wire } = options;
-    const requests = rpcsOf(protocol.requests);
-    const handlers = new Map(Object.entries(options.handlers ?? {}));
-    const asks = rpcsOf(protocol.asks).filter((rpc) => handlers.get(rpc._tag) !== undefined);
-    const askNames = new Set(asks.map((rpc) => rpc._tag));
-    const requestCodecs = new Map(
-      requests.map((rpc) => [
-        rpc._tag,
-        {
-          payload: codecOf(rpc.payloadSchema),
-          success: codecOf(rpc.successSchema),
-          error: codecOf(rpc.errorSchema),
-        },
-      ]),
-    );
-    const notificationCodecs = new Map(
-      rpcsOf(protocol.notifications).map((rpc) => [rpc._tag, codecOf(rpc.payloadSchema)]),
-    );
+    const { transport, wire, onInvalid } = options;
+    const handlers = options.handlers ?? {};
+    const asks = (options.asks ?? []).filter((ask) => handlers[ask.key] !== undefined);
+    const askTypes = new Set(asks.map((ask) => ask.type));
 
     const eventBuffer = options.eventBuffer ?? 1024;
     const events = new Map<
       string,
-      { readonly codec: Codec; readonly queue: Queue.Queue<unknown, E | Cause.Done> }
+      { readonly input: SchemaLike; readonly queue: Queue.Queue<unknown, E | Cause.Done> }
     >();
-    for (const rpc of rpcsOf(protocol.events)) {
-      events.set(rpc._tag, {
-        codec: codecOf(rpc.payloadSchema),
+    for (const event of options.events ?? []) {
+      events.set(event.type, {
+        input: event.input,
         queue: yield* Queue.bounded<unknown, E | Cause.Done>(eventBuffer),
       });
     }
@@ -302,9 +258,6 @@ export const open = <
           ? Effect.flatMap(wire.encode(message), transport.write)
           : Effect.fail(ended.error),
       );
-    const invalid = (method: string, body: unknown) =>
-      Effect.mapError((cause: Schema.SchemaError) => options.onInvalid({ method, body, cause }));
-
     let deliverReply!: (response: FromServerEncoded) => Effect.Effect<void>;
     const clientProtocol = yield* RpcClient.Protocol.make((writeResponse, clientIds) => {
       deliverReply = (response) =>
@@ -316,8 +269,7 @@ export const open = <
                 send({
                   _tag: "Request",
                   id: message.id,
-                  method: message.tag,
-                  payload: message.payload,
+                  ...(message.payload as { readonly method: string; readonly payload: unknown }),
                 }),
                 carried,
               )
@@ -368,7 +320,7 @@ export const open = <
     const reply = (id: MessageId, answer: Answer): Effect.Effect<void> =>
       Effect.catch(send({ _tag: "Answer", id, answer }), (error) => end({ error }));
 
-    const client = yield* RpcClient.make(untyped(requests), {
+    const client = yield* RpcClient.make(RpcGroup.make(passThrough(REQUEST)), {
       flatten: true,
       disableTracing: true,
       generateRequestId: (() => {
@@ -379,48 +331,47 @@ export const open = <
         };
       })(),
     }).pipe(Effect.provideService(RpcClient.Protocol, clientProtocol));
+    const ask = client as unknown as (
+      tag: string,
+      payload: unknown,
+    ) => Effect.Effect<unknown, RpcClientError>;
 
     if (asks.length > 0) {
-      const answer = (rpc: Rpc.AnyWithProps) => {
-        const handler = handlers.get(rpc._tag) as (
-          payload: unknown,
-        ) => Effect.Effect<unknown, unknown, R>;
-        const payload = codecOf(rpc.payloadSchema);
-        const success = codecOf(rpc.successSchema);
-        const failure = codecOf(rpc.errorSchema);
-        return (body: unknown): Effect.Effect<Answer, never, R> =>
-          Effect.matchEffect(payload.decode(body), {
-            onFailure: (cause) =>
-              Effect.succeed<Answer>({ _tag: "InvalidPayload", message: cause.message }),
-            onSuccess: (decoded) =>
-              Effect.suspend(() => handler(decoded)).pipe(
-                Effect.tapDefect((defect) =>
-                  Effect.logError(`The handler of ${rpc._tag} crashed`, defect),
+      const crashed = (ask: Ask, why: string) => (cause: unknown) =>
+        Effect.as(Effect.logError(`The handler of ${ask.type} ${why}`, cause), {
+          _tag: "HandlerCrashed",
+        } as Answer);
+      const answer =
+        (ask: Ask) =>
+        (body: unknown): Effect.Effect<Answer, never, R> =>
+          Effect.matchEffect(
+            decode(ask.input, ask.type, body, ({ cause }) => String(cause)),
+            {
+              onFailure: (message) => Effect.succeed<Answer>({ _tag: "InvalidPayload", message }),
+              onSuccess: (input) =>
+                Effect.suspend(() => handlers[ask.key]!(input)).pipe(
+                  Effect.flatMap((value) =>
+                    ask.output === undefined
+                      ? Effect.succeed<unknown>(null)
+                      : encode(ask.output, ask.type, value, ({ cause }) => cause),
+                  ),
+                  Effect.map((value): Answer => ({ _tag: "Success", value })),
+                  Effect.catch((error) =>
+                    error instanceof AskRefused
+                      ? Effect.succeed<Answer>({
+                          _tag: "Failure",
+                          code: error.code,
+                          message: error.message,
+                        })
+                      : crashed(ask, "returned a value that can't be sent")(error),
+                  ),
+                  Effect.catchDefect(crashed(ask, "crashed")),
                 ),
-                Effect.matchEffect({
-                  onFailure: (error) =>
-                    Effect.map(failure.encode(error), (encoded): Answer => ({
-                      _tag: "Failure",
-                      error: encoded,
-                    })),
-                  onSuccess: (value) =>
-                    Effect.map(success.encode(value), (encoded): Answer => ({
-                      _tag: "Success",
-                      value: encoded,
-                    })),
-                }),
-                Effect.catch((cause) =>
-                  Effect.logError(
-                    `The answer to ${rpc._tag} does not match its schema`,
-                    cause,
-                  ).pipe(Effect.as<Answer>({ _tag: "HandlerCrashed" })),
-                ),
-              ),
-          });
-      };
-      const group = untyped(asks);
+            },
+          );
+      const group = RpcGroup.make(...asks.map((ask) => passThrough(ask.type)));
       const context = yield* group.toHandlers(
-        Object.fromEntries(asks.map((rpc) => [rpc._tag, answer(rpc)])) as never,
+        Object.fromEntries(asks.map((ask) => [ask.type, answer(ask)])) as never,
       );
       yield* RpcServer.make(group, {
         disableTracing: true,
@@ -436,9 +387,8 @@ export const open = <
     const onEvent = (method: string, payload: unknown): Effect.Effect<void, E> => {
       const event = events.get(method);
       if (event === undefined) return Effect.void;
-      return Effect.matchEffect(event.codec.decode(payload), {
-        onFailure: (cause) =>
-          Queue.fail(event.queue, options.onInvalid({ method, body: payload, cause })),
+      return Effect.matchEffect(decode(event.input, method, payload, onInvalid), {
+        onFailure: (error) => Queue.fail(event.queue, error),
         onSuccess: (value) => {
           if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, value);
           const error = options.onOverflow(method);
@@ -458,7 +408,7 @@ export const open = <
             exit: { _tag: "Success", value: message.reply },
           });
         case "Request":
-          return askNames.has(message.method)
+          return askTypes.has(message.method)
             ? deliverAsk(PEER, {
                 _tag: "Request",
                 id: message.id,
@@ -489,38 +439,144 @@ export const open = <
     );
 
     return {
-      request: (method: string, payload: unknown) =>
-        Effect.gen(function* () {
-          if (ended !== undefined) return yield* Effect.fail(ended.error);
-          const codecs = requestCodecs.get(method)!;
-          const body = yield* codecs.payload.encode(payload).pipe(invalid(method, payload));
-          const answer = (yield* client(method, body).pipe(
-            Effect.mapError(
-              (error) => (error as RpcClientError & { reason: RpcClientDefect }).reason.cause as E,
-            ),
-            Effect.catchDefect((cause) =>
-              Effect.fail(options.onInvalid({ method, body: payload, cause })),
-            ),
-          )) as Extract<IncomingMessage<E>, { _tag: "Reply" }>["reply"];
-          if (answer._tag === "Success") {
-            return yield* codecs.success.decode(answer.value).pipe(invalid(method, answer.value));
+      request: (method, payload) =>
+        Effect.suspend(() =>
+          ended !== undefined
+            ? Effect.fail(ended.error)
+            : ask(REQUEST, { method, payload }).pipe(
+                Effect.mapError(
+                  (error) =>
+                    (error as RpcClientError & { reason: RpcClientDefect }).reason.cause as E,
+                ),
+                Effect.catchDefect((cause) =>
+                  Effect.fail(onInvalid({ type: method, body: undefined, cause })),
+                ),
+              ),
+        ) as never,
+      notify: (method, payload) => send({ _tag: "Notification", method, payload }),
+      events: (method) => {
+        const event = events.get(method);
+        return event === undefined
+          ? Stream.fail(
+              onInvalid({
+                type: method,
+                body: undefined,
+                cause: "not an event of this connection",
+              }),
+            )
+          : Stream.fromQueue(event.queue);
+      },
+      invalid: onInvalid,
+    } satisfies Connection<E>;
+  });
+
+//#endregion
+
+//#region Operations
+
+/** What the generated operations of one connection share. */
+export interface Protocol<Id, E> {
+  /** The service a `connect` layer provides. */
+  readonly connection: Context.Key<Id, Connection<E>>;
+  /** The failure for a refusal that matches none of the operation's errors. */
+  readonly refused: (refusal: {
+    readonly type: string;
+    readonly code: number | undefined;
+    readonly message: string;
+    readonly body: unknown;
+  }) => E;
+  /** The failure for a request with no reply in time. */
+  readonly timedOut: (type: string) => E;
+  /** How long a request waits, unless its operation says otherwise. */
+  readonly timeout?: Duration.Input;
+}
+
+interface OperationConfig<Id, E> {
+  readonly protocol: Protocol<Id, E>;
+  readonly type: string;
+  readonly input: SchemaLike;
+}
+
+export interface RequestConfig<Id, E> extends OperationConfig<Id, E> {
+  readonly output: SchemaLike;
+  readonly errors: ReadonlyArray<ErrorClass>;
+  readonly timeout?: Duration.Input;
+}
+
+const once = <A>(make: () => A): (() => A) => {
+  let made: { readonly value: A } | undefined;
+  return () => (made ??= { value: make() }).value;
+};
+
+const messageOf = (error: unknown): { readonly code?: number; readonly message: string } => {
+  if (typeof error === "string") return { message: error };
+  const { code, message } = (error ?? {}) as {
+    readonly code?: unknown;
+    readonly message?: unknown;
+  };
+  return {
+    ...(typeof code === "number" ? { code } : {}),
+    message: typeof message === "string" ? message : "refused with no message",
+  };
+};
+
+/** A generated operation that sends a request and returns the reply to it. */
+export const request = (config: () => RequestConfig<any, any>): any => {
+  const get = once(config);
+  return (input: unknown) => {
+    const { protocol, type, output, errors, timeout = protocol.timeout } = get();
+    const call = Effect.flatMap(protocol.connection, (connection) =>
+      encode(get().input, type, input, connection.invalid).pipe(
+        Effect.flatMap((payload) => connection.request(type, payload)),
+        Effect.flatMap((reply) => {
+          if (reply._tag === "Success") {
+            return decode(output, type, reply.value, connection.invalid);
           }
-          return yield* Effect.flatMap(
-            codecs.error.decode(answer.error).pipe(invalid(method, answer.error)),
-            Effect.fail,
+          const refusal = messageOf(reply.error);
+          return Effect.fail(
+            matchTypedError(errors, 0, [refusal], { body: reply.error }) ??
+              protocol.refused({
+                type,
+                code: refusal.code,
+                message: refusal.message,
+                body: reply.error,
+              }),
           );
         }),
-      notify: (method: string, payload: unknown) =>
-        notificationCodecs
-          .get(method)!
-          .encode(payload)
-          .pipe(
-            invalid(method, payload),
-            Effect.flatMap((body) => send({ _tag: "Notification", method, payload: body })),
-          ),
-      events: (method: string) => Stream.fromQueue(events.get(method)!.queue),
-    } as unknown as Connection<Requests, Notifications, Events, E>;
-  });
+      ),
+    );
+    return timeout === undefined
+      ? call
+      : Effect.timeoutOrElse(call, {
+          duration: timeout,
+          orElse: () => Effect.fail(protocol.timedOut(type)),
+        });
+  };
+};
+
+/** A generated operation that sends a message the peer does not answer. */
+export const notify = (config: () => OperationConfig<any, any>): any => {
+  const get = once(config);
+  return (input: unknown) =>
+    Effect.flatMap(get().protocol.connection, (connection) =>
+      Effect.flatMap(encode(get().input, get().type, input, connection.invalid), (payload) =>
+        connection.notify(get().type, payload),
+      ),
+    );
+};
+
+/** A generated module's list of the messages the peer sends, built on first use. */
+export const messages = <A extends Event>(list: () => ReadonlyArray<A>): (() => ReadonlyArray<A>) =>
+  once(list);
+
+/** A generated operation that streams the peer's messages of one type. */
+export const events = (config: () => OperationConfig<any, any>): any => {
+  const get = once(config);
+  return () =>
+    Stream.unwrap(
+      Effect.map(get().protocol.connection, (connection) => connection.events(get().type)),
+    );
+};
 
 //#endregion
 
@@ -537,7 +593,7 @@ const jsonRpcAnswer = (answer: Answer) => {
     case "Success":
       return { result: answer.value };
     case "Failure":
-      return { error: answer.error };
+      return { error: { code: answer.code ?? -32000, message: answer.message } };
     case "MethodNotFound":
       return { error: { code: -32601, message: "Method not found" } };
     case "InvalidPayload":
@@ -600,6 +656,79 @@ export const jsonRpc = <E>(options: {
           onSuccess: (json) =>
             Array.isArray(json) && json.length > 0 ? json.map(decodeOne) : [decodeOne(json)],
         }),
+      );
+    },
+  };
+};
+
+//#endregion
+
+//#region Typed JSON
+
+/** A JSON message as the peer sent it. */
+export type TypedMessage = { readonly type: string } & Readonly<Record<string, any>>;
+
+export interface TypedJsonOptions<E> {
+  /** Sorts a message from the peer into a reply, an event or an ask. */
+  readonly read: (message: TypedMessage) => Effect.Effect<ReadonlyArray<IncomingMessage<E>>, E>;
+  /** Reads a binary frame. Without it, a binary frame is JSON in UTF-8. */
+  readonly readBinary?: (bytes: Uint8Array) => Effect.Effect<ReadonlyArray<IncomingMessage<E>>, E>;
+  /** What to send when it is not the message's fields and `type`: another object, or bytes. */
+  readonly write?: (message: OutgoingMessage) => object | undefined;
+  /** Requests carry their `id`. */
+  readonly ids?: boolean;
+  /** A frame that can't be read fails the waiting requests only. @default false: it ends the connection */
+  readonly surviveUnreadable?: boolean;
+  /** The failure for a frame that is not a JSON object with a `type`, or a message that is not JSON. */
+  readonly onUnreadable: (unreadable: { readonly body: unknown; readonly cause: unknown }) => E;
+}
+
+/** JSON objects named by their `type`, one in each text frame. */
+export const typedJson = <E>(options: TypedJsonOptions<E>): Wire<E> => {
+  const { onUnreadable } = options;
+  const decoder = new TextDecoder();
+  return {
+    encode: (message) =>
+      Effect.suspend((): Effect.Effect<Frame, E> => {
+        const body =
+          options.write?.(message) ??
+          (message._tag === "Answer"
+            ? undefined
+            : {
+                ...(message.payload as object | null),
+                type: message.method,
+                ...(message._tag === "Request" && options.ids === true ? { id: message.id } : {}),
+              });
+        if (body === undefined) {
+          return Effect.fail(onUnreadable({ body, cause: "this connection has no answers" }));
+        }
+        return body instanceof Uint8Array
+          ? Effect.succeed(body)
+          : Effect.try({
+              try: () => JSON.stringify(body),
+              catch: (cause) => onUnreadable({ body: undefined, cause }),
+            });
+      }),
+    decode: (frame) => {
+      if (typeof frame !== "string" && options.readBinary !== undefined) {
+        return options.readBinary(frame);
+      }
+      const text = typeof frame === "string" ? frame : decoder.decode(frame);
+      const unreadable = (cause: unknown) => {
+        const error = onUnreadable({ body: text, cause });
+        return options.surviveUnreadable === true
+          ? Effect.succeed<ReadonlyArray<IncomingMessage<E>>>([{ _tag: "Unreadable", error }])
+          : Effect.fail(error);
+      };
+      return Effect.matchEffect(
+        Effect.try({ try: () => JSON.parse(text) as unknown, catch: (cause) => cause }),
+        {
+          onFailure: unreadable,
+          onSuccess: (json) =>
+            isObject(json) && typeof json.type === "string"
+              ? options.read(json as TypedMessage)
+              : unreadable("not a JSON object with a `type`"),
+        },
       );
     },
   };
