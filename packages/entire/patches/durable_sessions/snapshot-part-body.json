@@ -1,0 +1,29 @@
+{
+  "description": "getDurableSessionSnapshotPart answers the bytes of one part of a snapshot (\"Answers the bytes of one part of a snapshot\"): the spec declares its 200 as application/octet-stream with format binary. The converter reads only JSON responses here, so it had an empty output. Return the bytes and the response's Content-Type.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#GetDurableSessionSnapshotPartResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.entire.cell.durable_sessions#GetDurableSessionSnapshotPart/output",
+      "value": {
+        "target": "com.entire.cell.durable_sessions#GetDurableSessionSnapshotPartResponse"
+      }
+    }
+  ]
+}
