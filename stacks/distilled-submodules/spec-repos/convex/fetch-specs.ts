@@ -2,11 +2,6 @@
 /**
  * Mirrors the Convex API specs into ../specs/.
  *
- * Only the 3 files the distilled convex generator actually reads are
- * downloaded, straight from raw.githubusercontent.com — the upstream
- * repository is never cloned, so the mirror stays exactly as large as the
- * specs themselves.
- *
  * Usage:
  *   node fetch-specs.ts
  *
@@ -14,6 +9,9 @@
  *   ../specs/management-openapi.json
  *   ../specs/deployment-openapi.json
  *   ../specs/public-deployment-openapi.json
+ *   ../specs/cli-management-openapi.json
+ *   ../specs/dashboard-management-openapi.json
+ *   ../specs/dashboard-deployment-openapi.json
  */
 
 import { mkdirSync } from "fs";
@@ -24,19 +22,23 @@ const REPO = "convex/convex-backend";
 /** Branch (or tag/commit) to mirror. */
 const REF = "main";
 /** Directory within {@link REPO} holding the specs. */
-const DIR = "npm-packages/@convex-dev/platform";
+const DIR = "npm-packages";
 
 interface SpecFile {
   /** File name within {@link DIR}, and within ../specs/. */
   name: string;
+  directory: string;
   /** Fewest operations a real copy of this document can hold. */
   minOperations: number;
 }
 
 const FILES: SpecFile[] = [
-  { name: "management-openapi.json", minOperations: 40 },
-  { name: "deployment-openapi.json", minOperations: 20 },
-  { name: "public-deployment-openapi.json", minOperations: 5 },
+  { directory: "@convex-dev/platform", name: "management-openapi.json", minOperations: 40 },
+  { directory: "@convex-dev/platform", name: "deployment-openapi.json", minOperations: 20 },
+  { directory: "@convex-dev/platform", name: "public-deployment-openapi.json", minOperations: 5 },
+  { directory: "convex", name: "cli-management-openapi.json", minOperations: 15 },
+  { directory: "dashboard", name: "dashboard-management-openapi.json", minOperations: 110 },
+  { directory: "dashboard", name: "dashboard-deployment-openapi.json", minOperations: 5 },
 ];
 
 const SPECS_DIR = "../specs";
@@ -58,7 +60,7 @@ const countOperations = (spec: any): number =>
 
 async function main() {
   for (const file of FILES) {
-    const url = rawUrl(file.name);
+    const url = rawUrl(file.directory + "/" + file.name);
     console.log(`Fetching ${url}...`);
 
     const response = await fetch(url);

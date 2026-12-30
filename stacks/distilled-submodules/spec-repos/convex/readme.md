@@ -1,11 +1,14 @@
 # spec-mirror-convex
 
-A git mirror of Convex's [OpenAPI specs](https://github.com/convex/convex-backend/tree/main/npm-packages/%40convex-dev/platform), reduced to exactly the files the
+A git mirror of Convex's [OpenAPI specs](https://github.com/convex/convex-backend/tree/main/npm-packages), reduced to exactly the files the
 [`@distilled.cloud/convex`](https://github.com/alchemy-run/distilled) generator reads:
 
 - `specs/management-openapi.json` — the Management API
 - `specs/deployment-openapi.json` — the Deployment API
 - `specs/public-deployment-openapi.json` — the public HTTP API
+- `specs/cli-management-openapi.json` — the CLI Management API
+- `specs/dashboard-management-openapi.json` — the Dashboard Management API
+- `specs/dashboard-deployment-openapi.json` — the Dashboard Deployment API
 
 Nothing else from `convex/convex-backend` is mirrored, so this repository stays small
 enough to use as a git submodule — the upstream repository is never cloned.
