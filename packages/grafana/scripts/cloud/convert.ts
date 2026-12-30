@@ -4,17 +4,24 @@
  * JSON model.
  *
  * Input:  specs/spec-mirror-grafana-cloud/specs/openapi.json  (spec submodule)
- * Output: .generated-specs/grafana-cloud.json
+ *         patches/cloud/*.patch.json  (RFC-6902 patches to the model)
+ * Output: .generated-specs/cloud/cloud.json
  */
 
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const outDir = ".generated-specs/cloud";
 
 await runOpenApiConvert({
-  root: path.resolve(import.meta.dirname, ".."),
+  root,
+  outDir,
+  finalize: false,
   specs: [
     {
-      name: "grafana-cloud",
+      name: "cloud",
       specPath: "specs/spec-mirror-grafana-cloud/specs/openapi.json",
     },
   ],
@@ -52,5 +59,16 @@ await runOpenApiConvert({
       "GET /v1/stacks/{idOrSlug}/connections": "getStackConnections",
       "GET /v1/stacks/{idOrSlug}/readiness": "checkStackReadiness",
     },
+  },
+});
+
+await finalizeConvert({
+  root,
+  outDir,
+  patchesFor: () => "cloud",
+  telemetry: {
+    system: "grafana-cloud-api",
+    prefix: "GrafanaCloud",
+    labelNamespace: "grafana_cloud",
   },
 });

@@ -7,7 +7,7 @@
  *
  * @example
  * ```ts
- * import * as GrafanaCloud from "@distilled.cloud/grafana-cloud";
+ * import * as GrafanaCloud from "@distilled.cloud/grafana/cloud";
  *
  * myEffect.pipe(GrafanaCloud.Retry.transient);
  * Effect.provide(myEffect, Layer.succeed(GrafanaCloud.Retry.Retry, customPolicy));
