@@ -6076,14 +6076,14 @@ export type CustomersCreateResponse = Customer;
 export interface CustomersDeleteRequest {
   /** The customer ID. */
   id: string;
-  /** If true, also anonymize the customer's personal data for GDPR compliance. This replaces email with a hashed version, hashes name and billing name (name preserved for businesses with tax_id), clears billing address, and removes OAuth account data. */
+  /** If true, also anonymize the customer's personal data for GDPR compliance. This replaces email with a hashed version, hashes name and billing name (name preserved for businesses with tax_id), clears billing address, and removes OAuth account data. The customer's member records are anonymized too. */
   anonymize?: boolean | undefined;
 }
 export interface CustomersDeleteResponse {}
 export interface CustomersDeleteExternalRequest {
   /** The customer external ID. */
   external_id: string;
-  /** If true, also anonymize the customer's personal data for GDPR compliance. */
+  /** If true, also anonymize the customer's personal data for GDPR compliance. The customer's member records are anonymized too. */
   anonymize?: boolean | undefined;
 }
 export interface CustomersDeleteExternalResponse {}
