@@ -934,7 +934,7 @@ export interface GenerateRegistryCredentialsRequest {
   accountId: string;
   /** The domain to get credentials for. */
   domain: string;
-  /** The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries. */
+  /** The number of minutes Cloudflare managed registry credentials stay valid, between 1 and 720 (12 hours). Required for managed registries. Cloudflare ignores this value for external registries. */
   expirationMinutes?: number | undefined;
   /** The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries. */
   permissions?: GenerateRegistryCredentialsRequestPermissions | undefined;

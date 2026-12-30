@@ -270,9 +270,9 @@ export interface CatalogCompactionConfig {
 }
 /** Configures snapshot expiration settings. */
 export interface SnapshotExpirationConfig {
-  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
+  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "5d". */
   maxSnapshotAge: string;
-  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  /** Specifies the minimum number of snapshots to retain. Defaults to 5. */
   minSnapshotsToKeep: number;
   /** Specifies the state of maintenance operations. */
   state: CatalogMaintenanceState;
@@ -356,9 +356,9 @@ export interface TableCompactionConfig {
   targetSizeMb: CatalogTargetFileSize;
 }
 export interface TableSnapshotExpirationConfig {
-  /** Specifies the maximum age for snapshots. */
+  /** Specifies the maximum age for snapshots. Defaults to "5d". */
   maxSnapshotAge: string;
-  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  /** Specifies the minimum number of snapshots to retain. Defaults to 5. */
   minSnapshotsToKeep: number;
   /** Earliest time when the scheduler can claim this operation. Null when disabled. */
   nextEligibleAt?: string | null | undefined;
