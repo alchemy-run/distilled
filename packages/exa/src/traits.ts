@@ -14,6 +14,7 @@ export {
   Http,
   ResponseCode,
   HttpBody,
+  IdempotencyToken,
   FormDataFile,
   KeyDictionary,
   UnionCases,
