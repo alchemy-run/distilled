@@ -78,12 +78,6 @@
       "distilled-lazy": "./lib/services.lazy/management.js",
       "default": "./lib/services/management.js"
     },
-    "./unstable/sync": {
-      "types": "./lib/sync.d.ts",
-      "bun": "./src/sync.ts",
-      "worker": "./src/sync.ts",
-      "default": "./lib/sync.js"
-    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",

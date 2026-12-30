@@ -18,11 +18,7 @@
  * writes it to the model's module under `unstable/`.
  */
 
-import { readFileSync } from "node:fs";
-import { convertMessagesToSmithy } from "@distilled.cloud/dev/codegen/messages";
-import { writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
-import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 
 /** Convex's `beta` tag on an operation. */
 const isBeta = (op: Record<string, any>): boolean =>
@@ -40,9 +36,8 @@ const internal = (name: string, file: string, serviceName: string, prefix: strin
   },
 });
 
-const root = `${import.meta.dirname}/..`;
 await runOpenApiConvert({
-  root,
+  root: `${import.meta.dirname}/..`,
   specs: [
     internal("cli", "cli-management", "ConvexCli", "/api"),
     internal("dashboard", "dashboard-management", "ConvexDashboard", "/api/dashboard"),
@@ -116,16 +111,3 @@ await runOpenApiConvert({
     unstableOperation: isBeta,
   },
 });
-
-// The bundler imports generated services through the package wildcard. Keep the
-// message module distinct from the session exported at `unstable/sync`.
-const sync = readFileSync(root + "/manual-specs/sync.messages.json", "utf8");
-writeModel(
-  root + "/.generated-specs/syncMessages.json",
-  convertMessagesToSmithy(JSON.parse(sync), {
-    namespace: "com.convex.sync",
-    serviceName: "ConvexSync",
-    unstableOperation: () => true,
-  }),
-);
-await finalizeConvert({ root, include: (resource) => resource === "syncMessages" });
