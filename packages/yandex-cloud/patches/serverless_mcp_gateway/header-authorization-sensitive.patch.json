@@ -1,0 +1,10 @@
+{
+  "description": "`McpCall.HeaderAuthorization.header_value` is the credential the gateway sends to the MCP server (\"Value of the authorization header to send\", yandex/cloud/serverless/mcpgateway/v1/mcp_gateway.proto). The spec has no sensitive mark on it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/cloud.yandex.serverless.mcp.gateway#McpCallHeaderAuthorization/members/headerValue/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

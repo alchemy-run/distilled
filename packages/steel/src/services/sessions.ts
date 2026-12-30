@@ -2466,6 +2466,8 @@ export type CreateSessionRequestUseProxyCase0Case1 =
 export type CreateSessionRequestUseProxyCase0 = boolean | CreateSessionRequestUseProxyCase0Case1;
 export type CreateSessionRequestUseProxy = CreateSessionRequestUseProxyCase0 | unknown;
 export interface CreateSessionRequest {
+  /** A unique value of 1-128 characters, the same on every retry of one create. A retry with the same key and body returns the first request's session, with 201 and the header `Idempotent-Replayed: true`. While the first request runs, a retry gets 409 `idempotency_in_progress` with Retry-After; the same key with a different body gets 422 `idempotency_key_reused`. Keys belong to your organization and are kept 24 hours. */
+  idempotencyKey?: string | undefined;
   /** Block ads in the browser session. Default is true. */
   blockAds?: boolean | undefined;
   /** PEM-encoded root CA certificates to trust in this session. THIS IS CURRENTLY AN EXPERIMENTAL FEATURE. */
@@ -3735,6 +3737,8 @@ export interface RunCommandsRequestObserve {
 export interface RunCommandsRequest {
   /** Session ID */
   sessionId: string;
+  /** A random value. A retry with the same key returns the stored result. */
+  idempotencyKey?: string | undefined;
   /** The next value from your last response. A retry with the same after and commands runs only once. */
   after?: string | undefined;
   /** One command, or an array of up to 50. They run in order and stop at the first failure. Commands that already ran are not undone. */
@@ -4380,6 +4384,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           blockAds: S.optional(S.Boolean),
           caCertificates: S.optional(__S(544, __c34, 0)),
           concurrency: S.optional(S.Number),
@@ -5047,6 +5054,9 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("idempotency-key"), T.IdempotencyToken()),
+          ),
           after: S.optional(S.String),
           commands: S.Unknown,
           observe: S.optional(__S(480, __c30, 0)),

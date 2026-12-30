@@ -457,9 +457,9 @@ export type ListMyProjectTrailsRequestPhaseNotList = Array<string>;
 export type ListMyProjectTrailsRequestPriorityList = Array<string>;
 /** Exclude these priorities (repeatable or comma-separated) */
 export type ListMyProjectTrailsRequestPriorityNotList = Array<string>;
-/** Match any of these types (repeatable or comma-separated) */
+/** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListMyProjectTrailsRequestTypeList = Array<string>;
-/** Exclude these types (repeatable or comma-separated) */
+/** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListMyProjectTrailsRequestTypeNotList = Array<string>;
 /** Narrow your Trails to these author account ULIDs (repeatable or comma-separated) */
 export type ListMyProjectTrailsRequestAuthorList = Array<string>;
@@ -491,9 +491,9 @@ export interface ListMyProjectTrailsRequest {
   priority?: ListMyProjectTrailsRequestPriorityList | undefined;
   /** Exclude these priorities (repeatable or comma-separated) */
   priority_not?: ListMyProjectTrailsRequestPriorityNotList | undefined;
-  /** Match any of these types (repeatable or comma-separated) */
+  /** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
   type?: ListMyProjectTrailsRequestTypeList | undefined;
-  /** Exclude these types (repeatable or comma-separated) */
+  /** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
   type_not?: ListMyProjectTrailsRequestTypeNotList | undefined;
   /** Narrow your Trails to these author account ULIDs (repeatable or comma-separated) */
   author?: ListMyProjectTrailsRequestAuthorList | undefined;
@@ -639,7 +639,7 @@ export interface MeTrailProject {
   reference: MeTrailProjectReference;
 }
 export type MeProjectTrailRepositoryIdsList = Array<string>;
-export type MeProjectTrailType = "bug" | "feature" | "task";
+export type MeProjectTrailType = "bug" | "feature" | "task" | "security";
 export interface MeProjectTrail {
   /** Account IDs aligned with assignees */
   assignee_account_ids: MeProjectTrailAssigneeAccountIdsList | null;

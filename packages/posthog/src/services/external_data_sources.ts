@@ -859,7 +859,12 @@ export interface ExternalDataSourcesDestroyRequest {
   /** A UUID string identifying this external data source. */
   id: string;
 }
-export interface ExternalDataSourcesDestroyResponse {}
+export interface ExternalDataSourceDeleteResponse {
+  /** What the user should do outside PostHog now that the source is deleted, such as removing PostHog's access to a shared file. Show it to the user. */
+  reminder?: string | undefined;
+  /** The page where the user does it, such as the shared file. */
+  url?: string | undefined;
+}
 export interface ExternalDataSourcesDisableCdcCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1705,7 +1710,7 @@ export interface UpdateExternalDataSourcesRevenueAnalyticsConfigPartialRequest {
   /** Whether charges that have no invoice count as revenue. Turn it off to count only revenue that comes from invoices. */
   include_invoiceless_charges?: boolean | undefined;
 }
-/** * `unresolved_secret_ref` - Unresolved secret reference * `credential_not_found` - Stored credential not found * `credential_expired` - Stored credential expired * `credential_source_type_mismatch` - Stored credential is for another source type * `reserved_name` - Reserved source name * `direct_query_unsupported` - Direct query not supported for this source type * `direct_query_name_required` - Direct query sources need a name * `duplicate_source` - A source of this type already exists without a prefix * `duplicate_prefix` - Prefix already used by another source of this type * `billing_limit_reached` - Monthly sync limit reached * `max_instances_reached` - Too many sources of this type * `source_unavailable` - Source cannot be set up this way * `invalid_config` - Invalid source config * `credential_validation_failed` - Credential validation failed * `schema_discovery_failed` - Table discovery failed * `no_tables_found` - No tables found * `cdc_unsupported_source_type` - Source type does not support CDC * `invalid_cdc_management_mode` - Invalid CDC management mode * `host_not_allowed` - Host not allowed * `connection_failed` - Connection failed */
+/** * `unresolved_secret_ref` - Unresolved secret reference * `credential_not_found` - Stored credential not found * `credential_expired` - Stored credential expired * `credential_source_type_mismatch` - Stored credential is for another source type * `reserved_name` - Reserved source name * `direct_query_unsupported` - Direct query not supported for this source type * `direct_query_name_required` - Direct query sources need a name * `duplicate_source` - A source of this type already exists without a prefix * `duplicate_prefix` - Prefix already used by another source of this type * `billing_limit_reached` - Monthly sync limit reached * `max_instances_reached` - Too many sources of this type * `source_unavailable` - Source cannot be set up this way * `invalid_config` - Invalid source config * `credential_validation_failed` - Credential validation failed * `schema_discovery_failed` - Table discovery failed * `no_tables_found` - No tables found * `cdc_unsupported_source_type` - Source type does not support CDC * `invalid_cdc_management_mode` - Invalid CDC management mode * `resource_taken` - Another organization already has a source for this resource * `host_not_allowed` - Host not allowed * `connection_failed` - Connection failed */
 export type SourceSetupErrorCodeEnum =
   | "unresolved_secret_ref"
   | "credential_not_found"
@@ -1725,6 +1730,7 @@ export type SourceSetupErrorCodeEnum =
   | "no_tables_found"
   | "cdc_unsupported_source_type"
   | "invalid_cdc_management_mode"
+  | "resource_taken"
   | "host_not_allowed"
   | "connection_failed";
 /** * `credentials_rejected` - The database rejected the user or password * `pooler_user` - The connection pooler did not accept the user * `host_format` - The host or port is not in a form PostHog can use * `host_not_allowed` - PostHog does not connect to this host * `dns` - The host name did not resolve * `unreachable` - The host refused or dropped the connection * `timeout` - The connection timed out * `ssl` - Encryption or certificate problem * `database_not_found` - The database does not exist * `no_tables` - The database has no tables to import * `server_unavailable` - The server is starting up or has no free connections * `ssh_tunnel` - The SSH tunnel failed * `other` - A failure with no category */
@@ -1745,7 +1751,7 @@ export type CredentialFailureReasonEnum =
 export interface ExternalDataSourceErrorResponse {
   /** Human-readable explanation of why the request failed and what to do next. */
   message: string;
-  /** Stable machine-readable failure cause, for example 'credential_expired', 'invalid_config' or 'credential_validation_failed'. Branch on this instead of parsing the message. Absent on errors that have no dedicated code. * `unresolved_secret_ref` - Unresolved secret reference * `credential_not_found` - Stored credential not found * `credential_expired` - Stored credential expired * `credential_source_type_mismatch` - Stored credential is for another source type * `reserved_name` - Reserved source name * `direct_query_unsupported` - Direct query not supported for this source type * `direct_query_name_required` - Direct query sources need a name * `duplicate_source` - A source of this type already exists without a prefix * `duplicate_prefix` - Prefix already used by another source of this type * `billing_limit_reached` - Monthly sync limit reached * `max_instances_reached` - Too many sources of this type * `source_unavailable` - Source cannot be set up this way * `invalid_config` - Invalid source config * `credential_validation_failed` - Credential validation failed * `schema_discovery_failed` - Table discovery failed * `no_tables_found` - No tables found * `cdc_unsupported_source_type` - Source type does not support CDC * `invalid_cdc_management_mode` - Invalid CDC management mode * `host_not_allowed` - Host not allowed * `connection_failed` - Connection failed */
+  /** Stable machine-readable failure cause, for example 'credential_expired', 'invalid_config' or 'credential_validation_failed'. Branch on this instead of parsing the message. Absent on errors that have no dedicated code. * `unresolved_secret_ref` - Unresolved secret reference * `credential_not_found` - Stored credential not found * `credential_expired` - Stored credential expired * `credential_source_type_mismatch` - Stored credential is for another source type * `reserved_name` - Reserved source name * `direct_query_unsupported` - Direct query not supported for this source type * `direct_query_name_required` - Direct query sources need a name * `duplicate_source` - A source of this type already exists without a prefix * `duplicate_prefix` - Prefix already used by another source of this type * `billing_limit_reached` - Monthly sync limit reached * `max_instances_reached` - Too many sources of this type * `source_unavailable` - Source cannot be set up this way * `invalid_config` - Invalid source config * `credential_validation_failed` - Credential validation failed * `schema_discovery_failed` - Table discovery failed * `no_tables_found` - No tables found * `cdc_unsupported_source_type` - Source type does not support CDC * `invalid_cdc_management_mode` - Invalid CDC management mode * `resource_taken` - Another organization already has a source for this resource * `host_not_allowed` - Host not allowed * `connection_failed` - Connection failed */
   code?: SourceSetupErrorCodeEnum | undefined;
   /** Category of a failed live credential check, such as 'credentials_rejected', 'dns' or 'ssl'. Only present when code is 'credential_validation_failed'. 'other' means the source gives this failure no category. * `credentials_rejected` - The database rejected the user or password * `pooler_user` - The connection pooler did not accept the user * `host_format` - The host or port is not in a form PostHog can use * `host_not_allowed` - PostHog does not connect to this host * `dns` - The host name did not resolve * `unreachable` - The host refused or dropped the connection * `timeout` - The connection timed out * `ssl` - Encryption or certificate problem * `database_not_found` - The database does not exist * `no_tables` - The database has no tables to import * `server_unavailable` - The server is starting up or has no free connections * `ssh_tunnel` - The SSH tunnel failed * `other` - A failure with no category */
   reason?: CredentialFailureReasonEnum | undefined;
@@ -2163,15 +2169,15 @@ export const externalDataSourcesDeleteWebhookCreate: API.OperationMethod<
 }));
 
 export type ExternalDataSourcesDestroyError = Forbidden | NotFound | PosthogOpError;
-/** Create, Read, Update and Delete External data Sources. */
+/** Delete a source, its tables and its sync schedules. Returns 204 with no body, or 200 with a reminder when the user should also remove PostHog's access outside PostHog. */
 export const externalDataSourcesDestroy: API.OperationMethod<
   ExternalDataSourcesDestroyRequest,
-  ExternalDataSourcesDestroyResponse,
+  ExternalDataSourceDeleteResponse,
   ExternalDataSourcesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ExternalDataSourcesDestroyRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<ExternalDataSourcesDestroyResponse>,
+  output: __S(321, __c20, 1) as any as S.Schema<ExternalDataSourceDeleteResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3232,6 +3238,13 @@ function __c20(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ExternalDataSourcesDestroyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          reminder: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalDataSourceDeleteResponse" });
   }
 }
 function __c21(j: number): any {

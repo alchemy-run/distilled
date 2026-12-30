@@ -1465,7 +1465,7 @@ export interface UserSettings {
   transformNullIn?: boolean | undefined;
   /** Enables or disables the insertion of default values instead of **NULL** into columns with not nullable data type. If column type is not nullable and this setting is disabled, then inserting NULL causes an exception. If column type is nullable, then NULL values are inserted as is, regardless of this setting. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_null_as_default). */
   insertNullAsDefault?: boolean | undefined;
-  /** Specifies which JOIN algorithm to use. Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions 24.12 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_algorithm). */
+  /** Specifies which JOIN algorithm to use. Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_HASH** for versions 26.11 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions from 24.12 to 26.10, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_algorithm). */
   joinAlgorithm?: UserSettingsJoinAlgorithmList | undefined;
   /** Enables legacy ClickHouse server behaviour in **ANY INNER|LEFT JOIN** operations. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#any_join_distinct_right_table_keys). */
   anyJoinDistinctRightTableKeys?: boolean | undefined;
@@ -1666,6 +1666,16 @@ export interface UserConnectionManager {
   /** A Connection Manager setting for a user's connection created by MDB integration. ID of the folder where secret for the user's connection is created. Optional. Defaults to the cluster's ClusterConnectionManager.secrets_folder_id if not specified, or the cluster's ClusterConnectionManager.connections_folder_id, or the cluster's folder. */
   secretFolderId?: string | undefined;
 }
+/** Constraints on changes to a user setting. */
+export interface SettingConstraint {
+  /** Inclusive lower bound for a numeric setting, as a decimal string in the setting's API units. */
+  min?: string | undefined;
+  /** Inclusive upper bound for a numeric setting, as a decimal string in the setting's API units. */
+  max?: string | undefined;
+  /** Whether the user is prevented from changing this setting. */
+  readonly?: boolean | undefined;
+}
+export type SettingConstraintMap = { [key: string]: SettingConstraint | undefined };
 export interface UserSpec {
   /** User name. */
   name?: string | undefined;
@@ -1685,6 +1695,8 @@ export interface UserSpec {
   userConnectionManager?: UserConnectionManager | undefined;
   /** Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`. */
   deletionProtectionMode?: DeletionProtectionMode | undefined;
+  /** Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime). */
+  constraints?: SettingConstraintMap | undefined;
 }
 export type UserSpecList = Array<UserSpec>;
 export interface AnytimeMaintenanceWindow {}
@@ -3127,7 +3139,7 @@ export const createCluster: API.OperationMethod<
   CreateClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1545, __c48, 9) as any as S.Schema<CreateClusterRequest>,
+  input: __S(1547, __c48, 11) as any as S.Schema<CreateClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<CreateClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -5465,6 +5477,16 @@ function __c48(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          min: S.optional(S.String),
+          max: S.optional(S.String),
+          readonly: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SettingConstraint" });
+    case 8:
+      return S.Record(S.String, __S(1543, __c48, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           generatePassword: S.optional(S.Boolean.pipe(T.SensitiveValue({}))),
@@ -5474,11 +5496,12 @@ function __c48(j: number): any {
           authMethod: S.optional(S.String),
           userConnectionManager: S.optional(__S(1542, __c48, 6)),
           deletionProtectionMode: S.optional(S.String),
+          constraints: S.optional(__S(1544, __c48, 8)),
         }),
       ).annotate({ identifier: "UserSpec" });
-    case 8:
-      return S.Array(__S(1543, __c48, 7));
-    case 9:
+    case 10:
+      return S.Array(__S(1545, __c48, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
@@ -5488,7 +5511,7 @@ function __c48(j: number): any {
           environment: S.optional(S.String),
           configSpec: S.optional(__S(1633, __c51, 1)),
           databaseSpecs: S.optional(__S(1537, __c48, 1)),
-          userSpecs: S.optional(__S(1544, __c48, 8)),
+          userSpecs: S.optional(__S(1546, __c48, 10)),
           hostSpecs: S.optional(__S(65, __c2, 1)),
           networkId: S.optional(S.String),
           shardName: S.optional(S.String),

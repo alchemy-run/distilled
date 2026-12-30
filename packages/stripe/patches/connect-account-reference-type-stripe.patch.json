@@ -1,0 +1,15 @@
+{
+  "description": "Add `stripe` to ConnectAccountReference.type. Stripe's SDK spec (openapi.spec3.sdk.json, 2026-12-16.endive) lists only `account` and `self`, but a Checkout Session with Managed Payments enabled returns { \"type\": \"stripe\" } in automatic_tax.liability and invoice_creation.invoice_data.issuer, where Stripe is the merchant of record. Observed in a CreateCheckoutSession response in test mode with Stripe-Version 2026-12-16.endive (2026-12-29).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.stripe.api#ConnectAccountReferenceType/members/STRIPE",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "stripe"
+        }
+      }
+    }
+  ]
+}

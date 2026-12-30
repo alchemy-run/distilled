@@ -1,0 +1,24 @@
+{
+  "description": "An app has a `betaBackgroundAssetReviewSubmissions` relationship, holding only links, that Apple's document leaves out. Seen in live responses of 9 operations on 2026-12-24 (https://github.com/utopyin/appstoreconnect-sdk).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.apple.appstoreconnect.userInvitations#AppRelationshipsBetaBackgroundAssetReviewSubmissions",
+      "value": {
+        "type": "structure",
+        "members": {
+          "links": {
+            "target": "com.apple.appstoreconnect.userInvitations#RelationshipLinks"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.apple.appstoreconnect.userInvitations#AppRelationships/members/betaBackgroundAssetReviewSubmissions",
+      "value": {
+        "target": "com.apple.appstoreconnect.userInvitations#AppRelationshipsBetaBackgroundAssetReviewSubmissions"
+      }
+    }
+  ]
+}

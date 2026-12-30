@@ -447,7 +447,7 @@ export interface GetMacosSettingsRequest {
 }
 /** An organization's macOS settings. */
 export interface MacosSettings {
-  /** Whether a macOS create or start buys a Mac reservation when the organization has none in the region. On unless an admin turns it off. */
+  /** Whether a macOS create or start buys a Mac reservation when the organization has none in the region. While reservations are tied to their project, a create also buys one when the sandbox's project has none; a start does not. On unless an admin turns it off. */
   macos_auto_reserve: boolean;
   /** When an admin last turned auto-reserve off; null while it is on. */
   macos_auto_reserve_disabled_at?: string | null | undefined;
@@ -455,6 +455,8 @@ export interface MacosSettings {
   macos_auto_reserve_disabled_by?: string | null | undefined;
   /** The most live auto-created reservations the org may hold at once. */
   macos_auto_reserve_max_reservations: number;
+  /** Whether each Mac reservation runs only sandboxes of the project that bought it. A reservation whose project was deleted runs sandboxes of every project. Off by default: sandboxes of every project in the organization can run on every reservation. */
+  macos_reservation_project_binding: boolean;
 }
 export interface GetMemberRemovalPreviewRequest {
   /** The organization ID */
@@ -542,6 +544,8 @@ export interface SandboxTimeoutLimits {
 export interface SandboxLimits {
   /** The concurrent sandbox limit and current usage. */
   concurrent: UsageLimit;
+  /** Work waiting for admission without holding a concurrent slot: creates and wakes waiting for capacity. Never counted in `concurrent`. `limit` is null until queued work has its own limit. */
+  queued: UsageLimit;
   /** The total sandbox count. Its organization limit is not returned, so `limit` is always `null`. */
   total: UsageLimit;
 }
@@ -889,10 +893,12 @@ export interface UpdateAuditConfigRequest {
 export interface UpdateMacosSettingsRequest {
   /** The organization ID */
   org_id: string;
-  /** Whether a macOS create or start buys a Mac reservation when the organization has none in the region. */
+  /** Whether a macOS create or start buys a Mac reservation when the organization has none in the region. While reservations are tied to their project, a create also buys one when the sandbox's project has none; a start does not. */
   macos_auto_reserve?: boolean | null | undefined;
   /** Maximum number of automatically created reservations. */
   macos_auto_reserve_max_reservations?: number | null | undefined;
+  /** Whether each Mac reservation runs only sandboxes of the project that bought it. A reservation whose project was deleted runs sandboxes of every project. */
+  macos_reservation_project_binding?: boolean | null | undefined;
 }
 /** The member's complete new role set. Required, with at least one role. */
 export type UpdateMemberRequestRolesList = Array<string>;
@@ -1015,6 +1021,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -2235,6 +2242,7 @@ function __c18(j: number): any {
           macos_auto_reserve_disabled_at: S.optional(S.NullOr(S.String)),
           macos_auto_reserve_disabled_by: S.optional(S.NullOr(S.String)),
           macos_auto_reserve_max_reservations: S.Number,
+          macos_reservation_project_binding: S.Boolean,
         }),
       ).annotate({ identifier: "MacosSettings" });
   }
@@ -2369,6 +2377,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           concurrent: __S(401, __c25, 1),
+          queued: __S(401, __c25, 1),
           total: __S(401, __c25, 1),
         }),
       ).annotate({ identifier: "SandboxLimits" });
@@ -2709,6 +2718,7 @@ function __c39(j: number): any {
           org_id: S.String.pipe(T.Label()),
           macos_auto_reserve: S.optional(S.NullOr(S.Boolean)),
           macos_auto_reserve_max_reservations: S.optional(S.NullOr(S.Number)),
+          macos_reservation_project_binding: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PATCH", uri: "/orgs/{org_id}/macos-settings", code: 200 })),
       ).annotate({ identifier: "UpdateMacosSettingsRequest" });
   }

@@ -31,6 +31,7 @@ export const Redacted: AnyFn = L.Redacted;
 export const String: any = L.String;
 export const Number: any = L.Number;
 export const Int: any = L.Number;
+export const BigInt: any = L.BigInt;
 export const Boolean: any = L.Boolean;
 export const Date: any = L.Date;
 export const Duration: any = L.Duration;

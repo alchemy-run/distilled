@@ -293,6 +293,8 @@ export type InventoryConfigurationOptionalField =
   | "OBJECT_ACCESS_CONTROL_LIST"
   | "OBJECT_OWNER"
   | "INTELLIGENT_TIERING_ACCESS_TIER"
+  | "OBJECT_LOCK_EVENT_HOLD_STATUS"
+  | "OBJECT_LOCK_EVENT_HOLD_DURATION"
   | (string & {});
 export type InventoryConfigurationOptionalFieldList = Array<InventoryConfigurationOptionalField>;
 export interface InventoryConfiguration {

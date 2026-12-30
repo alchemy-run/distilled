@@ -418,6 +418,15 @@
       "path": "./packages/apache-superset/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/app-store-connect/tsconfig.json"
+    },
+    {
+      "path": "./packages/app-store-connect/tsconfig.test.json"
+    },
+    {
+      "path": "./packages/app-store-connect/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/archil/tsconfig.json"
     },
     {
@@ -651,6 +660,12 @@
     },
     {
       "path": "./packages/sentry/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/seqera/tsconfig.json"
+    },
+    {
+      "path": "./packages/seqera/tsconfig.scripts.json"
     },
     {
       "path": "./packages/shotstack/tsconfig.json"
@@ -957,6 +972,8 @@
     { "path": "./packages/surrealdb-cloud/tsconfig.json" },
     { "path": "./packages/surrealdb-cloud/tsconfig.test.json" },
     { "path": "./packages/surrealdb-cloud/tsconfig.scripts.json" },
+    { "path": "./packages/keenable/tsconfig.json" },
+    { "path": "./packages/keenable/tsconfig.scripts.json" },
     { "path": "./packages/hydradb/tsconfig.json" },
     { "path": "./packages/hydradb/tsconfig.scripts.json" },
     { "path": "./packages/tinybird/tsconfig.json" },

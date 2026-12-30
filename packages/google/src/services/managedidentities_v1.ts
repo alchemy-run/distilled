@@ -116,6 +116,12 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type TrustTrustTypeEnum = "TRUST_TYPE_UNSPECIFIED" | "FOREST" | "EXTERNAL";
+export type TrustTrustDirectionEnum =
+  | "TRUST_DIRECTION_UNSPECIFIED"
+  | "INBOUND"
+  | "OUTBOUND"
+  | "BIDIRECTIONAL";
 export type StringList = Array<string>;
 export type TrustStateEnum =
   | "STATE_UNSPECIFIED"
@@ -124,34 +130,28 @@ export type TrustStateEnum =
   | "DELETING"
   | "CONNECTED"
   | "DISCONNECTED";
-export type TrustTrustDirectionEnum =
-  | "TRUST_DIRECTION_UNSPECIFIED"
-  | "INBOUND"
-  | "OUTBOUND"
-  | "BIDIRECTIONAL";
-export type TrustTrustTypeEnum = "TRUST_TYPE_UNSPECIFIED" | "FOREST" | "EXTERNAL";
 /** Represents a relationship between two domains. This allows a controller in one domain to authenticate a user in another domain. If the trust is being changed, it will be placed into the UPDATING state, which indicates that the resource is being reconciled. At this point, Get will reflect an intermediate state. */
 export interface Trust {
-  /** Required. The target DNS server IP addresses which can resolve the remote domain involved in the trust. */
-  targetDnsIpAddresses?: StringList | undefined;
-  /** Output only. The last update time. */
-  updateTime?: string | undefined;
-  /** Output only. The last heartbeat time when the trust was known to be connected. */
-  lastTrustHeartbeatTime?: string | undefined;
-  /** Output only. The current state of the trust. */
-  state?: TrustStateEnum | (string & {}) | undefined;
-  /** Output only. Additional information about the current state of the trust, if available. */
-  stateDescription?: string | undefined;
-  /** Required. The trust secret used for the handshake with the target domain. This will not be stored. */
-  trustHandshakeSecret?: Redacted.Redacted<string> | undefined;
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
   /** Optional. The trust authentication type, which decides whether the trusted side has forest/domain wide access or selective access to an approved set of resources. */
   selectiveAuthentication?: boolean | undefined;
-  /** Required. The trust direction, which decides if the current domain is trusted, trusting, or both. */
-  trustDirection?: TrustTrustDirectionEnum | (string & {}) | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Output only. The last update time. */
+  updateTime?: string | undefined;
   /** Required. The type of trust represented by the trust resource. */
   trustType?: TrustTrustTypeEnum | (string & {}) | undefined;
+  /** Output only. The last heartbeat time when the trust was known to be connected. */
+  lastTrustHeartbeatTime?: string | undefined;
+  /** Required. The trust direction, which decides if the current domain is trusted, trusting, or both. */
+  trustDirection?: TrustTrustDirectionEnum | (string & {}) | undefined;
+  /** Required. The trust secret used for the handshake with the target domain. This will not be stored. */
+  trustHandshakeSecret?: Redacted.Redacted<string> | undefined;
+  /** Output only. Additional information about the current state of the trust, if available. */
+  stateDescription?: string | undefined;
+  /** Required. The target DNS server IP addresses which can resolve the remote domain involved in the trust. */
+  targetDnsIpAddresses?: StringList | undefined;
+  /** Output only. The current state of the trust. */
+  state?: TrustStateEnum | (string & {}) | undefined;
   /** Required. The fully qualified target domain name which will be in trust with the current domain. */
   targetDomainName?: string | undefined;
 }
@@ -179,16 +179,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
@@ -212,11 +212,6 @@ export interface CheckMigrationPermissionProjectsLocationsGlobalDomainsRequest {
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
-export type CheckMigrationPermissionResponseStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED"
-  | "NEEDS_MAINTENANCE";
 export type OnPremDomainSIDDetailsSidFilteringStateEnum =
   | "SID_FILTERING_STATE_UNSPECIFIED"
   | "ENABLED"
@@ -229,13 +224,19 @@ export interface OnPremDomainSIDDetails {
   name?: string | undefined;
 }
 export type OnPremDomainSIDDetailsList = Array<OnPremDomainSIDDetails>;
+export type CheckMigrationPermissionResponseStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED"
+  | "NEEDS_MAINTENANCE";
 /** CheckMigrationPermissionResponse is the response message for CheckMigrationPermission method. */
 export interface CheckMigrationPermissionResponse {
-  /** The state of DomainMigration. */
-  state?: CheckMigrationPermissionResponseStateEnum | undefined;
   /** The state of SID filtering of all the domains which has trust established. */
   onpremDomains?: OnPremDomainSIDDetailsList | undefined;
+  /** The state of DomainMigration. */
+  state?: CheckMigrationPermissionResponseStateEnum | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 export type DomainStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -245,36 +246,35 @@ export type DomainStateEnum =
   | "REPAIRING"
   | "PERFORMING_MAINTENANCE"
   | "UNAVAILABLE";
-export type StringMap = { [key: string]: string | undefined };
 export type TrustList = Array<Trust>;
 /** Represents a managed Microsoft Active Directory domain. If the domain is being changed, it will be placed into the UPDATING state, which indicates that the resource is being reconciled. At this point, Get will reflect an intermediate state. */
 export interface Domain {
-  /** Output only. The current state of this domain. */
-  state?: DomainStateEnum | (string & {}) | undefined;
-  /** Optional. Resource labels that can contain user-provided metadata. */
-  labels?: StringMap | undefined;
-  /** Required. The CIDR range of internal addresses that are reserved for this domain. Reserved networks must be /24 or larger. Ranges must be unique and non-overlapping with existing subnets in [Domain].[authorized_networks]. */
-  reservedIpRange?: string | undefined;
-  /** Output only. The fully-qualified domain name of the exposed domain used by clients to connect to the service. Similar to what would be chosen for an Active Directory set up on an internal network. */
-  fqdn?: string | undefined;
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
-  /** Optional. The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) the domain instance is connected to. Networks can be added using UpdateDomain. The domain is only available on networks listed in `authorized_networks`. If CIDR subnets overlap between networks, domain creation will fail. */
-  authorizedNetworks?: StringList | undefined;
-  /** Output only. Additional information about the current status of this domain, if available. */
-  statusMessage?: string | undefined;
   /** Required. Locations where domain needs to be provisioned. The locations can be specified according to https://cloud.google.com/compute/docs/regions-zones, such as `us-west1` or `us-east4`. Each domain supports up to 4 locations, separated by commas. Each location will use a /26 block. */
   locations?: StringList | undefined;
-  /** Output only. The last update time. */
-  updateTime?: string | undefined;
-  /** Optional. The name of delegated administrator account used to perform Active Directory operations. If not specified, `setupadmin` will be used. */
-  admin?: string | undefined;
-  /** Output only. The current trusts associated with the domain. */
-  trusts?: TrustList | undefined;
-  /** Required. The unique name of the domain using the form: `projects/{project_id}/locations/global/domains/{domain_name}`. */
-  name?: string | undefined;
   /** Optional. Configuration for audit logs. True if audit logs are enabled, else false. Default is audit logs disabled. */
   auditLogsEnabled?: boolean | undefined;
+  /** Optional. Resource labels that can contain user-provided metadata. */
+  labels?: StringMap | undefined;
+  /** Output only. The current state of this domain. */
+  state?: DomainStateEnum | (string & {}) | undefined;
+  /** Required. The unique name of the domain using the form: `projects/{project_id}/locations/global/domains/{domain_name}`. */
+  name?: string | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Output only. The last update time. */
+  updateTime?: string | undefined;
+  /** Output only. The current trusts associated with the domain. */
+  trusts?: TrustList | undefined;
+  /** Output only. Additional information about the current status of this domain, if available. */
+  statusMessage?: string | undefined;
+  /** Required. The CIDR range of internal addresses that are reserved for this domain. Reserved networks must be /24 or larger. Ranges must be unique and non-overlapping with existing subnets in [Domain].[authorized_networks]. */
+  reservedIpRange?: string | undefined;
+  /** Optional. The name of delegated administrator account used to perform Active Directory operations. If not specified, `setupadmin` will be used. */
+  admin?: string | undefined;
+  /** Output only. The fully-qualified domain name of the exposed domain used by clients to connect to the service. Similar to what would be chosen for an Active Directory set up on an internal network. */
+  fqdn?: string | undefined;
+  /** Optional. The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) the domain instance is connected to. Networks can be added using UpdateDomain. The domain is only available on networks listed in `authorized_networks`. If CIDR subnets overlap between networks, domain creation will fail. */
+  authorizedNetworks?: StringList | undefined;
 }
 export interface CreateProjectsLocationsGlobalDomainsRequest extends Domain {
   /** Selector specifying which fields to include in a partial response. */
@@ -284,32 +284,32 @@ export interface CreateProjectsLocationsGlobalDomainsRequest extends Domain {
   /** Required. The resource project name and location using the form: `projects/{project_id}/locations/global` */
   parent: string;
 }
-export type BackupStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "FAILED" | "DELETING";
 export type BackupTypeEnum = "TYPE_UNSPECIFIED" | "ON_DEMAND" | "SCHEDULED";
+export type BackupStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE" | "FAILED" | "DELETING";
 /** Represents a Managed Microsoft Identities backup. */
 export interface Backup {
-  /** Optional. Resource labels to represent user provided metadata. */
-  labels?: StringMap | undefined;
-  /** Output only. Additional information about the current status of this backup, if available. */
-  statusMessage?: string | undefined;
-  /** Output only. The current state of the backup. */
-  state?: BackupStateEnum | (string & {}) | undefined;
-  /** Output only. Last update time. */
-  updateTime?: string | undefined;
   /** Identifier. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}` */
   name?: string | undefined;
   /** Output only. Indicates whether it's an on-demand backup or scheduled. */
   type?: BackupTypeEnum | (string & {}) | undefined;
   /** Output only. The time the backups was created. */
   createTime?: string | undefined;
+  /** Output only. Last update time. */
+  updateTime?: string | undefined;
+  /** Output only. Additional information about the current status of this backup, if available. */
+  statusMessage?: string | undefined;
+  /** Output only. The current state of the backup. */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Optional. Resource labels to represent user provided metadata. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsGlobalDomainsBackupsRequest extends Backup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
-  parent: string;
   /** Required. Backup Id, unique name to identify the backups with the following restrictions: * Must be lowercase letters, numbers, and hyphens * Must start with a letter. * Must contain between 1-63 characters. * Must end with a number or a letter. * Must be unique within the domain. */
   backupId?: string | undefined;
+  /** Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
+  parent: string;
 }
 export type PeeringStateEnum =
   | "STATE_UNSPECIFIED"
@@ -319,20 +319,20 @@ export type PeeringStateEnum =
   | "DELETING";
 /** Represents a Managed Service for Microsoft Active Directory Peering. */
 export interface Peering {
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
-  /** Output only. Additional information about the current status of this peering, if available. */
-  statusMessage?: string | undefined;
-  /** Output only. The current state of this Peering. */
-  state?: PeeringStateEnum | (string & {}) | undefined;
-  /** Required. Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
-  domainResource?: string | undefined;
-  /** Output only. Last update time. */
-  updateTime?: string | undefined;
   /** Optional. Resource labels to represent user-provided metadata. */
   labels?: StringMap | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Output only. Last update time. */
+  updateTime?: string | undefined;
   /** Required. The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail. */
   authorizedNetwork?: string | undefined;
+  /** Output only. Additional information about the current status of this peering, if available. */
+  statusMessage?: string | undefined;
+  /** Required. Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
+  domainResource?: string | undefined;
+  /** Output only. The current state of this Peering. */
+  state?: PeeringStateEnum | (string & {}) | undefined;
   /** Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`. */
   name?: string | undefined;
 }
@@ -391,10 +391,10 @@ export interface DisableMigrationProjectsLocationsGlobalDomainsRequest {
 }
 /** DomainJoinMachineRequest is the request message for DomainJoinMachine method */
 export interface DomainJoinMachineRequest {
-  /** Optional. OU name where the VM needs to be domain joined */
-  ouName?: string | undefined;
   /** Required. Full instance id token of compute engine VM to verify instance identity. More about this: https://cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature */
   vmIdToken?: Redacted.Redacted<string> | undefined;
+  /** Optional. OU name where the VM needs to be domain joined */
+  ouName?: string | undefined;
   /** Optional. force if True, forces domain join even if the computer account already exists. */
   force?: boolean | undefined;
 }
@@ -430,10 +430,10 @@ export interface EnableMigrationProjectsLocationsGlobalDomainsRequest extends En
 }
 /** ExtendSchemaRequest is the request message for ExtendSchema method. */
 export interface ExtendSchemaRequest {
-  /** File uploaded as a byte stream input. */
-  fileContents?: string | undefined;
   /** Required. Description for Schema Change. */
   description?: string | undefined;
+  /** File uploaded as a byte stream input. */
+  fileContents?: string | undefined;
   /** File stored in Cloud Storage bucket and represented in the form projects/{project_id}/buckets/{bucket_name}/objects/{object_name} File should be in the same project as the domain. */
   gcsPath?: string | undefined;
 }
@@ -446,21 +446,21 @@ export interface ExtendSchemaProjectsLocationsGlobalDomainsRequest extends Exten
 export interface GetIamPolicyProjectsLocationsGlobalDomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -474,28 +474,28 @@ export interface Binding {
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsGlobalDomainsBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsGlobalPeeringsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetLdapssettingsProjectsLocationsGlobalDomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -503,34 +503,34 @@ export interface GetLdapssettingsProjectsLocationsGlobalDomainsRequest {
   /** Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
   name: string;
 }
-export type LDAPSSettingsStateEnum = "STATE_UNSPECIFIED" | "UPDATING" | "ACTIVE" | "FAILED";
 /** Certificate used to configure LDAPS. */
 export interface Certificate {
-  /** The issuer of this certificate. */
-  issuingCertificate?: Certificate | undefined;
-  /** The certificate subject. */
-  subject?: string | undefined;
-  /** The certificate expire time. */
-  expireTime?: string | undefined;
-  /** The additional hostnames for the domain. */
-  subjectAlternativeName?: StringList | undefined;
   /** The certificate thumbprint which uniquely identifies the certificate. */
   thumbprint?: string | undefined;
+  /** The additional hostnames for the domain. */
+  subjectAlternativeName?: StringList | undefined;
+  /** The issuer of this certificate. */
+  issuingCertificate?: Certificate | undefined;
+  /** The certificate expire time. */
+  expireTime?: string | undefined;
+  /** The certificate subject. */
+  subject?: string | undefined;
 }
+export type LDAPSSettingsStateEnum = "STATE_UNSPECIFIED" | "UPDATING" | "ACTIVE" | "FAILED";
 /** LDAPSSettings represents the ldaps settings for domain resource. LDAP is the Lightweight Directory Access Protocol, defined in https://tools.ietf.org/html/rfc4511. The settings object configures LDAP over SSL/TLS, whether it is over port 636 or the StartTLS operation. If LDAPSSettings is being changed, it will be placed into the UPDATING state, which indicates that the resource is being reconciled. At this point, Get will reflect an intermediate state. */
 export interface LDAPSSettings {
-  /** Input only. The uploaded PKCS12-formatted certificate to configure LDAPS with. It will enable the domain controllers in this domain to accept LDAPS connections (either LDAP over SSL/TLS or the StartTLS operation). A valid certificate chain must form a valid x.509 certificate chain (or be comprised of a single self-signed certificate. It must be encrypted with either: 1) PBES2 + PBKDF2 + AES256 encryption and SHA256 PRF; or 2) pbeWithSHA1And3-KeyTripleDES-CBC Private key must be included for the leaf / single self-signed certificate. Note: For a fqdn your-example-domain.com, the wildcard fqdn is *.your-example-domain.com. Specifically the leaf certificate must have: - Either a blank subject or a subject with CN matching the wildcard fqdn. - Exactly two SANs - the fqdn and wildcard fqdn. - Encipherment and digital key signature key usages. - Server authentication extended key usage (OID=1.3.6.1.5.5.7.3.1) - Private key must be in one of the following formats: RSA, ECDSA, ED25519. - Private key must have appropriate key length: 2048 for RSA, 256 for ECDSA - Signature algorithm of the leaf certificate cannot be MD2, MD5 or SHA1. */
-  certificatePfx?: string | undefined;
-  /** Output only. The current state of this LDAPS settings. */
-  state?: LDAPSSettingsStateEnum | (string & {}) | undefined;
+  /** Input only. The password used to encrypt the uploaded PFX certificate. */
+  certificatePassword?: Redacted.Redacted<string> | undefined;
   /** Output only. Last update time. */
   updateTime?: string | undefined;
+  /** Input only. The uploaded PKCS12-formatted certificate to configure LDAPS with. It will enable the domain controllers in this domain to accept LDAPS connections (either LDAP over SSL/TLS or the StartTLS operation). A valid certificate chain must form a valid x.509 certificate chain (or be comprised of a single self-signed certificate. It must be encrypted with either: 1) PBES2 + PBKDF2 + AES256 encryption and SHA256 PRF; or 2) pbeWithSHA1And3-KeyTripleDES-CBC Private key must be included for the leaf / single self-signed certificate. Note: For a fqdn your-example-domain.com, the wildcard fqdn is *.your-example-domain.com. Specifically the leaf certificate must have: - Either a blank subject or a subject with CN matching the wildcard fqdn. - Exactly two SANs - the fqdn and wildcard fqdn. - Encipherment and digital key signature key usages. - Server authentication extended key usage (OID=1.3.6.1.5.5.7.3.1) - Private key must be in one of the following formats: RSA, ECDSA, ED25519. - Private key must have appropriate key length: 2048 for RSA, 256 for ECDSA - Signature algorithm of the leaf certificate cannot be MD2, MD5 or SHA1. */
+  certificatePfx?: string | undefined;
   /** The resource name of the LDAPS settings. Uses the form: `projects/{project}/locations/{location}/domains/{domain}`. */
   name?: string | undefined;
   /** Output only. The certificate used to configure LDAPS. Certificates can be chained with a maximum length of 15. */
   certificate?: Certificate | undefined;
-  /** Input only. The password used to encrypt the uploaded PFX certificate. */
-  certificatePassword?: Redacted.Redacted<string> | undefined;
+  /** Output only. The current state of this LDAPS settings. */
+  state?: LDAPSSettingsStateEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -542,14 +542,14 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsGlobalDomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -574,14 +574,14 @@ export type SqlIntegrationStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "DELETI
 export interface SqlIntegration {
   /** The full resource name of an integrated SQL instance */
   sqlInstance?: string | undefined;
-  /** The unique name of the SQL integration in the form of `projects/{project_id}/locations/global/domains/{domain_name}/sqlIntegrations/{sql_integration}` */
-  name?: string | undefined;
-  /** Output only. The time the SQL integration was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The current state of the SQL integration. */
-  state?: SqlIntegrationStateEnum | undefined;
   /** Output only. The time the SQL integration was created. */
   createTime?: string | undefined;
+  /** Output only. The time the SQL integration was updated. */
+  updateTime?: string | undefined;
+  /** The unique name of the SQL integration in the form of `projects/{project_id}/locations/global/domains/{domain_name}/sqlIntegrations/{sql_integration}` */
+  name?: string | undefined;
+  /** Output only. The current state of the SQL integration. */
+  state?: SqlIntegrationStateEnum | undefined;
 }
 export interface GetProjectsLocationsGlobalOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -598,16 +598,16 @@ export interface GetProjectsLocationsGlobalPeeringsRequest {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -620,74 +620,74 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsGlobalDomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used. Regardless of the page_size value, the response may include a partial list. Callers should rely on a response's next_page_token to determine if there are additional results to list. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the domain location using the form: `projects/{project_id}/locations/global` */
   parent: string;
-  /** Optional. A filter specifying constraints of a list operation. For example, `Domain.fqdn="mydomain.myorginization"`. */
-  filter?: string | undefined;
   /** Optional. Specifies the ordering of results. See [Sorting order](https://cloud.google.com/apis/design/design_patterns#sorting_order) for more information. */
   orderBy?: string | undefined;
+  /** Optional. A filter specifying constraints of a list operation. For example, `Domain.fqdn="mydomain.myorginization"`. */
+  filter?: string | undefined;
   /** Optional. The `next_page_token` value returned from a previous ListDomainsRequest request, if any. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used. Regardless of the page_size value, the response may include a partial list. Callers should rely on a response's next_page_token to determine if there are additional results to list. */
+  pageSize?: number | undefined;
 }
 export type DomainList = Array<Domain>;
 /** Response message for ListDomains */
 export interface ListDomainsResponse {
-  /** A list of Managed Identities Service domains in the project. */
-  domains?: DomainList | undefined;
   /** A list of locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A list of Managed Identities Service domains in the project. */
+  domains?: DomainList | undefined;
   /** A token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalDomainsBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
-  parent: string;
-  /** Optional. Filter specifying constraints of a list operation. */
-  filter?: string | undefined;
-  /** Optional. The `next_page_token` value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
   /** Optional. Specifies the ordering of results following syntax at https://cloud.google.com/apis/design/design_patterns#sorting_order. */
   orderBy?: string | undefined;
+  /** Optional. Filter specifying constraints of a list operation. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
+  /** Optional. The `next_page_token` value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** Required. The domain resource name using the form: `projects/{project_id}/locations/global/domains/{domain_name}` */
+  parent: string;
 }
 export type BackupList = Array<Backup>;
 /** ListBackupsResponse is the response message for ListBackups method. */
 export interface ListBackupsResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** A list of Cloud AD backups in the domain. */
   backups?: BackupList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalDomainsSqlIntegrationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the ordering of results following syntax at https://cloud.google.com/apis/design/design_patterns#sorting_order. */
-  orderBy?: string | undefined;
-  /** Required. The resource name of the SqlIntegrations using the form: `projects/{project_id}/locations/global/domains/*` */
-  parent: string;
   /** Optional. Filter specifying constraints of a list operation. For example, `SqlIntegration.name="sql"`. */
   filter?: string | undefined;
   /** Optional. The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response'ANIZATIONs next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the SqlIntegrations using the form: `projects/{project_id}/locations/global/domains/*` */
+  parent: string;
+  /** Optional. Specifies the ordering of results following syntax at https://cloud.google.com/apis/design/design_patterns#sorting_order. */
+  orderBy?: string | undefined;
 }
 export type SqlIntegrationList = Array<SqlIntegration>;
 /** ListSqlIntegrationsResponse is the response message for ListSqlIntegrations method. */
 export interface ListSqlIntegrationsResponse {
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
   /** A list of SQLIntegrations of a domain. */
   sqlIntegrations?: SqlIntegrationList | undefined;
   /** A list of locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGlobalOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -696,12 +696,12 @@ export interface ListProjectsLocationsGlobalOperationsRequest {
   pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -716,16 +716,16 @@ export interface ListOperationsResponse {
 export interface ListProjectsLocationsGlobalPeeringsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Filter specifying constraints of a list operation. For example, `peering.authorized_network="projects/myprojectid/global/networks/mynetwork"`. */
+  filter?: string | undefined;
+  /** Optional. The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
   /** Optional. Specifies the ordering of results following syntax at https://cloud.google.com/apis/design/design_patterns#sorting_order. */
   orderBy?: string | undefined;
   /** Required. The resource name of the peering location using the form: `projects/{project_id}/locations/global` */
   parent: string;
-  /** Optional. Filter specifying constraints of a list operation. For example, `peering.authorized_network="projects/myprojectid/global/networks/mynetwork"`. */
-  filter?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
 }
 export type PeeringList = Array<Peering>;
 /** ListPeeringsResponse is the response message for ListPeerings method. */
@@ -740,33 +740,33 @@ export interface ListPeeringsResponse {
 export interface PatchProjectsLocationsGlobalDomainsRequest extends Omit<Domain, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include fields from Domain: * `labels` * `locations` * `authorized_networks` * `audit_logs_enabled` */
-  updateMask?: string | undefined;
   /** Required. The unique name of the domain using the form: `projects/{project_id}/locations/global/domains/{domain_name}`. */
   name: string;
+  /** Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include fields from Domain: * `labels` * `locations` * `authorized_networks` * `audit_logs_enabled` */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsGlobalDomainsBackupsRequest extends Omit<Backup, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}` */
-  name: string;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Backup: * `labels` */
   updateMask?: string | undefined;
+  /** Identifier. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}` */
+  name: string;
 }
 export interface PatchProjectsLocationsGlobalPeeringsRequest extends Omit<Peering, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`. */
-  name: string;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Peering: * `labels` */
   updateMask?: string | undefined;
+  /** Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`. */
+  name: string;
 }
 /** Request message for ReconfigureTrust */
 export interface ReconfigureTrustRequest {
-  /** Required. The fully-qualified target domain name which will be in trust with current domain. */
-  targetDomainName?: string | undefined;
   /** Required. The target DNS server IP addresses to resolve the remote domain involved in the trust. */
   targetDnsIpAddresses?: StringList | undefined;
+  /** Required. The fully-qualified target domain name which will be in trust with current domain. */
+  targetDomainName?: string | undefined;
 }
 export interface ReconfigureTrustProjectsLocationsGlobalDomainsRequest extends ReconfigureTrustRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -857,10 +857,10 @@ export interface UpdateLdapssettingsProjectsLocationsGlobalDomainsRequest extend
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Mask of fields to update. At least one path must be supplied in this field. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
-  updateMask?: string | undefined;
   /** The resource name of the LDAPS settings. Uses the form: `projects/{project}/locations/{location}/domains/{domain}`. */
   name: string;
+  /** Required. Mask of fields to update. At least one path must be supplied in this field. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
+  updateMask?: string | undefined;
 }
 /** Request message for ValidateTrust */
 export interface ValidateTrustRequest {
@@ -2013,8 +2013,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ouName: S.optional(S.String),
           vmIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ouName: S.optional(S.String),
           force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DomainJoinMachineRequest" });
@@ -2082,8 +2082,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileContents: S.optional(S.String),
           description: S.optional(S.String),
+          fileContents: S.optional(S.String),
           gcsPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendSchemaRequest" });
@@ -2111,8 +2111,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2128,10 +2128,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          location: S.optional(S.String),
           expression: S.optional(S.String),
+          location: S.optional(S.String),
+          description: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -2147,8 +2147,8 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           bindings: S.optional(__S(42, __c10, 2)),
+          etag: S.optional(S.String),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
@@ -2160,8 +2160,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2178,8 +2178,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2212,22 +2212,22 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          issuingCertificate: S.optional(__S(56, __c14, 0)),
-          subject: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          subjectAlternativeName: S.optional(__S(144, __c36, 0)),
           thumbprint: S.optional(S.String),
+          subjectAlternativeName: S.optional(__S(144, __c36, 0)),
+          issuingCertificate: S.optional(__S(56, __c14, 0)),
+          expireTime: S.optional(S.String),
+          subject: S.optional(S.String),
         }),
       ).annotate({ identifier: "Certificate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          certificatePfx: S.optional(S.String),
-          state: S.optional(S.String),
+          certificatePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           updateTime: S.optional(S.String),
+          certificatePfx: S.optional(S.String),
           name: S.optional(S.String),
           certificate: S.optional(__S(56, __c14, 0)),
-          certificatePassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "LDAPSSettings" });
   }
@@ -2255,10 +2255,10 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(224, __c56, 0)),
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(152, __c38, 0)),
           locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
+          metadata: S.optional(__S(152, __c38, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2320,10 +2320,10 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sqlInstance: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          state: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlIntegration" });
   }
@@ -2368,11 +2368,11 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(144, __c36, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(144, __c36, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2398,11 +2398,11 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2416,8 +2416,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(97, __c24, 1)),
           unreachable: S.optional(__S(144, __c36, 0)),
+          domains: S.optional(__S(97, __c24, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
@@ -2429,11 +2429,11 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2447,9 +2447,9 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           backups: S.optional(__S(101, __c25, 1)),
           unreachable: S.optional(__S(144, __c36, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -2460,11 +2460,11 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2478,9 +2478,9 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           sqlIntegrations: S.optional(__S(105, __c26, 1)),
           unreachable: S.optional(__S(144, __c36, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSqlIntegrationsResponse" });
   }
@@ -2493,9 +2493,9 @@ function __c27(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2522,11 +2522,11 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2555,8 +2555,8 @@ function __c29(j: number): any {
           __S(221, __c55, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2576,8 +2576,8 @@ function __c30(j: number): any {
           __S(232, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2597,8 +2597,8 @@ function __c31(j: number): any {
           __S(240, __c60, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2615,8 +2615,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetDomainName: S.optional(S.String),
           targetDnsIpAddresses: S.optional(__S(144, __c36, 0)),
+          targetDomainName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReconfigureTrustRequest" });
     case 1:
@@ -2702,16 +2702,16 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetDnsIpAddresses: S.optional(__S(144, __c36, 0)),
-          updateTime: S.optional(S.String),
-          lastTrustHeartbeatTime: S.optional(S.String),
-          state: S.optional(S.String),
-          stateDescription: S.optional(S.String),
-          trustHandshakeSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          createTime: S.optional(S.String),
           selectiveAuthentication: S.optional(S.Boolean),
-          trustDirection: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           trustType: S.optional(S.String),
+          lastTrustHeartbeatTime: S.optional(S.String),
+          trustDirection: S.optional(S.String),
+          trustHandshakeSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          stateDescription: S.optional(S.String),
+          targetDnsIpAddresses: S.optional(__S(144, __c36, 0)),
+          state: S.optional(S.String),
           targetDomainName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Trust" });
@@ -2738,11 +2738,11 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(152, __c38, 0)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
           response: S.optional(__S(152, __c38, 0)),
+          name: S.optional(S.String),
           error: S.optional(__S(157, __c39, 1)),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(152, __c38, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2921,8 +2921,8 @@ function __c49(j: number): any {
           __S(57, __c14, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3006,8 +3006,8 @@ function __c53(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           onpremDomains: S.optional(__S(214, __c53, 2)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckMigrationPermissionResponse" });
   }
@@ -3040,19 +3040,19 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          labels: S.optional(__S(224, __c56, 0)),
-          reservedIpRange: S.optional(S.String),
-          fqdn: S.optional(S.String),
-          createTime: S.optional(S.String),
-          authorizedNetworks: S.optional(__S(144, __c36, 0)),
-          statusMessage: S.optional(S.String),
           locations: S.optional(__S(144, __c36, 0)),
-          updateTime: S.optional(S.String),
-          admin: S.optional(S.String),
-          trusts: S.optional(__S(220, __c55, 0)),
-          name: S.optional(S.String),
           auditLogsEnabled: S.optional(S.Boolean),
+          labels: S.optional(__S(224, __c56, 0)),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          trusts: S.optional(__S(220, __c55, 0)),
+          statusMessage: S.optional(S.String),
+          reservedIpRange: S.optional(S.String),
+          admin: S.optional(S.String),
+          fqdn: S.optional(S.String),
+          authorizedNetworks: S.optional(__S(144, __c36, 0)),
         }),
       ).annotate({ identifier: "Domain" });
   }
@@ -3071,8 +3071,8 @@ function __c57(j: number): any {
           __S(232, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             backupId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3089,13 +3089,13 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(224, __c56, 0)),
-          statusMessage: S.optional(S.String),
-          state: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          statusMessage: S.optional(S.String),
+          state: S.optional(S.String),
+          labels: S.optional(__S(224, __c56, 0)),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -3126,13 +3126,13 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          statusMessage: S.optional(S.String),
-          state: S.optional(S.String),
-          domainResource: S.optional(S.String),
-          updateTime: S.optional(S.String),
           labels: S.optional(__S(224, __c56, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           authorizedNetwork: S.optional(S.String),
+          statusMessage: S.optional(S.String),
+          domainResource: S.optional(S.String),
+          state: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Peering" });

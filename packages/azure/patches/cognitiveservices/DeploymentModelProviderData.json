@@ -1,0 +1,121 @@
+{
+  "description": "Azure requires `modelProviderData` to deploy a partner's model such as Anthropic's Claude, and accepts the partner's Marketplace terms with it, but its spec leaves the property out (Azure/azure-rest-api-specs#43610). Shape and industries are from Microsoft's Azure-Samples/claude and its Learn page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices#ModelProviderIndustry",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TECHNOLOGY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "technology"
+            }
+          },
+          "FINANCE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "finance"
+            }
+          },
+          "HEALTHCARE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "healthcare"
+            }
+          },
+          "EDUCATION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "education"
+            }
+          },
+          "RETAIL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "retail"
+            }
+          },
+          "MANUFACTURING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "manufacturing"
+            }
+          },
+          "GOVERNMENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "government"
+            }
+          },
+          "MEDIA": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "media"
+            }
+          },
+          "OTHER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "other"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Industry of the organization that uses a partner's model."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices#ModelProviderData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Legal name of the organization that uses the model."
+            }
+          },
+          "countryCode": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Two-letter ISO 3166-1 country code of the organization."
+            }
+          },
+          "industry": {
+            "target": "com.azure.cognitiveservices#ModelProviderIndustry",
+            "traits": {
+              "smithy.api#documentation": "Industry of the organization."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization that uses a partner's model. Azure accepts the partner's Marketplace terms on its behalf."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices#DeploymentProperties/members/modelProviderData",
+      "value": {
+        "target": "com.azure.cognitiveservices#ModelProviderData",
+        "traits": {
+          "smithy.api#documentation": "The organization that uses a partner's model, required to deploy Anthropic's Claude. Sending it accepts the partner's Marketplace terms on the organization's behalf."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices#DeploymentPropertiesInput/members/modelProviderData",
+      "value": {
+        "target": "com.azure.cognitiveservices#ModelProviderData",
+        "traits": {
+          "smithy.api#documentation": "The organization that uses a partner's model, required to deploy Anthropic's Claude. Sending it accepts the partner's Marketplace terms on the organization's behalf."
+        }
+      }
+    }
+  ]
+}

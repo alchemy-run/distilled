@@ -2152,7 +2152,7 @@ export interface InitiativeUpdateInput {
   readonly labelIds?: ReadonlyArray<string> | null | undefined;
 }
 
-/** Changes to an initiative update. Omitted fields remain unchanged. Only the author or a user with workspace entity management permission can edit it. */
+/** Changes to an initiative update. Omitted fields remain unchanged. Only the author, the initiative owner, or a user with workspace entity management permission can edit it. */
 export interface InitiativeUpdateUpdateInput {
   readonly body?: string | null | undefined;
   readonly health?: "onTrack" | "atRisk" | "offTrack" | null | undefined;
@@ -4087,7 +4087,7 @@ export interface ProjectUpdateInput {
   readonly labelIds?: ReadonlyArray<string> | null | undefined;
 }
 
-/** Changes to a published project update. Omitted fields keep their current values. Only the author or a user with permission to manage workspace entities can edit the update. */
+/** Changes to a published project update. Omitted fields keep their current values. Only the author, a project member, or a user with permission to manage workspace entities can edit the update. */
 export interface ProjectUpdateUpdateInput {
   readonly body?: string | null | undefined;
   readonly health?: "onTrack" | "atRisk" | "offTrack" | null | undefined;

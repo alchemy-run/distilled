@@ -171,12 +171,17 @@ export interface DecryptRequest {
   EncryptionContext?: string | undefined;
   EncryptionPublicKey?: string | undefined;
   EncryptionAlgorithm?: string | undefined;
+  KemKdf?: string | undefined;
+  DekWrapAlgorithm?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface DecryptResponse {
   KeyId?: string | undefined;
   Plaintext?: Redacted.Redacted<string> | undefined;
+  KemCiphertext?: string | undefined;
+  KemAlgorithm?: string | undefined;
+  DekWrapAlgorithm?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteImportedKeyMaterialRequest {
@@ -528,6 +533,8 @@ export interface GenerateDataKeyRequest {
   Description?: string | undefined;
   HsmClusterId?: string | undefined;
   Tags?: TagList | undefined;
+  KemKdf?: string | undefined;
+  DekWrapAlgorithm?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -538,6 +545,9 @@ export interface GenerateDataKeyResponse {
   DataKeyId?: string | undefined;
   TagCode?: number | undefined;
   TagMsg?: string | undefined;
+  KemCiphertext?: string | undefined;
+  KemAlgorithm?: string | undefined;
+  DekWrapAlgorithm?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface GenerateRandomRequest {
@@ -563,11 +573,16 @@ export interface GetDataKeyPlaintextRequest {
   DataKeyId: string;
   EncryptionPublicKey?: string | undefined;
   EncryptionAlgorithm?: string | undefined;
+  KemKdf?: string | undefined;
+  DekWrapAlgorithm?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface GetDataKeyPlaintextResponse {
   Plaintext?: Redacted.Redacted<string> | undefined;
+  KemCiphertext?: string | undefined;
+  KemAlgorithm?: string | undefined;
+  DekWrapAlgorithm?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface GetKeyRotationStatusRequest {
@@ -1035,8 +1050,8 @@ export const cancelDataKeyDeletion: API.OperationMethod<
   CancelDataKeyDeletionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<CancelDataKeyDeletionRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<CancelDataKeyDeletionResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<CancelDataKeyDeletionRequest>,
+  output: __S(369, __c46, 1) as any as S.Schema<CancelDataKeyDeletionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1052,7 +1067,7 @@ export const cancelKeyArchive: API.OperationMethod<
   CancelKeyArchiveError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<CancelKeyArchiveRequest>,
+  input: __S(456, __c57, 0) as any as S.Schema<CancelKeyArchiveRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelKeyArchiveResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1069,8 +1084,8 @@ export const cancelKeyDeletion: API.OperationMethod<
   CancelKeyDeletionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<CancelKeyDeletionRequest>,
-  output: __S(577, __c72, 1) as any as S.Schema<CancelKeyDeletionResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<CancelKeyDeletionRequest>,
+  output: __S(569, __c71, 1) as any as S.Schema<CancelKeyDeletionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1086,8 +1101,8 @@ export const createKey: API.OperationMethod<
   CreateKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<CreateKeyRequest>,
-  output: __S(665, __c83, 1) as any as S.Schema<CreateKeyResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<CreateKeyRequest>,
+  output: __S(657, __c82, 1) as any as S.Schema<CreateKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1103,8 +1118,8 @@ export const createKmsInstance: API.OperationMethod<
   CreateKmsInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(681, __c85, 1) as any as S.Schema<CreateKmsInstanceRequest>,
-  output: __S(682, __c85, 2) as any as S.Schema<CreateKmsInstanceResponse>,
+  input: __S(673, __c84, 1) as any as S.Schema<CreateKmsInstanceRequest>,
+  output: __S(674, __c84, 2) as any as S.Schema<CreateKmsInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1120,8 +1135,8 @@ export const createWhiteBoxKey: API.OperationMethod<
   CreateWhiteBoxKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<CreateWhiteBoxKeyRequest>,
-  output: __S(689, __c86, 1) as any as S.Schema<CreateWhiteBoxKeyResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<CreateWhiteBoxKeyRequest>,
+  output: __S(681, __c85, 1) as any as S.Schema<CreateWhiteBoxKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1138,7 +1153,7 @@ export const decrypt: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<DecryptRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DecryptResponse>,
+  output: __S(41, __c5, 1) as any as S.Schema<DecryptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1631,7 +1646,7 @@ export const generateRandom: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(360, __c45, 0) as any as S.Schema<GenerateRandomRequest>,
-  output: __S(368, __c46, 0) as any as S.Schema<GenerateRandomResponse>,
+  output: __S(361, __c45, 1) as any as S.Schema<GenerateRandomResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1647,8 +1662,8 @@ export const getDataKeyCiphertextBlob: API.OperationMethod<
   GetDataKeyCiphertextBlobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetDataKeyCiphertextBlobRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<GetDataKeyCiphertextBlobResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetDataKeyCiphertextBlobRequest>,
+  output: __S(377, __c47, 1) as any as S.Schema<GetDataKeyCiphertextBlobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1664,8 +1679,8 @@ export const getDataKeyPlaintext: API.OperationMethod<
   GetDataKeyPlaintextError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetDataKeyPlaintextRequest>,
-  output: __S(368, __c46, 0) as any as S.Schema<GetDataKeyPlaintextResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<GetDataKeyPlaintextRequest>,
+  output: __S(385, __c48, 1) as any as S.Schema<GetDataKeyPlaintextResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1681,8 +1696,8 @@ export const getKeyRotationStatus: API.OperationMethod<
   GetKeyRotationStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetKeyRotationStatusRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<GetKeyRotationStatusResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<GetKeyRotationStatusRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<GetKeyRotationStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1698,8 +1713,8 @@ export const getParametersForImport: API.OperationMethod<
   GetParametersForImportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetParametersForImportRequest>,
-  output: __S(409, __c51, 1) as any as S.Schema<GetParametersForImportResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetParametersForImportRequest>,
+  output: __S(401, __c50, 1) as any as S.Schema<GetParametersForImportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1715,8 +1730,8 @@ export const getPublicKey: API.OperationMethod<
   GetPublicKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetPublicKeyRequest>,
-  output: __S(417, __c52, 1) as any as S.Schema<GetPublicKeyResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetPublicKeyRequest>,
+  output: __S(409, __c51, 1) as any as S.Schema<GetPublicKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1732,8 +1747,8 @@ export const getRegions: API.OperationMethod<
   GetRegionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetRegionsRequest>,
-  output: __S(425, __c53, 1) as any as S.Schema<GetRegionsResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetRegionsRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<GetRegionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1749,8 +1764,8 @@ export const getServiceStatus: API.OperationMethod<
   GetServiceStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetServiceStatusRequest>,
-  output: __S(439, __c54, 7) as any as S.Schema<GetServiceStatusResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetServiceStatusRequest>,
+  output: __S(431, __c53, 7) as any as S.Schema<GetServiceStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1766,8 +1781,8 @@ export const importDataKey: API.OperationMethod<
   ImportDataKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<ImportDataKeyRequest>,
-  output: __S(441, __c55, 1) as any as S.Schema<ImportDataKeyResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<ImportDataKeyRequest>,
+  output: __S(433, __c54, 1) as any as S.Schema<ImportDataKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1783,7 +1798,7 @@ export const importKeyMaterial: API.OperationMethod<
   ImportKeyMaterialError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<ImportKeyMaterialRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<ImportKeyMaterialRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ImportKeyMaterialResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1800,8 +1815,8 @@ export const listAlgorithms: API.OperationMethod<
   ListAlgorithmsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<ListAlgorithmsRequest>,
-  output: __S(459, __c57, 3) as any as S.Schema<ListAlgorithmsResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<ListAlgorithmsRequest>,
+  output: __S(451, __c56, 3) as any as S.Schema<ListAlgorithmsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1817,8 +1832,8 @@ export const listDataKeyDetail: API.OperationMethod<
   ListDataKeyDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<ListDataKeyDetailRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<ListDataKeyDetailResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<ListDataKeyDetailRequest>,
+  output: __S(465, __c58, 1) as any as S.Schema<ListDataKeyDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1834,8 +1849,8 @@ export const listDataKeys: API.OperationMethod<
   ListDataKeysError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<ListDataKeysRequest>,
-  output: __S(491, __c61, 3) as any as S.Schema<ListDataKeysResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<ListDataKeysRequest>,
+  output: __S(483, __c60, 3) as any as S.Schema<ListDataKeysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1851,8 +1866,8 @@ export const listKeyDetail: API.OperationMethod<
   ListKeyDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<ListKeyDetailRequest>,
-  output: __S(497, __c62, 1) as any as S.Schema<ListKeyDetailResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<ListKeyDetailRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<ListKeyDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1868,8 +1883,8 @@ export const listKeys: API.OperationMethod<
   ListKeysError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<ListKeysRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<ListKeysResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<ListKeysRequest>,
+  output: __S(499, __c62, 3) as any as S.Schema<ListKeysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1885,7 +1900,7 @@ export const overwriteWhiteBoxDeviceFingerprints: API.OperationMethod<
   OverwriteWhiteBoxDeviceFingerprintsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<OverwriteWhiteBoxDeviceFingerprintsRequest>,
+  input: __S(504, __c63, 0) as any as S.Schema<OverwriteWhiteBoxDeviceFingerprintsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<OverwriteWhiteBoxDeviceFingerprintsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1902,8 +1917,8 @@ export const postQuantumCryptoDecrypt: API.OperationMethod<
   PostQuantumCryptoDecryptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<PostQuantumCryptoDecryptRequest>,
-  output: __S(521, __c65, 1) as any as S.Schema<PostQuantumCryptoDecryptResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<PostQuantumCryptoDecryptRequest>,
+  output: __S(513, __c64, 1) as any as S.Schema<PostQuantumCryptoDecryptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1919,7 +1934,7 @@ export const postQuantumCryptoEncrypt: API.OperationMethod<
   PostQuantumCryptoEncryptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<PostQuantumCryptoEncryptRequest>,
+  input: __S(520, __c65, 0) as any as S.Schema<PostQuantumCryptoEncryptRequest>,
   output: __S(336, __c42, 0) as any as S.Schema<PostQuantumCryptoEncryptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1936,8 +1951,8 @@ export const postQuantumCryptoSign: API.OperationMethod<
   PostQuantumCryptoSignError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<PostQuantumCryptoSignRequest>,
-  output: __S(544, __c68, 0) as any as S.Schema<PostQuantumCryptoSignResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<PostQuantumCryptoSignRequest>,
+  output: __S(536, __c67, 0) as any as S.Schema<PostQuantumCryptoSignResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1953,8 +1968,8 @@ export const postQuantumCryptoVerify: API.OperationMethod<
   PostQuantumCryptoVerifyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<PostQuantumCryptoVerifyRequest>,
-  output: __S(560, __c70, 0) as any as S.Schema<PostQuantumCryptoVerifyResponse>,
+  input: __S(544, __c68, 0) as any as S.Schema<PostQuantumCryptoVerifyRequest>,
+  output: __S(552, __c69, 0) as any as S.Schema<PostQuantumCryptoVerifyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1970,8 +1985,8 @@ export const reEncrypt: API.OperationMethod<
   ReEncryptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<ReEncryptRequest>,
-  output: __S(569, __c71, 1) as any as S.Schema<ReEncryptResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<ReEncryptRequest>,
+  output: __S(561, __c70, 1) as any as S.Schema<ReEncryptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1987,8 +2002,8 @@ export const rotateKey: API.OperationMethod<
   RotateKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<RotateKeyRequest>,
-  output: __S(585, __c73, 1) as any as S.Schema<RotateKeyResponse>,
+  input: __S(576, __c72, 0) as any as S.Schema<RotateKeyRequest>,
+  output: __S(577, __c72, 1) as any as S.Schema<RotateKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2004,8 +2019,8 @@ export const scheduleDataKeyDeletion: API.OperationMethod<
   ScheduleDataKeyDeletionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ScheduleDataKeyDeletionRequest>,
-  output: __S(593, __c74, 1) as any as S.Schema<ScheduleDataKeyDeletionResponse>,
+  input: __S(584, __c73, 0) as any as S.Schema<ScheduleDataKeyDeletionRequest>,
+  output: __S(585, __c73, 1) as any as S.Schema<ScheduleDataKeyDeletionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2021,8 +2036,8 @@ export const scheduleKeyDeletion: API.OperationMethod<
   ScheduleKeyDeletionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ScheduleKeyDeletionRequest>,
-  output: __S(601, __c75, 1) as any as S.Schema<ScheduleKeyDeletionResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<ScheduleKeyDeletionRequest>,
+  output: __S(593, __c74, 1) as any as S.Schema<ScheduleKeyDeletionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2038,8 +2053,8 @@ export const signByAsymmetricKey: API.OperationMethod<
   SignByAsymmetricKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<SignByAsymmetricKeyRequest>,
-  output: __S(544, __c68, 0) as any as S.Schema<SignByAsymmetricKeyResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<SignByAsymmetricKeyRequest>,
+  output: __S(536, __c67, 0) as any as S.Schema<SignByAsymmetricKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2055,7 +2070,7 @@ export const unbindCloudResource: API.OperationMethod<
   UnbindCloudResourceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<UnbindCloudResourceRequest>,
+  input: __S(608, __c76, 0) as any as S.Schema<UnbindCloudResourceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UnbindCloudResourceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2072,7 +2087,7 @@ export const updateAlias: API.OperationMethod<
   UpdateAliasError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<UpdateAliasRequest>,
+  input: __S(616, __c77, 0) as any as S.Schema<UpdateAliasRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateAliasResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2089,7 +2104,7 @@ export const updateDataKeyDescription: API.OperationMethod<
   UpdateDataKeyDescriptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<UpdateDataKeyDescriptionRequest>,
+  input: __S(624, __c78, 0) as any as S.Schema<UpdateDataKeyDescriptionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateDataKeyDescriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2106,7 +2121,7 @@ export const updateDataKeyName: API.OperationMethod<
   UpdateDataKeyNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<UpdateDataKeyNameRequest>,
+  input: __S(632, __c79, 0) as any as S.Schema<UpdateDataKeyNameRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateDataKeyNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2123,7 +2138,7 @@ export const updateKeyDescription: API.OperationMethod<
   UpdateKeyDescriptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<UpdateKeyDescriptionRequest>,
+  input: __S(640, __c80, 0) as any as S.Schema<UpdateKeyDescriptionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateKeyDescriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2140,8 +2155,8 @@ export const verifyByAsymmetricKey: API.OperationMethod<
   VerifyByAsymmetricKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<VerifyByAsymmetricKeyRequest>,
-  output: __S(560, __c70, 0) as any as S.Schema<VerifyByAsymmetricKeyResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<VerifyByAsymmetricKeyRequest>,
+  output: __S(552, __c69, 0) as any as S.Schema<VerifyByAsymmetricKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2220,9 +2235,22 @@ function __c5(j: number): any {
           EncryptionContext: S.optional(S.String),
           EncryptionPublicKey: S.optional(S.String),
           EncryptionAlgorithm: S.optional(S.String),
+          KemKdf: S.optional(S.String),
+          DekWrapAlgorithm: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "Decrypt" })),
       ).annotate({ identifier: "DecryptRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          KeyId: S.optional(S.String),
+          Plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          KemCiphertext: S.optional(S.String),
+          KemAlgorithm: S.optional(S.String),
+          DekWrapAlgorithm: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DecryptResponse" });
   }
 }
 function __c6(j: number): any {
@@ -2826,7 +2854,9 @@ function __c44(j: number): any {
           DataKeyName: S.optional(S.String),
           Description: S.optional(S.String),
           HsmClusterId: S.optional(S.String),
-          Tags: S.optional(__S(673, __c84, 1)),
+          Tags: S.optional(__S(665, __c83, 1)),
+          KemKdf: S.optional(S.String),
+          DekWrapAlgorithm: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "GenerateDataKey" })),
       ).annotate({ identifier: "GenerateDataKeyRequest" });
@@ -2839,6 +2869,9 @@ function __c44(j: number): any {
           DataKeyId: S.optional(S.String),
           TagCode: S.optional(S.Number),
           TagMsg: S.optional(S.String),
+          KemCiphertext: S.optional(S.String),
+          KemAlgorithm: S.optional(S.String),
+          DekWrapAlgorithm: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateDataKeyResponse" });
@@ -2853,11 +2886,7 @@ function __c45(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "GenerateRandom" })),
       ).annotate({ identifier: "GenerateRandomRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           Plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -2866,7 +2895,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GenerateRandomResponse" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2887,7 +2916,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CancelDataKeyDeletionResponse" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2908,7 +2937,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetDataKeyCiphertextBlobResponse" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2916,12 +2945,24 @@ function __c49(j: number): any {
           DataKeyId: S.String,
           EncryptionPublicKey: S.optional(S.String),
           EncryptionAlgorithm: S.optional(S.String),
+          KemKdf: S.optional(S.String),
+          DekWrapAlgorithm: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "GetDataKeyPlaintext" })),
       ).annotate({ identifier: "GetDataKeyPlaintextRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          KemCiphertext: S.optional(S.String),
+          KemAlgorithm: S.optional(S.String),
+          DekWrapAlgorithm: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetDataKeyPlaintextResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2942,7 +2983,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetKeyRotationStatusResponse" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2967,7 +3008,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetParametersForImportResponse" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2987,7 +3028,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetPublicKeyResponse" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3004,7 +3045,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetRegionsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3022,7 +3063,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "ExclusiveHSM" });
     case 2:
-      return S.Array(__S(433, __c54, 1));
+      return S.Array(__S(425, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3031,7 +3072,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "DestinationSyncConfig" });
     case 4:
-      return S.Array(__S(435, __c54, 3));
+      return S.Array(__S(427, __c53, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3040,7 +3081,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "RegionQps" });
     case 6:
-      return S.Array(__S(437, __c54, 5));
+      return S.Array(__S(429, __c53, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3055,16 +3096,16 @@ function __c54(j: number): any {
           SubscriptionInfo: S.optional(S.String),
           CmkUserCount: S.optional(S.Number),
           CmkLimit: S.optional(S.Number),
-          ExclusiveHSMList: S.optional(__S(434, __c54, 2)),
+          ExclusiveHSMList: S.optional(__S(426, __c53, 2)),
           IsAllowedDataKeyHosted: S.optional(S.Boolean),
           DataKeyLimit: S.optional(S.Number),
           FreeDataKeyLimit: S.optional(S.Number),
           DataKeyUsedCount: S.optional(S.Number),
-          SyncTaskList: S.optional(__S(436, __c54, 4)),
+          SyncTaskList: S.optional(__S(428, __c53, 4)),
           IsAllowedSync: S.optional(S.Boolean),
           QpsLimit: S.optional(S.Number),
           QpsTotalLimit: S.optional(S.Number),
-          RegionsQps: S.optional(__S(438, __c54, 6)),
+          RegionsQps: S.optional(__S(430, __c53, 6)),
           ResourceZone: S.optional(S.Number),
           ResourceRegion: S.optional(S.Number),
           MultiAccountLimit: S.optional(S.Number),
@@ -3075,7 +3116,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetServiceStatusResponse" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3086,7 +3127,7 @@ function __c55(j: number): any {
           Description: S.optional(S.String),
           KeyId: S.optional(S.String),
           HsmClusterId: S.optional(S.String),
-          Tags: S.optional(__S(673, __c84, 1)),
+          Tags: S.optional(__S(665, __c83, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "ImportDataKey" })),
       ).annotate({ identifier: "ImportDataKeyRequest" });
@@ -3102,7 +3143,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ImportDataKeyResponse" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3116,7 +3157,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ImportKeyMaterialRequest" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3132,19 +3173,19 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "AlgorithmInfo" });
     case 2:
-      return S.Array(__S(457, __c57, 1));
+      return S.Array(__S(449, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SymmetricAlgorithms: S.optional(__S(458, __c57, 2)),
-          AsymmetricAlgorithms: S.optional(__S(458, __c57, 2)),
-          AsymmetricSignVerifyAlgorithms: S.optional(__S(458, __c57, 2)),
+          SymmetricAlgorithms: S.optional(__S(450, __c56, 2)),
+          AsymmetricAlgorithms: S.optional(__S(450, __c56, 2)),
+          AsymmetricSignVerifyAlgorithms: S.optional(__S(450, __c56, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAlgorithmsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3156,7 +3197,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CancelKeyArchiveRequest" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3172,7 +3213,7 @@ function __c59(j: number): any {
           KeyId: S.optional(S.String),
           DataKeyLen: S.optional(S.Number),
           TagFilters: S.optional(__S(193, __c24, 1)),
-          MemberAccounts: S.optional(__S(480, __c60, 0)),
+          MemberAccounts: S.optional(__S(472, __c59, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "ListDataKeyDetail" })),
       ).annotate({ identifier: "ListDataKeyDetailRequest" });
@@ -3186,13 +3227,13 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ListDataKeyDetailResponse" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(16, __c2, 0));
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3211,18 +3252,18 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "DataKey" });
     case 2:
-      return S.Array(__S(489, __c61, 1));
+      return S.Array(__S(481, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataKeys: S.optional(__S(490, __c61, 2)),
+          DataKeys: S.optional(__S(482, __c60, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDataKeysResponse" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3237,7 +3278,7 @@ function __c62(j: number): any {
           KeyUsage: S.optional(S.String),
           TagFilters: S.optional(__S(193, __c24, 1)),
           HsmClusterId: S.optional(S.String),
-          MemberAccounts: S.optional(__S(480, __c60, 0)),
+          MemberAccounts: S.optional(__S(472, __c59, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "ListKeyDetail" })),
       ).annotate({ identifier: "ListKeyDetailRequest" });
@@ -3251,7 +3292,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ListKeyDetailResponse" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3270,18 +3311,18 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "Key" });
     case 2:
-      return S.Array(__S(505, __c63, 1));
+      return S.Array(__S(497, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Keys: S.optional(__S(506, __c63, 2)),
+          Keys: S.optional(__S(498, __c62, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListKeysResponse" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3299,7 +3340,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "OverwriteWhiteBoxDeviceFingerprintsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3322,7 +3363,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PostQuantumCryptoDecryptResponse" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3336,7 +3377,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "PostQuantumCryptoEncryptRequest" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3350,7 +3391,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "PostQuantumCryptoSignRequest" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3361,7 +3402,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "PostQuantumCryptoSignResponse" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3376,7 +3417,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "PostQuantumCryptoVerifyRequest" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3387,7 +3428,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "PostQuantumCryptoVerifyResponse" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3411,7 +3452,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ReEncryptResponse" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3430,7 +3471,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CancelKeyDeletionResponse" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3449,7 +3490,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "RotateKeyResponse" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3472,7 +3513,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ScheduleDataKeyDeletionResponse" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,7 +3534,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ScheduleKeyDeletionResponse" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3507,7 +3548,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "SignByAsymmetricKeyRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3520,7 +3561,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "UnbindCloudResourceRequest" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3533,7 +3574,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdateAliasRequest" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3548,7 +3589,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateDataKeyDescriptionRequest" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3561,7 +3602,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateDataKeyNameRequest" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3576,7 +3617,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "UpdateKeyDescriptionRequest" });
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3593,7 +3634,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "VerifyByAsymmetricKeyRequest" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3602,7 +3643,7 @@ function __c83(j: number): any {
           Description: S.optional(S.String),
           KeyUsage: S.optional(S.String),
           Type: S.optional(S.Number),
-          Tags: S.optional(__S(673, __c84, 1)),
+          Tags: S.optional(__S(665, __c83, 1)),
           HsmClusterId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "CreateKey" })),
@@ -3624,7 +3665,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateKeyResponse" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3634,10 +3675,10 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
-      return S.Array(__S(672, __c84, 0));
+      return S.Array(__S(664, __c83, 0));
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3651,9 +3692,9 @@ function __c85(j: number): any {
         S.Struct({
           InstanceChargeType: S.String,
           ProductVersion: S.optional(S.String),
-          InstanceChargePrepaid: S.optional(__S(680, __c85, 0)),
+          InstanceChargePrepaid: S.optional(__S(672, __c84, 0)),
           ClientToken: S.optional(S.String),
-          Tags: S.optional(__S(673, __c84, 1)),
+          Tags: S.optional(__S(665, __c83, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "CreateKmsInstance" })),
       ).annotate({ identifier: "CreateKmsInstanceRequest" });
@@ -3668,7 +3709,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateKmsInstanceResponse" });
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3676,7 +3717,7 @@ function __c86(j: number): any {
           Alias: S.String,
           Algorithm: S.String,
           Description: S.optional(S.String),
-          Tags: S.optional(__S(673, __c84, 1)),
+          Tags: S.optional(__S(665, __c83, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "kms", version: "2019-01-18", action: "CreateWhiteBoxKey" })),
       ).annotate({ identifier: "CreateWhiteBoxKeyRequest" });

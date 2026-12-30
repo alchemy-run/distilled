@@ -1,0 +1,121 @@
+{
+  "description": "The pay-per-request routes take no API key. Their security scheme `x402` is the `PAYMENT-SIGNATURE` header (\"x402 v2 pay-per-request, no account needed. An unpaid request is answered 402 with the offer ... in the base64 PAYMENT-REQUIRED header; retry with the signed payment in PAYMENT-SIGNATURE\", https://api.keenable.ai/openapi.json 0.1.94), which the converter does not read, so a caller could not pay. Smithy's empty `auth` trait sends them without the key, and `paymentSignature` carries the payment. Live on 2026-12-29, `POST /v1/x402/search` with no key and no payment answered 402 with the offer in `payment-required` (x-request-id 01a2bf9d-ee37-71b8-b04e-704368832485). Each call is sent once: after a 502 `payment_facilitator_error` the transfer may still go through, and the spec says to \"check the original transfer on the network named in the offer\" first; sending the same payment again would replace that answer with a 402. `paymentResponse` is the settlement receipt of a paid call, from the `PAYMENT-RESPONSE` header.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402Search/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402Search/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402SearchRequest/members/paymentSignature",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "PAYMENT-SIGNATURE",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The signed x402 v2 payment, base64-encoded. Leave it out to get the offer: the call fails with `PaymentRequired`, whose `headers[\"payment-required\"]` holds it. Sign one of its `accepts` and call again with the payment here."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402SearchPost/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402SearchPost/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402SearchPostRequest/members/paymentSignature",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "PAYMENT-SIGNATURE",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The signed x402 v2 payment, base64-encoded. Leave it out to get the offer: the call fails with `PaymentRequired`, whose `headers[\"payment-required\"]` holds it. Sign one of its `accepts` and call again with the payment here."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402Select/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402Select/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402SelectRequest/members/paymentSignature",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "PAYMENT-SIGNATURE",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The signed x402 v2 payment, base64-encoded. Leave it out to get the offer: the call fails with `PaymentRequired`, whose `headers[\"payment-required\"]` holds it. Sign one of its `accepts` and call again with the payment here."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402Fetch/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402Fetch/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#X402FetchRequest/members/paymentSignature",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "PAYMENT-SIGNATURE",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The signed x402 v2 payment, base64-encoded. Leave it out to get the offer: the call fails with `PaymentRequired`, whose `headers[\"payment-required\"]` holds it. Sign one of its `accepts` and call again with the payment here."
+        }
+      }
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.keenable.api#X402SearchResponse/members/pAYMENTRESPONSE",
+      "path": "/shapes/com.keenable.api#X402SearchResponse/members/paymentResponse"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.keenable.api#X402SearchPostResponse/members/pAYMENTRESPONSE",
+      "path": "/shapes/com.keenable.api#X402SearchPostResponse/members/paymentResponse"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.keenable.api#X402SelectResponse/members/pAYMENTRESPONSE",
+      "path": "/shapes/com.keenable.api#X402SelectResponse/members/paymentResponse"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.keenable.api#FetchResponse/members/pAYMENTRESPONSE",
+      "path": "/shapes/com.keenable.api#FetchResponse/members/paymentResponse"
+    }
+  ]
+}

@@ -37,13 +37,13 @@ export interface SpindleTokenMetricsLogRequest {
   modelId?: string | undefined;
   /** Stable UUID of the tenant, owner and sequence. */
   operationId?: string | undefined;
-  completedAtMs?: string | undefined;
+  completedAtMs?: bigint | undefined;
   kind?: SpindleTokenMetricsLogRequestKind | undefined;
-  trainingTokens?: string | undefined;
-  promptTokens?: string | undefined;
-  completionTokens?: string | undefined;
+  trainingTokens?: bigint | undefined;
+  promptTokens?: bigint | undefined;
+  completionTokens?: bigint | undefined;
   /** Portion of prompt_tokens served from cache. */
-  cachedPromptTokens?: string | undefined;
+  cachedPromptTokens?: bigint | undefined;
 }
 export interface SpindleTokenMetricsLogResponse {}
 export interface SpindleTokenMetricsLogRequest2 {
@@ -53,13 +53,13 @@ export interface SpindleTokenMetricsLogRequest2 {
   modelId?: string | undefined;
   /** Stable UUID of the tenant, owner and sequence. */
   operationId?: string | undefined;
-  completedAtMs?: string | undefined;
+  completedAtMs?: bigint | undefined;
   kind?: SpindleTokenMetricsLogRequestKind | undefined;
-  trainingTokens?: string | undefined;
-  promptTokens?: string | undefined;
-  completionTokens?: string | undefined;
+  trainingTokens?: bigint | undefined;
+  promptTokens?: bigint | undefined;
+  completionTokens?: bigint | undefined;
   /** Portion of prompt_tokens served from cache. */
-  cachedPromptTokens?: string | undefined;
+  cachedPromptTokens?: bigint | undefined;
 }
 export type SpindleTokenMetricsLogRequest2List = Array<SpindleTokenMetricsLogRequest2>;
 export interface SpindleTokenMetricsLogBatchRequest {
@@ -111,12 +111,12 @@ function __c0(j: number): any {
           environmentId: S.optional(S.String),
           modelId: S.optional(S.String),
           operationId: S.optional(S.String),
-          completedAtMs: S.optional(S.String),
+          completedAtMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          trainingTokens: S.optional(S.String),
-          promptTokens: S.optional(S.String),
-          completionTokens: S.optional(S.String),
-          cachedPromptTokens: S.optional(S.String),
+          trainingTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
+          promptTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
+          completionTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cachedPromptTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -144,12 +144,12 @@ function __c2(j: number): any {
           environmentId: S.optional(S.String),
           modelId: S.optional(S.String),
           operationId: S.optional(S.String),
-          completedAtMs: S.optional(S.String),
+          completedAtMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          trainingTokens: S.optional(S.String),
-          promptTokens: S.optional(S.String),
-          completionTokens: S.optional(S.String),
-          cachedPromptTokens: S.optional(S.String),
+          trainingTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
+          promptTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
+          completionTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cachedPromptTokens: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SpindleTokenMetricsLogRequest2" });
     case 1:

@@ -29,13 +29,14 @@ export type CreateTokenExchangeRequestAudience =
   | "gitlab-artifact-registry"
   | "gitlab-autoflow"
   | "gitlab-repositories"
-  | "gitlab-gitregister";
+  | "gitlab-gitregister"
+  | "gitlab-bench-dev";
 export interface CreateTokenExchangeRequest {
   /** Target service audience. Required unless a CI/CD ID token names it in its target_audience claim. When both are sent, they must match. */
   audience?: CreateTokenExchangeRequestAudience | (string & {}) | null | undefined;
   /** Requested token lifetime in seconds. The granted lifetime may be shorter than requested depending on the authentication method used to call this endpoint or the audience. For an audience bound to a resource, it never outlasts the token used to request it. */
   expires_in?: number | null | undefined;
-  /** ID of the organization to mint the token for. Required for Artifact Central when the caller belongs to more than one. */
+  /** ID of the organization to mint the token for. Required for Artifact Central when the caller belongs to more than one, except from a CI/CD job, which uses its project's organization. Outside a CI/CD job, the X-GitLab-Organization-ID header can also pick one of the caller's Artifact Central organizations. */
   organization_id?: number | null | undefined;
   /** Global ID of the resource the token grants access to, such as gid://gitlab/Project/1. For gitlab-gitregister, the full path of the project, such as group/project, also works. Required for gitlab-repositories and gitlab-gitregister, ignored for other audiences. */
   resource?: string | null | undefined;

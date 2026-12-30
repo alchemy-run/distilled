@@ -58,9 +58,9 @@ export interface CreateProjectEnvironmentRequest {
     | null
     | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -116,9 +116,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -509,7 +509,7 @@ export interface GetProjectEnvironmentsRequest {
   per_page?: number | undefined;
   /** Return the environment with this name. Mutually exclusive with `search`. */
   name?: string | undefined;
-  /** Return list of environments matching the search criteria. Must be at least 3 characters. Mutually exclusive with `name`. */
+  /** Return environments with a name that starts with this value. The match is case-insensitive. For environments in a folder, also match the name without the folder prefix. Characters such as `%`, `_`, and `*` match only themselves. Must be at least 3 characters. Cannot be used with `name`. Mutually exclusive with `name`. */
   search?: string | undefined;
   /** Filter environments by state. If omitted, returns all environments. */
   states?: GetProjectEnvironmentsRequestStates | (string & {}) | undefined;

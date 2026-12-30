@@ -1,0 +1,13 @@
+{
+  "description": "`forwardToken` and `rewindToken` are log page cursors that a caller sends back as the `next` query parameter (\"Workflow log cursor\"), not secrets.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/io.seqera.studios#LogPage/members/forwardToken/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/io.seqera.studios#LogPage/members/rewindToken/traits/smithy.api#sensitive"
+    }
+  ]
+}

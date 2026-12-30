@@ -359,25 +359,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export interface AddAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest extends AddAttestationRuleRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -385,6 +385,7 @@ export interface AddAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespa
   /** Required. The resource name of the managed identity or namespace resource to add an attestation rule to. */
   resource: string;
 }
+export type WorkforcePoolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Configuration for a service. */
 export interface ServiceConfig {
   /** Optional. Domain name of the service. Example: console.cloud.google */
@@ -393,88 +394,82 @@ export interface ServiceConfig {
 export type ServiceConfigList = Array<ServiceConfig>;
 /** Access related restrictions on the workforce pool. */
 export interface AccessRestrictions {
-  /** Optional. Disable programmatic sign-in by disabling token issue via the Security Token API endpoint. See [Security Token Service API] (https://cloud.google.com/iam/docs/reference/sts/rest). */
-  disableProgrammaticSignin?: boolean | undefined;
   /** Optional. Immutable. Services allowed for web sign-in with the workforce pool. If not set by default there are no restrictions. */
   allowedServices?: ServiceConfigList | undefined;
+  /** Optional. Disable programmatic sign-in by disabling token issue via the Security Token API endpoint. See [Security Token Service API] (https://cloud.google.com/iam/docs/reference/sts/rest). */
+  disableProgrammaticSignin?: boolean | undefined;
 }
-export type WorkforcePoolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents a collection of external workforces. Provides namespaces for federated users that can be referenced in IAM policies. */
 export interface WorkforcePool {
-  /** Optional. Configure access restrictions on the workforce pool users. This is an optional field. If specified web sign-in can be restricted to given set of services or programmatic sign-in can be disabled for pool users. */
-  accessRestrictions?: AccessRestrictions | undefined;
-  /** Optional. Disables the workforce pool. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
-  disabled?: boolean | undefined;
-  /** Immutable. The resource name of the parent. Format: `organizations/{org-id}`. */
-  parent?: string | undefined;
-  /** Optional. Duration that the Google Cloud access tokens, console sign-in sessions, and `gcloud` sign-in sessions from this pool are valid. Must be greater than 15 minutes (900s) and less than 12 hours (43200s). If `session_duration` is not configured, minted credentials have a default duration of one hour (3600s). For SAML providers, the lifetime of the token is the minimum of the `session_duration` and the `SessionNotOnOrAfter` claim in the SAML assertion. */
-  sessionDuration?: string | undefined;
-  /** Optional. A description of the pool. Cannot exceed 256 characters. */
-  description?: string | undefined;
-  /** Output only. Time after which the workforce pool will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** Output only. The state of the pool. */
-  state?: WorkforcePoolStateEnum | (string & {}) | undefined;
-  /** Optional. A display name for the pool. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
   /** Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
   name?: string | undefined;
+  /** Optional. Disables the workforce pool. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
+  disabled?: boolean | undefined;
+  /** Optional. Duration that the Google Cloud access tokens, console sign-in sessions, and `gcloud` sign-in sessions from this pool are valid. Must be greater than 15 minutes (900s) and less than 12 hours (43200s). If `session_duration` is not configured, minted credentials have a default duration of one hour (3600s). For SAML providers, the lifetime of the token is the minimum of the `session_duration` and the `SessionNotOnOrAfter` claim in the SAML assertion. */
+  sessionDuration?: string | undefined;
+  /** Output only. Time after which the workforce pool will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** Optional. A description of the pool. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Optional. A display name for the pool. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
+  /** Output only. The state of the pool. */
+  state?: WorkforcePoolStateEnum | (string & {}) | undefined;
+  /** Optional. Configure access restrictions on the workforce pool users. This is an optional field. If specified web sign-in can be restricted to given set of services or programmatic sign-in can be disabled for pool users. */
+  accessRestrictions?: AccessRestrictions | undefined;
+  /** Immutable. The resource name of the parent. Format: `organizations/{org-id}`. */
+  parent?: string | undefined;
 }
 export interface CreateLocationsWorkforcePoolsRequest extends WorkforcePool {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
-  workforcePoolId?: string | undefined;
   /** Optional. The location of the pool to create. Format: `locations/{location}`. */
   location: string;
+  /** Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
+  workforcePoolId?: string | undefined;
 }
-export type WorkforcePoolInstalledAppStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents the metadata for an installed app. */
 export interface AppMetadata {
   /** Required. Immutable. The OAuth client ID of the app to be installed. */
   clientId?: string | undefined;
 }
+export type WorkforcePoolInstalledAppStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents a workforce pool installed app. Used to indicate that a workforce pool administrator has completed the installation process, thereby giving consent for the installed app, that is, OAuth Client, to access workforce pool users' information and resources. */
 export interface WorkforcePoolInstalledApp {
-  /** Optional. A display name of the workforce pool installed app Cannot exceed 32 characters. */
-  displayName?: string | undefined;
+  /** Output only. Time after which the workforce pool installed app will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** All scopes supported by Workforce Identity Federation are granted for the installed application. */
+  allScopesGranted?: boolean | undefined;
   /** Identifier. The resource name of the workforce pool installed app. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
   name?: string | undefined;
-  /** Output only. The state of the workforce pool installed app. */
-  state?: WorkforcePoolInstalledAppStateEnum | (string & {}) | undefined;
+  /** Optional. A display name of the workforce pool installed app Cannot exceed 32 characters. */
+  displayName?: string | undefined;
   /** Optional. A description of the workforce pool installed app. Cannot exceed 256 characters. */
   description?: string | undefined;
   /** Immutable. Metadata for the app. */
   appMetadata?: AppMetadata | undefined;
-  /** All scopes supported by Workforce Identity Federation are granted for the installed application. */
-  allScopesGranted?: boolean | undefined;
-  /** Output only. Time after which the workforce pool installed app will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
+  /** Output only. The state of the workforce pool installed app. */
+  state?: WorkforcePoolInstalledAppStateEnum | (string & {}) | undefined;
 }
 export interface CreateLocationsWorkforcePoolsInstalledAppsRequest extends WorkforcePoolInstalledApp {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The pool to create this workforce pool installed app in. Format: `locations/{location}/workforcePools/{workforce_pool}` */
-  parent: string;
   /** Required. The ID to use for the workforce pool installed app, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   workforcePoolInstalledAppId?: string | undefined;
+  /** Required. The pool to create this workforce pool installed app in. Format: `locations/{location}/workforcePools/{workforce_pool}` */
+  parent: string;
 }
-export type WorkforcePoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
-/** Represents a SAML identity provider. */
-export interface GoogleIamAdminV1WorkforcePoolProviderSaml {
-  /** Required. SAML Identity provider configuration metadata xml doc. The xml document should comply with [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf). The max size of the acceptable xml document will be bounded to 128k characters. The metadata xml document should satisfy the following constraints: 1) Must contain an Identity Provider Entity ID. 2) Must contain at least one non-expired signing key certificate. 3) For each signing key: a) Valid from should be no more than 7 days from now. b) Valid to should be no more than 25 years in the future. 4) Up to 3 IdP signing keys are allowed in the metadata xml. When updating the provider's metadata xml, at least one non-expired signing key must overlap with the existing metadata. This requirement is skipped if there are no non-expired signing keys present in the existing metadata. */
-  idpMetadataXml?: string | undefined;
+export type StringMap = { [key: string]: string | undefined };
+/** Represents the parameters to control which claims are fetched from an IdP. */
+export interface GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters {
+  /** Optional. The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language] (https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter] (https://learn.microsoft.com/en-us/graph/search-query-parameter). Additionally, Workforce Identity Federation automatically adds the following [`$filter` query parameters] (https://learn.microsoft.com/en-us/graph/filter-query-parameter), based on the value of `attributes_type`. Values passed to `filter` are converted to `$search` query parameters. Additional `$filter` query parameters cannot be added using this field. * `AZURE_AD_GROUPS_MAIL`: `mailEnabled` and `securityEnabled` filters are applied. * `AZURE_AD_GROUPS_ID`: `securityEnabled` filter is applied. */
+  filter?: string | undefined;
 }
 export type GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientAttributesTypeEnum =
   | "ATTRIBUTES_TYPE_UNSPECIFIED"
   | "AZURE_AD_GROUPS_MAIL"
   | "AZURE_AD_GROUPS_ID"
   | "AZURE_AD_GROUPS_DISPLAY_NAME";
-/** Represents the parameters to control which claims are fetched from an IdP. */
-export interface GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters {
-  /** Optional. The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language] (https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter] (https://learn.microsoft.com/en-us/graph/search-query-parameter). Additionally, Workforce Identity Federation automatically adds the following [`$filter` query parameters] (https://learn.microsoft.com/en-us/graph/filter-query-parameter), based on the value of `attributes_type`. Values passed to `filter` are converted to `$search` query parameters. Additional `$filter` query parameters cannot be added using this field. * `AZURE_AD_GROUPS_MAIL`: `mailEnabled` and `securityEnabled` filters are applied. * `AZURE_AD_GROUPS_ID`: `securityEnabled` filter is applied. */
-  filter?: string | undefined;
-}
 /** Representation of the value of the client secret. */
 export interface GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue {
   /** Output only. A thumbprint to represent the current client secret value. */
@@ -489,37 +484,22 @@ export interface GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret {
 }
 /** Represents the OAuth 2.0 client credential configuration for retrieving additional user attributes that are not present in the initial authentication credentials from the identity provider, for example, groups. See https://datatracker.ietf.org/doc/html/rfc6749#section-4.4 for more details on client credentials grant flow. */
 export interface GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client {
+  /** Optional. Represents the parameters to control which claims are fetched from an IdP. */
+  queryParameters?:
+    | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters
+    | undefined;
+  /** Required. The OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. */
+  issuerUri?: string | undefined;
   /** Required. Represents the IdP and type of claims that should be fetched. */
   attributesType?:
     | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientAttributesTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Represents the parameters to control which claims are fetched from an IdP. */
-  queryParameters?:
-    | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters
-    | undefined;
   /** Required. The OAuth 2.0 client secret for retrieving extra attributes from the identity provider. Required to get the Access Token using client credentials grant flow. */
   clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
   /** Required. The OAuth 2.0 client ID for retrieving extra attributes from the identity provider. Required to get the Access Token using client credentials grant flow. */
   clientId?: string | undefined;
-  /** Required. The OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. */
-  issuerUri?: string | undefined;
 }
-export type WorkforcePoolProviderScimUsageEnum =
-  | "SCIM_USAGE_UNSPECIFIED"
-  | "ENABLED_FOR_GROUPS"
-  | "ENABLED_FOR_USERS_GROUPS";
-export type WorkforcePoolProviderVendorTypeEnum =
-  | "VENDOR_TYPE_UNSPECIFIED"
-  | "ENTRA_ID"
-  | "OKTA"
-  | "PING_FEDERATE"
-  | "ADFS"
-  | "KEYCLOAK"
-  | "FORGE_ROCK"
-  | "JUMP_CLOUD"
-  | "ONE_LOGIN"
-  | "GENERIC";
 export type StringList = Array<string>;
 export type GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigResponseTypeEnum =
   | "RESPONSE_TYPE_UNSPECIFIED"
@@ -546,88 +526,108 @@ export interface GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig {
 }
 /** Represents an OpenID Connect 1.0 identity provider. */
 export interface GoogleIamAdminV1WorkforcePoolProviderOidc {
+  /** Optional. The optional client secret. Required to enable Authorization Code flow for web sign-in. */
+  clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
+  /** Required. The OIDC issuer URI. Must be a valid URI using the `https` scheme. */
+  issuerUri?: string | undefined;
   /** Required. Configuration for web single sign-on for the OIDC provider. Here, web sign-in refers to console sign-in and gcloud sign-in through the browser. */
   webSsoConfig?: GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig | undefined;
   /** Required. The client ID. Must match the audience claim of the JWT issued by the identity provider. */
   clientId?: string | undefined;
-  /** Optional. The optional client secret. Required to enable Authorization Code flow for web sign-in. */
-  clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
   /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document that is fetched from the well-known path of the `issuer_uri`, will be used. RSA and EC asymmetric keys are supported. The JWK must use the following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
   jwksJson?: string | undefined;
-  /** Required. The OIDC issuer URI. Must be a valid URI using the `https` scheme. */
-  issuerUri?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+export type WorkforcePoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
+export type WorkforcePoolProviderVendorTypeEnum =
+  | "VENDOR_TYPE_UNSPECIFIED"
+  | "ENTRA_ID"
+  | "OKTA"
+  | "PING_FEDERATE"
+  | "ADFS"
+  | "KEYCLOAK"
+  | "FORGE_ROCK"
+  | "JUMP_CLOUD"
+  | "ONE_LOGIN"
+  | "GENERIC";
+/** Represents a SAML identity provider. */
+export interface GoogleIamAdminV1WorkforcePoolProviderSaml {
+  /** Required. SAML Identity provider configuration metadata xml doc. The xml document should comply with [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf). The max size of the acceptable xml document will be bounded to 128k characters. The metadata xml document should satisfy the following constraints: 1) Must contain an Identity Provider Entity ID. 2) Must contain at least one non-expired signing key certificate. 3) For each signing key: a) Valid from should be no more than 7 days from now. b) Valid to should be no more than 25 years in the future. 4) Up to 3 IdP signing keys are allowed in the metadata xml. When updating the provider's metadata xml, at least one non-expired signing key must overlap with the existing metadata. This requirement is skipped if there are no non-expired signing keys present in the existing metadata. */
+  idpMetadataXml?: string | undefined;
+}
+export type WorkforcePoolProviderScimUsageEnum =
+  | "SCIM_USAGE_UNSPECIFIED"
+  | "ENABLED_FOR_GROUPS"
+  | "ENABLED_FOR_USERS_GROUPS";
 /** A configuration for an external identity provider. */
 export interface WorkforcePoolProvider {
+  /** Optional. Disables the workforce pool provider. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. */
+  disabled?: boolean | undefined;
+  /** Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. * `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._{0,31}$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where {custom_attribute} is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
+  attributeMapping?: StringMap | undefined;
   /** Output only. Time after which the workforce identity pool provider will be permanently purged and cannot be recovered. */
   expireTime?: string | undefined;
-  /** Output only. The state of the provider. */
-  state?: WorkforcePoolProviderStateEnum | (string & {}) | undefined;
-  /** Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s). */
-  attributeSyncInterval?: string | undefined;
-  /** A SAML identity provider configuration. */
-  saml?: GoogleIamAdminV1WorkforcePoolProviderSaml | undefined;
-  /** Optional. Defines the configuration for the OAuth 2.0 client that is used to get the additional user attributes in a separate backchannel call to the identity provider. This should be used when users can't get the required claims in authentication credentials. Currently, the OAuth 2.0 protocol is the only supported authorization method for this backchannel call. */
-  extraAttributesOauth2Client?:
-    | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client
-    | undefined;
+  /** Optional. A description of the provider. Cannot exceed 256 characters. */
+  description?: string | undefined;
   /** Optional. The configuration for OAuth 2.0 client used to get the extended group memberships for user identities. Only the `AZURE_AD_GROUPS_ID` attribute type is supported. Extended groups supports a subset of Google Cloud services. When the user accesses these services, extended group memberships override the mapped `google.groups` attribute. Extended group memberships cannot be used in attribute mapping or attribute condition expressions. To keep extended group memberships up to date, extended groups are retrieved when the user signs in and at regular intervals during the user's active session. Each user identity in the workforce identity pool must map to a unique Microsoft Entra ID user. */
   extendedAttributesOauth2Client?:
     | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client
     | undefined;
-  /** Optional. Disables the workforce pool provider. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. */
-  disabled?: boolean | undefined;
-  /** Optional. A [Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. `google.profile_photo`, `google.display_name` and `google.posix_username` are not supported. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credentials will be accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ``` */
-  attributeCondition?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. */
-  scimUsage?: WorkforcePoolProviderScimUsageEnum | (string & {}) | undefined;
-  /** Optional. The vendor type of the third-party identity provider. */
-  vendorType?: WorkforcePoolProviderVendorTypeEnum | (string & {}) | undefined;
-  /** Optional. A display name for the provider. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
-  /** Optional. If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false. */
-  detailedAuditLogging?: boolean | undefined;
   /** An OpenID Connect 1.0 identity provider configuration. */
   oidc?: GoogleIamAdminV1WorkforcePoolProviderOidc | undefined;
+  /** Output only. The state of the provider. */
+  state?: WorkforcePoolProviderStateEnum | (string & {}) | undefined;
+  /** Optional. If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false. */
+  detailedAuditLogging?: boolean | undefined;
+  /** Optional. A [Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. `google.profile_photo`, `google.display_name` and `google.posix_username` are not supported. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credentials will be accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ``` */
+  attributeCondition?: string | undefined;
   /** Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
   name?: string | undefined;
-  /** Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. * `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._{0,31}$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where {custom_attribute} is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
-  attributeMapping?: StringMap | undefined;
-  /** Optional. A description of the provider. Cannot exceed 256 characters. */
-  description?: string | undefined;
+  /** Optional. The vendor type of the third-party identity provider. */
+  vendorType?: WorkforcePoolProviderVendorTypeEnum | (string & {}) | undefined;
+  /** Optional. Defines the configuration for the OAuth 2.0 client that is used to get the additional user attributes in a separate backchannel call to the identity provider. This should be used when users can't get the required claims in authentication credentials. Currently, the OAuth 2.0 protocol is the only supported authorization method for this backchannel call. */
+  extraAttributesOauth2Client?:
+    | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client
+    | undefined;
+  /** Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s). */
+  attributeSyncInterval?: string | undefined;
+  /** Optional. A display name for the provider. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
+  /** A SAML identity provider configuration. */
+  saml?: GoogleIamAdminV1WorkforcePoolProviderSaml | undefined;
+  /** Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. */
+  scimUsage?: WorkforcePoolProviderScimUsageEnum | (string & {}) | undefined;
 }
 export interface CreateLocationsWorkforcePoolsProvidersRequest extends WorkforcePoolProvider {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
-  parent: string;
   /** Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   workforcePoolProviderId?: string | undefined;
+  /** Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
+  parent: string;
 }
 export type WorkforcePoolProviderKeyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
-export type KeyDataKeySpecEnum = "KEY_SPEC_UNSPECIFIED" | "RSA_2048" | "RSA_3072" | "RSA_4096";
 export type KeyDataFormatEnum = "KEY_FORMAT_UNSPECIFIED" | "RSA_X509_PEM";
+export type KeyDataKeySpecEnum = "KEY_SPEC_UNSPECIFIED" | "RSA_2048" | "RSA_3072" | "RSA_4096";
 /** Represents a public key data along with its format. */
 export interface KeyData {
-  /** Output only. Latest timestamp when this key is valid. Attempts to use this key after this time will fail. Only present if the key data represents a X.509 certificate. */
-  notAfterTime?: string | undefined;
+  /** Output only. The key data. The format of the key is represented by the format field. */
+  key?: string | undefined;
+  /** Output only. The format of the key. */
+  format?: KeyDataFormatEnum | (string & {}) | undefined;
   /** Output only. Earliest timestamp when this key is valid. Attempts to use this key before this time will fail. Only present if the key data represents a X.509 certificate. */
   notBeforeTime?: string | undefined;
   /** Required. The specifications for the key. */
   keySpec?: KeyDataKeySpecEnum | (string & {}) | undefined;
-  /** Output only. The format of the key. */
-  format?: KeyDataFormatEnum | (string & {}) | undefined;
-  /** Output only. The key data. The format of the key is represented by the format field. */
-  key?: string | undefined;
+  /** Output only. Latest timestamp when this key is valid. Attempts to use this key after this time will fail. Only present if the key data represents a X.509 certificate. */
+  notAfterTime?: string | undefined;
 }
 export type WorkforcePoolProviderKeyUseEnum = "KEY_USE_UNSPECIFIED" | "ENCRYPTION";
 /** Represents a public key configuration for a Workforce Pool Provider. The key can be configured in your identity provider to encrypt SAML assertions. Google holds the corresponding private key, which it uses to decrypt encrypted tokens. */
 export interface WorkforcePoolProviderKey {
-  /** Output only. The state of the key. */
-  state?: WorkforcePoolProviderKeyStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the key. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}/keys/{key_id}` */
   name?: string | undefined;
+  /** Output only. The state of the key. */
+  state?: WorkforcePoolProviderKeyStateEnum | (string & {}) | undefined;
   /** Output only. The time after which the key will be permanently deleted and cannot be recovered. Note that the key may get purged before this time if the total limit of keys per provider is exceeded. */
   expireTime?: string | undefined;
   /** Immutable. Public half of the asymmetric key. */
@@ -638,83 +638,83 @@ export interface WorkforcePoolProviderKey {
 export interface CreateLocationsWorkforcePoolsProvidersKeysRequest extends WorkforcePoolProviderKey {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The provider to create this key in. */
-  parent: string;
   /** Required. The ID to use for the key, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. */
   workforcePoolProviderKeyId?: string | undefined;
+  /** Required. The provider to create this key in. */
+  parent: string;
 }
 export type WorkforcePoolProviderScimTenantStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Gemini Enterprise and Looker only. Represents a SCIM tenant. Used for provisioning and managing identity data (such as Users and Groups) in cross-domain environments. */
 export interface WorkforcePoolProviderScimTenant {
-  /** Output only. Gemini Enterprise and Looker only. The state of the tenant. */
-  state?: WorkforcePoolProviderScimTenantStateEnum | (string & {}) | undefined;
-  /** Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` { "google.subject": "user.externalId", "google.group": "group.externalId" } ``` */
-  claimMapping?: StringMap | undefined;
   /** Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters. */
   displayName?: string | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` */
   name?: string | undefined;
+  /** Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Output only. Gemini Enterprise and Looker only. The state of the tenant. */
+  state?: WorkforcePoolProviderScimTenantStateEnum | (string & {}) | undefined;
   /** Output only. Service Agent created by SCIM Tenant API. SCIM tokens created under this tenant will be attached to this service agent. */
   serviceAgent?: string | undefined;
+  /** Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` { "google.subject": "user.externalId", "google.group": "group.externalId" } ``` */
+  claimMapping?: StringMap | undefined;
   /** Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/{version}/{tenant_id}/ */
   baseUri?: string | undefined;
   /** Output only. Gemini Enterprise and Looker only. The timestamp that represents the time when the SCIM tenant is purged. */
   purgeTime?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters. */
-  description?: string | undefined;
 }
 export interface CreateLocationsWorkforcePoolsProvidersScimTenantsRequest extends WorkforcePoolProviderScimTenant {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Gemini Enterprise and Looker only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' */
-  parent: string;
   /** Required. Gemini Enterprise and Looker only. The ID to use for the SCIM tenant, which becomes the final component of the resource name. This value should be 4-32 characters, containing the characters `[a-z0-9-]`. */
   workforcePoolProviderScimTenantId?: string | undefined;
+  /** Required. Gemini Enterprise and Looker only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' */
+  parent: string;
 }
 export type WorkforcePoolProviderScimTokenStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Gemini Enterprise and Looker only. Represents a token for the WorkforcePoolProviderScimTenant. Used for authenticating SCIM provisioning requests. */
 export interface WorkforcePoolProviderScimToken {
-  /** Output only. Gemini Enterprise and Looker only. The state of the token. */
-  state?: WorkforcePoolProviderScimTokenStateEnum | (string & {}) | undefined;
   /** Output only. Gemini Enterprise and Looker only. The token string. Provide this to the IdP for authentication. Will be set only during creation. */
   securityToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Gemini Enterprise and Looker only. The display name of the SCIM token. Cannot exceed 32 characters. */
   displayName?: string | undefined;
+  /** Output only. Gemini Enterprise and Looker only. The state of the token. */
+  state?: WorkforcePoolProviderScimTokenStateEnum | (string & {}) | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` */
   name?: string | undefined;
 }
 export interface CreateLocationsWorkforcePoolsProvidersScimTenantsTokensRequest extends WorkforcePoolProviderScimToken {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Gemini Enterprise and Looker only. The parent tenant to create SCIM token. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' */
-  parent: string;
   /** Required. Gemini Enterprise and Looker only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: `([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))` */
   workforcePoolProviderScimTokenId?: string | undefined;
+  /** Required. Gemini Enterprise and Looker only. The parent tenant to create SCIM token. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' */
+  parent: string;
 }
 export type RoleStageEnum = "ALPHA" | "BETA" | "GA" | "DEPRECATED" | "DISABLED" | "EAP";
 /** A role in the Identity and Access Management API. */
 export interface Role {
-  /** Optional. A human-readable description for the role. */
-  description?: string | undefined;
-  /** The names of the permissions this role grants when bound in an IAM policy. */
-  includedPermissions?: StringList | undefined;
-  /** The name of the role. When `Role` is used in `CreateRole`, the role name must not be set. When `Role` is used in output and other input such as `UpdateRole`, the role name is the complete path. For example, `roles/logging.viewer` for predefined roles, `organizations/{ORGANIZATION_ID}/roles/myRole` for organization-level custom roles, and `projects/{PROJECT_ID}/roles/myRole` for project-level custom roles. */
-  name?: string | undefined;
-  /** Optional. A human-readable title for the role. Typically this is limited to 100 UTF-8 bytes. */
-  title?: string | undefined;
   /** The current launch stage of the role. If the `ALPHA` launch stage has been selected for a role, the `stage` field will not be included in the returned definition for the role. */
   stage?: RoleStageEnum | (string & {}) | undefined;
-  /** The current deleted state of the role. This field is read only. It will be ignored in calls to CreateRole and UpdateRole. */
-  deleted?: boolean | undefined;
+  /** Optional. A human-readable title for the role. Typically this is limited to 100 UTF-8 bytes. */
+  title?: string | undefined;
   /** Used to perform a consistent read-modify-write. */
   etag?: string | undefined;
+  /** The current deleted state of the role. This field is read only. It will be ignored in calls to CreateRole and UpdateRole. */
+  deleted?: boolean | undefined;
+  /** The names of the permissions this role grants when bound in an IAM policy. */
+  includedPermissions?: StringList | undefined;
+  /** Optional. A human-readable description for the role. */
+  description?: string | undefined;
+  /** The name of the role. When `Role` is used in `CreateRole`, the role name must not be set. When `Role` is used in output and other input such as `UpdateRole`, the role name is the complete path. For example, `roles/logging.viewer` for predefined roles, `organizations/{ORGANIZATION_ID}/roles/myRole` for organization-level custom roles, and `projects/{PROJECT_ID}/roles/myRole` for project-level custom roles. */
+  name?: string | undefined;
 }
 /** The request to create a new role. */
 export interface CreateRoleRequest {
-  /** The role ID to use for this role. A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters. */
-  roleId?: string | undefined;
   /** The Role resource to create. */
   role?: Role | undefined;
+  /** The role ID to use for this role. A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters. */
+  roleId?: string | undefined;
 }
 export interface CreateOrganizationsRolesRequest extends CreateRoleRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -722,11 +722,6 @@ export interface CreateOrganizationsRolesRequest extends CreateRoleRequest {
   /** The `parent` parameter's value depends on the target resource for the request, namely [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [projects.roles.create](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create): `projects/{PROJECT_ID}`. This method creates project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.create](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/create): `organizations/{ORGANIZATION_ID}`. This method creates organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
   parent: string;
 }
-export type OauthClientClientTypeEnum =
-  | "CLIENT_TYPE_UNSPECIFIED"
-  | "PUBLIC_CLIENT"
-  | "CONFIDENTIAL_CLIENT";
-export type OauthClientStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type OauthClientAllowedGrantTypesItemEnum =
   | "GRANT_TYPE_UNSPECIFIED"
   | "AUTHORIZATION_CODE_GRANT"
@@ -734,79 +729,103 @@ export type OauthClientAllowedGrantTypesItemEnum =
 export type OauthClientAllowedGrantTypesItemEnumList = Array<
   OauthClientAllowedGrantTypesItemEnum | (string & {})
 >;
+export type OauthClientStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
+export type OauthClientClientTypeEnum =
+  | "CLIENT_TYPE_UNSPECIFIED"
+  | "PUBLIC_CLIENT"
+  | "CONFIDENTIAL_CLIENT";
 /** Represents an OauthClient. Used to access Google Cloud resources on behalf of a Workforce Identity Federation user by using OAuth 2.0 Protocol to obtain an access token from Google Cloud. */
 export interface OauthClient {
-  /** Immutable. The type of OauthClient. Either public or private. For private clients, the client secret can be managed using the dedicated OauthClientCredential resource. */
-  clientType?: OauthClientClientTypeEnum | (string & {}) | undefined;
-  /** Output only. The state of the OauthClient. */
-  state?: OauthClientStateEnum | (string & {}) | undefined;
-  /** Required. The list of scopes that the OauthClient is allowed to request during OAuth flows. The following scopes are supported: * `https://www.googleapis.com/auth/cloud-platform`: See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account. */
-  allowedScopes?: StringList | undefined;
-  /** Required. The list of redirect uris that is allowed to redirect back when authorization process is completed. */
-  allowedRedirectUris?: StringList | undefined;
   /** Output only. The system-generated OauthClient id. */
   clientId?: string | undefined;
-  /** Output only. Time after which the OauthClient will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** Optional. A user-specified description of the OauthClient. Cannot exceed 256 characters. */
-  description?: string | undefined;
   /** Optional. The list of OAuth grant types is allowed for the OauthClient. */
   allowedGrantTypes?: OauthClientAllowedGrantTypesItemEnumList | undefined;
-  /** Optional. A user-specified display name of the OauthClient. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
-  /** Optional. Whether the OauthClient is disabled. You cannot use a disabled OAuth client. */
-  disabled?: boolean | undefined;
   /** Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. */
   name?: string | undefined;
+  /** Output only. The state of the OauthClient. */
+  state?: OauthClientStateEnum | (string & {}) | undefined;
+  /** Optional. A user-specified display name of the OauthClient. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
+  /** Optional. A user-specified description of the OauthClient. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Required. The list of redirect uris that is allowed to redirect back when authorization process is completed. */
+  allowedRedirectUris?: StringList | undefined;
+  /** Immutable. The type of OauthClient. Either public or private. For private clients, the client secret can be managed using the dedicated OauthClientCredential resource. */
+  clientType?: OauthClientClientTypeEnum | (string & {}) | undefined;
+  /** Output only. Time after which the OauthClient will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** Required. The list of scopes that the OauthClient is allowed to request during OAuth flows. The following scopes are supported: * `https://www.googleapis.com/auth/cloud-platform`: See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account. */
+  allowedScopes?: StringList | undefined;
+  /** Optional. Whether the OauthClient is disabled. You cannot use a disabled OAuth client. */
+  disabled?: boolean | undefined;
 }
 export interface CreateProjectsLocationsOauthClientsRequest extends OauthClient {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the OauthClient, which becomes the final component of the resource name. This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
-  oauthClientId?: string | undefined;
   /** Required. The parent resource to create the OauthClient in. The only supported location is `global`. */
   parent: string;
+  /** Required. The ID to use for the OauthClient, which becomes the final component of the resource name. This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
+  oauthClientId?: string | undefined;
 }
 /** Represents an OauthClientCredential. Used to authenticate an OauthClient while accessing Google Cloud resources on behalf of a user by using OAuth 2.0 Protocol. */
 export interface OauthClientCredential {
-  /** Optional. A user-specified display name of the OauthClientCredential. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
   /** Optional. Whether the OauthClientCredential is disabled. You cannot use a disabled OauthClientCredential. */
   disabled?: boolean | undefined;
-  /** Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` */
-  name?: string | undefined;
   /** Output only. The system-generated OAuth client secret. The client secret must be stored securely. If the client secret is leaked, you must delete and re-create the client credential. To learn more, see [OAuth client and credential security risks and mitigations](https://cloud.google.com/iam/docs/workforce-oauth-app#security) */
   clientSecret?: Redacted.Redacted<string> | undefined;
+  /** Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` */
+  name?: string | undefined;
+  /** Optional. A user-specified display name of the OauthClientCredential. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsOauthClientsCredentialsRequest extends OauthClientCredential {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the OauthClientCredential, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
-  oauthClientCredentialId?: string | undefined;
   /** Required. The parent resource to create the OauthClientCredential in. */
   parent: string;
+  /** Required. The ID to use for the OauthClientCredential, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
+  oauthClientCredentialId?: string | undefined;
 }
-export type WorkloadIdentityPoolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
-/** Represents a root of trust. */
-export interface TrustAnchor {
-  /** PEM certificate of the PKI used for validation. Must only contain one ca certificate (either root or intermediate cert). */
-  pemCertificate?: string | undefined;
+export type InlineCertificateIssuanceConfigKeyAlgorithmEnum =
+  | "KEY_ALGORITHM_UNSPECIFIED"
+  | "RSA_2048"
+  | "RSA_3072"
+  | "RSA_4096"
+  | "ECDSA_P256"
+  | "ECDSA_P384";
+/** Represents configuration for generating mutual TLS (mTLS) certificates for the identities within this pool. */
+export interface InlineCertificateIssuanceConfig {
+  /** Optional. Lifetime of the workload certificates issued by the CA pool. Must be between 24 hours and 30 days. If not specified, this will be defaulted to 24 hours. */
+  lifetime?: string | undefined;
+  /** Optional. Determines whether the trust domain utilizes the Google Cloud-provisioned default CA. A default CA in the same region as the workload will be selected to issue the certificate. Enabling this will clear any existing `ca_pools` configuration to provision the certificates. NOTE: This field is mutually exclusive with `ca_pools`. If this flag is enabled, certificates will be automatically provisioned from the default shared CAs. This flag should not be set if you want to use your own CA pools to provision the certificates. */
+  useDefaultSharedCa?: boolean | undefined;
+  /** Optional. A required mapping of a Google Cloud region to the CA pool resource located in that region. The CA pool is used for certificate issuance, adhering to the following constraints: * Key format: A supported cloud region name equivalent to the location identifier in the corresponding map entry's value. * Value format: A valid CA pool resource path format like: "projects/{project}/locations/{location}/caPools/{ca_pool}" * Region Matching: Workloads are ONLY issued certificates from CA pools within the same region. Also the CA pool region (in value) must match the workload's region (key). */
+  caPools?: StringMap | undefined;
+  /** Optional. Rotation window percentage, the percentage of remaining lifetime after which certificate rotation is initiated. Must be between 50 and 80. If no value is specified, rotation window percentage is defaulted to 50. */
+  rotationWindowPercentage?: number | undefined;
+  /** Optional. Key algorithm to use when generating the key pair. This key pair will be used to create the certificate. If not specified, this will default to ECDSA_P256. */
+  keyAlgorithm?: InlineCertificateIssuanceConfigKeyAlgorithmEnum | (string & {}) | undefined;
 }
-export type TrustAnchorList = Array<TrustAnchor>;
 /** Intermediate CA certificates used for building the trust chain to trust anchor */
 export interface IntermediateCA {
   /** PEM certificate of the PKI used for validation. Must only contain one ca certificate. */
   pemCertificate?: string | undefined;
 }
 export type IntermediateCAList = Array<IntermediateCA>;
+/** Represents a root of trust. */
+export interface TrustAnchor {
+  /** PEM certificate of the PKI used for validation. Must only contain one ca certificate (either root or intermediate cert). */
+  pemCertificate?: string | undefined;
+}
+export type TrustAnchorList = Array<TrustAnchor>;
 /** Trust store that contains trust anchors and optional intermediate CAs used in PKI to build a trust chain(trust hierarchy) and verify a client's identity. */
 export interface TrustStore {
-  /** Optional. Determines whether the trust bundle includes the private CA managed identity regional root public certificates. Important: `trust_default_shared_ca` is only supported for managed identity trust domain resource. */
-  trustDefaultSharedCa?: boolean | undefined;
-  /** Required. List of trust anchors to be used while performing validation against a given TrustStore. The incoming end entity's certificate must be in the trust chain of one of the trust anchors here. */
-  trustAnchors?: TrustAnchorList | undefined;
   /** Optional. Set of intermediate CA certificates used for building the trust chain to the trust anchor. Important: Intermediate CAs are only supported for X.509 federation. */
   intermediateCas?: IntermediateCAList | undefined;
+  /** Required. List of trust anchors to be used while performing validation against a given TrustStore. The incoming end entity's certificate must be in the trust chain of one of the trust anchors here. */
+  trustAnchors?: TrustAnchorList | undefined;
+  /** Optional. Determines whether the trust bundle includes the private CA managed identity regional root public certificates. Important: `trust_default_shared_ca` is only supported for managed identity trust domain resource. */
+  trustDefaultSharedCa?: boolean | undefined;
 }
 export type TrustStoreMap = { [key: string]: TrustStore | undefined };
 /** Defines configuration for extending trust to additional trust domains. By establishing trust with another domain, the current domain will recognize and accept certificates issued by entities within the trusted domains. Note that a trust domain automatically trusts itself, eliminating the need for explicit configuration. */
@@ -819,73 +838,54 @@ export type WorkloadIdentityPoolModeEnum =
   | "FEDERATION_ONLY"
   | "TRUST_DOMAIN"
   | "SYSTEM_TRUST_DOMAIN";
-export type InlineCertificateIssuanceConfigKeyAlgorithmEnum =
-  | "KEY_ALGORITHM_UNSPECIFIED"
-  | "RSA_2048"
-  | "RSA_3072"
-  | "RSA_4096"
-  | "ECDSA_P256"
-  | "ECDSA_P384";
-/** Represents configuration for generating mutual TLS (mTLS) certificates for the identities within this pool. */
-export interface InlineCertificateIssuanceConfig {
-  /** Optional. Rotation window percentage, the percentage of remaining lifetime after which certificate rotation is initiated. Must be between 50 and 80. If no value is specified, rotation window percentage is defaulted to 50. */
-  rotationWindowPercentage?: number | undefined;
-  /** Optional. A required mapping of a Google Cloud region to the CA pool resource located in that region. The CA pool is used for certificate issuance, adhering to the following constraints: * Key format: A supported cloud region name equivalent to the location identifier in the corresponding map entry's value. * Value format: A valid CA pool resource path format like: "projects/{project}/locations/{location}/caPools/{ca_pool}" * Region Matching: Workloads are ONLY issued certificates from CA pools within the same region. Also the CA pool region (in value) must match the workload's region (key). */
-  caPools?: StringMap | undefined;
-  /** Optional. Determines whether the trust domain utilizes the Google Cloud-provisioned default CA. A default CA in the same region as the workload will be selected to issue the certificate. Enabling this will clear any existing `ca_pools` configuration to provision the certificates. NOTE: This field is mutually exclusive with `ca_pools`. If this flag is enabled, certificates will be automatically provisioned from the default shared CAs. This flag should not be set if you want to use your own CA pools to provision the certificates. */
-  useDefaultSharedCa?: boolean | undefined;
-  /** Optional. Key algorithm to use when generating the key pair. This key pair will be used to create the certificate. If not specified, this will default to ECDSA_P256. */
-  keyAlgorithm?: InlineCertificateIssuanceConfigKeyAlgorithmEnum | (string & {}) | undefined;
-  /** Optional. Lifetime of the workload certificates issued by the CA pool. Must be between 24 hours and 30 days. If not specified, this will be defaulted to 24 hours. */
-  lifetime?: string | undefined;
-}
+export type WorkloadIdentityPoolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents a collection of workload identities. You can define IAM policies to grant these identities access to Google Cloud resources. */
 export interface WorkloadIdentityPool {
-  /** Optional. A description of the pool. Cannot exceed 256 characters. */
-  description?: string | undefined;
-  /** Output only. The state of the pool. */
-  state?: WorkloadIdentityPoolStateEnum | (string & {}) | undefined;
-  /** Optional. Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
-  disabled?: boolean | undefined;
-  /** Optional. A display name for the pool. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
-  /** Optional. Represents config to add additional trusted trust domains. */
-  inlineTrustConfig?: InlineTrustConfig | undefined;
-  /** Identifier. The resource name of the pool. */
-  name?: string | undefined;
-  /** Output only. Time after which the workload identity pool will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** Immutable. The mode the pool is operating in. */
-  mode?: WorkloadIdentityPoolModeEnum | (string & {}) | undefined;
   /** Optional. Defines the Certificate Authority (CA) pool resources and configurations required for issuance and rotation of mTLS workload certificates. */
   inlineCertificateIssuanceConfig?: InlineCertificateIssuanceConfig | undefined;
+  /** Optional. Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
+  disabled?: boolean | undefined;
+  /** Optional. A description of the pool. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Optional. A display name for the pool. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
+  /** Output only. Time after which the workload identity pool will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** Identifier. The resource name of the pool. */
+  name?: string | undefined;
+  /** Optional. Represents config to add additional trusted trust domains. */
+  inlineTrustConfig?: InlineTrustConfig | undefined;
+  /** Immutable. The mode the pool is operating in. */
+  mode?: WorkloadIdentityPoolModeEnum | (string & {}) | undefined;
+  /** Output only. The state of the pool. */
+  state?: WorkloadIdentityPoolStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsRequest extends WorkloadIdentityPool {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource to create the pool in. The only supported location is `global`. */
-  parent: string;
   /** Required. The ID to use for the pool, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   workloadIdentityPoolId?: string | undefined;
+  /** Required. The parent resource to create the pool in. The only supported location is `global`. */
+  parent: string;
 }
+export type WorkloadIdentityPoolNamespaceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** The Google Cloud service that owns this namespace. */
 export interface OwnerService {
   /** Required. The service agent principal subject, e.g. "serviceAccount:service-1234@gcp-sa-gkehub.iam.gserviceaccount.com". */
   principalSubject?: string | undefined;
 }
-export type WorkloadIdentityPoolNamespaceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents a namespace for a workload identity pool. Namespaces are used to segment identities within the pool. */
 export interface WorkloadIdentityPoolNamespace {
-  /** Identifier. The resource name of the namespace. */
-  name?: string | undefined;
-  /** Output only. The Google Cloud service that owns this namespace. */
-  ownerService?: OwnerService | undefined;
   /** Output only. Time after which the namespace will be permanently purged and cannot be recovered. */
   expireTime?: string | undefined;
-  /** Output only. The state of the namespace. */
-  state?: WorkloadIdentityPoolNamespaceStateEnum | (string & {}) | undefined;
+  /** Identifier. The resource name of the namespace. */
+  name?: string | undefined;
   /** Optional. Whether the namespace is disabled. If disabled, credentials may no longer be issued for identities within this namespace, however existing credentials will still be accepted until they expire. */
   disabled?: boolean | undefined;
+  /** Output only. The state of the namespace. */
+  state?: WorkloadIdentityPoolNamespaceStateEnum | (string & {}) | undefined;
+  /** Output only. The Google Cloud service that owns this namespace. */
+  ownerService?: OwnerService | undefined;
   /** Optional. A description of the namespace. Cannot exceed 256 characters. */
   description?: string | undefined;
 }
@@ -905,14 +905,14 @@ export type WorkloadIdentityPoolManagedIdentityStateEnum =
 export interface WorkloadIdentityPoolManagedIdentity {
   /** Output only. The state of the managed identity. */
   state?: WorkloadIdentityPoolManagedIdentityStateEnum | (string & {}) | undefined;
-  /** Output only. Time after which the managed identity will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** Optional. A description of the managed identity. Cannot exceed 256 characters. */
-  description?: string | undefined;
   /** Identifier. The resource name of the managed identity. */
   name?: string | undefined;
+  /** Output only. Time after which the managed identity will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
   /** Optional. Whether the managed identity is disabled. If disabled, credentials may no longer be issued for the identity, however existing credentials will still be accepted until they expire. */
   disabled?: boolean | undefined;
+  /** Optional. A description of the managed identity. Cannot exceed 256 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest extends WorkloadIdentityPoolManagedIdentity {
   /** Selector specifying which fields to include in a partial response. */
@@ -927,6 +927,18 @@ export interface X509 {
   /** Required. A TrustStore. Use this trust store as a wrapper to config the trust anchor and optional intermediate cas to help build the trust chain for the incoming end entity certificate. Follow the X.509 guidelines to define those PEM encoded certs. Only one trust store is currently supported. */
   trustStore?: TrustStore | undefined;
 }
+export type WorkloadIdentityPoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
+/** Represents an OpenId Connect 1.0 identity provider. */
+export interface Oidc {
+  /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document(fetched from the .well-known path of the `issuer_uri`) will be used. Currently, RSA and EC asymmetric keys are supported. The JWK must use following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
+  jwksJson?: string | undefined;
+  /** Optional. Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange requests are rejected if the token audience does not match one of the configured values. Each audience may be at most 256 characters. A maximum of 10 audiences may be configured. If this list is empty, the OIDC token audience must be equal to the full canonical resource name of the WorkloadIdentityPoolProvider, with or without the HTTPS prefix. For example: ``` //iam.googleapis.com/projects//locations//workloadIdentityPools//providers/ https://iam.googleapis.com/projects//locations//workloadIdentityPools//providers/ ``` */
+  allowedAudiences?: StringList | undefined;
+  /** Required. The OIDC `issuer_uri`. Must be an HTTPS endpoint. Per OpenID Connect Discovery 1.0 spec, the OIDC issuer URL is used to locate the provider's public keys (via `jwks_uri`) for verifying tokens like the OIDC ID token. These public key types must be 'EC' or 'RSA'. */
+  issuerUri?: string | undefined;
+  /** Optional. The URL to fetch the OIDC discovery document from, overriding the default URL derived from `issuer_uri`. If not set, `discovery_uri` defaults to `issuer_uri` with `/.well-known/openid-configuration` appended, as per the OpenID Connect Discovery 1.0 specification. If set, `discovery_uri` must meet the following requirements: - Must start with `https://`. - Must not exceed 2000 characters. - The scheme, host, and port must match `issuer_uri`. - The path must contain `/.well-known/` (where `` is not empty, such as `openid-configuration`) and conform to the `issuer_uri` topology: - The well-known path segment is inserted before the issuer path (for example, `https://example.com/.well-known/openid-configuration/tenant1` for issuer `https://example.com/tenant1`), or - The well-known path segment is appended under the issuer path (for example, `https://example.com/tenant1/.well-known/openid-configuration` for issuer `https://example.com/tenant1`). */
+  discoveryUri?: string | undefined;
+}
 /** Represents an Amazon Web Services identity provider. */
 export interface Aws {
   /** Required. The AWS account ID. */
@@ -937,46 +949,34 @@ export interface Saml {
   /** Required. SAML identity provider (IdP) configuration metadata XML doc. The XML document must comply with the [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf). The maximum size of an acceptable XML document is 128K characters. The SAML metadata XML document must satisfy the following constraints: * Must contain an IdP Entity ID. * Must contain at least one non-expired signing certificate. * For each signing certificate, the expiration must be: * From no more than 7 days in the future. * To no more than 25 years in the future. * Up to three IdP signing keys are allowed. When updating the provider's metadata XML, at least one non-expired signing key must overlap with the existing metadata. This requirement is skipped if there are no non-expired signing keys present in the existing metadata. */
   idpMetadataXml?: string | undefined;
 }
-/** Represents an OpenId Connect 1.0 identity provider. */
-export interface Oidc {
-  /** Required. The OIDC `issuer_uri`. Must be an HTTPS endpoint. Per OpenID Connect Discovery 1.0 spec, the OIDC issuer URL is used to locate the provider's public keys (via `jwks_uri`) for verifying tokens like the OIDC ID token. These public key types must be 'EC' or 'RSA'. */
-  issuerUri?: string | undefined;
-  /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document(fetched from the .well-known path of the `issuer_uri`) will be used. Currently, RSA and EC asymmetric keys are supported. The JWK must use following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
-  jwksJson?: string | undefined;
-  /** Optional. Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange requests are rejected if the token audience does not match one of the configured values. Each audience may be at most 256 characters. A maximum of 10 audiences may be configured. If this list is empty, the OIDC token audience must be equal to the full canonical resource name of the WorkloadIdentityPoolProvider, with or without the HTTPS prefix. For example: ``` //iam.googleapis.com/projects//locations//workloadIdentityPools//providers/ https://iam.googleapis.com/projects//locations//workloadIdentityPools//providers/ ``` */
-  allowedAudiences?: StringList | undefined;
-  /** Optional. The URL to fetch the OIDC discovery document from, overriding the default URL derived from `issuer_uri`. If not set, `discovery_uri` defaults to `issuer_uri` with `/.well-known/openid-configuration` appended, as per the OpenID Connect Discovery 1.0 specification. If set, `discovery_uri` must meet the following requirements: - Must start with `https://`. - Must not exceed 2000 characters. - The scheme, host, and port must match `issuer_uri`. - The path must contain `/.well-known/` (where `` is not empty, such as `openid-configuration`) and conform to the `issuer_uri` topology: - The well-known path segment is inserted before the issuer path (for example, `https://example.com/.well-known/openid-configuration/tenant1` for issuer `https://example.com/tenant1`), or - The well-known path segment is appended under the issuer path (for example, `https://example.com/tenant1/.well-known/openid-configuration` for issuer `https://example.com/tenant1`). */
-  discoveryUri?: string | undefined;
-}
-export type WorkloadIdentityPoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** A configuration for an external identity provider. */
 export interface WorkloadIdentityPoolProvider {
-  /** Output only. Time after which the workload identity pool provider will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** An X.509-type identity provider. */
-  x509?: X509 | undefined;
-  /** An Amazon Web Services identity provider. */
-  aws?: Aws | undefined;
-  /** Optional. A description for the provider. Cannot exceed 256 characters. */
-  description?: string | undefined;
-  /** An SAML 2.0 identity provider. */
-  saml?: Saml | undefined;
   /** Optional. A display name for the provider. Cannot exceed 32 characters. */
   displayName?: string | undefined;
   /** Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified. */
   actorProviders?: StringList | undefined;
-  /** An OpenId Connect 1.0 identity provider. */
-  oidc?: Oidc | undefined;
-  /** Output only. The state of the provider. */
-  state?: WorkloadIdentityPoolProviderStateEnum | (string & {}) | undefined;
-  /** Optional. Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. Cannot exceed 127 bytes. * `google.groups`: Groups the external identity belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where `{custom_attribute}` is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters [a-z0-9_]. You can reference these attributes in IAM policies to define fine-grained access for a workload to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 8KB. For AWS providers, if no attribute mapping is defined, the following default mapping applies: ``` { "google.subject":"assertion.arn", "attribute.aws_role": "assertion.arn.contains('assumed-role')" " ? assertion.arn.extract('{account_arn}assumed-role/')" " + 'assumed-role/'" " + assertion.arn.extract('assumed-role/{role_name}/')" " : assertion.arn", } ``` If any custom attribute mappings are defined, they must include a mapping to the `google.subject` attribute. For OIDC providers, you must supply a custom mapping, which must include the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
-  attributeMapping?: StringMap | undefined;
-  /** Identifier. The resource name of the provider. */
-  name?: string | undefined;
   /** Optional. Whether the provider is disabled. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. */
   disabled?: boolean | undefined;
+  /** An X.509-type identity provider. */
+  x509?: X509 | undefined;
+  /** Output only. The state of the provider. */
+  state?: WorkloadIdentityPoolProviderStateEnum | (string & {}) | undefined;
+  /** An OpenId Connect 1.0 identity provider. */
+  oidc?: Oidc | undefined;
   /** Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the `attribute_condition` expression is 4,096 characters. Providing a condition longer than this will result in an error. If unspecified, all valid authentication credentials are accepted. However, multi-tenant identity providers (such as GitHub or Terraform Cloud) require an `attribute_condition` to prevent token spoofing. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ``` */
   attributeCondition?: string | undefined;
+  /** Optional. A description for the provider. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Identifier. The resource name of the provider. */
+  name?: string | undefined;
+  /** An Amazon Web Services identity provider. */
+  aws?: Aws | undefined;
+  /** Optional. Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. Cannot exceed 127 bytes. * `google.groups`: Groups the external identity belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where `{custom_attribute}` is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters [a-z0-9_]. You can reference these attributes in IAM policies to define fine-grained access for a workload to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 8KB. For AWS providers, if no attribute mapping is defined, the following default mapping applies: ``` { "google.subject":"assertion.arn", "attribute.aws_role": "assertion.arn.contains('assumed-role')" " ? assertion.arn.extract('{account_arn}assumed-role/')" " + 'assumed-role/'" " + assertion.arn.extract('assumed-role/{role_name}/')" " : assertion.arn", } ``` If any custom attribute mappings are defined, they must include a mapping to the `google.subject` attribute. For OIDC providers, you must supply a custom mapping, which must include the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
+  attributeMapping?: StringMap | undefined;
+  /** An SAML 2.0 identity provider. */
+  saml?: Saml | undefined;
+  /** Output only. Time after which the workload identity pool provider will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsProvidersRequest extends WorkloadIdentityPoolProvider {
   /** Selector specifying which fields to include in a partial response. */
@@ -986,20 +986,20 @@ export interface CreateProjectsLocationsWorkloadIdentityPoolsProvidersRequest ex
   /** Required. The pool to create this provider in. */
   parent: string;
 }
-export type WorkloadIdentityPoolProviderKeyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type WorkloadIdentityPoolProviderKeyUseEnum = "KEY_USE_UNSPECIFIED" | "ENCRYPTION";
+export type WorkloadIdentityPoolProviderKeyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents a public key configuration for your workload identity pool provider. The key can be configured in your identity provider to encrypt the SAML assertions. Google holds the corresponding private key which it uses to decrypt encrypted tokens. */
 export interface WorkloadIdentityPoolProviderKey {
-  /** Identifier. The resource name of the key. */
-  name?: string | undefined;
-  /** Output only. The state of the key. */
-  state?: WorkloadIdentityPoolProviderKeyStateEnum | (string & {}) | undefined;
+  /** Immutable. Public half of the asymmetric key. */
+  keyData?: KeyData | undefined;
   /** Output only. Time after which the key will be permanently purged and cannot be recovered. Note that the key may get purged before this timestamp if the total limit of keys per provider is crossed. */
   expireTime?: string | undefined;
   /** Required. The purpose of the key. */
   use?: WorkloadIdentityPoolProviderKeyUseEnum | (string & {}) | undefined;
-  /** Immutable. Public half of the asymmetric key. */
-  keyData?: KeyData | undefined;
+  /** Identifier. The resource name of the key. */
+  name?: string | undefined;
+  /** Output only. The state of the key. */
+  state?: WorkloadIdentityPoolProviderKeyStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest extends WorkloadIdentityPoolProviderKey {
   /** Selector specifying which fields to include in a partial response. */
@@ -1017,31 +1017,31 @@ export interface CreateProjectsRolesRequest extends CreateRoleRequest {
 }
 /** An IAM service account. A service account is an account for an application or a virtual machine (VM) instance, not a person. You can use a service account to call Google APIs. To learn more, read the [overview of service accounts](https://cloud.google.com/iam/help/service-accounts/overview). When you create a service account, you specify the project ID that owns the service account, as well as a name that must be unique within the project. IAM uses these values to create an email address that identifies the service account. // */
 export interface ServiceAccount {
-  /** Optional. A user-specified, human-readable name for the service account. The maximum length is 100 UTF-8 bytes. */
-  displayName?: string | undefined;
-  /** Output only. The unique, stable numeric ID for the service account. Each service account retains its unique ID even if you delete the service account. For example, if you delete a service account, then create a new service account with the same name, the new service account has a different unique ID than the deleted service account. */
-  uniqueId?: string | undefined;
-  /** Optional. A user-specified, human-readable description of the service account. The maximum length is 256 UTF-8 bytes. */
-  description?: string | undefined;
-  /** Output only. The OAuth 2.0 client ID for the service account. */
-  oauth2ClientId?: string | undefined;
   /** Output only. Whether the service account is disabled. */
   disabled?: boolean | undefined;
   /** The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
   name?: string | undefined;
-  /** Output only. The email address of the service account. */
-  email?: string | undefined;
   /** Output only. The ID of the project that owns the service account. */
   projectId?: string | undefined;
+  /** Output only. The OAuth 2.0 client ID for the service account. */
+  oauth2ClientId?: string | undefined;
+  /** Output only. The unique, stable numeric ID for the service account. Each service account retains its unique ID even if you delete the service account. For example, if you delete a service account, then create a new service account with the same name, the new service account has a different unique ID than the deleted service account. */
+  uniqueId?: string | undefined;
+  /** Optional. A user-specified, human-readable name for the service account. The maximum length is 100 UTF-8 bytes. */
+  displayName?: string | undefined;
   /** Deprecated. Do not use. */
   etag?: string | undefined;
+  /** Optional. A user-specified, human-readable description of the service account. The maximum length is 256 UTF-8 bytes. */
+  description?: string | undefined;
+  /** Output only. The email address of the service account. */
+  email?: string | undefined;
 }
 /** The service account create request. */
 export interface CreateServiceAccountRequest {
-  /** Required. The account id that is used to generate the service account email address and a stable unique id. It is unique within a project, must be 6-30 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])` to comply with RFC1035. */
-  accountId?: string | undefined;
   /** The ServiceAccount resource to create. Currently, only the following values are user assignable: `display_name` and `description`. */
   serviceAccount?: ServiceAccount | undefined;
+  /** Required. The account id that is used to generate the service account email address and a stable unique id. It is unique within a project, must be 6-30 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])` to comply with RFC1035. */
+  accountId?: string | undefined;
 }
 export interface CreateProjectsServiceAccountsRequest extends CreateServiceAccountRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1070,65 +1070,65 @@ export interface CreateProjectsServiceAccountsKeysRequest extends CreateServiceA
   /** Required. The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
   name: string;
 }
-export type ServiceAccountKeyKeyOriginEnum =
-  | "ORIGIN_UNSPECIFIED"
-  | "USER_PROVIDED"
-  | "GOOGLE_PROVIDED";
-export type ServiceAccountKeyKeyTypeEnum =
-  | "KEY_TYPE_UNSPECIFIED"
-  | "USER_MANAGED"
-  | "SYSTEM_MANAGED";
-export type ServiceAccountKeyDisableReasonEnum =
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_UNSPECIFIED"
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_USER_INITIATED"
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_EXPOSED"
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_COMPROMISE_DETECTED";
-export type ServiceAccountKeyKeyAlgorithmEnum =
-  | "KEY_ALG_UNSPECIFIED"
-  | "KEY_ALG_RSA_1024"
-  | "KEY_ALG_RSA_2048";
-export type ServiceAccountKeyPrivateKeyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_PKCS12_FILE"
-  | "TYPE_GOOGLE_CREDENTIALS_FILE";
 export type ExtendedStatusKeyEnum =
   | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_UNSPECIFIED"
   | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_EXPOSED"
   | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_COMPROMISE_DETECTED";
 /** Extended status can store additional metadata. For example, for keys disabled due to their private key data being expoesed we may include a message with more information about the exposure. */
 export interface ExtendedStatus {
-  /** The key for this extended status. */
-  key?: ExtendedStatusKeyEnum | undefined;
   /** The value for the extended status. */
   value?: string | undefined;
+  /** The key for this extended status. */
+  key?: ExtendedStatusKeyEnum | undefined;
 }
 export type ExtendedStatusList = Array<ExtendedStatus>;
+export type ServiceAccountKeyDisableReasonEnum =
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_UNSPECIFIED"
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_USER_INITIATED"
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_EXPOSED"
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_COMPROMISE_DETECTED";
+export type ServiceAccountKeyKeyTypeEnum =
+  | "KEY_TYPE_UNSPECIFIED"
+  | "USER_MANAGED"
+  | "SYSTEM_MANAGED";
+export type ServiceAccountKeyPrivateKeyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_PKCS12_FILE"
+  | "TYPE_GOOGLE_CREDENTIALS_FILE";
+export type ServiceAccountKeyKeyAlgorithmEnum =
+  | "KEY_ALG_UNSPECIFIED"
+  | "KEY_ALG_RSA_1024"
+  | "KEY_ALG_RSA_2048";
+export type ServiceAccountKeyKeyOriginEnum =
+  | "ORIGIN_UNSPECIFIED"
+  | "USER_PROVIDED"
+  | "GOOGLE_PROVIDED";
 /** Represents a service account key. A service account has two sets of key-pairs: user-managed and system-managed. System-managed keys are also called _Google-owned and managed keys_. User-managed key-pairs can be created and deleted by users. Users are responsible for rotating these keys periodically to ensure security of their service accounts. Users retain the private key of these key-pairs, and Google retains ONLY the public key. System-managed keys that are actively used for signing are rotated regularly according to [security best practices](https://docs.cloud.google.com/iam/docs/key-rotation#timing). The rotation process is probabilistic, and usage of the new key will gradually ramp up and down over the key's lifetime. If you cache the public key set for a service account, we recommend that you update the cache every 15 minutes. User-managed keys can be added and removed at any time, so it is important to update the cache frequently. For Google-managed keys, Google will publish a key at least 6 hours before it is first used for signing and will keep publishing it for at least 6 hours after it was last used for signing. Public keys for all service accounts are also published at the OAuth2 Service Account API. */
 export interface ServiceAccountKey {
-  /** The key origin. */
-  keyOrigin?: ServiceAccountKeyKeyOriginEnum | undefined;
-  /** The key type. */
-  keyType?: ServiceAccountKeyKeyTypeEnum | undefined;
-  /** Output only. optional. If the key is disabled, it may have a DisableReason describing why it was disabled. */
-  disableReason?: ServiceAccountKeyDisableReasonEnum | undefined;
-  /** The private key data. Only provided in `CreateServiceAccountKey` responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. */
-  privateKeyData?: Redacted.Redacted<string> | undefined;
-  /** Specifies the algorithm (and possibly key size) for the key. */
-  keyAlgorithm?: ServiceAccountKeyKeyAlgorithmEnum | undefined;
-  /** The resource name of the service account key in the following format `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}`. */
-  name?: string | undefined;
-  /** The public key data. Only provided in `GetServiceAccountKey` responses. */
-  publicKeyData?: string | undefined;
-  /** The key status. */
-  disabled?: boolean | undefined;
-  /** The key can be used after this timestamp. */
-  validAfterTime?: string | undefined;
-  /** The output format for the private key. Only provided in `CreateServiceAccountKey` responses, not in `GetServiceAccountKey` or `ListServiceAccountKey` responses. Google never exposes system-managed private keys, and never retains user-managed private keys. */
-  privateKeyType?: ServiceAccountKeyPrivateKeyTypeEnum | undefined;
-  /** The key can be used before this timestamp. For system-managed key pairs, this timestamp is the end time for the private key signing operation. The public key could still be used for verification for a few hours after this time. */
-  validBeforeTime?: string | undefined;
   /** Output only. Extended Status provides permanent information about a service account key. For example, if this key was detected as exposed or compromised, that information will remain for the lifetime of the key in the extended_status. */
   extendedStatus?: ExtendedStatusList | undefined;
+  /** Output only. optional. If the key is disabled, it may have a DisableReason describing why it was disabled. */
+  disableReason?: ServiceAccountKeyDisableReasonEnum | undefined;
+  /** The key type. */
+  keyType?: ServiceAccountKeyKeyTypeEnum | undefined;
+  /** The output format for the private key. Only provided in `CreateServiceAccountKey` responses, not in `GetServiceAccountKey` or `ListServiceAccountKey` responses. Google never exposes system-managed private keys, and never retains user-managed private keys. */
+  privateKeyType?: ServiceAccountKeyPrivateKeyTypeEnum | undefined;
+  /** Specifies the algorithm (and possibly key size) for the key. */
+  keyAlgorithm?: ServiceAccountKeyKeyAlgorithmEnum | undefined;
+  /** The key status. */
+  disabled?: boolean | undefined;
+  /** The resource name of the service account key in the following format `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}`. */
+  name?: string | undefined;
+  /** The key origin. */
+  keyOrigin?: ServiceAccountKeyKeyOriginEnum | undefined;
+  /** The public key data. Only provided in `GetServiceAccountKey` responses. */
+  publicKeyData?: string | undefined;
+  /** The private key data. Only provided in `CreateServiceAccountKey` responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. */
+  privateKeyData?: Redacted.Redacted<string> | undefined;
+  /** The key can be used after this timestamp. */
+  validAfterTime?: string | undefined;
+  /** The key can be used before this timestamp. For system-managed key pairs, this timestamp is the end time for the private key signing operation. The public key could still be used for verification for a few hours after this time. */
+  validBeforeTime?: string | undefined;
 }
 export interface DeleteLocationsWorkforcePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1325,35 +1325,35 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyLocationsWorkforcePoolsProvidersScimTenantsRequest extends GetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1370,10 +1370,10 @@ export interface GetIamPolicyProjectsLocationsWorkloadIdentityPoolsRequest exten
 export interface GetIamPolicyProjectsServiceAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetLocationsWorkforcePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1557,10 +1557,10 @@ export interface GetRolesRequest {
 }
 /** The request to lint an IAM policy object. */
 export interface LintPolicyRequest {
-  /** The full resource name of the policy this lint request is about. The name follows the Google Cloud format for full resource names. For example, a Google Cloud project with ID `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. The resource name is not used to read a policy from IAM. Only the data in the request object is linted. */
-  fullResourceName?: string | undefined;
   /** google.iam.v1.Binding.condition object to be linted. */
   condition?: Expr | undefined;
+  /** The full resource name of the policy this lint request is about. The name follows the Google Cloud format for full resource names. For example, a Google Cloud project with ID `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. The resource name is not used to read a policy from IAM. Only the data in the request object is linted. */
+  fullResourceName?: string | undefined;
 }
 export interface LintPolicyIamPoliciesRequest extends LintPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1576,12 +1576,12 @@ export type LintResultSeverityEnum =
   | "DEPRECATED";
 /** Structured response of a single validation unit. */
 export interface LintResult {
-  /** Human readable debug message associated with the issue. */
-  debugMessage?: string | undefined;
-  /** The validation unit name, for instance "lintValidationUnits/ConditionComplexityCheck". */
-  validationUnitName?: string | undefined;
   /** 0-based character position of problematic construct within the object identified by `field_name`. Currently, this is populated only for condition expression. */
   locationOffset?: number | undefined;
+  /** The validation unit name, for instance "lintValidationUnits/ConditionComplexityCheck". */
+  validationUnitName?: string | undefined;
+  /** Human readable debug message associated with the issue. */
+  debugMessage?: string | undefined;
   /** The validation unit level. */
   level?: LintResultLevelEnum | undefined;
   /** The name of the field for which this lint result is about. For nested messages `field_name` consists of names of the embedded fields separated by period character. The top-level qualifier is the input object to lint in the request. For example, the `field_name` value `condition.expression` identifies a lint result for the `expression` field of the provided condition. */
@@ -1598,68 +1598,68 @@ export interface LintPolicyResponse {
 export interface ListAttestationRulesProjectsLocationsWorkloadIdentityPoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the managed identity or namespace resource to list attestation rules of. */
-  resource: string;
   /** Optional. A query filter. Supports the following function: * `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the managed identity or namespace resource to list attestation rules of. */
+  resource: string;
 }
 export type AttestationRuleList = Array<AttestationRule>;
 /** Response message for ListAttestationRules. */
 export interface ListAttestationRulesResponse {
-  /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of AttestationRules. */
   attestationRules?: AttestationRuleList | undefined;
+  /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAttestationRulesProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The resource name of the managed identity or namespace resource to list attestation rules of. */
+  resource: string;
+  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. A query filter. Supports the following function: * `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. */
   filter?: string | undefined;
   /** Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the managed identity or namespace resource to list attestation rules of. */
-  resource: string;
 }
 export interface ListLocationsWorkforcePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListWorkforcePools` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Whether to return soft-deleted pools. */
-  showDeleted?: boolean | undefined;
-  /** Required. The parent resource to list pools for. Format: `organizations/{org-id}`. */
-  parent?: string | undefined;
   /** The location of the pool. Format: `locations/{location}`. */
   location: string;
+  /** Whether to return soft-deleted pools. */
+  showDeleted?: boolean | undefined;
+  /** A page token, received from a previous `ListWorkforcePools` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. The parent resource to list pools for. Format: `organizations/{org-id}`. */
+  parent?: string | undefined;
   /** The maximum number of pools to return. The default value is 50. The maximum value is 100. */
   pageSize?: number | undefined;
 }
 export type WorkforcePoolList = Array<WorkforcePool>;
 /** Response message for ListWorkforcePools. */
 export interface ListWorkforcePoolsResponse {
-  /** A list of pools. */
-  workforcePools?: WorkforcePoolList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of pools. */
+  workforcePools?: WorkforcePoolList | undefined;
 }
 export interface ListLocationsWorkforcePoolsInstalledAppsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent to list installed apps, format: 'locations/{location}/workforcePools/{workforce_pool}' */
-  parent: string;
-  /** Optional. The maximum number of workforce pool installed apps to return. If unspecified, at most 50 workforce pool installed apps will be returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
   /** Optional. Whether to return soft-deleted workforce pool installed apps. */
   showDeleted?: boolean | undefined;
   /** Optional. A page token, received from a previous `ListWorkforcePoolInstalledApps` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. The parent to list installed apps, format: 'locations/{location}/workforcePools/{workforce_pool}' */
+  parent: string;
+  /** Optional. The maximum number of workforce pool installed apps to return. If unspecified, at most 50 workforce pool installed apps will be returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
 }
 export type WorkforcePoolInstalledAppList = Array<WorkforcePoolInstalledApp>;
 /** Response message for ListWorkforcePoolInstalledApps. */
@@ -1672,50 +1672,50 @@ export interface ListWorkforcePoolInstalledAppsResponse {
 export interface ListLocationsWorkforcePoolsProvidersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Whether to return soft-deleted providers. */
-  showDeleted?: boolean | undefined;
-  /** A page token, received from a previous `ListWorkforcePoolProviders` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
-  parent: string;
   /** The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListWorkforcePoolProviders` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Whether to return soft-deleted providers. */
+  showDeleted?: boolean | undefined;
+  /** Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
+  parent: string;
 }
 export type WorkforcePoolProviderList = Array<WorkforcePoolProvider>;
 /** Response message for ListWorkforcePoolProviders. */
 export interface ListWorkforcePoolProvidersResponse {
-  /** A list of providers. */
-  workforcePoolProviders?: WorkforcePoolProviderList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of providers. */
+  workforcePoolProviders?: WorkforcePoolProviderList | undefined;
 }
 export interface ListLocationsWorkforcePoolsProvidersKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Whether to return soft-deleted keys. */
   showDeleted?: boolean | undefined;
+  /** Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
+  parent: string;
   /** A page token, received from a previous `ListWorkforcePoolProviderKeys` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. */
   pageSize?: number | undefined;
-  /** Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
-  parent: string;
 }
 export type WorkforcePoolProviderKeyList = Array<WorkforcePoolProviderKey>;
 /** Response message for ListWorkforcePoolProviderKeys. */
 export interface ListWorkforcePoolProviderKeysResponse {
-  /** A list of WorkforcePoolProviderKeys. */
-  workforcePoolProviderKeys?: WorkforcePoolProviderKeyList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of WorkforcePoolProviderKeys. */
+  workforcePoolProviderKeys?: WorkforcePoolProviderKeyList | undefined;
 }
 export interface ListLocationsWorkforcePoolsProvidersScimTenantsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
   /** Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
   /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tenants. */
   showDeleted?: boolean | undefined;
   /** Required. Gemini Enterprise and Looker only. The parent to list SCIM tenants. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' */
@@ -1734,55 +1734,55 @@ export interface ListLocationsWorkforcePoolsProvidersScimTenantsTokensRequest {
   fields?: string | undefined;
   /** Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tokens. */
-  showDeleted?: boolean | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. */
-  pageSize?: number | undefined;
   /** Required. Gemini Enterprise and Looker only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' */
   parent: string;
+  /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. */
+  pageSize?: number | undefined;
+  /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tokens. */
+  showDeleted?: boolean | undefined;
 }
 export type WorkforcePoolProviderScimTokenList = Array<WorkforcePoolProviderScimToken>;
 /** Gemini Enterprise and Looker only. Response message for ListWorkforcePoolProviderScimTokens. */
 export interface ListWorkforcePoolProviderScimTokensResponse {
-  /** Optional. Gemini Enterprise and Looker only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Output only. Gemini Enterprise and Looker only. A list of SCIM tokens. */
   workforcePoolProviderScimTokens?: WorkforcePoolProviderScimTokenList | undefined;
+  /** Optional. Gemini Enterprise and Looker only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsWorkloadIdentityPoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource to list pools for. */
-  parent: string;
-  /** Whether to return soft-deleted pools. */
-  showDeleted?: boolean | undefined;
   /** A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Whether to return soft-deleted pools. */
+  showDeleted?: boolean | undefined;
+  /** Required. The parent resource to list pools for. */
+  parent: string;
   /** The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
   pageSize?: number | undefined;
 }
 export type WorkloadIdentityPoolList = Array<WorkloadIdentityPool>;
 /** Response message for ListWorkloadIdentityPools. */
 export interface ListWorkloadIdentityPoolsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of pools. */
   workloadIdentityPools?: WorkloadIdentityPoolList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export type ListOrganizationsRolesViewEnum = "BASIC" | "FULL";
 export interface ListOrganizationsRolesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional pagination token returned in an earlier ListRolesResponse. */
-  pageToken?: string | undefined;
-  /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
-  parent: string;
-  /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
-  pageSize?: number | undefined;
-  /** Include Roles that have been deleted. */
-  showDeleted?: boolean | undefined;
   /** Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. */
   view?: ListOrganizationsRolesViewEnum | (string & {}) | undefined;
+  /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
+  parent: string;
+  /** Optional pagination token returned in an earlier ListRolesResponse. */
+  pageToken?: string | undefined;
+  /** Include Roles that have been deleted. */
+  showDeleted?: boolean | undefined;
+  /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
+  pageSize?: number | undefined;
 }
 export type RoleList = Array<Role>;
 /** The response containing the roles defined under a resource. */
@@ -1795,14 +1795,14 @@ export interface ListRolesResponse {
 export interface ListProjectsLocationsOauthClientsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of OauthClients to return. If unspecified, at most 50 OauthClients will be returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
-  /** Optional. Whether to return soft-deleted OauthClients. */
-  showDeleted?: boolean | undefined;
   /** Required. The parent to list OauthClients for. */
   parent: string;
   /** Optional. A page token, received from a previous `ListOauthClients` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of OauthClients to return. If unspecified, at most 50 OauthClients will be returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
+  /** Optional. Whether to return soft-deleted OauthClients. */
+  showDeleted?: boolean | undefined;
 }
 export type OauthClientList = Array<OauthClient>;
 /** Response message for ListOauthClients. */
@@ -1827,26 +1827,26 @@ export interface ListOauthClientCredentialsResponse {
 export interface ListProjectsLocationsWorkloadIdentityPoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Whether to return soft-deleted pools. */
-  showDeleted?: boolean | undefined;
   /** Required. The parent resource to list pools for. */
   parent: string;
+  /** A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
   pageSize?: number | undefined;
+  /** Whether to return soft-deleted pools. */
+  showDeleted?: boolean | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsNamespacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource to list namespaces for. */
-  parent: string;
+  /** A page token, received from a previous `ListWorkloadIdentityPoolNamespaces` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of namespaces to return. If unspecified, at most 50 namespaces are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
   pageSize?: number | undefined;
   /** Whether to return soft-deleted namespaces. */
   showDeleted?: boolean | undefined;
-  /** A page token, received from a previous `ListWorkloadIdentityPoolNamespaces` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Required. The parent resource to list namespaces for. */
+  parent: string;
 }
 export type WorkloadIdentityPoolNamespaceList = Array<WorkloadIdentityPoolNamespace>;
 /** Response message for ListWorkloadIdentityPoolNamespaces. */
@@ -1861,12 +1861,12 @@ export interface ListProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIden
   fields?: string | undefined;
   /** A page token, received from a previous `ListWorkloadIdentityPoolManagedIdentities` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Required. The parent resource to list managed identities for. */
-  parent: string;
   /** Whether to return soft-deleted managed identities. */
   showDeleted?: boolean | undefined;
   /** The maximum number of managed identities to return. If unspecified, at most 50 managed identities are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
   pageSize?: number | undefined;
+  /** Required. The parent resource to list managed identities for. */
+  parent: string;
 }
 export type WorkloadIdentityPoolManagedIdentityList = Array<WorkloadIdentityPoolManagedIdentity>;
 /** Response message for ListWorkloadIdentityPoolManagedIdentities. */
@@ -1881,32 +1881,32 @@ export interface ListProjectsLocationsWorkloadIdentityPoolsProvidersRequest {
   fields?: string | undefined;
   /** A page token, received from a previous `ListWorkloadIdentityPoolProviders` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. The pool to list providers for. */
+  parent: string;
   /** The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. */
   pageSize?: number | undefined;
   /** Whether to return soft-deleted providers. */
   showDeleted?: boolean | undefined;
-  /** Required. The pool to list providers for. */
-  parent: string;
 }
 export type WorkloadIdentityPoolProviderList = Array<WorkloadIdentityPoolProvider>;
 /** Response message for ListWorkloadIdentityPoolProviders. */
 export interface ListWorkloadIdentityPoolProvidersResponse {
-  /** A list of providers. */
-  workloadIdentityPoolProviders?: WorkloadIdentityPoolProviderList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of providers. */
+  workloadIdentityPoolProviders?: WorkloadIdentityPoolProviderList | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. */
-  pageSize?: number | undefined;
   /** Whether to return soft deleted resources as well. */
   showDeleted?: boolean | undefined;
-  /** Required. The parent provider resource to list encryption keys for. */
-  parent: string;
   /** A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. The parent provider resource to list encryption keys for. */
+  parent: string;
+  /** The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. */
+  pageSize?: number | undefined;
 }
 export type WorkloadIdentityPoolProviderKeyList = Array<WorkloadIdentityPoolProviderKey>;
 /** Response message for ListWorkloadIdentityPoolProviderKeys. */
@@ -1920,14 +1920,14 @@ export type ListProjectsRolesViewEnum = "BASIC" | "FULL";
 export interface ListProjectsRolesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional pagination token returned in an earlier ListRolesResponse. */
-  pageToken?: string | undefined;
-  /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
-  pageSize?: number | undefined;
-  /** Include Roles that have been deleted. */
-  showDeleted?: boolean | undefined;
   /** Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. */
   view?: ListProjectsRolesViewEnum | (string & {}) | undefined;
+  /** Optional pagination token returned in an earlier ListRolesResponse. */
+  pageToken?: string | undefined;
+  /** Include Roles that have been deleted. */
+  showDeleted?: boolean | undefined;
+  /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
+  pageSize?: number | undefined;
   /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
   parent: string;
 }
@@ -1936,18 +1936,18 @@ export interface ListProjectsServiceAccountsRequest {
   fields?: string | undefined;
   /** Optional limit on the number of service accounts to include in the response. Further accounts can subsequently be obtained by including the ListServiceAccountsResponse.next_page_token in a subsequent request. The default is 20, and the maximum is 100. */
   pageSize?: number | undefined;
-  /** Required. The resource name of the project associated with the service accounts, such as `projects/my-project-123`. */
-  name: string;
   /** Optional pagination token returned in an earlier ListServiceAccountsResponse.next_page_token. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the project associated with the service accounts, such as `projects/my-project-123`. */
+  name: string;
 }
 export type ServiceAccountList = Array<ServiceAccount>;
 /** The service account list response. */
 export interface ListServiceAccountsResponse {
-  /** The list of matching service accounts. */
-  accounts?: ServiceAccountList | undefined;
   /** To retrieve the next page of results, set ListServiceAccountsRequest.page_token to this value. */
   nextPageToken?: string | undefined;
+  /** The list of matching service accounts. */
+  accounts?: ServiceAccountList | undefined;
 }
 export type ListProjectsServiceAccountsKeysKeyTypesEnum =
   | "KEY_TYPE_UNSPECIFIED"
@@ -1974,16 +1974,16 @@ export type ListRolesViewEnum = "BASIC" | "FULL";
 export interface ListRolesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional pagination token returned in an earlier ListRolesResponse. */
+  pageToken?: string | undefined;
+  /** Include Roles that have been deleted. */
+  showDeleted?: boolean | undefined;
   /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
   parent?: string | undefined;
   /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
   pageSize?: number | undefined;
-  /** Include Roles that have been deleted. */
-  showDeleted?: boolean | undefined;
   /** Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. */
   view?: ListRolesViewEnum | (string & {}) | undefined;
-  /** Optional pagination token returned in an earlier ListRolesResponse. */
-  pageToken?: string | undefined;
 }
 export interface PatchLocationsWorkforcePoolsRequest extends Omit<WorkforcePool, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1999,10 +1999,10 @@ export interface PatchLocationsWorkforcePoolsInstalledAppsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the workforce pool installed app. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
   name: string;
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchLocationsWorkforcePoolsProvidersRequest extends Omit<
   WorkforcePoolProvider,
@@ -2010,10 +2010,10 @@ export interface PatchLocationsWorkforcePoolsProvidersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
   name: string;
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchLocationsWorkforcePoolsProvidersScimTenantsRequest extends Omit<
   WorkforcePoolProviderScimTenant,
@@ -2021,10 +2021,10 @@ export interface PatchLocationsWorkforcePoolsProvidersScimTenantsRequest extends
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` */
-  name: string;
   /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` */
+  name: string;
 }
 export interface PatchLocationsWorkforcePoolsProvidersScimTenantsTokensRequest extends Omit<
   WorkforcePoolProviderScimToken,
@@ -2032,10 +2032,10 @@ export interface PatchLocationsWorkforcePoolsProvidersScimTenantsTokensRequest e
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` */
   name: string;
+  /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsLocationsWorkloadIdentityPoolsRequest extends Omit<
   WorkloadIdentityPool,
@@ -2059,10 +2059,10 @@ export interface PatchOrganizationsRolesRequest extends Omit<Role, "name"> {
 export interface PatchProjectsLocationsOauthClientsRequest extends Omit<OauthClient, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. */
-  name: string;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. */
+  name: string;
 }
 export interface PatchProjectsLocationsOauthClientsCredentialsRequest extends Omit<
   OauthClientCredential,
@@ -2070,10 +2070,10 @@ export interface PatchProjectsLocationsOauthClientsCredentialsRequest extends Om
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` */
   name: string;
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsWorkloadIdentityPoolsRequest extends Omit<
   WorkloadIdentityPool,
@@ -2161,13 +2161,13 @@ export interface QueryAuditableServicesResponse {
 export type QueryGrantableRolesRequestViewEnum = "BASIC" | "FULL";
 /** The grantable role query request. */
 export interface QueryGrantableRolesRequest {
-  /** Required. Required. The full resource name to query from the list of grantable roles. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. */
-  fullResourceName?: string | undefined;
   view?: QueryGrantableRolesRequestViewEnum | (string & {}) | undefined;
   /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 3,000. */
   pageSize?: number | undefined;
   /** Optional pagination token returned in an earlier QueryGrantableRolesResponse. */
   pageToken?: string | undefined;
+  /** Required. Required. The full resource name to query from the list of grantable roles. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. */
+  fullResourceName?: string | undefined;
 }
 export interface QueryGrantableRolesRolesRequest extends QueryGrantableRolesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2175,19 +2175,19 @@ export interface QueryGrantableRolesRolesRequest extends QueryGrantableRolesRequ
 }
 /** The grantable role query response. */
 export interface QueryGrantableRolesResponse {
-  /** The list of matching roles. */
-  roles?: RoleList | undefined;
   /** To retrieve the next page of results, set `QueryGrantableRolesRequest.page_token` to this value. */
   nextPageToken?: string | undefined;
+  /** The list of matching roles. */
+  roles?: RoleList | undefined;
 }
 /** A request to get permissions which can be tested on a resource. */
 export interface QueryTestablePermissionsRequest {
   /** Required. The full resource name to query from the list of testable permissions. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. */
   fullResourceName?: string | undefined;
-  /** Optional limit on the number of permissions to include in the response. The default is 100, and the maximum is 1,000. */
-  pageSize?: number | undefined;
   /** Optional pagination token returned in an earlier QueryTestablePermissionsRequest. */
   pageToken?: string | undefined;
+  /** Optional limit on the number of permissions to include in the response. The default is 100, and the maximum is 1,000. */
+  pageSize?: number | undefined;
 }
 export interface QueryTestablePermissionsPermissionsRequest extends QueryTestablePermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2197,17 +2197,17 @@ export type PermissionCustomRolesSupportLevelEnum = "SUPPORTED" | "TESTING" | "N
 export type PermissionStageEnum = "ALPHA" | "BETA" | "GA" | "DEPRECATED";
 /** A permission which can be included by a role. */
 export interface Permission {
+  /** The service API associated with the permission is not enabled. */
+  apiDisabled?: boolean | undefined;
+  /** A brief description of what this Permission is used for. */
+  description?: string | undefined;
+  /** The preferred name for this permission. If present, then this permission is an alias of, and equivalent to, the listed primary_permission. */
+  primaryPermission?: string | undefined;
+  /** The current custom role support level. */
+  customRolesSupportLevel?: PermissionCustomRolesSupportLevelEnum | undefined;
   onlyInPredefinedRoles?: boolean | undefined;
   /** The title of this Permission. */
   title?: string | undefined;
-  /** The current custom role support level. */
-  customRolesSupportLevel?: PermissionCustomRolesSupportLevelEnum | undefined;
-  /** A brief description of what this Permission is used for. */
-  description?: string | undefined;
-  /** The service API associated with the permission is not enabled. */
-  apiDisabled?: boolean | undefined;
-  /** The preferred name for this permission. If present, then this permission is an alias of, and equivalent to, the listed primary_permission. */
-  primaryPermission?: string | undefined;
   /** The name of this Permission. */
   name?: string | undefined;
   /** The current launch stage of the permission. */
@@ -2328,7 +2328,7 @@ export interface SignJwtProjectsServiceAccountsRequest extends SignJwtRequest {
 /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The service account sign JWT response. */
 export interface SignJwtResponse {
   /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The signed JWT. */
-  signedJwt?: string | undefined;
+  signedJwt?: Redacted.Redacted<string> | undefined;
   /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The id of the key used to sign the JWT. */
   keyId?: string | undefined;
 }
@@ -4545,7 +4545,7 @@ export const listOrganizationsRoles: API.PaginatedOperationMethod<
   ListRolesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1448, __c181, 0) as any as S.Schema<ListOrganizationsRolesRequest>,
-  output: __S(1456, __c182, 0) as any as S.Schema<ListRolesResponse>,
+  output: __S(1457, __c182, 1) as any as S.Schema<ListRolesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4564,8 +4564,8 @@ export const listProjectsLocationsOauthClients: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOauthClientsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1472, __c184, 0) as any as S.Schema<ListProjectsLocationsOauthClientsRequest>,
-  output: __S(1474, __c184, 2) as any as S.Schema<ListOauthClientsResponse>,
+  input: __S(1464, __c183, 0) as any as S.Schema<ListProjectsLocationsOauthClientsRequest>,
+  output: __S(1466, __c183, 2) as any as S.Schema<ListOauthClientsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4731,7 +4731,7 @@ export const listProjectsRoles: API.PaginatedOperationMethod<
   ListRolesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListProjectsRolesRequest>,
-  output: __S(1456, __c182, 0) as any as S.Schema<ListRolesResponse>,
+  output: __S(1457, __c182, 1) as any as S.Schema<ListRolesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4789,7 +4789,7 @@ export const listRoles: API.PaginatedOperationMethod<
   ListRolesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListRolesRequest>,
-  output: __S(1456, __c182, 0) as any as S.Schema<ListRolesResponse>,
+  output: __S(1457, __c182, 1) as any as S.Schema<ListRolesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5222,7 +5222,7 @@ export const queryGrantableRolesRoles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(209, __c26, 1) as any as S.Schema<QueryGrantableRolesRolesRequest>,
-  output: __S(210, __c26, 2) as any as S.Schema<QueryGrantableRolesResponse>,
+  output: __S(1457, __c182, 1) as any as S.Schema<QueryGrantableRolesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6098,10 +6098,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6118,10 +6118,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6148,9 +6148,9 @@ function __c3(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6179,9 +6179,9 @@ function __c4(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6195,8 +6195,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workloadIdentityPoolProviders: S.optional(__S(33, __c4, 1)),
           nextPageToken: S.optional(S.String),
+          workloadIdentityPoolProviders: S.optional(__S(33, __c4, 1)),
         }),
       ).annotate({ identifier: "ListWorkloadIdentityPoolProvidersResponse" });
   }
@@ -6207,10 +6207,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6236,10 +6236,10 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6258,8 +6258,8 @@ function __c7(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6273,8 +6273,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: S.optional(__S(57, __c7, 1)),
           nextPageToken: S.optional(S.String),
+          accounts: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "ListServiceAccountsResponse" });
   }
@@ -6307,11 +6307,11 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "v1/roles", baseUrl: "https://iam.googleapis.com/" })),
       ).annotate({ identifier: "ListRolesRequest" });
   }
@@ -6341,8 +6341,8 @@ function __c11(j: number): any {
           __S(577, __c72, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -6358,8 +6358,8 @@ function __c12(j: number): any {
           __S(622, __c77, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -6375,8 +6375,8 @@ function __c13(j: number): any {
           __S(656, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -6392,8 +6392,8 @@ function __c14(j: number): any {
           __S(672, __c84, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -6443,8 +6443,8 @@ function __c17(j: number): any {
           __S(720, __c90, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -6460,8 +6460,8 @@ function __c18(j: number): any {
           __S(736, __c92, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -6623,10 +6623,10 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fullResourceName: S.optional(S.String),
           view: S.optional(S.String),
           pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
+          fullResourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryGrantableRolesRequest" });
     case 1:
@@ -6644,13 +6644,6 @@ function __c26(j: number): any {
           }),
         ),
       ).annotate({ identifier: "QueryGrantableRolesRolesRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          roles: S.optional(__S(1464, __c183, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryGrantableRolesResponse" });
   }
 }
 function __c27(j: number): any {
@@ -6659,8 +6652,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fullResourceName: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryTestablePermissionsRequest" });
     case 1:
@@ -6681,12 +6674,12 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          apiDisabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          primaryPermission: S.optional(S.String),
+          customRolesSupportLevel: S.optional(S.String),
           onlyInPredefinedRoles: S.optional(S.Boolean),
           title: S.optional(S.String),
-          customRolesSupportLevel: S.optional(S.String),
-          description: S.optional(S.String),
-          apiDisabled: S.optional(S.Boolean),
-          primaryPermission: S.optional(S.String),
           name: S.optional(S.String),
           stage: S.optional(S.String),
         }),
@@ -6971,7 +6964,7 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signedJwt: S.optional(S.String),
+          signedJwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignJwtResponse" });
@@ -7046,19 +7039,19 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           details: S.optional(__S(361, __c45, 1)),
           message: S.optional(S.String),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(360, __c45, 0)),
-          name: S.optional(S.String),
           error: S.optional(__S(362, __c45, 2)),
+          response: S.optional(__S(360, __c45, 0)),
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(360, __c45, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -7503,8 +7496,8 @@ function __c69(j: number): any {
           __S(563, __c70, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            workforcePoolId: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
+            workforcePoolId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7529,22 +7522,22 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          disableProgrammaticSignin: S.optional(S.Boolean),
           allowedServices: S.optional(__S(561, __c70, 1)),
+          disableProgrammaticSignin: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AccessRestrictions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accessRestrictions: S.optional(__S(562, __c70, 2)),
-          disabled: S.optional(S.Boolean),
-          parent: S.optional(S.String),
-          sessionDuration: S.optional(S.String),
-          description: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          state: S.optional(S.String),
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          sessionDuration: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          accessRestrictions: S.optional(__S(562, __c70, 2)),
+          parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkforcePool" });
   }
@@ -7557,8 +7550,8 @@ function __c71(j: number): any {
           __S(577, __c72, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             workforcePoolInstalledAppId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7581,13 +7574,13 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          allScopesGranted: S.optional(S.Boolean),
           name: S.optional(S.String),
-          state: S.optional(S.String),
+          displayName: S.optional(S.String),
           description: S.optional(S.String),
           appMetadata: S.optional(__S(576, __c72, 0)),
-          allScopesGranted: S.optional(S.Boolean),
-          expireTime: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkforcePoolInstalledApp" });
   }
@@ -7600,8 +7593,8 @@ function __c73(j: number): any {
           __S(622, __c77, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             workforcePoolProviderId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7662,11 +7655,11 @@ function __c77(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attributesType: S.optional(S.String),
           queryParameters: S.optional(__S(616, __c77, 0)),
+          issuerUri: S.optional(S.String),
+          attributesType: S.optional(S.String),
           clientSecret: S.optional(__S(618, __c77, 2)),
           clientId: S.optional(S.String),
-          issuerUri: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client",
@@ -7682,32 +7675,32 @@ function __c77(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          clientSecret: S.optional(__S(618, __c77, 2)),
+          issuerUri: S.optional(S.String),
           webSsoConfig: S.optional(__S(620, __c77, 4)),
           clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(618, __c77, 2)),
           jwksJson: S.optional(S.String),
-          issuerUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidc" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
-          state: S.optional(S.String),
-          attributeSyncInterval: S.optional(S.String),
-          saml: S.optional(__S(608, __c76, 0)),
-          extraAttributesOauth2Client: S.optional(__S(619, __c77, 3)),
-          extendedAttributesOauth2Client: S.optional(__S(619, __c77, 3)),
           disabled: S.optional(S.Boolean),
-          attributeCondition: S.optional(S.String),
-          scimUsage: S.optional(S.String),
-          vendorType: S.optional(S.String),
-          displayName: S.optional(S.String),
-          detailedAuditLogging: S.optional(S.Boolean),
-          oidc: S.optional(__S(621, __c77, 5)),
-          name: S.optional(S.String),
           attributeMapping: S.optional(__S(592, __c74, 0)),
+          expireTime: S.optional(S.String),
           description: S.optional(S.String),
+          extendedAttributesOauth2Client: S.optional(__S(619, __c77, 3)),
+          oidc: S.optional(__S(621, __c77, 5)),
+          state: S.optional(S.String),
+          detailedAuditLogging: S.optional(S.Boolean),
+          attributeCondition: S.optional(S.String),
+          name: S.optional(S.String),
+          vendorType: S.optional(S.String),
+          extraAttributesOauth2Client: S.optional(__S(619, __c77, 3)),
+          attributeSyncInterval: S.optional(S.String),
+          displayName: S.optional(S.String),
+          saml: S.optional(__S(608, __c76, 0)),
+          scimUsage: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkforcePoolProvider" });
   }
@@ -7720,8 +7713,8 @@ function __c78(j: number): any {
           __S(640, __c80, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             workforcePoolProviderKeyId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7738,11 +7731,11 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          notAfterTime: S.optional(S.String),
+          key: S.optional(S.String),
+          format: S.optional(S.String),
           notBeforeTime: S.optional(S.String),
           keySpec: S.optional(S.String),
-          format: S.optional(S.String),
-          key: S.optional(S.String),
+          notAfterTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "KeyData" });
   }
@@ -7752,8 +7745,8 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
           expireTime: S.optional(S.String),
           keyData: S.optional(__S(632, __c79, 0)),
           use: S.optional(S.String),
@@ -7769,8 +7762,8 @@ function __c81(j: number): any {
           __S(656, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             workforcePoolProviderScimTenantId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7787,14 +7780,14 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          claimMapping: S.optional(__S(592, __c74, 0)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
           serviceAgent: S.optional(S.String),
+          claimMapping: S.optional(__S(592, __c74, 0)),
           baseUri: S.optional(S.String),
           purgeTime: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkforcePoolProviderScimTenant" });
   }
@@ -7807,8 +7800,8 @@ function __c83(j: number): any {
           __S(672, __c84, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             workforcePoolProviderScimTokenId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7825,9 +7818,9 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           securityToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           displayName: S.optional(S.String),
+          state: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkforcePoolProviderScimToken" });
@@ -7858,8 +7851,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
           role: S.optional(__S(696, __c87, 0)),
+          roleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRoleRequest" });
   }
@@ -7869,13 +7862,13 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          includedPermissions: S.optional(__S(600, __c75, 0)),
-          name: S.optional(S.String),
-          title: S.optional(S.String),
           stage: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
+          title: S.optional(S.String),
           etag: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+          includedPermissions: S.optional(__S(600, __c75, 0)),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Role" });
   }
@@ -7888,8 +7881,8 @@ function __c88(j: number): any {
           __S(720, __c90, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            oauthClientId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            oauthClientId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7912,17 +7905,17 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientType: S.optional(S.String),
-          state: S.optional(S.String),
-          allowedScopes: S.optional(__S(600, __c75, 0)),
-          allowedRedirectUris: S.optional(__S(600, __c75, 0)),
           clientId: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          description: S.optional(S.String),
           allowedGrantTypes: S.optional(__S(712, __c89, 0)),
-          displayName: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          allowedRedirectUris: S.optional(__S(600, __c75, 0)),
+          clientType: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          allowedScopes: S.optional(__S(600, __c75, 0)),
+          disabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OauthClient" });
   }
@@ -7935,8 +7928,8 @@ function __c91(j: number): any {
           __S(736, __c92, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            oauthClientCredentialId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            oauthClientCredentialId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7953,10 +7946,10 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "OauthClientCredential" });
   }
@@ -7969,8 +7962,8 @@ function __c93(j: number): any {
           __S(763, __c95, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             workloadIdentityPoolId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7989,15 +7982,15 @@ function __c94(j: number): any {
         S.Struct({
           pemCertificate: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TrustAnchor" });
+      ).annotate({ identifier: "IntermediateCA" });
     case 1:
       return S.Array(__S(752, __c94, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trustDefaultSharedCa: S.optional(S.Boolean),
-          trustAnchors: S.optional(__S(753, __c94, 1)),
           intermediateCas: S.optional(__S(753, __c94, 1)),
+          trustAnchors: S.optional(__S(753, __c94, 1)),
+          trustDefaultSharedCa: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TrustStore" });
   }
@@ -8005,35 +7998,35 @@ function __c94(j: number): any {
 function __c95(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(754, __c94, 2));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          additionalTrustBundles: S.optional(__S(760, __c95, 0)),
+          lifetime: S.optional(S.String),
+          useDefaultSharedCa: S.optional(S.Boolean),
+          caPools: S.optional(__S(592, __c74, 0)),
+          rotationWindowPercentage: S.optional(S.Number),
+          keyAlgorithm: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InlineTrustConfig" });
+      ).annotate({ identifier: "InlineCertificateIssuanceConfig" });
+    case 1:
+      return S.Record(S.String, __S(754, __c94, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rotationWindowPercentage: S.optional(S.Number),
-          caPools: S.optional(__S(592, __c74, 0)),
-          useDefaultSharedCa: S.optional(S.Boolean),
-          keyAlgorithm: S.optional(S.String),
-          lifetime: S.optional(S.String),
+          additionalTrustBundles: S.optional(__S(761, __c95, 1)),
         }),
-      ).annotate({ identifier: "InlineCertificateIssuanceConfig" });
+      ).annotate({ identifier: "InlineTrustConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          state: S.optional(S.String),
+          inlineCertificateIssuanceConfig: S.optional(__S(760, __c95, 0)),
           disabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
           displayName: S.optional(S.String),
-          inlineTrustConfig: S.optional(__S(761, __c95, 1)),
-          name: S.optional(S.String),
           expireTime: S.optional(S.String),
+          name: S.optional(S.String),
+          inlineTrustConfig: S.optional(__S(762, __c95, 2)),
           mode: S.optional(S.String),
-          inlineCertificateIssuanceConfig: S.optional(__S(762, __c95, 2)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPool" });
   }
@@ -8070,11 +8063,11 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          ownerService: S.optional(__S(776, __c97, 0)),
           expireTime: S.optional(S.String),
-          state: S.optional(S.String),
+          name: S.optional(S.String),
           disabled: S.optional(S.Boolean),
+          state: S.optional(S.String),
+          ownerService: S.optional(__S(776, __c97, 0)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolNamespace" });
@@ -8110,10 +8103,10 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          description: S.optional(S.String),
           name: S.optional(S.String),
+          expireTime: S.optional(S.String),
           disabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolManagedIdentity" });
   }
@@ -8150,34 +8143,34 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Aws" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          issuerUri: S.optional(S.String),
           jwksJson: S.optional(S.String),
           allowedAudiences: S.optional(__S(600, __c75, 0)),
+          issuerUri: S.optional(S.String),
           discoveryUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Oidc" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Aws" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
-          x509: S.optional(__S(808, __c101, 0)),
-          aws: S.optional(__S(809, __c101, 1)),
-          description: S.optional(S.String),
-          saml: S.optional(__S(608, __c76, 0)),
           displayName: S.optional(S.String),
           actorProviders: S.optional(__S(600, __c75, 0)),
-          oidc: S.optional(__S(810, __c101, 2)),
-          state: S.optional(S.String),
-          attributeMapping: S.optional(__S(592, __c74, 0)),
-          name: S.optional(S.String),
           disabled: S.optional(S.Boolean),
+          x509: S.optional(__S(808, __c101, 0)),
+          state: S.optional(S.String),
+          oidc: S.optional(__S(809, __c101, 1)),
           attributeCondition: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          aws: S.optional(__S(810, __c101, 2)),
+          attributeMapping: S.optional(__S(592, __c74, 0)),
+          saml: S.optional(__S(608, __c76, 0)),
+          expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolProvider" });
   }
@@ -8210,11 +8203,11 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
+          keyData: S.optional(__S(632, __c79, 0)),
           expireTime: S.optional(S.String),
           use: S.optional(S.String),
-          keyData: S.optional(__S(632, __c79, 0)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolProviderKey" });
   }
@@ -8244,8 +8237,8 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
           serviceAccount: S.optional(__S(848, __c106, 0)),
+          accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateServiceAccountRequest" });
     case 1:
@@ -8271,15 +8264,15 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          uniqueId: S.optional(S.String),
-          description: S.optional(S.String),
-          oauth2ClientId: S.optional(S.String),
           disabled: S.optional(S.Boolean),
           name: S.optional(S.String),
-          email: S.optional(S.String),
           projectId: S.optional(S.String),
+          oauth2ClientId: S.optional(S.String),
+          uniqueId: S.optional(S.String),
+          displayName: S.optional(S.String),
           etag: S.optional(S.String),
+          description: S.optional(S.String),
+          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAccount" });
   }
@@ -8316,8 +8309,8 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           value: S.optional(S.String),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendedStatus" });
     case 1:
@@ -8325,18 +8318,18 @@ function __c108(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyOrigin: S.optional(S.String),
-          keyType: S.optional(S.String),
-          disableReason: S.optional(S.String),
-          privateKeyData: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          keyAlgorithm: S.optional(S.String),
-          name: S.optional(S.String),
-          publicKeyData: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          validAfterTime: S.optional(S.String),
-          privateKeyType: S.optional(S.String),
-          validBeforeTime: S.optional(S.String),
           extendedStatus: S.optional(__S(865, __c108, 1)),
+          disableReason: S.optional(S.String),
+          keyType: S.optional(S.String),
+          privateKeyType: S.optional(S.String),
+          keyAlgorithm: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          keyOrigin: S.optional(S.String),
+          publicKeyData: S.optional(S.String),
+          privateKeyData: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          validAfterTime: S.optional(S.String),
+          validBeforeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAccountKey" });
   }
@@ -8720,9 +8713,9 @@ function __c134(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(600, __c75, 0)),
-          condition: S.optional(__S(1080, __c135, 0)),
           role: S.optional(S.String),
+          condition: S.optional(__S(1080, __c135, 0)),
+          members: S.optional(__S(600, __c75, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 5:
@@ -8731,9 +8724,9 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           auditConfigs: S.optional(__S(1075, __c134, 3)),
-          bindings: S.optional(__S(1077, __c134, 5)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
+          bindings: S.optional(__S(1077, __c134, 5)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -8743,10 +8736,10 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
           expression: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
   }
@@ -8797,8 +8790,8 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9206,8 +9199,8 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fullResourceName: S.optional(S.String),
           condition: S.optional(__S(1080, __c135, 0)),
+          fullResourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LintPolicyRequest" });
     case 1:
@@ -9228,9 +9221,9 @@ function __c168(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          debugMessage: S.optional(S.String),
-          validationUnitName: S.optional(S.String),
           locationOffset: S.optional(S.Number),
+          validationUnitName: S.optional(S.String),
+          debugMessage: S.optional(S.String),
           level: S.optional(S.String),
           fieldName: S.optional(S.String),
           severity: S.optional(S.String),
@@ -9252,10 +9245,10 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9273,8 +9266,8 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           attestationRules: S.optional(__S(1368, __c171, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAttestationRulesResponse" });
   }
@@ -9291,10 +9284,10 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9314,10 +9307,10 @@ function __c173(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9332,8 +9325,8 @@ function __c173(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workforcePools: S.optional(__S(1385, __c173, 1)),
           nextPageToken: S.optional(S.String),
+          workforcePools: S.optional(__S(1385, __c173, 1)),
         }),
       ).annotate({ identifier: "ListWorkforcePoolsResponse" });
   }
@@ -9344,10 +9337,10 @@ function __c174(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9373,10 +9366,10 @@ function __c175(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9390,8 +9383,8 @@ function __c175(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workforcePoolProviders: S.optional(__S(1401, __c175, 1)),
           nextPageToken: S.optional(S.String),
+          workforcePoolProviders: S.optional(__S(1401, __c175, 1)),
         }),
       ).annotate({ identifier: "ListWorkforcePoolProvidersResponse" });
   }
@@ -9403,9 +9396,9 @@ function __c176(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9419,8 +9412,8 @@ function __c176(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workforcePoolProviderKeys: S.optional(__S(1409, __c176, 1)),
           nextPageToken: S.optional(S.String),
+          workforcePoolProviderKeys: S.optional(__S(1409, __c176, 1)),
         }),
       ).annotate({ identifier: "ListWorkforcePoolProviderKeysResponse" });
   }
@@ -9431,8 +9424,8 @@ function __c177(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -9461,9 +9454,9 @@ function __c178(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9477,8 +9470,8 @@ function __c178(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           workforcePoolProviderScimTokens: S.optional(__S(1425, __c178, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkforcePoolProviderScimTokensResponse" });
   }
@@ -9489,9 +9482,9 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -9510,8 +9503,8 @@ function __c180(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           workloadIdentityPools: S.optional(__S(1440, __c180, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkloadIdentityPoolsResponse" });
   }
@@ -9522,11 +9515,11 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9540,10 +9533,12 @@ function __c181(j: number): any {
 function __c182(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(696, __c87, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          roles: S.optional(__S(1464, __c183, 0)),
+          roles: S.optional(__S(1456, __c182, 0)),
         }),
       ).annotate({ identifier: "ListRolesResponse" });
   }
@@ -9551,19 +9546,13 @@ function __c182(j: number): any {
 function __c183(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(696, __c87, 0));
-  }
-}
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9578,7 +9567,7 @@ function __c184(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          oauthClients: S.optional(__S(1473, __c184, 1)),
+          oauthClients: S.optional(__S(1465, __c183, 1)),
         }),
       ).annotate({ identifier: "ListOauthClientsResponse" });
   }

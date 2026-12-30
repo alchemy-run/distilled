@@ -118,12 +118,12 @@ export class NotFound
 export type StringList = Array<string>;
 /** Request to kick off an Archive job. */
 export interface ArchiveInitiatePortabilityRequest {
+  /** Optional. The timestamp that represents the end point for the data you are exporting. If the end_time is not specified in the InitiatePortabilityArchiveRequest, this field is set to the latest available data. */
+  endTime?: string | undefined;
   /** The resources from which you're exporting data. These values have a 1:1 correspondence with the OAuth scopes. */
   resources?: StringList | undefined;
   /** Optional. The timestamp that represents the starting point for the data you are exporting. If the start_time is not specified in the InitiatePortabilityArchiveRequest, the field is set to the earliest available data. */
   startTime?: string | undefined;
-  /** Optional. The timestamp that represents the end point for the data you are exporting. If the end_time is not specified in the InitiatePortabilityArchiveRequest, this field is set to the latest available data. */
-  endTime?: string | undefined;
 }
 export interface ArchiveInitiatePortabilityRequest_ extends ArchiveInitiatePortabilityRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -336,9 +336,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          endTime: S.optional(S.String),
           resources: S.optional(__S(4, __c1, 0)),
           startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArchiveInitiatePortabilityRequest" });
     case 1:

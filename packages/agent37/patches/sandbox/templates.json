@@ -1,5 +1,5 @@
 {
-  "description": "Template and build facts the page gives in prose (https://www.agent37.com/docs/agents-api/templates). Its endpoint table describes four answers in words: `POST /v1/templates` \"`201` with the new workspace template\", `GET /v1/templates/{name}` \"`200` with one template, system or workspace\", `PATCH /v1/templates/{name}` \"`200` with the updated workspace template\", `GET /v1/template-builds/{id}` \"`200` with the build, including the published template once it succeeds\". The build is the logs answer without the log: \"`GET /v1/template-builds/{id}` returns the build; `GET /v1/template-builds/{id}/logs?offset=N` returns the same fields plus a chunk of build log\". A build's `status`: \"`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.\" Its `error`, `template`, `started` and `finished` come and go with the status: \"On `failed`, the reason as `{ \\\"code\\\", \\\"message\\\" }`\", \"On `succeeded`, the published result\", \"Set once it starts\", \"Set once it succeeds or fails\". The rest is the templates page again. An edit clears two fields with `null`: \"`default_port` (send `null` to clear it back to the `3737` fallback), `entrypoint` (send `null` to go back to the image's own command)\". `upload_url`: \"It is a bearer credential: send no Agent37 key to it, and do not log or share it.\" `secrets`: \"Build secrets, `{ \\\"<id>\\\": \\\"<value>\\\" }`. Each id [...] is mounted for `RUN --mount=type=secret,id=<id>` steps [...] and never written into the image.\" `offset` on the logs request is the number the answer gives: \"`GET /v1/template-builds/{id}/logs?offset=N` returns the same fields plus a chunk of build log starting at `offset`. Pass the returned `offset` back to tail incrementally\", where the answer's field is \"**offset** `integer`\"; a URL shows only text, so the example's `offset=0` types nothing.",
+  "description": "Template and build facts the page gives in prose (https://www.agent37.com/docs/agents-api/templates). Its endpoint table describes four answers in words: `POST /v1/templates` \"`201` with the new workspace template\", `GET /v1/templates/{name}` \"`200` with one template, system or workspace\", `PATCH /v1/templates/{name}` \"`200` with the updated workspace template\", `GET /v1/template-builds/{id}` \"`200` with the build, including the published template once it succeeds\". The build is the logs answer without the log: \"`GET /v1/template-builds/{id}` returns the build; `GET /v1/template-builds/{id}/logs?offset=N` returns the same fields plus a chunk of build log\". A build's `status`: \"`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.\" Its `error`, `template`, `started` and `finished` come and go with the status: \"On `failed`, the reason as `{ \\\"code\\\", \\\"message\\\" }`\", \"On `succeeded`, the published result\", \"Set once it starts\", \"Set once it succeeds or fails\". The rest is the templates page again. An edit clears two fields with `null`: \"`default_port` (send `null` to clear it back to the `3737` fallback), `entrypoint` (send `null` to go back to the image's own command)\". `upload_url`: \"It is a bearer credential: send no Agent37 key to it, and do not log or share it.\" `secrets`: \"Build secrets, `{ \\\"<id>\\\": \\\"<value>\\\" }`. Each id [...] is mounted for `RUN --mount=type=secret,id=<id>` steps [...] and never written into the image.\" `offset` on the logs request is the number the answer gives: \"`GET /v1/template-builds/{id}/logs?offset=N` returns the same fields plus a chunk of build log starting at `offset`. Pass the returned `offset` back to tail incrementally\", where the answer's field is \"**offset** `integer`\"; a URL shows only text, so the example's `offset=0` types nothing. `mode` on a template: \"Only on a template that is a snapshot of an instance: `full` when it holds that instance's running programs beside its files, `filesystem` when it holds its files alone\"; the snapshot answer (https://www.agent37.com/docs/agents-api/instances/snapshot) shows `\"mode\": \"filesystem\"` on the template. On a revision, `snapshot_id`, `size_bytes` and `mode`: \"all three are `null` on a revision built from an image\".",
   "patches": [
     {
       "op": "replace",
@@ -166,6 +166,21 @@
       "op": "replace",
       "path": "/shapes/com.agent37.sandbox#GetTemplateBuildLogsRequest/members/offset/target",
       "value": "smithy.api#Integer"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Template/members/mode",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Only on a template that is a snapshot of an instance: `full` when it holds that instance's running programs beside its files, `filesystem` when it holds its files alone."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#TemplateRevision/members/mode/traits/com.distilled.openapi#nullable",
+      "value": {}
     }
   ]
 }

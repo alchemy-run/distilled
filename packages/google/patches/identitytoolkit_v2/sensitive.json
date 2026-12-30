@@ -1,0 +1,10 @@
+{
+  "description": "`GoogleCloudIdentitytoolkitAdminV2HashConfig.signerKey` is the password-hash signer key of the tenant's hash config: the Discovery document describes it as \"Output only. Signer key in base64.\" The shared secret-name rule does not match `signerKey`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/identity-platform/docs/reference/rest/v2/projects.tenants. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.identitytoolkit_v2#GoogleCloudIdentitytoolkitAdminV2HashConfig/members/signerKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

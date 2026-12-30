@@ -102,18 +102,25 @@ const deref = (spec: any, schema: any): any => {
  * A property's schema through `$ref`s and `allOf`. An operation's response
  * is `allOf: [{ properties: { result: <its type> } }, <shared envelope>]`,
  * and the shared envelope declares `result` too, as a placeholder
- * (`anyOf: [object, array, string]`). A placeholder loses to any other
- * declaration; otherwise the declaration nearest the schema wins, and a
- * later branch wins a tie.
+ * (`anyOf: [object, array, string]`) or as the fields every setting has
+ * (`editable`). A placeholder loses to any other declaration. Object
+ * declarations merge, led by the one nearest the schema (a later branch wins
+ * a tie), whose member types win; any other kind keeps only the nearest.
  */
 const findProperty = (spec: any, schema: any, name: string): any => {
   const found: Array<{ schema: any; depth: number }> = [];
   collectPropertyAt(spec, schema, name, 0, found);
   const typed = found.filter((f) => !isPlaceholder(spec, f.schema));
-  const pool = typed.length > 0 ? typed : found;
-  let best: { schema: any; depth: number } | undefined;
-  for (const f of pool) if (best === undefined || f.depth <= best.depth) best = f;
-  return best?.schema;
+  const [nearest, ...others] = (typed.length > 0 ? typed : found)
+    .toReversed()
+    .sort((a, b) => a.depth - b.depth)
+    .map((f) => f.schema);
+  if (!isObjectSchema(spec, nearest)) return nearest;
+  const known = propertyNames(spec, nearest);
+  const more = others.filter(
+    (o) => isObjectSchema(spec, o) && [...propertyNames(spec, o)].some((p) => !known.has(p)),
+  );
+  return more.length > 0 ? { allOf: [nearest, ...more] } : nearest;
 };
 
 const collectPropertyAt = (

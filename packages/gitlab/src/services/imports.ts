@@ -194,7 +194,7 @@ export interface GetBulkImportsEntitiesRequest {
 export type GetBulkImportsEntitiesResponseBodyList = Array<APIEntitiesBulkImportsEntity>;
 export type GetBulkImportsEntitiesResponse = GetBulkImportsEntitiesResponseBodyList;
 export type CreateBulkImportError = GitLabOpError;
-/** Start a group or project migration Starts a group or project migration. To migrate a project, specify `entities[project_entity]`. */
+/** Start a group or project migration Starts a group or project migration. To migrate a project, set `entities[source_type]` to `project_entity`. */
 export const createBulkImport: API.OperationMethod<
   CreateBulkImportRequest,
   APIEntitiesBulkImport,

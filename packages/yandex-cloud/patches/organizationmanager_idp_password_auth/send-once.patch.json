@@ -1,0 +1,12 @@
+{
+  "description": "The spec says of `PasswordAuthService/BeginAuthentication`: \"Non-idempotent; do not retry automatically\", and that failed attempts lead to a temporary password lockout (yandex/cloud/organizationmanager/v1/idp/password_auth_service.proto). The default policy would send it again after a 5xx or a lost response, so it is sent once.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/cloud.yandex.organizationmanager.idp.password.auth#BeginAuthentication/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
   CommaDelimited,
   DeepObject,

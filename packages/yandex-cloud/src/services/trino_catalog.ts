@@ -387,6 +387,39 @@ export interface ListCatalogsResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListCatalogsRequest.page_size], use the [next_page_token] as the value for the [ListCatalogsRequest.page_token] parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
 }
+export interface CatalogEntry {
+  /** ID of an existing catalog. Omit to create a new catalog. */
+  catalogId?: string | undefined;
+  /** Complete desired catalog specification. */
+  catalog?: CatalogSpec | undefined;
+}
+export type CatalogEntryList = Array<CatalogEntry>;
+export interface SetCatalogsRequest {
+  /** ID of the Trino cluster whose catalog list is updated. */
+  clusterId: string;
+  /** Complete desired catalog list. Existing catalogs omitted here are deleted. Secret values, such as passwords, are preserved if set to the empty value. Changing a JDBC connection URL requires an explicit password. */
+  catalogs?: CatalogEntryList | undefined;
+}
+export interface SetCatalogsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 /** CatalogUpdateSpec defines changes to an existing catalog. Fields are optional and only provided fields will be updated. */
 export interface CatalogUpdateSpec {
   /** New name of the catalog. */
@@ -510,6 +543,24 @@ export const listCatalogs: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type SetCatalogsError = YandexCloudOpError;
+/** Sets the complete list of catalogs in a Trino cluster. */
+export const setCatalogs: API.OperationMethod<
+  SetCatalogsRequest,
+  SetCatalogsResponse,
+  SetCatalogsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(258, __c8, 2) as any as S.Schema<SetCatalogsRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<SetCatalogsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetCatalogs",
+}));
+
 export type UpdateCatalogError = YandexCloudOpError;
 /** Updates the specified Trino Catalog. */
 export const updateCatalog: API.OperationMethod<
@@ -518,7 +569,7 @@ export const updateCatalog: API.OperationMethod<
   UpdateCatalogError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateCatalogRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateCatalogRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateCatalogResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -830,6 +881,33 @@ function __c7(j: number): any {
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          catalogId: S.optional(S.String),
+          catalog: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "CatalogEntry" });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clusterId: S.String.pipe(T.Label()),
+          catalogs: S.optional(__S(257, __c8, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/managed-trino/v1/clusters/{clusterId}/catalogs:set",
+            code: 200,
+            server: "trino.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "SetCatalogsRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

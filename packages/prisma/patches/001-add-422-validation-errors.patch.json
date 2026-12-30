@@ -38,13 +38,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.prisma#DeleteV1DatabasesByDatabaseId/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.prisma#GetV1DatabasesByDatabaseIdConnections/errors",
       "before": "traits",
       "value": [

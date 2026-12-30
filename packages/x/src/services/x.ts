@@ -2889,6 +2889,8 @@ export interface CreateDirectMessagesConversationResponse {
   errors?: CreateDirectMessagesConversationResponseErrorsList | undefined;
 }
 export interface CreateListsRequest {
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   /** Description of the List (up to 100 characters). */
   description?: string | undefined;
   /** Name of the List (1-25 characters). */
@@ -3199,6 +3201,8 @@ export type CreatePostsRequestReplySettings =
   | "subscribers"
   | "verified";
 export interface CreatePostsRequest {
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   /** Card URI parameter. */
   card_uri?: string | undefined;
   /** Clip of another Post's video to share. Cannot be combined with media, a poll, a card, a quoted Post or a direct message deep link. */
@@ -3435,6 +3439,8 @@ export type CreateUsersBookmarkRequestTweetIdsList = Array<string>;
 export interface CreateUsersBookmarkRequest {
   /** The authenticated user's numeric ID, not `me`: the `id` from Get My User (`GET /2/users/me`). */
   id: string;
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   /** Optional ID of the Bookmark folder to add the Post(s) to. When omitted, Posts are added to the user's top-level Bookmarks only. A bulk request uses this one folder for every ID. */
   folder_id?: string | undefined;
   /** The ID of the Post to add to the user's Bookmarks. Mutually exclusive with `tweet_ids`. */
@@ -12235,6 +12241,8 @@ export interface LeaveCallResponse {
 }
 export interface LikePostRequest {
   id: string;
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   tweet_id: string;
 }
 export interface LikePostResponseData {
@@ -12255,6 +12263,8 @@ export interface LinkCallCalendarRequest {
 export interface LinkCallCalendarResponseData {
   /** Email address of the linked calendar account, when reported. */
   account_email?: string | undefined;
+  /** Whether events from this linked calendar are excluded from availability checks, when reported. */
+  exclude_from_busy?: boolean | undefined;
   /** Opaque identifier for this linked calendar row, when reported. */
   link_id?: string | undefined;
   /** When the calendar was linked (RFC 3339). */
@@ -12267,6 +12277,8 @@ export interface LinkCallCalendarResponseData {
   source: string;
   /** State of the link: linked or revoked. */
   status: string;
+  /** Whether this linked calendar is the write-back target for scheduled calls, when reported. */
+  write_target?: boolean | undefined;
 }
 export type LinkCallCalendarResponseErrorsList = Array<Problem>;
 export interface LinkCallCalendarResponse {
@@ -12321,6 +12333,16 @@ export interface ListBroadcastsResponse {
   data?: ListBroadcastsResponseDataList | undefined;
   errors?: ListBroadcastsResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
+}
+export interface ListCallCalendarsRequest {}
+export type ListCallCalendarsResponseData = LinkCallCalendarResponseData;
+export type ListCallCalendarsResponseDataList = Array<LinkCallCalendarResponseData>;
+export type ListCallCalendarsResponseErrorsList = Array<Problem>;
+export type ListCallCalendarsResponseMeta = GetBroadcastCohostsResponseMeta;
+export interface ListCallCalendarsResponse {
+  data?: ListCallCalendarsResponseDataList | undefined;
+  errors?: ListCallCalendarsResponseErrorsList | undefined;
+  meta?: GetBroadcastCohostsResponseMeta | undefined;
 }
 export interface ListLiveCategoriesRequest {}
 export interface ListLiveCategoriesResponseData {
@@ -13002,6 +13024,8 @@ export interface RemoveMediaFromLibraryResponse {
 }
 export interface RepostPostRequest {
   id: string;
+  /** Optional caller-generated key (1-255 printable ASCII characters without spaces) for best-effort POST retry deduplication. When enabled for the calling app (and outside Zero-Data-Retention or payloads over 1 MiB), retrying the same request within 24 hours replays the stored response with `idempotency-replayed: true` instead of re-executing the mutation; otherwise the header is ignored. */
+  idempotencyKey?: string | undefined;
   tweet_id: string;
 }
 export interface RepostPostResponseData {
@@ -16106,6 +16130,22 @@ export interface UnlikePostResponse {
   data?: UnlikePostResponseData | undefined;
   errors?: UnlikePostResponseErrorsList | undefined;
 }
+export type UnlinkCallCalendarRequestProvider = "google" | "outlook";
+export interface UnlinkCallCalendarRequest {
+  /** Calendar provider to unlink: google or outlook. */
+  provider: UnlinkCallCalendarRequestProvider | (string & {});
+  /** Opaque identifier of one linked calendar row to unlink (from List Call Calendars). Omit to unlink all calendars for that provider. */
+  link_id?: string | undefined;
+}
+export interface UnlinkCallCalendarResponseData {
+  /** Whether the calendar link was unlinked. */
+  unlinked: boolean;
+}
+export type UnlinkCallCalendarResponseErrorsList = Array<Problem>;
+export interface UnlinkCallCalendarResponse {
+  data?: UnlinkCallCalendarResponseData | undefined;
+  errors?: UnlinkCallCalendarResponseErrorsList | undefined;
+}
 export interface UnmuteBroadcastChatUserRequest {
   id: string;
   /** A 64-bit signed integer. */
@@ -17046,8 +17086,8 @@ export const addChatGroupAdmins: API.OperationMethod<
   AddChatGroupAdminsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<AddChatGroupAdminsRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<AddChatGroupAdminsResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<AddChatGroupAdminsRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<AddChatGroupAdminsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17064,8 +17104,8 @@ export const addChatGroupMembers: API.OperationMethod<
   AddChatGroupMembersError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<AddChatGroupMembersRequest>,
-  output: __S(8514, __c266, 2) as any as S.Schema<AddChatGroupMembersResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<AddChatGroupMembersRequest>,
+  output: __S(8610, __c269, 2) as any as S.Schema<AddChatGroupMembersResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17082,8 +17122,8 @@ export const addChatModerator: API.OperationMethod<
   AddChatModeratorError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<AddChatModeratorRequest>,
-  output: __S(9153, __c286, 1) as any as S.Schema<AddChatModeratorResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<AddChatModeratorRequest>,
+  output: __S(9249, __c289, 1) as any as S.Schema<AddChatModeratorResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17100,8 +17140,8 @@ export const addConversationKeys: API.OperationMethod<
   AddConversationKeysError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<AddConversationKeysRequest>,
-  output: __S(9634, __c301, 2) as any as S.Schema<AddConversationKeysResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<AddConversationKeysRequest>,
+  output: __S(9730, __c304, 2) as any as S.Schema<AddConversationKeysResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17118,8 +17158,8 @@ export const addListsMember: API.OperationMethod<
   AddListsMemberError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<AddListsMemberRequest>,
-  output: __S(10049, __c314, 1) as any as S.Schema<AddListsMemberResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<AddListsMemberRequest>,
+  output: __S(10145, __c317, 1) as any as S.Schema<AddListsMemberResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17136,8 +17176,8 @@ export const addMediaToLibrary: API.OperationMethod<
   AddMediaToLibraryError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<AddMediaToLibraryRequest>,
-  output: __S(10402, __c325, 2) as any as S.Schema<AddMediaToLibraryResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<AddMediaToLibraryRequest>,
+  output: __S(10498, __c328, 2) as any as S.Schema<AddMediaToLibraryResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17154,8 +17194,8 @@ export const addPostToAmplifyPrograms: API.OperationMethod<
   AddPostToAmplifyProgramsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<AddPostToAmplifyProgramsRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<AddPostToAmplifyProgramsResponse>,
+  input: __S(10912, __c341, 0) as any as S.Schema<AddPostToAmplifyProgramsRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<AddPostToAmplifyProgramsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17165,15 +17205,15 @@ export const addPostToAmplifyPrograms: API.OperationMethod<
 }));
 
 export type AddUserPublicKeyError = XOpError;
-/** Add Public Key Registers a user's public key for X Chat encryption. */
+/** Add Public Key Registers a user's public key for X Chat encryption. If the account already has a key, the new key replaces it. X's apps then use only the new key, so the owner is locked out of X Chat unless you back up the new private key with a passcode, using the new key's `juicebox_config`. To set up X Chat, first call Get User Public Keys (`GET /2/users/{id}/public_keys`), and reuse the existing key if there is one. To rotate keys, back up the new private key and keep the old one, because messages encrypted to the old key still need it. */
 export const addUserPublicKey: API.OperationMethod<
   AddUserPublicKeyRequest,
   AddUserPublicKeyResponse,
   AddUserPublicKeyError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11265, __c352, 1) as any as S.Schema<AddUserPublicKeyRequest>,
-  output: __S(11267, __c352, 3) as any as S.Schema<AddUserPublicKeyResponse>,
+  input: __S(11361, __c355, 1) as any as S.Schema<AddUserPublicKeyRequest>,
+  output: __S(11363, __c355, 3) as any as S.Schema<AddUserPublicKeyResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17370,8 +17410,8 @@ export const createAccountActivitySubscription: API.OperationMethod<
   CreateAccountActivitySubscriptionError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<CreateAccountActivitySubscriptionRequest2>,
-  output: __S(5057, __c158, 1) as any as S.Schema<CreateAccountActivitySubscriptionResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<CreateAccountActivitySubscriptionRequest2>,
+  output: __S(5089, __c159, 1) as any as S.Schema<CreateAccountActivitySubscriptionResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17406,8 +17446,8 @@ export const createBot: API.OperationMethod<
   CreateBotError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<CreateBotRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<CreateBotResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<CreateBotRequest>,
+  output: __S(6018, __c188, 2) as any as S.Schema<CreateBotResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17424,8 +17464,8 @@ export const createBroadcast: API.OperationMethod<
   CreateBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<CreateBroadcastRequest>,
-  output: __S(6369, __c199, 1) as any as S.Schema<CreateBroadcastResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<CreateBroadcastRequest>,
+  output: __S(6401, __c200, 1) as any as S.Schema<CreateBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17460,8 +17500,8 @@ export const createChatConversation: API.OperationMethod<
   CreateChatConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<CreateChatConversationRequest>,
-  output: __S(7170, __c224, 2) as any as S.Schema<CreateChatConversationResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<CreateChatConversationRequest>,
+  output: __S(7202, __c225, 2) as any as S.Schema<CreateChatConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17478,8 +17518,8 @@ export const createChatGroupAdminRequest: API.OperationMethod<
   CreateChatGroupAdminRequestError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<CreateChatGroupAdminRequestRequest>,
-  output: __S(7553, __c236, 1) as any as S.Schema<CreateChatGroupAdminRequestResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<CreateChatGroupAdminRequestRequest>,
+  output: __S(7585, __c237, 1) as any as S.Schema<CreateChatGroupAdminRequestResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17496,8 +17536,8 @@ export const createChatGroupJoinRequest: API.OperationMethod<
   CreateChatGroupJoinRequestError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<CreateChatGroupJoinRequestRequest>,
-  output: __S(7553, __c236, 1) as any as S.Schema<CreateChatGroupJoinRequestResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<CreateChatGroupJoinRequestRequest>,
+  output: __S(7585, __c237, 1) as any as S.Schema<CreateChatGroupJoinRequestResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17514,8 +17554,8 @@ export const createCommunityNotes: API.OperationMethod<
   CreateCommunityNotesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8289, __c259, 1) as any as S.Schema<CreateCommunityNotesRequest>,
-  output: __S(8290, __c259, 2) as any as S.Schema<CreateCommunityNotesResponse>,
+  input: __S(8321, __c260, 1) as any as S.Schema<CreateCommunityNotesRequest>,
+  output: __S(8322, __c260, 2) as any as S.Schema<CreateCommunityNotesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17532,8 +17572,8 @@ export const createComplianceJobs: API.OperationMethod<
   CreateComplianceJobsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<CreateComplianceJobsRequest>,
-  output: __S(8480, __c265, 0) as any as S.Schema<CreateComplianceJobsResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<CreateComplianceJobsRequest>,
+  output: __S(8576, __c268, 0) as any as S.Schema<CreateComplianceJobsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17550,8 +17590,8 @@ export const createDirectMessagesByConversationId: API.OperationMethod<
   CreateDirectMessagesByConversationIdError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<CreateDirectMessagesByConversationIdRequest>,
-  output: __S(8611, __c269, 3) as any as S.Schema<CreateDirectMessagesByConversationIdResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<CreateDirectMessagesByConversationIdRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<CreateDirectMessagesByConversationIdResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17568,8 +17608,8 @@ export const createDirectMessagesByParticipantId: API.OperationMethod<
   CreateDirectMessagesByParticipantIdError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<CreateDirectMessagesByParticipantIdRequest>,
-  output: __S(8611, __c269, 3) as any as S.Schema<CreateDirectMessagesByParticipantIdResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<CreateDirectMessagesByParticipantIdRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<CreateDirectMessagesByParticipantIdResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17586,8 +17626,8 @@ export const createDirectMessagesConversation: API.OperationMethod<
   CreateDirectMessagesConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8673, __c271, 1) as any as S.Schema<CreateDirectMessagesConversationRequest>,
-  output: __S(8611, __c269, 3) as any as S.Schema<CreateDirectMessagesConversationResponse>,
+  input: __S(8769, __c274, 1) as any as S.Schema<CreateDirectMessagesConversationRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<CreateDirectMessagesConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17604,8 +17644,8 @@ export const createLists: API.OperationMethod<
   CreateListsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<CreateListsRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<CreateListsResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<CreateListsRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<CreateListsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17622,8 +17662,8 @@ export const createMediaMetadata: API.OperationMethod<
   CreateMediaMetadataError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8811, __c275, 11) as any as S.Schema<CreateMediaMetadataRequest>,
-  output: __S(8813, __c275, 13) as any as S.Schema<CreateMediaMetadataResponse>,
+  input: __S(8907, __c278, 11) as any as S.Schema<CreateMediaMetadataRequest>,
+  output: __S(8909, __c278, 13) as any as S.Schema<CreateMediaMetadataResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17640,8 +17680,8 @@ export const createMediaSubtitles: API.OperationMethod<
   CreateMediaSubtitlesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8865, __c277, 1) as any as S.Schema<CreateMediaSubtitlesRequest>,
-  output: __S(8867, __c277, 3) as any as S.Schema<CreateMediaSubtitlesResponse>,
+  input: __S(8961, __c280, 1) as any as S.Schema<CreateMediaSubtitlesRequest>,
+  output: __S(8963, __c280, 3) as any as S.Schema<CreateMediaSubtitlesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17658,8 +17698,8 @@ export const createPostDraft: API.OperationMethod<
   CreatePostDraftError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<CreatePostDraftRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<CreatePostDraftResponse>,
+  input: __S(8992, __c281, 0) as any as S.Schema<CreatePostDraftRequest>,
+  output: __S(8994, __c281, 2) as any as S.Schema<CreatePostDraftResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17676,8 +17716,8 @@ export const createPosts: API.OperationMethod<
   CreatePostsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<CreatePostsRequest>,
-  output: __S(8962, __c280, 2) as any as S.Schema<CreatePostsResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<CreatePostsRequest>,
+  output: __S(9058, __c283, 2) as any as S.Schema<CreatePostsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17694,8 +17734,8 @@ export const createScheduledBroadcast: API.OperationMethod<
   CreateScheduledBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8993, __c281, 1) as any as S.Schema<CreateScheduledBroadcastRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<CreateScheduledBroadcastResponse>,
+  input: __S(9089, __c284, 1) as any as S.Schema<CreateScheduledBroadcastRequest>,
+  output: __S(9152, __c286, 0) as any as S.Schema<CreateScheduledBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17712,8 +17752,8 @@ export const createSource: API.OperationMethod<
   CreateSourceError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<CreateSourceRequest>,
-  output: __S(9090, __c284, 2) as any as S.Schema<CreateSourceResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<CreateSourceRequest>,
+  output: __S(9186, __c287, 2) as any as S.Schema<CreateSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17730,8 +17770,8 @@ export const createUserBroadcast: API.OperationMethod<
   CreateUserBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<CreateUserBroadcastRequest>,
-  output: __S(9186, __c287, 2) as any as S.Schema<CreateUserBroadcastResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<CreateUserBroadcastRequest>,
+  output: __S(9282, __c290, 2) as any as S.Schema<CreateUserBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17748,8 +17788,8 @@ export const createUsersBookmark: API.OperationMethod<
   CreateUsersBookmarkError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<CreateUsersBookmarkRequest>,
-  output: __S(9249, __c289, 1) as any as S.Schema<CreateUsersBookmarkResponse2>,
+  input: __S(9344, __c292, 0) as any as S.Schema<CreateUsersBookmarkRequest>,
+  output: __S(9345, __c292, 1) as any as S.Schema<CreateUsersBookmarkResponse2>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17766,8 +17806,8 @@ export const createUsersBookmarkFolder: API.OperationMethod<
   CreateUsersBookmarkFolderError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<CreateUsersBookmarkFolderRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<CreateUsersBookmarkFolderResponse>,
+  input: __S(9376, __c293, 0) as any as S.Schema<CreateUsersBookmarkFolderRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<CreateUsersBookmarkFolderResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17784,8 +17824,8 @@ export const createUserSource: API.OperationMethod<
   CreateUserSourceError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<CreateUserSourceRequest>,
-  output: __S(9377, __c293, 1) as any as S.Schema<CreateUserSourceResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<CreateUserSourceRequest>,
+  output: __S(9473, __c296, 1) as any as S.Schema<CreateUserSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17802,8 +17842,8 @@ export const createWebhookReplayJob: API.OperationMethod<
   CreateWebhookReplayJobError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<CreateWebhookReplayJobRequest>,
-  output: __S(9410, __c294, 2) as any as S.Schema<CreateWebhookReplayJobResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<CreateWebhookReplayJobRequest>,
+  output: __S(9506, __c297, 2) as any as S.Schema<CreateWebhookReplayJobResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17820,8 +17860,8 @@ export const createWebhooks: API.OperationMethod<
   CreateWebhooksError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<CreateWebhooksRequest>,
-  output: __S(9442, __c295, 2) as any as S.Schema<CreateWebhooksResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<CreateWebhooksRequest>,
+  output: __S(9538, __c298, 2) as any as S.Schema<CreateWebhooksResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17838,8 +17878,8 @@ export const createWebhooksStreamLink: API.OperationMethod<
   CreateWebhooksStreamLinkError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<CreateWebhooksStreamLinkRequest>,
-  output: __S(9474, __c296, 2) as any as S.Schema<CreateWebhooksStreamLinkResponse>,
+  input: __S(9568, __c299, 0) as any as S.Schema<CreateWebhooksStreamLinkRequest>,
+  output: __S(9570, __c299, 2) as any as S.Schema<CreateWebhooksStreamLinkResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17856,8 +17896,8 @@ export const deleteAccountActivitySubscription: API.OperationMethod<
   DeleteAccountActivitySubscriptionError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<DeleteAccountActivitySubscriptionRequest>,
-  output: __S(5057, __c158, 1) as any as S.Schema<DeleteAccountActivitySubscriptionResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<DeleteAccountActivitySubscriptionRequest>,
+  output: __S(5089, __c159, 1) as any as S.Schema<DeleteAccountActivitySubscriptionResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17874,8 +17914,8 @@ export const deleteActivitySubscription: API.OperationMethod<
   DeleteActivitySubscriptionError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<DeleteActivitySubscriptionRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteActivitySubscriptionResponse>,
+  input: __S(9632, __c301, 0) as any as S.Schema<DeleteActivitySubscriptionRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteActivitySubscriptionResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17892,8 +17932,8 @@ export const deleteActivitySubscriptionsByIds: API.OperationMethod<
   DeleteActivitySubscriptionsByIdsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9600, __c300, 0) as any as S.Schema<DeleteActivitySubscriptionsByIdsRequest>,
-  output: __S(9606, __c300, 6) as any as S.Schema<DeleteActivitySubscriptionsByIdsResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<DeleteActivitySubscriptionsByIdsRequest>,
+  output: __S(9702, __c303, 6) as any as S.Schema<DeleteActivitySubscriptionsByIdsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17910,8 +17950,8 @@ export const deleteAllConnections: API.OperationMethod<
   DeleteAllConnectionsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<DeleteAllConnectionsRequest>,
-  output: __S(9699, __c303, 3) as any as S.Schema<DeleteAllConnectionsResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<DeleteAllConnectionsRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<DeleteAllConnectionsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17928,8 +17968,8 @@ export const deleteBot: API.OperationMethod<
   DeleteBotError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<DeleteBotRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteBotResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<DeleteBotRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteBotResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17946,8 +17986,8 @@ export const deleteBroadcast: API.OperationMethod<
   DeleteBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DeleteBroadcastRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteBroadcastResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<DeleteBroadcastRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17964,8 +18004,8 @@ export const deleteBroadcastChatMessage: API.OperationMethod<
   DeleteBroadcastChatMessageError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<DeleteBroadcastChatMessageRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteBroadcastChatMessageResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<DeleteBroadcastChatMessageRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteBroadcastChatMessageResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -17982,8 +18022,8 @@ export const deleteChatConversation: API.OperationMethod<
   DeleteChatConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<DeleteChatConversationRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteChatConversationResponse>,
+  input: __S(9920, __c310, 0) as any as S.Schema<DeleteChatConversationRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteChatConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18000,8 +18040,8 @@ export const deleteChatConversationLegacy: API.OperationMethod<
   DeleteChatConversationLegacyError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<DeleteChatConversationLegacyRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteChatConversationLegacyResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DeleteChatConversationLegacyRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteChatConversationLegacyResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18018,8 +18058,8 @@ export const deleteChatConversationMessageTtl: API.OperationMethod<
   DeleteChatConversationMessageTtlError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<DeleteChatConversationMessageTtlRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteChatConversationMessageTtlResponse>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DeleteChatConversationMessageTtlRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteChatConversationMessageTtlResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18036,8 +18076,8 @@ export const deleteChatMessages: API.OperationMethod<
   DeleteChatMessagesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DeleteChatMessagesRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteChatMessagesResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<DeleteChatMessagesRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteChatMessagesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18054,8 +18094,8 @@ export const deleteCommunityNotes: API.OperationMethod<
   DeleteCommunityNotesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DeleteCommunityNotesRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteCommunityNotesResponse>,
+  input: __S(10048, __c314, 0) as any as S.Schema<DeleteCommunityNotesRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteCommunityNotesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18072,8 +18112,8 @@ export const deleteComplianceJobsById: API.OperationMethod<
   DeleteComplianceJobsByIdError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<DeleteComplianceJobsByIdRequest>,
-  output: __S(8480, __c265, 0) as any as S.Schema<DeleteComplianceJobsByIdResponse>,
+  input: __S(10080, __c315, 0) as any as S.Schema<DeleteComplianceJobsByIdRequest>,
+  output: __S(8576, __c268, 0) as any as S.Schema<DeleteComplianceJobsByIdResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18090,8 +18130,8 @@ export const deleteConnectionsByEndpoint: API.OperationMethod<
   DeleteConnectionsByEndpointError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<DeleteConnectionsByEndpointRequest>,
-  output: __S(9699, __c303, 3) as any as S.Schema<DeleteConnectionsByEndpointResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<DeleteConnectionsByEndpointRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<DeleteConnectionsByEndpointResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18108,8 +18148,8 @@ export const deleteConnectionsByUuids: API.OperationMethod<
   DeleteConnectionsByUuidsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<DeleteConnectionsByUuidsRequest>,
-  output: __S(9699, __c303, 3) as any as S.Schema<DeleteConnectionsByUuidsResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<DeleteConnectionsByUuidsRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<DeleteConnectionsByUuidsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18126,8 +18166,8 @@ export const deleteDirectMessagesEvents: API.OperationMethod<
   DeleteDirectMessagesEventsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<DeleteDirectMessagesEventsRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteDirectMessagesEventsResponse>,
+  input: __S(10240, __c320, 0) as any as S.Schema<DeleteDirectMessagesEventsRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteDirectMessagesEventsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18144,8 +18184,8 @@ export const deleteLists: API.OperationMethod<
   DeleteListsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<DeleteListsRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteListsResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<DeleteListsRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteListsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18162,8 +18202,8 @@ export const deleteMediaSubtitles: API.OperationMethod<
   DeleteMediaSubtitlesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<DeleteMediaSubtitlesRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteMediaSubtitlesResponse>,
+  input: __S(10304, __c322, 0) as any as S.Schema<DeleteMediaSubtitlesRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteMediaSubtitlesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18180,8 +18220,8 @@ export const deletePostDraft: API.OperationMethod<
   DeletePostDraftError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<DeletePostDraftRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeletePostDraftResponse>,
+  input: __S(10336, __c323, 0) as any as S.Schema<DeletePostDraftRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeletePostDraftResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18198,8 +18238,8 @@ export const deletePosts: API.OperationMethod<
   DeletePostsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<DeletePostsRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeletePostsResponse>,
+  input: __S(10368, __c324, 0) as any as S.Schema<DeletePostsRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeletePostsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18216,8 +18256,8 @@ export const deleteScheduledBroadcast: API.OperationMethod<
   DeleteScheduledBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<DeleteScheduledBroadcastRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteScheduledBroadcastResponse>,
+  input: __S(10400, __c325, 0) as any as S.Schema<DeleteScheduledBroadcastRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteScheduledBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18234,8 +18274,8 @@ export const deleteSource: API.OperationMethod<
   DeleteSourceError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<DeleteSourceRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteSourceResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<DeleteSourceRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18252,7 +18292,7 @@ export const deleteUserBroadcast: API.OperationMethod<
   DeleteUserBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<DeleteUserBroadcastRequest>,
+  input: __S(10464, __c327, 0) as any as S.Schema<DeleteUserBroadcastRequest>,
   output: __S(4193, __c131, 1) as any as S.Schema<DeleteUserBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -18270,8 +18310,8 @@ export const deleteUsersBookmark: API.OperationMethod<
   DeleteUsersBookmarkError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10465, __c327, 1) as any as S.Schema<DeleteUsersBookmarkRequest>,
-  output: __S(10466, __c327, 2) as any as S.Schema<DeleteUsersBookmarkResponse>,
+  input: __S(10561, __c330, 1) as any as S.Schema<DeleteUsersBookmarkRequest>,
+  output: __S(10562, __c330, 2) as any as S.Schema<DeleteUsersBookmarkResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18288,8 +18328,8 @@ export const deleteUserSource: API.OperationMethod<
   DeleteUserSourceError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<DeleteUserSourceRequest>,
-  output: __S(10497, __c328, 1) as any as S.Schema<DeleteUserSourceResponse>,
+  input: __S(10592, __c331, 0) as any as S.Schema<DeleteUserSourceRequest>,
+  output: __S(10593, __c331, 1) as any as S.Schema<DeleteUserSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18306,8 +18346,8 @@ export const deleteWebhooks: API.OperationMethod<
   DeleteWebhooksError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<DeleteWebhooksRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteWebhooksResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<DeleteWebhooksRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteWebhooksResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18324,8 +18364,8 @@ export const deleteWebhooksStreamLink: API.OperationMethod<
   DeleteWebhooksStreamLinkError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<DeleteWebhooksStreamLinkRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DeleteWebhooksStreamLinkResponse>,
+  input: __S(10656, __c333, 0) as any as S.Schema<DeleteWebhooksStreamLinkRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<DeleteWebhooksStreamLinkResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18342,8 +18382,8 @@ export const disableChatGroupInvite: API.OperationMethod<
   DisableChatGroupInviteError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<DisableChatGroupInviteRequest>,
-  output: __S(10594, __c331, 2) as any as S.Schema<DisableChatGroupInviteResponse>,
+  input: __S(10688, __c334, 0) as any as S.Schema<DisableChatGroupInviteRequest>,
+  output: __S(10690, __c334, 2) as any as S.Schema<DisableChatGroupInviteResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18360,8 +18400,8 @@ export const downloadChatMedia: API.OperationMethod<
   DownloadChatMediaError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<DownloadChatMediaRequest>,
-  output: __S(10656, __c333, 0) as any as S.Schema<DownloadChatMediaResponse>,
+  input: __S(10720, __c335, 0) as any as S.Schema<DownloadChatMediaRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<DownloadChatMediaResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18378,8 +18418,8 @@ export const downloadComplianceJobResults: API.OperationMethod<
   DownloadComplianceJobResultsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<DownloadComplianceJobResultsRequest>,
-  output: __S(10656, __c333, 0) as any as S.Schema<DownloadComplianceJobResultsResponse>,
+  input: __S(10784, __c337, 0) as any as S.Schema<DownloadComplianceJobResultsRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<DownloadComplianceJobResultsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18396,8 +18436,8 @@ export const downloadDmConversationsMedia: API.OperationMethod<
   DownloadDmConversationsMediaError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<DownloadDmConversationsMediaRequest>,
-  output: __S(10656, __c333, 0) as any as S.Schema<DownloadDmConversationsMediaResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<DownloadDmConversationsMediaRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<DownloadDmConversationsMediaResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18414,8 +18454,8 @@ export const enableChatGroupInvite: API.OperationMethod<
   EnableChatGroupInviteError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<EnableChatGroupInviteRequest>,
-  output: __S(10754, __c336, 2) as any as S.Schema<EnableChatGroupInviteResponse>,
+  input: __S(10848, __c339, 0) as any as S.Schema<EnableChatGroupInviteRequest>,
+  output: __S(10850, __c339, 2) as any as S.Schema<EnableChatGroupInviteResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18432,8 +18472,8 @@ export const ensureAccount: API.OperationMethod<
   EnsureAccountError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<EnsureAccountRequest>,
-  output: __S(10786, __c337, 2) as any as S.Schema<EnsureAccountResponse>,
+  input: __S(10880, __c340, 0) as any as S.Schema<EnsureAccountRequest>,
+  output: __S(10882, __c340, 2) as any as S.Schema<EnsureAccountResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18450,8 +18490,8 @@ export const evaluateCommunityNotes: API.OperationMethod<
   EvaluateCommunityNotesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10848, __c339, 0) as any as S.Schema<EvaluateCommunityNotesRequest>,
-  output: __S(10850, __c339, 2) as any as S.Schema<EvaluateCommunityNotesResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<EvaluateCommunityNotesRequest>,
+  output: __S(10946, __c342, 2) as any as S.Schema<EvaluateCommunityNotesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18468,8 +18508,8 @@ export const finalizeMediaUpload: API.OperationMethod<
   FinalizeMediaUploadError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10880, __c340, 0) as any as S.Schema<FinalizeMediaUploadRequest>,
-  output: __S(10916, __c341, 4) as any as S.Schema<FinalizeMediaUploadResponse>,
+  input: __S(10976, __c343, 0) as any as S.Schema<FinalizeMediaUploadRequest>,
+  output: __S(11012, __c344, 4) as any as S.Schema<FinalizeMediaUploadResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18486,8 +18526,8 @@ export const followList: API.OperationMethod<
   FollowListError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<FollowListRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<FollowListResponse>,
+  input: __S(11040, __c345, 0) as any as S.Schema<FollowListRequest>,
+  output: __S(11073, __c346, 1) as any as S.Schema<FollowListResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18497,15 +18537,15 @@ export const followList: API.OperationMethod<
 }));
 
 export type FollowUserError = XOpError;
-/** Follow User Causes the authenticated user to follow a specific User by their ID. */
+/** Follow User Causes the authenticated User to follow the target User. Each call follows one account: follow only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to follow them. */
 export const followUser: API.OperationMethod<
   FollowUserRequest,
   FollowUserResponse,
   FollowUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11008, __c344, 0) as any as S.Schema<FollowUserRequest>,
-  output: __S(11010, __c344, 2) as any as S.Schema<FollowUserResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<FollowUserRequest>,
+  output: __S(11106, __c347, 2) as any as S.Schema<FollowUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18522,8 +18562,8 @@ export const getAccountActivitySubscriptionCount: API.OperationMethod<
   GetAccountActivitySubscriptionCountError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<GetAccountActivitySubscriptionCountRequest>,
-  output: __S(11042, __c345, 2) as any as S.Schema<GetAccountActivitySubscriptionCountResponse>,
+  input: __S(11136, __c348, 0) as any as S.Schema<GetAccountActivitySubscriptionCountRequest>,
+  output: __S(11138, __c348, 2) as any as S.Schema<GetAccountActivitySubscriptionCountResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18540,8 +18580,8 @@ export const getAccountActivitySubscriptions: API.OperationMethod<
   GetAccountActivitySubscriptionsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<GetAccountActivitySubscriptionsRequest>,
-  output: __S(11076, __c346, 4) as any as S.Schema<GetAccountActivitySubscriptionsResponse>,
+  input: __S(11168, __c349, 0) as any as S.Schema<GetAccountActivitySubscriptionsRequest>,
+  output: __S(11172, __c349, 4) as any as S.Schema<GetAccountActivitySubscriptionsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18558,8 +18598,8 @@ export const getActivitySubscriptions: API.OperationMethod<
   GetActivitySubscriptionsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11104, __c347, 0) as any as S.Schema<GetActivitySubscriptionsRequest>,
-  output: __S(11106, __c347, 2) as any as S.Schema<GetActivitySubscriptionsResponse>,
+  input: __S(11200, __c350, 0) as any as S.Schema<GetActivitySubscriptionsRequest>,
+  output: __S(11202, __c350, 2) as any as S.Schema<GetActivitySubscriptionsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18576,8 +18616,8 @@ export const getAmplifyProgram: API.OperationMethod<
   GetAmplifyProgramError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11136, __c348, 0) as any as S.Schema<GetAmplifyProgramRequest>,
-  output: __S(11137, __c348, 1) as any as S.Schema<GetAmplifyProgramResponse>,
+  input: __S(11232, __c351, 0) as any as S.Schema<GetAmplifyProgramRequest>,
+  output: __S(11233, __c351, 1) as any as S.Schema<GetAmplifyProgramResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18594,8 +18634,8 @@ export const getAmplifyProgramPosts: API.OperationMethod<
   GetAmplifyProgramPostsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11200, __c350, 0) as any as S.Schema<GetAmplifyProgramPostsRequest>,
-  output: __S(11203, __c350, 3) as any as S.Schema<GetAmplifyProgramPostsResponse>,
+  input: __S(11296, __c353, 0) as any as S.Schema<GetAmplifyProgramPostsRequest>,
+  output: __S(11299, __c353, 3) as any as S.Schema<GetAmplifyProgramPostsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18612,8 +18652,8 @@ export const getAmplifyPrograms: API.OperationMethod<
   GetAmplifyProgramsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11232, __c351, 0) as any as S.Schema<GetAmplifyProgramsRequest>,
-  output: __S(11234, __c351, 2) as any as S.Schema<GetAmplifyProgramsResponse>,
+  input: __S(11328, __c354, 0) as any as S.Schema<GetAmplifyProgramsRequest>,
+  output: __S(11330, __c354, 2) as any as S.Schema<GetAmplifyProgramsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18630,8 +18670,8 @@ export const getBots: API.OperationMethod<
   GetBotsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11296, __c353, 0) as any as S.Schema<GetBotsRequest>,
-  output: __S(11298, __c353, 2) as any as S.Schema<GetBotsResponse>,
+  input: __S(11392, __c356, 0) as any as S.Schema<GetBotsRequest>,
+  output: __S(11394, __c356, 2) as any as S.Schema<GetBotsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18648,8 +18688,8 @@ export const getBroadcast: API.OperationMethod<
   GetBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<GetBroadcastRequest>,
-  output: __S(11329, __c354, 1) as any as S.Schema<GetBroadcastResponse>,
+  input: __S(11424, __c357, 0) as any as S.Schema<GetBroadcastRequest>,
+  output: __S(11425, __c357, 1) as any as S.Schema<GetBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18668,8 +18708,8 @@ export const getBroadcastChat: API.PaginatedOperationMethod<
   BroadcastChatMessage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11392, __c356, 0) as any as S.Schema<GetBroadcastChatRequest>,
-    output: __S(11395, __c356, 3) as any as S.Schema<GetBroadcastChatResponse>,
+    input: __S(11488, __c359, 0) as any as S.Schema<GetBroadcastChatRequest>,
+    output: __S(11491, __c359, 3) as any as S.Schema<GetBroadcastChatResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -18695,8 +18735,8 @@ export const getBroadcastCohosts: API.OperationMethod<
   GetBroadcastCohostsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<GetBroadcastCohostsRequest>,
-  output: __S(11459, __c358, 3) as any as S.Schema<GetBroadcastCohostsResponse>,
+  input: __S(11552, __c361, 0) as any as S.Schema<GetBroadcastCohostsRequest>,
+  output: __S(11555, __c361, 3) as any as S.Schema<GetBroadcastCohostsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18713,8 +18753,8 @@ export const getCall: API.OperationMethod<
   GetCallError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<GetCallRequest>,
-  output: __S(11521, __c360, 1) as any as S.Schema<GetCallResponse>,
+  input: __S(11616, __c363, 0) as any as S.Schema<GetCallRequest>,
+  output: __S(11617, __c363, 1) as any as S.Schema<GetCallResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18731,8 +18771,8 @@ export const getChatConversation: API.OperationMethod<
   GetChatConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11552, __c361, 0) as any as S.Schema<GetChatConversationRequest>,
-  output: __S(11553, __c361, 1) as any as S.Schema<GetChatConversationResponse>,
+  input: __S(11648, __c364, 0) as any as S.Schema<GetChatConversationRequest>,
+  output: __S(11649, __c364, 1) as any as S.Schema<GetChatConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18751,8 +18791,8 @@ export const getChatConversationEvents: API.PaginatedOperationMethod<
   ChatMessageEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11616, __c363, 0) as any as S.Schema<GetChatConversationEventsRequest>,
-    output: __S(11620, __c363, 4) as any as S.Schema<GetChatConversationEventsResponse>,
+    input: __S(11712, __c366, 0) as any as S.Schema<GetChatConversationEventsRequest>,
+    output: __S(11716, __c366, 4) as any as S.Schema<GetChatConversationEventsResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -18778,8 +18818,8 @@ export const getChatConversationKeys: API.OperationMethod<
   GetChatConversationKeysError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<GetChatConversationKeysRequest>,
-  output: __S(11651, __c364, 3) as any as S.Schema<GetChatConversationKeysResponse>,
+  input: __S(11744, __c367, 0) as any as S.Schema<GetChatConversationKeysRequest>,
+  output: __S(11747, __c367, 3) as any as S.Schema<GetChatConversationKeysResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -18798,8 +18838,8 @@ export const getChatConversationPinnedMessages: API.PaginatedOperationMethod<
   ChatPinnedMessage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11680, __c365, 0) as any as S.Schema<GetChatConversationPinnedMessagesRequest>,
-    output: __S(11683, __c365, 3) as any as S.Schema<GetChatConversationPinnedMessagesResponse>,
+    input: __S(11776, __c368, 0) as any as S.Schema<GetChatConversationPinnedMessagesRequest>,
+    output: __S(11779, __c368, 3) as any as S.Schema<GetChatConversationPinnedMessagesResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -18826,8 +18866,8 @@ export const getChatConversations: API.PaginatedOperationMethod<
   ChatConversation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(11712, __c366, 0) as any as S.Schema<GetChatConversationsRequest>,
-    output: __S(11715, __c366, 3) as any as S.Schema<GetChatConversationsResponse>,
+    input: __S(11808, __c369, 0) as any as S.Schema<GetChatConversationsRequest>,
+    output: __S(11811, __c369, 3) as any as S.Schema<GetChatConversationsResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -19066,7 +19106,7 @@ export const getComplianceJobsById: API.OperationMethod<
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<GetComplianceJobsByIdRequest>,
-  output: __S(8480, __c265, 0) as any as S.Schema<GetComplianceJobsByIdResponse>,
+  output: __S(8576, __c268, 0) as any as S.Schema<GetComplianceJobsByIdResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -19413,7 +19453,7 @@ export const getMediaUploadStatus: API.OperationMethod<
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<GetMediaUploadStatusRequest>,
-  output: __S(10916, __c341, 4) as any as S.Schema<GetMediaUploadStatusResponse>,
+  output: __S(11012, __c344, 4) as any as S.Schema<GetMediaUploadStatusResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -19787,7 +19827,7 @@ export const getScheduledBroadcast: API.OperationMethod<
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<GetScheduledBroadcastRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<GetScheduledBroadcastResponse>,
+  output: __S(9152, __c286, 0) as any as S.Schema<GetScheduledBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -20553,7 +20593,7 @@ export const getUserSource: API.OperationMethod<
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3968, __c124, 0) as any as S.Schema<GetUserSourceRequest>,
-  output: __S(9377, __c293, 1) as any as S.Schema<GetUserSourceResponse>,
+  output: __S(9473, __c296, 1) as any as S.Schema<GetUserSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -20777,7 +20817,7 @@ export const goLiveScheduledBroadcast: API.OperationMethod<
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4384, __c137, 0) as any as S.Schema<GoLiveScheduledBroadcastRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<GoLiveScheduledBroadcastResponse>,
+  output: __S(9152, __c286, 0) as any as S.Schema<GoLiveScheduledBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -20921,7 +20961,7 @@ export const linkCallCalendar: API.OperationMethod<
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4704, __c147, 0) as any as S.Schema<LinkCallCalendarRequest>,
-  output: __S(4706, __c147, 2) as any as S.Schema<LinkCallCalendarResponse>,
+  output: __S(4705, __c147, 1) as any as S.Schema<LinkCallCalendarResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -20940,8 +20980,8 @@ export const listBroadcasts: API.PaginatedOperationMethod<
   Broadcast
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4736, __c148, 0) as any as S.Schema<ListBroadcastsRequest>,
-    output: __S(4738, __c148, 2) as any as S.Schema<ListBroadcastsResponse>,
+    input: __S(4768, __c149, 0) as any as S.Schema<ListBroadcastsRequest>,
+    output: __S(4770, __c149, 2) as any as S.Schema<ListBroadcastsResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -20959,6 +20999,24 @@ export const listBroadcasts: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListCallCalendarsError = XOpError;
+/** List Call Calendars Returns the Google and Outlook calendars currently linked to the authenticated user's X Calls calendar, including each link's provider, account_email, link_id, status (linked or revoked), source (grok or direct), write_target, and exclude_from_busy. Pass a link's link_id to Unlink a Call Calendar to remove that specific calendar. Needs the calls.calendar.write scope. */
+export const listCallCalendars: API.OperationMethod<
+  ListCallCalendarsRequest,
+  ListCallCalendarsResponse,
+  ListCallCalendarsError,
+  XOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4800, __c150, 0) as any as S.Schema<ListCallCalendarsRequest>,
+  output: __S(4802, __c150, 2) as any as S.Schema<ListCallCalendarsResponse>,
+  errors: [],
+  serviceErrors: XServiceErrors,
+  protocol: XProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCallCalendars",
+}));
+
 export type ListLiveCategoriesError = XOpError;
 /** List Live Categories Returns the live categories a host can pick when going live, in display order. Pass a category's `id` as `live_category_id` on POST /2/broadcasts. Ids are permanent; names can change, so store the id and show the current name. The whole list is returned in one response, without paging. */
 export const listLiveCategories: API.OperationMethod<
@@ -20967,8 +21025,8 @@ export const listLiveCategories: API.OperationMethod<
   ListLiveCategoriesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ListLiveCategoriesRequest>,
-  output: __S(4769, __c149, 1) as any as S.Schema<ListLiveCategoriesResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListLiveCategoriesRequest>,
+  output: __S(4833, __c151, 1) as any as S.Schema<ListLiveCategoriesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -20985,8 +21043,8 @@ export const listScheduledBroadcasts: API.OperationMethod<
   ListScheduledBroadcastsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListScheduledBroadcastsRequest>,
-  output: __S(4802, __c150, 2) as any as S.Schema<ListScheduledBroadcastsResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ListScheduledBroadcastsRequest>,
+  output: __S(4866, __c152, 2) as any as S.Schema<ListScheduledBroadcastsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21003,8 +21061,8 @@ export const listScheduledCalls: API.OperationMethod<
   ListScheduledCallsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListScheduledCallsRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<ListScheduledCallsResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<ListScheduledCallsRequest>,
+  output: __S(4898, __c153, 2) as any as S.Schema<ListScheduledCallsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21021,8 +21079,8 @@ export const listSources: API.OperationMethod<
   ListSourcesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<ListSourcesRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<ListSourcesResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListSourcesRequest>,
+  output: __S(4930, __c154, 2) as any as S.Schema<ListSourcesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21039,8 +21097,8 @@ export const listUserBroadcasts: API.OperationMethod<
   ListUserBroadcastsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListUserBroadcastsRequest>,
-  output: __S(4900, __c153, 4) as any as S.Schema<ListUserBroadcastsResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<ListUserBroadcastsRequest>,
+  output: __S(5124, __c160, 4) as any as S.Schema<ListUserBroadcastsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21057,8 +21115,8 @@ export const listUserSources: API.OperationMethod<
   ListUserSourcesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<ListUserSourcesRequest>,
-  output: __S(5091, __c159, 3) as any as S.Schema<ListUserSourcesResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<ListUserSourcesRequest>,
+  output: __S(5155, __c161, 3) as any as S.Schema<ListUserSourcesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21075,7 +21133,7 @@ export const markChatConversationRead: API.OperationMethod<
   MarkChatConversationReadError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<MarkChatConversationReadRequest>,
+  input: __S(5184, __c162, 0) as any as S.Schema<MarkChatConversationReadRequest>,
   output: __S(4193, __c131, 1) as any as S.Schema<MarkChatConversationReadResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -21093,7 +21151,7 @@ export const markChatConversationUnread: API.OperationMethod<
   MarkChatConversationUnreadError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<MarkChatConversationUnreadRequest>,
+  input: __S(5216, __c163, 0) as any as S.Schema<MarkChatConversationUnreadRequest>,
   output: __S(4193, __c131, 1) as any as S.Schema<MarkChatConversationUnreadResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -21111,8 +21169,8 @@ export const muteBroadcastChatUser: API.OperationMethod<
   MuteBroadcastChatUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<MuteBroadcastChatUserRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<MuteBroadcastChatUserResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<MuteBroadcastChatUserRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<MuteBroadcastChatUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21129,8 +21187,8 @@ export const muteChatConversation: API.OperationMethod<
   MuteChatConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<MuteChatConversationRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<MuteChatConversationResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<MuteChatConversationRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<MuteChatConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21147,8 +21205,8 @@ export const muteChatUser: API.OperationMethod<
   MuteChatUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<MuteChatUserRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<MuteChatUserResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<MuteChatUserRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<MuteChatUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21165,8 +21223,8 @@ export const muteUser: API.OperationMethod<
   MuteUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<MuteUserRequest>,
-  output: __S(5345, __c167, 1) as any as S.Schema<MuteUserResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<MuteUserRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<MuteUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21183,8 +21241,8 @@ export const pinList: API.OperationMethod<
   PinListError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<PinListRequest>,
-  output: __S(5409, __c169, 1) as any as S.Schema<PinListResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<PinListRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<PinListResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21201,8 +21259,8 @@ export const publishArticle: API.OperationMethod<
   PublishArticleError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<PublishArticleRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<ArticlePublishResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<PublishArticleRequest>,
+  output: __S(5505, __c172, 1) as any as S.Schema<ArticlePublishResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21219,8 +21277,8 @@ export const rejectChatGroupAdminRequest: API.OperationMethod<
   RejectChatGroupAdminRequestError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<RejectChatGroupAdminRequestRequest>,
-  output: __S(5505, __c172, 1) as any as S.Schema<RejectChatGroupAdminRequestResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<RejectChatGroupAdminRequestRequest>,
+  output: __S(5633, __c176, 1) as any as S.Schema<RejectChatGroupAdminRequestResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21237,8 +21295,8 @@ export const rejectChatGroupJoinRequests: API.OperationMethod<
   RejectChatGroupJoinRequestsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<RejectChatGroupJoinRequestsRequest>,
-  output: __S(5505, __c172, 1) as any as S.Schema<RejectChatGroupJoinRequestsResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<RejectChatGroupJoinRequestsRequest>,
+  output: __S(5633, __c176, 1) as any as S.Schema<RejectChatGroupJoinRequestsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21255,8 +21313,8 @@ export const removeBroadcastCohost: API.OperationMethod<
   RemoveBroadcastCohostError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<RemoveBroadcastCohostRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<RemoveBroadcastCohostResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<RemoveBroadcastCohostRequest>,
+  output: __S(9665, __c302, 1) as any as S.Schema<RemoveBroadcastCohostResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21273,8 +21331,8 @@ export const removeChatGroupAdmins: API.OperationMethod<
   RemoveChatGroupAdminsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<RemoveChatGroupAdminsRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<RemoveChatGroupAdminsResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<RemoveChatGroupAdminsRequest>,
+  output: __S(5761, __c180, 1) as any as S.Schema<RemoveChatGroupAdminsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21291,8 +21349,8 @@ export const removeChatGroupMembers: API.OperationMethod<
   RemoveChatGroupMembersError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5729, __c179, 1) as any as S.Schema<RemoveChatGroupMembersRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<RemoveChatGroupMembersResponse>,
+  input: __S(5793, __c181, 1) as any as S.Schema<RemoveChatGroupMembersRequest>,
+  output: __S(5761, __c180, 1) as any as S.Schema<RemoveChatGroupMembersResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21309,8 +21367,8 @@ export const removeChatModerator: API.OperationMethod<
   RemoveChatModeratorError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<RemoveChatModeratorRequest>,
-  output: __S(9153, __c286, 1) as any as S.Schema<RemoveChatModeratorResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<RemoveChatModeratorRequest>,
+  output: __S(9249, __c289, 1) as any as S.Schema<RemoveChatModeratorResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21327,8 +21385,8 @@ export const removeListsMemberByUserId: API.OperationMethod<
   RemoveListsMemberByUserIdError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<RemoveListsMemberByUserIdRequest>,
-  output: __S(10049, __c314, 1) as any as S.Schema<RemoveListsMemberByUserIdResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<RemoveListsMemberByUserIdRequest>,
+  output: __S(10145, __c317, 1) as any as S.Schema<RemoveListsMemberByUserIdResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21345,8 +21403,8 @@ export const removeMediaFromLibrary: API.OperationMethod<
   RemoveMediaFromLibraryError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<RemoveMediaFromLibraryRequest2>,
-  output: __S(9569, __c299, 1) as any as S.Schema<RemoveMediaFromLibraryResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<RemoveMediaFromLibraryRequest2>,
+  output: __S(9665, __c302, 1) as any as S.Schema<RemoveMediaFromLibraryResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21363,8 +21421,8 @@ export const repostPost: API.OperationMethod<
   RepostPostError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<RepostPostRequest>,
-  output: __S(5890, __c184, 2) as any as S.Schema<RepostPostResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<RepostPostRequest>,
+  output: __S(5954, __c186, 2) as any as S.Schema<RepostPostResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21381,8 +21439,8 @@ export const respondToScheduledCall: API.OperationMethod<
   RespondToScheduledCallError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<RespondToScheduledCallRequest>,
-  output: __S(5922, __c185, 2) as any as S.Schema<RespondToScheduledCallResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<RespondToScheduledCallRequest>,
+  output: __S(5986, __c187, 2) as any as S.Schema<RespondToScheduledCallResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21399,8 +21457,8 @@ export const revokeBotToken: API.OperationMethod<
   RevokeBotTokenError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<RevokeBotTokenRequest>,
-  output: __S(5954, __c186, 2) as any as S.Schema<RevokeBotTokenResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<RevokeBotTokenRequest>,
+  output: __S(6050, __c189, 2) as any as S.Schema<RevokeBotTokenResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21417,8 +21475,8 @@ export const rotateBotToken: API.OperationMethod<
   RotateBotTokenError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<RotateBotTokenRequest>,
-  output: __S(6018, __c188, 2) as any as S.Schema<RotateBotTokenResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<RotateBotTokenRequest>,
+  output: __S(6082, __c190, 2) as any as S.Schema<RotateBotTokenResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21435,8 +21493,8 @@ export const scheduleCall: API.OperationMethod<
   ScheduleCallError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<ScheduleCallRequest>,
-  output: __S(6052, __c189, 4) as any as S.Schema<ScheduleCallResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<ScheduleCallRequest>,
+  output: __S(6116, __c191, 4) as any as S.Schema<ScheduleCallResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21455,8 +21513,8 @@ export const searchCommunities: API.PaginatedOperationMethod<
   Community
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6080, __c190, 0) as any as S.Schema<SearchCommunitiesRequest>,
-    output: __S(6083, __c190, 3) as any as S.Schema<SearchCommunitiesResponse>,
+    input: __S(6144, __c192, 0) as any as S.Schema<SearchCommunitiesRequest>,
+    output: __S(6147, __c192, 3) as any as S.Schema<SearchCommunitiesResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -21484,8 +21542,8 @@ export const searchCommunityNotesWritten: API.PaginatedOperationMethod<
   Note
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6112, __c191, 0) as any as S.Schema<SearchCommunityNotesWrittenRequest>,
-    output: __S(6126, __c191, 14) as any as S.Schema<SearchCommunityNotesWrittenResponse>,
+    input: __S(6176, __c193, 0) as any as S.Schema<SearchCommunityNotesWrittenRequest>,
+    output: __S(6190, __c193, 14) as any as S.Schema<SearchCommunityNotesWrittenResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -21513,7 +21571,7 @@ export const searchEligiblePosts: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6144, __c192, 0) as any as S.Schema<SearchEligiblePostsRequest>,
+    input: __S(6208, __c194, 0) as any as S.Schema<SearchEligiblePostsRequest>,
     output: __S(2080, __c65, 0) as any as S.Schema<SearchEligiblePostsResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
@@ -21540,8 +21598,8 @@ export const searchNews: API.OperationMethod<
   SearchNewsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<SearchNewsRequest>,
-  output: __S(6178, __c193, 2) as any as S.Schema<SearchNewsResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<SearchNewsRequest>,
+  output: __S(6242, __c195, 2) as any as S.Schema<SearchNewsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21560,7 +21618,7 @@ export const searchPostsAll: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6208, __c194, 0) as any as S.Schema<SearchPostsAllRequest>,
+    input: __S(6272, __c196, 0) as any as S.Schema<SearchPostsAllRequest>,
     output: __S(3905, __c122, 1) as any as S.Schema<SearchPostsAllResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
@@ -21589,7 +21647,7 @@ export const searchPostsRecent: API.PaginatedOperationMethod<
   Post
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6240, __c195, 0) as any as S.Schema<SearchPostsRecentRequest>,
+    input: __S(6304, __c197, 0) as any as S.Schema<SearchPostsRecentRequest>,
     output: __S(3905, __c122, 1) as any as S.Schema<SearchPostsRecentResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
@@ -21616,7 +21674,7 @@ export const searchSpaces: API.OperationMethod<
   SearchSpacesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<SearchSpacesRequest>,
+  input: __S(6336, __c198, 0) as any as S.Schema<SearchSpacesRequest>,
   output: __S(2720, __c85, 0) as any as S.Schema<SearchSpacesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -21636,8 +21694,8 @@ export const searchUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6304, __c197, 0) as any as S.Schema<SearchUsersRequest>,
-    output: __S(6306, __c197, 2) as any as S.Schema<SearchUsersResponse>,
+    input: __S(6432, __c201, 0) as any as S.Schema<SearchUsersRequest>,
+    output: __S(6434, __c201, 2) as any as S.Schema<SearchUsersResponse>,
     errors: [],
     serviceErrors: XServiceErrors,
     protocol: XProtocol,
@@ -21663,8 +21721,8 @@ export const sendBroadcastChat: API.OperationMethod<
   SendBroadcastChatError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<SendBroadcastChatRequest>,
-  output: __S(6402, __c200, 2) as any as S.Schema<SendBroadcastChatResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<SendBroadcastChatRequest>,
+  output: __S(6466, __c202, 2) as any as S.Schema<SendBroadcastChatResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21681,8 +21739,8 @@ export const sendChatMessage: API.OperationMethod<
   SendChatMessageError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6434, __c201, 2) as any as S.Schema<SendChatMessageRequest>,
-  output: __S(6436, __c201, 4) as any as S.Schema<SendChatMessageResponse>,
+  input: __S(6498, __c203, 2) as any as S.Schema<SendChatMessageRequest>,
+  output: __S(6500, __c203, 4) as any as S.Schema<SendChatMessageResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21699,7 +21757,7 @@ export const sendChatTypingIndicator: API.OperationMethod<
   SendChatTypingIndicatorError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<SendChatTypingIndicatorRequest>,
+  input: __S(6528, __c204, 0) as any as S.Schema<SendChatTypingIndicatorRequest>,
   output: __S(4193, __c131, 1) as any as S.Schema<SendChatTypingIndicatorResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -21717,8 +21775,8 @@ export const streamLabelsCompliance: API.StreamingOperationMethod<
   StreamLabelsComplianceError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<StreamLabelsComplianceRequest>,
-  output: __S(6499, __c203, 3) as any as S.Schema<StreamLabelsComplianceOutput>,
+  input: __S(6560, __c205, 0) as any as S.Schema<StreamLabelsComplianceRequest>,
+  output: __S(6563, __c205, 3) as any as S.Schema<StreamLabelsComplianceOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21736,8 +21794,8 @@ export const streamLikesCompliance: API.StreamingOperationMethod<
   StreamLikesComplianceError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<StreamLikesComplianceRequest>,
-  output: __S(6531, __c204, 3) as any as S.Schema<StreamLikesComplianceOutput>,
+  input: __S(6592, __c206, 0) as any as S.Schema<StreamLikesComplianceRequest>,
+  output: __S(6595, __c206, 3) as any as S.Schema<StreamLikesComplianceOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21755,8 +21813,8 @@ export const streamLikesFirehose: API.StreamingOperationMethod<
   StreamLikesFirehoseError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<StreamLikesFirehoseRequest>,
-  output: __S(6595, __c206, 3) as any as S.Schema<StreamLikesFirehoseOutput>,
+  input: __S(6624, __c207, 0) as any as S.Schema<StreamLikesFirehoseRequest>,
+  output: __S(6659, __c208, 3) as any as S.Schema<StreamLikesFirehoseOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21774,8 +21832,8 @@ export const streamLikesSample10: API.StreamingOperationMethod<
   StreamLikesSample10Error,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<StreamLikesSample10Request>,
-  output: __S(6595, __c206, 3) as any as S.Schema<StreamLikesSample10Output>,
+  input: __S(6688, __c209, 0) as any as S.Schema<StreamLikesSample10Request>,
+  output: __S(6659, __c208, 3) as any as S.Schema<StreamLikesSample10Output>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21793,8 +21851,8 @@ export const streamPosts: API.StreamingOperationMethod<
   StreamPostsError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<StreamPostsRequest>,
-  output: __S(6661, __c208, 5) as any as S.Schema<StreamPostsOutput>,
+  input: __S(6720, __c210, 0) as any as S.Schema<StreamPostsRequest>,
+  output: __S(6725, __c210, 5) as any as S.Schema<StreamPostsOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21812,8 +21870,8 @@ export const streamPostsCompliance: API.StreamingOperationMethod<
   StreamPostsComplianceError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<StreamPostsComplianceRequest>,
-  output: __S(6691, __c209, 3) as any as S.Schema<StreamPostsComplianceOutput>,
+  input: __S(6752, __c211, 0) as any as S.Schema<StreamPostsComplianceRequest>,
+  output: __S(6755, __c211, 3) as any as S.Schema<StreamPostsComplianceOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21831,8 +21889,8 @@ export const streamPostsFirehose: API.StreamingOperationMethod<
   StreamPostsFirehoseError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<StreamPostsFirehoseRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsFirehoseOutput>,
+  input: __S(6848, __c214, 0) as any as S.Schema<StreamPostsFirehoseRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsFirehoseOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21850,8 +21908,8 @@ export const streamPostsFirehoseEn: API.StreamingOperationMethod<
   StreamPostsFirehoseEnError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<StreamPostsFirehoseEnRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsFirehoseEnOutput>,
+  input: __S(6912, __c216, 0) as any as S.Schema<StreamPostsFirehoseEnRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsFirehoseEnOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21869,8 +21927,8 @@ export const streamPostsFirehoseJa: API.StreamingOperationMethod<
   StreamPostsFirehoseJaError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<StreamPostsFirehoseJaRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsFirehoseJaOutput>,
+  input: __S(6944, __c217, 0) as any as S.Schema<StreamPostsFirehoseJaRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsFirehoseJaOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21888,8 +21946,8 @@ export const streamPostsFirehoseKo: API.StreamingOperationMethod<
   StreamPostsFirehoseKoError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<StreamPostsFirehoseKoRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsFirehoseKoOutput>,
+  input: __S(6976, __c218, 0) as any as S.Schema<StreamPostsFirehoseKoRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsFirehoseKoOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21907,8 +21965,8 @@ export const streamPostsFirehosePt: API.StreamingOperationMethod<
   StreamPostsFirehosePtError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<StreamPostsFirehosePtRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsFirehosePtOutput>,
+  input: __S(7008, __c219, 0) as any as S.Schema<StreamPostsFirehosePtRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsFirehosePtOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21926,8 +21984,8 @@ export const streamPostsSample: API.StreamingOperationMethod<
   StreamPostsSampleError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<StreamPostsSampleRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsSampleOutput>,
+  input: __S(7040, __c220, 0) as any as S.Schema<StreamPostsSampleRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsSampleOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21945,8 +22003,8 @@ export const streamPostsSample10: API.StreamingOperationMethod<
   StreamPostsSample10Error,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<StreamPostsSample10Request>,
-  output: __S(6753, __c211, 1) as any as S.Schema<StreamPostsSample10Output>,
+  input: __S(7072, __c221, 0) as any as S.Schema<StreamPostsSample10Request>,
+  output: __S(6881, __c215, 1) as any as S.Schema<StreamPostsSample10Output>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21964,8 +22022,8 @@ export const streamUsersCompliance: API.StreamingOperationMethod<
   StreamUsersComplianceError,
   XOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<StreamUsersComplianceRequest>,
-  output: __S(7043, __c220, 3) as any as S.Schema<StreamUsersComplianceOutput>,
+  input: __S(7104, __c222, 0) as any as S.Schema<StreamUsersComplianceRequest>,
+  output: __S(7107, __c222, 3) as any as S.Schema<StreamUsersComplianceOutput>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -21983,7 +22041,7 @@ export const unarchiveChatConversation: API.OperationMethod<
   UnarchiveChatConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<UnarchiveChatConversationRequest>,
+  input: __S(7136, __c223, 0) as any as S.Schema<UnarchiveChatConversationRequest>,
   output: __S(1345, __c42, 1) as any as S.Schema<UnarchiveChatConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -22001,7 +22059,7 @@ export const unarchiveChatConversationLegacy: API.OperationMethod<
   UnarchiveChatConversationLegacyError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<UnarchiveChatConversationLegacyRequest>,
+  input: __S(7168, __c224, 0) as any as S.Schema<UnarchiveChatConversationLegacyRequest>,
   output: __S(1345, __c42, 1) as any as S.Schema<UnarchiveChatConversationLegacyResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -22019,7 +22077,7 @@ export const unblockUser: API.OperationMethod<
   UnblockUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<UnblockUserRequest>,
+  input: __S(7232, __c226, 0) as any as S.Schema<UnblockUserRequest>,
   output: __S(2273, __c71, 1) as any as S.Schema<UsersIdUnblockResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -22037,7 +22095,7 @@ export const unblockUsersDms: API.OperationMethod<
   UnblockUsersDmsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<UnblockUsersDmsRequest>,
+  input: __S(7264, __c227, 0) as any as S.Schema<UnblockUsersDmsRequest>,
   output: __S(2881, __c90, 1) as any as S.Schema<UnblockUsersDmsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -22055,8 +22113,8 @@ export const unfollowList: API.OperationMethod<
   UnfollowListError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<UnfollowListRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<UnfollowListResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<UnfollowListRequest>,
+  output: __S(11073, __c346, 1) as any as S.Schema<UnfollowListResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22066,15 +22124,15 @@ export const unfollowList: API.OperationMethod<
 }));
 
 export type UnfollowUserError = XOpError;
-/** Unfollow User Causes the authenticated user to unfollow a specific user by their ID. */
+/** Unfollow User Causes the authenticated User to unfollow the target User. It does not change whether the target User follows them, unlike blocking and then unblocking. Each call unfollows one account: unfollow only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to unfollow them. */
 export const unfollowUser: API.OperationMethod<
   UnfollowUserRequest,
   UnfollowUserResponse,
   UnfollowUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<UnfollowUserRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<UnfollowUserResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<UnfollowUserRequest>,
+  output: __S(11073, __c346, 1) as any as S.Schema<UnfollowUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22091,7 +22149,7 @@ export const unlikePost: API.OperationMethod<
   UnlikePostError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<UnlikePostRequest>,
+  input: __S(7360, __c230, 0) as any as S.Schema<UnlikePostRequest>,
   output: __S(4673, __c146, 1) as any as S.Schema<UnlikePostResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -22099,6 +22157,24 @@ export const unlikePost: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnlikePost",
+}));
+
+export type UnlinkCallCalendarError = XOpError;
+/** Unlink a Call Calendar Unlinks a Google or Outlook calendar from the authenticated user's X Calls calendar. Pass link_id (from List Call Calendars) to unlink one specific linked calendar, or omit link_id to unlink every linked calendar for that provider. Idempotent: unlinking a calendar that is not currently linked succeeds. */
+export const unlinkCallCalendar: API.OperationMethod<
+  UnlinkCallCalendarRequest,
+  UnlinkCallCalendarResponse,
+  UnlinkCallCalendarError,
+  XOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7392, __c231, 0) as any as S.Schema<UnlinkCallCalendarRequest>,
+  output: __S(7394, __c231, 2) as any as S.Schema<UnlinkCallCalendarResponse>,
+  errors: [],
+  serviceErrors: XServiceErrors,
+  protocol: XProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnlinkCallCalendar",
 }));
 
 export type UnmuteBroadcastChatUserError = XOpError;
@@ -22109,8 +22185,8 @@ export const unmuteBroadcastChatUser: API.OperationMethod<
   UnmuteBroadcastChatUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<UnmuteBroadcastChatUserRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<UnmuteBroadcastChatUserResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<UnmuteBroadcastChatUserRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<UnmuteBroadcastChatUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22127,8 +22203,8 @@ export const unmuteChatConversation: API.OperationMethod<
   UnmuteChatConversationError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<UnmuteChatConversationRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<UnmuteChatConversationResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<UnmuteChatConversationRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<UnmuteChatConversationResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22145,8 +22221,8 @@ export const unmuteChatUser: API.OperationMethod<
   UnmuteChatUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<UnmuteChatUserRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<UnmuteChatUserResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<UnmuteChatUserRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<UnmuteChatUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22163,8 +22239,8 @@ export const unmuteUser: API.OperationMethod<
   UnmuteUserError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<UnmuteUserRequest>,
-  output: __S(5345, __c167, 1) as any as S.Schema<UnmuteUserResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<UnmuteUserRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<UnmuteUserResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22181,8 +22257,8 @@ export const unpinList: API.OperationMethod<
   UnpinListError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<UnpinListRequest>,
-  output: __S(5409, __c169, 1) as any as S.Schema<UnpinListResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<UnpinListRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<UnpinListResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22199,8 +22275,8 @@ export const unrepostPost: API.OperationMethod<
   UnrepostPostError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<UnrepostPostRequest>,
-  output: __S(7490, __c234, 2) as any as S.Schema<UnrepostPostResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<UnrepostPostRequest>,
+  output: __S(7650, __c239, 2) as any as S.Schema<UnrepostPostResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22217,8 +22293,8 @@ export const updateActivitySubscription: API.OperationMethod<
   UpdateActivitySubscriptionError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<UpdateActivitySubscriptionRequest>,
-  output: __S(7586, __c237, 2) as any as S.Schema<UpdateActivitySubscriptionResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<UpdateActivitySubscriptionRequest>,
+  output: __S(7682, __c240, 2) as any as S.Schema<UpdateActivitySubscriptionResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22235,8 +22311,8 @@ export const updateBot: API.OperationMethod<
   UpdateBotError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<UpdateBotRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<UpdateBotResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<UpdateBotRequest>,
+  output: __S(7745, __c242, 1) as any as S.Schema<UpdateBotResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22253,8 +22329,8 @@ export const updateBroadcast: API.OperationMethod<
   UpdateBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<UpdateBroadcastRequest>,
-  output: __S(6369, __c199, 1) as any as S.Schema<UpdateBroadcastResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<UpdateBroadcastRequest>,
+  output: __S(6401, __c200, 1) as any as S.Schema<UpdateBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22271,8 +22347,8 @@ export const updateBroadcastCohost: API.OperationMethod<
   UpdateBroadcastCohostError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<UpdateBroadcastCohostRequest>,
-  output: __S(7714, __c241, 2) as any as S.Schema<UpdateBroadcastCohostResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<UpdateBroadcastCohostRequest>,
+  output: __S(7810, __c244, 2) as any as S.Schema<UpdateBroadcastCohostResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22289,8 +22365,8 @@ export const updateBroadcastState: API.OperationMethod<
   UpdateBroadcastStateError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<UpdateBroadcastStateRequest>,
-  output: __S(7746, __c242, 2) as any as S.Schema<UpdateBroadcastStateResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<UpdateBroadcastStateRequest>,
+  output: __S(7842, __c245, 2) as any as S.Schema<UpdateBroadcastStateResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22307,8 +22383,8 @@ export const updateChatConversationMessageTtl: API.OperationMethod<
   UpdateChatConversationMessageTtlError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<UpdateChatConversationMessageTtlRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<UpdateChatConversationMessageTtlResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<UpdateChatConversationMessageTtlRequest>,
+  output: __S(7745, __c242, 1) as any as S.Schema<UpdateChatConversationMessageTtlResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22325,8 +22401,8 @@ export const updateChatConversationScreenCapture: API.OperationMethod<
   UpdateChatConversationScreenCaptureError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<UpdateChatConversationScreenCaptureRequest>,
-  output: __S(7810, __c244, 2) as any as S.Schema<UpdateChatConversationScreenCaptureResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<UpdateChatConversationScreenCaptureRequest>,
+  output: __S(7906, __c247, 2) as any as S.Schema<UpdateChatConversationScreenCaptureResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22343,8 +22419,8 @@ export const updateChatGroup: API.OperationMethod<
   UpdateChatGroupError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<UpdateChatGroupRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<UpdateChatGroupResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<UpdateChatGroupRequest>,
+  output: __S(7938, __c248, 2) as any as S.Schema<UpdateChatGroupResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22361,8 +22437,8 @@ export const updateChatGroupAdminSettings: API.OperationMethod<
   UpdateChatGroupAdminSettingsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<UpdateChatGroupAdminSettingsRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<UpdateChatGroupAdminSettingsResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<UpdateChatGroupAdminSettingsRequest>,
+  output: __S(7745, __c242, 1) as any as S.Schema<UpdateChatGroupAdminSettingsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22379,8 +22455,8 @@ export const updateChatSettings: API.OperationMethod<
   UpdateChatSettingsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7906, __c247, 2) as any as S.Schema<UpdateChatSettingsRequest>,
-  output: __S(7908, __c247, 4) as any as S.Schema<UpdateChatSettingsResponse>,
+  input: __S(8034, __c251, 2) as any as S.Schema<UpdateChatSettingsRequest>,
+  output: __S(8036, __c251, 4) as any as S.Schema<UpdateChatSettingsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22397,8 +22473,8 @@ export const updateLists: API.OperationMethod<
   UpdateListsError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<UpdateListsRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<UpdateListsResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<UpdateListsRequest>,
+  output: __S(7745, __c242, 1) as any as S.Schema<UpdateListsResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22415,8 +22491,8 @@ export const updateMediaInLibrary: API.OperationMethod<
   UpdateMediaInLibraryError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<UpdateMediaInLibraryRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<UpdateMediaInLibraryResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<UpdateMediaInLibraryRequest>,
+  output: __S(7745, __c242, 1) as any as S.Schema<UpdateMediaInLibraryResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22433,8 +22509,8 @@ export const updateRules: API.OperationMethod<
   UpdateRulesError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8036, __c251, 4) as any as S.Schema<UpdateRulesRequest>,
-  output: __S(8038, __c251, 6) as any as S.Schema<UpdateRulesResponse>,
+  input: __S(8132, __c254, 4) as any as S.Schema<UpdateRulesRequest>,
+  output: __S(8134, __c254, 6) as any as S.Schema<UpdateRulesResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22451,8 +22527,8 @@ export const updateScheduledBroadcast: API.OperationMethod<
   UpdateScheduledBroadcastError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<UpdateScheduledBroadcastRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<UpdateScheduledBroadcastResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<UpdateScheduledBroadcastRequest>,
+  output: __S(9152, __c286, 0) as any as S.Schema<UpdateScheduledBroadcastResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22469,8 +22545,8 @@ export const updateScheduledCall: API.OperationMethod<
   UpdateScheduledCallError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<UpdateScheduledCallRequest>,
-  output: __S(8098, __c253, 2) as any as S.Schema<UpdateScheduledCallResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<UpdateScheduledCallRequest>,
+  output: __S(8194, __c256, 2) as any as S.Schema<UpdateScheduledCallResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22487,7 +22563,7 @@ export const updateSource: API.OperationMethod<
   UpdateSourceError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<UpdateSourceRequest>,
+  input: __S(8224, __c257, 0) as any as S.Schema<UpdateSourceRequest>,
   output: __S(2528, __c79, 0) as any as S.Schema<UpdateSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
@@ -22505,8 +22581,8 @@ export const updateUserBroadcastState: API.OperationMethod<
   UpdateUserBroadcastStateError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<UpdateUserBroadcastStateRequest>,
-  output: __S(8162, __c255, 2) as any as S.Schema<UpdateUserBroadcastStateResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<UpdateUserBroadcastStateRequest>,
+  output: __S(8258, __c258, 2) as any as S.Schema<UpdateUserBroadcastStateResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22523,8 +22599,8 @@ export const updateUserSource: API.OperationMethod<
   UpdateUserSourceError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<UpdateUserSourceRequest>,
-  output: __S(9377, __c293, 1) as any as S.Schema<UpdateUserSourceResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<UpdateUserSourceRequest>,
+  output: __S(9473, __c296, 1) as any as S.Schema<UpdateUserSourceResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22541,8 +22617,8 @@ export const uploadComplianceJobSubmission: API.OperationMethod<
   UploadComplianceJobSubmissionError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<UploadComplianceJobSubmissionRequest>,
-  output: __S(8480, __c265, 0) as any as S.Schema<UploadComplianceJobSubmissionResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<UploadComplianceJobSubmissionRequest>,
+  output: __S(8576, __c268, 0) as any as S.Schema<UploadComplianceJobSubmissionResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22559,8 +22635,8 @@ export const uploadMedia: API.OperationMethod<
   UploadMediaError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<UploadMediaRequest>,
-  output: __S(10916, __c341, 4) as any as S.Schema<MediaUploadResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<UploadMediaRequest>,
+  output: __S(11012, __c344, 4) as any as S.Schema<MediaUploadResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22577,8 +22653,8 @@ export const validateAccountActivitySubscription: API.OperationMethod<
   ValidateAccountActivitySubscriptionError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<ValidateAccountActivitySubscriptionRequest>,
-  output: __S(5057, __c158, 1) as any as S.Schema<ValidateAccountActivitySubscriptionResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<ValidateAccountActivitySubscriptionRequest>,
+  output: __S(5089, __c159, 1) as any as S.Schema<ValidateAccountActivitySubscriptionResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -22595,8 +22671,8 @@ export const validateWebhooks: API.OperationMethod<
   ValidateWebhooksError,
   XOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<ValidateWebhooksRequest>,
-  output: __S(8386, __c262, 2) as any as S.Schema<ValidateWebhooksResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<ValidateWebhooksRequest>,
+  output: __S(8482, __c265, 2) as any as S.Schema<ValidateWebhooksResponse>,
   errors: [],
   serviceErrors: XServiceErrors,
   protocol: XProtocol,
@@ -23451,7 +23527,7 @@ function __c17(j: number): any {
           data: S.optional(__S(314, __c9, 26)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetChatModeratorsResponse" });
   }
@@ -23487,7 +23563,7 @@ function __c18(j: number): any {
           data: S.optional(__S(578, __c18, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetChatMutedUsersResponse" });
   }
@@ -23611,13 +23687,13 @@ function __c23(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/2/compliance/jobs", code: 200 })),
       ).annotate({ identifier: "GetComplianceJobsRequest" });
     case 1:
-      return S.Array(__S(8448, __c264, 0));
+      return S.Array(__S(8544, __c267, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(737, __c23, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetComplianceJobsResponse" });
   }
@@ -23629,7 +23705,7 @@ function __c24(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           user_id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -23698,7 +23774,7 @@ function __c26(j: number): any {
         S.Struct({
           data: S.optional(__S(834, __c26, 2)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetConnectionHistoryResponse" });
   }
@@ -23801,7 +23877,7 @@ function __c29(j: number): any {
 function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8320, __c260, 0));
+      return S.Array(__S(8352, __c261, 0));
   }
 }
 function __c31(j: number): any {
@@ -24019,7 +24095,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/archive", code: 200 })),
       ).annotate({ identifier: "ArchiveChatConversationRequest" });
   }
@@ -24352,7 +24428,7 @@ function __c54(j: number): any {
         S.Struct({
           data: S.optional(__S(1734, __c54, 6)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetPostDraftsResponse" });
   }
@@ -24634,7 +24710,7 @@ function __c59(j: number): any {
           data: S.optional(__S(299, __c9, 11)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetPostsByIdsResponse" });
   }
@@ -24760,7 +24836,7 @@ function __c65(j: number): any {
           data: S.optional(__S(299, __c9, 11)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetPostsQuotedPostsResponse" });
   }
@@ -24905,7 +24981,7 @@ function __c72(j: number): any {
         S.Struct({
           data: S.optional(__S(2337, __c73, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetRulesResponse" });
   }
@@ -25134,7 +25210,7 @@ function __c85(j: number): any {
           data: S.optional(__S(2688, __c84, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetSpacesByCreatorIdsResponse" });
   }
@@ -25453,7 +25529,7 @@ function __c96(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          broadcast: __S(9216, __c288, 0),
+          broadcast: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "GetUserBroadcastResponseData" });
     case 2:
@@ -25518,7 +25594,7 @@ function __c99(j: number): any {
         S.Struct({
           data: S.optional(__S(3200, __c100, 0)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetUsersBookmarkFoldersResponse" });
   }
@@ -25526,7 +25602,7 @@ function __c99(j: number): any {
 function __c100(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8768, __c274, 0));
+      return S.Array(__S(8864, __c277, 0));
   }
 }
 function __c101(j: number): any {
@@ -25601,7 +25677,7 @@ function __c103(j: number): any {
         S.Struct({
           data: S.optional(__S(960, __c30, 0)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetUsersBookmarksByFolderIdResponse" });
   }
@@ -26012,7 +26088,7 @@ function __c126(j: number): any {
           data: S.optional(__S(3584, __c112, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetUsersPinnedListsResponse" });
   }
@@ -26240,7 +26316,7 @@ function __c135(j: number): any {
         S.Struct({
           data: S.optional(__S(4322, __c135, 2)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetWebhooksResponse" });
   }
@@ -26501,6 +26577,9 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           tweet_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/2/users/{id}/likes", code: 200 })),
       ).annotate({ identifier: "LikePostRequest" });
@@ -26534,25 +26613,31 @@ function __c147(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account_email: S.optional(S.String),
-          link_id: S.optional(S.String),
-          linked_at: S.optional(S.String),
-          provider: S.String,
-          read_only: S.optional(S.Boolean),
-          source: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "LinkCallCalendarResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(4705, __c147, 1)),
+          data: S.optional(__S(4736, __c148, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "LinkCallCalendarResponse" });
   }
 }
 function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_email: S.optional(S.String),
+          exclude_from_busy: S.optional(S.Boolean),
+          link_id: S.optional(S.String),
+          linked_at: S.optional(S.String),
+          provider: S.String,
+          read_only: S.optional(S.Boolean),
+          source: S.String,
+          status: S.String,
+          write_target: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LinkCallCalendarResponseData" });
+  }
+}
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26566,18 +26651,36 @@ function __c148(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts", code: 200 })),
       ).annotate({ identifier: "ListBroadcastsRequest" });
     case 1:
-      return S.Array(__S(11360, __c355, 0));
+      return S.Array(__S(11456, __c358, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4737, __c148, 1)),
+          data: S.optional(__S(4769, __c149, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "ListBroadcastsResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/2/calls/calendar/links", code: 200 })),
+      ).annotate({ identifier: "ListCallCalendarsRequest" });
+    case 1:
+      return S.Array(__S(4736, __c148, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(4801, __c150, 1)),
+          errors: S.optional(__S(32, __c1, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
+        }),
+      ).annotate({ identifier: "ListCallCalendarsResponse" });
+  }
+}
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26588,12 +26691,12 @@ function __c149(j: number): any {
         S.Struct({
           data: S.optional(__S(3200, __c100, 0)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "ListLiveCategoriesResponse" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26605,17 +26708,17 @@ function __c150(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts/scheduled", code: 200 })),
       ).annotate({ identifier: "ListScheduledBroadcastsRequest" });
     case 1:
-      return S.Array(__S(9024, __c282, 0));
+      return S.Array(__S(9120, __c285, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4801, __c150, 1)),
+          data: S.optional(__S(4865, __c152, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ListScheduledBroadcastsResponse" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26640,15 +26743,15 @@ function __c151(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4833, __c151, 1)),
+          data: S.optional(__S(4897, __c153, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "ListScheduledCallsResponse" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26659,59 +26762,26 @@ function __c152(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4865, __c152, 1)),
+          data: S.optional(__S(4929, __c154, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "ListSourcesResponse" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          pagination_token: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/broadcasts", code: 200 })),
-      ).annotate({ identifier: "ListUserBroadcastsRequest" });
-    case 1:
-      return S.Array(__S(9216, __c288, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          offset: S.String,
-        }),
-      ).annotate({ identifier: "ListUserBroadcastsResponseDataNextToken" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          broadcasts: __S(4897, __c153, 1),
-          next_token: S.optional(__S(4898, __c153, 2)),
-        }),
-      ).annotate({ identifier: "ListUserBroadcastsResponseData" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(4899, __c153, 3)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "ListUserBroadcastsResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           user_ids: __S(96, __c3, 0),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/admins", code: 200 })),
       ).annotate({ identifier: "AddChatGroupAdminsRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26725,7 +26795,7 @@ function __c155(j: number): any {
           "AddChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList",
       });
     case 1:
-      return S.Array(__S(4960, __c155, 0));
+      return S.Array(__S(4992, __c156, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26741,28 +26811,28 @@ function __c155(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          message_signing_key_info_list: S.optional(__S(4961, __c155, 1)),
+          message_signing_key_info_list: S.optional(__S(4993, __c156, 1)),
           public_key_version: S.optional(S.String),
           signature: S.optional(S.String),
           signature_version: S.optional(S.String),
           signing_public_key: S.optional(S.String),
-          third_party_app_signature: S.optional(__S(4962, __c155, 2)),
+          third_party_app_signature: S.optional(__S(4994, __c156, 2)),
         }),
       ).annotate({ identifier: "AddChatGroupAdminsActionSignaturesMessageEventSignature" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           encoded_message_event_detail: S.String,
-          message_event_signature: __S(4963, __c155, 3),
+          message_event_signature: __S(4995, __c156, 3),
           message_id: S.String,
           signature_payload: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddChatGroupAdminsActionSignatures" });
     case 5:
-      return S.Array(__S(4964, __c155, 4));
+      return S.Array(__S(4996, __c156, 4));
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26773,13 +26843,13 @@ function __c156(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4992, __c156, 0)),
+          data: S.optional(__S(5024, __c157, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddChatGroupAdminsResponse" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26795,7 +26865,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "CreateAccountActivitySubscriptionRequest2" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26806,35 +26876,10 @@ function __c158(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5056, __c158, 0)),
+          data: S.optional(__S(5088, __c159, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateAccountActivitySubscriptionResponse" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/sources", code: 200 })),
-      ).annotate({ identifier: "ListUserSourcesRequest" });
-    case 1:
-      return S.Array(__S(9345, __c292, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sources: __S(5089, __c159, 1),
-        }),
-      ).annotate({ identifier: "ListUserSourcesResponseData" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(5090, __c159, 2)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "ListUserSourcesResponse" });
   }
 }
 function __c160(j: number): any {
@@ -26843,12 +26888,70 @@ function __c160(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          pagination_token: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/broadcasts", code: 200 })),
+      ).annotate({ identifier: "ListUserBroadcastsRequest" });
+    case 1:
+      return S.Array(__S(9312, __c291, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          offset: S.String,
+        }),
+      ).annotate({ identifier: "ListUserBroadcastsResponseDataNextToken" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          broadcasts: __S(5121, __c160, 1),
+          next_token: S.optional(__S(5122, __c160, 2)),
+        }),
+      ).annotate({ identifier: "ListUserBroadcastsResponseData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(5123, __c160, 3)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListUserBroadcastsResponse" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/sources", code: 200 })),
+      ).annotate({ identifier: "ListUserSourcesRequest" });
+    case 1:
+      return S.Array(__S(9441, __c295, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sources: __S(5153, __c161, 1),
+        }),
+      ).annotate({ identifier: "ListUserSourcesResponseData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(5154, __c161, 2)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListUserSourcesResponse" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/read", code: 200 })),
       ).annotate({ identifier: "MarkChatConversationReadRequest" });
   }
 }
-function __c161(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26858,7 +26961,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "MarkChatConversationUnreadRequest" });
   }
 }
-function __c162(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26871,7 +26974,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "MuteBroadcastChatUserRequest" });
   }
 }
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26882,24 +26985,24 @@ function __c163(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5216, __c163, 0)),
+          data: S.optional(__S(5280, __c165, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "MuteBroadcastChatUserResponse" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/mute", code: 200 })),
       ).annotate({ identifier: "MuteChatConversationRequest" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26913,7 +27016,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "MuteChatUserRequest" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26924,7 +27027,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "MuteUserRequest" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26935,13 +27038,13 @@ function __c167(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5344, __c167, 0)),
+          data: S.optional(__S(5408, __c169, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "MuteUserResponse" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26952,7 +27055,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "PinListRequest" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26963,13 +27066,13 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5408, __c169, 0)),
+          data: S.optional(__S(5472, __c171, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "PinListResponse" });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26984,41 +27087,6 @@ function __c170(j: number): any {
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ArticlePublishResponse" });
-  }
-}
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/2/chat/conversations/{id}/admin_requests/{user_id}/reject",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RejectChatGroupAdminRequestRequest" });
-  }
-}
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          rejected: S.Boolean,
-        }),
-      ).annotate({ identifier: "RejectChatGroupAdminRequestResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(5504, __c172, 0)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "RejectChatGroupAdminRequestResponse" });
   }
 }
 function __c173(j: number): any {
@@ -27089,7 +27157,42 @@ function __c175(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          user_id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/2/chat/conversations/{id}/admin_requests/{user_id}/reject",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RejectChatGroupAdminRequestRequest" });
+  }
+}
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          rejected: S.Boolean,
+        }),
+      ).annotate({ identifier: "RejectChatGroupAdminRequestResponseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(5632, __c176, 0)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RejectChatGroupAdminRequestResponse" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           user_ids: __S(96, __c3, 0),
         }).pipe(
           T.Http({
@@ -27101,7 +27204,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "RejectChatGroupJoinRequestsRequest" });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27114,13 +27217,13 @@ function __c176(j: number): any {
       ).annotate({ identifier: "RemoveBroadcastCohostRequest" });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           user_ids: __S(96, __c3, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/admins/remove", code: 200 }),
@@ -27128,7 +27231,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "RemoveChatGroupAdminsRequest" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27139,32 +27242,32 @@ function __c178(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5696, __c178, 0)),
+          data: S.optional(__S(5760, __c180, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "RemoveChatGroupAdminsResponse" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           base64_encoded_key_rotation: S.optional(S.String),
           conversation_key_version: S.optional(S.String),
-          conversation_participant_keys: S.optional(__S(8545, __c267, 1)),
+          conversation_participant_keys: S.optional(__S(8641, __c270, 1)),
           encrypted_avatar: S.optional(S.String),
           encrypted_description: S.optional(S.String),
           encrypted_title: S.optional(S.String),
-          rotated_pmk_bundle: S.optional(__S(5761, __c180, 1)),
+          rotated_pmk_bundle: S.optional(__S(5825, __c182, 1)),
         }),
       ).annotate({ identifier: "RemoveChatGroupMembersGroupKeyRotationData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
-          group_key_rotation_data: S.optional(__S(5728, __c179, 0)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
+          group_key_rotation_data: S.optional(__S(5792, __c181, 0)),
           user_ids: __S(96, __c3, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/members/remove", code: 200 }),
@@ -27172,7 +27275,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "RemoveChatGroupMembersRequest" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27185,10 +27288,10 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle" });
     case 1:
-      return S.Array(__S(5760, __c180, 0));
+      return S.Array(__S(5824, __c182, 0));
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27200,7 +27303,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "RemoveChatModeratorRequest" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27211,7 +27314,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "RemoveListsMemberByUserIdRequest" });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27221,12 +27324,15 @@ function __c183(j: number): any {
       ).annotate({ identifier: "RemoveMediaFromLibraryRequest2" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           tweet_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/2/users/{id}/retweets", code: 200 })),
       ).annotate({ identifier: "RepostPostRequest" });
@@ -27240,13 +27346,13 @@ function __c184(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5889, __c184, 1)),
+          data: S.optional(__S(5953, __c186, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "RepostPostResponse" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27266,36 +27372,13 @@ function __c185(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5921, __c185, 1)),
+          data: S.optional(__S(5985, __c187, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "RespondToScheduledCallResponse" });
   }
 }
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/2/bots/{id}/token", code: 200 })),
-      ).annotate({ identifier: "RevokeBotTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          revoked: S.Boolean,
-        }),
-      ).annotate({ identifier: "RevokeBotTokenResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(5953, __c186, 1)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "RevokeBotTokenResponse" });
-  }
-}
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27321,13 +27404,36 @@ function __c187(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5985, __c187, 1)),
+          data: S.optional(__S(6017, __c188, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateBotResponse" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/2/bots/{id}/token", code: 200 })),
+      ).annotate({ identifier: "RevokeBotTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          revoked: S.Boolean,
+        }),
+      ).annotate({ identifier: "RevokeBotTokenResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(6049, __c189, 1)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RevokeBotTokenResponse" });
+  }
+}
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27350,13 +27456,13 @@ function __c188(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6017, __c188, 1)),
+          data: S.optional(__S(6081, __c190, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "RotateBotTokenResponse" });
   }
 }
-function __c189(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27379,7 +27485,7 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "ScheduleCallResponseDataInvitees" });
     case 2:
-      return S.Array(__S(6049, __c189, 1));
+      return S.Array(__S(6113, __c191, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -27388,7 +27494,7 @@ function __c189(j: number): any {
           description: S.optional(S.String),
           end_time: S.optional(S.String),
           id: S.optional(S.String),
-          invitees: S.optional(__S(6050, __c189, 2)),
+          invitees: S.optional(__S(6114, __c191, 2)),
           join_url: S.optional(S.String),
           occurrence_start_time: S.optional(S.String),
           organizer_id: S.optional(S.String),
@@ -27402,13 +27508,13 @@ function __c189(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6051, __c189, 3)),
+          data: S.optional(__S(6115, __c191, 3)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ScheduleCallResponse" });
   }
 }
-function __c190(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27433,14 +27539,14 @@ function __c190(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6081, __c190, 1)),
+          data: S.optional(__S(6145, __c192, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(6082, __c190, 2)),
+          meta: S.optional(__S(6146, __c192, 2)),
         }),
       ).annotate({ identifier: "SearchCommunitiesResponse" });
   }
 }
-function __c191(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27475,14 +27581,14 @@ function __c191(j: number): any {
           "NoteScoringStatusRatingCountsPerModelItemValueNegativeFactorBucketCountsHelpfulTagCountsItem",
       });
     case 3:
-      return S.Array(__S(6114, __c191, 2));
+      return S.Array(__S(6178, __c193, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           helpful_count: S.optional(S.NullOr(S.Number)),
-          helpful_tag_counts: S.optional(S.NullOr(__S(6115, __c191, 3))),
+          helpful_tag_counts: S.optional(S.NullOr(__S(6179, __c193, 3))),
           not_helpful_count: S.optional(S.NullOr(S.Number)),
-          not_helpful_tag_counts: S.optional(S.NullOr(__S(6115, __c191, 3))),
+          not_helpful_tag_counts: S.optional(S.NullOr(__S(6179, __c193, 3))),
           somewhat_helpful_count: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({
@@ -27491,25 +27597,25 @@ function __c191(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          negative_factor_bucket_counts: S.optional(S.NullOr(__S(6116, __c191, 4))),
-          neutral_factor_bucket_counts: S.optional(S.NullOr(__S(6116, __c191, 4))),
-          positive_factor_bucket_counts: S.optional(S.NullOr(__S(6116, __c191, 4))),
+          negative_factor_bucket_counts: S.optional(S.NullOr(__S(6180, __c193, 4))),
+          neutral_factor_bucket_counts: S.optional(S.NullOr(__S(6180, __c193, 4))),
+          positive_factor_bucket_counts: S.optional(S.NullOr(__S(6180, __c193, 4))),
         }),
       ).annotate({ identifier: "NoteScoringStatusRatingCountsPerModelItemValue" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           model_name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(6117, __c191, 5))),
+          value: S.optional(S.NullOr(__S(6181, __c193, 5))),
         }),
       ).annotate({ identifier: "NoteScoringStatusRatingCountsPerModelItem" });
     case 7:
-      return S.Array(__S(6118, __c191, 6));
+      return S.Array(__S(6182, __c193, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           has_access: S.optional(S.NullOr(S.Boolean)),
-          rating_counts_per_model: S.optional(S.NullOr(__S(6119, __c191, 7))),
+          rating_counts_per_model: S.optional(S.NullOr(__S(6183, __c193, 7))),
         }),
       ).annotate({ identifier: "NoteScoringStatus" });
     case 9:
@@ -27520,36 +27626,36 @@ function __c191(j: number): any {
         }),
       ).annotate({ identifier: "NoteTestResultEvaluationOutcomeItem" });
     case 10:
-      return S.Array(__S(6121, __c191, 9));
+      return S.Array(__S(6185, __c193, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          evaluation_outcome: S.optional(S.NullOr(__S(6122, __c191, 10))),
+          evaluation_outcome: S.optional(S.NullOr(__S(6186, __c193, 10))),
         }),
       ).annotate({ identifier: "NoteTestResult" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          info: S.optional(__S(6113, __c191, 1)),
-          scoring_status: S.optional(__S(6120, __c191, 8)),
+          info: S.optional(__S(6177, __c193, 1)),
+          scoring_status: S.optional(__S(6184, __c193, 8)),
           status: S.optional(S.String),
-          test_result: S.optional(__S(6123, __c191, 11)),
+          test_result: S.optional(__S(6187, __c193, 11)),
         }),
       ).annotate({ identifier: "Note" });
     case 13:
-      return S.Array(__S(6124, __c191, 12));
+      return S.Array(__S(6188, __c193, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6125, __c191, 13)),
+          data: S.optional(__S(6189, __c193, 13)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "SearchCommunityNotesWrittenResponse" });
   }
 }
-function __c192(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27580,7 +27686,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "SearchEligiblePostsRequest" });
   }
 }
-function __c193(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27598,14 +27704,14 @@ function __c193(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6177, __c193, 1)),
+          data: S.optional(__S(6241, __c195, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "SearchNewsResponse" });
   }
 }
-function __c194(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27639,7 +27745,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "SearchPostsAllRequest" });
   }
 }
-function __c195(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27673,7 +27779,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "SearchPostsRecentRequest" });
   }
 }
-function __c196(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27695,7 +27801,50 @@ function __c196(j: number): any {
       ).annotate({ identifier: "SearchSpacesRequest" });
   }
 }
-function __c197(j: number): any {
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          additional_source_ids: S.optional(__S(96, __c3, 0)),
+          chat_option: S.optional(S.Number),
+          live_category_id: S.optional(S.String),
+          locale: S.optional(S.String),
+          should_not_tweet: S.optional(S.Boolean),
+          source_id: S.String,
+          title: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/2/broadcasts", code: 200 })),
+      ).annotate({ identifier: "CreateBroadcastRequest" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_id: S.String,
+          chat_option: S.optional(S.Number),
+          id: S.String,
+          language: S.optional(S.String),
+          live_category_id: S.optional(S.String),
+          media_key: S.optional(S.String),
+          share_url: S.String,
+          start_ms: S.optional(S.String),
+          state: S.String,
+          title: S.optional(S.String),
+          tweet_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBroadcastResponseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(6400, __c200, 0)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateBroadcastResponse" });
+  }
+}
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27725,55 +27874,12 @@ function __c197(j: number): any {
           data: S.optional(__S(314, __c9, 26)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(6305, __c197, 1)),
+          meta: S.optional(__S(6433, __c201, 1)),
         }),
       ).annotate({ identifier: "SearchUsersResponse" });
   }
 }
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          additional_source_ids: S.optional(__S(96, __c3, 0)),
-          chat_option: S.optional(S.Number),
-          live_category_id: S.optional(S.String),
-          locale: S.optional(S.String),
-          should_not_tweet: S.optional(S.Boolean),
-          source_id: S.String,
-          title: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/2/broadcasts", code: 200 })),
-      ).annotate({ identifier: "CreateBroadcastRequest" });
-  }
-}
-function __c199(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          broadcast_id: S.String,
-          chat_option: S.optional(S.Number),
-          id: S.String,
-          language: S.optional(S.String),
-          live_category_id: S.optional(S.String),
-          media_key: S.optional(S.String),
-          share_url: S.String,
-          start_ms: S.optional(S.String),
-          state: S.String,
-          title: S.optional(S.String),
-          tweet_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBroadcastResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(6368, __c199, 0)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateBroadcastResponse" });
-  }
-}
-function __c200(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27795,13 +27901,13 @@ function __c200(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6401, __c200, 1)),
+          data: S.optional(__S(6465, __c202, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "SendBroadcastChatResponse" });
   }
 }
-function __c201(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27813,16 +27919,16 @@ function __c201(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(8832, __c276, 0)),
-          reaction_add: S.optional(__S(6432, __c201, 0)),
-          reaction_remove: S.optional(__S(6432, __c201, 0)),
+          message: S.optional(__S(8928, __c279, 0)),
+          reaction_add: S.optional(__S(6496, __c203, 0)),
+          reaction_remove: S.optional(__S(6496, __c203, 0)),
         }),
       ).annotate({ identifier: "SendChatMessageContent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          content: S.optional(__S(6433, __c201, 1)),
+          content: S.optional(__S(6497, __c203, 1)),
           conversation_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           encoded_message_create_event: S.optional(S.String),
           encoded_message_event_signature: S.optional(S.String),
@@ -27841,13 +27947,13 @@ function __c201(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6435, __c201, 3)),
+          data: S.optional(__S(6499, __c203, 3)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "SendChatMessageResponse" });
   }
 }
-function __c202(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27857,7 +27963,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "SendChatTypingIndicatorRequest" });
   }
 }
-function __c203(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27872,16 +27978,16 @@ function __c203(j: number): any {
         identifier: "StreamLabelsComplianceResponse2",
       });
     case 2:
-      return S.Array(__S(6497, __c203, 1));
+      return S.Array(__S(6561, __c205, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(6498, __c203, 2),
+          items: __S(6562, __c205, 2),
         }),
       ).annotate({ identifier: "StreamLabelsComplianceOutput" });
   }
 }
-function __c204(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27896,16 +28002,16 @@ function __c204(j: number): any {
         identifier: "StreamLikesComplianceResponse2",
       });
     case 2:
-      return S.Array(__S(6529, __c204, 1));
+      return S.Array(__S(6593, __c206, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(6530, __c204, 2),
+          items: __S(6594, __c206, 2),
         }),
       ).annotate({ identifier: "StreamLikesComplianceOutput" });
   }
 }
-function __c205(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27931,7 +28037,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "StreamLikesFirehoseRequest" });
   }
 }
-function __c206(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27946,22 +28052,22 @@ function __c206(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6592, __c206, 0)),
+          data: S.optional(__S(6656, __c208, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
         }),
       ).annotate({ identifier: "StreamLikesFirehoseResponse" });
     case 2:
-      return S.Array(__S(6593, __c206, 1));
+      return S.Array(__S(6657, __c208, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(6594, __c206, 2),
+          items: __S(6658, __c208, 2),
         }),
       ).annotate({ identifier: "StreamLikesFirehoseOutput" });
   }
 }
-function __c207(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27987,7 +28093,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "StreamLikesSample10Request" });
   }
 }
-function __c208(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28021,27 +28127,27 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "StreamPostsResponseMatchingRulesItem" });
     case 2:
-      return S.Array(__S(6657, __c208, 1));
+      return S.Array(__S(6721, __c210, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(298, __c9, 10)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          matching_rules: S.optional(__S(6658, __c208, 2)),
+          matching_rules: S.optional(__S(6722, __c210, 2)),
         }),
       ).annotate({ identifier: "StreamPostsResponse" });
     case 4:
-      return S.Array(__S(6659, __c208, 3));
+      return S.Array(__S(6723, __c210, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: __S(6660, __c208, 4),
+          items: __S(6724, __c210, 4),
         }),
       ).annotate({ identifier: "StreamPostsOutput" });
   }
 }
-function __c209(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28057,54 +28163,13 @@ function __c209(j: number): any {
         identifier: "StreamPostsComplianceResponse2",
       });
     case 2:
-      return S.Array(__S(6689, __c209, 1));
+      return S.Array(__S(6753, __c211, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(6690, __c209, 2),
+          items: __S(6754, __c211, 2),
         }),
       ).annotate({ identifier: "StreamPostsComplianceOutput" });
-  }
-}
-function __c210(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
-          ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
-          media_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
-          ),
-          poll_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
-          ),
-          user_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
-          ),
-          place_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
-          ),
-          partition: S.Number.pipe(T.Query()),
-          start_time: S.optional(S.String.pipe(T.Query())),
-          end_time: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/2/tweets/firehose/stream", code: 200 })),
-      ).annotate({ identifier: "StreamPostsFirehoseRequest" });
-  }
-}
-function __c211(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1856, __c58, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(6752, __c211, 0),
-        }),
-      ).annotate({ identifier: "StreamPostsFirehoseOutput" });
   }
 }
 function __c212(j: number): any {
@@ -28170,11 +28235,52 @@ function __c214(j: number): any {
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/2/tweets/firehose/stream", code: 200 })),
+      ).annotate({ identifier: "StreamPostsFirehoseRequest" });
+  }
+}
+function __c215(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1856, __c58, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(6880, __c215, 0),
+        }),
+      ).annotate({ identifier: "StreamPostsFirehoseOutput" });
+  }
+}
+function __c216(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          backfill_minutes: S.optional(S.Number.pipe(T.Query())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
+          partition: S.Number.pipe(T.Query()),
+          start_time: S.optional(S.String.pipe(T.Query())),
+          end_time: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/firehose/stream/lang/en", code: 200 })),
       ).annotate({ identifier: "StreamPostsFirehoseEnRequest" });
   }
 }
-function __c215(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28203,7 +28309,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "StreamPostsFirehoseJaRequest" });
   }
 }
-function __c216(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28232,7 +28338,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "StreamPostsFirehoseKoRequest" });
   }
 }
-function __c217(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28261,7 +28367,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "StreamPostsFirehosePtRequest" });
   }
 }
-function __c218(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28287,7 +28393,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "StreamPostsSampleRequest" });
   }
 }
-function __c219(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28316,7 +28422,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "StreamPostsSample10Request" });
   }
 }
-function __c220(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28332,35 +28438,13 @@ function __c220(j: number): any {
         identifier: "StreamUsersComplianceResponse2",
       });
     case 2:
-      return S.Array(__S(7041, __c220, 1));
+      return S.Array(__S(7105, __c222, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(7042, __c220, 2),
+          items: __S(7106, __c222, 2),
         }),
       ).annotate({ identifier: "StreamUsersComplianceOutput" });
-  }
-}
-function __c221(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
-        }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/unarchive", code: 200 })),
-      ).annotate({ identifier: "UnarchiveChatConversationRequest" });
-  }
-}
-function __c222(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
-        }).pipe(T.Http({ method: "DELETE", uri: "/2/chat/conversations/{id}/archive", code: 200 })),
-      ).annotate({ identifier: "UnarchiveChatConversationLegacyRequest" });
   }
 }
 function __c223(j: number): any {
@@ -28368,16 +28452,10 @@ function __c223(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source_user_id: S.String.pipe(T.Label()),
-          target_user_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/2/users/{source_user_id}/blocking/{target_user_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnblockUserRequest" });
+          id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
+        }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/unarchive", code: 200 })),
+      ).annotate({ identifier: "UnarchiveChatConversationRequest" });
   }
 }
 function __c224(j: number): any {
@@ -28385,11 +28463,22 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
+        }).pipe(T.Http({ method: "DELETE", uri: "/2/chat/conversations/{id}/archive", code: 200 })),
+      ).annotate({ identifier: "UnarchiveChatConversationLegacyRequest" });
+  }
+}
+function __c225(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           base64_encoded_key_rotation: S.optional(S.String),
           conversation_id: S.String,
           conversation_key_version: S.String,
-          conversation_participant_keys: __S(8545, __c267, 1),
+          conversation_participant_keys: __S(8641, __c270, 1),
           group_admins: S.optional(__S(96, __c3, 0)),
           group_avatar_url: S.optional(S.String),
           group_description: S.optional(S.String),
@@ -28408,13 +28497,30 @@ function __c224(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7169, __c224, 1)),
+          data: S.optional(__S(7201, __c225, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateChatConversationResponse" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source_user_id: S.String.pipe(T.Label()),
+          target_user_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/2/users/{source_user_id}/blocking/{target_user_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnblockUserRequest" });
+  }
+}
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28424,7 +28530,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "UnblockUsersDmsRequest" });
   }
 }
-function __c226(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28437,7 +28543,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "UnfollowListRequest" });
   }
 }
-function __c227(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28454,7 +28560,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "UnfollowUserRequest" });
   }
 }
-function __c228(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28465,7 +28571,31 @@ function __c228(j: number): any {
       ).annotate({ identifier: "UnlikePostRequest" });
   }
 }
-function __c229(j: number): any {
+function __c231(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String.pipe(T.Query()),
+          link_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/2/calls/calendar/link", code: 200 })),
+      ).annotate({ identifier: "UnlinkCallCalendarRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          unlinked: S.Boolean,
+        }),
+      ).annotate({ identifier: "UnlinkCallCalendarResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(7393, __c231, 1)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "UnlinkCallCalendarResponse" });
+  }
+}
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28478,18 +28608,18 @@ function __c229(j: number): any {
       ).annotate({ identifier: "UnmuteBroadcastChatUserRequest" });
   }
 }
-function __c230(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/unmute", code: 200 })),
       ).annotate({ identifier: "UnmuteChatConversationRequest" });
   }
 }
-function __c231(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28501,7 +28631,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "UnmuteChatUserRequest" });
   }
 }
-function __c232(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28518,7 +28648,37 @@ function __c232(j: number): any {
       ).annotate({ identifier: "UnmuteUserRequest" });
   }
 }
-function __c233(j: number): any {
+function __c236(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/admin_requests", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateChatGroupAdminRequestRequest" });
+  }
+}
+function __c237(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          requested: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateChatGroupAdminRequestResponseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(7584, __c237, 0)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateChatGroupAdminRequestResponse" });
+  }
+}
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28531,7 +28691,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "UnpinListRequest" });
   }
 }
-function __c234(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28551,43 +28711,13 @@ function __c234(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7489, __c234, 1)),
+          data: S.optional(__S(7649, __c239, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UnrepostPostResponse" });
   }
 }
-function __c235(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/admin_requests", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateChatGroupAdminRequestRequest" });
-  }
-}
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          requested: S.Boolean,
-        }),
-      ).annotate({ identifier: "CreateChatGroupAdminRequestResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(7552, __c236, 0)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateChatGroupAdminRequestResponse" });
-  }
-}
-function __c237(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28609,13 +28739,13 @@ function __c237(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7585, __c237, 1)),
+          data: S.optional(__S(7681, __c240, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateActivitySubscriptionResponse" });
   }
 }
-function __c238(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28628,7 +28758,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "UpdateBotRequest" });
   }
 }
-function __c239(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28639,13 +28769,13 @@ function __c239(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7648, __c239, 0)),
+          data: S.optional(__S(7744, __c242, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateBotResponse" });
   }
 }
-function __c240(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28658,7 +28788,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "UpdateBroadcastRequest" });
   }
 }
-function __c241(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28677,13 +28807,13 @@ function __c241(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7713, __c241, 1)),
+          data: S.optional(__S(7809, __c244, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateBroadcastCohostResponse" });
   }
 }
-function __c242(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28706,19 +28836,19 @@ function __c242(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7745, __c242, 1)),
+          data: S.optional(__S(7841, __c245, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateBroadcastStateResponse" });
   }
 }
-function __c243(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           message_ttl_ms: S.String,
         }).pipe(
           T.Http({ method: "PUT", uri: "/2/chat/conversations/{id}/message_ttl", code: 200 }),
@@ -28726,16 +28856,16 @@ function __c243(j: number): any {
       ).annotate({ identifier: "UpdateChatConversationMessageTtlRequest" });
   }
 }
-function __c244(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           blocking: S.optional(S.Boolean),
-          blocking_action_signatures: S.optional(__S(4965, __c155, 5)),
+          blocking_action_signatures: S.optional(__S(4997, __c156, 5)),
           detection: S.optional(S.Boolean),
-          detection_action_signatures: S.optional(__S(4965, __c155, 5)),
+          detection_action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/2/chat/conversations/{id}/screen_capture", code: 200 }),
         ),
@@ -28750,27 +28880,27 @@ function __c244(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7809, __c244, 1)),
+          data: S.optional(__S(7905, __c247, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateChatConversationScreenCaptureResponse" });
   }
 }
-function __c245(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           base64_encoded_key_rotation: S.optional(S.String),
           conversation_key_version: S.String,
-          conversation_participant_keys: S.optional(__S(8545, __c267, 1)),
+          conversation_participant_keys: S.optional(__S(8641, __c270, 1)),
           group_avatar_url: S.optional(S.String),
           group_description: S.optional(S.String),
           group_name: S.optional(S.String),
           modified_fields: __S(128, __c4, 0),
-          rotated_pmk_bundle: S.optional(__S(5761, __c180, 1)),
+          rotated_pmk_bundle: S.optional(__S(5825, __c182, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/2/chat/conversations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateChatGroupRequest" });
     case 1:
@@ -28783,19 +28913,33 @@ function __c245(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7841, __c245, 1)),
+          data: S.optional(__S(7937, __c248, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateChatGroupResponse" });
   }
 }
-function __c246(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
+          token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/join_requests", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateChatGroupJoinRequestRequest" });
+  }
+}
+function __c250(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           add_member: S.optional(S.Boolean),
           block_screen_capture: S.optional(S.Boolean),
           edit_group_info: S.optional(S.Boolean),
@@ -28808,7 +28952,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "UpdateChatGroupAdminSettingsRequest" });
   }
 }
-function __c247(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28822,7 +28966,7 @@ function __c247(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          av_call_permissions: S.optional(__S(7904, __c247, 0)),
+          av_call_permissions: S.optional(__S(8032, __c251, 0)),
           has_av_calls_enabled: S.optional(S.Boolean),
           has_enhanced_call_privacy_enabled: S.optional(S.Boolean),
         }),
@@ -28832,7 +28976,7 @@ function __c247(j: number): any {
         S.Struct({
           allow_dms_from: S.optional(S.String),
           always_allow_dms_from_subscribers: S.optional(S.Boolean),
-          av_settings: S.optional(__S(7905, __c247, 1)),
+          av_settings: S.optional(__S(8033, __c251, 1)),
           dm_quality_filter: S.optional(S.String),
           dm_receipt_settings: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/2/chat/settings", code: 200 })),
@@ -28842,7 +28986,7 @@ function __c247(j: number): any {
         S.Struct({
           allow_dms_from: S.optional(S.String),
           always_allow_dms_from_subscribers: S.optional(S.Boolean),
-          av_settings: S.optional(__S(7905, __c247, 1)),
+          av_settings: S.optional(__S(8033, __c251, 1)),
           dm_quality_filter: S.optional(S.String),
           dm_receipt_settings: S.optional(S.String),
         }),
@@ -28850,27 +28994,13 @@ function __c247(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7907, __c247, 3)),
+          data: S.optional(__S(8035, __c251, 3)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateChatSettingsResponse" });
   }
 }
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
-          token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/join_requests", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateChatGroupJoinRequestRequest" });
-  }
-}
-function __c249(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28883,7 +29013,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "UpdateListsRequest" });
   }
 }
-function __c250(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28891,14 +29021,14 @@ function __c250(j: number): any {
           media_key: S.String.pipe(T.Label()),
           description: S.optional(S.String),
           label: S.optional(S.String),
-          monetization: S.optional(__S(10432, __c326, 0)),
+          monetization: S.optional(__S(10528, __c329, 0)),
           name: S.optional(S.String),
           title: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/2/media/library/{media_key}", code: 200 })),
       ).annotate({ identifier: "UpdateMediaInLibraryRequest" });
   }
 }
-function __c251(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28908,13 +29038,13 @@ function __c251(j: number): any {
         }),
       ).annotate({ identifier: "UpdateRulesAdd" });
     case 1:
-      return S.Array(__S(8032, __c251, 0));
+      return S.Array(__S(8128, __c254, 0));
     case 2:
       return S.Array(S.Unknown);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(8034, __c251, 2)),
+          ids: S.optional(__S(8130, __c254, 2)),
           values: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "UpdateRulesDelete" });
@@ -28923,8 +29053,8 @@ function __c251(j: number): any {
         S.Struct({
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
           delete_all: S.optional(S.Boolean.pipe(T.Query())),
-          add: S.optional(__S(8033, __c251, 1)),
-          delete: S.optional(__S(8035, __c251, 3)),
+          add: S.optional(__S(8129, __c254, 1)),
+          delete: S.optional(__S(8131, __c254, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/2/tweets/search/stream/rules", code: 200 })),
       ).annotate({ identifier: "UpdateRulesRequest" });
     case 5:
@@ -28939,12 +29069,12 @@ function __c251(j: number): any {
         S.Struct({
           data: S.optional(__S(2337, __c73, 1)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(8037, __c251, 5)),
+          meta: S.optional(__S(8133, __c254, 5)),
         }),
       ).annotate({ identifier: "UpdateRulesResponse" });
   }
 }
-function __c252(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28968,7 +29098,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "UpdateScheduledBroadcastRequest" });
   }
 }
-function __c253(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28995,13 +29125,13 @@ function __c253(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8097, __c253, 1)),
+          data: S.optional(__S(8193, __c256, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateScheduledCallResponse" });
   }
 }
-function __c254(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29012,7 +29142,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "UpdateSourceRequest" });
   }
 }
-function __c255(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29035,7 +29165,7 @@ function __c255(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          broadcast: S.optional(__S(9216, __c288, 0)),
+          broadcast: S.optional(__S(9312, __c291, 0)),
           success: S.optional(S.Boolean),
           tweet_error: S.optional(S.String),
         }),
@@ -29043,13 +29173,13 @@ function __c255(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8161, __c255, 1)),
+          data: S.optional(__S(8257, __c258, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "UpdateUserBroadcastStateResponse" });
   }
 }
-function __c256(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29061,7 +29191,46 @@ function __c256(j: number): any {
       ).annotate({ identifier: "UpdateUserSourceRequest" });
   }
 }
-function __c257(j: number): any {
+function __c260(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          classification: S.String,
+          is_media_note: S.optional(S.Boolean),
+          misleading_tags: __S(128, __c4, 0),
+          text: S.String,
+          trustworthy_sources: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateCommunityNotesInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          info: __S(8320, __c260, 0),
+          post_id: S.String,
+          test_mode: S.Boolean,
+        }).pipe(T.Http({ method: "POST", uri: "/2/notes", code: 200 })),
+      ).annotate({ identifier: "CreateCommunityNotesRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(8352, __c261, 0)),
+          errors: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateCommunityNotesResponse" });
+  }
+}
+function __c261(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "CreateCommunityNotesResponseData" });
+  }
+}
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29083,7 +29252,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "UploadComplianceJobSubmissionRequest" });
   }
 }
-function __c258(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29095,46 +29264,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "UploadMediaRequest" });
   }
 }
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          classification: S.String,
-          is_media_note: S.optional(S.Boolean),
-          misleading_tags: __S(128, __c4, 0),
-          text: S.String,
-          trustworthy_sources: S.Boolean,
-        }),
-      ).annotate({ identifier: "CreateCommunityNotesInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          info: __S(8288, __c259, 0),
-          post_id: S.String,
-          test_mode: S.Boolean,
-        }).pipe(T.Http({ method: "POST", uri: "/2/notes", code: 200 })),
-      ).annotate({ identifier: "CreateCommunityNotesRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(8320, __c260, 0)),
-          errors: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateCommunityNotesResponse" });
-  }
-}
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "CreateCommunityNotesResponseData" });
-  }
-}
-function __c261(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29150,7 +29280,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "ValidateAccountActivitySubscriptionRequest" });
   }
 }
-function __c262(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29167,13 +29297,13 @@ function __c262(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8385, __c262, 1)),
+          data: S.optional(__S(8481, __c265, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ValidateWebhooksResponse" });
   }
 }
-function __c263(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29188,7 +29318,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateComplianceJobsRequest" });
   }
 }
-function __c264(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29207,26 +29337,26 @@ function __c264(j: number): any {
       ).annotate({ identifier: "ComplianceJob" });
   }
 }
-function __c265(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8448, __c264, 0)),
+          data: S.optional(__S(8544, __c267, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateComplianceJobsResponse" });
   }
 }
-function __c266(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           conversation_key_version: S.optional(S.String),
-          conversation_participant_keys: S.optional(__S(8545, __c267, 1)),
+          conversation_participant_keys: S.optional(__S(8641, __c270, 1)),
           encrypted_avatar_url: S.optional(S.String),
           encrypted_description: S.optional(S.String),
           encrypted_title: S.optional(S.String),
@@ -29243,13 +29373,13 @@ function __c266(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8513, __c266, 1)),
+          data: S.optional(__S(8609, __c269, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddChatGroupMembersResponse" });
   }
 }
-function __c267(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29260,16 +29390,16 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "AddChatGroupMembersConversationParticipantKeys" });
     case 1:
-      return S.Array(__S(8544, __c267, 0));
+      return S.Array(__S(8640, __c270, 0));
   }
 }
-function __c268(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dm_conversation_id: S.String.pipe(T.Label()),
-          attachments: S.optional(__S(8609, __c269, 1)),
+          attachments: S.optional(__S(8705, __c272, 1)),
           text: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -29281,7 +29411,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "CreateDirectMessagesByConversationIdRequest" });
   }
 }
-function __c269(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29290,7 +29420,7 @@ function __c269(j: number): any {
         }),
       ).annotate({ identifier: "CreateDirectMessagesByConversationIdAttachments" });
     case 1:
-      return S.Array(__S(8608, __c269, 0));
+      return S.Array(__S(8704, __c272, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29301,19 +29431,19 @@ function __c269(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8610, __c269, 2)),
+          data: S.optional(__S(8706, __c272, 2)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateDirectMessagesByConversationIdResponse" });
   }
 }
-function __c270(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           participant_id: S.String.pipe(T.Label()),
-          attachments: S.optional(__S(8609, __c269, 1)),
+          attachments: S.optional(__S(8705, __c272, 1)),
           text: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -29325,12 +29455,12 @@ function __c270(j: number): any {
       ).annotate({ identifier: "CreateDirectMessagesByParticipantIdRequest" });
   }
 }
-function __c271(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attachments: S.optional(__S(8609, __c269, 1)),
+          attachments: S.optional(__S(8705, __c272, 1)),
           text: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateDirectMessagesConversationMessage" });
@@ -29338,17 +29468,20 @@ function __c271(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversation_type: S.String,
-          message: __S(8672, __c271, 0),
+          message: __S(8768, __c274, 0),
           participant_ids: __S(96, __c3, 0),
         }).pipe(T.Http({ method: "POST", uri: "/2/dm_conversations", code: 200 })),
       ).annotate({ identifier: "CreateDirectMessagesConversationRequest" });
   }
 }
-function __c272(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           description: S.optional(S.String),
           name: S.String,
           private: S.optional(S.Boolean),
@@ -29356,18 +29489,18 @@ function __c272(j: number): any {
       ).annotate({ identifier: "CreateListsRequest" });
   }
 }
-function __c273(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8768, __c274, 0)),
+          data: S.optional(__S(8864, __c277, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateListsResponse" });
   }
 }
-function __c274(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29378,7 +29511,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "CreateListsResponseData" });
   }
 }
-function __c275(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29428,7 +29561,7 @@ function __c275(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          stickers: __S(8807, __c275, 7),
+          stickers: __S(8903, __c278, 7),
         }),
       ).annotate({ identifier: "CreateMediaMetadataMetadataStickerInfo" });
     case 9:
@@ -29440,26 +29573,26 @@ function __c275(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          allow_download_status: S.optional(__S(8800, __c275, 0)),
-          alt_text: S.optional(__S(8832, __c276, 0)),
+          allow_download_status: S.optional(__S(8896, __c278, 0)),
+          alt_text: S.optional(__S(8928, __c279, 0)),
           audience_policy: S.optional(S.Unknown),
-          content_expiration: S.optional(__S(8801, __c275, 1)),
-          domain_restrictions: S.optional(__S(8802, __c275, 2)),
-          found_media_origin: S.optional(__S(8803, __c275, 3)),
+          content_expiration: S.optional(__S(8897, __c278, 1)),
+          domain_restrictions: S.optional(__S(8898, __c278, 2)),
+          found_media_origin: S.optional(__S(8899, __c278, 3)),
           geo_restrictions: S.optional(S.Unknown),
-          management_info: S.optional(__S(8804, __c275, 4)),
-          preview_image: S.optional(__S(8805, __c275, 5)),
+          management_info: S.optional(__S(8900, __c278, 4)),
+          preview_image: S.optional(__S(8901, __c278, 5)),
           sensitive_media_warning: S.optional(S.Unknown),
-          shared_info: S.optional(__S(8806, __c275, 6)),
-          sticker_info: S.optional(__S(8808, __c275, 8)),
-          upload_source: S.optional(__S(8809, __c275, 9)),
+          shared_info: S.optional(__S(8902, __c278, 6)),
+          sticker_info: S.optional(__S(8904, __c278, 8)),
+          upload_source: S.optional(__S(8905, __c278, 9)),
         }),
       ).annotate({ identifier: "CreateMediaMetadataMetadata" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metadata: __S(8810, __c275, 10),
+          metadata: __S(8906, __c278, 10),
         }).pipe(T.Http({ method: "POST", uri: "/2/media/metadata", code: 200 })),
       ).annotate({ identifier: "CreateMediaMetadataRequest" });
     case 12:
@@ -29472,13 +29605,13 @@ function __c275(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8812, __c275, 12)),
+          data: S.optional(__S(8908, __c278, 12)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateMediaMetadataResponse" });
   }
 }
-function __c276(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29488,7 +29621,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "CreateMediaMetadataMetadataAltText" });
   }
 }
-function __c277(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29503,7 +29636,7 @@ function __c277(j: number): any {
         S.Struct({
           id: S.String,
           media_category: S.String,
-          subtitles: __S(8864, __c277, 0),
+          subtitles: __S(8960, __c280, 0),
         }).pipe(T.Http({ method: "POST", uri: "/2/media/subtitles", code: 200 })),
       ).annotate({ identifier: "CreateMediaSubtitlesRequest" });
     case 2:
@@ -29517,31 +29650,31 @@ function __c277(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8866, __c277, 2)),
+          data: S.optional(__S(8962, __c280, 2)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateMediaSubtitlesResponse" });
   }
 }
-function __c278(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           card_uri: S.optional(S.String),
-          clip: S.optional(__S(8928, __c279, 0)),
+          clip: S.optional(__S(9024, __c282, 0)),
           community_id: S.optional(S.String),
           direct_message_deep_link: S.optional(S.String),
-          edit_options: S.optional(__S(8929, __c279, 1)),
+          edit_options: S.optional(__S(9025, __c282, 1)),
           for_super_followers_only: S.optional(S.Boolean),
-          geo: S.optional(__S(8930, __c279, 2)),
+          geo: S.optional(__S(9026, __c282, 2)),
           made_with_ai: S.optional(S.Boolean),
-          media: S.optional(__S(8934, __c279, 6)),
+          media: S.optional(__S(9030, __c282, 6)),
           nullcast: S.optional(S.Boolean),
           paid_partnership: S.optional(S.Boolean),
-          poll: S.optional(__S(8935, __c279, 7)),
+          poll: S.optional(__S(9031, __c282, 7)),
           quote_tweet_id: S.optional(S.String),
-          reply: S.optional(__S(8936, __c279, 8)),
+          reply: S.optional(__S(9032, __c282, 8)),
           reply_settings: S.optional(S.String),
           share_with_followers: S.optional(S.Boolean),
           text: S.optional(S.String),
@@ -29557,13 +29690,13 @@ function __c278(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8897, __c278, 1)),
+          data: S.optional(__S(8993, __c281, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreatePostDraftResponse" });
   }
 }
-function __c279(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29602,15 +29735,15 @@ function __c279(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          app_install: S.optional(__S(8931, __c279, 3)),
-          visit_site: S.optional(__S(8932, __c279, 4)),
-          watch_now: S.optional(__S(8932, __c279, 4)),
+          app_install: S.optional(__S(9027, __c282, 3)),
+          visit_site: S.optional(__S(9028, __c282, 4)),
+          watch_now: S.optional(__S(9028, __c282, 4)),
         }),
       ).annotate({ identifier: "CreatePostDraftMediaCallToActions" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          call_to_actions: S.optional(__S(8933, __c279, 5)),
+          call_to_actions: S.optional(__S(9029, __c282, 5)),
           description: S.optional(S.String),
           embeddable: S.optional(S.Boolean),
           media_ids: __S(96, __c3, 0),
@@ -29637,25 +29770,28 @@ function __c279(j: number): any {
       ).annotate({ identifier: "CreatePostDraftReply" });
   }
 }
-function __c280(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           card_uri: S.optional(S.String),
-          clip: S.optional(__S(8928, __c279, 0)),
+          clip: S.optional(__S(9024, __c282, 0)),
           community_id: S.optional(S.String),
           direct_message_deep_link: S.optional(S.String),
-          edit_options: S.optional(__S(8929, __c279, 1)),
+          edit_options: S.optional(__S(9025, __c282, 1)),
           for_super_followers_only: S.optional(S.Boolean),
-          geo: S.optional(__S(8930, __c279, 2)),
+          geo: S.optional(__S(9026, __c282, 2)),
           made_with_ai: S.optional(S.Boolean),
-          media: S.optional(__S(8934, __c279, 6)),
+          media: S.optional(__S(9030, __c282, 6)),
           nullcast: S.optional(S.Boolean),
           paid_partnership: S.optional(S.Boolean),
-          poll: S.optional(__S(8935, __c279, 7)),
+          poll: S.optional(__S(9031, __c282, 7)),
           quote_tweet_id: S.optional(S.String),
-          reply: S.optional(__S(8936, __c279, 8)),
+          reply: S.optional(__S(9032, __c282, 8)),
           reply_settings: S.optional(S.String),
           share_with_followers: S.optional(S.Boolean),
           text: S.optional(S.String),
@@ -29672,13 +29808,13 @@ function __c280(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8961, __c280, 1)),
+          data: S.optional(__S(9057, __c283, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreatePostsResponse" });
   }
 }
-function __c281(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29697,7 +29833,7 @@ function __c281(j: number): any {
           live_category_id: S.optional(S.String),
           locale: S.optional(S.String),
           manual_publish: S.optional(S.Boolean),
-          recurrence: S.optional(__S(8992, __c281, 0)),
+          recurrence: S.optional(__S(9088, __c284, 0)),
           scheduled_end_ms: S.optional(S.String),
           scheduled_start_ms: S.String,
           source_id: S.String,
@@ -29708,7 +29844,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "CreateScheduledBroadcastRequest" });
   }
 }
-function __c282(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29733,18 +29869,18 @@ function __c282(j: number): any {
       ).annotate({ identifier: "CreateScheduledBroadcastResponseData" });
   }
 }
-function __c283(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9024, __c282, 0)),
+          data: S.optional(__S(9120, __c285, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateScheduledBroadcastResponse" });
   }
 }
-function __c284(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29769,13 +29905,13 @@ function __c284(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9089, __c284, 1)),
+          data: S.optional(__S(9185, __c287, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateSourceResponse" });
   }
 }
-function __c285(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29785,7 +29921,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "AddChatModeratorRequest" });
   }
 }
-function __c286(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29796,13 +29932,13 @@ function __c286(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9152, __c286, 0)),
+          data: S.optional(__S(9248, __c289, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddChatModeratorResponse" });
   }
 }
-function __c287(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29816,7 +29952,7 @@ function __c287(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          broadcast: __S(9216, __c288, 0),
+          broadcast: __S(9312, __c291, 0),
           share_url: S.String,
           video_access: S.Unknown,
         }),
@@ -29824,13 +29960,13 @@ function __c287(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9185, __c287, 1)),
+          data: S.optional(__S(9281, __c290, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateUserBroadcastResponse" });
   }
 }
-function __c288(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29864,12 +30000,15 @@ function __c288(j: number): any {
       ).annotate({ identifier: "CreateUserBroadcastResponseDataBroadcast" });
   }
 }
-function __c289(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           folder_id: S.optional(S.String),
           tweet_id: S.optional(S.String),
           tweet_ids: S.optional(__S(96, __c3, 0)),
@@ -29881,7 +30020,7 @@ function __c289(j: number): any {
       });
   }
 }
-function __c290(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29892,7 +30031,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "CreateUsersBookmarkFolderRequest" });
   }
 }
-function __c291(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29904,7 +30043,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "CreateUserSourceRequest" });
   }
 }
-function __c292(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29917,7 +30056,7 @@ function __c292(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          creation_origin: S.optional(__S(9344, __c292, 0)),
+          creation_origin: S.optional(__S(9440, __c295, 0)),
           creation_time: S.optional(S.Number),
           id: S.String,
           is360: S.optional(S.Boolean),
@@ -29928,29 +30067,29 @@ function __c292(j: number): any {
           rtmp_stream_key: S.optional(S.String),
           rtmp_url: S.optional(S.String),
           rtmps_url: S.optional(S.String),
-          video_service: S.optional(__S(9344, __c292, 0)),
+          video_service: S.optional(__S(9440, __c295, 0)),
         }),
       ).annotate({ identifier: "CreateUserSourceResponseDataSource" });
   }
 }
-function __c293(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: __S(9345, __c292, 1),
+          source: __S(9441, __c295, 1),
         }),
       ).annotate({ identifier: "CreateUserSourceResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9376, __c293, 0)),
+          data: S.optional(__S(9472, __c296, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateUserSourceResponse" });
   }
 }
-function __c294(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29970,13 +30109,13 @@ function __c294(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9409, __c294, 1)),
+          data: S.optional(__S(9505, __c297, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateWebhookReplayJobResponse" });
   }
 }
-function __c295(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29996,13 +30135,13 @@ function __c295(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9441, __c295, 1)),
+          data: S.optional(__S(9537, __c298, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateWebhooksResponse" });
   }
 }
-function __c296(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30021,13 +30160,13 @@ function __c296(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9473, __c296, 1)),
+          data: S.optional(__S(9569, __c299, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateWebhooksStreamLinkResponse" });
   }
 }
-function __c297(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30044,7 +30183,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DeleteAccountActivitySubscriptionRequest" });
   }
 }
-function __c298(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30060,7 +30199,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DeleteActivitySubscriptionRequest" });
   }
 }
-function __c299(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30071,13 +30210,13 @@ function __c299(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9568, __c299, 0)),
+          data: S.optional(__S(9664, __c302, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "DeleteActivitySubscriptionResponse" });
   }
 }
-function __c300(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30093,7 +30232,7 @@ function __c300(j: number): any {
         }),
       ).annotate({ identifier: "DeleteActivitySubscriptionsByIdsResponseDataItem" });
     case 2:
-      return S.Array(__S(9601, __c300, 1));
+      return S.Array(__S(9697, __c303, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -30103,7 +30242,7 @@ function __c300(j: number): any {
         }),
       ).annotate({ identifier: "DeleteActivitySubscriptionsByIdsResponseErrorsItem" });
     case 4:
-      return S.Array(__S(9603, __c300, 3));
+      return S.Array(__S(9699, __c303, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -30113,24 +30252,24 @@ function __c300(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9602, __c300, 2)),
-          errors: S.optional(__S(9604, __c300, 4)),
-          meta: S.optional(__S(9605, __c300, 5)),
+          data: S.optional(__S(9698, __c303, 2)),
+          errors: S.optional(__S(9700, __c303, 4)),
+          meta: S.optional(__S(9701, __c303, 5)),
         }),
       ).annotate({ identifier: "DeleteActivitySubscriptionsByIdsResponse" });
   }
 }
-function __c301(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           base64_encoded_key_rotation: S.optional(S.String),
-          connected_app_conversation_keys: S.optional(__S(8545, __c267, 1)),
+          connected_app_conversation_keys: S.optional(__S(8641, __c270, 1)),
           conversation_key_version: S.String,
-          conversation_participant_keys: __S(8545, __c267, 1),
+          conversation_participant_keys: __S(8641, __c270, 1),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/keys", code: 200 })),
       ).annotate({ identifier: "AddConversationKeysRequest" });
     case 1:
@@ -30143,13 +30282,13 @@ function __c301(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9633, __c301, 1)),
+          data: S.optional(__S(9729, __c304, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddConversationKeysResponse" });
   }
 }
-function __c302(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30157,7 +30296,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DeleteAllConnectionsRequest" });
   }
 }
-function __c303(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30168,25 +30307,25 @@ function __c303(j: number): any {
         }),
       ).annotate({ identifier: "DeleteAllConnectionsResponseDataResults" });
     case 1:
-      return S.Array(__S(9696, __c303, 0));
+      return S.Array(__S(9792, __c306, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           failed_kills: S.Number,
-          results: S.optional(__S(9697, __c303, 1)),
+          results: S.optional(__S(9793, __c306, 1)),
           successful_kills: S.Number,
         }),
       ).annotate({ identifier: "DeleteAllConnectionsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9698, __c303, 2)),
+          data: S.optional(__S(9794, __c306, 2)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "DeleteAllConnectionsResponse" });
   }
 }
-function __c304(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30196,7 +30335,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "DeleteBotRequest" });
   }
 }
-function __c305(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30206,7 +30345,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "DeleteBroadcastRequest" });
   }
 }
-function __c306(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30219,35 +30358,35 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteBroadcastChatMessageRequest" });
   }
 }
-function __c307(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/delete", code: 200 })),
       ).annotate({ identifier: "DeleteChatConversationRequest" });
   }
 }
-function __c308(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(T.Http({ method: "DELETE", uri: "/2/chat/conversations/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteChatConversationLegacyRequest" });
   }
 }
-function __c309(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -30258,13 +30397,13 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteChatConversationMessageTtlRequest" });
   }
 }
-function __c310(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: __S(4965, __c155, 5),
+          action_signatures: __S(4997, __c156, 5),
           delete_message_action: S.String,
           media_hash_keys: S.optional(__S(96, __c3, 0)),
           sequence_ids: __S(96, __c3, 0),
@@ -30274,7 +30413,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteChatMessagesRequest" });
   }
 }
-function __c311(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30284,7 +30423,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "DeleteCommunityNotesRequest" });
   }
 }
-function __c312(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30297,7 +30436,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "DeleteComplianceJobsByIdRequest" });
   }
 }
-function __c313(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30308,7 +30447,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "AddListsMemberRequest" });
   }
 }
-function __c314(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30319,13 +30458,13 @@ function __c314(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10048, __c314, 0)),
+          data: S.optional(__S(10144, __c317, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddListsMemberResponse" });
   }
 }
-function __c315(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30335,7 +30474,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "DeleteConnectionsByEndpointRequest" });
   }
 }
-function __c316(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30345,7 +30484,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "DeleteConnectionsByUuidsRequest" });
   }
 }
-function __c317(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30355,7 +30494,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "DeleteDirectMessagesEventsRequest" });
   }
 }
-function __c318(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30365,7 +30504,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "DeleteListsRequest" });
   }
 }
-function __c319(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30377,7 +30516,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DeleteMediaSubtitlesRequest" });
   }
 }
-function __c320(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30387,7 +30526,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "DeletePostDraftRequest" });
   }
 }
-function __c321(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30397,7 +30536,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "DeletePostsRequest" });
   }
 }
-function __c322(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30408,7 +30547,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "DeleteScheduledBroadcastRequest" });
   }
 }
-function __c323(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30418,7 +30557,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DeleteSourceRequest" });
   }
 }
-function __c324(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30431,7 +30570,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "DeleteUserBroadcastRequest" });
   }
 }
-function __c325(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30439,7 +30578,7 @@ function __c325(j: number): any {
           description: S.optional(S.String),
           label: S.optional(S.String),
           media_key: S.String,
-          monetization: S.optional(__S(10432, __c326, 0)),
+          monetization: S.optional(__S(10528, __c329, 0)),
           name: S.optional(S.String),
           title: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/2/media/library", code: 200 })),
@@ -30453,13 +30592,13 @@ function __c325(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10401, __c325, 1)),
+          data: S.optional(__S(10497, __c328, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddMediaToLibraryResponse" });
   }
 }
-function __c326(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30474,7 +30613,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "AddMediaToLibraryMonetization" });
   }
 }
-function __c327(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30492,13 +30631,13 @@ function __c327(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10464, __c327, 0)),
+          data: S.optional(__S(10560, __c330, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "DeleteUsersBookmarkResponse" });
   }
 }
-function __c328(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30516,7 +30655,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "DeleteUserSourceResponse" });
   }
 }
-function __c329(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30526,7 +30665,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "DeleteWebhooksRequest" });
   }
 }
-function __c330(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30538,13 +30677,13 @@ function __c330(j: number): any {
       ).annotate({ identifier: "DeleteWebhooksStreamLinkRequest" });
   }
 }
-function __c331(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
         }).pipe(
           T.Http({ method: "POST", uri: "/2/chat/conversations/{id}/invite/disable", code: 200 }),
         ),
@@ -30558,13 +30697,13 @@ function __c331(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10593, __c331, 1)),
+          data: S.optional(__S(10689, __c334, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "DisableChatGroupInviteResponse" });
   }
 }
-function __c332(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30575,7 +30714,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "DownloadChatMediaRequest" });
   }
 }
-function __c333(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30586,7 +30725,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "DownloadChatMediaResponse" });
   }
 }
-function __c334(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30600,7 +30739,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "DownloadComplianceJobResultsRequest" });
   }
 }
-function __c335(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30618,13 +30757,13 @@ function __c335(j: number): any {
       ).annotate({ identifier: "DownloadDmConversationsMediaRequest" });
   }
 }
-function __c336(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          action_signatures: S.optional(__S(4965, __c155, 5)),
+          action_signatures: S.optional(__S(4997, __c156, 5)),
           affiliate_user_id: S.optional(S.String),
           decrypted_avatar_url: S.optional(S.String),
           decrypted_title: S.optional(S.String),
@@ -30649,13 +30788,13 @@ function __c336(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10753, __c336, 1)),
+          data: S.optional(__S(10849, __c339, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "EnableChatGroupInviteResponse" });
   }
 }
-function __c337(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30673,13 +30812,13 @@ function __c337(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10785, __c337, 1)),
+          data: S.optional(__S(10881, __c340, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "EnsureAccountResponse" });
   }
 }
-function __c338(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30692,7 +30831,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "AddPostToAmplifyProgramsRequest" });
   }
 }
-function __c339(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30710,13 +30849,13 @@ function __c339(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10849, __c339, 1)),
+          data: S.optional(__S(10945, __c342, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "EvaluateCommunityNotesResponse" });
   }
 }
-function __c340(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30726,7 +30865,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "FinalizeMediaUploadRequest" });
   }
 }
-function __c341(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30755,23 +30894,23 @@ function __c341(j: number): any {
         S.Struct({
           expires_after_secs: S.optional(S.Number),
           id: S.String,
-          image: S.optional(__S(10912, __c341, 0)),
+          image: S.optional(__S(11008, __c344, 0)),
           media_key: S.optional(S.String),
-          processing_info: S.optional(__S(10913, __c341, 1)),
+          processing_info: S.optional(__S(11009, __c344, 1)),
           size: S.optional(S.Number),
-          video: S.optional(__S(10914, __c341, 2)),
+          video: S.optional(__S(11010, __c344, 2)),
         }),
       ).annotate({ identifier: "FinalizeMediaUploadResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10915, __c341, 3)),
+          data: S.optional(__S(11011, __c344, 3)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "FinalizeMediaUploadResponse" });
   }
 }
-function __c342(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30782,7 +30921,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "FollowListRequest" });
   }
 }
-function __c343(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30793,13 +30932,13 @@ function __c343(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10976, __c343, 0)),
+          data: S.optional(__S(11072, __c346, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "FollowListResponse" });
   }
 }
-function __c344(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30818,13 +30957,13 @@ function __c344(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11009, __c344, 1)),
+          data: S.optional(__S(11105, __c347, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "FollowUserResponse" });
   }
 }
-function __c345(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30844,13 +30983,13 @@ function __c345(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11041, __c345, 1)),
+          data: S.optional(__S(11137, __c348, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetAccountActivitySubscriptionCountResponse" });
   }
 }
-function __c346(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30871,12 +31010,12 @@ function __c346(j: number): any {
         }),
       ).annotate({ identifier: "GetAccountActivitySubscriptionsResponseDataSubscriptions" });
     case 2:
-      return S.Array(__S(11073, __c346, 1));
+      return S.Array(__S(11169, __c349, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           application_id: S.optional(S.String),
-          subscriptions: S.optional(__S(11074, __c346, 2)),
+          subscriptions: S.optional(__S(11170, __c349, 2)),
           webhook_id: S.optional(S.String),
           webhook_url: S.optional(S.String),
         }),
@@ -30884,13 +31023,13 @@ function __c346(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11075, __c346, 3)),
+          data: S.optional(__S(11171, __c349, 3)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetAccountActivitySubscriptionsResponse" });
   }
 }
-function __c347(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30905,13 +31044,13 @@ function __c347(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11105, __c347, 1)),
+          data: S.optional(__S(11201, __c350, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetActivitySubscriptionsResponse" });
   }
 }
-function __c348(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30924,13 +31063,13 @@ function __c348(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11168, __c349, 0)),
+          data: S.optional(__S(11264, __c352, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetAmplifyProgramResponse" });
   }
 }
-function __c349(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30944,7 +31083,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "GetAmplifyProgramResponseData" });
   }
 }
-function __c350(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30963,34 +31102,34 @@ function __c350(j: number): any {
         }),
       ).annotate({ identifier: "GetAmplifyProgramPostsResponseData" });
     case 2:
-      return S.Array(__S(11201, __c350, 1));
+      return S.Array(__S(11297, __c353, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11202, __c350, 2)),
+          data: S.optional(__S(11298, __c353, 2)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetAmplifyProgramPostsResponse" });
   }
 }
-function __c351(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/2/media/amplify/programs", code: 200 })),
       ).annotate({ identifier: "GetAmplifyProgramsRequest" });
     case 1:
-      return S.Array(__S(11168, __c349, 0));
+      return S.Array(__S(11264, __c352, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11233, __c351, 1)),
+          data: S.optional(__S(11329, __c354, 1)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetAmplifyProgramsResponse" });
   }
 }
-function __c352(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31007,7 +31146,7 @@ function __c352(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          public_key: __S(11264, __c352, 0),
+          public_key: __S(11360, __c355, 0),
         }).pipe(T.Http({ method: "POST", uri: "/2/users/{id}/public_keys", code: 200 })),
       ).annotate({ identifier: "AddUserPublicKeyRequest" });
     case 2:
@@ -31020,13 +31159,13 @@ function __c352(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11266, __c352, 2)),
+          data: S.optional(__S(11362, __c355, 2)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AddUserPublicKeyResponse" });
   }
 }
-function __c353(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31053,12 +31192,12 @@ function __c353(j: number): any {
           data: S.optional(__S(314, __c9, 26)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11297, __c353, 1)),
+          meta: S.optional(__S(11393, __c356, 1)),
         }),
       ).annotate({ identifier: "GetBotsResponse" });
   }
 }
-function __c354(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31072,13 +31211,13 @@ function __c354(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11360, __c355, 0)),
+          data: S.optional(__S(11456, __c358, 0)),
           errors: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetBroadcastResponse" });
   }
 }
-function __c355(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31114,7 +31253,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "Broadcast" });
   }
 }
-function __c356(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31147,19 +31286,19 @@ function __c356(j: number): any {
         }),
       ).annotate({ identifier: "BroadcastChatMessage" });
     case 2:
-      return S.Array(__S(11393, __c356, 1));
+      return S.Array(__S(11489, __c359, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11394, __c356, 2)),
+          data: S.optional(__S(11490, __c359, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetBroadcastChatResponse" });
   }
 }
-function __c357(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31170,7 +31309,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "GetBroadcastChatResponseMeta" });
   }
 }
-function __c358(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31190,18 +31329,18 @@ function __c358(j: number): any {
         }),
       ).annotate({ identifier: "BroadcastCohost" });
     case 2:
-      return S.Array(__S(11457, __c358, 1));
+      return S.Array(__S(11553, __c361, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11458, __c358, 2)),
+          data: S.optional(__S(11554, __c361, 2)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetBroadcastCohostsResponse" });
   }
 }
-function __c359(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31211,7 +31350,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "GetBroadcastCohostsResponseMeta" });
   }
 }
-function __c360(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31236,7 +31375,7 @@ function __c360(j: number): any {
       ).annotate({ identifier: "GetCallResponse" });
   }
 }
-function __c361(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31254,14 +31393,14 @@ function __c361(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11586, __c362, 2)),
+          data: S.optional(__S(11682, __c365, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
         }),
       ).annotate({ identifier: "GetChatConversationResponse" });
   }
 }
-function __c362(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31288,14 +31427,14 @@ function __c362(j: number): any {
       return S.suspend(() =>
         S.Struct({
           admin_ids: S.optional(__S(96, __c3, 0)),
-          admin_settings: S.optional(__S(11584, __c362, 0)),
+          admin_settings: S.optional(__S(11680, __c365, 0)),
           created_at: S.optional(S.String),
           group_avatar_url: S.optional(S.String),
           group_description: S.optional(S.String),
           group_description_key_version: S.optional(S.String),
           group_name: S.optional(S.String),
           id: S.optional(S.String),
-          invite: S.optional(__S(11585, __c362, 1)),
+          invite: S.optional(__S(11681, __c365, 1)),
           is_archived: S.optional(S.Boolean),
           is_muted: S.optional(S.Boolean),
           last_read_event_id: S.optional(S.String),
@@ -31313,7 +31452,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "ChatConversation" });
   }
 }
-function __c363(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31342,7 +31481,7 @@ function __c363(j: number): any {
         }),
       ).annotate({ identifier: "ChatMessageEvent" });
     case 2:
-      return S.Array(__S(11617, __c363, 1));
+      return S.Array(__S(11713, __c366, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -31355,14 +31494,14 @@ function __c363(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11618, __c363, 2)),
+          data: S.optional(__S(11714, __c366, 2)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11619, __c363, 3)),
+          meta: S.optional(__S(11715, __c366, 3)),
         }),
       ).annotate({ identifier: "GetChatConversationEventsResponse" });
   }
 }
-function __c364(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31383,18 +31522,18 @@ function __c364(j: number): any {
         }),
       ).annotate({ identifier: "ChatConversationKey" });
     case 2:
-      return S.Array(__S(11649, __c364, 1));
+      return S.Array(__S(11745, __c367, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11650, __c364, 2)),
+          data: S.optional(__S(11746, __c367, 2)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11488, __c359, 0)),
+          meta: S.optional(__S(11584, __c362, 0)),
         }),
       ).annotate({ identifier: "GetChatConversationKeysResponse" });
   }
 }
-function __c365(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31415,18 +31554,18 @@ function __c365(j: number): any {
         }),
       ).annotate({ identifier: "ChatPinnedMessage" });
     case 2:
-      return S.Array(__S(11681, __c365, 1));
+      return S.Array(__S(11777, __c368, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11682, __c365, 2)),
+          data: S.optional(__S(11778, __c368, 2)),
           errors: S.optional(__S(32, __c1, 0)),
-          meta: S.optional(__S(11424, __c357, 0)),
+          meta: S.optional(__S(11520, __c360, 0)),
         }),
       ).annotate({ identifier: "GetChatConversationPinnedMessagesResponse" });
   }
 }
-function __c366(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31451,7 +31590,7 @@ function __c366(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/conversations", code: 200 })),
       ).annotate({ identifier: "GetChatConversationsRequest" });
     case 1:
-      return S.Array(__S(11586, __c362, 2));
+      return S.Array(__S(11682, __c365, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -31464,10 +31603,10 @@ function __c366(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11713, __c366, 1)),
+          data: S.optional(__S(11809, __c369, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(315, __c9, 27)),
-          meta: S.optional(__S(11714, __c366, 2)),
+          meta: S.optional(__S(11810, __c369, 2)),
         }),
       ).annotate({ identifier: "GetChatConversationsResponse" });
   }

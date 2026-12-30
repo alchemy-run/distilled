@@ -53,7 +53,7 @@ export type ItemDetailsQueryFilterSubscriptionListList = Array<string>;
 export type ItemDetailsQueryFilterResourceGroupUrlListList = Array<string>;
 /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
 export type ItemDetailsQueryFilterResourceTypeListList = Array<string>;
-/** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+/** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
 export type ItemDetailsQueryFilterLocationListList = Array<string>;
 /** Supported carbon emission scopes to be used with QueryParameter, as defined by the GHG Protocol. At least one scope must be specified. The output will return a total of all specified scopes. */
 export type EmissionScopeEnum = "Scope1" | "Scope2" | "Scope3";
@@ -88,7 +88,7 @@ export interface ItemDetailsQueryFilter {
   resourceGroupUrlList?: ItemDetailsQueryFilterResourceGroupUrlListList | undefined;
   /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
   resourceTypeList?: ItemDetailsQueryFilterResourceTypeListList | undefined;
-  /** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+  /** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
   locationList?: ItemDetailsQueryFilterLocationListList | undefined;
   /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
   carbonScopeList: ItemDetailsQueryFilterCarbonScopeListList;
@@ -111,7 +111,7 @@ export type MonthlySummaryReportQueryFilterSubscriptionListList = Array<string>;
 export type MonthlySummaryReportQueryFilterResourceGroupUrlListList = Array<string>;
 /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
 export type MonthlySummaryReportQueryFilterResourceTypeListList = Array<string>;
-/** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+/** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
 export type MonthlySummaryReportQueryFilterLocationListList = Array<string>;
 /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
 export type MonthlySummaryReportQueryFilterCarbonScopeListList = Array<
@@ -129,7 +129,7 @@ export interface MonthlySummaryReportQueryFilter {
   resourceGroupUrlList?: MonthlySummaryReportQueryFilterResourceGroupUrlListList | undefined;
   /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
   resourceTypeList?: MonthlySummaryReportQueryFilterResourceTypeListList | undefined;
-  /** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+  /** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
   locationList?: MonthlySummaryReportQueryFilterLocationListList | undefined;
   /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
   carbonScopeList: MonthlySummaryReportQueryFilterCarbonScopeListList;
@@ -142,7 +142,7 @@ export type OverallSummaryReportQueryFilterSubscriptionListList = Array<string>;
 export type OverallSummaryReportQueryFilterResourceGroupUrlListList = Array<string>;
 /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
 export type OverallSummaryReportQueryFilterResourceTypeListList = Array<string>;
-/** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+/** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
 export type OverallSummaryReportQueryFilterLocationListList = Array<string>;
 /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
 export type OverallSummaryReportQueryFilterCarbonScopeListList = Array<
@@ -160,7 +160,7 @@ export interface OverallSummaryReportQueryFilter {
   resourceGroupUrlList?: OverallSummaryReportQueryFilterResourceGroupUrlListList | undefined;
   /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
   resourceTypeList?: OverallSummaryReportQueryFilterResourceTypeListList | undefined;
-  /** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+  /** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
   locationList?: OverallSummaryReportQueryFilterLocationListList | undefined;
   /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
   carbonScopeList: OverallSummaryReportQueryFilterCarbonScopeListList;
@@ -173,7 +173,7 @@ export type TopItemsMonthlySummaryReportQueryFilterSubscriptionListList = Array<
 export type TopItemsMonthlySummaryReportQueryFilterResourceGroupUrlListList = Array<string>;
 /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
 export type TopItemsMonthlySummaryReportQueryFilterResourceTypeListList = Array<string>;
-/** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+/** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
 export type TopItemsMonthlySummaryReportQueryFilterLocationListList = Array<string>;
 /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
 export type TopItemsMonthlySummaryReportQueryFilterCarbonScopeListList = Array<
@@ -193,7 +193,7 @@ export interface TopItemsMonthlySummaryReportQueryFilter {
     | undefined;
   /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
   resourceTypeList?: TopItemsMonthlySummaryReportQueryFilterResourceTypeListList | undefined;
-  /** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+  /** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
   locationList?: TopItemsMonthlySummaryReportQueryFilterLocationListList | undefined;
   /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
   carbonScopeList: TopItemsMonthlySummaryReportQueryFilterCarbonScopeListList;
@@ -210,7 +210,7 @@ export type TopItemsSummaryReportQueryFilterSubscriptionListList = Array<string>
 export type TopItemsSummaryReportQueryFilterResourceGroupUrlListList = Array<string>;
 /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
 export type TopItemsSummaryReportQueryFilterResourceTypeListList = Array<string>;
-/** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+/** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
 export type TopItemsSummaryReportQueryFilterLocationListList = Array<string>;
 /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
 export type TopItemsSummaryReportQueryFilterCarbonScopeListList = Array<
@@ -228,7 +228,7 @@ export interface TopItemsSummaryReportQueryFilter {
   resourceGroupUrlList?: TopItemsSummaryReportQueryFilterResourceGroupUrlListList | undefined;
   /** List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. */
   resourceTypeList?: TopItemsSummaryReportQueryFilterResourceTypeListList | undefined;
-  /** List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. */
+  /** List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional. */
   locationList?: TopItemsSummaryReportQueryFilterLocationListList | undefined;
   /** List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. */
   carbonScopeList: TopItemsSummaryReportQueryFilterCarbonScopeListList;

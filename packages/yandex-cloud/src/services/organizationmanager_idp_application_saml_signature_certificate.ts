@@ -123,6 +123,12 @@ export interface GetSignatureCertificateResponse {
   /** Time before which the signature certificate is not valid. */
   notBefore?: string | undefined;
 }
+/** Intended use of a SAML application certificate. */
+export type SignatureCertificateType =
+  | "SIGNATURE_CERTIFICATE_TYPE_UNSPECIFIED"
+  | "SIGN_RESPONSE"
+  | "ENCRYPT_RESPONSE"
+  | (string & {});
 export interface ListSignatureCertificatesRequest {
   /** ID of the SAML application to list certificates for. */
   applicationId?: string | undefined;
@@ -132,6 +138,8 @@ export interface ListSignatureCertificatesRequest {
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
   filter?: string | undefined;
+  /** Type of certificates to list. */
+  type?: SignatureCertificateType | undefined;
 }
 /** A signature certificate for SAML applications. */
 export interface SignatureCertificate {
@@ -174,6 +182,34 @@ export interface UpdateSignatureCertificateRequest {
   description?: string | undefined;
 }
 export interface UpdateSignatureCertificateResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface UploadSignatureCertificateRequest {
+  /** ID of the SAML application to upload the certificate for. */
+  applicationId?: string | undefined;
+  /** Intended use of the certificate. */
+  type?: SignatureCertificateType | undefined;
+  /** Raw content of certificate file. */
+  content?: string | undefined;
+}
+export interface UploadSignatureCertificateResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -293,6 +329,24 @@ export const updateSignatureCertificate: API.OperationMethod<
   span: "UpdateSignatureCertificate",
 }));
 
+export type UploadSignatureCertificateError = YandexCloudOpError;
+/** Uploads a service provider certificate for encrypting SAML responses. For SIGN_RESPONSE, use [SignatureCertificateService.Create]. */
+export const uploadSignatureCertificate: API.OperationMethod<
+  UploadSignatureCertificateRequest,
+  UploadSignatureCertificateResponse,
+  UploadSignatureCertificateError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<UploadSignatureCertificateRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<UploadSignatureCertificateResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UploadSignatureCertificate",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -403,6 +457,7 @@ function __c5(j: number): any {
           pageSize: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -441,6 +496,25 @@ function __c6(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateSignatureCertificateRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.optional(S.String),
+          type: S.optional(S.String),
+          content: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organization-manager/v1/idp/application/saml/signature-certificates:upload",
+            code: 200,
+            server: "organization-manager.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UploadSignatureCertificateRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

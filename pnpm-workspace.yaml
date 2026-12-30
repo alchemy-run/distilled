@@ -25,7 +25,7 @@ blockExoticSubdeps: false
 
 catalog:
   "@effect/platform-node": "~4.2.0"
-  "@oxc-project/types": "^0.153.0"
+  "@oxc-project/types": "^0.164.0"
   "@types/node": "26.6.5"
   "@alchemy.run/aws": "https://pkg.alchemy.run/@alchemy.run/aws/branch:main"
   "@alchemy.run/cloudflare": "https://pkg.alchemy.run/@alchemy.run/cloudflare/branch:main"
@@ -42,7 +42,7 @@ catalog:
   oxc-parser: "^0.141.0"
   oxfmt: "^0.79.0"
   oxlint: "^1.94.0"
-  rolldown: "1.2.13"
+  rolldown: "1.6.0"
   tsrs: "7.1.0-beta.tsrs3"
   # Only benches/sdks: it measures the consumer typecheck with the compiler SDK users run.
   typescript: "^7.0.2"

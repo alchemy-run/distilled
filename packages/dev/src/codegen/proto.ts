@@ -69,6 +69,16 @@ const SCALAR_TARGETS: Record<string, string> = {
   bytes: PRELUDE.Blob,
 };
 
+const INT64_TYPES: ReadonlySet<string> = new Set([
+  "int64",
+  "uint64",
+  "sint64",
+  "fixed64",
+  "sfixed64",
+  "google.protobuf.Int64Value",
+  "google.protobuf.UInt64Value",
+]);
+
 const WKT_TARGETS: Record<string, string> = {
   "google.protobuf.Timestamp": PRELUDE.Timestamp,
   "google.protobuf.Duration": PRELUDE.String,
@@ -207,7 +217,8 @@ export interface ProtoConvertOptions {
   /**
    * The SDK sends binary protobuf ({@link protoDescriptors}). Its codec fills
    * a missing field's default from the descriptors, so the generated schemas
-   * leave the defaults out.
+   * leave the defaults out. A 64-bit integer is a `Long`, which
+   * `GRPC_PRELUDE` types as a `bigint`.
    */
   readonly binary?: boolean;
   /**
@@ -953,7 +964,12 @@ type EmitCtx = {
   memo: Map<string, string>;
   listMemo: Map<string, string>;
   mapMemo: Map<string, string>;
+  binary: boolean;
 };
+
+/** The prelude shape of a scalar or well-known type, if `type` is one. */
+const preludeTarget = (ctx: EmitCtx, type: string): string | undefined =>
+  ctx.binary && INT64_TYPES.has(type) ? PRELUDE.Long : (SCALAR_TARGETS[type] ?? WKT_TARGETS[type]);
 
 const emitEnum = (ctx: EmitCtx, en: ProtoEnum): string => {
   const cached = ctx.memo.get(en.fullName);
@@ -999,13 +1015,13 @@ const emitType = (
   scope: string | undefined,
   asField: boolean,
 ): string => {
-  if (SCALAR_TARGETS[raw]) return SCALAR_TARGETS[raw]!;
+  if (SCALAR_TARGETS[raw]) return preludeTarget(ctx, raw)!;
   const resolved = resolveName(raw, ctx.pkg, scope, ctx.index);
-  if (SCALAR_TARGETS[resolved]) return SCALAR_TARGETS[resolved]!;
+  if (SCALAR_TARGETS[resolved]) return preludeTarget(ctx, resolved)!;
   if (resolved === "google.protobuf.Empty") {
     return asField ? emitEmptyStruct(ctx) : PRELUDE.Unit;
   }
-  if (WKT_TARGETS[resolved]) return WKT_TARGETS[resolved]!;
+  if (WKT_TARGETS[resolved]) return preludeTarget(ctx, resolved)!;
   const cached = ctx.memo.get(resolved);
   if (cached) return cached;
   const en = ctx.index.enums.get(resolved);
@@ -1154,7 +1170,7 @@ const copyIo = (
       type: "structure",
       members: {
         value: {
-          target: SCALAR_TARGETS[typeName],
+          target: preludeTarget(ctx, typeName),
           traits: { "smithy.api#required": {} },
         },
       },
@@ -1170,7 +1186,7 @@ const copyIo = (
       type: "structure",
       members: {
         value: {
-          target: WKT_TARGETS[resolved],
+          target: preludeTarget(ctx, resolved),
           traits: { "smithy.api#required": {} },
         },
       },
@@ -1236,6 +1252,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     memo: new Map(),
     listMemo: new Map(),
     mapMemo: new Map(),
+    binary: options.binary === true,
   };
 
   const skipStreaming = options.skipStreaming ?? true;

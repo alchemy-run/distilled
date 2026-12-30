@@ -81,6 +81,10 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface GetDeploymentLastByEnvironmentRequest {
+  environmentId: string;
+}
+export type GetDeploymentLastByEnvironmentResponse = unknown;
 export interface GetDeploymentQueueListRequest {}
 export type GetDeploymentQueueListResponse = unknown;
 export interface KillDeploymentProcessRequest {
@@ -161,6 +165,27 @@ export interface ErrorNOTFOUND {
   /** An array of issues that were responsible for the error */
   issues?: ErrorNOTFOUNDIssuesList | undefined;
 }
+export type GetDeploymentLastByEnvironmentError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | DokployOpError;
+export const getDeploymentLastByEnvironment: API.OperationMethod<
+  GetDeploymentLastByEnvironmentRequest,
+  GetDeploymentLastByEnvironmentResponse,
+  GetDeploymentLastByEnvironmentError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetDeploymentLastByEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetDeploymentLastByEnvironmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDeploymentLastByEnvironment",
+}));
+
 export type GetDeploymentQueueListError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const getDeploymentQueueList: API.OperationMethod<
   GetDeploymentQueueListRequest,
@@ -168,8 +193,8 @@ export const getDeploymentQueueList: API.OperationMethod<
   GetDeploymentQueueListError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetDeploymentQueueListRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetDeploymentQueueListResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetDeploymentQueueListRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetDeploymentQueueListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -185,8 +210,8 @@ export const killDeploymentProcess: API.OperationMethod<
   KillDeploymentProcessError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<KillDeploymentProcessRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<KillDeploymentProcessResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<KillDeploymentProcessRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<KillDeploymentProcessResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -202,8 +227,8 @@ export const listDeployments: API.OperationMethod<
   ListDeploymentsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListDeploymentsRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<ListDeploymentsResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<ListDeploymentsRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ListDeploymentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -219,8 +244,8 @@ export const listDeploymentsByCompose: API.OperationMethod<
   ListDeploymentsByComposeError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<ListDeploymentsByComposeRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<ListDeploymentsByComposeResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<ListDeploymentsByComposeRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ListDeploymentsByComposeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -236,8 +261,8 @@ export const listDeploymentsByServer: API.OperationMethod<
   ListDeploymentsByServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<ListDeploymentsByServerRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<ListDeploymentsByServerResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<ListDeploymentsByServerRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ListDeploymentsByServerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -253,8 +278,8 @@ export const listDeploymentsByType: API.OperationMethod<
   ListDeploymentsByTypeError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<ListDeploymentsByTypeRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<ListDeploymentsByTypeResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<ListDeploymentsByTypeRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ListDeploymentsByTypeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -270,8 +295,8 @@ export const listDeploymentsCentralized: API.OperationMethod<
   ListDeploymentsCentralizedError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListDeploymentsCentralizedRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<ListDeploymentsCentralizedResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<ListDeploymentsCentralizedRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ListDeploymentsCentralizedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -287,8 +312,8 @@ export const readDeploymentLogs: API.OperationMethod<
   ReadDeploymentLogsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<ReadDeploymentLogsRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<ReadDeploymentLogsResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<ReadDeploymentLogsRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ReadDeploymentLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -304,8 +329,8 @@ export const removeDeployment: API.OperationMethod<
   RemoveDeploymentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<RemoveDeploymentRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<RemoveDeploymentResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<RemoveDeploymentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<RemoveDeploymentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -339,6 +364,14 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deployment.allCentralized", code: 200 })),
+      ).annotate({ identifier: "ListDeploymentsCentralizedRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           deploymentId: S.String.pipe(T.Query()),
           tail: S.optional(S.Number.pipe(T.Query())),
@@ -346,7 +379,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ReadDeploymentLogsRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -356,7 +389,25 @@ function __c2(j: number): any {
       ).annotate({ identifier: "RemoveDeploymentRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/deployment.lastByEnvironment", code: 200 })),
+      ).annotate({ identifier: "GetDeploymentLastByEnvironmentRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetDeploymentLastByEnvironmentResponse",
+      });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -364,15 +415,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetDeploymentQueueListRequest" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetDeploymentQueueListResponse",
-      });
-  }
-}
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -382,7 +425,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "KillDeploymentProcessRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -392,7 +435,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListDeploymentsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -402,7 +445,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListDeploymentsByComposeRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -412,7 +455,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ListDeploymentsByServerRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -421,14 +464,6 @@ function __c9(j: number): any {
           type: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/deployment.allByType", code: 200 })),
       ).annotate({ identifier: "ListDeploymentsByTypeRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deployment.allCentralized", code: 200 })),
-      ).annotate({ identifier: "ListDeploymentsCentralizedRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
