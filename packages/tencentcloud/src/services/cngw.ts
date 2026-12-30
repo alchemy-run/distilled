@@ -3056,6 +3056,11 @@ export interface KongTarget {
 export type KongTargetList = Array<KongTarget>;
 export interface KongUpstreamInfo {
   Algorithm?: string | undefined;
+  HashOn?: string | undefined;
+  HashOnHeader?: string | undefined;
+  HashOnCookie?: string | undefined;
+  HashOnCookiePath?: string | undefined;
+  Slots?: number | undefined;
   AutoScalingCvmPort?: number | undefined;
   AutoScalingGroupID?: string | undefined;
   AutoScalingHookStatus?: string | undefined;
@@ -3088,6 +3093,8 @@ export interface KongServicePreview {
   Tags?: StringList | undefined;
   UpstreamInfo?: KongUpstreamInfo | undefined;
   UpstreamType?: string | undefined;
+  BreakerBadge?: string | null | undefined;
+  FallbackTargetBadge?: string | null | undefined;
 }
 export type KVMapping = KeyValue;
 export type KVMappingList = Array<KeyValue>;
@@ -3097,6 +3104,13 @@ export interface KongUserTagKV {
   TagValue?: string | undefined;
 }
 export type KongUserTagKVList = Array<KongUserTagKV>;
+export interface HostCertStatus {
+  Host?: string | undefined;
+  Status?: string | undefined;
+  CertId?: string | null | undefined;
+  CertSource?: string | undefined;
+}
+export type HostCertStatusList = Array<HostCertStatus>;
 export interface KongRoutePreview {
   ID?: string | undefined;
   Name?: string | undefined;
@@ -3120,6 +3134,8 @@ export interface KongRoutePreview {
   Tags?: KongUserTagKVList | undefined;
   Timeout?: number | null | undefined;
   TimeoutSource?: string | undefined;
+  HostCerts?: HostCertStatusList | undefined;
+  BreakerBadge?: string | null | undefined;
 }
 export type KongRoutePreviewList = Array<KongRoutePreview>;
 export interface KongServiceRoute {
@@ -5671,7 +5687,7 @@ export const describeCNGWServicesWithRoutes: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DescribeCNGWServicesWithRoutesRequest>,
-  output: __S(364, __c11, 12) as any as S.Schema<DescribeCNGWServicesWithRoutesResponse>,
+  output: __S(366, __c11, 14) as any as S.Schema<DescribeCNGWServicesWithRoutesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6552,6 +6568,11 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Algorithm: S.optional(S.String),
+          HashOn: S.optional(S.String),
+          HashOnHeader: S.optional(S.String),
+          HashOnCookie: S.optional(S.String),
+          HashOnCookiePath: S.optional(S.String),
+          Slots: S.optional(S.Number),
           AutoScalingCvmPort: S.optional(S.Number),
           AutoScalingGroupID: S.optional(S.String),
           AutoScalingHookStatus: S.optional(S.String),
@@ -6587,6 +6608,8 @@ function __c11(j: number): any {
           Tags: S.optional(__S(160, __c5, 0)),
           UpstreamInfo: S.optional(__S(355, __c11, 3)),
           UpstreamType: S.optional(S.String),
+          BreakerBadge: S.optional(S.NullOr(S.String)),
+          FallbackTargetBadge: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "KongServicePreview" });
     case 5:
@@ -6600,6 +6623,17 @@ function __c11(j: number): any {
     case 6:
       return S.Array(__S(357, __c11, 5));
     case 7:
+      return S.suspend(() =>
+        S.Struct({
+          Host: S.optional(S.String),
+          Status: S.optional(S.String),
+          CertId: S.optional(S.NullOr(S.String)),
+          CertSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HostCertStatus" });
+    case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
@@ -6624,32 +6658,34 @@ function __c11(j: number): any {
           Tags: S.optional(__S(358, __c11, 6)),
           Timeout: S.optional(S.NullOr(S.Number)),
           TimeoutSource: S.optional(S.String),
+          HostCerts: S.optional(__S(360, __c11, 8)),
+          BreakerBadge: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "KongRoutePreview" });
-    case 8:
-      return S.Array(__S(359, __c11, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          Service: S.optional(__S(356, __c11, 4)),
-          RouteTotalCount: S.optional(S.Number),
-          RouteHasMore: S.optional(S.Boolean),
-          Routes: S.optional(__S(360, __c11, 8)),
-        }),
-      ).annotate({ identifier: "KongServiceRoute" });
     case 10:
       return S.Array(__S(361, __c11, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          ServiceList: S.optional(__S(362, __c11, 10)),
+          Service: S.optional(__S(356, __c11, 4)),
+          RouteTotalCount: S.optional(S.Number),
+          RouteHasMore: S.optional(S.Boolean),
+          Routes: S.optional(__S(362, __c11, 10)),
+        }),
+      ).annotate({ identifier: "KongServiceRoute" });
+    case 12:
+      return S.Array(__S(363, __c11, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          ServiceList: S.optional(__S(364, __c11, 12)),
           TotalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "KongServiceWithRoutes" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          Result: S.optional(__S(363, __c11, 11)),
+          Result: S.optional(__S(365, __c11, 13)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCNGWServicesWithRoutesResponse" });

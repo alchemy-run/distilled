@@ -38,6 +38,7 @@ export interface Placement {
   DedicatedResourcePackTenancy?: string | undefined;
   DedicatedResourcePackIds?: StringList | undefined;
   RackId?: string | undefined;
+  PhysicalMachineIds?: StringList | undefined;
 }
 export interface ChargePrepaid {
   Period: number;
@@ -3913,6 +3914,7 @@ function __c2(j: number): any {
           DedicatedResourcePackTenancy: S.optional(S.String),
           DedicatedResourcePackIds: S.optional(__S(16, __c1, 0)),
           RackId: S.optional(S.String),
+          PhysicalMachineIds: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "Placement" });
   }

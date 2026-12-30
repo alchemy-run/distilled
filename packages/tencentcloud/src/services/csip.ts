@@ -5508,7 +5508,6 @@ export interface ClusterListItem {
   LastRiskCheckTime?: string | undefined;
   RiskStatus?: string | undefined;
   Tags?: AssetTagList | undefined;
-  OwnerName?: string | undefined;
   FailMessage?: string | undefined;
   RunSubStatus?: string | undefined;
   AccessedStatus?: string | undefined;
@@ -43225,7 +43224,6 @@ function __c294(j: number): any {
           LastRiskCheckTime: S.optional(S.String),
           RiskStatus: S.optional(S.String),
           Tags: S.optional(__S(10272, __c642, 0)),
-          OwnerName: S.optional(S.String),
           FailMessage: S.optional(S.String),
           RunSubStatus: S.optional(S.String),
           AccessedStatus: S.optional(S.String),

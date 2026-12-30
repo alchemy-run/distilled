@@ -1,0 +1,10 @@
+{
+  "description": "`VoiceConversationADPConfig.AppKey` is a credential: Tencent's own description of the field is \"ADP 应用密钥 AppKey\" (the ADP application's secret key AppKey), in tccli/services/trtc/v20190722/api.json. The converter's name rule does not match `AppKey`, so the mark is added here.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tencentcloud.trtc#VoiceConversationADPConfig/members/AppKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
