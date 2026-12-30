@@ -4,12 +4,25 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { check, Credentials, DEFAULT_API_BASE_URL } from "../src/credentials.ts";
-import { InvalidParameter, LocationNotAvailable } from "../src/errors.ts";
+import {
+  AuthorizationPermissionMismatch,
+  InvalidParameter,
+  LocationNotAvailable,
+  OperationInProgress,
+  RequestConflict,
+  ResourceCreationValidateFailed,
+  ResourceNotFound,
+  ResourceRestriction,
+  ServiceNotFound,
+} from "../src/errors.ts";
 import { parseArmError } from "../src/protocol-common.ts";
 import * as Retry from "../src/retry.ts";
 import * as Tables from "../src/services/cosmos-tables.ts";
+import * as DeviceRegistry from "../src/services/deviceregistry.ts";
+import * as DeviceUpdate from "../src/services/deviceupdate.ts";
+import * as Network from "../src/services/network.ts";
 import { ServersCreateOrUpdate } from "../src/services/postgresql.ts";
-import { ResourceGroupsCreateOrUpdate } from "../src/services/resources.ts";
+import { GetResourceGroup, ResourceGroupsCreateOrUpdate } from "../src/services/resources.ts";
 
 const subscriptionId = "00000000-0000-0000-0000-000000000000";
 
@@ -149,5 +162,59 @@ describe("OData error envelopes", () => {
     );
     expect(invalid._tag).toBe("InvalidResourceName");
     expect(invalid.message).toBe(invalidMessage);
+  });
+});
+
+// Wire codes several resource providers return: the global map resolves them
+// to the service-neutral class, never to one resource provider's class.
+describe("Azure error code collisions", () => {
+  const resourceGroup = { subscriptionId, resourceGroupName: "rg" };
+
+  test.each([
+    ["AuthorizationPermissionMismatch", 403, AuthorizationPermissionMismatch],
+    ["OperationInProgress", 400, OperationInProgress],
+    ["AnotherOperationInProgress", 409, OperationInProgress],
+    ["RetryableError", 409, OperationInProgress],
+    ["ServiceNotFound", 404, ServiceNotFound],
+    ["RequestConflict", 409, RequestConflict],
+    ["ResourceRestriction", 409, ResourceRestriction],
+    ["ResourceCreationValidateFailed", 400, ResourceCreationValidateFailed],
+  ] as const)(
+    "%s on an unrelated resource provider resolves to the service-neutral class",
+    async (code, status, expected) => {
+      const error = await fail(GetResourceGroup(resourceGroup), status, {
+        code,
+        message: `${code} happened.`,
+      });
+      expect(error).toBeInstanceOf(expected);
+      expect(error).toMatchObject({ code, message: `${code} happened.` });
+    },
+  );
+
+  test("Microsoft.DeviceRegistry keeps SchemaRegistryStorageAccessDenied", async () => {
+    const error = await fail(
+      DeviceRegistry.GetSchemaRegistry({ ...resourceGroup, schemaRegistryName: "sr" }),
+      403,
+      { code: "AuthorizationPermissionMismatch", message: "The identity does not have access." },
+    );
+    expect(error).toBeInstanceOf(DeviceRegistry.SchemaRegistryStorageAccessDenied);
+  });
+
+  test("an owning service still gets the neutral class for a code it does not own", async () => {
+    const network = await fail(
+      Network.GetVirtualNetwork({ ...resourceGroup, virtualNetworkName: "vnet" }),
+      409,
+      { code: "OperationInProgress", message: "Another operation is in progress." },
+    );
+    expect(network).toBeInstanceOf(OperationInProgress);
+    expect(network).not.toBeInstanceOf(Network.NetworkOperationInProgress);
+
+    const deviceUpdate = await fail(
+      DeviceUpdate.GetAccount({ ...resourceGroup, accountName: "acct" }),
+      409,
+      { code: "AnotherOperationInProgress", message: "Another operation is in progress." },
+    );
+    expect(deviceUpdate).toBeInstanceOf(OperationInProgress);
+    expect(deviceUpdate).not.toBeInstanceOf(DeviceUpdate.DeviceUpdateOperationInProgress);
   });
 });
