@@ -14,9 +14,9 @@ import {
   invalidMessage,
   syncWire,
 } from "./sync-protocol.ts";
-import { EVENTS } from "./unstable-services/sync.ts";
+import { EVENTS } from "./unstable-services/syncMessages.ts";
 
-export * from "./unstable-services/sync.ts";
+export * from "./unstable-services/syncMessages.ts";
 export { SyncError } from "./sync-protocol.ts";
 
 /** Open a fresh session for the configured deployment. No implicit authentication or replay. */

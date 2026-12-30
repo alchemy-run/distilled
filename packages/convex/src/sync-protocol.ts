@@ -2,7 +2,7 @@ import * as Duplex from "@distilled.cloud/core/duplex";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import type { StateVersion } from "./unstable-services/sync.ts";
+import type { StateVersion } from "./unstable-services/syncMessages.ts";
 
 /** A session failure. Convex function failures arrive in the result instead. */
 export class SyncError

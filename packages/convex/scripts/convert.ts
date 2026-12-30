@@ -117,13 +117,15 @@ await runOpenApiConvert({
   },
 });
 
+// The bundler imports generated services through the package wildcard. Keep the
+// message module distinct from the session exported at `unstable/sync`.
 const sync = readFileSync(root + "/manual-specs/sync.messages.json", "utf8");
 writeModel(
-  root + "/.generated-specs/sync.json",
+  root + "/.generated-specs/syncMessages.json",
   convertMessagesToSmithy(JSON.parse(sync), {
     namespace: "com.convex.sync",
     serviceName: "ConvexSync",
     unstableOperation: () => true,
   }),
 );
-await finalizeConvert({ root, include: (resource) => resource === "sync" });
+await finalizeConvert({ root, include: (resource) => resource === "syncMessages" });

@@ -4,4 +4,4 @@ export * as cli from "./cli.ts";
 export * as dashboard from "./dashboard.ts";
 export * as deployment from "./deployment.ts";
 export * as functions from "./functions.ts";
-export * as sync from "./sync.ts";
+export * as syncMessages from "./syncMessages.ts";
