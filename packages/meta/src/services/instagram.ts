@@ -361,7 +361,13 @@ export interface AdAccount {
   user_tos_accepted?: AdAccountUserTosAcceptedMap | undefined;
   viewable_business?: Business | undefined;
 }
+export type CollaborativeAdsShareSettingsAdditionalUtmParamsItemMap = {
+  [key: string]: string | undefined;
+};
+export type CollaborativeAdsShareSettingsAdditionalUtmParamsList =
+  Array<CollaborativeAdsShareSettingsAdditionalUtmParamsItemMap>;
 export interface CollaborativeAdsShareSettings {
+  additional_utm_params?: CollaborativeAdsShareSettingsAdditionalUtmParamsList | undefined;
   agency_business?: Business | undefined;
   id?: string | undefined;
   product_catalog_proxy_id?: string | undefined;
@@ -697,6 +703,8 @@ export type AdPromotedObjectCustomEventType =
   | "SUBSCRIBE"
   | "TUTORIAL_COMPLETION";
 export type AdPromotedObjectDatasetSplitIdsList = Array<string>;
+export type AdPromotedObjectDatasetSplitSpecsItemMap = { [key: string]: string | undefined };
+export type AdPromotedObjectDatasetSplitSpecsList = Array<AdPromotedObjectDatasetSplitSpecsItemMap>;
 export type AdPromotedObjectFullFunnelObjective =
   | "APP_INSTALLS"
   | "BRAND_AWARENESS"
@@ -790,6 +798,7 @@ export interface AdPromotedObject {
   custom_event_type?: AdPromotedObjectCustomEventType | undefined;
   dataset_split_id?: string | undefined;
   dataset_split_ids?: AdPromotedObjectDatasetSplitIdsList | undefined;
+  dataset_split_specs?: AdPromotedObjectDatasetSplitSpecsList | undefined;
   event_id?: string | undefined;
   full_funnel_objective?: AdPromotedObjectFullFunnelObjective | undefined;
   fundraiser_campaign_id?: string | undefined;
@@ -2460,6 +2469,11 @@ export interface CreateIGUserBusinessMessagingFeatureStatusRequest {
   ig_user_id: string;
   features: CreateIGUserBusinessMessagingFeatureStatusRequestFeaturesList;
 }
+export type CreateIGUserBusinessMessagingFeatureStatusResponseBodyMap = {
+  [key: string]: unknown | undefined;
+};
+export type CreateIGUserBusinessMessagingFeatureStatusResponse =
+  CreateIGUserBusinessMessagingFeatureStatusResponseBodyMap;
 export interface CreateIGUserCollaborationInvitesRequest {
   ig_user_id: string;
   accept: boolean;
@@ -2647,7 +2661,6 @@ export type CreateIGUserForIGOnlyAPIReleasethreadcontrolResponseBodyMap = {
 export type CreateIGUserForIGOnlyAPIReleasethreadcontrolResponse =
   CreateIGUserForIGOnlyAPIReleasethreadcontrolResponseBodyMap;
 export type IggraphusersubscribedAppsSubscribedFieldsEnumParam =
-  | "agent_messages"
   | "comment_poll_response"
   | "comments"
   | "creator_marketplace_invited_creator_onboarding"
@@ -3611,6 +3624,8 @@ export type ListIGMediaForIGOnlyAPIInsightsRequestBreakdownList = Array<
   MediainsightsBreakdownEnumParam | (string & {})
 >;
 export type MediainsightsMetricEnumParam =
+  | "combined_follows"
+  | "combined_views"
   | "comments"
   | "crossposted_views"
   | "facebook_views"
@@ -3710,6 +3725,8 @@ export type ListIGMediaInsightsRequestBreakdownList = Array<
   ShadowigmediainsightsBreakdownEnumParam | (string & {})
 >;
 export type ShadowigmediainsightsMetricEnumParam =
+  | "combined_follows"
+  | "combined_views"
   | "comments"
   | "crossposted_views"
   | "facebook_views"
@@ -5388,11 +5405,13 @@ export type ListIGUserForIGOnlyAPIInsightsRequestBreakdownList = Array<
 >;
 export type UserinsightsMetricEnumParam =
   | "accounts_engaged"
+  | "active_follower_count"
   | "comments"
   | "content_views"
   | "engaged_audience_demographics"
   | "follower_count"
   | "follower_demographics"
+  | "follower_demographics_percentage"
   | "follows_and_unfollows"
   | "likes"
   | "online_followers"
@@ -5413,6 +5432,8 @@ export type UserinsightsMetricEnumParam =
   | "threads_reposts"
   | "threads_views"
   | "total_interactions"
+  | "total_views"
+  | "viewers"
   | "views"
   | "website_clicks";
 export type ListIGUserForIGOnlyAPIInsightsRequestMetricList = Array<
@@ -5626,11 +5647,13 @@ export type ListIGUserInsightsRequestBreakdownList = Array<
 >;
 export type ShadowiguserinsightsMetricEnumParam =
   | "accounts_engaged"
+  | "active_follower_count"
   | "comments"
   | "content_views"
   | "engaged_audience_demographics"
   | "follower_count"
   | "follower_demographics"
+  | "follower_demographics_percentage"
   | "follows_and_unfollows"
   | "likes"
   | "online_followers"
@@ -5651,6 +5674,8 @@ export type ShadowiguserinsightsMetricEnumParam =
   | "threads_reposts"
   | "threads_views"
   | "total_interactions"
+  | "total_views"
+  | "viewers"
   | "views"
   | "website_clicks";
 export type ListIGUserInsightsRequestMetricList = Array<
@@ -5771,6 +5796,7 @@ export type UserPageOneTimeOptInTokenSettingsCustomAudienceIdsList = Array<strin
 export interface UserPageOneTimeOptInTokenSettings {
   creation_timestamp?: number | undefined;
   custom_audience_ids?: UserPageOneTimeOptInTokenSettingsCustomAudienceIdsList | undefined;
+  is_previously_messaged?: boolean | undefined;
   next_eligible_time?: number | undefined;
   next_eligible_time_for_paid_messaging?: number | undefined;
   notification_messages_frequency?: string | undefined;
@@ -6089,7 +6115,7 @@ export const createIGCommentReplies: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateIGCommentRepliesRequest>,
-  output: __S(452, __c14, 4) as any as S.Schema<IGComment>,
+  output: __S(420, __c13, 4) as any as S.Schema<IGComment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6123,7 +6149,7 @@ export const createIGMediaComments: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<CreateIGMediaCommentsRequest>,
-  output: __S(452, __c14, 4) as any as S.Schema<IGComment>,
+  output: __S(420, __c13, 4) as any as S.Schema<IGComment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6191,7 +6217,7 @@ export const createIGUserAuthorizedAdaccounts: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<CreateIGUserAuthorizedAdaccountsRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<IGUser>,
+  output: __S(418, __c13, 2) as any as S.Schema<IGUser>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6237,12 +6263,16 @@ export const createIGUserBrandedContentTagApproval: API.OperationMethod<
 export type CreateIGUserBusinessMessagingFeatureStatusError = MetaOpError;
 export const createIGUserBusinessMessagingFeatureStatus: API.OperationMethod<
   CreateIGUserBusinessMessagingFeatureStatusRequest,
-  IGUser,
+  CreateIGUserBusinessMessagingFeatureStatusResponse,
   CreateIGUserBusinessMessagingFeatureStatusError,
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5088, __c159, 0) as any as S.Schema<CreateIGUserBusinessMessagingFeatureStatusRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<IGUser>,
+  output: __S(
+    2400,
+    __c75,
+    0,
+  ) as any as S.Schema<CreateIGUserBusinessMessagingFeatureStatusResponse>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6276,7 +6306,7 @@ export const createIGUserDataset: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<CreateIGUserDatasetRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<Dataset>,
+  output: __S(96, __c3, 0) as any as S.Schema<Dataset>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6293,7 +6323,7 @@ export const createIGUserExtendThreadControl: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<CreateIGUserExtendThreadControlRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<IGUser>,
+  output: __S(418, __c13, 2) as any as S.Schema<IGUser>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6513,7 +6543,7 @@ export const createIGUserMedia: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<CreateIGUserMediaRequest>,
-  output: __S(451, __c14, 3) as any as S.Schema<IGMedia>,
+  output: __S(419, __c13, 3) as any as S.Schema<IGMedia>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6530,7 +6560,7 @@ export const createIGUserMediaPublish: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<CreateIGUserMediaPublishRequest>,
-  output: __S(451, __c14, 3) as any as S.Schema<IGMedia>,
+  output: __S(419, __c13, 3) as any as S.Schema<IGMedia>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6666,7 +6696,7 @@ export const createIGUserReleaseThreadControl: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<CreateIGUserReleaseThreadControlRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<IGUser>,
+  output: __S(418, __c13, 2) as any as S.Schema<IGUser>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -6700,7 +6730,7 @@ export const createIGUserSubscribedApps: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<CreateIGUserSubscribedAppsRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<IGUser>,
+  output: __S(418, __c13, 2) as any as S.Schema<IGUser>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -7057,7 +7087,7 @@ export const getIGComment: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<GetIGCommentRequest>,
-  output: __S(452, __c14, 4) as any as S.Schema<IGComment>,
+  output: __S(420, __c13, 4) as any as S.Schema<IGComment>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -7074,7 +7104,7 @@ export const getIGMedia: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<GetIGMediaRequest>,
-  output: __S(451, __c14, 3) as any as S.Schema<IGMedia>,
+  output: __S(419, __c13, 3) as any as S.Schema<IGMedia>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -7091,7 +7121,7 @@ export const getIGMediaBoostEligibilityInfo: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3584, __c112, 0) as any as S.Schema<GetIGMediaBoostEligibilityInfoRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<IGMediaBoostEligibilityInfo>,
+  output: __S(192, __c6, 0) as any as S.Schema<IGMediaBoostEligibilityInfo>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -7159,7 +7189,7 @@ export const getIGUser: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3776, __c118, 0) as any as S.Schema<GetIGUserRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<IGUser>,
+  output: __S(418, __c13, 2) as any as S.Schema<IGUser>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -7176,7 +7206,7 @@ export const getIGUserForIGOnlyAPI: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<GetIGUserForIGOnlyAPIRequest>,
-  output: __S(336, __c10, 16) as any as S.Schema<User>,
+  output: __S(306, __c9, 18) as any as S.Schema<User>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -7227,7 +7257,7 @@ export const getShadowIGHashtag: API.OperationMethod<
   MetaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3904, __c122, 0) as any as S.Schema<GetShadowIGHashtagRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<ShadowIGHashtag>,
+  output: __S(96, __c3, 0) as any as S.Schema<ShadowIGHashtag>,
   errors: [],
   serviceErrors: MetaServiceErrors,
   protocol: MetaProtocol,
@@ -8965,18 +8995,18 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "IDName" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c5(j: number): any {
@@ -8988,12 +9018,6 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           boost_ineligible_reason: S.optional(S.String),
@@ -9002,7 +9026,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "IGMediaBoostEligibilityInfo" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9019,11 +9043,11 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "VideoStatusError" });
     case 2:
-      return S.Array(__S(257, __c8, 1));
+      return S.Array(__S(225, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(258, __c8, 2)),
+          errors: S.optional(__S(226, __c7, 2)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoStatusProcessingPhase" });
@@ -9031,14 +9055,14 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bytes_transferred: S.optional(S.Number),
-          errors: S.optional(__S(258, __c8, 2)),
+          errors: S.optional(__S(226, __c7, 2)),
           source_file_size: S.optional(S.Number),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoStatusUploadingPhase" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9052,7 +9076,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           copyright_matches: S.optional(__S(64, __c2, 0)),
-          status: S.optional(__S(256, __c8, 0)),
+          status: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "IGVideoCopyrightCheckMatchesInformation" });
     case 2:
@@ -9084,7 +9108,7 @@ function __c9(j: number): any {
           link: S.optional(S.String),
           name: S.optional(S.String),
           pic: S.optional(S.String),
-          pic_crop: S.optional(__S(291, __c9, 3)),
+          pic_crop: S.optional(__S(259, __c8, 3)),
           pic_large: S.optional(S.String),
           pic_small: S.optional(S.String),
           pic_square: S.optional(S.String),
@@ -9102,9 +9126,9 @@ function __c9(j: number): any {
           id: S.optional(S.String),
           instagram_channel: S.optional(__S(32, __c1, 0)),
           korea_ftc_listing: S.optional(S.String),
-          merchant_page: S.optional(__S(292, __c9, 4)),
+          merchant_page: S.optional(__S(260, __c8, 4)),
           merchant_status: S.optional(S.String),
-          offsite_iab_checkout_enabled_countries: S.optional(__S(160, __c5, 0)),
+          offsite_iab_checkout_enabled_countries: S.optional(__S(128, __c4, 0)),
           payment_provider: S.optional(S.String),
           privacy_policy_localized: S.optional(S.String),
           shops_ads_setup: S.optional(__S(32, __c1, 0)),
@@ -9114,7 +9138,7 @@ function __c9(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          commerce_merchant_settings: S.optional(__S(293, __c9, 5)),
+          commerce_merchant_settings: S.optional(__S(261, __c8, 5)),
           fb_sales_channel: S.optional(__S(32, __c1, 0)),
           id: S.optional(S.String),
           ig_sales_channel: S.optional(__S(32, __c1, 0)),
@@ -9125,9 +9149,9 @@ function __c9(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          promotable_app_ids: S.optional(__S(160, __c5, 0)),
-          promotable_page_ids: S.optional(__S(160, __c5, 0)),
-          promotable_urls: S.optional(__S(160, __c5, 0)),
+          promotable_app_ids: S.optional(__S(128, __c4, 0)),
+          promotable_page_ids: S.optional(__S(128, __c4, 0)),
+          promotable_urls: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "AdAccountPromotableObjects" });
     case 8:
@@ -9155,7 +9179,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "AttributionSpec" });
     case 10:
-      return S.Array(__S(297, __c9, 9));
+      return S.Array(__S(265, __c8, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -9175,11 +9199,11 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           amount: S.optional(S.Number),
-          campaign_ids: S.optional(__S(96, __c3, 0)),
+          campaign_ids: S.optional(__S(544, __c17, 0)),
           child_ad_account_id: S.optional(S.String),
           child_bm_id: S.optional(S.String),
           coupon_id: S.optional(S.String),
-          coupon_tiering: S.optional(__S(300, __c9, 12)),
+          coupon_tiering: S.optional(__S(268, __c8, 12)),
           currency: S.optional(S.String),
           display_amount: S.optional(S.String),
           expiration: S.optional(S.String),
@@ -9190,12 +9214,12 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "FundingSourceDetailsCoupon" });
     case 14:
-      return S.Array(__S(301, __c9, 13));
+      return S.Array(__S(269, __c8, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          coupon: S.optional(__S(301, __c9, 13)),
-          coupons: S.optional(__S(302, __c9, 14)),
+          coupon: S.optional(__S(269, __c8, 13)),
+          coupons: S.optional(__S(270, __c8, 14)),
           display_string: S.optional(S.String),
           id: S.optional(S.String),
           type: S.optional(S.Number),
@@ -9231,22 +9255,22 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           auto_enroll: S.optional(S.Boolean),
-          bill_to_address: S.optional(__S(304, __c9, 16)),
+          bill_to_address: S.optional(__S(272, __c8, 16)),
           customer_po_number: S.optional(S.String),
-          email: S.optional(__S(305, __c9, 17)),
-          emails: S.optional(__S(160, __c5, 0)),
+          email: S.optional(__S(273, __c8, 17)),
+          emails: S.optional(__S(128, __c4, 0)),
           id: S.optional(S.String),
-          liable_address: S.optional(__S(304, __c9, 16)),
+          liable_address: S.optional(__S(272, __c8, 16)),
           name: S.optional(S.String),
-          sold_to_address: S.optional(__S(304, __c9, 16)),
+          sold_to_address: S.optional(__S(272, __c8, 16)),
         }),
       ).annotate({ identifier: "ExtendedCreditInvoiceGroup" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          adgroup_ids: S.optional(__S(160, __c5, 0)),
-          campaign_ids: S.optional(__S(160, __c5, 0)),
-          countries: S.optional(__S(160, __c5, 0)),
+          adgroup_ids: S.optional(__S(128, __c4, 0)),
+          campaign_ids: S.optional(__S(128, __c4, 0)),
+          countries: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "DeliveryCheckExtraInfo" });
     case 20:
@@ -9254,12 +9278,12 @@ function __c9(j: number): any {
         S.Struct({
           check_name: S.optional(S.String),
           description: S.optional(S.String),
-          extra_info: S.optional(__S(307, __c9, 19)),
+          extra_info: S.optional(__S(275, __c8, 19)),
           summary: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeliveryCheck" });
     case 21:
-      return S.Array(__S(308, __c9, 20));
+      return S.Array(__S(276, __c8, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -9269,7 +9293,7 @@ function __c9(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          countries: S.optional(__S(160, __c5, 0)),
+          countries: S.optional(__S(128, __c4, 0)),
           default_creation_data: S.optional(__S(32, __c1, 0)),
           global_io_max_campaign_duration: S.optional(S.Number),
           max_campaign_duration: S.optional(__S(32, __c1, 0)),
@@ -9286,15 +9310,15 @@ function __c9(j: number): any {
         S.Struct({
           account_id: S.optional(S.String),
           account_status: S.optional(S.Number),
-          ad_account_promotable_objects: S.optional(__S(295, __c9, 7)),
+          ad_account_promotable_objects: S.optional(__S(263, __c8, 7)),
           age: S.optional(S.Number),
-          agency_client_declaration: S.optional(__S(296, __c9, 8)),
-          all_capabilities: S.optional(__S(160, __c5, 0)),
+          agency_client_declaration: S.optional(__S(264, __c8, 8)),
+          all_capabilities: S.optional(__S(128, __c4, 0)),
           amount_spent: S.optional(S.String),
-          attribution_spec: S.optional(__S(298, __c9, 10)),
+          attribution_spec: S.optional(__S(266, __c8, 10)),
           balance: S.optional(S.String),
-          brand_safety_content_filter_levels: S.optional(__S(160, __c5, 0)),
-          business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          brand_safety_content_filter_levels: S.optional(__S(128, __c4, 0)),
+          business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           business_city: S.optional(S.String),
           business_country_code: S.optional(S.String),
           business_name: S.optional(S.String),
@@ -9303,22 +9327,22 @@ function __c9(j: number): any {
           business_street2: S.optional(S.String),
           business_zip: S.optional(S.String),
           can_create_brand_lift_study: S.optional(S.Boolean),
-          capabilities: S.optional(__S(160, __c5, 0)),
+          capabilities: S.optional(__S(128, __c4, 0)),
           created_time: S.optional(S.String),
           currency: S.optional(S.String),
-          custom_audience_info: S.optional(__S(299, __c9, 11)),
+          custom_audience_info: S.optional(__S(267, __c8, 11)),
           default_dsa_beneficiary: S.optional(S.String),
           default_dsa_payor: S.optional(S.String),
           disable_reason: S.optional(S.Number),
           end_advertiser: S.optional(S.String),
           end_advertiser_name: S.optional(S.String),
-          existing_customers: S.optional(__S(160, __c5, 0)),
-          expired_funding_source_details: S.optional(__S(303, __c9, 15)),
-          extended_credit_invoice_group: S.optional(__S(306, __c9, 18)),
-          failed_delivery_checks: S.optional(__S(309, __c9, 21)),
+          existing_customers: S.optional(__S(128, __c4, 0)),
+          expired_funding_source_details: S.optional(__S(271, __c8, 15)),
+          extended_credit_invoice_group: S.optional(__S(274, __c8, 18)),
+          failed_delivery_checks: S.optional(__S(277, __c8, 21)),
           fb_entity: S.optional(S.Number),
           funding_source: S.optional(S.String),
-          funding_source_details: S.optional(__S(303, __c9, 15)),
+          funding_source_details: S.optional(__S(271, __c8, 15)),
           has_migrated_permissions: S.optional(S.Boolean),
           has_page_authorized_adaccount: S.optional(S.Boolean),
           id: S.optional(S.String),
@@ -9331,9 +9355,9 @@ function __c9(j: number): any {
           is_personal: S.optional(S.Number),
           is_prepay_account: S.optional(S.Boolean),
           is_tax_id_required: S.optional(S.Boolean),
-          liable_address: S.optional(__S(304, __c9, 16)),
-          line_numbers: S.optional(__S(96, __c3, 0)),
-          marketing_messages_settings: S.optional(__S(310, __c9, 22)),
+          liable_address: S.optional(__S(272, __c8, 16)),
+          line_numbers: S.optional(__S(544, __c17, 0)),
+          marketing_messages_settings: S.optional(__S(278, __c8, 22)),
           media_agency: S.optional(S.String),
           min_campaign_group_spend_cap: S.optional(S.String),
           min_daily_budget: S.optional(S.Number),
@@ -9343,12 +9367,12 @@ function __c9(j: number): any {
           opportunity_score: S.optional(S.Number),
           opportunity_score_weight: S.optional(S.Number),
           owner: S.optional(S.String),
-          owner_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          owner_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           partner: S.optional(S.String),
-          rf_spec: S.optional(__S(311, __c9, 23)),
-          send_bill_to_address: S.optional(__S(304, __c9, 16)),
+          rf_spec: S.optional(__S(279, __c8, 23)),
+          send_bill_to_address: S.optional(__S(272, __c8, 16)),
           show_checkout_experience: S.optional(S.Boolean),
-          sold_to_address: S.optional(__S(304, __c9, 16)),
+          sold_to_address: S.optional(__S(272, __c8, 16)),
           spend_cap: S.optional(S.String),
           tax_id: S.optional(S.String),
           tax_id_status: S.optional(S.Number),
@@ -9356,17 +9380,22 @@ function __c9(j: number): any {
           timezone_id: S.optional(S.Number),
           timezone_name: S.optional(S.String),
           timezone_offset_hours_utc: S.optional(S.Number),
-          tos_accepted: S.optional(__S(312, __c9, 24)),
+          tos_accepted: S.optional(__S(280, __c8, 24)),
           user_access_expire_time: S.optional(S.String),
-          user_tasks: S.optional(__S(160, __c5, 0)),
-          user_tos_accepted: S.optional(__S(312, __c9, 24)),
-          viewable_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          user_tasks: S.optional(__S(128, __c4, 0)),
+          user_tos_accepted: S.optional(__S(280, __c8, 24)),
+          viewable_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
         }),
       ).annotate({ identifier: "AdAccount" });
     case 26:
+      return S.Record(S.String, S.String);
+    case 27:
+      return S.Array(__S(282, __c8, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          agency_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          additional_utm_params: S.optional(__S(283, __c8, 27)),
+          agency_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           id: S.optional(S.String),
           product_catalog_proxy_id: S.optional(S.String),
           utm_campaign: S.optional(S.String),
@@ -9374,67 +9403,67 @@ function __c9(j: number): any {
           utm_source: S.optional(S.String),
         }),
       ).annotate({ identifier: "CollaborativeAdsShareSettings" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          engaged_audiences_audience_label_exclusions: S.optional(__S(160, __c5, 0)),
-          engaged_audiences_audience_label_inclusions: S.optional(__S(160, __c5, 0)),
-          engaged_audiences_exclusions: S.optional(__S(160, __c5, 0)),
-          engaged_audiences_inclusions: S.optional(__S(160, __c5, 0)),
-          existing_customers_audience_label_exclusions: S.optional(__S(160, __c5, 0)),
-          existing_customers_audience_label_inclusions: S.optional(__S(160, __c5, 0)),
+          engaged_audiences_audience_label_exclusions: S.optional(__S(128, __c4, 0)),
+          engaged_audiences_audience_label_inclusions: S.optional(__S(128, __c4, 0)),
+          engaged_audiences_exclusions: S.optional(__S(128, __c4, 0)),
+          engaged_audiences_inclusions: S.optional(__S(128, __c4, 0)),
+          existing_customers_audience_label_exclusions: S.optional(__S(128, __c4, 0)),
+          existing_customers_audience_label_inclusions: S.optional(__S(128, __c4, 0)),
           existing_customers_auto_exclusion_retention_days: S.optional(S.Number),
           existing_customers_exclusion_auto_selection_state: S.optional(S.Number),
-          existing_customers_exclusions: S.optional(__S(160, __c5, 0)),
-          existing_customers_inclusions: S.optional(__S(160, __c5, 0)),
+          existing_customers_exclusions: S.optional(__S(128, __c4, 0)),
+          existing_customers_inclusions: S.optional(__S(128, __c4, 0)),
           is_ca_expansion_enabled: S.optional(S.Boolean),
           is_lookalike_inclusion_enabled: S.optional(S.Boolean),
-          lookalike_inclusions: S.optional(__S(160, __c5, 0)),
+          lookalike_inclusions: S.optional(__S(128, __c4, 0)),
           type: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AdCampaignGoal" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(__S(313, __c9, 25)),
+          account: S.optional(__S(281, __c8, 25)),
           created_time: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
           updated_time: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdLabel" });
-    case 29:
-      return S.Array(__S(316, __c9, 28));
-    case 30:
+    case 31:
+      return S.Array(__S(286, __c8, 30));
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          days: S.optional(__S(96, __c3, 0)),
+          days: S.optional(__S(544, __c17, 0)),
           end_minute: S.optional(S.Number),
           start_minute: S.optional(S.Number),
           timezone_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "DayPart" });
-    case 31:
-      return S.Array(__S(318, __c9, 30));
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
+      return S.Array(__S(288, __c9, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          age_range: S.optional(__S(312, __c9, 24)),
+          age_range: S.optional(__S(280, __c8, 24)),
           page_types: S.optional(__S(32, __c1, 0)),
           user_groups: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdBidAdjustments" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           roas_average_floor: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AdCampaignBidConstraint" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           comment_moderation_filter: S.optional(S.String),
@@ -9443,7 +9472,7 @@ function __c10(j: number): any {
           threads_comment_moderation_filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "BrandSafetyCampaignConfig" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           advantage_audience_state: S.optional(S.String),
@@ -9452,21 +9481,21 @@ function __c10(j: number): any {
           advantage_state: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdCampaignGroupAdvantageState" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           cpa_average_target: S.optional(S.Number),
           roas_average_floor: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AdCampaignGroupBidConstraints" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           max: S.optional(S.Number),
           min: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AgeRange" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           offset_x: S.optional(S.Number),
@@ -9474,7 +9503,7 @@ function __c10(j: number): any {
           source: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserCoverPhoto" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           currency_offset: S.optional(S.Number),
@@ -9483,85 +9512,85 @@ function __c10(j: number): any {
           user_currency: S.optional(S.String),
         }),
       ).annotate({ identifier: "Currency" });
-    case 8:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(336, __c10, 16)));
-    case 9:
+    case 10:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(306, __c9, 18)));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           from: S.optional(__S(32, __c1, 0)),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          with: S.optional(__S(328, __c10, 8)),
+          with: S.optional(__S(298, __c9, 10)),
         }),
       ).annotate({ identifier: "Experience" });
-    case 10:
-      return S.Array(__S(329, __c10, 9));
-    case 11:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(436, __c13, 20)));
     case 12:
+      return S.Array(__S(299, __c9, 11));
+    case 13:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(404, __c12, 20)));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          classes: S.optional(__S(330, __c10, 10)),
-          concentration: S.optional(__S(331, __c10, 11)),
-          degree: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          classes: S.optional(__S(300, __c9, 12)),
+          concentration: S.optional(__S(301, __c9, 13)),
+          degree: S.optional(S.suspend(() => __S(404, __c12, 20))),
           id: S.optional(S.String),
-          school: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          school: S.optional(S.suspend(() => __S(404, __c12, 20))),
           type: S.optional(S.String),
-          with: S.optional(__S(328, __c10, 8)),
-          year: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          with: S.optional(__S(298, __c9, 10)),
+          year: S.optional(S.suspend(() => __S(404, __c12, 20))),
         }),
       ).annotate({ identifier: "EducationExperience" });
-    case 13:
-      return S.Array(__S(332, __c10, 12));
-    case 14:
+    case 15:
+      return S.Array(__S(302, __c9, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           mobile: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "PaymentPricepoints" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           length: S.optional(S.Number),
           size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VideoUploadLimits" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           about: S.optional(S.String),
-          age_range: S.optional(__S(325, __c10, 5)),
+          age_range: S.optional(__S(295, __c9, 7)),
           birthday: S.optional(S.String),
           client_business_id: S.optional(S.String),
-          community: S.optional(__S(546, __c17, 2)),
-          cover: S.optional(__S(326, __c10, 6)),
-          currency: S.optional(__S(327, __c10, 7)),
-          education: S.optional(__S(333, __c10, 13)),
+          community: S.optional(__S(514, __c16, 2)),
+          cover: S.optional(__S(296, __c9, 8)),
+          currency: S.optional(__S(297, __c9, 9)),
+          education: S.optional(__S(303, __c9, 15)),
           email: S.optional(S.String),
-          favorite_athletes: S.optional(__S(330, __c10, 10)),
-          favorite_teams: S.optional(__S(330, __c10, 10)),
+          favorite_athletes: S.optional(__S(300, __c9, 12)),
+          favorite_teams: S.optional(__S(300, __c9, 12)),
           first_name: S.optional(S.String),
           gender: S.optional(S.String),
-          hometown: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          hometown: S.optional(S.suspend(() => __S(404, __c12, 20))),
           id: S.optional(S.String),
-          inspirational_people: S.optional(__S(330, __c10, 10)),
+          inspirational_people: S.optional(__S(300, __c9, 12)),
           install_type: S.optional(S.String),
           installed: S.optional(S.Boolean),
           is_guest_user: S.optional(S.Boolean),
           is_work_account: S.optional(S.Boolean),
-          languages: S.optional(__S(330, __c10, 10)),
+          languages: S.optional(__S(300, __c9, 12)),
           last_name: S.optional(S.String),
           link: S.optional(S.String),
           local_news_megaphone_dismiss_status: S.optional(S.Boolean),
           local_news_subscription_status: S.optional(S.Boolean),
           locale: S.optional(S.String),
-          location: S.optional(S.suspend(() => __S(436, __c13, 20))),
-          meeting_for: S.optional(__S(160, __c5, 0)),
+          location: S.optional(S.suspend(() => __S(404, __c12, 20))),
+          meeting_for: S.optional(__S(128, __c4, 0)),
           middle_name: S.optional(S.String),
           name: S.optional(S.String),
           name_format: S.optional(S.String),
-          payment_pricepoints: S.optional(__S(334, __c10, 14)),
+          payment_pricepoints: S.optional(__S(304, __c9, 16)),
           political: S.optional(S.String),
           profile_pic: S.optional(S.String),
           quotes: S.optional(S.String),
@@ -9569,44 +9598,44 @@ function __c10(j: number): any {
           religion: S.optional(S.String),
           shared_login_upgrade_required_by: S.optional(S.String),
           short_name: S.optional(S.String),
-          significant_other: S.optional(__S(336, __c10, 16)),
-          sports: S.optional(__S(330, __c10, 10)),
+          significant_other: S.optional(__S(306, __c9, 18)),
+          sports: S.optional(__S(300, __c9, 12)),
           supports_donate_button_in_live_video: S.optional(S.Boolean),
           third_party_id: S.optional(S.String),
           timezone: S.optional(S.Number),
           token_for_business: S.optional(S.String),
           updated_time: S.optional(S.String),
           verified: S.optional(S.Boolean),
-          video_upload_limits: S.optional(__S(335, __c10, 15)),
+          video_upload_limits: S.optional(__S(305, __c9, 17)),
           website: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           canceled_time: S.optional(S.String),
-          client_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          client_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           cooldown_start_time: S.optional(S.String),
-          created_by: S.optional(__S(336, __c10, 16)),
+          created_by: S.optional(__S(306, __c9, 18)),
           created_time: S.optional(S.String),
           description: S.optional(S.String),
           end_time: S.optional(S.String),
           id: S.optional(S.String),
-          measurement_contact: S.optional(__S(336, __c10, 16)),
+          measurement_contact: S.optional(__S(306, __c9, 18)),
           name: S.optional(S.String),
           observation_end_time: S.optional(S.String),
           results_first_available_date: S.optional(S.String),
-          sales_contact: S.optional(__S(336, __c10, 16)),
+          sales_contact: S.optional(__S(306, __c9, 18)),
           start_time: S.optional(S.String),
           type: S.optional(S.String),
-          updated_by: S.optional(__S(336, __c10, 16)),
+          updated_by: S.optional(__S(306, __c9, 18)),
           updated_time: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdStudy" });
-    case 18:
-      return S.Array(__S(337, __c10, 17));
-    case 19:
+    case 20:
+      return S.Array(__S(307, __c9, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           event: S.optional(S.String),
@@ -9615,9 +9644,9 @@ function __c10(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdCampaignFrequencyControlSpecs" });
-    case 20:
-      return S.Array(__S(339, __c10, 19));
-    case 21:
+    case 22:
+      return S.Array(__S(309, __c9, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           error_code: S.optional(S.Number),
@@ -9628,20 +9657,20 @@ function __c10(j: number): any {
           mid: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdCampaignIssuesInfo" });
-    case 22:
-      return S.Array(__S(341, __c10, 21));
-    case 23:
+    case 24:
+      return S.Array(__S(311, __c9, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
           id: S.optional(S.String),
-          location_types: S.optional(__S(160, __c5, 0)),
+          location_types: S.optional(__S(128, __c4, 0)),
           name: S.optional(S.String),
           pages_count: S.optional(S.Number),
-          parent_page: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          parent_page: S.optional(S.suspend(() => __S(404, __c12, 20))),
         }),
       ).annotate({ identifier: "AdPlacePageSet" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           cover_image_url: S.optional(S.String),
@@ -9650,34 +9679,35 @@ function __c10(j: number): any {
           integrity_review_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductSetMetadata" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           auto_creation_url: S.optional(S.String),
           filter: S.optional(S.String),
           id: S.optional(S.String),
-          latest_metadata: S.optional(__S(344, __c10, 24)),
-          live_metadata: S.optional(__S(344, __c10, 24)),
+          latest_metadata: S.optional(__S(314, __c9, 26)),
+          live_metadata: S.optional(__S(314, __c9, 26)),
           name: S.optional(S.String),
-          ordering_info: S.optional(__S(96, __c3, 0)),
-          product_catalog: S.optional(S.suspend(() => __S(440, __c13, 24))),
+          ordering_info: S.optional(__S(544, __c17, 0)),
+          product_catalog: S.optional(S.suspend(() => __S(408, __c12, 24))),
           product_count: S.optional(S.Number),
           retailer_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductSet" });
-    case 26:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           ads_signal_source_type: S.optional(S.String),
           application_id: S.optional(S.String),
           boosted_product_set_id: S.optional(S.String),
           conversion_goal_id: S.optional(S.String),
-          custom_attribution_source_ids: S.optional(__S(160, __c5, 0)),
+          custom_attribution_source_ids: S.optional(__S(128, __c4, 0)),
           custom_conversion_id: S.optional(S.String),
           custom_event_str: S.optional(S.String),
           custom_event_type: S.optional(S.String),
           dataset_split_id: S.optional(S.String),
-          dataset_split_ids: S.optional(__S(160, __c5, 0)),
+          dataset_split_ids: S.optional(__S(128, __c4, 0)),
+          dataset_split_specs: S.optional(__S(283, __c8, 27)),
           event_id: S.optional(S.String),
           full_funnel_objective: S.optional(S.String),
           fundraiser_campaign_id: S.optional(S.String),
@@ -9695,7 +9725,7 @@ function __c10(j: number): any {
           mcme_conversion_id: S.optional(S.String),
           multi_event_product: S.optional(S.Number),
           object_store_url: S.optional(S.String),
-          object_store_urls: S.optional(__S(160, __c5, 0)),
+          object_store_urls: S.optional(__S(128, __c4, 0)),
           offer_id: S.optional(S.String),
           offline_conversion_data_set_id: S.optional(S.String),
           offsite_conversion_event_id: S.optional(S.String),
@@ -9707,11 +9737,11 @@ function __c10(j: number): any {
           pixel_aggregation_rule: S.optional(S.String),
           pixel_id: S.optional(S.String),
           pixel_rule: S.optional(S.String),
-          place_page_set: S.optional(__S(343, __c10, 23)),
+          place_page_set: S.optional(__S(313, __c9, 25)),
           place_page_set_id: S.optional(S.String),
           product_catalog_id: S.optional(S.String),
           product_item_id: S.optional(S.String),
-          product_set: S.optional(__S(345, __c10, 25)),
+          product_set: S.optional(__S(315, __c9, 27)),
           product_set_id: S.optional(S.String),
           product_set_optimization: S.optional(S.String),
           retention_days: S.optional(S.String),
@@ -9723,13 +9753,13 @@ function __c10(j: number): any {
           whatsapp_phone_number: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdPromotedObject" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           link: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdRecommendationData" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           blame_field: S.optional(S.String),
@@ -9737,23 +9767,27 @@ function __c10(j: number): any {
           confidence: S.optional(S.String),
           importance: S.optional(S.String),
           message: S.optional(S.String),
-          recommendation_data: S.optional(__S(347, __c10, 27)),
+          recommendation_data: S.optional(__S(317, __c9, 29)),
           title: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdRecommendation" });
-    case 29:
-      return S.Array(__S(348, __c10, 28));
-    case 30:
+    case 31:
+      return S.Array(__S(318, __c9, 30));
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
-          adlabels: S.optional(__S(317, __c9, 29)),
-          advantage_state_info: S.optional(__S(323, __c10, 3)),
-          bid_constraints: S.optional(__S(324, __c10, 4)),
+          adlabels: S.optional(__S(287, __c8, 31)),
+          advantage_state_info: S.optional(__S(293, __c9, 5)),
+          bid_constraints: S.optional(__S(294, __c9, 6)),
           bid_strategy: S.optional(S.String),
           boosted_object_id: S.optional(S.String),
-          brand_lift_studies: S.optional(__S(338, __c10, 18)),
+          brand_lift_studies: S.optional(__S(308, __c9, 20)),
           budget_rebalance_flag: S.optional(S.Boolean),
           budget_remaining: S.optional(S.String),
           buying_type: S.optional(S.String),
@@ -9764,7 +9798,7 @@ function __c10(j: number): any {
           created_time: S.optional(S.String),
           daily_budget: S.optional(S.String),
           effective_status: S.optional(S.String),
-          frequency_control_specs: S.optional(__S(340, __c10, 20)),
+          frequency_control_specs: S.optional(__S(310, __c9, 22)),
           has_secondary_skadnetwork_reporting: S.optional(S.Boolean),
           id: S.optional(S.String),
           is_adset_budget_sharing_enabled: S.optional(S.Boolean),
@@ -9775,22 +9809,22 @@ function __c10(j: number): any {
           is_pca_unified: S.optional(S.Boolean),
           is_reels_trending_ads_enabled: S.optional(S.Boolean),
           is_skadnetwork_attribution: S.optional(S.Boolean),
-          issues_info: S.optional(__S(342, __c10, 22)),
+          issues_info: S.optional(__S(312, __c9, 24)),
           last_budget_toggling_time: S.optional(S.String),
           lifetime_budget: S.optional(S.String),
           name: S.optional(S.String),
           objective: S.optional(S.String),
-          pacing_type: S.optional(__S(160, __c5, 0)),
+          pacing_type: S.optional(__S(128, __c4, 0)),
           primary_attribution: S.optional(S.String),
-          promoted_object: S.optional(__S(346, __c10, 26)),
-          recommendations: S.optional(__S(349, __c10, 29)),
+          promoted_object: S.optional(__S(316, __c9, 28)),
+          recommendations: S.optional(__S(319, __c9, 31)),
           smart_promotion_type: S.optional(S.String),
-          source_campaign: S.optional(__S(350, __c10, 30)),
+          source_campaign: S.optional(__S(320, __c10, 0)),
           source_campaign_id: S.optional(S.String),
           source_recommendation_type: S.optional(S.String),
-          special_ad_categories: S.optional(__S(160, __c5, 0)),
+          special_ad_categories: S.optional(__S(128, __c4, 0)),
           special_ad_category: S.optional(S.String),
-          special_ad_category_country: S.optional(__S(160, __c5, 0)),
+          special_ad_category_country: S.optional(__S(128, __c4, 0)),
           spend_cap: S.optional(S.String),
           start_time: S.optional(S.String),
           status: S.optional(S.String),
@@ -9799,10 +9833,10 @@ function __c10(j: number): any {
           updated_time: S.optional(S.String),
         }),
       ).annotate({ identifier: "Campaign" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          attribution_windows: S.optional(__S(160, __c5, 0)),
+          attribution_windows: S.optional(__S(128, __c4, 0)),
           conversions: S.optional(S.Number),
           current_budget_prediction: S.optional(__S(32, __c1, 0)),
           dynamic_lp_conversions_threshold: S.optional(S.Number),
@@ -9815,11 +9849,7 @@ function __c10(j: number): any {
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdCampaignLearningStageInfo" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           declared_live_seconds: S.optional(S.Number),
@@ -9828,19 +9858,19 @@ function __c11(j: number): any {
           live_video_ad_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveVideoAdCampaignConfig" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          audience_network_positions: S.optional(__S(160, __c5, 0)),
-          facebook_positions: S.optional(__S(160, __c5, 0)),
-          instagram_positions: S.optional(__S(160, __c5, 0)),
-          messenger_positions: S.optional(__S(160, __c5, 0)),
-          oculus_positions: S.optional(__S(160, __c5, 0)),
-          threads_positions: S.optional(__S(160, __c5, 0)),
-          whatsapp_positions: S.optional(__S(160, __c5, 0)),
+          audience_network_positions: S.optional(__S(128, __c4, 0)),
+          facebook_positions: S.optional(__S(128, __c4, 0)),
+          instagram_positions: S.optional(__S(128, __c4, 0)),
+          messenger_positions: S.optional(__S(128, __c4, 0)),
+          oculus_positions: S.optional(__S(128, __c4, 0)),
+          threads_positions: S.optional(__S(128, __c4, 0)),
+          whatsapp_positions: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "PlacementSoftOptOut" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           australia_finserv_beneficiary: S.optional(S.String),
@@ -9857,13 +9887,13 @@ function __c11(j: number): any {
           universal_payer: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionalRegulationIdentities" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           geo_targeting_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CatalogBasedTargeting" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           action_type: S.optional(S.String.pipe(T.Body("action.type"))),
@@ -9876,9 +9906,9 @@ function __c11(j: number): any {
           retention_seconds: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingDynamicRule" });
-    case 5:
-      return S.Array(__S(356, __c11, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(326, __c10, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9890,9 +9920,9 @@ function __c11(j: number): any {
           region_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingGeoLocationCity" });
-    case 7:
-      return S.Array(__S(358, __c11, 6));
-    case 8:
+    case 9:
+      return S.Array(__S(328, __c10, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           address_string: S.optional(S.String),
@@ -9911,9 +9941,9 @@ function __c11(j: number): any {
           region_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetingGeoLocationCustomLocation" });
-    case 9:
-      return S.Array(__S(360, __c11, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(330, __c10, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9923,9 +9953,9 @@ function __c11(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingGeoLocationElectoralDistrict" });
-    case 11:
-      return S.Array(__S(362, __c11, 10));
-    case 12:
+    case 13:
+      return S.Array(__S(332, __c10, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9934,9 +9964,9 @@ function __c11(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingGeoLocationMarket" });
-    case 13:
-      return S.Array(__S(364, __c11, 12));
-    case 14:
+    case 15:
+      return S.Array(__S(334, __c10, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9946,17 +9976,17 @@ function __c11(j: number): any {
           region_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingGeoLocationGeoEntities" });
-    case 15:
-      return S.Array(__S(366, __c11, 14));
-    case 16:
+    case 17:
+      return S.Array(__S(336, __c10, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetingGeoLocationLocationCluster" });
-    case 17:
-      return S.Array(__S(368, __c11, 16));
-    case 18:
+    case 19:
+      return S.Array(__S(338, __c10, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9970,9 +10000,9 @@ function __c11(j: number): any {
           region_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetingGeoLocationPlace" });
-    case 19:
-      return S.Array(__S(370, __c11, 18));
-    case 20:
+    case 21:
+      return S.Array(__S(340, __c10, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9981,9 +10011,9 @@ function __c11(j: number): any {
           political_district: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingGeoLocationPoliticalDistrict" });
-    case 21:
-      return S.Array(__S(372, __c11, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(342, __c10, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -9991,9 +10021,9 @@ function __c11(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingGeoLocationRegion" });
-    case 23:
-      return S.Array(__S(374, __c11, 22));
-    case 24:
+    case 25:
+      return S.Array(__S(344, __c10, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           country: S.optional(S.String),
@@ -10003,33 +10033,33 @@ function __c11(j: number): any {
           region_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetingGeoLocationZip" });
-    case 25:
-      return S.Array(__S(376, __c11, 24));
-    case 26:
+    case 27:
+      return S.Array(__S(346, __c10, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          cities: S.optional(__S(359, __c11, 7)),
-          countries: S.optional(__S(160, __c5, 0)),
-          country_groups: S.optional(__S(160, __c5, 0)),
-          custom_locations: S.optional(__S(361, __c11, 9)),
-          electoral_districts: S.optional(__S(363, __c11, 11)),
-          geo_markets: S.optional(__S(365, __c11, 13)),
-          large_geo_areas: S.optional(__S(367, __c11, 15)),
-          location_cluster_ids: S.optional(__S(369, __c11, 17)),
-          location_types: S.optional(__S(160, __c5, 0)),
-          medium_geo_areas: S.optional(__S(367, __c11, 15)),
-          metro_areas: S.optional(__S(367, __c11, 15)),
-          neighborhoods: S.optional(__S(367, __c11, 15)),
-          places: S.optional(__S(371, __c11, 19)),
-          political_districts: S.optional(__S(373, __c11, 21)),
-          regions: S.optional(__S(375, __c11, 23)),
-          small_geo_areas: S.optional(__S(367, __c11, 15)),
-          subcities: S.optional(__S(367, __c11, 15)),
-          subneighborhoods: S.optional(__S(367, __c11, 15)),
-          zips: S.optional(__S(377, __c11, 25)),
+          cities: S.optional(__S(329, __c10, 9)),
+          countries: S.optional(__S(128, __c4, 0)),
+          country_groups: S.optional(__S(128, __c4, 0)),
+          custom_locations: S.optional(__S(331, __c10, 11)),
+          electoral_districts: S.optional(__S(333, __c10, 13)),
+          geo_markets: S.optional(__S(335, __c10, 15)),
+          large_geo_areas: S.optional(__S(337, __c10, 17)),
+          location_cluster_ids: S.optional(__S(339, __c10, 19)),
+          location_types: S.optional(__S(128, __c4, 0)),
+          medium_geo_areas: S.optional(__S(337, __c10, 17)),
+          metro_areas: S.optional(__S(337, __c10, 17)),
+          neighborhoods: S.optional(__S(337, __c10, 17)),
+          places: S.optional(__S(341, __c10, 21)),
+          political_districts: S.optional(__S(343, __c10, 23)),
+          regions: S.optional(__S(345, __c10, 25)),
+          small_geo_areas: S.optional(__S(337, __c10, 17)),
+          subcities: S.optional(__S(337, __c10, 17)),
+          subneighborhoods: S.optional(__S(337, __c10, 17)),
+          zips: S.optional(__S(347, __c10, 27)),
         }),
       ).annotate({ identifier: "TargetingGeoLocation" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           min_retention_seconds: S.optional(S.String),
@@ -10037,73 +10067,73 @@ function __c11(j: number): any {
           rule: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingProductAudienceSubSpec" });
-    case 28:
-      return S.Array(__S(379, __c11, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          exclusions: S.optional(__S(380, __c11, 28)),
-          inclusions: S.optional(__S(380, __c11, 28)),
-          product_set_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TargetingProductAudienceSpec" });
     case 30:
-      return S.Array(__S(381, __c11, 29));
+      return S.Array(__S(349, __c10, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          behaviors: S.optional(__S(512, __c16, 0)),
-          college_years: S.optional(__S(96, __c3, 0)),
-          connections: S.optional(__S(512, __c16, 0)),
-          custom_audiences: S.optional(__S(512, __c16, 0)),
-          education_majors: S.optional(__S(512, __c16, 0)),
-          education_schools: S.optional(__S(512, __c16, 0)),
-          education_statuses: S.optional(__S(96, __c3, 0)),
-          ethnic_affinity: S.optional(__S(512, __c16, 0)),
-          family_statuses: S.optional(__S(512, __c16, 0)),
-          friends_of_connections: S.optional(__S(512, __c16, 0)),
-          generation: S.optional(__S(512, __c16, 0)),
-          home_ownership: S.optional(__S(512, __c16, 0)),
-          home_type: S.optional(__S(512, __c16, 0)),
-          home_value: S.optional(__S(512, __c16, 0)),
-          household_composition: S.optional(__S(512, __c16, 0)),
-          income: S.optional(__S(512, __c16, 0)),
-          industries: S.optional(__S(512, __c16, 0)),
-          interested_in: S.optional(__S(96, __c3, 0)),
-          interests: S.optional(__S(512, __c16, 0)),
-          life_events: S.optional(__S(512, __c16, 0)),
-          moms: S.optional(__S(512, __c16, 0)),
-          net_worth: S.optional(__S(512, __c16, 0)),
-          office_type: S.optional(__S(512, __c16, 0)),
-          politics: S.optional(__S(512, __c16, 0)),
-          relationship_statuses: S.optional(__S(96, __c3, 0)),
-          user_adclusters: S.optional(__S(512, __c16, 0)),
-          work_employers: S.optional(__S(512, __c16, 0)),
-          work_positions: S.optional(__S(512, __c16, 0)),
+          exclusions: S.optional(__S(350, __c10, 30)),
+          inclusions: S.optional(__S(350, __c10, 30)),
+          product_set_id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FlexibleTargeting" });
+      ).annotate({ identifier: "TargetingProductAudienceSpec" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(383, __c11, 31));
+      return S.Array(__S(351, __c10, 31));
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          behaviors: S.optional(__S(480, __c15, 0)),
+          college_years: S.optional(__S(544, __c17, 0)),
+          connections: S.optional(__S(480, __c15, 0)),
+          custom_audiences: S.optional(__S(480, __c15, 0)),
+          education_majors: S.optional(__S(480, __c15, 0)),
+          education_schools: S.optional(__S(480, __c15, 0)),
+          education_statuses: S.optional(__S(544, __c17, 0)),
+          ethnic_affinity: S.optional(__S(480, __c15, 0)),
+          family_statuses: S.optional(__S(480, __c15, 0)),
+          friends_of_connections: S.optional(__S(480, __c15, 0)),
+          generation: S.optional(__S(480, __c15, 0)),
+          home_ownership: S.optional(__S(480, __c15, 0)),
+          home_type: S.optional(__S(480, __c15, 0)),
+          home_value: S.optional(__S(480, __c15, 0)),
+          household_composition: S.optional(__S(480, __c15, 0)),
+          income: S.optional(__S(480, __c15, 0)),
+          industries: S.optional(__S(480, __c15, 0)),
+          interested_in: S.optional(__S(544, __c17, 0)),
+          interests: S.optional(__S(480, __c15, 0)),
+          life_events: S.optional(__S(480, __c15, 0)),
+          moms: S.optional(__S(480, __c15, 0)),
+          net_worth: S.optional(__S(480, __c15, 0)),
+          office_type: S.optional(__S(480, __c15, 0)),
+          politics: S.optional(__S(480, __c15, 0)),
+          relationship_statuses: S.optional(__S(544, __c17, 0)),
+          user_adclusters: S.optional(__S(480, __c15, 0)),
+          work_employers: S.optional(__S(480, __c15, 0)),
+          work_positions: S.optional(__S(480, __c15, 0)),
+        }),
+      ).annotate({ identifier: "FlexibleTargeting" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           sources: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "TargetingProspectingAudience" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          messaging_customer_base_for_whatsapp: S.optional(__S(128, __c4, 0)),
-          messenger_subscriber_pool: S.optional(__S(128, __c4, 0)),
-          messenger_subscriber_source: S.optional(__S(128, __c4, 0)),
-          whatsapp_subscriber_source: S.optional(__S(128, __c4, 0)),
+          messaging_customer_base_for_whatsapp: S.optional(__S(96, __c3, 0)),
+          messenger_subscriber_pool: S.optional(__S(96, __c3, 0)),
+          messenger_subscriber_source: S.optional(__S(96, __c3, 0)),
+          whatsapp_subscriber_source: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "TargetingSubscriberUniverse" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           advantage_audience: S.optional(S.Number),
@@ -10113,160 +10143,160 @@ function __c12(j: number): any {
           value_expression: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetingAutomation" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           custom_audience: S.optional(S.Number),
           lookalike: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetingRelaxation" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           adgroup_id: S.optional(S.String),
           age_max: S.optional(S.Number),
           age_min: S.optional(S.Number),
-          age_range: S.optional(__S(96, __c3, 0)),
+          age_range: S.optional(__S(544, __c17, 0)),
           alternate_auto_targeting_option: S.optional(S.String),
           app_install_state: S.optional(S.String),
-          audience_network_positions: S.optional(__S(160, __c5, 0)),
-          behaviors: S.optional(__S(512, __c16, 0)),
-          brand_safety_content_filter_levels: S.optional(__S(160, __c5, 0)),
-          catalog_based_targeting: S.optional(__S(355, __c11, 3)),
-          cities: S.optional(__S(512, __c16, 0)),
-          college_years: S.optional(__S(96, __c3, 0)),
-          connections: S.optional(__S(512, __c16, 0)),
-          contextual_targeting_categories: S.optional(__S(512, __c16, 0)),
-          countries: S.optional(__S(160, __c5, 0)),
-          country: S.optional(__S(160, __c5, 0)),
-          country_groups: S.optional(__S(160, __c5, 0)),
-          custom_audiences: S.optional(__S(512, __c16, 0)),
-          device_platforms: S.optional(__S(192, __c6, 0)),
+          audience_network_positions: S.optional(__S(128, __c4, 0)),
+          behaviors: S.optional(__S(480, __c15, 0)),
+          brand_safety_content_filter_levels: S.optional(__S(128, __c4, 0)),
+          catalog_based_targeting: S.optional(__S(325, __c10, 5)),
+          cities: S.optional(__S(480, __c15, 0)),
+          college_years: S.optional(__S(544, __c17, 0)),
+          connections: S.optional(__S(480, __c15, 0)),
+          contextual_targeting_categories: S.optional(__S(480, __c15, 0)),
+          countries: S.optional(__S(128, __c4, 0)),
+          country: S.optional(__S(128, __c4, 0)),
+          country_groups: S.optional(__S(128, __c4, 0)),
+          custom_audiences: S.optional(__S(480, __c15, 0)),
+          device_platforms: S.optional(__S(160, __c5, 0)),
           direct_install_devices: S.optional(S.Boolean),
-          dynamic_audience_ids: S.optional(__S(160, __c5, 0)),
-          education_majors: S.optional(__S(512, __c16, 0)),
-          education_schools: S.optional(__S(512, __c16, 0)),
-          education_statuses: S.optional(__S(96, __c3, 0)),
-          effective_audience_network_positions: S.optional(__S(160, __c5, 0)),
-          effective_brand_safety_content_filter_levels: S.optional(__S(160, __c5, 0)),
-          effective_device_platforms: S.optional(__S(192, __c6, 0)),
-          effective_facebook_positions: S.optional(__S(160, __c5, 0)),
-          effective_instagram_positions: S.optional(__S(160, __c5, 0)),
-          effective_messenger_positions: S.optional(__S(160, __c5, 0)),
-          effective_publisher_platforms: S.optional(__S(160, __c5, 0)),
-          effective_threads_positions: S.optional(__S(160, __c5, 0)),
-          effective_whatsapp_positions: S.optional(__S(160, __c5, 0)),
-          engagement_specs: S.optional(__S(357, __c11, 5)),
-          ethnic_affinity: S.optional(__S(512, __c16, 0)),
-          exclude_reached_since: S.optional(__S(160, __c5, 0)),
-          excluded_brand_safety_content_types: S.optional(__S(160, __c5, 0)),
-          excluded_connections: S.optional(__S(512, __c16, 0)),
-          excluded_custom_audiences: S.optional(__S(512, __c16, 0)),
-          excluded_dynamic_audience_ids: S.optional(__S(160, __c5, 0)),
-          excluded_engagement_specs: S.optional(__S(357, __c11, 5)),
-          excluded_geo_locations: S.optional(__S(378, __c11, 26)),
-          excluded_mobile_device_model: S.optional(__S(160, __c5, 0)),
-          excluded_product_audience_specs: S.optional(__S(382, __c11, 30)),
-          excluded_publisher_categories: S.optional(__S(160, __c5, 0)),
-          excluded_publisher_list_ids: S.optional(__S(160, __c5, 0)),
-          excluded_user_device: S.optional(__S(160, __c5, 0)),
-          exclusions: S.optional(__S(383, __c11, 31)),
-          facebook_positions: S.optional(__S(160, __c5, 0)),
-          family_statuses: S.optional(__S(512, __c16, 0)),
+          dynamic_audience_ids: S.optional(__S(128, __c4, 0)),
+          education_majors: S.optional(__S(480, __c15, 0)),
+          education_schools: S.optional(__S(480, __c15, 0)),
+          education_statuses: S.optional(__S(544, __c17, 0)),
+          effective_audience_network_positions: S.optional(__S(128, __c4, 0)),
+          effective_brand_safety_content_filter_levels: S.optional(__S(128, __c4, 0)),
+          effective_device_platforms: S.optional(__S(160, __c5, 0)),
+          effective_facebook_positions: S.optional(__S(128, __c4, 0)),
+          effective_instagram_positions: S.optional(__S(128, __c4, 0)),
+          effective_messenger_positions: S.optional(__S(128, __c4, 0)),
+          effective_publisher_platforms: S.optional(__S(128, __c4, 0)),
+          effective_threads_positions: S.optional(__S(128, __c4, 0)),
+          effective_whatsapp_positions: S.optional(__S(128, __c4, 0)),
+          engagement_specs: S.optional(__S(327, __c10, 7)),
+          ethnic_affinity: S.optional(__S(480, __c15, 0)),
+          exclude_reached_since: S.optional(__S(128, __c4, 0)),
+          excluded_brand_safety_content_types: S.optional(__S(128, __c4, 0)),
+          excluded_connections: S.optional(__S(480, __c15, 0)),
+          excluded_custom_audiences: S.optional(__S(480, __c15, 0)),
+          excluded_dynamic_audience_ids: S.optional(__S(128, __c4, 0)),
+          excluded_engagement_specs: S.optional(__S(327, __c10, 7)),
+          excluded_geo_locations: S.optional(__S(348, __c10, 28)),
+          excluded_mobile_device_model: S.optional(__S(128, __c4, 0)),
+          excluded_product_audience_specs: S.optional(__S(352, __c11, 0)),
+          excluded_publisher_categories: S.optional(__S(128, __c4, 0)),
+          excluded_publisher_list_ids: S.optional(__S(128, __c4, 0)),
+          excluded_user_device: S.optional(__S(128, __c4, 0)),
+          exclusions: S.optional(__S(353, __c11, 1)),
+          facebook_positions: S.optional(__S(128, __c4, 0)),
+          family_statuses: S.optional(__S(480, __c15, 0)),
           fb_deal_id: S.optional(S.String),
-          flexible_spec: S.optional(__S(384, __c12, 0)),
-          friends_of_connections: S.optional(__S(512, __c16, 0)),
-          genders: S.optional(__S(96, __c3, 0)),
-          generation: S.optional(__S(512, __c16, 0)),
-          geo_locations: S.optional(__S(378, __c11, 26)),
-          home_ownership: S.optional(__S(512, __c16, 0)),
-          home_type: S.optional(__S(512, __c16, 0)),
-          home_value: S.optional(__S(512, __c16, 0)),
-          household_composition: S.optional(__S(512, __c16, 0)),
-          income: S.optional(__S(512, __c16, 0)),
-          industries: S.optional(__S(512, __c16, 0)),
-          instagram_positions: S.optional(__S(160, __c5, 0)),
+          flexible_spec: S.optional(__S(354, __c11, 2)),
+          friends_of_connections: S.optional(__S(480, __c15, 0)),
+          genders: S.optional(__S(544, __c17, 0)),
+          generation: S.optional(__S(480, __c15, 0)),
+          geo_locations: S.optional(__S(348, __c10, 28)),
+          home_ownership: S.optional(__S(480, __c15, 0)),
+          home_type: S.optional(__S(480, __c15, 0)),
+          home_value: S.optional(__S(480, __c15, 0)),
+          household_composition: S.optional(__S(480, __c15, 0)),
+          income: S.optional(__S(480, __c15, 0)),
+          industries: S.optional(__S(480, __c15, 0)),
+          instagram_positions: S.optional(__S(128, __c4, 0)),
           install_state_application: S.optional(S.String),
           instream_video_skippable_excluded: S.optional(S.Boolean),
-          interested_in: S.optional(__S(96, __c3, 0)),
-          interests: S.optional(__S(512, __c16, 0)),
+          interested_in: S.optional(__S(544, __c17, 0)),
+          interests: S.optional(__S(480, __c15, 0)),
           is_whatsapp_destination_ad: S.optional(S.Boolean),
-          keywords: S.optional(__S(160, __c5, 0)),
-          life_events: S.optional(__S(512, __c16, 0)),
-          locales: S.optional(__S(96, __c3, 0)),
-          messenger_positions: S.optional(__S(160, __c5, 0)),
-          moms: S.optional(__S(512, __c16, 0)),
-          net_worth: S.optional(__S(512, __c16, 0)),
-          office_type: S.optional(__S(512, __c16, 0)),
-          place_page_set_ids: S.optional(__S(160, __c5, 0)),
-          political_views: S.optional(__S(96, __c3, 0)),
-          politics: S.optional(__S(512, __c16, 0)),
-          product_audience_specs: S.optional(__S(382, __c11, 30)),
-          prospecting_audience: S.optional(__S(385, __c12, 1)),
-          publisher_platforms: S.optional(__S(160, __c5, 0)),
+          keywords: S.optional(__S(128, __c4, 0)),
+          life_events: S.optional(__S(480, __c15, 0)),
+          locales: S.optional(__S(544, __c17, 0)),
+          messenger_positions: S.optional(__S(128, __c4, 0)),
+          moms: S.optional(__S(480, __c15, 0)),
+          net_worth: S.optional(__S(480, __c15, 0)),
+          office_type: S.optional(__S(480, __c15, 0)),
+          place_page_set_ids: S.optional(__S(128, __c4, 0)),
+          political_views: S.optional(__S(544, __c17, 0)),
+          politics: S.optional(__S(480, __c15, 0)),
+          product_audience_specs: S.optional(__S(352, __c11, 0)),
+          prospecting_audience: S.optional(__S(355, __c11, 3)),
+          publisher_platforms: S.optional(__S(128, __c4, 0)),
           radius: S.optional(S.String),
-          regions: S.optional(__S(512, __c16, 0)),
-          relationship_statuses: S.optional(__S(96, __c3, 0)),
-          site_category: S.optional(__S(160, __c5, 0)),
-          subscriber_universe: S.optional(__S(386, __c12, 2)),
-          targeting_automation: S.optional(__S(387, __c12, 3)),
+          regions: S.optional(__S(480, __c15, 0)),
+          relationship_statuses: S.optional(__S(544, __c17, 0)),
+          site_category: S.optional(__S(128, __c4, 0)),
+          subscriber_universe: S.optional(__S(356, __c11, 4)),
+          targeting_automation: S.optional(__S(357, __c11, 5)),
           targeting_optimization: S.optional(S.String),
-          targeting_relaxation_types: S.optional(__S(388, __c12, 4)),
-          threads_positions: S.optional(__S(160, __c5, 0)),
-          user_adclusters: S.optional(__S(512, __c16, 0)),
+          targeting_relaxation_types: S.optional(__S(358, __c11, 6)),
+          threads_positions: S.optional(__S(128, __c4, 0)),
+          user_adclusters: S.optional(__S(480, __c15, 0)),
           user_age_unknown: S.optional(S.Boolean),
-          user_device: S.optional(__S(160, __c5, 0)),
-          user_event: S.optional(__S(96, __c3, 0)),
-          user_os: S.optional(__S(160, __c5, 0)),
-          whatsapp_positions: S.optional(__S(160, __c5, 0)),
-          wireless_carrier: S.optional(__S(160, __c5, 0)),
-          work_employers: S.optional(__S(512, __c16, 0)),
-          work_positions: S.optional(__S(512, __c16, 0)),
-          zips: S.optional(__S(160, __c5, 0)),
+          user_device: S.optional(__S(128, __c4, 0)),
+          user_event: S.optional(__S(544, __c17, 0)),
+          user_os: S.optional(__S(128, __c4, 0)),
+          whatsapp_positions: S.optional(__S(128, __c4, 0)),
+          wireless_carrier: S.optional(__S(128, __c4, 0)),
+          work_employers: S.optional(__S(480, __c15, 0)),
+          work_positions: S.optional(__S(480, __c15, 0)),
+          zips: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "Targeting" });
-    case 6:
-      return S.Array(__S(312, __c9, 24));
-    case 7:
-      return S.Array(__S(96, __c3, 0));
     case 8:
+      return S.Array(__S(280, __c8, 24));
+    case 9:
+      return S.Array(__S(544, __c17, 0));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           is_all_trending: S.optional(S.Boolean),
           is_special_budget_alloc: S.optional(S.Boolean),
           program_id: S.optional(S.String),
-          trending_topics: S.optional(__S(160, __c5, 0)),
+          trending_topics: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "TrendingTopicsSpec" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
-          ad_set_goal: S.optional(__S(315, __c9, 27)),
-          adlabels: S.optional(__S(317, __c9, 29)),
-          adset_schedule: S.optional(__S(319, __c9, 31)),
+          ad_set_goal: S.optional(__S(285, __c8, 29)),
+          adlabels: S.optional(__S(287, __c8, 31)),
+          adset_schedule: S.optional(__S(289, __c9, 1)),
           anchor_event_attribution_window_days: S.optional(S.Number),
           asset_feed_id: S.optional(S.String),
           attribution_count_type: S.optional(S.String),
-          attribution_spec: S.optional(__S(298, __c9, 10)),
+          attribution_spec: S.optional(__S(266, __c8, 10)),
           automatic_manual_state: S.optional(S.String),
-          bid_adjustments: S.optional(__S(320, __c10, 0)),
+          bid_adjustments: S.optional(__S(290, __c9, 2)),
           bid_amount: S.optional(S.Number),
-          bid_constraints: S.optional(__S(321, __c10, 1)),
-          bid_info: S.optional(__S(312, __c9, 24)),
+          bid_constraints: S.optional(__S(291, __c9, 3)),
+          bid_info: S.optional(__S(280, __c8, 24)),
           bid_strategy: S.optional(S.String),
           billing_event: S.optional(S.String),
-          brand_safety_config: S.optional(__S(322, __c10, 2)),
+          brand_safety_config: S.optional(__S(292, __c9, 4)),
           budget_remaining: S.optional(S.String),
-          campaign: S.optional(__S(350, __c10, 30)),
+          campaign: S.optional(__S(320, __c10, 0)),
           campaign_active_time: S.optional(S.String),
           campaign_attribution: S.optional(S.String),
           campaign_id: S.optional(S.String),
           configured_status: S.optional(S.String),
           created_time: S.optional(S.String),
-          creative_diversity_label: S.optional(__S(160, __c5, 0)),
-          creative_diversity_score: S.optional(__S(160, __c5, 0)),
-          creative_sequence: S.optional(__S(160, __c5, 0)),
+          creative_diversity_label: S.optional(__S(128, __c4, 0)),
+          creative_diversity_score: S.optional(__S(128, __c4, 0)),
+          creative_sequence: S.optional(__S(128, __c4, 0)),
           creative_sequence_repetition_pattern: S.optional(S.String),
           daily_budget: S.optional(S.String),
           daily_min_spend_target: S.optional(S.String),
@@ -10277,7 +10307,7 @@ function __c12(j: number): any {
           effective_status: S.optional(S.String),
           end_time: S.optional(S.String),
           existing_customer_budget_percentage: S.optional(S.Number),
-          frequency_control_specs: S.optional(__S(340, __c10, 20)),
+          frequency_control_specs: S.optional(__S(310, __c9, 22)),
           full_funnel_exploration_mode: S.optional(S.String),
           id: S.optional(S.String),
           instagram_user_id: S.optional(S.String),
@@ -10288,14 +10318,14 @@ function __c12(j: number): any {
           is_incremental_attribution_enabled: S.optional(S.Boolean),
           is_organic_ad_joint_optimized: S.optional(S.Boolean),
           is_sequenced_conversion_creation: S.optional(S.Boolean),
-          issues_info: S.optional(__S(342, __c10, 22)),
-          learning_stage_info: S.optional(__S(351, __c10, 31)),
+          issues_info: S.optional(__S(312, __c9, 24)),
+          learning_stage_info: S.optional(__S(321, __c10, 1)),
           lifetime_budget: S.optional(S.String),
           lifetime_imps: S.optional(S.Number),
           lifetime_min_spend_target: S.optional(S.String),
           lifetime_spend_cap: S.optional(S.String),
-          live_video_ad_campaign_config: S.optional(__S(352, __c11, 0)),
-          low_creative_reach: S.optional(__S(160, __c5, 0)),
+          live_video_ad_campaign_config: S.optional(__S(322, __c10, 2)),
+          low_creative_reach: S.optional(__S(128, __c4, 0)),
           max_budget_spend_percentage: S.optional(S.String),
           min_budget_spend_percentage: S.optional(S.String),
           multi_event_conversion_attribution_window_seconds: S.optional(S.Number),
@@ -10303,58 +10333,54 @@ function __c12(j: number): any {
           name: S.optional(S.String),
           optimization_goal: S.optional(S.String),
           optimization_sub_event: S.optional(S.String),
-          pacing_type: S.optional(__S(160, __c5, 0)),
-          placement_soft_opt_out: S.optional(__S(353, __c11, 1)),
-          promoted_object: S.optional(__S(346, __c10, 26)),
-          recommendations: S.optional(__S(349, __c10, 29)),
+          pacing_type: S.optional(__S(128, __c4, 0)),
+          placement_soft_opt_out: S.optional(__S(323, __c10, 3)),
+          promoted_object: S.optional(__S(316, __c9, 28)),
+          recommendations: S.optional(__S(319, __c9, 31)),
           recurring_budget_semantics: S.optional(S.Boolean),
-          regional_regulated_categories: S.optional(__S(160, __c5, 0)),
-          regional_regulation_identities: S.optional(__S(354, __c11, 2)),
+          regional_regulated_categories: S.optional(__S(128, __c4, 0)),
+          regional_regulation_identities: S.optional(__S(324, __c10, 4)),
           relative_value: S.optional(S.String),
           review_feedback: S.optional(S.String),
           rf_prediction_id: S.optional(S.String),
-          source_adset: S.optional(__S(393, __c12, 9)),
+          source_adset: S.optional(__S(363, __c11, 11)),
           source_adset_id: S.optional(S.String),
-          special_ad_categories: S.optional(__S(160, __c5, 0)),
+          special_ad_categories: S.optional(__S(128, __c4, 0)),
           start_time: S.optional(S.String),
           status: S.optional(S.String),
-          targeting: S.optional(__S(389, __c12, 5)),
-          targeting_optimization_types: S.optional(__S(390, __c12, 6)),
-          time_based_ad_rotation_id_blocks: S.optional(__S(391, __c12, 7)),
-          time_based_ad_rotation_intervals: S.optional(__S(96, __c3, 0)),
-          trending_topics_spec: S.optional(__S(392, __c12, 8)),
+          targeting: S.optional(__S(359, __c11, 7)),
+          targeting_optimization_types: S.optional(__S(360, __c11, 8)),
+          time_based_ad_rotation_id_blocks: S.optional(__S(361, __c11, 9)),
+          time_based_ad_rotation_intervals: S.optional(__S(544, __c17, 0)),
+          trending_topics_spec: S.optional(__S(362, __c11, 10)),
           updated_time: S.optional(S.String),
           use_new_app_click: S.optional(S.Boolean),
           value_rule_set_id: S.optional(S.String),
           value_rules_applied: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AdSet" });
-    case 10:
-      return S.Record(S.String, S.String);
-    case 11:
-      return S.Array(__S(394, __c12, 10));
     case 12:
-      return S.Record(S.String, __S(395, __c12, 11));
+      return S.Record(S.String, __S(283, __c8, 27));
     case 13:
-      return S.Array(__S(396, __c12, 12));
+      return S.Array(__S(364, __c11, 12));
     case 14:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(399, __c12, 15)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(367, __c11, 15)));
     case 15:
       return S.suspend(() =>
         S.Struct({
           api_enum: S.optional(S.String),
-          fb_page_categories: S.optional(__S(398, __c12, 14)),
+          fb_page_categories: S.optional(__S(366, __c11, 14)),
           id: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PageCategory" });
     case 16:
-      return S.Array(__S(399, __c12, 15));
+      return S.Array(__S(367, __c11, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           city: S.optional(S.String),
-          city_page: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          city_page: S.optional(S.suspend(() => __S(404, __c12, 20))),
           country: S.optional(S.String),
           id: S.optional(S.String),
           postal_code: S.optional(S.String),
@@ -10376,7 +10402,7 @@ function __c12(j: number): any {
     case 19:
       return S.Record(S.String, S.Boolean);
     case 20:
-      return S.Array(__S(403, __c12, 19));
+      return S.Array(__S(371, __c11, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -10406,7 +10432,7 @@ function __c12(j: number): any {
           id: S.optional(S.String),
           is_test: S.optional(S.Boolean),
           original_release_date: S.optional(S.String),
-          owner: S.optional(S.suspend(() => __S(436, __c13, 20))),
+          owner: S.optional(S.suspend(() => __S(404, __c12, 20))),
           parental_warning_type: S.optional(S.String),
           subtitle: S.optional(S.String),
           title: S.optional(S.String),
@@ -10420,7 +10446,7 @@ function __c12(j: number): any {
           all_kg_featured_artists: S.optional(S.String),
           all_kg_main_artists: S.optional(S.String),
           artist_profile_picture_url: S.optional(S.String),
-          canonical_audio_asset: S.optional(__S(406, __c12, 22)),
+          canonical_audio_asset: S.optional(__S(374, __c11, 22)),
           id: S.optional(S.String),
           isrc: S.optional(S.String),
           publishing_rights_data: S.optional(__S(32, __c1, 0)),
@@ -10438,12 +10464,12 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "VideoCopyrightSegment" });
     case 25:
-      return S.Array(__S(408, __c12, 24));
+      return S.Array(__S(376, __c11, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          excluded_countries: S.optional(__S(160, __c5, 0)),
-          included_countries: S.optional(__S(160, __c5, 0)),
+          excluded_countries: S.optional(__S(128, __c4, 0)),
+          included_countries: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "VideoCopyrightGeoGate" });
     case 27:
@@ -10461,7 +10487,7 @@ function __c12(j: number): any {
           thumbnail_url: S.optional(S.String),
           title: S.optional(S.String),
           universal_content_id: S.optional(S.String),
-          writer_names: S.optional(__S(160, __c5, 0)),
+          writer_names: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "CopyrightReferenceContainer" });
     case 28:
@@ -10473,14 +10499,14 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "VideoCopyrightConditionGroup" });
     case 29:
-      return S.Array(__S(412, __c12, 28));
+      return S.Array(__S(380, __c11, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          condition_groups: S.optional(__S(413, __c12, 29)),
-          copyrights: S.optional(__S(160, __c5, 0)),
+          condition_groups: S.optional(__S(381, __c11, 29)),
+          copyrights: S.optional(__S(128, __c4, 0)),
           created_date: S.optional(S.String),
-          creator: S.optional(__S(336, __c10, 16)),
+          creator: S.optional(__S(306, __c9, 18)),
           id: S.optional(S.String),
           is_in_migration: S.optional(S.Boolean),
           name: S.optional(S.String),
@@ -10488,10 +10514,10 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "VideoCopyrightRule" });
     case 31:
-      return S.Array(__S(414, __c12, 30));
+      return S.Array(__S(382, __c11, 30));
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10499,21 +10525,21 @@ function __c13(j: number): any {
           content_category: S.optional(S.String),
           content_protect_protection_disabled_reason: S.optional(S.String),
           copyright_content_id: S.optional(S.String),
-          creator: S.optional(__S(336, __c10, 16)),
+          creator: S.optional(__S(306, __c9, 18)),
           disable_protection_by_content_protect_status: S.optional(S.Boolean),
-          excluded_ownership_segments: S.optional(__S(409, __c12, 25)),
+          excluded_ownership_segments: S.optional(__S(377, __c11, 25)),
           id: S.optional(S.String),
           in_conflict: S.optional(S.Boolean),
           monitoring_status: S.optional(S.String),
           monitoring_type: S.optional(S.String),
-          ownership_countries: S.optional(__S(410, __c12, 26)),
-          reference_file: S.optional(__S(411, __c12, 27)),
+          ownership_countries: S.optional(__S(378, __c11, 26)),
+          reference_file: S.optional(__S(379, __c11, 27)),
           reference_file_disabled: S.optional(S.Boolean),
           reference_file_disabled_by_ops: S.optional(S.Boolean),
           reference_owner_id: S.optional(S.String),
-          rule_ids: S.optional(__S(415, __c12, 31)),
-          tags: S.optional(__S(160, __c5, 0)),
-          whitelisted_ids: S.optional(__S(160, __c5, 0)),
+          rule_ids: S.optional(__S(383, __c11, 31)),
+          tags: S.optional(__S(128, __c4, 0)),
+          whitelisted_ids: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "VideoCopyright" });
     case 1:
@@ -10526,12 +10552,12 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ChildEvent" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          location: S.optional(__S(545, __c17, 1)),
+          location: S.optional(__S(513, __c16, 1)),
           name: S.optional(S.String),
           overall_rating: S.optional(S.Number),
         }),
@@ -10542,7 +10568,7 @@ function __c13(j: number): any {
           id: S.optional(S.String),
           questions: S.optional(S.String),
           target_type: S.optional(S.String),
-          ticket_tier_ids: S.optional(__S(160, __c5, 0)),
+          ticket_tier_ids: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "EventRegistrationSetting" });
     case 5:
@@ -10558,13 +10584,13 @@ function __c13(j: number): any {
           attending_count: S.optional(S.Number),
           can_guests_invite: S.optional(S.Boolean),
           category: S.optional(S.String),
-          cover: S.optional(__S(544, __c17, 0)),
+          cover: S.optional(__S(512, __c16, 0)),
           created_time: S.optional(S.String),
           declined_count: S.optional(S.Number),
           description: S.optional(S.String),
           discount_code_enabled: S.optional(S.Boolean),
           end_time: S.optional(S.String),
-          event_times: S.optional(__S(418, __c13, 2)),
+          event_times: S.optional(__S(386, __c12, 2)),
           guest_list_enabled: S.optional(S.Boolean),
           id: S.optional(S.String),
           interested_count: S.optional(S.Number),
@@ -10578,12 +10604,12 @@ function __c13(j: number): any {
           online_event_format: S.optional(S.String),
           online_event_third_party_url: S.optional(S.String),
           owner: S.optional(__S(32, __c1, 0)),
-          parent_group: S.optional(__S(546, __c17, 2)),
-          place: S.optional(__S(419, __c13, 3)),
-          registration_setting: S.optional(__S(420, __c13, 4)),
+          parent_group: S.optional(__S(514, __c16, 2)),
+          place: S.optional(__S(387, __c12, 3)),
+          registration_setting: S.optional(__S(388, __c12, 4)),
           scheduled_publish_time: S.optional(S.String),
           start_time: S.optional(S.String),
-          ticket_setting: S.optional(__S(421, __c13, 5)),
+          ticket_setting: S.optional(__S(389, __c12, 5)),
           ticket_uri: S.optional(S.String),
           ticket_uri_start_sales_time: S.optional(S.String),
           ticketing_privacy_uri: S.optional(S.String),
@@ -10601,15 +10627,15 @@ function __c13(j: number): any {
           id: S.optional(S.String),
           in_conflict: S.optional(S.Boolean),
           isrc: S.optional(S.String),
-          match_rule: S.optional(__S(414, __c12, 30)),
-          ownership_countries: S.optional(__S(160, __c5, 0)),
+          match_rule: S.optional(__S(382, __c11, 30)),
+          ownership_countries: S.optional(__S(128, __c4, 0)),
           reference_file_status: S.optional(S.String),
           ridge_monitoring_status: S.optional(S.String),
-          tags: S.optional(__S(160, __c5, 0)),
+          tags: S.optional(__S(128, __c4, 0)),
           update_time: S.optional(S.String),
-          video_asset: S.optional(__S(411, __c12, 27)),
+          video_asset: S.optional(__S(379, __c11, 27)),
           whitelisted_fb_users: S.optional(__S(64, __c2, 0)),
-          whitelisted_ig_users: S.optional(__S(160, __c5, 0)),
+          whitelisted_ig_users: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "MusicVideoCopyright" });
     case 8:
@@ -10626,7 +10652,7 @@ function __c13(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(258, __c8, 2)),
+          errors: S.optional(__S(226, __c7, 2)),
           publish_status: S.optional(S.String),
           publish_time: S.optional(S.String),
           status: S.optional(S.String),
@@ -10635,34 +10661,34 @@ function __c13(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          copyright_check_status: S.optional(__S(256, __c8, 0)),
-          processing_phase: S.optional(__S(259, __c8, 3)),
+          copyright_check_status: S.optional(__S(224, __c7, 0)),
+          processing_phase: S.optional(__S(227, __c7, 3)),
           processing_progress: S.optional(S.Number),
-          publishing_phase: S.optional(__S(425, __c13, 9)),
-          uploading_phase: S.optional(__S(260, __c8, 4)),
+          publishing_phase: S.optional(__S(393, __c12, 9)),
+          uploading_phase: S.optional(__S(228, __c7, 4)),
           video_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoStatus" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          ad_breaks: S.optional(__S(96, __c3, 0)),
-          admin_creator: S.optional(__S(336, __c10, 16)),
-          audio_isrc: S.optional(__S(407, __c12, 23)),
+          ad_breaks: S.optional(__S(544, __c17, 0)),
+          admin_creator: S.optional(__S(306, __c9, 18)),
+          audio_isrc: S.optional(__S(375, __c11, 23)),
           backdated_time: S.optional(S.String),
           backdated_time_granularity: S.optional(S.String),
           boost_eligibility_info: S.optional(__S(32, __c1, 0)),
           content_category: S.optional(S.String),
-          content_tags: S.optional(__S(160, __c5, 0)),
-          copyright: S.optional(__S(416, __c13, 0)),
+          content_tags: S.optional(__S(128, __c4, 0)),
+          copyright: S.optional(__S(384, __c12, 0)),
           copyright_check_information: S.optional(__S(32, __c1, 0)),
           copyright_monitoring_status: S.optional(S.String),
           created_time: S.optional(S.String),
-          custom_labels: S.optional(__S(160, __c5, 0)),
+          custom_labels: S.optional(__S(128, __c4, 0)),
           description: S.optional(S.String),
           embed_html: S.optional(__S(32, __c1, 0)),
           embeddable: S.optional(S.Boolean),
-          event: S.optional(__S(422, __c13, 6)),
+          event: S.optional(__S(390, __c12, 6)),
           expiration: S.optional(__S(32, __c1, 0)),
           format: S.optional(__S(64, __c2, 0)),
           from: S.optional(__S(32, __c1, 0)),
@@ -10676,21 +10702,21 @@ function __c13(j: number): any {
           length: S.optional(S.Number),
           live_audience_count: S.optional(S.Number),
           live_status: S.optional(S.String),
-          music_video_copyright: S.optional(__S(423, __c13, 7)),
+          music_video_copyright: S.optional(__S(391, __c12, 7)),
           permalink_url: S.optional(S.String),
           picture: S.optional(S.String),
-          place: S.optional(__S(419, __c13, 3)),
+          place: S.optional(__S(387, __c12, 3)),
           post_id: S.optional(S.String),
           post_views: S.optional(S.Number),
           premiere_living_room_status: S.optional(S.String),
-          privacy: S.optional(__S(424, __c13, 8)),
+          privacy: S.optional(__S(392, __c12, 8)),
           published: S.optional(S.Boolean),
           replace_audio_status: S.optional(S.String),
           scheduled_publish_time: S.optional(S.String),
           selected_audio_spec: S.optional(__S(32, __c1, 0)),
           source: S.optional(S.String),
           spherical: S.optional(S.Boolean),
-          status: S.optional(__S(426, __c13, 10)),
+          status: S.optional(__S(394, __c12, 10)),
           title: S.optional(S.String),
           universal_video_id: S.optional(S.String),
           updated_time: S.optional(S.String),
@@ -10786,16 +10812,16 @@ function __c13(j: number): any {
         S.Struct({
           about: S.optional(S.String),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          ad_campaign: S.optional(__S(393, __c12, 9)),
+          ad_campaign: S.optional(__S(363, __c11, 11)),
           affiliation: S.optional(S.String),
           app_id: S.optional(S.String),
           artists_we_like: S.optional(S.String),
           attire: S.optional(S.String),
-          available_promo_offer_ids: S.optional(__S(397, __c12, 13)),
+          available_promo_offer_ids: S.optional(__S(365, __c11, 13)),
           awards: S.optional(S.String),
           band_interests: S.optional(S.String),
           band_members: S.optional(S.String),
-          best_page: S.optional(__S(436, __c13, 20)),
+          best_page: S.optional(__S(404, __c12, 20)),
           bio: S.optional(S.String),
           birthday: S.optional(S.String),
           booking_agent: S.optional(S.String),
@@ -10805,33 +10831,33 @@ function __c13(j: number): any {
           can_checkin: S.optional(S.Boolean),
           can_post: S.optional(S.Boolean),
           category: S.optional(S.String),
-          category_list: S.optional(__S(400, __c12, 16)),
+          category_list: S.optional(__S(368, __c11, 16)),
           checkins: S.optional(S.Number),
           company_overview: S.optional(S.String),
-          connected_instagram_account: S.optional(S.suspend(() => __S(450, __c14, 2))),
-          connected_page_backed_instagram_account: S.optional(S.suspend(() => __S(450, __c14, 2))),
-          contact_address: S.optional(__S(401, __c12, 17)),
-          copyright_attribution_insights: S.optional(__S(402, __c12, 18)),
-          copyright_whitelisted_ig_partners: S.optional(__S(160, __c5, 0)),
+          connected_instagram_account: S.optional(S.suspend(() => __S(418, __c13, 2))),
+          connected_page_backed_instagram_account: S.optional(S.suspend(() => __S(418, __c13, 2))),
+          contact_address: S.optional(__S(369, __c11, 17)),
+          copyright_attribution_insights: S.optional(__S(370, __c11, 18)),
+          copyright_whitelisted_ig_partners: S.optional(__S(128, __c4, 0)),
           country_page_likes: S.optional(S.Number),
-          cover: S.optional(__S(544, __c17, 0)),
+          cover: S.optional(__S(512, __c16, 0)),
           culinary_team: S.optional(S.String),
           current_location: S.optional(S.String),
-          delivery_and_pickup_option_info: S.optional(__S(160, __c5, 0)),
+          delivery_and_pickup_option_info: S.optional(__S(128, __c4, 0)),
           description: S.optional(S.String),
           description_html: S.optional(S.String),
-          differently_open_offerings: S.optional(__S(404, __c12, 20)),
+          differently_open_offerings: S.optional(__S(372, __c11, 20)),
           directed_by: S.optional(S.String),
           display_subtext: S.optional(S.String),
           displayed_message_response_time: S.optional(S.String),
           does_viewer_have_page_permission_link_ig: S.optional(S.Boolean),
-          emails: S.optional(__S(160, __c5, 0)),
-          engagement: S.optional(__S(405, __c12, 21)),
+          emails: S.optional(__S(128, __c4, 0)),
+          engagement: S.optional(__S(373, __c11, 21)),
           fan_count: S.optional(S.Number),
-          featured_video: S.optional(__S(427, __c13, 11)),
+          featured_video: S.optional(__S(395, __c12, 11)),
           features: S.optional(S.String),
           followers_count: S.optional(S.Number),
-          food_styles: S.optional(__S(160, __c5, 0)),
+          food_styles: S.optional(__S(128, __c4, 0)),
           founded: S.optional(S.String),
           general_info: S.optional(S.String),
           general_manager: S.optional(S.String),
@@ -10839,16 +10865,16 @@ function __c13(j: number): any {
           global_brand_page_name: S.optional(S.String),
           global_brand_root_id: S.optional(S.String),
           has_added_app: S.optional(S.Boolean),
-          has_lead_access: S.optional(__S(428, __c13, 12)),
+          has_lead_access: S.optional(__S(396, __c12, 12)),
           has_transitioned_to_new_page_experience: S.optional(S.Boolean),
           has_whatsapp_business_number: S.optional(S.Boolean),
           has_whatsapp_number: S.optional(S.Boolean),
           hometown: S.optional(S.String),
-          hours: S.optional(__S(394, __c12, 10)),
+          hours: S.optional(__S(282, __c8, 26)),
           id: S.optional(S.String),
           impressum: S.optional(S.String),
           influences: S.optional(S.String),
-          instagram_business_account: S.optional(S.suspend(() => __S(450, __c14, 2))),
+          instagram_business_account: S.optional(S.suspend(() => __S(418, __c13, 2))),
           is_always_open: S.optional(S.Boolean),
           is_calling_eligible: S.optional(S.Boolean),
           is_chain: S.optional(S.Boolean),
@@ -10866,17 +10892,17 @@ function __c13(j: number): any {
           keywords: S.optional(__S(32, __c1, 0)),
           leadgen_tos_acceptance_time: S.optional(S.String),
           leadgen_tos_accepted: S.optional(S.Boolean),
-          leadgen_tos_accepting_user: S.optional(__S(336, __c10, 16)),
+          leadgen_tos_accepting_user: S.optional(__S(306, __c9, 18)),
           link: S.optional(S.String),
-          location: S.optional(__S(545, __c17, 1)),
+          location: S.optional(__S(513, __c16, 1)),
           members: S.optional(S.String),
           merchant_id: S.optional(S.String),
           merchant_review_status: S.optional(S.String),
-          messaging_feature_status: S.optional(__S(429, __c13, 13)),
-          messenger_ads_default_icebreakers: S.optional(__S(160, __c5, 0)),
-          messenger_ads_default_quick_replies: S.optional(__S(160, __c5, 0)),
+          messaging_feature_status: S.optional(__S(397, __c12, 13)),
+          messenger_ads_default_icebreakers: S.optional(__S(128, __c4, 0)),
+          messenger_ads_default_quick_replies: S.optional(__S(128, __c4, 0)),
           messenger_ads_quick_replies_type: S.optional(S.String),
-          mini_shop_storefront: S.optional(__S(294, __c9, 6)),
+          mini_shop_storefront: S.optional(__S(262, __c8, 6)),
           mission: S.optional(S.String),
           mpg: S.optional(S.String),
           name: S.optional(S.String),
@@ -10885,23 +10911,23 @@ function __c13(j: number): any {
           new_like_count: S.optional(S.Number),
           offer_eligible: S.optional(S.Boolean),
           overall_star_rating: S.optional(S.Number),
-          owner_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          owner_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           page_backed_threads_account_id: S.optional(S.String),
           page_token: S.optional(S.String),
-          parent_page: S.optional(__S(436, __c13, 20)),
-          parking: S.optional(__S(430, __c13, 14)),
-          payment_options: S.optional(__S(431, __c13, 15)),
+          parent_page: S.optional(__S(404, __c12, 20)),
+          parking: S.optional(__S(398, __c12, 14)),
+          payment_options: S.optional(__S(399, __c12, 15)),
           personal_info: S.optional(S.String),
           personal_interests: S.optional(S.String),
           pharma_safety_info: S.optional(S.String),
           phone: S.optional(S.String),
-          pickup_options: S.optional(__S(160, __c5, 0)),
+          pickup_options: S.optional(__S(128, __c4, 0)),
           place_type: S.optional(S.String),
           plot_outline: S.optional(S.String),
-          preferred_audience: S.optional(__S(389, __c12, 5)),
+          preferred_audience: S.optional(__S(359, __c11, 7)),
           press_contact: S.optional(S.String),
           price_range: S.optional(S.String),
-          priority_hours: S.optional(__S(395, __c12, 11)),
+          priority_hours: S.optional(__S(283, __c8, 27)),
           privacy_info_url: S.optional(S.String),
           produced_by: S.optional(S.String),
           products: S.optional(S.String),
@@ -10912,14 +10938,14 @@ function __c13(j: number): any {
           recipient: S.optional(S.String),
           record_label: S.optional(S.String),
           release_date: S.optional(S.String),
-          restaurant_services: S.optional(__S(432, __c13, 16)),
-          restaurant_specialties: S.optional(__S(433, __c13, 17)),
+          restaurant_services: S.optional(__S(400, __c12, 16)),
+          restaurant_specialties: S.optional(__S(401, __c12, 17)),
           schedule: S.optional(S.String),
           screenplay_by: S.optional(S.String),
           season: S.optional(S.String),
           single_line_address: S.optional(S.String),
           starring: S.optional(S.String),
-          start_info: S.optional(__S(434, __c13, 18)),
+          start_info: S.optional(__S(402, __c12, 18)),
           store_code: S.optional(S.String),
           store_location_descriptor: S.optional(S.String),
           store_number: S.optional(S.Number),
@@ -10933,7 +10959,7 @@ function __c13(j: number): any {
           user_access_expire_time: S.optional(S.String),
           username: S.optional(S.String),
           verification_status: S.optional(S.String),
-          voip_info: S.optional(__S(435, __c13, 19)),
+          voip_info: S.optional(__S(403, __c12, 19)),
           website: S.optional(S.String),
           were_here_count: S.optional(S.Number),
           whatsapp_number: S.optional(S.String),
@@ -10944,7 +10970,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          page: S.optional(__S(436, __c13, 20)),
+          page: S.optional(__S(404, __c12, 20)),
         }),
       ).annotate({ identifier: "StoreCatalogSettings" });
     case 22:
@@ -10956,31 +10982,31 @@ function __c13(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          carousel_ad: S.optional(__S(438, __c13, 22)),
-          single_ad: S.optional(__S(438, __c13, 22)),
+          carousel_ad: S.optional(__S(406, __c12, 22)),
+          single_ad: S.optional(__S(406, __c12, 22)),
         }),
       ).annotate({ identifier: "ProductCatalogImageSettings" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          ad_account_to_collaborative_ads_share_settings: S.optional(__S(314, __c9, 26)),
-          agency_collaborative_ads_share_settings: S.optional(__S(314, __c9, 26)),
-          business: S.optional(S.suspend(() => __S(449, __c14, 1))),
-          catalog_store: S.optional(__S(437, __c13, 21)),
-          commerce_merchant_settings: S.optional(__S(293, __c9, 5)),
-          creator_user: S.optional(__S(336, __c10, 16)),
-          da_display_settings: S.optional(__S(439, __c13, 23)),
+          ad_account_to_collaborative_ads_share_settings: S.optional(__S(284, __c8, 28)),
+          agency_collaborative_ads_share_settings: S.optional(__S(284, __c8, 28)),
+          business: S.optional(S.suspend(() => __S(417, __c13, 1))),
+          catalog_store: S.optional(__S(405, __c12, 21)),
+          commerce_merchant_settings: S.optional(__S(261, __c8, 5)),
+          creator_user: S.optional(__S(306, __c9, 18)),
+          da_display_settings: S.optional(__S(407, __c12, 23)),
           default_image_url: S.optional(S.String),
-          fallback_image_url: S.optional(__S(160, __c5, 0)),
+          fallback_image_url: S.optional(__S(128, __c4, 0)),
           feed_count: S.optional(S.Number),
           id: S.optional(S.String),
           is_catalog_segment: S.optional(S.Boolean),
           is_local_catalog: S.optional(S.Boolean),
           name: S.optional(S.String),
-          owner_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          owner_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           product_count: S.optional(S.Number),
           show_assign_permissions: S.optional(S.Boolean),
-          store_catalog_settings: S.optional(__S(437, __c13, 21)),
+          store_catalog_settings: S.optional(__S(405, __c12, 21)),
           user_access_expire_time: S.optional(S.String),
           vertical: S.optional(S.String),
         }),
@@ -10997,38 +11023,38 @@ function __c13(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          allocated_amount: S.optional(__S(441, __c13, 25)),
-          balance: S.optional(__S(441, __c13, 25)),
-          credit_available: S.optional(__S(441, __c13, 25)),
+          allocated_amount: S.optional(__S(409, __c12, 25)),
+          balance: S.optional(__S(409, __c12, 25)),
+          credit_available: S.optional(__S(409, __c12, 25)),
           credit_type: S.optional(S.String),
           id: S.optional(S.String),
           is_access_revoked: S.optional(S.Boolean),
           is_automated_experience: S.optional(S.Boolean),
           legal_entity_name: S.optional(S.String),
-          liable_address: S.optional(__S(304, __c9, 16)),
+          liable_address: S.optional(__S(272, __c8, 16)),
           liable_biz_name: S.optional(S.String),
-          max_balance: S.optional(__S(441, __c13, 25)),
-          online_max_balance: S.optional(__S(441, __c13, 25)),
-          owner_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
+          max_balance: S.optional(__S(409, __c12, 25)),
+          online_max_balance: S.optional(__S(409, __c12, 25)),
+          owner_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
           owner_business_name: S.optional(S.String),
           partition_from: S.optional(S.String),
-          receiving_credit_allocation_config: S.optional(S.suspend(() => __S(443, __c13, 27))),
-          send_bill_to_address: S.optional(__S(304, __c9, 16)),
+          receiving_credit_allocation_config: S.optional(S.suspend(() => __S(411, __c12, 27))),
+          send_bill_to_address: S.optional(__S(272, __c8, 16)),
           send_bill_to_biz_name: S.optional(S.String),
-          sold_to_address: S.optional(__S(304, __c9, 16)),
+          sold_to_address: S.optional(__S(272, __c8, 16)),
         }),
       ).annotate({ identifier: "ExtendedCredit" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          currency_amount: S.optional(__S(441, __c13, 25)),
+          currency_amount: S.optional(__S(409, __c12, 25)),
           id: S.optional(S.String),
           liability_type: S.optional(S.String),
-          owning_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
-          owning_credential: S.optional(__S(442, __c13, 26)),
+          owning_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
+          owning_credential: S.optional(__S(410, __c12, 26)),
           partition_type: S.optional(S.String),
-          receiving_business: S.optional(S.suspend(() => __S(449, __c14, 1))),
-          receiving_credential: S.optional(__S(442, __c13, 26)),
+          receiving_business: S.optional(S.suspend(() => __S(417, __c13, 1))),
+          receiving_credential: S.optional(__S(410, __c12, 26)),
           request_status: S.optional(S.String),
           send_bill_to: S.optional(S.String),
         }),
@@ -11037,17 +11063,17 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          max_balance: S.optional(__S(441, __c13, 25)),
-          receiving_credit_allocation_config: S.optional(__S(443, __c13, 27)),
+          max_balance: S.optional(__S(409, __c12, 25)),
+          receiving_credit_allocation_config: S.optional(__S(411, __c12, 27)),
         }),
       ).annotate({ identifier: "ManagedPartnerExtendedCredit" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          ad_account: S.optional(__S(313, __c9, 25)),
-          catalog_segment: S.optional(__S(440, __c13, 24)),
-          extended_credit: S.optional(__S(444, __c13, 28)),
-          page: S.optional(__S(436, __c13, 20)),
+          ad_account: S.optional(__S(281, __c8, 25)),
+          catalog_segment: S.optional(__S(408, __c12, 24)),
+          extended_credit: S.optional(__S(412, __c12, 28)),
+          page: S.optional(__S(404, __c12, 20)),
           seller_business_info: S.optional(__S(32, __c1, 0)),
           seller_business_status: S.optional(S.String),
           template: S.optional(__S(64, __c2, 0)),
@@ -11071,7 +11097,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "BusinessPartnerPremiumOptions" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11084,19 +11110,19 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           block_offline_analytics: S.optional(S.Boolean),
-          collaborative_ads_managed_partner_business_info: S.optional(__S(445, __c13, 29)),
-          collaborative_ads_managed_partner_eligibility: S.optional(__S(446, __c13, 30)),
-          collaborative_ads_partner_premium_options: S.optional(__S(447, __c13, 31)),
+          collaborative_ads_managed_partner_business_info: S.optional(__S(413, __c12, 29)),
+          collaborative_ads_managed_partner_eligibility: S.optional(__S(414, __c12, 30)),
+          collaborative_ads_partner_premium_options: S.optional(__S(415, __c12, 31)),
           created_by: S.optional(__S(32, __c1, 0)),
           created_time: S.optional(S.String),
           extended_updated_time: S.optional(S.String),
           id: S.optional(S.String),
           is_hidden: S.optional(S.Boolean),
           link: S.optional(S.String),
-          marketing_messages_onboarding_status: S.optional(__S(448, __c14, 0)),
+          marketing_messages_onboarding_status: S.optional(__S(416, __c13, 0)),
           name: S.optional(S.String),
           payment_account_id: S.optional(S.String),
-          primary_page: S.optional(__S(436, __c13, 20)),
+          primary_page: S.optional(__S(404, __c12, 20)),
           profile_picture_uri: S.optional(S.String),
           timezone_id: S.optional(S.Number),
           two_factor_type: S.optional(S.String),
@@ -11113,8 +11139,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           biography: S.optional(S.String),
-          business_discovery: S.optional(__S(450, __c14, 2)),
-          collaborative_media_search: S.optional(__S(480, __c15, 0)),
+          business_discovery: S.optional(__S(418, __c13, 2)),
+          collaborative_media_search: S.optional(__S(448, __c14, 0)),
           followers_count: S.optional(S.Number),
           follows_count: S.optional(S.Number),
           has_profile_pic: S.optional(S.Boolean),
@@ -11123,11 +11149,11 @@ function __c14(j: number): any {
           is_published: S.optional(S.Boolean),
           legacy_instagram_user_id: S.optional(S.String),
           media_count: S.optional(S.Number),
-          mentioned_comment: S.optional(S.suspend(() => __S(452, __c14, 4))),
-          mentioned_media: S.optional(S.suspend(() => __S(451, __c14, 3))),
-          mini_shop_storefront: S.optional(__S(294, __c9, 6)),
+          mentioned_comment: S.optional(S.suspend(() => __S(420, __c13, 4))),
+          mentioned_media: S.optional(S.suspend(() => __S(419, __c13, 3))),
+          mini_shop_storefront: S.optional(__S(262, __c8, 6)),
           name: S.optional(S.String),
-          owner_business: S.optional(__S(449, __c14, 1)),
+          owner_business: S.optional(__S(417, __c13, 1)),
           profile_picture_url: S.optional(S.String),
           shopping_product_tag_eligibility: S.optional(S.Boolean),
           shopping_review_status: S.optional(S.String),
@@ -11140,10 +11166,10 @@ function __c14(j: number): any {
         S.Struct({
           alt_text: S.optional(S.String),
           audio_id: S.optional(S.String),
-          boost_eligibility_info: S.optional(__S(224, __c7, 0)),
+          boost_eligibility_info: S.optional(__S(192, __c6, 0)),
           caption: S.optional(S.String),
           comments_count: S.optional(S.Number),
-          copyright_check_information: S.optional(__S(289, __c9, 1)),
+          copyright_check_information: S.optional(__S(257, __c8, 1)),
           current_live_viewer_count: S.optional(S.Number),
           has_poll: S.optional(S.Boolean),
           has_slider: S.optional(S.Boolean),
@@ -11162,13 +11188,13 @@ function __c14(j: number): any {
           is_shared_to_feed: S.optional(S.Boolean),
           legacy_instagram_media_id: S.optional(S.String),
           like_count: S.optional(S.Number),
-          live_reactions: S.optional(__S(290, __c9, 2)),
+          live_reactions: S.optional(__S(258, __c8, 2)),
           live_status: S.optional(S.String),
           media_audio_type: S.optional(S.String),
           media_product_type: S.optional(S.String),
           media_type: S.optional(S.String),
           media_url: S.optional(S.String),
-          owner: S.optional(__S(450, __c14, 2)),
+          owner: S.optional(__S(418, __c13, 2)),
           permalink: S.optional(S.String),
           reposts_count: S.optional(S.Number),
           saved_count: S.optional(S.Number),
@@ -11187,22 +11213,22 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(__S(288, __c9, 0)),
+          from: S.optional(__S(256, __c8, 0)),
           hidden: S.optional(S.Boolean),
           id: S.optional(S.String),
           legacy_instagram_comment_id: S.optional(S.String),
           like_count: S.optional(S.Number),
-          media: S.optional(__S(451, __c14, 3)),
+          media: S.optional(__S(419, __c13, 3)),
           parent_id: S.optional(S.String),
           text: S.optional(S.String),
           timestamp: S.optional(S.String),
-          user: S.optional(__S(450, __c14, 2)),
+          user: S.optional(__S(418, __c13, 2)),
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "IGComment" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11228,13 +11254,13 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ShadowIGUserCollaborativeMedia" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(96, __c3, 0));
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11268,7 +11294,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           archived: S.optional(S.Boolean),
-          cover: S.optional(__S(544, __c17, 0)),
+          cover: S.optional(__S(512, __c16, 0)),
           created_time: S.optional(S.String),
           description: S.optional(S.String),
           email: S.optional(S.String),
@@ -11280,14 +11306,20 @@ function __c17(j: number): any {
           member_request_count: S.optional(S.Number),
           name: S.optional(S.String),
           parent: S.optional(__S(32, __c1, 0)),
-          permissions: S.optional(__S(160, __c5, 0)),
+          permissions: S.optional(__S(128, __c4, 0)),
           privacy: S.optional(S.String),
           purpose: S.optional(S.String),
           subdomain: S.optional(S.String),
           updated_time: S.optional(S.String),
-          venue: S.optional(__S(545, __c17, 1)),
+          venue: S.optional(__S(513, __c16, 1)),
         }),
       ).annotate({ identifier: "Group" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
   }
 }
 function __c18(j: number): any {
@@ -11349,7 +11381,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11369,7 +11401,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11383,7 +11415,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11406,7 +11438,7 @@ function __c25(j: number): any {
           media_type: S.optional(S.String.pipe(T.Query())),
           posted_after: S.optional(S.String.pipe(T.Query())),
           posted_before: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11422,7 +11454,7 @@ function __c26(j: number): any {
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
           app_id: S.optional(S.String.pipe(T.Query())),
           flow_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11437,8 +11469,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compatible_platforms: S.optional(__S(160, __c5, 0)),
-          eligible_platforms: S.optional(__S(160, __c5, 0)),
+          compatible_platforms: S.optional(__S(128, __c4, 0)),
+          eligible_platforms: S.optional(__S(128, __c4, 0)),
           id: S.optional(S.String),
           is_ig_only_flow: S.optional(S.Boolean),
           is_used_in_ad: S.optional(S.Boolean),
@@ -11466,14 +11498,14 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          metric: __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({})),
+          breakdown: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({})),
           metric_type: S.optional(S.String.pipe(T.Query())),
           period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11487,7 +11519,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11505,7 +11537,7 @@ function __c29(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11521,7 +11553,7 @@ function __c30(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11535,7 +11567,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11570,7 +11602,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11582,7 +11614,8 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           creation_timestamp: S.optional(S.Number),
-          custom_audience_ids: S.optional(__S(160, __c5, 0)),
+          custom_audience_ids: S.optional(__S(128, __c4, 0)),
+          is_previously_messaged: S.optional(S.Boolean),
           next_eligible_time: S.optional(S.Number),
           next_eligible_time_for_paid_messaging: S.optional(S.Number),
           notification_messages_frequency: S.optional(S.String),
@@ -11614,7 +11647,7 @@ function __c34(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11638,7 +11671,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11654,7 +11687,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11678,7 +11711,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11692,7 +11725,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11702,7 +11735,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_id: S.optional(S.String),
-          subscribed_fields: S.optional(__S(160, __c5, 0)),
+          subscribed_fields: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "IGUserSubscribedAppsData" });
     case 2:
@@ -11726,7 +11759,7 @@ function __c39(j: number): any {
           media_type: S.optional(S.String.pipe(T.Query())),
           posted_after: S.optional(S.String.pipe(T.Query())),
           posted_before: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11741,7 +11774,7 @@ function __c40(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           recipient: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11771,7 +11804,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11801,7 +11834,7 @@ function __c43(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           app_id: S.optional(S.String.pipe(T.Query())),
           flow_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11837,7 +11870,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instagram_business_asset_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11854,7 +11887,7 @@ function __c46(j: number): any {
         S.Struct({
           instagram_business_asset_id: S.String.pipe(T.Label()),
           business: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11869,7 +11902,7 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          business: S.optional(__S(449, __c14, 1)),
+          business: S.optional(__S(417, __c13, 1)),
           id: S.optional(S.String),
           name: S.optional(S.String),
           user_type: S.optional(S.String),
@@ -11893,7 +11926,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instagram_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11908,7 +11941,7 @@ function __c48(j: number): any {
         S.Struct({
           shadow_ig_hashtag_id: S.String.pipe(T.Label()),
           user_id: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11923,7 +11956,7 @@ function __c49(j: number): any {
         S.Struct({
           shadow_ig_hashtag_id: S.String.pipe(T.Label()),
           user_id: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -11973,7 +12006,7 @@ function __c53(j: number): any {
         S.Struct({
           ig_upcoming_event_id: S.String.pipe(T.Label()),
           end_time: S.optional(S.String),
-          notification_subtypes: S.optional(__S(192, __c6, 0)),
+          notification_subtypes: S.optional(__S(160, __c5, 0)),
           notification_target_time: S.optional(S.String),
           start_time: S.String,
           title: S.String,
@@ -11991,8 +12024,8 @@ function __c54(j: number): any {
           audio_configuration: S.optional(S.String),
           audio_name: S.optional(S.String),
           caption: S.optional(S.String),
-          children: S.optional(__S(160, __c5, 0)),
-          collaborators: S.optional(__S(160, __c5, 0)),
+          children: S.optional(__S(128, __c4, 0)),
+          collaborators: S.optional(__S(128, __c4, 0)),
           cover_url: S.optional(S.String),
           image_url: S.optional(S.String),
           is_ai_generated: S.optional(S.Boolean),
@@ -12148,7 +12181,7 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          subscribed_fields: __S(192, __c6, 0),
+          subscribed_fields: __S(160, __c5, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12165,7 +12198,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          eligible_platforms: S.optional(__S(192, __c6, 0)),
+          eligible_platforms: S.optional(__S(160, __c5, 0)),
           flow_id: S.optional(S.String),
           name: S.optional(S.String),
           welcome_message_flow: S.optional(__S(64, __c2, 0)),
@@ -12211,10 +12244,10 @@ function __c67(j: number): any {
           alt_text: S.optional(S.String),
           audio_configuration: S.optional(S.String),
           audio_name: S.optional(S.String),
-          branded_content_sponsor_ids: S.optional(__S(96, __c3, 0)),
+          branded_content_sponsor_ids: S.optional(__S(544, __c17, 0)),
           caption: S.optional(S.String),
-          children: S.optional(__S(160, __c5, 0)),
-          collaborators: S.optional(__S(160, __c5, 0)),
+          children: S.optional(__S(128, __c4, 0)),
+          collaborators: S.optional(__S(128, __c4, 0)),
           cover_url: S.optional(S.String),
           cross_post_to_threads: S.optional(S.Boolean),
           image_url: S.optional(S.String),
@@ -12343,7 +12376,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          actions: __S(192, __c6, 0),
+          actions: __S(160, __c5, 0),
           user_ids: __S(64, __c2, 0),
         }).pipe(T.Http({ method: "POST", uri: "/{ig_user_id}/moderate_conversations", code: 200 })),
       ).annotate({ identifier: "CreateIGUserModerateConversationsRequest" });
@@ -12382,7 +12415,7 @@ function __c79(j: number): any {
           eligible_for_appeal: S.optional(S.Boolean),
           product_appeal_status: S.optional(S.String),
           product_id: S.optional(S.Number),
-          rejection_reasons: S.optional(__S(160, __c5, 0)),
+          rejection_reasons: S.optional(__S(128, __c4, 0)),
           review_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "IGShoppingProductAppeal" });
@@ -12417,7 +12450,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          subscribed_fields: __S(192, __c6, 0),
+          subscribed_fields: __S(160, __c5, 0),
         }).pipe(T.Http({ method: "POST", uri: "/{ig_user_id}/subscribed_apps", code: 200 })),
       ).annotate({ identifier: "CreateIGUserSubscribedAppsRequest" });
   }
@@ -12441,7 +12474,7 @@ function __c84(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           end_time: S.optional(S.String),
-          notification_subtypes: S.optional(__S(192, __c6, 0)),
+          notification_subtypes: S.optional(__S(160, __c5, 0)),
           start_time: S.String,
           title: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/{ig_user_id}/upcoming_events", code: 200 })),
@@ -12454,7 +12487,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          eligible_platforms: S.optional(__S(192, __c6, 0)),
+          eligible_platforms: S.optional(__S(160, __c5, 0)),
           flow_id: S.optional(S.String),
           name: S.optional(S.String),
           welcome_message_flow: S.optional(__S(64, __c2, 0)),
@@ -12467,8 +12500,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compatible_platforms: S.optional(__S(160, __c5, 0)),
-          eligible_platforms: S.optional(__S(160, __c5, 0)),
+          compatible_platforms: S.optional(__S(128, __c4, 0)),
+          eligible_platforms: S.optional(__S(128, __c4, 0)),
           id: S.optional(S.String),
           is_ig_only_flow: S.optional(S.Boolean),
           is_used_in_ad: S.optional(S.Boolean),
@@ -12486,7 +12519,7 @@ function __c87(j: number): any {
         S.Struct({
           instagram_business_asset_id: S.String.pipe(T.Label()),
           business: S.String,
-          permitted_tasks: __S(192, __c6, 0),
+          permitted_tasks: __S(160, __c5, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/{instagram_business_asset_id}/agencies", code: 200 }),
         ),
@@ -12521,7 +12554,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instagram_business_asset_id: S.String.pipe(T.Label()),
-          tasks: S.optional(__S(192, __c6, 0)),
+          tasks: S.optional(__S(160, __c5, 0)),
           user: S.Number,
         }).pipe(
           T.Http({
@@ -12580,7 +12613,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          user_ids: __S(96, __c3, 0).pipe(T.Query()),
+          user_ids: __S(544, __c17, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12597,7 +12630,7 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({})),
+          fields: __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({})),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12647,7 +12680,7 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({})),
+          fields: __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({})),
         }).pipe(T.Http({ method: "DELETE", uri: "/{ig_user_id}/messenger_profile", code: 200 })),
       ).annotate({ identifier: "DeleteIGUserMessengerProfileRequest" });
   }
@@ -12746,7 +12779,7 @@ function __c106(j: number): any {
           access_token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           client_secret: S.String.pipe(T.Query(), T.SensitiveValue({})),
           grant_type: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/access_token", code: 200 })),
       ).annotate({ identifier: "GetIGAccessTokenForIGOnlyAPIRequest" });
     case 1:
@@ -12765,7 +12798,7 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           igbc_ads_permission_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{igbc_ads_permission_id}", code: 200 })),
       ).annotate({ identifier: "GetIGBCAdsPermissionRequest" });
   }
@@ -12776,7 +12809,7 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_boost_media_ad_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_boost_media_ad_id}", code: 200 })),
       ).annotate({ identifier: "GetIGBoostMediaAdRequest" });
   }
@@ -12798,7 +12831,7 @@ function __c110(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_comment_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_comment_id}", code: 200 })),
       ).annotate({ identifier: "GetIGCommentRequest" });
   }
@@ -12816,7 +12849,7 @@ function __c111(j: number): any {
           primary_ig_user_id: S.optional(S.String.pipe(T.Query())),
           secondary_fb_page_id: S.optional(S.String.pipe(T.Query())),
           secondary_ig_user_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_media_id}", code: 200 })),
       ).annotate({ identifier: "GetIGMediaRequest" });
   }
@@ -12827,7 +12860,7 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_boost_eligibility_info_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_media_boost_eligibility_info_id}", code: 200 })),
       ).annotate({ identifier: "GetIGMediaBoostEligibilityInfoRequest" });
   }
@@ -12838,7 +12871,7 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_media_for_ig_only_api_id}", code: 200 })),
       ).annotate({ identifier: "GetIGMediaForIGOnlyAPIRequest" });
   }
@@ -12862,7 +12895,7 @@ function __c115(j: number): any {
         S.Struct({
           access_token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           grant_type: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/refresh_access_token", code: 200 })),
       ).annotate({ identifier: "GetIGRefreshAccessTokenForIGOnlyAPIRequest" });
     case 1:
@@ -12882,7 +12915,7 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_upcoming_event_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_upcoming_event_id}", code: 200 })),
       ).annotate({ identifier: "GetIGUpcomingEventRequest" });
   }
@@ -12894,7 +12927,7 @@ function __c117(j: number): any {
         S.Struct({
           end_time: S.optional(S.String),
           id: S.optional(S.String),
-          notification_subtypes: S.optional(__S(160, __c5, 0)),
+          notification_subtypes: S.optional(__S(128, __c4, 0)),
           notification_target_time: S.optional(S.String),
           start_time: S.optional(S.String),
           title: S.optional(S.String),
@@ -12909,7 +12942,7 @@ function __c118(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           adgroup_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_user_id}", code: 200 })),
       ).annotate({ identifier: "GetIGUserRequest" });
   }
@@ -12920,7 +12953,7 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_user_for_ig_only_api_id}", code: 200 })),
       ).annotate({ identifier: "GetIGUserForIGOnlyAPIRequest" });
   }
@@ -12931,7 +12964,7 @@ function __c120(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instagram_business_asset_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{instagram_business_asset_id}", code: 200 })),
       ).annotate({ identifier: "GetInstagramBusinessAssetRequest" });
   }
@@ -12943,7 +12976,7 @@ function __c121(j: number): any {
         S.Struct({
           instagram_user_id: S.String.pipe(T.Label()),
           adgroup_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{instagram_user_id}", code: 200 })),
       ).annotate({ identifier: "GetInstagramUserRequest" });
     case 1:
@@ -12957,8 +12990,8 @@ function __c121(j: number): any {
           is_private: S.optional(S.Boolean),
           is_published: S.optional(S.Boolean),
           media_count: S.optional(S.Number),
-          mini_shop_storefront: S.optional(__S(294, __c9, 6)),
-          owner_business: S.optional(__S(449, __c14, 1)),
+          mini_shop_storefront: S.optional(__S(262, __c8, 6)),
+          owner_business: S.optional(__S(417, __c13, 1)),
           profile_pic: S.optional(S.String),
           username: S.optional(S.String),
         }),
@@ -12971,7 +13004,7 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shadow_ig_hashtag_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{shadow_ig_hashtag_id}", code: 200 })),
       ).annotate({ identifier: "GetShadowIGHashtagRequest" });
   }
@@ -12982,20 +13015,20 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shadow_ig_media_builder_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{shadow_ig_media_builder_id}", code: 200 })),
       ).annotate({ identifier: "GetShadowIGMediaBuilderRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          processing_phase: S.optional(__S(259, __c8, 3)),
-          uploading_phase: S.optional(__S(260, __c8, 4)),
+          processing_phase: S.optional(__S(227, __c7, 3)),
+          uploading_phase: S.optional(__S(228, __c7, 4)),
         }),
       ).annotate({ identifier: "IGResumableVideoUploadStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          copyright_check_status: S.optional(__S(256, __c8, 0)),
+          copyright_check_status: S.optional(__S(224, __c7, 0)),
           id: S.optional(S.String),
           status: S.optional(S.String),
           status_code: S.optional(S.String),
@@ -13010,7 +13043,7 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shadow_ig_scheduled_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{shadow_ig_scheduled_media_id}", code: 200 })),
       ).annotate({ identifier: "GetShadowIGScheduledMediaRequest" });
   }
@@ -13036,7 +13069,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_comment_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13066,7 +13099,7 @@ function __c127(j: number): any {
 function __c128(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(452, __c14, 4));
+      return S.Array(__S(420, __c13, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13114,7 +13147,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13138,7 +13171,7 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13172,7 +13205,7 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13183,7 +13216,7 @@ function __c134(j: number): any {
 function __c135(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(451, __c14, 3));
+      return S.Array(__S(419, __c13, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13200,7 +13233,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13232,7 +13265,7 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13246,7 +13279,7 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13274,7 +13307,7 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13287,10 +13320,10 @@ function __c140(j: number): any {
         S.Struct({
           aam_rules: S.optional(S.String),
           an_ad_space_limit: S.optional(S.Number),
-          an_platforms: S.optional(__S(160, __c5, 0)),
-          android_key_hash: S.optional(__S(160, __c5, 0)),
+          an_platforms: S.optional(__S(128, __c4, 0)),
+          android_key_hash: S.optional(__S(128, __c4, 0)),
           android_sdk_error_categories: S.optional(__S(64, __c2, 0)),
-          app_domains: S.optional(__S(160, __c5, 0)),
+          app_domains: S.optional(__S(128, __c4, 0)),
           app_events_config: S.optional(__S(32, __c1, 0)),
           app_events_feature_bitmask: S.optional(S.Number),
           app_events_session_timeout: S.optional(S.Number),
@@ -13303,16 +13336,16 @@ function __c140(j: number): any {
           auth_dialog_perms_explanation: S.optional(S.String),
           auth_referral_default_activity_privacy: S.optional(S.String),
           auth_referral_enabled: S.optional(S.Number),
-          auth_referral_extended_perms: S.optional(__S(160, __c5, 0)),
-          auth_referral_friend_perms: S.optional(__S(160, __c5, 0)),
+          auth_referral_extended_perms: S.optional(__S(128, __c4, 0)),
+          auth_referral_friend_perms: S.optional(__S(128, __c4, 0)),
           auth_referral_response_type: S.optional(S.String),
-          auth_referral_user_perms: S.optional(__S(160, __c5, 0)),
+          auth_referral_user_perms: S.optional(__S(128, __c4, 0)),
           auto_event_mapping_android: S.optional(__S(64, __c2, 0)),
           auto_event_mapping_ios: S.optional(__S(64, __c2, 0)),
           auto_event_setup_enabled: S.optional(S.Boolean),
           auto_log_app_events_default: S.optional(S.Boolean),
           auto_log_app_events_enabled: S.optional(S.Boolean),
-          business: S.optional(__S(449, __c14, 1)),
+          business: S.optional(__S(417, __c13, 1)),
           canvas_fluid_height: S.optional(S.Boolean),
           canvas_fluid_width: S.optional(S.Number),
           canvas_url: S.optional(S.String),
@@ -13339,7 +13372,7 @@ function __c140(j: number): any {
           hosting_url: S.optional(S.String),
           icon_url: S.optional(S.String),
           id: S.optional(S.String),
-          ios_bundle_id: S.optional(__S(160, __c5, 0)),
+          ios_bundle_id: S.optional(__S(128, __c4, 0)),
           ios_sdk_dialog_flows: S.optional(__S(32, __c1, 0)),
           ios_sdk_error_categories: S.optional(__S(64, __c2, 0)),
           ios_sfvc_attr: S.optional(S.Boolean),
@@ -13351,7 +13384,7 @@ function __c140(j: number): any {
           link: S.optional(S.String),
           logging_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           logo_url: S.optional(S.String),
-          migrations: S.optional(__S(403, __c12, 19)),
+          migrations: S.optional(__S(371, __c11, 19)),
           mobile_profile_section_url: S.optional(S.String),
           mobile_web_url: S.optional(S.String),
           monthly_active_users: S.optional(S.String),
@@ -13359,7 +13392,7 @@ function __c140(j: number): any {
           name: S.optional(S.String),
           namespace: S.optional(S.String),
           object_store_urls: S.optional(__S(32, __c1, 0)),
-          owner_business: S.optional(__S(449, __c14, 1)),
+          owner_business: S.optional(__S(417, __c13, 1)),
           page_tab_default_name: S.optional(S.String),
           page_tab_url: S.optional(S.String),
           photo_url: S.optional(S.String),
@@ -13367,7 +13400,7 @@ function __c140(j: number): any {
           profile_section_url: S.optional(S.String),
           property_id: S.optional(S.String),
           protected_mode_rules: S.optional(__S(32, __c1, 0)),
-          real_time_mode_devices: S.optional(__S(160, __c5, 0)),
+          real_time_mode_devices: S.optional(__S(128, __c4, 0)),
           restrictions: S.optional(__S(32, __c1, 0)),
           restrictive_data_filter_params: S.optional(S.String),
           restrictive_data_filter_rules: S.optional(S.String),
@@ -13381,7 +13414,7 @@ function __c140(j: number): any {
           social_discovery: S.optional(S.Number),
           subcategory: S.optional(S.String),
           suggested_events_setting: S.optional(S.String),
-          supported_platforms: S.optional(__S(192, __c6, 0)),
+          supported_platforms: S.optional(__S(160, __c5, 0)),
           supports_apprequests_fast_app_switch: S.optional(__S(32, __c1, 0)),
           supports_attribution: S.optional(S.Boolean),
           supports_implicit_sdk_logging: S.optional(S.Boolean),
@@ -13400,7 +13433,7 @@ function __c140(j: number): any {
           id: S.optional(S.String),
           length: S.optional(S.Number),
           name: S.optional(S.String),
-          object: S.optional(__S(292, __c9, 4)),
+          object: S.optional(__S(260, __c8, 4)),
           offset: S.optional(S.Number),
           type: S.optional(S.String),
         }),
@@ -13410,7 +13443,7 @@ function __c140(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          admin_creator: S.optional(__S(336, __c10, 16)),
+          admin_creator: S.optional(__S(306, __c9, 18)),
           application: S.optional(__S(4481, __c140, 1)),
           attachment: S.optional(__S(32, __c1, 0)),
           can_comment: S.optional(S.Boolean),
@@ -13453,10 +13486,10 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_for_ig_only_api_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(192, __c6, 0).pipe(T.Query())),
-          metric: __S(192, __c6, 0).pipe(T.Query()),
-          period: S.optional(__S(192, __c6, 0).pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          breakdown: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          metric: __S(160, __c5, 0).pipe(T.Query()),
+          period: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13515,10 +13548,10 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          metric: __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({})),
+          breakdown: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({})),
           period: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13567,7 +13600,7 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13591,7 +13624,7 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          user_ids: __S(96, __c3, 0),
+          user_ids: __S(544, __c17, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/{ig_user_id}/branded_content_tag_approval", code: 200 }),
         ),
@@ -13604,7 +13637,7 @@ function __c146(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13615,7 +13648,7 @@ function __c146(j: number): any {
 function __c147(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(417, __c13, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13633,14 +13666,14 @@ function __c148(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           business: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_user_id}/authorized_adaccounts", code: 200 })),
       ).annotate({ identifier: "ListIGUserAuthorizedAdaccountsRequest" });
     case 1:
-      return S.Array(__S(313, __c9, 25));
+      return S.Array(__S(281, __c8, 25));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13657,7 +13690,7 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13691,7 +13724,7 @@ function __c150(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           creator_username: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13719,11 +13752,11 @@ function __c151(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           ad_code: S.optional(S.String.pipe(T.Query())),
           creator_username: S.optional(S.String.pipe(T.Query())),
-          media_relationship: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          media_relationship: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           only_fetch_allowlisted: S.optional(S.Boolean.pipe(T.Query())),
           only_fetch_recommended_content: S.optional(S.Boolean.pipe(T.Query())),
-          permalinks: S.optional(__S(160, __c5, 0).pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          permalinks: S.optional(__S(128, __c4, 0).pipe(T.Query())),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -13736,7 +13769,7 @@ function __c151(j: number): any {
         ),
       ).annotate({ identifier: "ListIGUserBrandedContentAdvertisableMediasRequest" });
     case 1:
-      return S.Array(__S(395, __c12, 11));
+      return S.Array(__S(283, __c8, 27));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13905,7 +13938,7 @@ function __c151(j: number): any {
         S.Struct({
           content: S.optional(S.String),
           display_preferences: S.optional(__S(32, __c1, 0)),
-          jurisdictions: S.optional(__S(160, __c5, 0)),
+          jurisdictions: S.optional(__S(128, __c4, 0)),
           symbol: S.optional(__S(32, __c1, 0)),
           taxonomy_public_id: S.optional(S.String),
           title: S.optional(S.String),
@@ -13970,11 +14003,11 @@ function __c151(j: number): any {
           migrated_from_feed_id: S.optional(S.String),
           name: S.optional(S.String),
           override_type: S.optional(S.String),
-          primary_feeds: S.optional(__S(160, __c5, 0)),
+          primary_feeds: S.optional(__S(128, __c4, 0)),
           product_count: S.optional(S.Number),
           quoted_fields_mode: S.optional(S.String),
           schedule: S.optional(__S(4858, __c151, 26)),
-          supplementary_feeds: S.optional(__S(160, __c5, 0)),
+          supplementary_feeds: S.optional(__S(128, __c4, 0)),
           update_schedule: S.optional(__S(4858, __c151, 26)),
         }),
       ).annotate({ identifier: "ProductFeed" });
@@ -13982,7 +14015,7 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
-          options: S.optional(__S(160, __c5, 0)),
+          options: S.optional(__S(128, __c4, 0)),
           product_field: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductVariant" });
@@ -13992,7 +14025,7 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          product_catalog: S.optional(__S(440, __c13, 24)),
+          product_catalog: S.optional(__S(408, __c12, 24)),
           retailer_id: S.optional(S.String),
           variants: S.optional(__S(4861, __c151, 29)),
         }),
@@ -14017,7 +14050,7 @@ function __c152(j: number): any {
           availability_circle_radius: S.optional(S.Number),
           availability_circle_radius_unit: S.optional(S.String),
           availability_polygon_coordinates: S.optional(__S(4864, __c152, 0)),
-          availability_postal_codes: S.optional(__S(160, __c5, 0)),
+          availability_postal_codes: S.optional(__S(128, __c4, 0)),
           availability_source: S.optional(S.String),
           id: S.optional(S.String),
           inferred_circle_origin: S.optional(__S(4863, __c151, 31)),
@@ -14027,7 +14060,7 @@ function __c152(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(160, __c5, 0)),
+          tags: S.optional(__S(128, __c4, 0)),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductItemVideoData" });
@@ -14037,8 +14070,8 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           additional_image_cdn_urls: S.optional(__S(4833, __c151, 1)),
-          additional_image_urls: S.optional(__S(160, __c5, 0)),
-          additional_variant_attributes: S.optional(__S(395, __c12, 11)),
+          additional_image_urls: S.optional(__S(128, __c4, 0)),
+          additional_variant_attributes: S.optional(__S(283, __c8, 27)),
           affiliate_seller_rating: S.optional(S.Number),
           affiliate_seller_rating_count: S.optional(S.Number),
           age_group: S.optional(S.String),
@@ -14046,9 +14079,9 @@ function __c152(j: number): any {
           availability: S.optional(S.String),
           base_commission_rate: S.optional(S.Number),
           brand: S.optional(S.String),
-          bundle_items: S.optional(__S(160, __c5, 0)),
-          bundle_retailer_ids: S.optional(__S(160, __c5, 0)),
-          capabilities_disabled_by_user: S.optional(__S(160, __c5, 0)),
+          bundle_items: S.optional(__S(128, __c4, 0)),
+          bundle_retailer_ids: S.optional(__S(128, __c4, 0)),
+          capabilities_disabled_by_user: S.optional(__S(128, __c4, 0)),
           capability_to_review_status: S.optional(__S(4845, __c151, 13)),
           category: S.optional(S.String),
           category_ranking: S.optional(S.Number),
@@ -14057,7 +14090,7 @@ function __c152(j: number): any {
           commerce_insights: S.optional(__S(4847, __c151, 15)),
           condition: S.optional(S.String),
           currency: S.optional(S.String),
-          custom_data: S.optional(__S(395, __c12, 11)),
+          custom_data: S.optional(__S(283, __c8, 27)),
           custom_label_0: S.optional(S.String),
           custom_label_1: S.optional(S.String),
           custom_label_2: S.optional(S.String),
@@ -14077,10 +14110,10 @@ function __c152(j: number): any {
           generated_background_images_ad_usage: S.optional(S.Boolean),
           gtin: S.optional(S.String),
           id: S.optional(S.String),
-          image_cdn_urls: S.optional(__S(395, __c12, 11)),
+          image_cdn_urls: S.optional(__S(283, __c8, 27)),
           image_fetch_status: S.optional(S.String),
           image_url: S.optional(S.String),
-          images: S.optional(__S(160, __c5, 0)),
+          images: S.optional(__S(128, __c4, 0)),
           importer_address: S.optional(__S(4852, __c151, 20)),
           importer_name: S.optional(S.String),
           invalidation_errors: S.optional(__S(4853, __c151, 21)),
@@ -14103,7 +14136,7 @@ function __c152(j: number): any {
           pattern: S.optional(S.String),
           post_conversion_signal_based_enforcement_appeal_eligibility: S.optional(S.Boolean),
           price: S.optional(S.String),
-          product_catalog: S.optional(__S(440, __c13, 24)),
+          product_catalog: S.optional(__S(408, __c12, 24)),
           product_disclosures: S.optional(__S(4855, __c151, 23)),
           product_feed: S.optional(__S(4859, __c151, 27)),
           product_group: S.optional(__S(4862, __c151, 30)),
@@ -14113,7 +14146,7 @@ function __c152(j: number): any {
           quantity_to_sell_on_facebook: S.optional(S.Number),
           retailer_id: S.optional(S.String),
           retailer_product_group_id: S.optional(S.String),
-          review_rejection_reasons: S.optional(__S(160, __c5, 0)),
+          review_rejection_reasons: S.optional(__S(128, __c4, 0)),
           review_status: S.optional(S.String),
           rich_text_description: S.optional(S.String),
           sale_price: S.optional(S.String),
@@ -14125,7 +14158,7 @@ function __c152(j: number): any {
           size: S.optional(S.String),
           start_date: S.optional(S.String),
           status: S.optional(S.String),
-          tags: S.optional(__S(160, __c5, 0)),
+          tags: S.optional(__S(128, __c4, 0)),
           url: S.optional(S.String),
           vendor_id: S.optional(S.String),
           video_fetch_status: S.optional(S.String),
@@ -14139,7 +14172,7 @@ function __c152(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          eligibility_errors: S.optional(__S(160, __c5, 0)),
+          eligibility_errors: S.optional(__S(128, __c4, 0)),
           has_permission_for_partnership_ad: S.optional(S.Boolean),
           id: S.optional(S.String),
           is_creator_allowlisted: S.optional(S.Boolean),
@@ -14147,7 +14180,7 @@ function __c152(j: number): any {
           owner_id: S.optional(S.String),
           permalink: S.optional(S.String),
           product_suggestions: S.optional(__S(4869, __c152, 5)),
-          recommended_campaign_objectives: S.optional(__S(160, __c5, 0)),
+          recommended_campaign_objectives: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "BrandedContentShadowIGMediaID" });
     case 7:
@@ -14168,8 +14201,8 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          user_ids: __S(96, __c3, 0).pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          user_ids: __S(544, __c17, 0).pipe(T.Query()),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14187,7 +14220,7 @@ function __c154(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           catalog_id: S.String.pipe(T.Query()),
           q: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14233,7 +14266,7 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14257,14 +14290,14 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{ig_user_id}/collaborative_media", code: 200 })),
       ).annotate({ identifier: "ListIGUserCollaborativeMediaRequest" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14281,7 +14314,7 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14327,7 +14360,7 @@ function __c160(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14366,11 +14399,11 @@ function __c162(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           folder: S.optional(S.String.pipe(T.Query())),
           platform: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tags: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           updated_after_ms: S.optional(S.Number.pipe(T.Query())),
           updated_before_ms: S.optional(S.Number.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14385,11 +14418,11 @@ function __c163(j: number): any {
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
           creator_age_bucket: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          creator_countries: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          creator_countries: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           creator_follower_growth: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
-          creator_gender: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          creator_gender: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           creator_interests: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          creator_language: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          creator_language: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           creator_latest_post_activity: S.optional(
             __S(32, __c1, 0).pipe(T.Query(), T.QueryParams()),
           ),
@@ -14397,7 +14430,7 @@ function __c163(j: number): any {
           creator_max_followers: S.optional(S.Number.pipe(T.Query())),
           creator_min_engaged_accounts: S.optional(S.Number.pipe(T.Query())),
           creator_min_followers: S.optional(S.Number.pipe(T.Query())),
-          creator_states: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          creator_states: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           custom_audience_id: S.optional(S.String.pipe(T.Query())),
           exclude_messaged_creators: S.optional(S.Boolean.pipe(T.Query())),
           featured_in_paid_ads: S.optional(S.Boolean.pipe(T.Query())),
@@ -14405,21 +14438,21 @@ function __c163(j: number): any {
           has_public_contact_email: S.optional(S.Boolean.pipe(T.Query())),
           is_paid_partnership_messages_enabled: S.optional(S.Boolean.pipe(T.Query())),
           major_audience_age_bucket: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          major_audience_countries: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          major_audience_countries: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           major_audience_device_type: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          major_audience_gender: S.optional(__S(192, __c6, 0).pipe(T.Query())),
-          major_audience_states: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          major_audience_gender: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          major_audience_states: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           page_name: S.optional(S.String.pipe(T.Query())),
           platform: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           recommendation_type: S.optional(S.String.pipe(T.Query())),
           reels_interaction_rate: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           show_onboarded_creators_only: S.optional(S.Boolean.pipe(T.Query())),
-          similar_to_creators: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          similar_to_creators: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           username: S.optional(S.String.pipe(T.Query())),
-          usernames: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          usernames: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           verified_account: S.optional(S.Boolean.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14431,7 +14464,7 @@ function __c163(j: number): any {
       return S.suspend(() =>
         S.Struct({
           age_bucket: S.optional(S.String),
-          badges: S.optional(__S(160, __c5, 0)),
+          badges: S.optional(__S(128, __c4, 0)),
           biography: S.optional(S.String),
           category: S.optional(S.String),
           country: S.optional(S.String),
@@ -14448,8 +14481,8 @@ function __c163(j: number): any {
           onboarded_status: S.optional(S.Boolean),
           page_id: S.optional(S.String),
           page_name: S.optional(S.String),
-          past_brand_partnership_partners: S.optional(__S(160, __c5, 0)),
-          platforms: S.optional(__S(160, __c5, 0)),
+          past_brand_partnership_partners: S.optional(__S(128, __c4, 0)),
+          platforms: S.optional(__S(128, __c4, 0)),
           portfolio_url: S.optional(S.String),
           profile_picture_url: S.optional(S.String),
           username: S.optional(S.String),
@@ -14473,7 +14506,7 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14486,7 +14519,7 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(512, __c16, 0),
+          data: __S(480, __c15, 0),
           paging: S.optional(__S(4065, __c127, 1)),
           summary: S.optional(__S(32, __c1, 0)),
         }),
@@ -14500,7 +14533,7 @@ function __c166(j: number): any {
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
           feature: S.String.pipe(T.Query()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14521,7 +14554,7 @@ function __c167(j: number): any {
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14543,11 +14576,11 @@ function __c168(j: number): any {
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
           folder: S.optional(S.String.pipe(T.Query())),
           platform: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tags: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           updated_after_ms: S.optional(S.Number.pipe(T.Query())),
           updated_before_ms: S.optional(S.Number.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14565,7 +14598,7 @@ function __c168(j: number): any {
           is_owner: S.optional(S.Boolean),
           is_subscribed: S.optional(S.Boolean),
           link: S.optional(S.String),
-          linked_group: S.optional(__S(546, __c17, 2)),
+          linked_group: S.optional(__S(514, __c16, 2)),
           message_count: S.optional(S.Number),
           name: S.optional(S.String),
           participants: S.optional(__S(32, __c1, 0)),
@@ -14595,14 +14628,14 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          metric: __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited({})),
+          breakdown: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({})),
           metric_type: S.optional(S.String.pipe(T.Query())),
           period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14618,7 +14651,7 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
@@ -14636,7 +14669,7 @@ function __c171(j: number): any {
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
