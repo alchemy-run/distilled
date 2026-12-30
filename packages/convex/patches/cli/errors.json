@@ -1,0 +1,301 @@
+{
+  "description": "Convex Cloud, 2026-12-30. Authorizing a missing preview returned 404 PreviewNotFound. After deleting the project, the same call returned 404 ProjectNotFound. Deployment lookup and WorkOS environment health then returned 404 DeploymentNotFound. Before deletion, a deployment without WorkOS returned 400 WorkOSEnvironmentNotProvisioned. The official CLI (https://unpkg.com/convex@1.52.0/src/cli/) handles both lookup codes in lib/api.ts and the other WorkOS codes in lib/workos/platformApi.ts. Match the exact code, including capitalization. The CLI does not specify a status for every code.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DeploymentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "DeploymentNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PreviewNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "PreviewNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProjectNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "ProjectNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkOSEnvironmentNotProvisioned",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkOSEnvironmentNotProvisioned"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkOSTeamNotAssociated",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkOSTeamNotAssociated"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkOSTeamNotProvisioned",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkOSTeamNotProvisioned"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkosAccountAlreadyExistsWithThisEmail",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkosAccountAlreadyExistsWithThisEmail"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkosUserAlreadyInThisTeam",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkosUserAlreadyInThisTeam"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkosUserAlreadyInWorkspace",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkosUserAlreadyInWorkspace"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkosUserAlreadyInvited",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkosUserAlreadyInvited"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizePreview/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#PreviewNotFound"
+        },
+        {
+          "target": "com.convex.cli#ProjectNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DisconnectWorkosTeam/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#WorkOSTeamNotAssociated"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentTeamAndProject/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#DeploymentNotFound"
+        },
+        {
+          "target": "com.convex.cli#ProjectNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetWorkosEnvironmentHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#DeploymentNotFound"
+        },
+        {
+          "target": "com.convex.cli#WorkOSEnvironmentNotProvisioned"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#InviteWorkosTeamMember/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#WorkOSTeamNotProvisioned"
+        },
+        {
+          "target": "com.convex.cli#WorkosUserAlreadyInWorkspace"
+        },
+        {
+          "target": "com.convex.cli#WorkosUserAlreadyInvited"
+        },
+        {
+          "target": "com.convex.cli#WorkosUserAlreadyInThisTeam"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionAssociatedWorkosTeam/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#WorkosAccountAlreadyExistsWithThisEmail"
+        }
+      ]
+    }
+  ]
+}

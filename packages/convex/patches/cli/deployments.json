@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted. Treat deployment kinds as extensible like deployment types in the Management API.",
   "patches": [
     {
       "op": "add",
@@ -67,6 +67,9 @@
               "smithy.api#enumValue": "local"
             }
           }
+        },
+        "traits": {
+          "com.distilled.codegen#openEnum": {}
         }
       }
     },

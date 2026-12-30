@@ -1,5 +1,5 @@
 {
-  "description": "The dashboard management spec describes a local deployment admin key, one-use codes, authorization state, integration sessions, payment identifiers, invoice URLs and portal links. These can grant access or complete a pending action. Mark them sensitive and omit the two path codes from telemetry attributes.",
+  "description": "The dashboard management spec describes a local deployment admin key, one-use codes, authorization state, integration sessions, payment identifiers, invoice URLs and portal links. These can grant access or complete a pending action. Mark them sensitive and omit the two path codes from telemetry attributes. AuthorizeDeviceRequest also carries the anonymous installation identifier marked sensitive in the management login operation.",
   "patches": [
     {
       "op": "add",
@@ -89,6 +89,11 @@
     {
       "op": "add",
       "path": "/shapes/com.convex.dashboard#GenerateDirectorySyncConfigurationLinkResponse/members/link/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AuthorizeDeviceRequest/members/anonymousId/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

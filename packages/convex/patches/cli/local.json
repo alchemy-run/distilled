@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>. lib/localDeployment/dashboard.ts uses the same persistent anonymous identifier as CLI login. Mark selfHostedUuid sensitive too.",
   "patches": [
     {
       "op": "add",
@@ -413,7 +413,9 @@
         "members": {
           "selfHostedUuid": {
             "target": "smithy.api#String",
-            "traits": {}
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
           },
           "eventName": {
             "target": "smithy.api#String",

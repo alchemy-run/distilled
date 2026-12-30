@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse.",
+  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler.",
   "patches": [
     {
       "op": "add",
@@ -134,6 +134,90 @@
       "value": {
         "target": "com.convex.admin#StreamFunctionLogs"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#AuthConfigMissingEnvironmentVariable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "AuthConfigMissingEnvironmentVariable"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#RequiredEnvironmentVariable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "RequiredEnvironmentVariable"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#EnvironmentVariableNameInvalid",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "EnvironmentVariableNameInvalid"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#UpdateEnvironmentVariables/errors",
+      "value": [
+        {
+          "target": "com.convex.admin#AuthConfigMissingEnvironmentVariable"
+        },
+        {
+          "target": "com.convex.admin#RequiredEnvironmentVariable"
+        },
+        {
+          "target": "com.convex.admin#EnvironmentVariableNameInvalid"
+        }
+      ]
     }
   ]
 }

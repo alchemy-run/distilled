@@ -158,10 +158,11 @@ const previewIndexes = (token: Redacted.Redacted<string>) =>
   });
 ```
 
-`Cli.claimPreviewDeployment` can create a preview. Check the outcome before
-repeating a create request after a lost reply. Use `Convex.Retry.none` to
-disable automatic retries. Your application chooses the project and handles
-sign-in and credential storage.
+`Cli.authorizePreview` distinguishes a missing preview (`PreviewNotFound`)
+from a missing project (`ProjectNotFound`). Only the first is a reason to
+consider creating a preview with `Cli.claimPreviewDeployment`. Use
+`Convex.Retry.none` to disable automatic retries and check the outcome
+before repeating a create request after a lost reply.
 
 ### Device login and Vercel deployments
 
@@ -178,10 +179,11 @@ ID for both requests.
    device login. Show the verification URL and user code to the person
    signing in. Keep the device code private.
 3. `Cli.exchangeDeviceCode({ clientId, deviceCode, grantType: "urn:ietf:params:oauth:grant-type:device_code" })`
-   checks once. An `AuthorizationPending` error means the user has yet to
-   approve the login. Follow the [device grant polling rules](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5)
-   for timing, expiry and other errors. Disable automatic retries with
-   `Convex.Retry.none` when controlling the polling loop.
+   checks once. On `AuthorizationPending`, wait for the polling interval.
+   On `SlowDown`, add five seconds to this and all later intervals.
+   Stop on other errors, including `AccessDenied` and `ExpiredToken`.
+   Use `Convex.Retry.none` so your application controls the
+   [polling interval](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5).
 4. To create a personal access token for a named device, provide
    `Convex.fromToken(result.accessToken)` to
    `Management.createPersonalAccessToken({ name })` after approval.

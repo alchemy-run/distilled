@@ -186,7 +186,7 @@ runGeneratorCli({
         if (
           protocol !== "ConvexCliProtocol" ||
           shape.traits["smithy.api#auth"]?.length !== 0 ||
-          !["auth.convex.dev", "version.convex.dev", "apiauth.convex.dev"].includes(server)
+          !["auth.convex.dev", "version.convex.dev"].includes(server)
         )
           throw new Error(`${id}: unsupported Convex server ${server}`);
       }
