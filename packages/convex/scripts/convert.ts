@@ -3,7 +3,8 @@
  * convert — turn Convex's OpenAPI specs into Smithy JSON models.
  *
  * Input:  specs/spec-mirror-convex/specs/{management,deployment,public-deployment}-openapi.json
- * Output: .generated-specs/{management,deployment,functions}.json
+ * and the Convex sync protocol in manual-specs/sync.messages.json.
+ * Output: .generated-specs/{management,deployment,functions,syncMessages}.json
  *
  * Each document becomes one service, because each API has its own base URL and
  * auth scheme (see src/protocol.ts). Patches live in `patches/<model>/` and
@@ -19,14 +20,21 @@
  * writes it to the model's module under `unstable/`.
  */
 
+import { readFileSync } from "node:fs";
+import { convertMessagesToSmithy } from "@distilled.cloud/dev/codegen/messages";
+import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 
 /** Convex's `beta` tag on an operation. */
 const isBeta = (op: Record<string, any>): boolean =>
   Array.isArray(op.tags) && op.tags.includes("beta");
 
+const root = `${import.meta.dirname}/..`;
+clearModels(root + "/.generated-specs");
 await runOpenApiConvert({
-  root: `${import.meta.dirname}/..`,
+  root,
+  finalize: false,
   specs: [
     {
       name: "management",
@@ -97,3 +105,16 @@ await runOpenApiConvert({
     unstableOperation: isBeta,
   },
 });
+
+// The bundler imports generated services through the package wildcard. Keep the
+// message module distinct from the session exported at `unstable/sync`.
+const sync = readFileSync(root + "/manual-specs/sync.messages.json", "utf8");
+writeModel(
+  root + "/.generated-specs/syncMessages.json",
+  convertMessagesToSmithy(JSON.parse(sync), {
+    namespace: "com.convex.sync",
+    serviceName: "ConvexSync",
+    unstableOperation: () => true,
+  }),
+);
+await finalizeConvert({ root, operationNaming: "as-is" });

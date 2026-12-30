@@ -111,6 +111,62 @@ For the CLI's inline queries, `runTestFunction` in
 and `args: [{}]`. Match the component's mount path to its ID in the result.
 Check `status` even on HTTP 200.
 
+## Live queries over WebSocket
+
+Use `@distilled.cloud/convex/unstable/sync` to follow a query as its result
+changes. One `connect()` layer opens one session. This example watches a
+public query named `todos:list` and stops after two results. Replace the
+URL with your deployment URL.
+
+```ts
+import { Effect, Stream } from "effect";
+import * as Socket from "effect/socket/Socket";
+import * as Sync from "@distilled.cloud/convex/unstable/sync";
+
+const watch = Effect.gen(function* () {
+  yield* Sync.modifyQuerySet({
+    modifications: [{ type: "Add", queryId: 0, udfPath: "todos:list", args: [{}] }],
+  });
+
+  yield* Sync.transitions().pipe(
+    Stream.flatMap((change) => Stream.fromIterable(change.modifications)),
+    Stream.filter((result) => result.queryId === 0),
+    Stream.take(2),
+    Stream.runForEach((result) => Effect.log(result.type)),
+  );
+}).pipe(
+  Effect.provide(Sync.connect({ url: "https://happy-otter-123.convex.cloud" })),
+  Effect.provide(Socket.layerWebSocketConstructorGlobal),
+);
+
+await Effect.runPromise(watch);
+```
+
+Use one reader for the session. Each transition groups query updates,
+failures and removals by query ID. Send `{ type: "Remove", queryId: 0 }`
+in `modifications` to stop one subscription while keeping the others.
+Arguments and results use Convex's JSON encoding. Use `mutation` and
+`action` for calls with one reply. Check `success` before using `result`.
+A mutation's reply can arrive before its changes reach the stream.
+
+Pass the URL directly as above, or use `Sync.connect()` with a
+`Convex.fromDeployment` layer. Either way, the session starts anonymously.
+Before adding a system query, call
+`yield* Sync.authenticate({ tokenType: "Admin", value: adminKey })` with a
+redacted deployment key. Use `"User"` with a redacted JWT or `"None"` to
+sign out. Authentication takes effect on the server asynchronously.
+
+You can run mutations and actions without reading transitions. If the
+transition buffer fills, only that stream fails with `reason: "Overflow"`.
+Open a new session to resume a subscription after missing updates.
+
+The scope closes the socket. A disconnect or 60 seconds without a message
+(including pings) fails pending calls. Check `SyncError.reason` for
+`Timeout`, `Closed`, `OpenFailed`, `AuthError` or `FatalError`. When the peer
+sent a close code, `closeCode` preserves it. To resume a read, open a new
+session, authenticate and subscribe again. A missing write reply leaves the
+outcome unknown. The SDK never replays mutations or actions.
+
 ## Code push
 
 `@distilled.cloud/convex/unstable/functions` has the routes `npx convex deploy`
