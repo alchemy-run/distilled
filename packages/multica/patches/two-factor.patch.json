@@ -1,0 +1,66 @@
+{
+  "description": "Two-step verification. `VerifyTwoFactorLogin` sends the second factor beside `challenge`: the client types its body as `{ challenge } & TwoFactorVerification`, and the reader keeps only `challenge` of an intersection with a union, so the request had no way to carry the code. The server reads `method` with `code`, or with `ceremony` and `credential` for a passkey (`TwoFactorLoginRequest` and `SecondFactorRequest` in server/internal/handler/two_factor.go in multica-ai/multica@4be41e5). `recovery_codes` sign in to the account without the second device and are shown only once, so every response that returns them marks them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#VerifyTwoFactorLoginRequest/members/method",
+      "value": {
+        "target": "ai.multica.api#TwoFactorMethod",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#VerifyTwoFactorLoginRequest/members/code",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The code, when `method` is `totp` or `recovery_code`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#VerifyTwoFactorLoginRequest/members/ceremony",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The ceremony from `beginTwoFactorLoginPasskey`, when `method` is `passkey`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#VerifyTwoFactorLoginRequest/members/credential",
+      "value": {
+        "target": "ai.multica.api#PasskeyCredentialJSON",
+        "traits": {
+          "smithy.api#documentation": "The passkey's answer to the ceremony, when `method` is `passkey`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ConfirmTwoFactorTotpResponseRecoveryCodesList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#RegenerateTwoFactorRecoveryCodesResponseRecoveryCodesList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#PasskeyRegistrationRecoveryCodesList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}
