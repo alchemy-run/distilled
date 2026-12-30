@@ -13049,6 +13049,28 @@ export interface GetOrganizationDohRequest {
 export interface GetOrganizationDohResponse {
   /** The duration the DoH JWT is valid for. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Note that the maximum duration for this setting is the same as the key rotation period on the account. */
   dohJwtDuration?: string | null | undefined;
+  /** The Client ID for the service token. Access will check for this value in the `CF-Access-Client-ID` request header. */
+  clientId?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  /** The duration for how long the service token will be valid. Must be in the format `300ms` or `2h45m`, or the special value `forever` for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h). */
+  duration?: string | null | undefined;
+  /** Whether the service token is enabled. A disabled service token cannot be used to authenticate; both its current and previous `client_secret` stop being accepted, but the token itself is preserved and can be re-enabled. A service token reported as leaked is disabled automatically and cannot be re-enabled until its secret is rotated; attempting to do so returns a 409. Defaults to enabled when omitted on create. */
+  enabled?: boolean | null | undefined;
+  expiresAt?: string | null | undefined;
+  /** UUID. */
+  id?: string | null | undefined;
+  lastSeenAt?: string | null | undefined;
+  /** Where the leaked `client_secret` was found, if provided by the reporter. Omitted if the token has not been reported as leaked. */
+  leakReportUrl?: string | null | undefined;
+  /** When a secret scanning partner reported this service token's `client_secret` as leaked. A leaked service token is disabled and must be rotated before it can be re-enabled. Cleared once the secret is rotated. Omitted if the token has not been reported as leaked. */
+  leakReportedAt?: string | null | undefined;
+  /** The secret scanning partner that reported the leak. Omitted if the token has not been reported as leaked. */
+  leakReporter?: string | null | undefined;
+  /** The name of the service token. */
+  name?: string | null | undefined;
+  /** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags. */
+  tags?: AccessTags2 | null | undefined;
+  updatedAt?: string | null | undefined;
 }
 export interface GetOrganizationTrustSettingsRequest {
   /** Identifier. */
@@ -20103,6 +20125,28 @@ export interface UpdateOrganizationDohRequest {
 export interface UpdateOrganizationDohResponse {
   /** The duration the DoH JWT is valid for. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. Note that the maximum duration for this setting is the same as the key rotation period on the account. Default expiration is 24h */
   dohJwtDuration?: string | null | undefined;
+  /** The Client ID for the service token. Access will check for this value in the `CF-Access-Client-ID` request header. */
+  clientId?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  /** The duration for how long the service token will be valid. Must be in the format `300ms` or `2h45m`, or the special value `forever` for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h). */
+  duration?: string | null | undefined;
+  /** Whether the service token is enabled. A disabled service token cannot be used to authenticate; both its current and previous `client_secret` stop being accepted, but the token itself is preserved and can be re-enabled. A service token reported as leaked is disabled automatically and cannot be re-enabled until its secret is rotated; attempting to do so returns a 409. Defaults to enabled when omitted on create. */
+  enabled?: boolean | null | undefined;
+  expiresAt?: string | null | undefined;
+  /** UUID. */
+  id?: string | null | undefined;
+  lastSeenAt?: string | null | undefined;
+  /** Where the leaked `client_secret` was found, if provided by the reporter. Omitted if the token has not been reported as leaked. */
+  leakReportUrl?: string | null | undefined;
+  /** When a secret scanning partner reported this service token's `client_secret` as leaked. A leaked service token is disabled and must be rotated before it can be re-enabled. Cleared once the secret is rotated. Omitted if the token has not been reported as leaked. */
+  leakReportedAt?: string | null | undefined;
+  /** The secret scanning partner that reported the leak. Omitted if the token has not been reported as leaked. */
+  leakReporter?: string | null | undefined;
+  /** The name of the service token. */
+  name?: string | null | undefined;
+  /** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags. */
+  tags?: AccessTags2 | null | undefined;
+  updatedAt?: string | null | undefined;
 }
 export interface UpdateOrganizationTrustSettingsRequest {
   /** Identifier. */
@@ -37480,6 +37524,19 @@ function __c288(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dohJwtDuration: S.optional(S.NullOr(S.String).pipe(T.Body("doh_jwt_duration"))),
+          clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          duration: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          expiresAt: S.optional(S.NullOr(S.String).pipe(T.Body("expires_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          lastSeenAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_at"))),
+          leakReportUrl: S.optional(S.NullOr(S.String).pipe(T.Body("leak_report_url"))),
+          leakReportedAt: S.optional(S.NullOr(S.String).pipe(T.Body("leak_reported_at"))),
+          leakReporter: S.optional(S.NullOr(S.String).pipe(T.Body("leak_reporter"))),
+          name: S.optional(S.NullOr(S.String)),
+          tags: S.optional(S.NullOr(__S(10848, __c339, 0))),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOrganizationDohResponse" });
   }

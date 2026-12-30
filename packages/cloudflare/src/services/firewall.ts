@@ -667,6 +667,14 @@ export interface DeleteUaRuleRequest {
 export interface DeleteUaRuleResponse {
   /** The unique identifier of the User Agent Blocking rule. */
   id?: string | null | undefined;
+  /** The configuration object for the current rule. */
+  configuration?: SchemasConfiguration | null | undefined;
+  /** An informative summary of the rule. */
+  description?: string | null | undefined;
+  /** The action to apply to a matched request. */
+  mode?: ComponentsSchemasMode | null | undefined;
+  /** When true, indicates that the rule is currently paused. */
+  paused?: boolean | null | undefined;
 }
 export interface DeleteWafOverrideRequest {
   /** Defines an identifier. */
@@ -2162,7 +2170,7 @@ export const deleteUaRule: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<DeleteUaRuleRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<DeleteUaRuleResponse>,
+  output: __S(513, __c32, 1) as any as S.Schema<DeleteUaRuleResponse>,
   errors: [UaRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3333,6 +3341,16 @@ function __c32(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteUaRuleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          configuration: S.optional(S.NullOr(__S(304, __c19, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          mode: S.optional(S.NullOr(S.String)),
+          paused: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteUaRuleResponse" });
   }
 }
 function __c33(j: number): any {
