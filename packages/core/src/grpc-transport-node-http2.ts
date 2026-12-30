@@ -68,18 +68,16 @@ const http2Module = (): Http2 | undefined => builtin<Http2>("node:http2");
 const sessions = new Map<string, { session: Session; active: number }>();
 
 /** Where a session connects: an origin over TCP, or a Unix domain socket. */
-type Target = { readonly origin: string } | { readonly socketPath: string };
+type Target = { readonly origin: string } | { readonly socketPath: string; readonly net: Net };
 
 const keyOf = (target: Target) =>
   "socketPath" in target ? `unix:${target.socketPath}` : target.origin;
 
 const connectOrThrow = (http2: Http2, target: Target): Session => {
   if (!("socketPath" in target)) return http2.connect(target.origin);
-  const net = builtin<Net>("node:net");
-  if (net === undefined) throw new Error("node:net is not available in this runtime");
   // The authority is only the `:authority` pseudo-header; the socket is the transport.
   return http2.connect("http://localhost", {
-    createConnection: () => net.connect(target.socketPath),
+    createConnection: () => target.net.connect(target.socketPath),
   });
 };
 
@@ -171,6 +169,18 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           transportError(request, new Error("node:http2 is not available in this runtime")),
         );
       }
+      let target: Target;
+      if (socketPath === undefined) {
+        target = { origin: url.origin };
+      } else {
+        const net = builtin<Net>("node:net");
+        if (net === undefined) {
+          return yield* Effect.fail(
+            transportError(request, new Error("node:net is not available in this runtime")),
+          );
+        }
+        target = { socketPath, net };
+      }
       const { headers, entry } = yield* Effect.try({
         try: () => {
           const headers: Record<string, string | Array<string>> = Object.create(null);
@@ -184,10 +194,7 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
             if (before === undefined) headers[key] = [value];
             else headers[key] = typeof before === "string" ? [before, value] : [...before, value];
           }
-          const entry = sessionForOrThrow(
-            http2,
-            socketPath === undefined ? { origin: url.origin } : { socketPath },
-          );
+          const entry = sessionForOrThrow(http2, target);
           return { headers, entry };
         },
         catch: (cause) => transportError(request, cause),

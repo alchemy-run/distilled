@@ -230,19 +230,16 @@ const STATUS_DESCRIPTORS: ProtoDescriptors = {
 };
 
 /** The details of `grpc-status-details-bin` (base64, padding optional). */
-const detailsOf = (raw: string | undefined): ReadonlyArray<unknown> => {
+const detailsOf = (raw: string | undefined): Effect.Effect<ReadonlyArray<unknown>> => {
   const bytes = raw ? fromBase64Url(raw) : undefined;
-  if (bytes === undefined) return [];
-  try {
-    // oxlint-disable-next-line distilled/or-throw -- a plain value on the error path: the catch below returns no details for malformed ones
+  if (bytes === undefined) return Effect.succeed([]);
+  // Malformed optional details must not obscure the original gRPC status.
+  return Effect.try(() => {
     const status = decodeMessageOrThrow(STATUS_DESCRIPTORS, "google.rpc.Status", bytes) as {
       readonly details: ReadonlyArray<unknown>;
     };
     return status.details;
-  } catch {
-    // Malformed details don't hide the status itself.
-    return [];
-  }
+  }).pipe(Effect.orElseSucceed(() => []));
 };
 
 type Headers = Readonly<Record<string, string | undefined>>;
@@ -256,28 +253,18 @@ const textDecoder = /*@__PURE__*/ new TextDecoder();
 const sdkFailure = (message: string): Effect.Effect<never, SdkError> =>
   Effect.fail(new SdkError({ message }));
 
-const methodPath = (url: string): string => {
-  try {
-    return new URL(url).pathname;
-  } catch {
-    return url;
-  }
-};
+const methodPath = (url: string): string => (URL.canParse(url) ? new URL(url).pathname : url);
 
 const jsonResponse = (
   request: HttpClientRequest.HttpClientRequest,
   status: number,
   headers: Record<string, string>,
   value: unknown,
-): HttpClientResponse.HttpClientResponse =>
-  HttpClientResponse.fromWeb(
-    request,
-    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `value` is a status body built here or what decodeMessageOrThrow returned: JSON values, with no bigint and no cycle
-    new Response(JSON.stringify(value), {
-      status,
-      headers: { ...headers, "content-type": "application/json" },
-    }),
-  );
+): Effect.Effect<HttpClientResponse.HttpClientResponse, SdkError> =>
+  Effect.try({
+    try: () => HttpClientResponse.fromWeb(request, Response.json(value, { status, headers })),
+    catch: () => new SdkError({ message: "Cannot construct a JSON response for gRPC" }),
+  });
 
 const plainHeaders = (headers: Headers) => {
   const out: Record<string, string> = {};
@@ -295,17 +282,11 @@ const isWeb = (headers: Headers): boolean =>
 const statusOf = (value: string | undefined): number | undefined =>
   value === undefined || value === "" ? undefined : Number(value);
 
-/** `text` percent-decoded, or as sent when it is not percent-encoded. */
-const percentDecoded = (text: string): string => {
-  try {
-    return decodeURIComponent(text);
-  } catch {
-    return text;
-  }
+const messageOf = (raw: string | undefined, status: number) => {
+  if (!raw) return Effect.succeed(GRPC_STATUS_NAMES[status] || `gRPC status ${status}`);
+  // Malformed percent escapes must not replace the server's error message with a URI error.
+  return Effect.try(() => decodeURIComponent(raw)).pipe(Effect.orElseSucceed(() => raw));
 };
-
-const messageOf = (raw: string | undefined, status: number): string =>
-  percentDecoded(raw ?? "") || GRPC_STATUS_NAMES[status] || `gRPC status ${status}`;
 
 /** A `grpc-timeout` value for `ms` (at most 8 digits per the spec). */
 const grpcTimeout = (ms: number): string => {
@@ -414,35 +395,32 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     status: number,
     message: string | undefined,
     details: ReadonlyArray<unknown> = [],
-  ): Effect.Effect<never, Failure, Requirements> => {
-    const httpStatus = GRPC_HTTP_STATUS[status] ?? 500;
-    const body = {
-      code: status,
-      status: GRPC_STATUS_NAMES[status] ?? String(status),
-      message: messageOf(message, status),
-      details,
-    };
-    if (options.statusError !== undefined) {
-      const plain = plainHeaders(headers);
-      const typed = matchTypedError(
-        args.errors,
-        httpStatus,
-        [{ code: status, message: body.message }],
-        { body, headers: plain },
-      );
-      return Effect.fail(
-        typed ??
-          options.statusError({ code: status, message: body.message, details, headers: plain }),
-      );
-    }
-    return Effect.flatMap(
-      rest.decode({
-        ...args,
-        response: jsonResponse(request, httpStatus, plainHeaders(headers), body),
-      }),
-      () => sdkFailure(`gRPC status ${status} decoded as a success`),
-    );
-  };
+  ): Effect.Effect<never, Failure, Requirements> =>
+    Effect.gen(function* () {
+      const httpStatus = GRPC_HTTP_STATUS[status] ?? 500;
+      const body = {
+        code: status,
+        status: GRPC_STATUS_NAMES[status] ?? String(status),
+        message: yield* messageOf(message, status),
+        details,
+      };
+      if (options.statusError !== undefined) {
+        const plain = plainHeaders(headers);
+        const typed = matchTypedError(
+          args.errors,
+          httpStatus,
+          [{ code: status, message: body.message }],
+          { body, headers: plain },
+        );
+        return yield* Effect.fail(
+          typed ??
+            options.statusError({ code: status, message: body.message, details, headers: plain }),
+        );
+      }
+      const response = yield* jsonResponse(request, httpStatus, plainHeaders(headers), body);
+      yield* rest.decode({ ...args, response });
+      return yield* sdkFailure(`gRPC status ${status} decoded as a success`);
+    });
 
   /**
    * The call's failure, if any, once its body has ended. The status is in
@@ -489,13 +467,8 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     }
     return status === 0
       ? Effect.void
-      : failWith(
-          args,
-          response.request,
-          headers,
-          status,
-          source["grpc-message"],
-          detailsOf(source["grpc-status-details-bin"]),
+      : Effect.flatMap(detailsOf(source["grpc-status-details-bin"]), (details) =>
+          failWith(args, response.request, headers, status, source["grpc-message"], details),
         );
   };
 
@@ -554,10 +527,9 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     headers: Headers,
     value: unknown,
   ) =>
-    rest.decode({
-      ...args,
-      response: jsonResponse(request, 200, plainHeaders(headers), value),
-    });
+    Effect.flatMap(jsonResponse(request, 200, plainHeaders(headers), value), (response) =>
+      rest.decode({ ...args, response }),
+    );
 
   const parseFailure = (body: unknown, cause: unknown): Effect.Effect<never, ParseError> =>
     Effect.fail(options.parseError({ body, cause }));
@@ -619,6 +591,9 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
       ? parseFailure(undefined, cause.message)
       : badFrame(args, response, cause);
 
+  const readFrames = (reader: FrameReader, chunk: Uint8Array) =>
+    Effect.try({ try: () => reader.pushOrThrow(chunk), catch: (cause) => cause });
+
   /** Decode a whole reply (its body read to the end), with the limit in scope. */
   const decode = (args: ProtocolDecodeArgs): Effect.Effect<unknown, Failure, Requirements> =>
     Effect.withFiber((fiber) =>
@@ -641,51 +616,38 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     if (!method) return sdkFailure(`no gRPC descriptor for ${request.url}`);
     // A body or trailers read that fails (reset or abort mid-body) fails the
     // call with its `HttpClientError`, a protocol error.
-    return Effect.flatMap(response.arrayBuffer, (buffer) =>
-      Effect.flatMap(
-        trailersOf(response),
-        (trailers): Effect.Effect<unknown, Failure, Requirements> => {
-          const reader = new FrameReader(limit);
-          let frames: Uint8Array[];
-          try {
-            // oxlint-disable-next-line distilled/or-throw -- per-call path, so no Effect.try step: the catch below fails with the frame's error
-            frames = reader.pushOrThrow(new Uint8Array(buffer));
-          } catch (cause) {
-            return Effect.flatMap(endOf(args, response, trailers, true), () =>
-              frameFailure(args, response, cause),
-            );
-          }
-          const all = { ...trailers, ...reader.trailers };
-          return Effect.flatMap(
-            endOf(args, response, all, buffer.byteLength > 0),
-            (): Effect.Effect<unknown, Failure, Requirements> => {
-              if (reader.rest !== 0) return badFrame(args, response, "truncated gRPC frame");
-              const [, responseType, stream] = method;
-              if (!stream && frames.length !== 1) {
-                return failWith(
-                  args,
-                  request,
-                  headers,
-                  12,
-                  `expected one response message, got ${frames.length}`,
-                );
-              }
-              let value: unknown;
-              try {
-                value = stream
-                  ? // oxlint-disable-next-line distilled/or-throw -- per-call path, so no Effect.try step: the catch below fails with the SDK's parse error
-                    { items: frames.map((f) => decodeMessageOrThrow(d, responseType, f)) }
-                  : // oxlint-disable-next-line distilled/or-throw -- per-call path, so no Effect.try step: the catch below fails with the SDK's parse error
-                    decodeMessageOrThrow(d, responseType, frames[0]!);
-              } catch (cause) {
-                return parseFailure(buffer, cause);
-              }
-              return succeedWith(args, request, headers, value);
-            },
-          );
-        },
-      ),
-    );
+    return Effect.gen(function* () {
+      const buffer = yield* response.arrayBuffer;
+      const trailers = yield* trailersOf(response);
+      const reader = new FrameReader(limit);
+      const frames = yield* readFrames(reader, new Uint8Array(buffer)).pipe(
+        Effect.catch((cause) =>
+          Effect.flatMap(endOf(args, response, trailers, true), () =>
+            frameFailure(args, response, cause),
+          ),
+        ),
+      );
+      yield* endOf(args, response, { ...trailers, ...reader.trailers }, buffer.byteLength > 0);
+      if (reader.rest !== 0) return yield* badFrame(args, response, "truncated gRPC frame");
+      const [, responseType, stream] = method;
+      if (!stream && frames.length !== 1) {
+        return yield* failWith(
+          args,
+          request,
+          headers,
+          12,
+          `expected one response message, got ${frames.length}`,
+        );
+      }
+      const value = yield* Effect.try({
+        try: () =>
+          stream
+            ? { items: frames.map((f) => decodeMessageOrThrow(d, responseType, f)) }
+            : decodeMessageOrThrow(d, responseType, frames[0]!),
+        catch: (cause) => options.parseError({ body: buffer, cause }),
+      });
+      return yield* succeedWith(args, request, headers, value);
+    });
   };
 
   const deadlineExceeded = (args: DecodeArgs, url: string) =>
@@ -882,31 +844,23 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     if (!method) return Stream.fromEffect(sdkFailure(`no gRPC descriptor for ${request.url}`));
     const [, responseType] = method;
     const reader = new FrameReader(limit);
-    const item = (payload: Uint8Array): Effect.Effect<unknown, Failure, Requirements> => {
-      let value: unknown;
-      try {
-        // oxlint-disable-next-line distilled/or-throw -- runs for every message, so no Effect.try step: the catch below fails with the SDK's parse error
-        value = decodeMessageOrThrow(d, responseType, payload);
-      } catch (cause) {
-        return parseFailure(payload, cause);
-      }
-      return Effect.map(
-        succeedWith(args, request, headers, { items: [value] }),
-        (decoded) => (decoded as { readonly items: ReadonlyArray<unknown> }).items[0],
-      );
-    };
+    const item = (payload: Uint8Array) =>
+      Effect.gen(function* () {
+        const value = yield* Effect.try({
+          try: () => decodeMessageOrThrow(d, responseType, payload),
+          catch: (cause) => options.parseError({ body: payload, cause }),
+        });
+        const decoded = yield* succeedWith(args, request, headers, { items: [value] });
+        return (decoded as { readonly items: ReadonlyArray<unknown> }).items[0];
+      });
     const messages = Stream.flatMap(response.stream, (chunk) =>
       Stream.fromIterableEffect(
-        Effect.suspend((): Effect.Effect<ReadonlyArray<unknown>, Failure, Requirements> => {
+        Effect.gen(function* () {
           if (chunk.length > 0) sawBody = true;
-          let frames: Uint8Array[];
-          try {
-            // oxlint-disable-next-line distilled/or-throw -- runs for every chunk, so no Effect.try step: the catch below fails with the frame's error
-            frames = reader.pushOrThrow(chunk);
-          } catch (cause) {
-            return frameFailure(args, response, cause);
-          }
-          return Effect.forEach(frames, item);
+          const frames = yield* readFrames(reader, chunk).pipe(
+            Effect.catch((cause) => frameFailure(args, response, cause)),
+          );
+          return yield* Effect.forEach(frames, item);
         }),
       ),
     );
