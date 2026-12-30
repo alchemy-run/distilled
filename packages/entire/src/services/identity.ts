@@ -331,6 +331,82 @@ export interface GetMeOutputBody {
   regionalUnavailable?: MeRegionalUnavailable | undefined;
   [key: string]: unknown;
 }
+export interface GetMyProfileRequest {}
+/** Profile pins that no row shows, as pin: followed by the repo_id. A saved entry can outlive its pin; ignore it, and leave it out of a replacement. */
+export type ProfileLayoutHiddenPinsList = Array<string>;
+/** Widgets from top to bottom: contributions, readme, models, agents, sessions, repositories, summary, timeline, rhythm, or pin: followed by the repo_id of a profile pin. Empty for a spacer. */
+export type ProfileLayoutColumnIdsList = Array<string>;
+export interface ProfileLayoutColumn {
+  /** Widgets from top to bottom: contributions, readme, models, agents, sessions, repositories, summary, timeline, rhythm, or pin: followed by the repo_id of a profile pin. Empty for a spacer. */
+  ids: ProfileLayoutColumnIdsList;
+  /** Width in tracks. The spans of a row add up to 6. */
+  span: number;
+  [key: string]: unknown;
+}
+export type ProfileLayoutRowsItemList = Array<ProfileLayoutColumn>;
+/** Rows from top to bottom, each with 1 to 3 columns and at least one widget. A layout names at most 12 widgets and 3 pins, hidden pins included, and none twice. */
+export type ProfileLayoutRowsList = Array<ProfileLayoutRowsItemList>;
+export interface ProfileLayout {
+  /** Whether the README widget shows the whole file. */
+  full_readme: boolean;
+  /** Profile pins that no row shows, as pin: followed by the repo_id. A saved entry can outlive its pin; ignore it, and leave it out of a replacement. */
+  hidden_pins: ProfileLayoutHiddenPinsList;
+  /** Rows from top to bottom, each with 1 to 3 columns and at least one widget. A layout names at most 12 widgets and 3 pins, hidden pins included, and none twice. */
+  rows: ProfileLayoutRowsList;
+  [key: string]: unknown;
+}
+/** Website and social profile URLs, in display order. */
+export type ProfileMetadataLinksList = Array<string>;
+export interface ProfilePin {
+  /** Whether anyone can read this repository now. */
+  available: boolean;
+  /** Current forge-prefixed name, omitted when unavailable. */
+  name?: string | undefined;
+  /** Public repository group ID (repo_ followed by a ULID). */
+  repo_id: string;
+  [key: string]: unknown;
+}
+/** Ordered profile repositories. Omit to keep existing pins, or send an empty array to clear them. */
+export type ProfileMetadataPinsList = Array<ProfilePin>;
+export interface ProfileReadme {
+  /** Whether anyone can read the repository now. While false, keep the reference and do not show the file. A replacement may send the reference back unchanged. */
+  available: boolean;
+  /** The repository's current name with its forge prefix, such as gh/acme/widget. Absent while the repository is not available. */
+  name?: string | undefined;
+  /** Relative path to a Markdown file on the default branch. */
+  path: string;
+  /** Public repository group ID (repo_ followed by a ULID). */
+  repo_id: string;
+  [key: string]: unknown;
+}
+export interface ProfileMetadata {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  bio: string;
+  company: string;
+  /** How the profile arranges its widgets. Absent until first saved. Omit on replacement to keep the saved layout. */
+  layout?: ProfileLayout | undefined;
+  /** Website and social profile URLs, in display order. */
+  links: ProfileMetadataLinksList;
+  location: string;
+  /** Ordered profile repositories. Omit to keep existing pins, or send an empty array to clear them. */
+  pins?: ProfileMetadataPinsList | undefined;
+  /** The saved README reference. Omit on replacement to unlink. */
+  readme?: ProfileReadme | undefined;
+  /** Revision being replaced. Zero before the first edit. A stale write returns 409. */
+  revision: number;
+  [key: string]: unknown;
+}
+export interface GetMyProfileAvatarRequest {}
+export interface ProfileAvatar {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** A 256x256 JPEG of at most 128 KiB, in standard base64 with padding and no data URL prefix. Empty means no avatar, and removes it on replacement. The server re-encodes the image and drops its metadata, including orientation and color profile. */
+  image: string;
+  /** Revision being replaced, separate from the profile's revision. Zero before the first edit. Removal advances it. A stale write returns 409. */
+  revision: number;
+  [key: string]: unknown;
+}
 export interface GetOnboardingStatusRequest {}
 export interface GetOnboardingStatusOutputBody {
   /** A URL to the JSON Schema for this object. */
@@ -490,6 +566,43 @@ export interface ListOIDCProvidersOutputBody {
   providers: ListOIDCProvidersOutputBodyProvidersList;
   [key: string]: unknown;
 }
+/** Website and social profile URLs, in display order. */
+export type ReplaceMyProfileRequestLinksList = Array<string>;
+export interface ProfilePinInput {
+  /** Public repository group ID (repo_ followed by a ULID). */
+  repo_id: string;
+  [key: string]: unknown;
+}
+/** Ordered profile repositories. Omit to keep existing pins, or send an empty array to clear them. */
+export type ReplaceMyProfileRequestPinsList = Array<ProfilePinInput>;
+export interface ProfileReadmeInput {
+  /** Relative path to a Markdown file on the default branch. */
+  path: string;
+  /** Public repository group ID (repo_ followed by a ULID). */
+  repo_id: string;
+  [key: string]: unknown;
+}
+export interface ReplaceMyProfileRequest {
+  bio: string;
+  company: string;
+  /** How the profile arranges its widgets. Absent until first saved. Omit on replacement to keep the saved layout. */
+  layout?: ProfileLayout | undefined;
+  /** Website and social profile URLs, in display order. */
+  links: ReplaceMyProfileRequestLinksList;
+  location: string;
+  /** Ordered profile repositories. Omit to keep existing pins, or send an empty array to clear them. */
+  pins?: ReplaceMyProfileRequestPinsList | undefined;
+  /** The saved README reference. Omit on replacement to unlink. */
+  readme?: ProfileReadmeInput | undefined;
+  /** Revision being replaced. Zero before the first edit. A stale write returns 409. */
+  revision: number;
+}
+export interface ReplaceMyProfileAvatarRequest {
+  /** A 256x256 JPEG of at most 128 KiB, in standard base64 with padding and no data URL prefix. Empty means no avatar, and removes it on replacement. The server re-encodes the image and drops its metadata, including orientation and color profile. */
+  image: string;
+  /** Revision being replaced, separate from the profile's revision. Zero before the first edit. Removal advances it. A stale write returns 409. */
+  revision: number;
+}
 export interface ResolveHandleRequest {
   /** IdP slug (e.g. "github"). */
   provider: string;
@@ -566,8 +679,8 @@ export const completeOnboarding: API.OperationMethod<
   CompleteOnboardingError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<CompleteOnboardingRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<CompleteOnboardingOutputBody>,
+  input: __S(256, __c16, 0) as any as S.Schema<CompleteOnboardingRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<CompleteOnboardingOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -584,7 +697,7 @@ export const declineMeInvitation: API.OperationMethod<
   DeclineMeInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeclineMeInvitationRequest>,
+  input: __S(304, __c19, 0) as any as S.Schema<DeclineMeInvitationRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeclineMeInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -602,7 +715,7 @@ export const deleteMe: API.OperationMethod<
   DeleteMeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteMeRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteMeRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteMeResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -620,7 +733,7 @@ export const detachMyHandle: API.OperationMethod<
   DetachMyHandleError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DetachMyHandleRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<DetachMyHandleRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DetachMyHandleResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -638,8 +751,8 @@ export const getAccountByUsername: API.OperationMethod<
   GetAccountByUsernameError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetAccountByUsernameRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<AccountByUsername>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetAccountByUsernameRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<AccountByUsername>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -656,8 +769,8 @@ export const getAccountProfile: API.OperationMethod<
   GetAccountProfileError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetAccountProfileRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<AccountProfile>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetAccountProfileRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<AccountProfile>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -674,8 +787,8 @@ export const getDeletionPreview: API.OperationMethod<
   GetDeletionPreviewError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetDeletionPreviewRequest>,
-  output: __S(331, __c20, 11) as any as S.Schema<GetDeletionPreviewOutputBody>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetDeletionPreviewRequest>,
+  output: __S(427, __c26, 11) as any as S.Schema<GetDeletionPreviewOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -692,14 +805,50 @@ export const getMe: API.OperationMethod<
   GetMeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(346, __c21, 10) as any as S.Schema<GetMeOutputBody>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetMeRequest>,
+  output: __S(442, __c27, 10) as any as S.Schema<GetMeOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMe",
+}));
+
+export type GetMyProfileError = EntireOpError;
+/** Get your Entire profile metadata */
+export const getMyProfile: API.OperationMethod<
+  GetMyProfileRequest,
+  ProfileMetadata,
+  GetMyProfileError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<GetMyProfileRequest>,
+  output: __S(87, __c5, 7) as any as S.Schema<ProfileMetadata>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMyProfile",
+}));
+
+export type GetMyProfileAvatarError = EntireOpError;
+/** Get your Entire profile avatar */
+export const getMyProfileAvatar: API.OperationMethod<
+  GetMyProfileAvatarRequest,
+  ProfileAvatar,
+  GetMyProfileAvatarError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<GetMyProfileAvatarRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<ProfileAvatar>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMyProfileAvatar",
 }));
 
 export type GetOnboardingStatusError = EntireOpError;
@@ -710,8 +859,8 @@ export const getOnboardingStatus: API.OperationMethod<
   GetOnboardingStatusError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetOnboardingStatusRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetOnboardingStatusOutputBody>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetOnboardingStatusRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<GetOnboardingStatusOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -730,8 +879,8 @@ export const listAuditEvents: API.PaginatedOperationMethod<
   AuditEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<ListAuditEventsRequest>,
-    output: __S(84, __c5, 4) as any as S.Schema<ListAuditEventsOutputBody>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListAuditEventsRequest>,
+    output: __S(148, __c9, 4) as any as S.Schema<ListAuditEventsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -756,8 +905,8 @@ export const listMeInvitations: API.OperationMethod<
   ListMeInvitationsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListMeInvitationsRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<ListMeInvitationsOutputBody>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListMeInvitationsRequest>,
+  output: __S(164, __c10, 4) as any as S.Schema<ListMeInvitationsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -776,8 +925,8 @@ export const listMyPluginAuthorizations: API.PaginatedOperationMethod<
   PluginAuthorization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListMyPluginAuthorizationsRequest>,
-    output: __S(115, __c7, 3) as any as S.Schema<ListMyPluginAuthorizationsOutputBody>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListMyPluginAuthorizationsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<ListMyPluginAuthorizationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -804,8 +953,8 @@ export const listOIDCProviders: API.PaginatedOperationMethod<
   OIDCProvider
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListOIDCProvidersRequest>,
-    output: __S(133, __c8, 5) as any as S.Schema<ListOIDCProvidersOutputBody>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListOIDCProvidersRequest>,
+    output: __S(197, __c12, 5) as any as S.Schema<ListOIDCProvidersOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -822,6 +971,42 @@ export const listOIDCProviders: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ReplaceMyProfileError = EntireOpError;
+/** Replace your Entire profile metadata */
+export const replaceMyProfile: API.OperationMethod<
+  ReplaceMyProfileRequest,
+  ProfileMetadata,
+  ReplaceMyProfileError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(211, __c13, 3) as any as S.Schema<ReplaceMyProfileRequest>,
+  output: __S(87, __c5, 7) as any as S.Schema<ProfileMetadata>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceMyProfile",
+}));
+
+export type ReplaceMyProfileAvatarError = EntireOpError;
+/** Replace or remove your Entire profile avatar */
+export const replaceMyProfileAvatar: API.OperationMethod<
+  ReplaceMyProfileAvatarRequest,
+  ProfileAvatar,
+  ReplaceMyProfileAvatarError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<ReplaceMyProfileAvatarRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<ProfileAvatar>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceMyProfileAvatar",
+}));
+
 export type ResolveHandleError = EntireOpError;
 /** Resolve account by external provider handle */
 export const resolveHandle: API.OperationMethod<
@@ -830,8 +1015,8 @@ export const resolveHandle: API.OperationMethod<
   ResolveHandleError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ResolveHandleRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<ResolvedIdentity>,
+  input: __S(240, __c15, 0) as any as S.Schema<ResolveHandleRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<ResolvedIdentity>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -848,7 +1033,7 @@ export const revokeMyPluginAuthorization: API.OperationMethod<
   RevokeMyPluginAuthorizationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<RevokeMyPluginAuthorizationRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<RevokeMyPluginAuthorizationRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RevokeMyPluginAuthorizationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -866,8 +1051,8 @@ export const setMyUsername: API.OperationMethod<
   SetMyUsernameError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<SetMyUsernameRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<SetMyUsernameOutputBody>,
+  input: __S(288, __c18, 0) as any as S.Schema<SetMyUsernameRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<SetMyUsernameOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -954,6 +1139,108 @@ function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/me/profile", code: 200 })),
+      ).annotate({ identifier: "GetMyProfileRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            ids: __S(448, __c28, 0),
+            span: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfileLayoutColumn" });
+    case 1:
+      return S.Array(__S(80, __c5, 0));
+    case 2:
+      return S.Array(__S(81, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            full_readme: S.Boolean,
+            hidden_pins: __S(448, __c28, 0),
+            rows: __S(82, __c5, 2),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfileLayout" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            available: S.Boolean,
+            name: S.optional(S.String),
+            repo_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfilePin" });
+    case 5:
+      return S.Array(__S(84, __c5, 4));
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            available: S.Boolean,
+            name: S.optional(S.String),
+            path: S.String,
+            repo_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfileReadme" });
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            bio: S.String,
+            company: S.String,
+            layout: S.optional(__S(83, __c5, 3)),
+            links: __S(448, __c28, 0),
+            location: S.String,
+            pins: S.optional(__S(85, __c5, 5)),
+            readme: S.optional(__S(86, __c5, 6)),
+            revision: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfileMetadata" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/me/profile/avatar", code: 200 })),
+      ).annotate({ identifier: "GetMyProfileAvatarRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            image: S.String,
+            revision: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfileAvatar" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/me/onboarding", code: 200 })),
       ).annotate({ identifier: "GetOnboardingStatusRequest" });
     case 1:
@@ -969,7 +1256,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetOnboardingStatusOutputBody" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -988,20 +1275,20 @@ function __c5(j: number): any {
             eventType: S.String,
             id: S.String,
             ipAddress: S.optional(S.String),
-            metadata: S.optional(__S(81, __c5, 1)),
+            metadata: S.optional(__S(145, __c9, 1)),
             occurredAt: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AuditEvent" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(146, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            events: __S(83, __c5, 3),
+            events: __S(147, __c9, 3),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1009,7 +1296,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ListAuditEventsOutputBody" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1021,7 +1308,7 @@ function __c6(j: number): any {
           S.Struct({
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
-            handles: __S(289, __c18, 1),
+            handles: __S(385, __c24, 1),
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1035,7 +1322,7 @@ function __c6(j: number): any {
             expiresAt: S.String,
             id: S.String,
             invitedBy: S.String,
-            invitedByIdentity: S.optional(__S(97, __c6, 1)),
+            invitedByIdentity: S.optional(__S(161, __c10, 1)),
             orgId: S.optional(S.String),
             orgName: S.optional(S.String),
             reference: S.optional(__S(16, __c1, 0)),
@@ -1048,20 +1335,20 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "MeInvitation" });
     case 3:
-      return S.Array(__S(98, __c6, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            invitations: __S(99, __c6, 3),
+            invitations: __S(163, __c10, 3),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListMeInvitationsOutputBody" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1074,7 +1361,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account_permissions: __S(352, __c22, 0),
+            account_permissions: __S(448, __c28, 0),
             created_at: S.String,
             logo_dark_url: S.optional(S.String),
             logo_url: S.optional(S.String),
@@ -1086,13 +1373,13 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "PluginAuthorization" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            authorizations: __S(114, __c7, 2),
+            authorizations: __S(178, __c11, 2),
             next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1100,7 +1387,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListMyPluginAuthorizationsOutputBody" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1124,12 +1411,12 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "OIDCProviderAttribute" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            attributes: S.optional(__S(130, __c8, 2)),
+            attributes: S.optional(__S(194, __c12, 2)),
             description: S.optional(S.String),
             displayName: S.optional(S.String),
             docs_url: S.optional(S.String),
@@ -1137,28 +1424,77 @@ function __c8(j: number): any {
             issuer: S.String,
             label: S.optional(S.String),
             name: S.optional(S.String),
-            require_one_of: S.optional(__S(352, __c22, 0)),
+            require_one_of: S.optional(__S(448, __c28, 0)),
             self_serve: S.optional(S.Boolean),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "OIDCProvider" });
     case 4:
-      return S.Array(__S(131, __c8, 3));
+      return S.Array(__S(195, __c12, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             nextPageToken: S.optional(S.String),
-            providers: __S(132, __c8, 4),
+            providers: __S(196, __c12, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListOIDCProvidersOutputBody" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            repo_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfilePinInput" });
+    case 1:
+      return S.Array(__S(208, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            path: S.String,
+            repo_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProfileReadmeInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          bio: S.String,
+          company: S.String,
+          layout: S.optional(__S(83, __c5, 3)),
+          links: __S(448, __c28, 0),
+          location: S.String,
+          pins: S.optional(__S(209, __c13, 1)),
+          readme: S.optional(__S(210, __c13, 2)),
+          revision: S.Number,
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v1/me/profile", code: 200 })),
+      ).annotate({ identifier: "ReplaceMyProfileRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          image: S.String,
+          revision: S.Number,
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v1/me/profile/avatar", code: 200 })),
+      ).annotate({ identifier: "ReplaceMyProfileAvatarRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1185,43 +1521,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ResolvedIdentity" });
   }
 }
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          plugin_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v1/me/plugin-authorizations/{plugin_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RevokeMyPluginAuthorizationRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String,
-        }).pipe(T.Http({ method: "PUT", uri: "/api/v1/me/username", code: 200 })),
-      ).annotate({ identifier: "SetMyUsernameRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            username: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "SetMyUsernameOutputBody" });
-  }
-}
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1241,7 +1541,43 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CompleteOnboardingOutputBody" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          plugin_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/me/plugin-authorizations/{plugin_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RevokeMyPluginAuthorizationRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/api/v1/me/username", code: 200 })),
+      ).annotate({ identifier: "SetMyUsernameRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            username: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SetMyUsernameOutputBody" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1251,7 +1587,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeclineMeInvitationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1259,7 +1595,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteMeRequest" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1276,7 +1612,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DetachMyHandleRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1301,7 +1637,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "AccountByUsername" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1310,7 +1646,7 @@ function __c17(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/accounts/{accountId}", code: 200 })),
       ).annotate({ identifier: "GetAccountProfileRequest" });
     case 1:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(400, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1319,8 +1655,8 @@ function __c17(j: number): any {
             accountId: S.String,
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
-            handles: __S(289, __c18, 1),
-            organizations: __S(273, __c17, 1),
+            handles: __S(385, __c24, 1),
+            organizations: __S(369, __c23, 1),
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1328,7 +1664,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "AccountProfile" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1342,10 +1678,10 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "AccountProfileHandle" });
     case 1:
-      return S.Array(__S(288, __c18, 0));
+      return S.Array(__S(384, __c24, 0));
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1359,7 +1695,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "AccountProfileOrganization" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1379,7 +1715,7 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "DeletionBlocker" });
     case 2:
-      return S.Array(__S(321, __c20, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1392,13 +1728,13 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "DeletionRepo" });
     case 4:
-      return S.Array(__S(323, __c20, 3));
+      return S.Array(__S(419, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             profileDataNote: S.String,
-            repos: __S(324, __c20, 4),
+            repos: __S(420, __c26, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1417,7 +1753,7 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "DeletionGrant" });
     case 7:
-      return S.Array(__S(326, __c20, 6));
+      return S.Array(__S(422, __c26, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1429,13 +1765,13 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "DeletionMembership" });
     case 9:
-      return S.Array(__S(328, __c20, 8));
+      return S.Array(__S(424, __c26, 8));
     case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            grants: __S(327, __c20, 7),
-            memberships: __S(329, __c20, 9),
+            grants: __S(423, __c26, 7),
+            memberships: __S(425, __c26, 9),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1446,16 +1782,16 @@ function __c20(j: number): any {
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             blocked: S.Boolean,
-            blockers: __S(322, __c20, 2),
-            willDelete: __S(325, __c20, 5),
-            willUnlink: __S(330, __c20, 10),
+            blockers: __S(418, __c26, 2),
+            willDelete: __S(421, __c26, 5),
+            willUnlink: __S(426, __c26, 10),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GetDeletionPreviewOutputBody" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1497,7 +1833,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "MeIdentityHandle" });
     case 4:
-      return S.Array(__S(339, __c21, 3));
+      return S.Array(__S(435, __c27, 3));
     case 5:
       return S.Record(S.String, S.String);
     case 6:
@@ -1520,13 +1856,13 @@ function __c21(j: number): any {
             displayName: S.optional(S.String),
             email: S.optional(S.String),
             handle: S.optional(S.String),
-            handles: __S(340, __c21, 4),
+            handles: __S(436, __c27, 4),
             homeJurisdiction: S.optional(S.String),
             kind: S.String,
-            linkable_providers: S.optional(__S(352, __c22, 0)),
-            managing_org: S.optional(__S(304, __c19, 0)),
-            provider_emails: S.optional(__S(341, __c21, 5)),
-            service_account: S.optional(__S(342, __c21, 6)),
+            linkable_providers: S.optional(__S(448, __c28, 0)),
+            managing_org: S.optional(__S(400, __c25, 0)),
+            provider_emails: S.optional(__S(437, __c27, 5)),
+            service_account: S.optional(__S(438, __c27, 6)),
             sso_managed: S.Boolean,
             username: S.optional(S.String),
           }),
@@ -1542,7 +1878,7 @@ function __c21(j: number): any {
             displayName: S.optional(S.String),
             email: S.optional(S.String),
             location: S.optional(S.String),
-            providerEmails: S.optional(__S(341, __c21, 5)),
+            providerEmails: S.optional(__S(437, __c27, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1564,20 +1900,20 @@ function __c21(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            auth: __S(337, __c21, 1),
-            deletion: S.optional(__S(338, __c21, 2)),
-            global: __S(343, __c21, 7),
+            auth: __S(433, __c27, 1),
+            deletion: S.optional(__S(434, __c27, 2)),
+            global: __S(439, __c27, 7),
             jurisdiction: S.optional(S.String),
             mode: S.optional(S.String),
-            regional: S.optional(__S(344, __c21, 8)),
-            regionalUnavailable: S.optional(__S(345, __c21, 9)),
+            regional: S.optional(__S(440, __c27, 8)),
+            regionalUnavailable: S.optional(__S(441, __c27, 9)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GetMeOutputBody" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
